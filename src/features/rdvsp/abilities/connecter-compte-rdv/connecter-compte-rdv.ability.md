@@ -16,6 +16,34 @@
 * Alors la connexion échoue avec l’erreur "EmailAgentDifferent"
 * Et aucun compte RDV n’est enregistré
 
+## Règle: Pendant l'usurpation d'un compte de test, l'agent peut porter l'e-mail de l'administrateur
+
+Pour une démonstration, un administrateur usurpe un compte de test et le relie à
+son propre agent RDV Service Public. Un compte réel ne récupère jamais l'agent
+d'un administrateur, et un agent ne se relie qu'à un seul compte La Coop.
+
+### Scénario: Démonstration sur un compte de test usurpé
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Quand je connecte mon compte RDV Service Public
+* Alors le compte est lié
+
+### Scénario: Usurpation d'un compte réel
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe un compte réel
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Quand je connecte mon compte RDV Service Public
+* Alors la connexion échoue avec l’erreur "EmailAgentDifferent"
+
+### Scénario: Agent déjà relié à un autre compte La Coop
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Et cet agent est déjà relié à un autre compte La Coop
+* Quand je connecte mon compte RDV Service Public
+* Alors la connexion échoue avec l’erreur "AgentDejaLie"
+
 ## Règle: La fenêtre de synchronisation n'est ouverte qu'à la première connexion
 
 ### Scénario: Première connexion

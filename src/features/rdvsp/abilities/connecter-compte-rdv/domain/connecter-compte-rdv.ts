@@ -10,7 +10,11 @@ import type { Result } from '@/libraries/result'
 import { failure, success } from '@/libraries/result'
 import type { CodeAutorisation } from './code-autorisation'
 import type { CompteConnecte } from './compte-connecte'
-import { type EchecDeConnecterCompteRdv, EmailAgentDifferent } from './errors'
+import {
+  AgentDejaLie,
+  type EchecDeConnecterCompteRdv,
+  EmailAgentDifferent,
+} from './errors'
 import type { ConnecterCompteRdvPorts } from './ports'
 
 const debutDuJour = (maintenant: Date): Date =>
@@ -44,10 +48,37 @@ const compteApresConnexion = ({
   inclureRdvsDansActivites: existant?.inclureRdvsDansActivites ?? true,
 })
 
-const emailsCorrespondent = (
-  emailUtilisateur: EmailExterne,
-  emailAgent: EmailExterne,
-): boolean => emailUtilisateur === emailAgent
+const emailsAdmis = async ({
+  emailUtilisateur,
+  usurpateurId,
+  compteDeTest,
+  emailDeLUsurpateur,
+}: {
+  emailUtilisateur: EmailExterne
+  usurpateurId: UtilisateurCoopId | null
+  compteDeTest: boolean
+  emailDeLUsurpateur: ConnecterCompteRdvPorts['emailDeLUsurpateur']
+}): Promise<readonly EmailExterne[]> => {
+  const emailDeDemonstration =
+    compteDeTest && usurpateurId !== null
+      ? await emailDeLUsurpateur(usurpateurId)
+      : null
+
+  return emailDeDemonstration === null
+    ? [emailUtilisateur]
+    : [emailUtilisateur, emailDeDemonstration]
+}
+
+const autreCompteDeLAgent = (
+  existant: CompteRdv | null,
+  agentId: RdvAgentId,
+  utilisateurId: UtilisateurCoopId,
+): UtilisateurCoopId | null =>
+  existant !== null &&
+  existant.agentId === agentId &&
+  existant.utilisateurId !== utilisateurId
+    ? existant.utilisateurId
+    : null
 
 export const connecterCompteRdv =
   ({
@@ -55,17 +86,22 @@ export const connecterCompteRdv =
     identifierAgent,
     compteExistant,
     enregistrer,
+    emailDeLUsurpateur,
   }: ConnecterCompteRdvPorts) =>
   async ({
     utilisateurId,
     emailUtilisateur,
     code,
     maintenant,
+    usurpateurId,
+    compteDeTest,
   }: {
     readonly utilisateurId: UtilisateurCoopId
     readonly emailUtilisateur: EmailExterne
     readonly code: CodeAutorisation
     readonly maintenant: Date
+    readonly usurpateurId: UtilisateurCoopId | null
+    readonly compteDeTest: boolean
   }): Promise<Result<CompteConnecte, EchecDeConnecterCompteRdv>> => {
     const jetons = await echangerCode(code)
 
@@ -79,7 +115,14 @@ export const connecterCompteRdv =
       return agent
     }
 
-    if (!emailsCorrespondent(emailUtilisateur, agent.data.email)) {
+    const admis = await emailsAdmis({
+      emailUtilisateur,
+      usurpateurId,
+      compteDeTest,
+      emailDeLUsurpateur,
+    })
+
+    if (!admis.includes(agent.data.email)) {
       return failure(EmailAgentDifferent(emailUtilisateur, agent.data.email))
     }
 
@@ -87,6 +130,16 @@ export const connecterCompteRdv =
       agentId: agent.data.id,
       utilisateurId,
     })
+
+    const autreCompte = autreCompteDeLAgent(
+      existant,
+      agent.data.id,
+      utilisateurId,
+    )
+
+    if (autreCompte !== null) {
+      return failure(AgentDejaLie(agent.data.id, autreCompte))
+    }
 
     const connexion: CompteConnecte = {
       compte: compteApresConnexion({

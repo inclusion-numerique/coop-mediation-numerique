@@ -26,6 +26,7 @@ import { echangerCodeAutorisation } from '@/features/rdvsp/abilities/connecter-c
 import { destinationsDeRetour } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/next/destinations-de-retour.params'
 import { redirection } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/next/redirection.transfer'
 import { compteRdvExistant } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/compte-rdv-existant.query'
+import { emailDeLUsurpateur } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/email-de-l-usurpateur.query'
 import { enregistrerCompteConnecte } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/enregistrer-compte-connecte.mutation'
 import { declencherSynchronisation } from '@/features/rdvsp/abilities/declencher-synchronisation/domain/declencher-synchronisation'
 import { compteACible } from '@/features/rdvsp/abilities/declencher-synchronisation/implementations/prisma/compte-a-cible.query'
@@ -171,11 +172,15 @@ export const GET = async (request: NextRequest) => {
     identifierAgent: rdvServicePublic.identifierAgent,
     compteExistant: compteRdvExistant,
     enregistrer: enregistrerCompteConnecte,
+    emailDeLUsurpateur,
   })({
     utilisateurId,
     emailUtilisateur: EmailExterne(user.email),
     code: CodeAutorisation(code),
     maintenant,
+    usurpateurId:
+      user.usurper === null ? null : UtilisateurCoopId(user.usurper.id),
+    compteDeTest: user.isFixture,
   })
 
   if (!connexion.success) {

@@ -72,6 +72,15 @@ const organisationsSuivies = new Set<number>()
 const rdvsSuivis = new Set<number>()
 const utilisateursSuivis = new Set<string>()
 
+export const seedAdministrateur = async (email: string): Promise<string> => {
+  const administrateur = await prismaClient.user.create({
+    data: { email, role: 'Admin' },
+    select: { id: true },
+  })
+  utilisateursSuivis.add(administrateur.id)
+  return administrateur.id
+}
+
 export const seedCompteRdvAutreMediateur = async ({
   id,
 }: {

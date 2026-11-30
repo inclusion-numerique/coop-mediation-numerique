@@ -12,6 +12,7 @@ import {
   type JetonsOAuth,
 } from '@/features/rdvsp/domain/compte/jetons-oauth'
 import { RdvAgentId } from '@/features/rdvsp/domain/identifiants/rdv-agent-id'
+import { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
 import {
   EmailExterne,
   NomExterne,
@@ -21,11 +22,14 @@ import {
   compteRdvEnBase,
   emailUtilisateurDeTest,
   ID_TEST,
+  seedAdministrateur,
   seedCompteRdv,
+  seedCompteRdvAutreMediateur,
   suivreCompteRdv,
   testUtilisateurId,
 } from '@/features/rdvsp/rdvsp.cucumber'
 import { failure, success } from '@/libraries/result'
+import { emailDeLUsurpateur } from './implementations/prisma/email-de-l-usurpateur.query'
 
 const AGENT_ID = ID_TEST.compte + 1
 const MAINTENANT = new Date('2026-08-17T14:30:00.000Z')
@@ -40,6 +44,8 @@ const jetonsEchanges: JetonsOAuth = {
 type Monde = World & {
   agentAttendu?: Agent
   echangeRefuse?: boolean
+  usurpateurId?: UtilisateurCoopId
+  compteReel?: boolean
   resultat?: Awaited<ReturnType<ReturnType<typeof connecterPour>>>
 }
 
@@ -55,6 +61,7 @@ const connecterPour = (monde: Monde) =>
     },
     compteExistant: compteRdvExistant,
     enregistrer: enregistrerCompteConnecte,
+    emailDeLUsurpateur,
   })
 
 const agentAvecEmail = (email: string): Agent => ({
@@ -77,6 +84,25 @@ Given(
     this.agentAttendu = agentAvecEmail(email)
   },
 )
+
+Given(
+  'un administrateur {string} qui usurpe le compte de test',
+  async function (this: Monde, email: string) {
+    this.usurpateurId = UtilisateurCoopId(await seedAdministrateur(email))
+  },
+)
+
+Given(
+  'un administrateur {string} qui usurpe un compte réel',
+  async function (this: Monde, email: string) {
+    this.usurpateurId = UtilisateurCoopId(await seedAdministrateur(email))
+    this.compteReel = true
+  },
+)
+
+Given('cet agent est déjà relié à un autre compte La Coop', async () => {
+  await seedCompteRdvAutreMediateur({ id: AGENT_ID })
+})
 
 Given('un code d’autorisation refusé', function (this: Monde) {
   this.echangeRefuse = true
@@ -138,6 +164,8 @@ When('je connecte mon compte RDV Service Public', async function (this: Monde) {
     emailUtilisateur: await emailUtilisateurDeTest(),
     code: CodeAutorisation('code-oauth'),
     maintenant: MAINTENANT,
+    usurpateurId: this.usurpateurId ?? null,
+    compteDeTest: !this.compteReel,
   })
 })
 
