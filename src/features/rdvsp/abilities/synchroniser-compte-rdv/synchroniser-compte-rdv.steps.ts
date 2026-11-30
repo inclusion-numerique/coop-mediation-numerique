@@ -42,7 +42,11 @@ const indisponible = ApiIndisponible(503, 'service indisponible')
 const organisationsRecues = (
   organisationIds: readonly OrganisationId[],
 ): Awaited<ReturnType<ReconcilierOrganisations>> =>
-  success({ bilan: unChangement, organisationIdsRecues: organisationIds })
+  success({
+    bilan: unChangement,
+    organisationIdsRecues: organisationIds,
+    organisationIdsRattachees: [],
+  })
 
 const rdvsReconcilies = (
   organisationIdsInaccessibles: readonly OrganisationId[],

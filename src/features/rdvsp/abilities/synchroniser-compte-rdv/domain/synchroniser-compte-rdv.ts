@@ -65,6 +65,7 @@ const rdvsDuMediateur = (
   portee: PorteeDeSynchronisation,
   mediateurId: MediateurId | null,
   maintenant: Date,
+  organisationsRattachees: readonly OrganisationId[],
 ): ReturnType<ReconcilierRdvs> =>
   mediateurId === null
     ? Promise.resolve(success(bilanRdvsVide))
@@ -74,6 +75,7 @@ const rdvsDuMediateur = (
         mediateurId,
         tailleLot: TAILLE_DES_LOTS_DE_RDVS,
         maintenant,
+        organisationsRattachees,
       })
 
 const organisationsDeLaPasse = (
@@ -87,6 +89,7 @@ const organisationsDeLaPasse = (
         success({
           bilan: bilanVide,
           organisationIdsRecues: compte.organisationIds,
+          organisationIdsRattachees: [],
         }),
       )
 
@@ -177,6 +180,7 @@ export const synchroniserCompteRdv =
             portee,
             mediateurId,
             maintenant,
+            organisations.data.organisationIdsRattachees,
           )
 
           if (!rdvs.success) return echouer(rdvs.error, traceRdvs)

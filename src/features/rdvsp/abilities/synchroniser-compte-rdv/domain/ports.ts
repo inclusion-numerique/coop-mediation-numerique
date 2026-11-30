@@ -17,6 +17,7 @@ export type ReconcilierOrganisations = (reconciliation: {
     {
       readonly bilan: BilanModele
       readonly organisationIdsRecues: readonly OrganisationId[]
+      readonly organisationIdsRattachees: readonly OrganisationId[]
     },
     EchecDeSynchronisation
   >
@@ -28,6 +29,7 @@ export type ReconcilierRdvs = (reconciliation: {
   readonly mediateurId: MediateurId
   readonly tailleLot: number
   readonly maintenant: Date
+  readonly organisationsRattachees: readonly OrganisationId[]
 }) => Promise<
   Result<
     {

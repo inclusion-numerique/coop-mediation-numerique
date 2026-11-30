@@ -20,6 +20,10 @@ describe('derive', () => {
     expect(derive(bilan({ noop: 42 }), true)).toBe(0)
   })
 
+  it('ne compte pas ce qui a été importé d’une organisation nouvellement rattachée', () => {
+    expect(derive(bilan({ created: 5, importes: 3 }), true)).toBe(2)
+  })
+
   it('ne compte pas les lignes ignorées', () => {
     expect(derive(bilan({ ignored: 7 }), true)).toBe(0)
   })
@@ -52,10 +56,31 @@ describe('cumulerBilans', () => {
   it('additionne terme à terme', () => {
     expect(
       cumulerBilans(
-        bilan({ noop: 1, created: 2, updated: 3, deleted: 4, ignored: 5 }),
-        bilan({ noop: 10, created: 20, updated: 30, deleted: 40, ignored: 50 }),
+        bilan({
+          noop: 1,
+          created: 2,
+          updated: 3,
+          deleted: 4,
+          ignored: 5,
+          importes: 6,
+        }),
+        bilan({
+          noop: 10,
+          created: 20,
+          updated: 30,
+          deleted: 40,
+          ignored: 50,
+          importes: 60,
+        }),
       ),
-    ).toEqual({ noop: 11, created: 22, updated: 33, deleted: 44, ignored: 55 })
+    ).toEqual({
+      noop: 11,
+      created: 22,
+      updated: 33,
+      deleted: 44,
+      ignored: 55,
+      importes: 66,
+    })
   })
 })
 

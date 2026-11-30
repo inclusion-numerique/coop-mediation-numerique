@@ -74,7 +74,11 @@ const journalRestreint =
 
 const ports: SynchroniserCompteRdvPorts = {
   reconcilierOrganisations: async () =>
-    success({ bilan: unChangement, organisationIdsRecues: [organisation] }),
+    success({
+      bilan: unChangement,
+      organisationIdsRecues: [organisation],
+      organisationIdsRattachees: [],
+    }),
   reconcilierRdvs: async () =>
     success({
       rdvs: unChangement,

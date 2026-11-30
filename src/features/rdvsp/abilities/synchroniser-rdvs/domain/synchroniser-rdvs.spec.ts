@@ -177,6 +177,7 @@ const passe = {
   mediateurId,
   tailleLot: 250,
   maintenant,
+  organisationsRattachees: [],
 }
 
 describe('ramassage des motifs orphelins', () => {
@@ -324,11 +325,13 @@ const synchroniserLot = (surcharge: {
   readonly connu?: EtatConnu
   readonly enBase?: readonly RdvImporte[]
   readonly tailleLot?: number
+  readonly organisationsRattachees?: readonly OrganisationId[]
 }) => {
-  const { recus, connu, enBase, tailleLot } = {
+  const { recus, connu, enBase, tailleLot, organisationsRattachees } = {
     connu: etatVide,
     enBase: [],
     tailleLot: 250,
+    organisationsRattachees: [],
     ...surcharge,
   }
 
@@ -344,6 +347,7 @@ const synchroniserLot = (surcharge: {
     mediateurId,
     tailleLot,
     maintenant,
+    organisationsRattachees,
   })
 }
 
@@ -744,6 +748,62 @@ describe('lignes écrites depuis moins de cinq minutes', () => {
     })
 
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 0 } }))
+  })
+})
+
+describe('organisation rattachée pendant la passe', () => {
+  const dansLaNouvelle = synchronise(
+    rdvFixture(1, {
+      organisationId: OrganisationId(7),
+      participations: [participationFixture(1, usagerFixture(200, {}), {})],
+    }),
+  )
+
+  it('compte comme import initial les rendez-vous de l’organisation rattachée', async () => {
+    const resultat = await synchroniserLot({
+      recus: [dansLaNouvelle],
+      organisationsRattachees: [OrganisationId(7)],
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { created: 1, importes: 1 } }),
+    )
+  })
+
+  it('compte comme import initial les usagers venus seulement de l’organisation rattachée', async () => {
+    const resultat = await synchroniserLot({
+      recus: [dansLaNouvelle],
+      organisationsRattachees: [OrganisationId(7)],
+    })
+
+    expect(resultat).toMatchObject(
+      success({ usagers: { created: 1, importes: 1 } }),
+    )
+  })
+
+  it('ne compte pas comme import initial un usager venu aussi d’une organisation déjà suivie', async () => {
+    const resultat = await synchroniserLot({
+      recus: [
+        dansLaNouvelle,
+        synchronise(
+          rdvFixture(2, {
+            organisationId: OrganisationId(9),
+            participations: [
+              participationFixture(2, usagerFixture(200, {}), {}),
+            ],
+          }),
+        ),
+      ],
+      organisationsRattachees: [OrganisationId(7)],
+    })
+
+    expect(resultat).toMatchObject(success({ usagers: { importes: 0 } }))
+  })
+
+  it('ne compte rien comme import initial sans organisation rattachée', async () => {
+    const resultat = await synchroniserLot({ recus: [dansLaNouvelle] })
+
+    expect(resultat).toMatchObject(success({ rdvs: { importes: 0 } }))
   })
 })
 

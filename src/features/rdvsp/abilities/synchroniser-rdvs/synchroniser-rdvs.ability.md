@@ -80,6 +80,19 @@ notification vient de l'apporter, et une autre passe a pu le faire juste avant.
 * Alors le rendez-vous est enregistré sans participant
 * Et l’usager effacé n’est pas recréé
 
+## Règle: L'import d'une organisation rattachée pendant la passe n'est pas une dérive
+
+Quand un compte gagne une organisation, la passe importe tous ses rendez-vous :
+ces créations ne viennent pas d'une notification perdue.
+
+### Scénario: Organisation rattachée pendant la passe
+
+* Étant donné un compte RDV à synchroniser
+* Et RDV Service Public renvoie un rendez-vous à venir
+* Quand je synchronise les rendez-vous de leur organisation, rattachée pendant la passe
+* Alors le bilan compte 1 rendez-vous créé
+* Et le bilan compte 1 rendez-vous importé
+
 ## Règle: Un échec de l'API laisse la base intacte
 
 ### Scénario: RDV Service Public injoignable

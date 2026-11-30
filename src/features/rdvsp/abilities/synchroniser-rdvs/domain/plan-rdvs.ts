@@ -4,6 +4,7 @@ import {
   remplaceLEtat,
 } from '../../../domain/date-d-etat'
 import type { MotifId } from '../../../domain/identifiants/motif-id'
+import type { OrganisationId } from '../../../domain/identifiants/organisation-id'
 import type { RdvId } from '../../../domain/identifiants/rdv-id'
 import type { UsagerId } from '../../../domain/identifiants/usager-id'
 import type { Lieu, LieuId } from '../../../domain/rdv/lieu'
@@ -102,15 +103,24 @@ export const planifierLot = ({
   dejaTraites,
   etatDu,
   maintenant,
+  organisationsRattachees,
 }: {
   recus: readonly Rdv[]
   connu: EtatConnu
   dejaTraites: DejaTraites
   etatDu: Date
   maintenant: Date
+  organisationsRattachees: ReadonlySet<OrganisationId>
 }): PlanLot => {
   const usagersSupprimes = supprimesApres(connu.suppressions.usagers, etatDu)
   const ecrits = recus.map(sansLesUsagers(usagersSupprimes))
+  const dejaSuivie = (organisationId: OrganisationId): boolean =>
+    !organisationsRattachees.has(organisationId)
+  const usagersDejaSuivis = new Set(
+    usagersDe(ecrits.filter((rdv) => dejaSuivie(rdv.organisationId))).map(
+      (usager) => usager.id,
+    ),
+  )
 
   return {
     rdvs: planifierModele({
@@ -123,6 +133,7 @@ export const planifierLot = ({
         supprimesApres(connu.suppressions.rdvs, etatDu),
         ecritsRecemment(connu.ecritsLe.rdvs, maintenant),
       ),
+      importInitial: (rdv) => !dejaSuivie(rdv.organisationId),
     }),
     motifs: planifierModele({
       recus: motifsDe(ecrits),
@@ -131,6 +142,7 @@ export const planifierLot = ({
       modifie: motifModifie,
       dejaTraites: dejaTraites.motifs,
       aIgnorer: ecritsRecemment(connu.ecritsLe.motifs, maintenant),
+      importInitial: (motif) => !dejaSuivie(motif.organisationId),
     }),
     lieux: planifierModele({
       recus: lieuxDe(ecrits),
@@ -139,6 +151,7 @@ export const planifierLot = ({
       modifie: lieuModifie,
       dejaTraites: dejaTraites.lieux,
       aIgnorer: ecritsRecemment(connu.ecritsLe.lieux, maintenant),
+      importInitial: (lieu) => !dejaSuivie(lieu.organisationId),
     }),
     usagers: planifierModele({
       recus: usagersDe(recus),
@@ -150,6 +163,7 @@ export const planifierLot = ({
         usagersSupprimes,
         ecritsRecemment(connu.ecritsLe.usagers, maintenant),
       ),
+      importInitial: (usager) => !usagersDejaSuivis.has(usager.id),
     }),
   }
 }

@@ -13,6 +13,7 @@ type BilanSynchronisation = {
   readonly updated: number
   readonly deleted: number
   readonly ignored: number
+  readonly importes: number
   readonly count: number
 }
 
@@ -20,6 +21,7 @@ type OrganisationsSynchronisees = {
   readonly plan: PlanSynchronisation
   readonly bilan: BilanSynchronisation
   readonly organisationIdsRecues: readonly OrganisationId[]
+  readonly organisationIdsRattachees: readonly OrganisationId[]
 }
 
 const bilanDuPlan = (
@@ -31,6 +33,7 @@ const bilanDuPlan = (
   updated: plan.aMettreAJour.length + plan.aRattacher.length,
   deleted: plan.aDetacher.length,
   ignored: 0,
+  importes: plan.aRattacher.length,
   count: recues,
 })
 
@@ -82,5 +85,6 @@ export const synchroniserOrganisations =
       plan,
       bilan: bilanDuPlan(plan, recues.data.length),
       organisationIdsRecues,
+      organisationIdsRattachees: plan.aRattacher,
     })
   }

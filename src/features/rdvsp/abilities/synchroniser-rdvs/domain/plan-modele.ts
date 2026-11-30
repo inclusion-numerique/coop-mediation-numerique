@@ -5,6 +5,7 @@ export type PlanModele<T> = {
   readonly aMettreAJour: readonly T[]
   readonly inchanges: readonly T[]
   readonly ignores: readonly T[]
+  readonly importes: readonly T[]
 }
 
 export const planifierModele = <T, Id>({
@@ -14,6 +15,7 @@ export const planifierModele = <T, Id>({
   modifie,
   dejaTraites,
   aIgnorer,
+  importInitial,
 }: {
   recus: readonly T[]
   connus: ReadonlyMap<Id, T>
@@ -21,6 +23,7 @@ export const planifierModele = <T, Id>({
   modifie: (connu: T, recu: T) => boolean
   dejaTraites: ReadonlySet<Id>
   aIgnorer: ReadonlySet<Id>
+  importInitial: (element: T) => boolean
 }): PlanModele<T> => {
   const tous = [
     ...recus
@@ -33,9 +36,10 @@ export const planifierModele = <T, Id>({
       .values(),
   ]
   const uniques = tous.filter((element) => !aIgnorer.has(cle(element)))
+  const aCreer = uniques.filter((element) => !connus.has(cle(element)))
 
   return {
-    aCreer: uniques.filter((element) => !connus.has(cle(element))),
+    aCreer,
     aMettreAJour: uniques.filter((element) => {
       const connu = connus.get(cle(element))
       return connu !== undefined && modifie(connu, element)
@@ -45,6 +49,7 @@ export const planifierModele = <T, Id>({
       return connu !== undefined && !modifie(connu, element)
     }),
     ignores: tous.filter((element) => aIgnorer.has(cle(element))),
+    importes: aCreer.filter(importInitial),
   }
 }
 
@@ -60,4 +65,5 @@ export const bilanDuPlan = <T>(plan: PlanModele<T>): BilanModele => ({
   updated: plan.aMettreAJour.length,
   deleted: 0,
   ignored: plan.ignores.length,
+  importes: plan.importes.length,
 })

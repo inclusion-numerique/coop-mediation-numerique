@@ -225,15 +225,30 @@ Given(
   },
 )
 
-When('je synchronise les rendez-vous', async function (this: Monde) {
-  this.resultat = await synchroniserPour(this)({
+const synchroniserAvec = async (
+  monde: Monde,
+  organisationsRattachees: readonly OrganisationId[],
+) => {
+  monde.resultat = await synchroniserPour(monde)({
     compte: await compteUtilisable(),
     portee: toutesOrganisations,
     mediateurId: MediateurId('b6f1a6a2-3c4d-4e5f-8a9b-0c1d2e3f4a5b'),
     tailleLot: TAILLE_DES_LOTS_DE_RDVS,
     maintenant: new Date(),
+    organisationsRattachees,
   })
+}
+
+When('je synchronise les rendez-vous', async function (this: Monde) {
+  await synchroniserAvec(this, [])
 })
+
+When(
+  'je synchronise les rendez-vous de leur organisation, rattachée pendant la passe',
+  async function (this: Monde) {
+    await synchroniserAvec(this, [OrganisationId(ORGANISATION_ID)])
+  },
+)
 
 const bilan = ({ resultat }: Monde) => {
   assert.ok(resultat?.success, 'La synchronisation a échoué')
@@ -319,3 +334,10 @@ Then('l’usager effacé n’est pas recréé', async () => {
     0,
   )
 })
+
+Then(
+  'le bilan compte {int} rendez-vous importé',
+  function (this: Monde, nombre: number) {
+    assert.strictEqual(bilan(this)?.rdvs.importes, nombre)
+  },
+)

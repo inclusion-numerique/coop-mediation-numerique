@@ -4,6 +4,7 @@ export type BilanModele = {
   readonly updated: number
   readonly deleted: number
   readonly ignored: number
+  readonly importes: number
 }
 
 export const bilanVide: BilanModele = {
@@ -12,6 +13,7 @@ export const bilanVide: BilanModele = {
   updated: 0,
   deleted: 0,
   ignored: 0,
+  importes: 0,
 }
 
 export const cumulerBilans = (
@@ -23,6 +25,7 @@ export const cumulerBilans = (
   updated: premier.updated + second.updated,
   deleted: premier.deleted + second.deleted,
   ignored: premier.ignored + second.ignored,
+  importes: premier.importes + second.importes,
 })
 
 export type ModeleSynchronise =
@@ -59,7 +62,10 @@ export const derive = (
   bilan: BilanModele,
   suppressionEstUnEcart: boolean,
 ): number =>
-  bilan.created + bilan.updated + (suppressionEstUnEcart ? bilan.deleted : 0)
+  bilan.created -
+  bilan.importes +
+  bilan.updated +
+  (suppressionEstUnEcart ? bilan.deleted : 0)
 
 const suppressionEstUnEcart: Readonly<Record<ModeleSynchronise, boolean>> = {
   rdvs: true,

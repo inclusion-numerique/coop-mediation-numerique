@@ -162,12 +162,14 @@ export const synchroniserRdvs =
     mediateurId,
     tailleLot,
     maintenant,
+    organisationsRattachees,
   }: {
     readonly compte: CompteRdvUtilisable
     readonly portee: PorteeDeSynchronisation
     readonly mediateurId: MediateurId
     readonly tailleLot: number
     readonly maintenant: Date
+    readonly organisationsRattachees: readonly OrganisationId[]
   }): Promise<Result<RdvsSynchronises, EchecDeSynchroniserRdvs>> => {
     const lus = await lireRdvs(listerRdvs, compte, porteeDemandee)
 
@@ -223,6 +225,7 @@ export const synchroniserRdvs =
           dejaTraites: acquis.data.traites,
           etatDu: dateDEtatDeLaPasse(maintenant),
           maintenant,
+          organisationsRattachees: new Set(organisationsRattachees),
         })
 
         const application = await appliquerPlan({
