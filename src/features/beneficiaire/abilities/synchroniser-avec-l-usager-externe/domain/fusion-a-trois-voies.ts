@@ -7,11 +7,12 @@ import type {
   UsagerModifie,
 } from './champs-partages'
 
-type Comparaison<T> = (premier: T, second: T) => boolean
+export type Comparaison<T> = (premier: T, second: T) => boolean
 
-const identiques = <T>(premier: T, second: T): boolean => premier === second
+export const identiques = <T>(premier: T, second: T): boolean =>
+  premier === second
 
-const egaux = <T>(
+export const egaux = <T>(
   premier: T | null,
   second: T | null,
   memes: Comparaison<T>,

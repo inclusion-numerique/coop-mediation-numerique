@@ -3,12 +3,17 @@ import type {
   BeneficiaireCibleId,
   MediateurProprietaireId,
 } from '@/features/rdvsp/abilities/prendre-rendez-vous/domain/beneficiaire-cible'
+import {
+  type ChampsAEnvoyer,
+  champsPartagesDeLUsager,
+} from '@/features/rdvsp/domain/champs-partages'
 import type {
   CompteRdv,
   CompteRdvUtilisable,
 } from '@/features/rdvsp/domain/compte/compte-rdv'
 import { estUtilisable } from '@/features/rdvsp/domain/compte/compte-rdv'
-import { CompteNonLie } from '@/features/rdvsp/domain/errors'
+import { CompteNonLie, type ErreurRdvApi } from '@/features/rdvsp/domain/errors'
+import type { UsagerId } from '@/features/rdvsp/domain/identifiants/usager-id'
 import type { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
 import type {
   DemandeRdv,
@@ -21,7 +26,12 @@ import {
   type EchecDePrendreRendezVous,
 } from './errors'
 import type { PrendreRendezVousPorts } from './ports'
-import type { LiaisonUsager, RendezVousDemande } from './rendez-vous-demande'
+import type {
+  LiaisonUsager,
+  MiseAJourDeLUsager,
+  RefusDeMiseAJour,
+  RendezVousDemande,
+} from './rendez-vous-demande'
 
 const verifierBeneficiaire = ({
   beneficiaire,
@@ -63,6 +73,97 @@ const usagerDeLaDemande = (
       }
     : { _tag: 'existant', id: beneficiaire.usagerId }
 
+const STATUT_DU_REFUS_DE_L_EMAIL = 422
+
+const refusDe = (erreur: ErreurRdvApi, email: boolean): RefusDeMiseAJour => {
+  if (erreur._tag === 'AccesRefuse') return 'accesRefuse'
+  return email &&
+    erreur._tag === 'ApiIndisponible' &&
+    erreur.statusCode === STATUT_DU_REFUS_DE_L_EMAIL
+    ? 'emailDejaConfirme'
+    : 'rdvIndisponible'
+}
+
+const sansEmail = ({ email: _, ...champs }: ChampsAEnvoyer): ChampsAEnvoyer =>
+  champs
+
+const envoyer = async ({
+  modifierUsager,
+  compte,
+  usagerId,
+  champs,
+  email,
+}: {
+  modifierUsager: PrendreRendezVousPorts['modifierUsager']
+  compte: CompteRdvUtilisable
+  usagerId: UsagerId
+  champs: ChampsAEnvoyer
+  email: boolean
+}): Promise<MiseAJourDeLUsager> => {
+  if (Object.keys(champs).length === 0) return { envoye: {}, refus: [] }
+
+  const envoi = await modifierUsager(compte, usagerId, champs)
+
+  return envoi.success
+    ? { envoye: champs, refus: [] }
+    : { envoye: {}, refus: [refusDe(envoi.error, email)] }
+}
+
+const reunir = (
+  premiere: MiseAJourDeLUsager,
+  seconde: MiseAJourDeLUsager,
+): MiseAJourDeLUsager => ({
+  envoye: { ...premiere.envoye, ...seconde.envoye },
+  refus: [...premiere.refus, ...seconde.refus],
+})
+
+const mettreAJourLUsager = async ({
+  ports: { usagerDeReference, champsAEnvoyer, modifierUsager },
+  compte,
+  beneficiaire,
+  usagerId,
+  maintenant,
+}: {
+  ports: PrendreRendezVousPorts
+  compte: CompteRdvUtilisable
+  beneficiaire: BeneficiaireCible
+  usagerId: UsagerId
+  maintenant: Date
+}): Promise<MiseAJourDeLUsager> => {
+  const reference = await usagerDeReference(usagerId)
+
+  if (reference === null) return { envoye: {}, refus: [] }
+
+  const champs = await champsAEnvoyer({
+    beneficiaireId: beneficiaire.id,
+    reference: champsPartagesDeLUsager(reference),
+    estUnProche: reference.responsableId !== null,
+    maintenant,
+  })
+
+  if (!champs.success) return { envoye: {}, refus: ['ficheIllisible'] }
+
+  const sansLEmail = await envoyer({
+    modifierUsager,
+    compte,
+    usagerId,
+    champs: sansEmail(champs.data),
+    email: false,
+  })
+
+  if (sansLEmail.refus.length > 0) return sansLEmail
+
+  const avecLEmail = await envoyer({
+    modifierUsager,
+    compte,
+    usagerId,
+    champs: champs.data.email === undefined ? {} : { email: champs.data.email },
+    email: true,
+  })
+
+  return reunir(sansLEmail, avecLEmail)
+}
+
 const demandePourBeneficiaire = (
   beneficiaire: BeneficiaireCible,
   urlDossierBeneficiaire: UrlRetour,
@@ -73,22 +174,26 @@ const demandePourBeneficiaire = (
 })
 
 export const prendreRendezVous =
-  ({
-    beneficiaireADemander,
-    compteDuMediateur,
-    creerDemandeRdv,
-    lierUsager,
-    urlDossierBeneficiaire,
-  }: PrendreRendezVousPorts) =>
+  (ports: PrendreRendezVousPorts) =>
   async ({
     utilisateurId,
     mediateurId,
     beneficiaireId,
+    maintenant,
   }: {
     readonly utilisateurId: UtilisateurCoopId
     readonly mediateurId: MediateurProprietaireId
     readonly beneficiaireId: BeneficiaireCibleId
+    readonly maintenant: Date
   }): Promise<Result<RendezVousDemande, EchecDePrendreRendezVous>> => {
+    const {
+      beneficiaireADemander,
+      compteDuMediateur,
+      creerDemandeRdv,
+      lierUsager,
+      urlDossierBeneficiaire,
+    } = ports
+
     const verifie = verifierBeneficiaire({
       beneficiaire: await beneficiaireADemander(beneficiaireId),
       mediateurId,
@@ -104,6 +209,17 @@ export const prendreRendezVous =
     if (!compte.success) {
       return compte
     }
+
+    const miseAJourDeLUsager =
+      verifie.data.usagerId === null
+        ? null
+        : await mettreAJourLUsager({
+            ports,
+            compte: compte.data,
+            beneficiaire: verifie.data,
+            usagerId: verifie.data.usagerId,
+            maintenant,
+          })
 
     const demande = demandePourBeneficiaire(
       verifie.data,
@@ -123,5 +239,5 @@ export const prendreRendezVous =
 
     await lierUsager(liaison)
 
-    return success({ demande, creee: creee.data, liaison })
+    return success({ demande, creee: creee.data, liaison, miseAJourDeLUsager })
   }

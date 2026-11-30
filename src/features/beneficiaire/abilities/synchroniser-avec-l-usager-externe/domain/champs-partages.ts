@@ -56,3 +56,11 @@ export type FicheMiseAJour = {
   readonly id: BeneficiaireId
   readonly donnees: DonneesDeLaFiche
 }
+
+export type ChampsAEnvoyer = {
+  readonly prenom?: Prenom
+  readonly nom?: Nom
+  readonly telephone?: Telephone
+  readonly email?: Email
+  readonly residence?: Residence
+}

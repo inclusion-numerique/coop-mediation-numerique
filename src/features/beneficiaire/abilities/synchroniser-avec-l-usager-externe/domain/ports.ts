@@ -1,3 +1,4 @@
+import type { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
 import type { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import type { EchecTechnique, Result } from '@/libraries/result'
@@ -21,3 +22,8 @@ export type MettreAJourDepuisLUsagerExternePorts = {
   readonly mettreAJourLaFiche: MettreAJourLaFiche
   readonly communeDeLAdresse: CommuneDeLAdresse
 }
+
+export type LireLaFiche = (lecture: {
+  readonly beneficiaireId: BeneficiaireId
+  readonly maintenant: Date
+}) => Promise<Result<FicheLiee | null, EchecTechnique>>

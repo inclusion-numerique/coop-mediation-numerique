@@ -45,3 +45,14 @@ export const modificationDeLUsager = ({
   recu: champsPartagesDeLUsager(recu),
   modifieLe,
 })
+
+export type ChampsAEnvoyer = {
+  readonly prenom?: string
+  readonly nom?: string
+  readonly telephone?: string
+  readonly email?: string
+  readonly adresse?: string
+  readonly commune?: string
+  readonly codePostal?: string
+  readonly codeInsee?: string
+}

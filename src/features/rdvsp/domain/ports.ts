@@ -1,6 +1,6 @@
 import type { EchecTechnique, Result } from '@/libraries/result'
 import type { Agent } from './agent'
-import type { ChampsPartages } from './champs-partages'
+import type { ChampsAEnvoyer, ChampsPartages } from './champs-partages'
 import type { CompteRdvUtilisable } from './compte/compte-rdv'
 import type { JetonsOAuth } from './compte/jetons-oauth'
 import type { ErreurRdvApi } from './errors'
@@ -71,6 +71,12 @@ export type RdvServicePublicApi = {
     compte: CompteRdvUtilisable,
     demande: DemandeRdv,
   ) => Promise<Result<DemandeRdvCreee, ErreurRdvApi>>
+
+  readonly modifierUsager: (
+    compte: CompteRdvUtilisable,
+    id: UsagerId,
+    champs: ChampsAEnvoyer,
+  ) => Promise<Result<void, ErreurRdvApi>>
 
   readonly changerStatutRdv: (
     compte: CompteRdvUtilisable,

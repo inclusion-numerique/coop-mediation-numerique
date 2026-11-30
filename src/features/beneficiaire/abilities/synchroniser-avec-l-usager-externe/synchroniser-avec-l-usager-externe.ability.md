@@ -1,4 +1,4 @@
-# Fonctionnalité: Mettre à jour les fiches liées depuis un usager externe
+# Fonctionnalité: Synchroniser les fiches liées avec leur usager externe
 
 > Quand un usager de RDV Service Public change, chaque fiche bénéficiaire qui lui
 > est liée est mise à jour champ par champ. La référence est le dernier état de

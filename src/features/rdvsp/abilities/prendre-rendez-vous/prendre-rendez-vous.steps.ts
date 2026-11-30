@@ -9,6 +9,7 @@ import { prendreRendezVous } from '@/features/rdvsp/abilities/prendre-rendez-vou
 import { beneficiaireADemander } from '@/features/rdvsp/abilities/prendre-rendez-vous/implementations/prisma/beneficiaire-a-demander.query'
 import { compteDuMediateur } from '@/features/rdvsp/abilities/prendre-rendez-vous/implementations/prisma/compte-du-mediateur.query'
 import { lierUsagerAuBeneficiaire } from '@/features/rdvsp/abilities/prendre-rendez-vous/implementations/prisma/lier-usager-au-beneficiaire.mutation'
+import type { ChampsAEnvoyer } from '@/features/rdvsp/domain/champs-partages'
 import { ApiIndisponible } from '@/features/rdvsp/domain/errors'
 import { UsagerId } from '@/features/rdvsp/domain/identifiants/usager-id'
 import {
@@ -30,6 +31,7 @@ import {
   testUtilisateurId,
 } from '@/features/rdvsp/rdvsp.cucumber'
 import { failure, success } from '@/libraries/result'
+import { usagerDeReference } from './implementations/prisma/usager-de-reference.query'
 
 const AGENT_ID = ID_TEST.compte + 5
 const USAGER_RENDU = ID_TEST.usager + 2
@@ -38,6 +40,9 @@ type Monde = World & {
   beneficiaireId?: string
   usagerRecu?: UsagerDeLaDemande
   apiRefuse?: boolean
+  champsDeLaFiche?: ChampsAEnvoyer
+  emailRefuse?: boolean
+  champsRecus?: readonly ChampsAEnvoyer[]
   resultat?: Awaited<ReturnType<ReturnType<typeof prendreRendezVous>>>
 }
 
@@ -71,6 +76,14 @@ const planifierPour = (monde: Monde) =>
       UrlRetour(
         `https://coop.test/coop/mes-beneficiaires/${id}/accompagnements`,
       ),
+    usagerDeReference,
+    champsAEnvoyer: async () => success(monde.champsDeLaFiche ?? {}),
+    modifierUsager: async (_compte, _id, champs) => {
+      monde.champsRecus = [...(monde.champsRecus ?? []), champs]
+      return monde.emailRefuse && champs.email !== undefined
+        ? failure(ApiIndisponible(422, 'email confirmé'))
+        : success(undefined)
+    },
   })
 
 Given('un bénéficiaire suivi sans usager RDV', async function (this: Monde) {
@@ -120,6 +133,27 @@ Given('aucun compte RDV pour planifier', async () => {
   await supprimerCompteRdvDuMediateur()
 })
 
+Given(
+  'une fiche dont le téléphone est passé à {string}',
+  function (this: Monde, telephone: string) {
+    this.champsDeLaFiche = { ...this.champsDeLaFiche, telephone }
+  },
+)
+
+Given(
+  'une fiche dont l’e-mail est passé à {string}',
+  function (this: Monde, email: string) {
+    this.champsDeLaFiche = { ...this.champsDeLaFiche, email }
+  },
+)
+
+Given(
+  'RDV Service Public refusera l’e-mail d’un usager déjà connecté',
+  function (this: Monde) {
+    this.emailRefuse = true
+  },
+)
+
 Given('RDV Service Public refusera la demande', function (this: Monde) {
   this.apiRefuse = true
 })
@@ -132,6 +166,7 @@ When(
       utilisateurId: testUtilisateurId,
       mediateurId: MediateurProprietaireId(testMediateurId),
       beneficiaireId: BeneficiaireCibleId(this.beneficiaireId),
+      maintenant: new Date(),
     })
   },
 )
@@ -143,6 +178,7 @@ When(
       utilisateurId: testUtilisateurId,
       mediateurId: MediateurProprietaireId(testMediateurId),
       beneficiaireId: BeneficiaireCibleId(v4()),
+      maintenant: new Date(),
     })
   },
 )
@@ -207,5 +243,25 @@ Then(
       (await beneficiaireEnBase(this.beneficiaireId))?.rdvUserId,
       null,
     )
+  },
+)
+
+Then(
+  'RDV Service Public reçoit les changements {string} puis {string}',
+  function (this: Monde, premiers: string, seconds: string) {
+    assert.deepStrictEqual(this.champsRecus, [
+      JSON.parse(premiers),
+      JSON.parse(seconds),
+    ])
+  },
+)
+
+Then(
+  'le médiateur est prévenu du refus {string}',
+  function (this: Monde, refus: string) {
+    assert.ok(this.resultat?.success, 'La demande a échoué')
+    assert.deepStrictEqual(this.resultat.data.miseAJourDeLUsager?.refus, [
+      refus,
+    ])
   },
 )
