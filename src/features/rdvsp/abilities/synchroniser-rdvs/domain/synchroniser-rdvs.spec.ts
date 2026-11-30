@@ -54,6 +54,7 @@ const usagerFixture = (id: number, surcharge: Partial<Usager>): Usager => ({
     numeroAllocataire: null,
     caisseAffiliation: null,
     nomNaissance: null,
+    commune: null,
   },
   responsableId: null,
   notifierParEmail: false,
@@ -169,6 +170,7 @@ const dependances: SynchroniserRdvsPorts = {
   supprimerMotifsOrphelins: async () => success(2),
   lireLesUsagersARapprocher: async () => success([]),
   rapprocherLesBeneficiaires: async () => success({ skipped: [] }),
+  propagerLaModificationDUsager: async () => undefined,
 }
 
 const passe = {
@@ -866,7 +868,38 @@ describe('changement d’un lieu', () => {
 })
 
 describe('changement d’un usager', () => {
-  it('ne compare que l’identité', async () => {
+  it('propage aux fiches liées la modification d’un usager, sans date de modification', async () => {
+    const resultat = await synchroniserLot({
+      recus: [
+        synchronise(
+          rdvFixture(1, {
+            participations: [
+              participationFixture(
+                100,
+                usagerFixture(200, { nom: NomExterne('Durand') }),
+                {},
+              ),
+            ],
+          }),
+        ),
+      ],
+      connu: usagerConnu(usagerFixture(200, {})),
+    })
+
+    expect(resultat).toMatchObject(
+      success({
+        modificationsDUsagers: [
+          {
+            reference: { nom: 'Dupont' },
+            recu: { nom: 'Durand' },
+            modifieLe: null,
+          },
+        ],
+      }),
+    )
+  })
+
+  it('ne compare que ce que La Coop partage avec la fiche bénéficiaire', async () => {
     const resultat = await synchroniserLot({
       recus: [
         synchronise(
@@ -891,6 +924,27 @@ describe('changement d’un usager', () => {
     ['le prénom', { prenom: PrenomExterne('Jeanne') }],
     ['le nom', { nom: NomExterne('Durand') }],
     ['l’e-mail', { email: EmailExterne('autre@example.com') }],
+    ['le téléphone', { telephone: TelephoneExterne('0611223344') }],
+    ['la date de naissance', { dateNaissance: new Date('1980-01-01') }],
+    ['le responsable', { responsableId: UsagerId(199) }],
+    [
+      'l’adresse',
+      {
+        coordonnees: {
+          ...usagerFixture(200, {}).coordonnees,
+          adresse: '3 rue des Lilas, 44000 Nantes',
+        },
+      },
+    ],
+    [
+      'la commune',
+      {
+        coordonnees: {
+          ...usagerFixture(200, {}).coordonnees,
+          commune: { codeInsee: '44109', codePostal: '44000', nom: 'Nantes' },
+        },
+      },
+    ],
   ])('détecte un changement sur %s', async (_, changement) => {
     const resultat = await synchroniserLot({
       recus: [

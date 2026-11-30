@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { RdvUserId } from '../../domain/rdv-user-id'
+import { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import { valeurInvalideEnErreur } from './demande-signalee.adapter'
 
 describe('valeur invalide reçue de RDV Service Public', () => {

@@ -34,6 +34,7 @@ const usager: Usager = {
     numeroAllocataire: null,
     caisseAffiliation: null,
     nomNaissance: null,
+    commune: null,
   },
   responsableId: null,
   notifierParEmail: false,
@@ -43,7 +44,8 @@ const usager: Usager = {
 const sansBeneficiaire: RecevoirWebhookUsagerPorts = {
   lireNotification: () => success(usager),
   beneficiairesLies: async () => [],
-  etatDeLUsager: async () => DateDEtat(null),
+  usagerConnu: async () => null,
+  propagerLaModification: async () => undefined,
   mettreAJour: async () => undefined,
   anonymiserEtSupprimer: async () => undefined,
   tracerLaSuppression: async () => undefined,
@@ -56,24 +58,28 @@ const avecBeneficiaire: RecevoirWebhookUsagerPorts = {
 
 const maintenant = new Date('2026-09-01T10:00:00.000Z')
 const etatDu = new Date('2026-09-01T09:59:00.000Z')
+const modifieLe = new Date('2026-09-01T09:58:59.000Z')
 
 const creation = {
   evenement: EvenementWebhook('created'),
   payload: {},
   maintenant,
   etatDu,
+  modifieLe,
 }
 const miseAJour = {
   evenement: EvenementWebhook('updated'),
   payload: {},
   maintenant,
   etatDu,
+  modifieLe,
 }
 const suppression = {
   evenement: EvenementWebhook('destroyed'),
   payload: {},
   maintenant,
   etatDu,
+  modifieLe,
 }
 
 describe('recevoir une notification portant sur un usager', () => {
@@ -105,14 +111,38 @@ describe('recevoir une notification portant sur un usager', () => {
   it('met à jour un usager rattaché à un bénéficiaire', async () => {
     const resultat = await recevoirWebhookUsager(avecBeneficiaire)(miseAJour)
 
-    expect(resultat).toEqual(success({ _tag: 'misAJour', usager }))
+    expect(resultat).toEqual(
+      success({ _tag: 'misAJour', usager, modification: null }),
+    )
+  })
+
+  it('propage aux fiches liées ce qui a changé depuis l’état connu de l’usager', async () => {
+    const resultat = await recevoirWebhookUsager({
+      ...avecBeneficiaire,
+      usagerConnu: async () => ({
+        usager: { ...usager, nom: NomExterne('Durand') },
+        etatLuLe: DateDEtat(null),
+      }),
+    })(miseAJour)
+
+    expect(resultat).toMatchObject(
+      success({
+        modification: {
+          reference: { nom: 'Durand' },
+          recu: { nom: 'Dupont' },
+          modifieLe,
+        },
+      }),
+    )
   })
 
   it('ignore une mise à jour plus ancienne que l’état enregistré de l’usager', async () => {
     const resultat = await recevoirWebhookUsager({
       ...avecBeneficiaire,
-      etatDeLUsager: async () =>
-        DateDEtat(new Date('2026-09-01T09:59:30.000Z')),
+      usagerConnu: async () => ({
+        usager,
+        etatLuLe: DateDEtat(new Date('2026-09-01T09:59:30.000Z')),
+      }),
     })(miseAJour)
 
     expect(resultat).toEqual(
@@ -123,11 +153,13 @@ describe('recevoir une notification portant sur un usager', () => {
   it('met à jour un usager dont l’état enregistré est plus ancien', async () => {
     const resultat = await recevoirWebhookUsager({
       ...avecBeneficiaire,
-      etatDeLUsager: async () =>
-        DateDEtat(new Date('2026-09-01T09:58:00.000Z')),
+      usagerConnu: async () => ({
+        usager,
+        etatLuLe: DateDEtat(new Date('2026-09-01T09:58:00.000Z')),
+      }),
     })(miseAJour)
 
-    expect(resultat).toEqual(success({ _tag: 'misAJour', usager }))
+    expect(resultat).toMatchObject(success({ _tag: 'misAJour', usager }))
   })
 
   it('ignore la mise à jour d’un usager que La Coop ne suit pas', async () => {

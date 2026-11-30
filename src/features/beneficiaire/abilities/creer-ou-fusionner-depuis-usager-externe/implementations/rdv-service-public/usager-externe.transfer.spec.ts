@@ -4,8 +4,8 @@ import { Email } from '@/features/beneficiaire/domain/email'
 import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
 import { NOM_MAX_LENGTH, Nom } from '@/features/beneficiaire/domain/nom'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
+import { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import { Telephone } from '@/libraries/telephone'
-import { RdvUserId } from '../../domain/rdv-user-id'
 import type { UsagerNormalise } from '../../domain/usager-externe'
 import {
   type DemandeDUsagersExternes,

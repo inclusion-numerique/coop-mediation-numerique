@@ -5,6 +5,7 @@ type NotificationATraiter = {
   readonly evenement: EvenementWebhook
   readonly donnees: unknown
   readonly etatDu: Date
+  readonly modifieLe: Date | null
 }
 
 export type AiguillageWebhook<T> = {
@@ -30,9 +31,9 @@ export const aiguillerNotificationWebhook =
 
     journaliser(`traitement d'une notification ${notification._tag}`)
 
-    const { evenement, donnees, etatDu } = notification
+    const { evenement, donnees, etatDu, modifieLe } = notification
 
     return notification._tag === 'rdv'
-      ? traiterRdv({ evenement, donnees, etatDu })
-      : traiterUsager({ evenement, donnees, etatDu })
+      ? traiterRdv({ evenement, donnees, etatDu, modifieLe })
+      : traiterUsager({ evenement, donnees, etatDu, modifieLe })
   }

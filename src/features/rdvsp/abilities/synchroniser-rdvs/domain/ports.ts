@@ -6,6 +6,7 @@ import type { UsagerId } from '../../../domain/identifiants/usager-id'
 import type { PorteeDeSynchronisation } from '../../../domain/portee-de-synchronisation'
 import type {
   LireLesUsagersARapprocher,
+  PropagerLaModificationDUsager,
   RapprocherLesBeneficiaires,
   RdvServicePublicApi,
 } from '../../../domain/ports'
@@ -47,4 +48,5 @@ export type SynchroniserRdvsPorts = {
   readonly supprimerMotifsOrphelins: SupprimerMotifsOrphelins
   readonly lireLesUsagersARapprocher: LireLesUsagersARapprocher
   readonly rapprocherLesBeneficiaires: RapprocherLesBeneficiaires
+  readonly propagerLaModificationDUsager: PropagerLaModificationDUsager
 }

@@ -5,9 +5,9 @@ import type { Email } from '@/features/beneficiaire/domain/email'
 import type { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
 import type { Nom } from '@/features/beneficiaire/domain/nom'
 import type { Prenom } from '@/features/beneficiaire/domain/prenom'
+import type { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import type { TrancheAge } from '@/features/beneficiaire/domain/tranche-age'
 import type { Telephone } from '@/libraries/telephone'
-import type { RdvUserId } from './rdv-user-id'
 
 export type MergedBeneficiaire = {
   readonly id: BeneficiaireId

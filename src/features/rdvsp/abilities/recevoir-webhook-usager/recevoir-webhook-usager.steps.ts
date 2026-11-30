@@ -4,7 +4,7 @@ import { prismaClient } from '@/configuration/prisma'
 import { recevoirWebhookUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/domain/recevoir-webhook-usager'
 import { lireNotificationUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/api/notification-usager.params'
 import { beneficiairesLiesAUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/beneficiaires-lies.query'
-import { etatDeLUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/etat-de-l-usager.query'
+import { usagerConnu } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/usager-connu.query'
 import {
   anonymiserEtSupprimerUsager,
   mettreAJourUsager,
@@ -31,10 +31,11 @@ type Monde = World & {
 const recevoir = recevoirWebhookUsager({
   lireNotification: lireNotificationUsager,
   beneficiairesLies: beneficiairesLiesAUsager,
-  etatDeLUsager,
+  usagerConnu,
   mettreAJour: mettreAJourUsager,
   anonymiserEtSupprimer: anonymiserEtSupprimerUsager,
   tracerLaSuppression: tracerUneSuppression,
+  propagerLaModification: async () => undefined,
 })
 
 const notificationUsager = (nom: string) => ({
@@ -128,6 +129,7 @@ When(
       payload: notificationUsager(nom),
       maintenant: new Date(),
       etatDu: new Date(),
+      modifieLe: new Date(),
     })
   },
 )
@@ -150,6 +152,7 @@ When(
       payload: notificationUsager(nom),
       maintenant: new Date(),
       etatDu: new Date(etatDu),
+      modifieLe: new Date(etatDu),
     })
   },
 )
@@ -162,6 +165,7 @@ When(
       payload: notificationUsager('Durand'),
       maintenant: new Date(),
       etatDu: new Date(),
+      modifieLe: new Date(),
     })
   },
 )
@@ -174,6 +178,7 @@ When(
       payload: notificationUsager('Dupont'),
       maintenant: new Date(),
       etatDu: new Date(),
+      modifieLe: new Date(),
     })
   },
 )

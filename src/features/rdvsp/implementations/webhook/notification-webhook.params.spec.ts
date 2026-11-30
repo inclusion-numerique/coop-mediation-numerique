@@ -21,6 +21,7 @@ describe('lireNotificationWebhook', () => {
       evenement: EvenementWebhook('updated'),
       donnees: { id: 1 },
       etatDu: new Date('2026-11-30T10:00:02.123Z'),
+      modifieLe: new Date('2026-11-30T10:00:01.000Z'),
     })
   })
 
@@ -34,6 +35,7 @@ describe('lireNotificationWebhook', () => {
       evenement: EvenementWebhook('updated'),
       donnees: { id: 1 },
       etatDu: new Date('2026-11-30T10:00:00.000Z'),
+      modifieLe: new Date('2026-11-30T10:00:00.000Z'),
     })
   })
 

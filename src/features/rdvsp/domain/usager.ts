@@ -6,12 +6,19 @@ import type {
   TelephoneExterne,
 } from './identite'
 
+export type CommuneUsager = {
+  readonly codeInsee: string
+  readonly codePostal: string | null
+  readonly nom: string | null
+}
+
 type CoordonneesUsager = {
   readonly adresse: string | null
   readonly complementAdresse: string | null
   readonly numeroAllocataire: string | null
   readonly caisseAffiliation: string | null
   readonly nomNaissance: string | null
+  readonly commune: CommuneUsager | null
 }
 
 export type Usager = {

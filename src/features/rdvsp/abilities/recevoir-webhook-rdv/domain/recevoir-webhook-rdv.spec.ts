@@ -104,6 +104,7 @@ const usager: Usager = {
     numeroAllocataire: null,
     caisseAffiliation: null,
     nomNaissance: null,
+    commune: null,
   },
   responsableId: null,
   notifierParEmail: false,

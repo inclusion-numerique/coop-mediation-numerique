@@ -85,7 +85,7 @@ const toLieu = (lieu: RdvRow['lieu']): Lieu | null => {
   }
 }
 
-const usagerToDomain = (row: PrismaRdvUser): Usager => ({
+export const usagerToDomain = (row: PrismaRdvUser): Usager => ({
   id: UsagerId(row.id),
   prenom: PrenomExterne(row.firstName),
   nom: NomExterne(row.lastName),
@@ -106,6 +106,14 @@ const usagerToDomain = (row: PrismaRdvUser): Usager => ({
     numeroAllocataire: row.affiliationNumber,
     caisseAffiliation: row.caisseAffiliation,
     nomNaissance: row.birthName,
+    commune:
+      row.cityCode === null
+        ? null
+        : {
+            codeInsee: row.cityCode,
+            codePostal: row.postCode,
+            nom: row.cityName,
+          },
   },
   responsableId:
     row.responsibleId === null ? null : UsagerId(row.responsibleId),

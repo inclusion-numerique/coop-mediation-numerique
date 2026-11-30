@@ -94,6 +94,14 @@ export const usagerToDomain = (payload: UsagerPayload): Usager => ({
     numeroAllocataire: payload.affiliation_number,
     caisseAffiliation: payload.caisse_affiliation,
     nomNaissance: payload.birth_name,
+    commune:
+      payload.city_code === null
+        ? null
+        : {
+            codeInsee: payload.city_code,
+            codePostal: payload.post_code,
+            nom: payload.city_name,
+          },
   },
   responsableId:
     payload.responsible_id === null ? null : UsagerId(payload.responsible_id),

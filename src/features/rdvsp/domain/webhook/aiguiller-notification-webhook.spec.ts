@@ -18,11 +18,13 @@ describe('aiguillerNotificationWebhook', () => {
         evenement: EvenementWebhook('created'),
         donnees: { modele: 'rdv' },
         etatDu,
+        modifieLe: null,
       }),
     ).toStrictEqual({
       evenement: EvenementWebhook('created'),
       donnees: { modele: 'rdv' },
       etatDu,
+      modifieLe: null,
     })
   })
 
@@ -33,11 +35,13 @@ describe('aiguillerNotificationWebhook', () => {
         evenement: EvenementWebhook('updated'),
         donnees: { modele: 'usager' },
         etatDu,
+        modifieLe: null,
       }),
     ).toStrictEqual({
       evenement: EvenementWebhook('updated'),
       donnees: { modele: 'usager' },
       etatDu,
+      modifieLe: null,
     })
   })
 

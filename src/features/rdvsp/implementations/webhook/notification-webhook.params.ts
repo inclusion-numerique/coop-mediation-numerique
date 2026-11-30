@@ -57,5 +57,7 @@ export const lireNotificationWebhook = (
         evenement: EvenementWebhook(event),
         donnees: analyse.data.data,
         etatDu,
+        modifieLe:
+          dateLisible(event_occurred_at) ?? dateLisible(timestamp) ?? null,
       }
 }

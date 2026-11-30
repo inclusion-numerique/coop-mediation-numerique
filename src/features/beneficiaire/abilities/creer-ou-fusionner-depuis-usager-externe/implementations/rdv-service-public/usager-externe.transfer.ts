@@ -6,8 +6,8 @@ import {
   PRENOM_MAX_LENGTH,
   Prenom,
 } from '@/features/beneficiaire/domain/prenom'
+import type { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import { Telephone } from '@/libraries/telephone'
-import type { RdvUserId } from '../../domain/rdv-user-id'
 import type { UsagerNormalise } from '../../domain/usager-externe'
 
 export type UsagerExterneAFusionner = {

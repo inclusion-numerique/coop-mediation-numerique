@@ -12,6 +12,11 @@ import { mettreAJourLeBeneficiaire } from '@/features/beneficiaire/abilities/cre
 import { demandeSignalee } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/rdv-service-public/demande-signalee.adapter'
 import type { DemandeDUsagersExternes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/rdv-service-public/usager-externe.transfer'
 import { signalerLesUsagersEcartes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/telemetrie/usagers-ecartes.adapter'
+import { mettreAJourDepuisLUsagerExterne } from '@/features/beneficiaire/abilities/mettre-a-jour-depuis-l-usager-externe/domain/mettre-a-jour-depuis-l-usager-externe'
+import { lireLesFichesLiees } from '@/features/beneficiaire/abilities/mettre-a-jour-depuis-l-usager-externe/implementations/prisma/fiches-liees.query'
+import { mettreAJourLaFiche } from '@/features/beneficiaire/abilities/mettre-a-jour-depuis-l-usager-externe/implementations/prisma/mettre-a-jour-la-fiche.mutation'
+import { usagerModifie } from '@/features/beneficiaire/abilities/mettre-a-jour-depuis-l-usager-externe/implementations/rdv-service-public/usager-modifie.transfer'
+import { signalerLEchecDeMiseAJour } from '@/features/beneficiaire/abilities/mettre-a-jour-depuis-l-usager-externe/implementations/telemetrie/echec-de-mise-a-jour.adapter'
 import {
   CODE_AUTORISATION_MANQUANT,
   CONNECTER_COMPTE_RDV_ERRORS,
@@ -57,6 +62,7 @@ import {
 } from '@/features/rdvsp/abilities/synchroniser-rdvs/implementations/prisma/etat-connu.query'
 import { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
 import { EmailExterne } from '@/features/rdvsp/domain/identite'
+import type { PropagerLaModificationDUsager } from '@/features/rdvsp/domain/ports'
 import { rdvServicePublicApi } from '@/features/rdvsp/implementations/api/rdv-service-public.client'
 import { configurationRdvServicePublic } from '@/features/rdvsp/implementations/api/rdv-service-public-configuration.client'
 import { rdvspOAuthHostname } from '@/features/rdvsp/implementations/oauth/rdvsp-oauth.client'
@@ -73,6 +79,21 @@ const rdvServicePublic = rdvServicePublicApi({
   onJetonsRenouveles: enregistrerLesJetons,
   jetonsCourants,
 })
+
+const mettreAJourLesFichesLiees = mettreAJourDepuisLUsagerExterne({
+  lireLesFichesLiees,
+  mettreAJourLaFiche,
+  communeDeLAdresse,
+})
+
+const propagerLaModificationDUsager: PropagerLaModificationDUsager = (
+  modification,
+  maintenant,
+) =>
+  mettreAJourLesFichesLiees({
+    usager: usagerModifie(modification, maintenant),
+    maintenant,
+  }).then(signalerLEchecDeMiseAJour(modification.rdvUserId))
 
 const fusionnerLesUsagers = creerOuFusionnerDepuisUsagerExterne({
   lireLeBeneficiaireLie,
@@ -102,6 +123,7 @@ const declencher = declencherSynchronisation({
       supprimerMotifsOrphelins,
       lireLesUsagersARapprocher,
       rapprocherLesBeneficiaires: creerOuFusionnerLesUsagers,
+      propagerLaModificationDUsager,
     }),
     listerWebhooksDeLaCoop: rdvServicePublic.listerWebhooksDeLaCoop,
     poserWebhook: rdvServicePublic.poserWebhook,

@@ -3,9 +3,9 @@ import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest'
 import { prismaClient } from '@/configuration/prisma'
 import { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
 import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
+import { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import { AdresseIndisponible } from '@/libraries/ban'
 import { creerOuFusionnerDepuisUsagerExterne } from '../../domain/creer-ou-fusionner-depuis-usager-externe'
-import { RdvUserId } from '../../domain/rdv-user-id'
 import { communeDeLAdresseAvec } from '../ban/commune-de-l-adresse.query'
 import {
   demandeNormalisee,

@@ -1,5 +1,6 @@
 import type { EchecTechnique, Result } from '@/libraries/result'
 import type { Agent } from './agent'
+import type { ChampsPartages } from './champs-partages'
 import type { CompteRdvUtilisable } from './compte/compte-rdv'
 import type { JetonsOAuth } from './compte/jetons-oauth'
 import type { ErreurRdvApi } from './errors'
@@ -144,3 +145,16 @@ export type TracerUneSuppression = (
 ) => Promise<void>
 
 export type PurgerLesTracesDeSuppression = (avant: Date) => Promise<number>
+
+export type ModificationDUsager = {
+  readonly rdvUserId: UsagerId
+  readonly estUnProche: boolean
+  readonly reference: ChampsPartages
+  readonly recu: ChampsPartages
+  readonly modifieLe: Date | null
+}
+
+export type PropagerLaModificationDUsager = (
+  modification: ModificationDUsager,
+  maintenant: Date,
+) => Promise<void>

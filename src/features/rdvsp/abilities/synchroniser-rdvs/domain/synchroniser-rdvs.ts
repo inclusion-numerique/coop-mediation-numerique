@@ -14,6 +14,7 @@ import {
   planifierLot,
   rdvsASupprimer,
 } from '@/features/rdvsp/abilities/synchroniser-rdvs/domain/plan-rdvs'
+import { modificationDeLUsager } from '@/features/rdvsp/domain/champs-partages'
 import type { CompteRdvUtilisable } from '@/features/rdvsp/domain/compte/compte-rdv'
 import {
   dateDEtatDeLaPasse,
@@ -27,7 +28,10 @@ import {
   type PorteeDeSynchronisation,
   porteeAccessible,
 } from '@/features/rdvsp/domain/portee-de-synchronisation'
-import type { RdvServicePublicApi } from '@/features/rdvsp/domain/ports'
+import type {
+  ModificationDUsager,
+  RdvServicePublicApi,
+} from '@/features/rdvsp/domain/ports'
 import {
   type Rapprochement,
   rapprocherLesUsagers,
@@ -47,6 +51,7 @@ export type RdvsSynchronises = {
   readonly organisationIdsInaccessibles: readonly OrganisationId[]
   readonly lots: readonly PlanLot[]
   readonly rapprochements: readonly Rapprochement[]
+  readonly modificationsDUsagers: readonly ModificationDUsager[]
   readonly rdvsSupprimes: readonly RdvId[]
   readonly motifsOrphelinsDans: readonly OrganisationId[]
 }
@@ -97,6 +102,7 @@ type Cumul = {
   readonly traites: DejaTraites
   readonly lots: readonly PlanLot[]
   readonly rapprochements: readonly Rapprochement[]
+  readonly modificationsDUsagers: readonly ModificationDUsager[]
 }
 
 const cumulVide: Cumul = {
@@ -107,12 +113,14 @@ const cumulVide: Cumul = {
   traites: { motifs: new Set(), lieux: new Set(), usagers: new Set() },
   lots: [],
   rapprochements: [],
+  modificationsDUsagers: [],
 }
 
 const cumuler = (
   acquis: Cumul,
   plan: PlanLot,
   rapprochement: Rapprochement,
+  modifications: readonly ModificationDUsager[],
 ): Cumul => ({
   rdvs: cumulerBilans(acquis.rdvs, bilanDuPlan(plan.rdvs)),
   usagers: cumulerBilans(acquis.usagers, bilanDuPlan(plan.usagers)),
@@ -143,6 +151,7 @@ const cumuler = (
   },
   lots: [...acquis.lots, plan],
   rapprochements: [...acquis.rapprochements, rapprochement],
+  modificationsDUsagers: [...acquis.modificationsDUsagers, ...modifications],
 })
 
 export const synchroniserRdvs =
@@ -155,6 +164,7 @@ export const synchroniserRdvs =
     supprimerMotifsOrphelins,
     lireLesUsagersARapprocher,
     rapprocherLesBeneficiaires,
+    propagerLaModificationDUsager,
   }: SynchroniserRdvsPorts) =>
   async ({
     compte,
@@ -250,7 +260,22 @@ export const synchroniserRdvs =
           maintenant,
         })
 
-        return success(cumuler(acquis.data, plan, rapprochement.data))
+        const modifications = plan.usagers.aMettreAJour.flatMap((recu) => {
+          const reference = connu.data.usagers.get(recu.id)
+          return reference === undefined
+            ? []
+            : [modificationDeLUsager({ reference, recu, modifieLe: null })]
+        })
+
+        await Promise.all(
+          modifications.map((modification) =>
+            propagerLaModificationDUsager(modification, maintenant),
+          ),
+        )
+
+        return success(
+          cumuler(acquis.data, plan, rapprochement.data, modifications),
+        )
       },
       Promise.resolve(success(cumulVide)),
     )
@@ -305,6 +330,7 @@ export const synchroniserRdvs =
       organisationIdsInaccessibles,
       lots: cumul.data.lots,
       rapprochements: cumul.data.rapprochements,
+      modificationsDUsagers: cumul.data.modificationsDUsagers,
       rdvsSupprimes,
       motifsOrphelinsDans,
     })

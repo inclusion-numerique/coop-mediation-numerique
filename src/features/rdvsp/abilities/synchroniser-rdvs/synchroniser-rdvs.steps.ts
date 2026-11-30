@@ -75,6 +75,7 @@ const usager: Usager = {
     numeroAllocataire: null,
     caisseAffiliation: null,
     nomNaissance: null,
+    commune: null,
   },
   responsableId: null,
   notifierParEmail: false,
@@ -124,6 +125,7 @@ const synchroniserPour = (monde: Monde) =>
     supprimerMotifsOrphelins,
     lireLesUsagersARapprocher: async () => success([]),
     rapprocherLesBeneficiaires: async () => success({ skipped: [] }),
+    propagerLaModificationDUsager: async () => undefined,
   })
 
 const compteUtilisable = async (): Promise<CompteRdvUtilisable> => {
