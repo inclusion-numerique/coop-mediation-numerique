@@ -117,6 +117,19 @@ describe('aligner les fiches liées sur leur usager externe', () => {
     ).toMatchObject(success({ versRdv: aucun }))
   })
 
+  it('ne compte pas un nom qui ne diffère que par la casse ou les accents', async () => {
+    expect(
+      await alignerLesFichesLiees({
+        ...ports([
+          fiche(
+            { nom: Nom('DUPONT'), telephone: Telephone('+33622222222') },
+            plusAncienneQueLaLecture,
+          ),
+        ]),
+      })({ simuler: false, taille: 2, maintenant }),
+    ).toMatchObject(success({ versLaCoop: aucun, versRdv: aucun }))
+  })
+
   it('n’écrit rien en simulation', async () => {
     expect(
       await alignerLesFichesLiees({

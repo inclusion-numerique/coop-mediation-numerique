@@ -7,6 +7,7 @@ import {
   type Comparaison,
   egaux,
   identiques,
+  memeNom,
   memeResidence,
 } from '@/features/beneficiaire/domain/fusion-a-trois-voies'
 import type { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
@@ -25,8 +26,8 @@ const champsDeLaFiche = (
   reference: ChampsPartages,
   estUnProche: boolean,
 ): ChampsAEnvoyer => {
-  const prenom = aEnvoyer(fiche.champs.prenom, reference.prenom, identiques)
-  const nom = aEnvoyer(fiche.champs.nom, reference.nom, identiques)
+  const prenom = aEnvoyer(fiche.champs.prenom, reference.prenom, memeNom)
+  const nom = aEnvoyer(fiche.champs.nom, reference.nom, memeNom)
   const telephone = estUnProche
     ? null
     : aEnvoyer(fiche.champs.telephone, reference.telephone, identiques)

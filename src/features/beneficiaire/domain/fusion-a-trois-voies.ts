@@ -1,3 +1,4 @@
+import { egauxSansAccent } from '@/libraries/texte'
 import type {
   ChampsPartages,
   DonneesDeLaFiche,
@@ -8,6 +9,9 @@ import type {
 import { effectiveTrancheAge } from './tranche-age'
 
 export type Comparaison<T> = (premier: T, second: T) => boolean
+
+export const memeNom = (premier: string, second: string): boolean =>
+  egauxSansAccent(premier, second)
 
 export const identiques = <T>(premier: T, second: T): boolean =>
   premier === second
@@ -81,8 +85,8 @@ export const donneesRetenues = ({
   readonly maintenant: Date
 }): DonneesDeLaFiche => {
   const retenu = retenir(usager, fiche)
-  const prenom = retenu(({ prenom }) => prenom, identiques)
-  const nom = retenu(({ nom }) => nom, identiques)
+  const prenom = retenu(({ prenom }) => prenom, memeNom)
+  const nom = retenu(({ nom }) => nom, memeNom)
   const telephone = usager.estUnProche
     ? null
     : retenu(({ telephone }) => telephone, identiques)

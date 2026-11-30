@@ -84,6 +84,12 @@ describe('mettre à jour les fiches liées depuis un usager externe', () => {
     ).toEqual(misAJourAvec({ telephone: nouveauTelephone }))
   })
 
+  it('ne tient pas pour changé chez RDV un nom qui ne change que de casse ou d’accents', async () => {
+    expect(
+      await mettreAJour([fiche({})], usager({ nom: Nom('DUPONT') })),
+    ).toEqual(sansMiseAJour)
+  })
+
   it('garde un champ que seule La Coop a changé', async () => {
     expect(
       await mettreAJour([fiche({ telephone: telephoneDeLaCoop })], usager({})),

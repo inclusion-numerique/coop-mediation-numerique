@@ -56,6 +56,10 @@ describe('champs à envoyer à l’usager externe', () => {
     )
   })
 
+  it('n’envoie pas un prénom qui ne diffère que par la casse ou les accents', async () => {
+    expect(await envoyer({ prenom: Prenom('JÉAN') })).toEqual(success({}))
+  })
+
   it('n’envoie pas un champ que la fiche a vidé', async () => {
     expect(await envoyer({ telephone: null })).toEqual(success({}))
   })

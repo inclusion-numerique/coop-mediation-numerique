@@ -4,9 +4,11 @@ import type {
   DonneesDeLaFiche,
 } from '@/features/beneficiaire/domain/champs-partages'
 import {
+  type Comparaison,
   donneesRetenues,
   egaux,
   identiques,
+  memeNom,
   memeResidence,
 } from '@/features/beneficiaire/domain/fusion-a-trois-voies'
 import { avecLaCommuneDeLaResidence } from '@/features/beneficiaire/domain/residence-complete'
@@ -31,6 +33,14 @@ const champsPartages: readonly ChampPartage[] = [
   'anneeNaissance',
   'residence',
 ]
+
+const comparaisonDuChamp = (champ: ChampPartage): Comparaison<unknown> =>
+  champ === 'prenom' || champ === 'nom'
+    ? (premier, second) =>
+        typeof premier === 'string' &&
+        typeof second === 'string' &&
+        memeNom(premier, second)
+    : identiques
 
 const champsEnvoyesARdv = champsPartages.filter(
   (champ) => champ !== 'anneeNaissance',
@@ -74,7 +84,8 @@ const ecartsVersRdv = (
     return champ === 'residence'
       ? fiche.champs.residence !== null &&
           !egaux(fiche.champs.residence, usager.champs.residence, memeResidence)
-      : coop !== null && !egaux<unknown>(coop, usager.champs[champ], identiques)
+      : coop !== null &&
+          !egaux<unknown>(coop, usager.champs[champ], comparaisonDuChamp(champ))
   })
 
 const alignerUneFiche = (
