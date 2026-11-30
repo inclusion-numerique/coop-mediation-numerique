@@ -51,6 +51,20 @@ lit quand un compte cesse de se synchroniser.
 * Alors la passe de synchronisation échoue
 * Et le journal de la passe porte une erreur
 
+## Règle: Le journal compte, pour chaque modèle, ce que RDV Service Public contient
+
+Ce que contient RDV Service Public à la fin de la passe : ce qui était déjà à jour,
+ce qui a été créé ou mis à jour, et ce que la passe a laissé de côté parce
+qu’une écriture plus récente l’avait précédée.
+
+### Scénario: Passe qui laisse des rendez-vous de côté
+
+* Étant donné un compte RDV à réconcilier
+* Et une réconciliation qui trouve 4 rendez-vous à jour, en met 1 à jour et en laisse 2 de côté
+* Quand je synchronise tout le compte
+* Alors le journal de la passe compte 7 rendez-vous chez RDV Service Public
+* Et le journal de la passe compte 2 rendez-vous ignorés
+
 ## Règle: La portée restreint la passe sans la vider
 
 ### Scénario: Portée vide

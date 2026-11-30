@@ -28,6 +28,7 @@ const renderDriftRow = ({
   created,
   updated,
   deleted,
+  ignored,
 }: {
   label: string
   count: number
@@ -36,6 +37,7 @@ const renderDriftRow = ({
   created: number
   updated: number
   deleted: number
+  ignored: number | null
 }) => {
   return (
     <tr>
@@ -46,6 +48,7 @@ const renderDriftRow = ({
       <td className="fr-text--right">{created}</td>
       <td className="fr-text--right">{updated}</td>
       <td className="fr-text--right">{deleted}</td>
+      <td className="fr-text--right">{ignored ?? '-'}</td>
     </tr>
   )
 }
@@ -205,6 +208,9 @@ export const AdministrationRdvspUserPage = async ({
                             <th scope="col" className="fr-text--right">
                               Supprimé
                             </th>
+                            <th scope="col" className="fr-text--right">
+                              Ignoré
+                            </th>
                           </tr>
                         </thead>
                         <tbody>
@@ -216,6 +222,7 @@ export const AdministrationRdvspUserPage = async ({
                             created: lastSync.webhooksCreated,
                             updated: lastSync.webhooksUpdated,
                             deleted: lastSync.webhooksDeleted,
+                            ignored: null,
                           })}
                           {renderDriftRow({
                             label: 'RDVs',
@@ -225,6 +232,7 @@ export const AdministrationRdvspUserPage = async ({
                             created: lastSync.rdvsCreated,
                             updated: lastSync.rdvsUpdated,
                             deleted: lastSync.rdvsDeleted,
+                            ignored: lastSync.rdvsIgnored,
                           })}
                           {renderDriftRow({
                             label: 'Organisations',
@@ -234,6 +242,7 @@ export const AdministrationRdvspUserPage = async ({
                             created: lastSync.organisationsCreated,
                             updated: lastSync.organisationsUpdated,
                             deleted: lastSync.organisationsDeleted,
+                            ignored: null,
                           })}
                           {renderDriftRow({
                             label: 'Utilisateurs',
@@ -243,6 +252,7 @@ export const AdministrationRdvspUserPage = async ({
                             created: lastSync.usersCreated,
                             updated: lastSync.usersUpdated,
                             deleted: lastSync.usersDeleted,
+                            ignored: lastSync.usersIgnored,
                           })}
                           {renderDriftRow({
                             label: 'Motifs',
@@ -252,6 +262,7 @@ export const AdministrationRdvspUserPage = async ({
                             created: lastSync.motifsCreated,
                             updated: lastSync.motifsUpdated,
                             deleted: lastSync.motifsDeleted,
+                            ignored: lastSync.motifsIgnored,
                           })}
                           {renderDriftRow({
                             label: 'Lieux',
@@ -261,6 +272,7 @@ export const AdministrationRdvspUserPage = async ({
                             created: lastSync.lieuxCreated,
                             updated: lastSync.lieuxUpdated,
                             deleted: lastSync.lieuxDeleted,
+                            ignored: lastSync.lieuxIgnored,
                           })}
                         </tbody>
                       </table>

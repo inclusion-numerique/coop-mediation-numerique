@@ -80,3 +80,6 @@ export const deriveTotale = (bilan: BilanSynchronisation): number =>
     (total, modele) => total + deriveDuModele(modele, bilan),
     0,
   )
+
+export const totalChezRdv = (bilan: BilanModele): number =>
+  bilan.noop + bilan.created + bilan.updated + bilan.ignored

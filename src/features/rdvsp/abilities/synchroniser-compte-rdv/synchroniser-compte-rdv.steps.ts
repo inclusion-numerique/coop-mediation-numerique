@@ -154,6 +154,20 @@ Given('un compte RDV à réconcilier', async () => {
   await seedCompteRdv({ id: AGENT_ID, accessToken: 'jeton-acces' })
 })
 
+Given(
+  'une réconciliation qui trouve {int} rendez-vous à jour, en met {int} à jour et en laisse {int} de côté',
+  (aJour: number, misAJour: number, ignores: number) => {
+    etat.rdvs = success({
+      rdvs: { ...bilanVide, noop: aJour, updated: misAJour, ignored: ignores },
+      usagers: bilanVide,
+      motifs: bilanVide,
+      lieux: bilanVide,
+      organisationIdsInaccessibles: [],
+      rapprochements: [],
+    })
+  },
+)
+
 Given('la réconciliation des organisations échoue', () => {
   etat.organisations = failure(indisponible)
 })
@@ -289,3 +303,23 @@ Then('le journal de la passe porte une erreur', async () => {
 Then('aucun journal de passe n’a été ouvert', async () => {
   assert.deepEqual(await journauxDuCompte(), [])
 })
+
+const compteursDesRdvs = async () =>
+  prismaClient.rdvSyncLog.findFirstOrThrow({
+    where: { rdvAccountId: AGENT_ID },
+    select: { rdvsCount: true, rdvsIgnored: true },
+  })
+
+Then(
+  'le journal de la passe compte {int} rendez-vous chez RDV Service Public',
+  async (nombre: number) => {
+    assert.strictEqual((await compteursDesRdvs()).rdvsCount, nombre)
+  },
+)
+
+Then(
+  'le journal de la passe compte {int} rendez-vous ignorés',
+  async (nombre: number) => {
+    assert.strictEqual((await compteursDesRdvs()).rdvsIgnored, nombre)
+  },
+)
