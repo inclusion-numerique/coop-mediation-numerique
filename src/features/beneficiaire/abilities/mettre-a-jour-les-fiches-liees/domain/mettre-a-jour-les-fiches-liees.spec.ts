@@ -215,6 +215,26 @@ describe('mettre à jour les fiches liées depuis un usager externe', () => {
     )
   })
 
+  it('ne tient pas pour changée chez RDV une résidence dont seule la commune apparaît', async () => {
+    const adresse = Adresse('3 rue des Lilas, 44000 Nantes')
+
+    expect(
+      await mettreAJour(
+        [
+          fiche({
+            residence: { adresse: Adresse('8 rue des Roses'), commune: null },
+          }),
+        ],
+        usager(
+          { residence: { adresse, commune: nantes } },
+          {
+            reference: { ...reference, residence: { adresse, commune: null } },
+          },
+        ),
+      ),
+    ).toEqual(sansMiseAJour)
+  })
+
   it('met à jour chaque fiche liée selon sa propre date', async () => {
     const ficheRecente = {
       ...fiche({ telephone: telephoneDeLaCoop }),

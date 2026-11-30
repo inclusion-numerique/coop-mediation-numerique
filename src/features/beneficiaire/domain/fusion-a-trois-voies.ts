@@ -49,7 +49,9 @@ export const valeurRetenue = <T>({
 
 export const memeResidence = (premiere: Residence, seconde: Residence) =>
   premiere.adresse === seconde.adresse &&
-  (premiere.commune?.codeInsee ?? null) === (seconde.commune?.codeInsee ?? null)
+  (premiere.commune === null ||
+    seconde.commune === null ||
+    premiere.commune.codeInsee === seconde.commune.codeInsee)
 
 const rdvPlusRecentQue = (usager: UsagerModifie, fiche: FicheLiee): boolean =>
   usager.modifieLe !== null &&

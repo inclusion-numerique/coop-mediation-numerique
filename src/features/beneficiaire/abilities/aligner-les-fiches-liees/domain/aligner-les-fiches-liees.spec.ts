@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type { ChampsPartages } from '@/features/beneficiaire/domain/champs-partages'
 import { Email } from '@/features/beneficiaire/domain/email'
@@ -98,6 +99,22 @@ describe('aligner les fiches liées sur leur usager externe', () => {
         versRdv: { ...aucun, telephone: 1 },
       }),
     )
+  })
+
+  it('ne compte pas vers RDV l’année de naissance, qui n’y est jamais envoyée', async () => {
+    expect(
+      await alignerLesFichesLiees({
+        ...ports([
+          fiche(
+            {
+              telephone: Telephone('+33622222222'),
+              anneeNaissance: AnneeNaissance(maintenant)(1990),
+            },
+            plusRecenteQueLaLecture,
+          ),
+        ]),
+      })({ simuler: false, taille: 2, maintenant }),
+    ).toMatchObject(success({ versRdv: aucun }))
   })
 
   it('n’écrit rien en simulation', async () => {

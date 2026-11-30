@@ -32,6 +32,10 @@ const champsPartages: readonly ChampPartage[] = [
   'residence',
 ]
 
+const champsEnvoyesARdv = champsPartages.filter(
+  (champ) => champ !== 'anneeNaissance',
+)
+
 const aucunChamp: Readonly<Record<ChampPartage, number>> = {
   prenom: 0,
   nom: 0,
@@ -63,7 +67,7 @@ const ecartsVersRdv = (
   fiche: FicheAAligner,
   usager: UsagerPourAlignement,
 ): readonly ChampPartage[] =>
-  champsPartages.filter((champ) => {
+  champsEnvoyesARdv.filter((champ) => {
     if (usager.estUnProche && (champ === 'telephone' || champ === 'email'))
       return false
     const coop = fiche.champs[champ]
