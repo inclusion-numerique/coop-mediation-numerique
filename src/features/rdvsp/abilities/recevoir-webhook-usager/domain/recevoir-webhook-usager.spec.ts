@@ -46,6 +46,7 @@ const sansBeneficiaire: RecevoirWebhookUsagerPorts = {
   etatDeLUsager: async () => DateDEtat(null),
   mettreAJour: async () => undefined,
   anonymiserEtSupprimer: async () => undefined,
+  tracerLaSuppression: async () => undefined,
 }
 
 const avecBeneficiaire: RecevoirWebhookUsagerPorts = {

@@ -121,18 +121,21 @@ const cumuler = (
       ...plan.motifs.aCreer.map((motif) => motif.id),
       ...plan.motifs.aMettreAJour.map((motif) => motif.id),
       ...plan.motifs.inchanges.map((motif) => motif.id),
+      ...plan.motifs.ignores.map((motif) => motif.id),
     ]),
     lieux: new Set([
       ...acquis.traites.lieux,
       ...plan.lieux.aCreer.map((lieu) => lieu.id),
       ...plan.lieux.aMettreAJour.map((lieu) => lieu.id),
       ...plan.lieux.inchanges.map((lieu) => lieu.id),
+      ...plan.lieux.ignores.map((lieu) => lieu.id),
     ]),
     usagers: new Set([
       ...acquis.traites.usagers,
       ...plan.usagers.aCreer.map((usager) => usager.id),
       ...plan.usagers.aMettreAJour.map((usager) => usager.id),
       ...plan.usagers.inchanges.map((usager) => usager.id),
+      ...plan.usagers.ignores.map((usager) => usager.id),
     ]),
   },
   lots: [...acquis.lots, plan],
@@ -201,6 +204,9 @@ export const synchroniserRdvs =
 
         const connu = await etatConnuDuLot({
           rdvIds: rdvsDuLot.map((rdv) => rdv.id),
+          usagerIds: rdvsDuLot.flatMap((rdv) =>
+            rdv.participations.map((participation) => participation.usagerId),
+          ),
           portee,
         })
 
@@ -212,6 +218,7 @@ export const synchroniserRdvs =
           recus: rdvsDuLot,
           connu: connu.data,
           dejaTraites: acquis.data.traites,
+          etatDu: dateDEtatDeLaPasse(maintenant),
         })
 
         const application = await appliquerPlan({

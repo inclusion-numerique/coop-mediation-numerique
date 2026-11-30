@@ -1,5 +1,6 @@
 import assert from 'node:assert'
 import { Given, Then, When, type World } from '@cucumber/cucumber'
+import { prismaClient } from '@/configuration/prisma'
 import { synchroniserRdvs } from '@/features/rdvsp/abilities/synchroniser-rdvs/domain/synchroniser-rdvs'
 import {
   appliquerPlanLot,
@@ -40,6 +41,7 @@ import {
   seedOrganisation,
   seedParticipation,
   seedRdv,
+  seedSuppression,
   suivreUsagerRdv,
 } from '@/features/rdvsp/rdvsp.cucumber'
 import { failure, success } from '@/libraries/result'
@@ -185,6 +187,24 @@ Given(
 )
 
 Given(
+  'un rendez-vous supprimé par une notification reçue pendant la passe',
+  async () => {
+    await seedSuppression({ modele: 'rdv', id: RDV_ID, supprimeLe: new Date() })
+  },
+)
+
+Given(
+  'un usager effacé par une notification reçue pendant la passe',
+  async () => {
+    await seedSuppression({
+      modele: 'usager',
+      id: USAGER_ID,
+      supprimeLe: new Date(),
+    })
+  },
+)
+
+Given(
   'RDV Service Public renvoie ce rendez-vous au statut {string}',
   function (this: Monde, statut: string) {
     this.recus = [{ rdv: rdvRecu(statut), brut: { id: RDV_ID } }]
@@ -278,3 +298,24 @@ Then(
     assert.strictEqual(this.resultat.error._tag, tag)
   },
 )
+
+Then(
+  'le bilan compte {int} rendez-vous ignoré',
+  function (this: Monde, nombre: number) {
+    assert.strictEqual(bilan(this)?.rdvs.ignored, nombre)
+  },
+)
+
+Then('le rendez-vous est enregistré sans participant', async () => {
+  assert.strictEqual(
+    await prismaClient.rdvParticipation.count({ where: { rdvId: RDV_ID } }),
+    0,
+  )
+})
+
+Then('l’usager effacé n’est pas recréé', async () => {
+  assert.strictEqual(
+    await prismaClient.rdvUser.count({ where: { id: USAGER_ID } }),
+    0,
+  )
+})

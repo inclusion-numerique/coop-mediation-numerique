@@ -12,6 +12,7 @@ type BilanSynchronisation = {
   readonly created: number
   readonly updated: number
   readonly deleted: number
+  readonly ignored: number
   readonly count: number
 }
 
@@ -29,6 +30,7 @@ const bilanDuPlan = (
   created: plan.aCreer.length,
   updated: plan.aMettreAJour.length + plan.aRattacher.length,
   deleted: plan.aDetacher.length,
+  ignored: 0,
   count: recues,
 })
 

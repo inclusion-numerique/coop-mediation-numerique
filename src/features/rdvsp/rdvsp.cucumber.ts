@@ -341,7 +341,29 @@ Before(async () => {
   })
 })
 
+export const seedSuppression = async ({
+  modele,
+  id,
+  supprimeLe,
+}: {
+  modele: 'rdv' | 'usager'
+  id: number
+  supprimeLe: Date
+}): Promise<void> => {
+  await prismaClient.rdvSuppression.create({
+    data: { modele, id, supprimeLe },
+  })
+}
+
+export const suppressionEnBase = async (modele: 'rdv' | 'usager', id: number) =>
+  await prismaClient.rdvSuppression.findUnique({
+    where: { modele_id: { modele, id } },
+  })
+
 After(async () => {
+  await prismaClient.rdvSuppression.deleteMany({
+    where: { id: { gte: ID_TEST.compte } },
+  })
   await prismaClient.beneficiaire.deleteMany({
     where: {
       OR: [

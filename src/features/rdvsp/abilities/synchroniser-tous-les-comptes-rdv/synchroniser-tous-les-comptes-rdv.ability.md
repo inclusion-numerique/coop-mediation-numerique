@@ -44,3 +44,17 @@ ou en erreur n'est pas appelé.
 * Quand je synchronise tous les comptes RDV
 * Alors l'autre compte a été synchronisé
 * Et le bilan compte l'échec de ce compte
+
+## Règle: Les traces de suppression ne sont gardées qu'une journée
+
+Une trace de suppression n'empêche une passe de recréer ce que RDV Service Public
+vient d'effacer que le temps de cette passe. Au-delà d'une journée, elle ne sert
+plus.
+
+### Scénario: Une trace de plus d'une journée est purgée
+
+* Étant donné une trace de suppression de l’usager 1 vieille de 25 heures
+* Et une trace de suppression de l’usager 2 vieille d’une heure
+* Quand je synchronise tous les comptes RDV
+* Alors la trace de l’usager 1 n’existe plus
+* Et la trace de l’usager 2 existe toujours

@@ -3,11 +3,14 @@ import { Before, Given, Then, When } from '@cucumber/cucumber'
 import { synchroniserTousLesComptesRdv } from '@/features/rdvsp/abilities/synchroniser-tous-les-comptes-rdv/domain/synchroniser-tous-les-comptes-rdv'
 import { lireLesComptesRdv } from '@/features/rdvsp/abilities/synchroniser-tous-les-comptes-rdv/implementations/prisma/comptes-rdv.query'
 import { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
+import { purgerLesTracesDeSuppression } from '@/features/rdvsp/implementations/prisma/traces-de-suppression.mutation'
 import {
   compteRdvEnBase,
   ID_TEST,
   seedCompteRdv,
   seedCompteRdvAutreMediateur,
+  seedSuppression,
+  suppressionEnBase,
   testUtilisateurId,
 } from '@/features/rdvsp/rdvsp.cucumber'
 import { failure, success } from '@/libraries/result'
@@ -20,6 +23,7 @@ const synchroniserTousLesComptesRdvAvec = (
   synchroniserTousLesComptesRdv({
     lireLesComptes: lireLesComptesRdv,
     declencher,
+    purgerLesTracesDeSuppression,
   })
 
 const COMPTE = ID_TEST.compte + 40
@@ -123,4 +127,39 @@ Then("le bilan compte l'échec de ce compte", () => {
       ({ utilisateurId }) => utilisateurId === testUtilisateurId,
     ),
   )
+})
+
+const HEURE_EN_MS = 60 * 60 * 1000
+
+Given(
+  'une trace de suppression de l’usager {int} vieille de {int} heures',
+  async (usager: number, heures: number) => {
+    await seedSuppression({
+      modele: 'usager',
+      id: ID_TEST.usager + usager,
+      supprimeLe: new Date(MAINTENANT.getTime() - heures * HEURE_EN_MS),
+    })
+  },
+)
+
+Given(
+  'une trace de suppression de l’usager {int} vieille d’une heure',
+  async (usager: number) => {
+    await seedSuppression({
+      modele: 'usager',
+      id: ID_TEST.usager + usager,
+      supprimeLe: new Date(MAINTENANT.getTime() - HEURE_EN_MS),
+    })
+  },
+)
+
+Then('la trace de l’usager {int} n’existe plus', async (usager: number) => {
+  assert.strictEqual(
+    await suppressionEnBase('usager', ID_TEST.usager + usager),
+    null,
+  )
+})
+
+Then('la trace de l’usager {int} existe toujours', async (usager: number) => {
+  assert.ok(await suppressionEnBase('usager', ID_TEST.usager + usager))
 })

@@ -150,6 +150,7 @@ const etatInconnu: EtatConnu = {
   motifs: new Map(),
   lieux: new Map(),
   usagers: new Map(),
+  suppressions: { rdvs: new Map(), usagers: new Map() },
 }
 
 const dependances: SynchroniserRdvsPorts = {
@@ -467,6 +468,7 @@ describe('plan d’un lot de rendez-vous', () => {
     const resultat = await synchroniserLot({
       recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(2, {}))],
       connu: {
+        ...etatVide,
         rdvs: new Map(),
         motifs: new Map([[MotifId(3), motifFixture(3, {})]]),
         lieux: new Map([[LieuId(11), lieuFixture(11, {})]]),
@@ -488,6 +490,7 @@ describe('plan d’un lot de rendez-vous', () => {
     const resultat = await synchroniserLot({
       recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(2, {}))],
       connu: {
+        ...etatVide,
         rdvs: new Map(),
         motifs: new Map([
           [MotifId(3), motifFixture(3, { nom: NomMotif('Ancien motif') })],
@@ -585,6 +588,69 @@ describe('rendez-vous disparus', () => {
     const resultat = await synchroniserLot({ recus: [], enBase: [importe(1)] })
 
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 1, count: 0 } }))
+  })
+})
+
+describe('suppressions notifiées pendant la passe', () => {
+  const apresLeDebut = new Date('2026-09-01T09:59:30.000Z')
+  const avantLeDebut = new Date('2026-09-01T09:58:00.000Z')
+
+  const rdvSupprimeLe = (le: Date): EtatConnu => ({
+    ...etatVide,
+    suppressions: { rdvs: new Map([[RdvId(1), le]]), usagers: new Map() },
+  })
+
+  const usagerSupprimeLe = (le: Date): EtatConnu => ({
+    ...etatVide,
+    suppressions: { rdvs: new Map(), usagers: new Map([[UsagerId(200), le]]) },
+  })
+
+  const avecUnParticipant = rdvFixture(1, {
+    participations: [participationFixture(1, usagerFixture(200, {}), {})],
+  })
+
+  it('ne recrée pas un rendez-vous supprimé après le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(rdvFixture(1, {}))],
+      connu: rdvSupprimeLe(apresLeDebut),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { created: 0, ignored: 1 } }),
+    )
+  })
+
+  it('recrée un rendez-vous supprimé avant le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(rdvFixture(1, {}))],
+      connu: rdvSupprimeLe(avantLeDebut),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { created: 1, ignored: 0 } }),
+    )
+  })
+
+  it('ne recrée pas un usager effacé après le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(avecUnParticipant)],
+      connu: usagerSupprimeLe(apresLeDebut),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ usagers: { created: 0, ignored: 1 } }),
+    )
+  })
+
+  it('retire du rendez-vous la participation d’un usager effacé après le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(avecUnParticipant)],
+      connu: usagerSupprimeLe(apresLeDebut),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ lots: [{ rdvs: { aCreer: [{ participations: [] }] } }] }),
+    )
   })
 })
 

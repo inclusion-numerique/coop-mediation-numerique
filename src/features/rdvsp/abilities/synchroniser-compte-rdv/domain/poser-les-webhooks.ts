@@ -113,6 +113,7 @@ export const poserLesWebhooks =
       created: compter(poses, ['cree']),
       updated: compter(poses, ['reconfigure']),
       deleted: 0,
+      ignored: 0,
     }
 
     if (portee._tag === 'organisations')

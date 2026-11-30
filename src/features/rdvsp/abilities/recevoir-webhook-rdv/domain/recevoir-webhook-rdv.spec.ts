@@ -150,6 +150,7 @@ const dependances: RecevoirWebhookRdvPorts = {
   organisationConnue: async () => true,
   enregistrer: async () => undefined,
   supprimer: async () => undefined,
+  tracerLaSuppression: async () => undefined,
   lireLesUsagersARapprocher: async () => success([usagerExterne]),
   rapprocherLesBeneficiaires: async () => success({ skipped: [] }),
 }

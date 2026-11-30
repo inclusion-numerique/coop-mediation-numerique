@@ -40,6 +40,7 @@ import { rdvServicePublicApi } from '@/features/rdvsp/implementations/api/rdv-se
 import { configurationRdvServicePublic } from '@/features/rdvsp/implementations/api/rdv-service-public-configuration.client'
 import { enregistrerLesJetons } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.mutation'
 import { jetonsCourants } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.query'
+import { purgerLesTracesDeSuppression } from '@/features/rdvsp/implementations/prisma/traces-de-suppression.mutation'
 import { lireLesUsagersARapprocher } from '@/features/rdvsp/implementations/prisma/usagers-a-rapprocher.query'
 import { output } from '@/libraries/console'
 import type { SyncRdvspDataJob } from './sync-rdvsp-data.job'
@@ -98,6 +99,7 @@ const declencher = declencherSynchronisation({
 const synchroniserTousLesComptes = synchroniserTousLesComptesRdv({
   lireLesComptes: lireLesComptesRdv,
   declencher,
+  purgerLesTracesDeSuppression,
 })
 
 export const executeSyncRdvspData = async (_job: SyncRdvspDataJob) => {
@@ -119,7 +121,7 @@ export const executeSyncRdvspData = async (_job: SyncRdvspDataJob) => {
   }
 
   output(
-    `Completed RDVSP sync. Synced ${bilan.synchronises.length}/${bilan.eligibles} eligible users out of ${bilan.comptes} with RDV account`,
+    `Completed RDVSP sync. Synced ${bilan.synchronises.length}/${bilan.eligibles} eligible users out of ${bilan.comptes} with RDV account, purged ${bilan.tracesPurgees} deletion traces`,
   )
 
   return {

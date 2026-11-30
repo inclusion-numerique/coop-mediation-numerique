@@ -132,3 +132,15 @@ export type RapprochementPorts = {
 export type RevoquerJetons = (
   jetons: JetonsOAuth,
 ) => Promise<Result<void, ErreurRdvApi>>
+
+export type SuppressionNotifiee = {
+  readonly modele: 'rdv' | 'usager'
+  readonly id: number
+  readonly supprimeLe: Date
+}
+
+export type TracerUneSuppression = (
+  suppression: SuppressionNotifiee,
+) => Promise<void>
+
+export type PurgerLesTracesDeSuppression = (avant: Date) => Promise<number>

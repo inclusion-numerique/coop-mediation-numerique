@@ -2,6 +2,7 @@ import type { EchecTechnique, Result } from '@/libraries/result'
 import type { CompteRdvUtilisable } from '../../../domain/compte/compte-rdv'
 import type { OrganisationId } from '../../../domain/identifiants/organisation-id'
 import type { RdvId } from '../../../domain/identifiants/rdv-id'
+import type { UsagerId } from '../../../domain/identifiants/usager-id'
 import type { PorteeDeSynchronisation } from '../../../domain/portee-de-synchronisation'
 import type {
   LireLesUsagersARapprocher,
@@ -17,6 +18,7 @@ export type RdvsDejaImportes = (lecture: {
 
 export type EtatConnuDuLot = (lecture: {
   readonly rdvIds: readonly RdvId[]
+  readonly usagerIds: readonly UsagerId[]
   readonly portee: PorteeDeSynchronisation
 }) => Promise<Result<EtatConnu, EchecTechnique>>
 

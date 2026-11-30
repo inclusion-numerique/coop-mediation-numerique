@@ -14,6 +14,7 @@ import {
 } from '@/features/rdvsp/abilities/recevoir-webhook-rdv/implementations/prisma/webhook-rdv.query'
 import { StatutPresence } from '@/features/rdvsp/domain/rdv/statut-presence'
 import { EvenementWebhook } from '@/features/rdvsp/domain/webhook/evenement-webhook'
+import { tracerUneSuppression } from '@/features/rdvsp/implementations/prisma/traces-de-suppression.mutation'
 import {
   ID_TEST,
   rdvEnBase,
@@ -22,6 +23,7 @@ import {
   seedOrganisation,
   seedRdv,
   suivreUsagerRdv,
+  suppressionEnBase,
 } from '@/features/rdvsp/rdvsp.cucumber'
 import { success } from '@/libraries/result'
 
@@ -43,6 +45,7 @@ const recevoir = recevoirWebhookRdv({
   organisationConnue,
   enregistrer: enregistrerRdvDeLaNotification,
   supprimer: supprimerRdvDeLaNotification,
+  tracerLaSuppression: tracerUneSuppression,
   lireLesUsagersARapprocher: async () => success([]),
   rapprocherLesBeneficiaires: async () => success({ skipped: [] }),
 })
@@ -310,3 +313,10 @@ Then(
     )
   },
 )
+
+Then('la suppression du rendez-vous notifié est tracée', async () => {
+  assert.ok(
+    await suppressionEnBase('rdv', RDV_ID),
+    'La suppression devrait être tracée',
+  )
+})

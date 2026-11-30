@@ -49,6 +49,7 @@
 * Alors la notification usager est traitée
 * Et le bénéficiaire rattaché est anonymisé et supprimé
 * Et l’usager notifié n’existe plus
+* Et la suppression de l’usager notifié est tracée
 * Et le compteur de bénéficiaires du médiateur a diminué de 1
 
 ### Scénario: Usager supprimé dont la commune a plusieurs codes postaux

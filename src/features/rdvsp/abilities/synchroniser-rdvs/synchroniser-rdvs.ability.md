@@ -57,6 +57,24 @@
 * Alors le rendez-vous est enregistré
 * Et le bilan compte 0 rendez-vous supprimé
 
+### Scénario: Rendez-vous supprimé par une notification pendant la passe
+
+* Étant donné un compte RDV à synchroniser
+* Et un rendez-vous supprimé par une notification reçue pendant la passe
+* Et RDV Service Public renvoie ce rendez-vous au statut "unknown"
+* Quand je synchronise les rendez-vous
+* Alors le rendez-vous n’est plus enregistré
+* Et le bilan compte 1 rendez-vous ignoré
+
+### Scénario: Usager effacé par une notification pendant la passe
+
+* Étant donné un compte RDV à synchroniser
+* Et un usager effacé par une notification reçue pendant la passe
+* Et RDV Service Public renvoie ce rendez-vous au statut "unknown"
+* Quand je synchronise les rendez-vous
+* Alors le rendez-vous est enregistré sans participant
+* Et l’usager effacé n’est pas recréé
+
 ## Règle: Un échec de l'API laisse la base intacte
 
 ### Scénario: RDV Service Public injoignable

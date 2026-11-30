@@ -2,6 +2,7 @@ import type { Result } from '@/libraries/result'
 import type { DateDEtat } from '../../../domain/date-d-etat'
 import type { PayloadInexploitable } from '../../../domain/errors'
 import type { UsagerId } from '../../../domain/identifiants/usager-id'
+import type { TracerUneSuppression } from '../../../domain/ports'
 import type { Usager } from '../../../domain/usager'
 import type { BeneficiaireLie } from './decision-webhook-usager'
 import type { AnonymisationDeLUsager } from './webhook-usager-traite'
@@ -31,4 +32,5 @@ export type RecevoirWebhookUsagerPorts = {
   readonly etatDeLUsager: EtatDeLUsager
   readonly mettreAJour: MettreAJourUsager
   readonly anonymiserEtSupprimer: AnonymiserEtSupprimerUsager
+  readonly tracerLaSuppression: TracerUneSuppression
 }

@@ -1,4 +1,4 @@
-import { type DateDEtat, remplaceLEtat } from '../../../domain/date-d-etat'
+import { DateDEtat, remplaceLEtat } from '../../../domain/date-d-etat'
 import type { MotifId } from '../../../domain/identifiants/motif-id'
 import type { RdvId } from '../../../domain/identifiants/rdv-id'
 import type { UsagerId } from '../../../domain/identifiants/usager-id'
@@ -30,6 +30,10 @@ export type EtatConnu = {
   readonly motifs: ReadonlyMap<MotifId, Motif>
   readonly lieux: ReadonlyMap<LieuId, Lieu>
   readonly usagers: ReadonlyMap<UsagerId, Usager>
+  readonly suppressions: {
+    readonly rdvs: ReadonlyMap<RdvId, Date>
+    readonly usagers: ReadonlyMap<UsagerId, Date>
+  }
 }
 
 export type DejaTraites = {
@@ -45,44 +49,77 @@ export type PlanLot = {
   readonly usagers: PlanModele<Usager>
 }
 
+const supprimesApres = <Id>(
+  suppressions: ReadonlyMap<Id, Date>,
+  etatDu: Date,
+): ReadonlySet<Id> =>
+  new Set(
+    [...suppressions]
+      .filter(
+        ([, supprimeLe]) =>
+          !remplaceLEtat({ recu: etatDu, stocke: DateDEtat(supprimeLe) }),
+      )
+      .map(([id]) => id),
+  )
+
+const sansLesUsagers =
+  (usagers: ReadonlySet<UsagerId>) =>
+  (rdv: Rdv): Rdv => ({
+    ...rdv,
+    participations: rdv.participations.filter(
+      (participation) => !usagers.has(participation.usagerId),
+    ),
+  })
+
 export const planifierLot = ({
   recus,
   connu,
   dejaTraites,
+  etatDu,
 }: {
   recus: readonly Rdv[]
   connu: EtatConnu
   dejaTraites: DejaTraites
-}): PlanLot => ({
-  rdvs: planifierModele({
-    recus,
-    connus: connu.rdvs,
-    cle: (rdv) => rdv.id,
-    modifie: rdvModifie,
-    dejaTraites: new Set(),
-  }),
-  motifs: planifierModele({
-    recus: motifsDe(recus),
-    connus: connu.motifs,
-    cle: (motif) => motif.id,
-    modifie: motifModifie,
-    dejaTraites: dejaTraites.motifs,
-  }),
-  lieux: planifierModele({
-    recus: lieuxDe(recus),
-    connus: connu.lieux,
-    cle: (lieu) => lieu.id,
-    modifie: lieuModifie,
-    dejaTraites: dejaTraites.lieux,
-  }),
-  usagers: planifierModele({
-    recus: usagersDe(recus),
-    connus: connu.usagers,
-    cle: (usager) => usager.id,
-    modifie: usagerModifie,
-    dejaTraites: dejaTraites.usagers,
-  }),
-})
+  etatDu: Date
+}): PlanLot => {
+  const usagersSupprimes = supprimesApres(connu.suppressions.usagers, etatDu)
+  const ecrits = recus.map(sansLesUsagers(usagersSupprimes))
+
+  return {
+    rdvs: planifierModele({
+      recus: ecrits,
+      connus: connu.rdvs,
+      cle: (rdv) => rdv.id,
+      modifie: rdvModifie,
+      dejaTraites: new Set(),
+      aIgnorer: supprimesApres(connu.suppressions.rdvs, etatDu),
+    }),
+    motifs: planifierModele({
+      recus: motifsDe(ecrits),
+      connus: connu.motifs,
+      cle: (motif) => motif.id,
+      modifie: motifModifie,
+      dejaTraites: dejaTraites.motifs,
+      aIgnorer: new Set(),
+    }),
+    lieux: planifierModele({
+      recus: lieuxDe(ecrits),
+      connus: connu.lieux,
+      cle: (lieu) => lieu.id,
+      modifie: lieuModifie,
+      dejaTraites: dejaTraites.lieux,
+      aIgnorer: new Set(),
+    }),
+    usagers: planifierModele({
+      recus: usagersDe(recus),
+      connus: connu.usagers,
+      cle: (usager) => usager.id,
+      modifie: usagerModifie,
+      dejaTraites: dejaTraites.usagers,
+      aIgnorer: usagersSupprimes,
+    }),
+  }
+}
 
 export type RdvImporte = {
   readonly id: RdvId

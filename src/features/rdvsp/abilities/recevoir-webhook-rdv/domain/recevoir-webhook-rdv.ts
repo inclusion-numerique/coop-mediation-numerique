@@ -30,6 +30,7 @@ export const recevoirWebhookRdv =
     organisationConnue,
     enregistrer,
     supprimer,
+    tracerLaSuppression,
     lireLesUsagersARapprocher,
     rapprocherLesBeneficiaires,
   }: RecevoirWebhookRdvPorts) =>
@@ -55,6 +56,14 @@ export const recevoirWebhookRdv =
 
     if (compte === null) {
       return success({ _tag: 'ignore', raison: 'compteInconnu' })
+    }
+
+    if (evenement === 'destroyed') {
+      await tracerLaSuppression({
+        modele: 'rdv',
+        id: rdv.id,
+        supprimeLe: etatDu,
+      })
     }
 
     const decision = decisionPourWebhookRdv({

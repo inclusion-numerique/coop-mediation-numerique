@@ -84,12 +84,14 @@
 * Quand RDV Service Public notifie la suppression du rendez-vous
 * Alors la notification est traitée
 * Et le rendez-vous notifié n’est pas enregistré
+* Et la suppression du rendez-vous notifié est tracée
 
 ### Scénario: Suppression notifiée deux fois
 
 * Étant donné un compte notifié
 * Quand RDV Service Public notifie la suppression du rendez-vous
 * Alors la notification est ignorée pour la raison "dejaSupprime"
+* Et la suppression du rendez-vous notifié est tracée
 
 ## Règle: Une organisation que La Coop ne connaît pas fait renoncer
 

@@ -10,11 +10,13 @@ import {
   mettreAJourUsager,
 } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/webhook-usager.mutation'
 import { EvenementWebhook } from '@/features/rdvsp/domain/webhook/evenement-webhook'
+import { tracerUneSuppression } from '@/features/rdvsp/implementations/prisma/traces-de-suppression.mutation'
 import {
   beneficiaireEnBase,
   ID_TEST,
   seedBeneficiaire,
   seedUsagerRdv,
+  suppressionEnBase,
   testMediateurId,
 } from '@/features/rdvsp/rdvsp.cucumber'
 
@@ -32,6 +34,7 @@ const recevoir = recevoirWebhookUsager({
   etatDeLUsager,
   mettreAJour: mettreAJourUsager,
   anonymiserEtSupprimer: anonymiserEtSupprimerUsager,
+  tracerLaSuppression: tracerUneSuppression,
 })
 
 const notificationUsager = (nom: string) => ({
@@ -243,3 +246,10 @@ Then(
     })
   },
 )
+
+Then('la suppression de l’usager notifié est tracée', async () => {
+  assert.ok(
+    await suppressionEnBase('usager', USAGER_ID),
+    'La suppression devrait être tracée',
+  )
+})

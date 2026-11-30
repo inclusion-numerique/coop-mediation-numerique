@@ -74,6 +74,7 @@ describe('synchroniser tous les comptes RDV', () => {
     const bilan = await synchroniserTousLesComptesRdv({
       lireLesComptes: comptes,
       declencher: async () => success({ derive: 0 }),
+      purgerLesTracesDeSuppression: async () => 0,
     })({ maintenant })
 
     expect(bilan).toEqual(
@@ -82,6 +83,7 @@ describe('synchroniser tous les comptes RDV', () => {
         eligibles: 2,
         synchronises: [operationnel.utilisateurId, jetonExpire.utilisateurId],
         echecs: [],
+        tracesPurgees: 0,
       }),
     )
   })
@@ -90,6 +92,7 @@ describe('synchroniser tous les comptes RDV', () => {
     const bilan = await synchroniserTousLesComptesRdv({
       lireLesComptes: comptes,
       declencher: async () => failure({ _tag: 'SynchronisationEchouee' }),
+      purgerLesTracesDeSuppression: async () => 0,
     })({ maintenant })
 
     expect(bilan).toEqual(
@@ -107,6 +110,7 @@ describe('synchroniser tous les comptes RDV', () => {
             raison: 'SynchronisationEchouee',
           },
         ],
+        tracesPurgees: 0,
       }),
     )
   })
@@ -115,10 +119,27 @@ describe('synchroniser tous les comptes RDV', () => {
     const bilan = await synchroniserTousLesComptesRdv({
       lireLesComptes: async () => [],
       declencher: async () => success({ derive: 0 }),
+      purgerLesTracesDeSuppression: async () => 0,
     })({ maintenant })
 
     expect(bilan).toEqual(
-      success({ comptes: 0, eligibles: 0, synchronises: [], echecs: [] }),
+      success({
+        comptes: 0,
+        eligibles: 0,
+        synchronises: [],
+        echecs: [],
+        tracesPurgees: 0,
+      }),
     )
+  })
+
+  it('rend compte des traces de suppression purgées', async () => {
+    const bilan = await synchroniserTousLesComptesRdv({
+      lireLesComptes: async () => [],
+      declencher: async () => success({ derive: 0 }),
+      purgerLesTracesDeSuppression: async () => 3,
+    })({ maintenant })
+
+    expect(bilan).toMatchObject(success({ tracesPurgees: 3 }))
   })
 })

@@ -32,6 +32,7 @@ import {
   mettreAJourUsager,
 } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/webhook-usager.mutation'
 import { aiguillerNotificationWebhook } from '@/features/rdvsp/domain/webhook/aiguiller-notification-webhook'
+import { tracerUneSuppression } from '@/features/rdvsp/implementations/prisma/traces-de-suppression.mutation'
 import { lireLesUsagersARapprocher } from '@/features/rdvsp/implementations/prisma/usagers-a-rapprocher.query'
 import { journaliserWebhook } from '@/features/rdvsp/implementations/webhook/journal-du-webhook.mutation'
 import { lireNotificationWebhook } from '@/features/rdvsp/implementations/webhook/notification-webhook.params'
@@ -58,6 +59,7 @@ const recevoirLeRdv = recevoirWebhookRdv({
   organisationConnue,
   enregistrer: enregistrerRdvDeLaNotification,
   supprimer: supprimerRdvDeLaNotification,
+  tracerLaSuppression: tracerUneSuppression,
   lireLesUsagersARapprocher,
   rapprocherLesBeneficiaires: creerOuFusionnerLesUsagers,
 })
@@ -68,6 +70,7 @@ const recevoirLUsager = recevoirWebhookUsager({
   etatDeLUsager,
   mettreAJour: mettreAJourUsager,
   anonymiserEtSupprimer: anonymiserEtSupprimerUsager,
+  tracerLaSuppression: tracerUneSuppression,
 })
 
 const traiter = aiguillerNotificationWebhook({

@@ -15,6 +15,7 @@ export const recevoirWebhookUsager =
     etatDeLUsager,
     mettreAJour,
     anonymiserEtSupprimer,
+    tracerLaSuppression,
   }: RecevoirWebhookUsagerPorts) =>
   async ({
     evenement,
@@ -58,6 +59,11 @@ export const recevoirWebhookUsager =
       anonymiseLe: maintenant,
     }
 
+    await tracerLaSuppression({
+      modele: 'usager',
+      id: usager.id,
+      supprimeLe: etatDu,
+    })
     await anonymiserEtSupprimer(anonymisation)
 
     return success({ _tag: 'anonymiseEtSupprime', ...anonymisation })

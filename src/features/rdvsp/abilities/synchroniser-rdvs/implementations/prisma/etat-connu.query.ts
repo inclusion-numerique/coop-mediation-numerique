@@ -2,6 +2,7 @@ import { prismaClient } from '@/configuration/prisma'
 import { attraperEnEchecTechnique } from '@/libraries/result'
 import { DateDEtat } from '../../../../domain/date-d-etat'
 import { RdvId } from '../../../../domain/identifiants/rdv-id'
+import { UsagerId } from '../../../../domain/identifiants/usager-id'
 import type { PorteeDeSynchronisation } from '../../../../domain/portee-de-synchronisation'
 import type { Lieu } from '../../../../domain/rdv/lieu'
 import type { Motif } from '../../../../domain/rdv/motif'
@@ -30,8 +31,29 @@ export const rdvsDejaImportes: RdvsDejaImportes = attraperEnEchecTechnique(
     })),
 )
 
+const suppressionsDe = (
+  traces: readonly {
+    readonly modele: 'rdv' | 'usager'
+    readonly id: number
+    readonly supprimeLe: Date
+  }[],
+  modele: 'rdv' | 'usager',
+): readonly [number, Date][] =>
+  traces
+    .filter((trace) => trace.modele === modele)
+    .map(({ id, supprimeLe }) => [id, supprimeLe])
+
 export const etatConnuDuLot: EtatConnuDuLot = attraperEnEchecTechnique(
-  async ({ rdvIds, portee }) => {
+  async ({ rdvIds, usagerIds, portee }) => {
+    const traces = await prismaClient.rdvSuppression.findMany({
+      where: {
+        OR: [
+          { modele: 'rdv', id: { in: [...rdvIds] } },
+          { modele: 'usager', id: { in: [...usagerIds] } },
+        ],
+      },
+    })
+
     const rows = await prismaClient.rdv.findMany({
       where: {
         id: { in: [...rdvIds] },
@@ -68,6 +90,17 @@ export const etatConnuDuLot: EtatConnuDuLot = attraperEnEchecTechnique(
             participation.usager,
           ]),
       ),
+      suppressions: {
+        rdvs: new Map(
+          suppressionsDe(traces, 'rdv').map(([id, le]) => [RdvId(id), le]),
+        ),
+        usagers: new Map(
+          suppressionsDe(traces, 'usager').map(([id, le]) => [
+            UsagerId(id),
+            le,
+          ]),
+        ),
+      },
     }
   },
 )

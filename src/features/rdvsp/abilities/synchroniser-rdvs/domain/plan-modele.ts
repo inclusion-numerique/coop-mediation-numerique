@@ -4,6 +4,7 @@ export type PlanModele<T> = {
   readonly aCreer: readonly T[]
   readonly aMettreAJour: readonly T[]
   readonly inchanges: readonly T[]
+  readonly ignores: readonly T[]
 }
 
 export const planifierModele = <T, Id>({
@@ -12,14 +13,16 @@ export const planifierModele = <T, Id>({
   cle,
   modifie,
   dejaTraites,
+  aIgnorer,
 }: {
   recus: readonly T[]
   connus: ReadonlyMap<Id, T>
   cle: (element: T) => Id
   modifie: (connu: T, recu: T) => boolean
   dejaTraites: ReadonlySet<Id>
+  aIgnorer: ReadonlySet<Id>
 }): PlanModele<T> => {
-  const uniques = [
+  const tous = [
     ...recus
       .reduce((accumulateur, element) => {
         const identifiant = cle(element)
@@ -29,6 +32,7 @@ export const planifierModele = <T, Id>({
       }, new Map<Id, T>())
       .values(),
   ]
+  const uniques = tous.filter((element) => !aIgnorer.has(cle(element)))
 
   return {
     aCreer: uniques.filter((element) => !connus.has(cle(element))),
@@ -40,6 +44,7 @@ export const planifierModele = <T, Id>({
       const connu = connus.get(cle(element))
       return connu !== undefined && !modifie(connu, element)
     }),
+    ignores: tous.filter((element) => aIgnorer.has(cle(element))),
   }
 }
 
@@ -54,4 +59,5 @@ export const bilanDuPlan = <T>(plan: PlanModele<T>): BilanModele => ({
   created: plan.aCreer.length,
   updated: plan.aMettreAJour.length,
   deleted: 0,
+  ignored: plan.ignores.length,
 })

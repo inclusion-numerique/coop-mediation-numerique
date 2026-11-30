@@ -15,6 +15,7 @@ export type BilanDeSynchronisation = {
   readonly eligibles: number
   readonly synchronises: readonly UtilisateurCoopId[]
   readonly echecs: readonly CompteEnEchec[]
+  readonly tracesPurgees: number
 }
 
 export const comptesEligibles = (

@@ -67,7 +67,14 @@ const planVide: PlanSynchronisation = {
   aDetacher: [],
 }
 
-const bilanVide = { noop: 0, created: 0, updated: 0, deleted: 0, count: 0 }
+const bilanVide = {
+  noop: 0,
+  created: 0,
+  updated: 0,
+  deleted: 0,
+  ignored: 0,
+  count: 0,
+}
 
 describe('synchroniser les organisations d’un compte', () => {
   it('laisse la base intacte quand l’API échoue', async () => {
