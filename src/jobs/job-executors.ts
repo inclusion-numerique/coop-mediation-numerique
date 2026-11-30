@@ -2,6 +2,7 @@ import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import { signaler } from '@/configuration/telemetry/serveur'
 import { createStopwatch } from '@/libraries/chronometre'
+import { executeAlignerLesFichesRdvsp } from './aligner-les-fiches-rdvsp/aligner-les-fiches-rdvsp.execution'
 import { executeAnonymiserLesComptesInactifs } from './anonymiser-les-comptes-inactifs/anonymiser-les-comptes-inactifs.execution'
 import { executeInactiveUsersReminders } from './inactive-users-reminders/inactive-users-reminders.execution'
 import type { Job, JobExecutor, JobName } from './jobs'
@@ -14,6 +15,7 @@ import { executeSynchroniserLesRolesBrevo } from './synchroniser-les-roles-brevo
 const jobExecutors: {
   [Name in JobName]: JobExecutor<Name>
 } = {
+  'aligner-les-fiches-rdvsp': executeAlignerLesFichesRdvsp,
   'anonymiser-les-comptes-inactifs': executeAnonymiserLesComptesInactifs,
   'inactive-users-reminders': executeInactiveUsersReminders,
   'remove-orphan-brevo-contacts': executeRemoveOrphanBrevoContacts,

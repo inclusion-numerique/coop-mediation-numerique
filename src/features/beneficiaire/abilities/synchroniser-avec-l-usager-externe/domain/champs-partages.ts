@@ -64,3 +64,21 @@ export type ChampsAEnvoyer = {
   readonly email?: Email
   readonly residence?: Residence
 }
+
+export type ChampPartage = keyof ChampsPartages
+
+export type UsagerPourAlignement = {
+  readonly rdvUserId: RdvUserId
+  readonly champs: ChampsPartages
+  readonly estUnProche: boolean
+  readonly luLe: Date
+}
+
+export type FicheAAligner = FicheLiee & { readonly rdvUserId: RdvUserId }
+
+export type ReleveDAlignement = {
+  readonly fiches: number
+  readonly fichesModifiees: number
+  readonly versLaCoop: Readonly<Record<ChampPartage, number>>
+  readonly versRdv: Readonly<Record<ChampPartage, number>>
+}

@@ -1,29 +1,10 @@
-import type { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
 import { type EchecTechnique, type Result, success } from '@/libraries/result'
-import type {
-  DonneesDeLaFiche,
-  FicheMiseAJour,
-  Residence,
-  UsagerModifie,
-} from './champs-partages'
+import type { FicheMiseAJour, UsagerModifie } from './champs-partages'
+import { colonnesDeLaResidence } from './colonnes-de-la-residence'
 import { donneesRetenues } from './fusion-a-trois-voies'
 import type { MettreAJourDepuisLUsagerExternePorts } from './ports'
 
-const colonnesDeLaResidence = (
-  adresse: string,
-  commune: CommuneResidence | null,
-): DonneesDeLaFiche => ({
-  adresse,
-  ...(commune === null
-    ? {}
-    : {
-        commune: commune.commune,
-        communeCodePostal: commune.codePostal,
-        communeCodeInsee: commune.codeInsee,
-      }),
-})
-
-const premierEchec = <T>(
+export const premierEchec = <T>(
   resultats: readonly Result<T, EchecTechnique>[],
 ): Result<readonly T[], EchecTechnique> =>
   resultats.reduce<Result<readonly T[], EchecTechnique>>((acquis, resultat) => {
@@ -55,19 +36,7 @@ export const mettreAJourDepuisLUsagerExterne =
 
     if (!fiches.success) return fiches
 
-    const residenceComplete = async (
-      residence: Residence | null,
-    ): Promise<Result<DonneesDeLaFiche, EchecTechnique>> => {
-      if (residence === null) return success({})
-      if (residence.commune !== null)
-        return success(
-          colonnesDeLaResidence(residence.adresse, residence.commune),
-        )
-      const commune = await communeDeLAdresse(residence.adresse)
-      return commune.success
-        ? success(colonnesDeLaResidence(residence.adresse, commune.data))
-        : commune
-    }
+    const residenceComplete = colonnesDeLaResidence(communeDeLAdresse)
 
     const misesAJour = premierEchec(
       await Promise.all(

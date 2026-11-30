@@ -3,15 +3,24 @@ import { After, Given, Then, When } from '@cucumber/cucumber'
 import { prismaClient } from '@/configuration/prisma'
 import { seedBeneficiaire } from '@/features/beneficiaire/beneficiaire.cucumber'
 import { success } from '@/libraries/result'
+import { alignerLesFiches } from './domain/aligner-les-fiches'
 import { mettreAJourDepuisLUsagerExterne } from './domain/mettre-a-jour-depuis-l-usager-externe'
+import { lireUnePageDeFichesLiees } from './implementations/prisma/fiches-a-aligner.query'
 import { lireLesFichesLiees } from './implementations/prisma/fiches-liees.query'
 import { mettreAJourLaFiche } from './implementations/prisma/mettre-a-jour-la-fiche.mutation'
 import type { ChampsBruts } from './implementations/rdv-service-public/champs-partages.transfer'
 import { usagerModifie } from './implementations/rdv-service-public/usager-modifie.transfer'
+import {
+  type UsagerExterneLu,
+  usagerPourAlignement,
+} from './implementations/rdv-service-public/usager-pour-alignement.transfer'
 
 const RDV_USER_ID = 990_401
 
-const contexte: { ficheId: string | undefined } = { ficheId: undefined }
+const contexte: {
+  ficheId: string | undefined
+  usagerLu: UsagerExterneLu | undefined
+} = { ficheId: undefined, usagerLu: undefined }
 
 const mettreAJour = mettreAJourDepuisLUsagerExterne({
   lireLesFichesLiees,
@@ -113,6 +122,42 @@ When(
   },
 )
 
+Given(
+  'un usager lu le {string} au téléphone {string}',
+  (luLe: string, telephone: string) => {
+    contexte.usagerLu = {
+      rdvUserId: RDV_USER_ID,
+      champs: champs({ telephone }),
+      estUnProche: false,
+      luLe: new Date(luLe),
+    }
+  },
+)
+
+const aligner = async (simuler: boolean) => {
+  const maintenant = new Date('2026-11-30T10:00:00.000Z')
+  const resultat = await alignerLesFiches({
+    lireUnePageDeFiches: lireUnePageDeFichesLiees,
+    lireLesUsagers: async () =>
+      success(
+        contexte.usagerLu === undefined
+          ? []
+          : [usagerPourAlignement(maintenant)(contexte.usagerLu)],
+      ),
+    mettreAJourLaFiche,
+    communeDeLAdresse: async () => success(null),
+  })({ simuler, taille: 500, maintenant })
+  assert.ok(resultat.success, 'L’alignement a échoué')
+}
+
+When('j’aligne les fiches liées', async () => {
+  await aligner(false)
+})
+
+When('je simule l’alignement des fiches liées', async () => {
+  await aligner(true)
+})
+
 Then('la fiche liée a le téléphone {string}', async (telephone: string) => {
   assert.strictEqual((await ficheLiee()).telephone, telephone)
 })
@@ -135,4 +180,5 @@ After(async () => {
   })
   await prismaClient.rdvUser.deleteMany({ where: { id: RDV_USER_ID } })
   contexte.ficheId = undefined
+  contexte.usagerLu = undefined
 })
