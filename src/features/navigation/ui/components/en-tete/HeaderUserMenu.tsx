@@ -3,6 +3,7 @@
 import classNames from 'classnames'
 import Link from 'next/link'
 import {
+  Fragment,
   KeyboardEvent,
   MouseEvent as ReactMouseEvent,
   type ReactNode,
@@ -259,7 +260,9 @@ export const HeaderUserMenu = ({
           </Link>
         </li>
       )}
-      {user.usurper && terminerUsurpation}
+      {user.usurper && (
+        <Fragment key="terminer-usurpation">{terminerUsurpation}</Fragment>
+      )}
       <li>
         <Link className="fr-nav__link fr-display-block" href="/deconnexion">
           <span
