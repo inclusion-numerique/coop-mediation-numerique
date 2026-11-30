@@ -1,5 +1,6 @@
 import { prismaClient } from '@/configuration/prisma'
 import { attraperEnEchecTechnique } from '@/libraries/result'
+import { DateDEtat } from '../../../../domain/date-d-etat'
 import { RdvId } from '../../../../domain/identifiants/rdv-id'
 import type { PorteeDeSynchronisation } from '../../../../domain/portee-de-synchronisation'
 import type { Lieu } from '../../../../domain/rdv/lieu'
@@ -21,9 +22,12 @@ export const rdvsDejaImportes: RdvsDejaImportes = attraperEnEchecTechnique(
           rdvAccountId: compte.agentId,
           ...filtreDeLaPortee(portee),
         },
-        select: { id: true },
+        select: { id: true, etatLuLe: true },
       })
-    ).map(({ id }) => RdvId(id)),
+    ).map(({ id, etatLuLe }) => ({
+      id: RdvId(id),
+      etatLuLe: DateDEtat(etatLuLe),
+    })),
 )
 
 export const etatConnuDuLot: EtatConnuDuLot = attraperEnEchecTechnique(

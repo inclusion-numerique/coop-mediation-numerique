@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { EchecTechnique, failure, success } from '@/libraries/result'
 import type { CompteRdvLie } from '../../../domain/compte/compte-rdv'
 import { JetonAcces } from '../../../domain/compte/jetons-oauth'
+import { DateDEtat } from '../../../domain/date-d-etat'
 import { AccesRefuse, ApiIndisponible } from '../../../domain/errors'
 import { MediateurId } from '../../../domain/identifiants/mediateur-id'
 import { MotifId } from '../../../domain/identifiants/motif-id'
@@ -32,7 +33,7 @@ import type { Rdv, RdvSynchronise } from '../../../domain/rdv/rdv'
 import { StatutPresence } from '../../../domain/rdv/statut-presence'
 import { UrlAgent } from '../../../domain/url-agent'
 import type { Usager } from '../../../domain/usager'
-import type { EtatConnu } from './plan-rdvs'
+import type { EtatConnu, RdvImporte } from './plan-rdvs'
 import type { SynchroniserRdvsPorts } from './ports'
 import { synchroniserRdvs } from './synchroniser-rdvs'
 
@@ -153,7 +154,8 @@ const etatInconnu: EtatConnu = {
 
 const dependances: SynchroniserRdvsPorts = {
   listerRdvs: async () => success([]),
-  rdvsDejaImportes: async () => success([RdvId(1)]),
+  rdvsDejaImportes: async () =>
+    success([{ id: RdvId(1), etatLuLe: DateDEtat(null) }]),
   etatConnuDuLot: async () => success(etatInconnu),
   appliquerPlan: async () => success(undefined),
   supprimerRdvs: async () => success(undefined),
@@ -313,7 +315,7 @@ const synchronise = (rdv: Rdv): RdvSynchronise => ({
 const synchroniserLot = (surcharge: {
   readonly recus: readonly RdvSynchronise[]
   readonly connu?: EtatConnu
-  readonly enBase?: readonly RdvId[]
+  readonly enBase?: readonly RdvImporte[]
   readonly tailleLot?: number
 }) => {
   const { recus, connu, enBase, tailleLot } = {
@@ -337,6 +339,11 @@ const synchroniserLot = (surcharge: {
     maintenant,
   })
 }
+
+const importe = (id: number, ecritLe: Date | null = null): RdvImporte => ({
+  id: RdvId(id),
+  etatLuLe: DateDEtat(ecritLe),
+})
 
 const rdvConnu = (rdv: Rdv): EtatConnu => ({
   ...etatVide,
@@ -541,7 +548,7 @@ describe('rendez-vous disparus', () => {
   it('supprime ce que La Coop détient et que l’API ne renvoie plus', async () => {
     const resultat = await synchroniserLot({
       recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(3, {}))],
-      enBase: [RdvId(1), RdvId(2), RdvId(3)],
+      enBase: [importe(1), importe(2), importe(3)],
     })
 
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 1, count: 2 } }))
@@ -550,14 +557,32 @@ describe('rendez-vous disparus', () => {
   it('ne supprime rien quand tout est confirmé', async () => {
     const resultat = await synchroniserLot({
       recus: [synchronise(rdvFixture(1, {}))],
-      enBase: [RdvId(1)],
+      enBase: [importe(1)],
     })
 
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 0 } }))
   })
 
+  it('ne supprime pas un rendez-vous écrit après le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [],
+      enBase: [importe(1, new Date('2026-09-01T09:59:30.000Z'))],
+    })
+
+    expect(resultat).toMatchObject(success({ rdvs: { deleted: 0 } }))
+  })
+
+  it('supprime un rendez-vous écrit avant le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [],
+      enBase: [importe(1, new Date('2026-09-01T09:58:59.999Z'))],
+    })
+
+    expect(resultat).toMatchObject(success({ rdvs: { deleted: 1 } }))
+  })
+
   it('supprime tout si l’API ne renvoie plus rien', async () => {
-    const resultat = await synchroniserLot({ recus: [], enBase: [RdvId(1)] })
+    const resultat = await synchroniserLot({ recus: [], enBase: [importe(1)] })
 
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 1, count: 0 } }))
   })

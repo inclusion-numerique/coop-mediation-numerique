@@ -245,12 +245,15 @@ export const synchroniserRdvs =
       return cumul
     }
 
+    const etatDu = dateDEtatDeLaPasse(maintenant)
+
     const rdvsSupprimes = rdvsASupprimer({
       enBase: dejaImportes.data,
       recus: rdvsRecus,
+      etatDu,
     })
 
-    const suppression = await supprimerRdvs(rdvsSupprimes)
+    const suppression = await supprimerRdvs({ rdvIds: rdvsSupprimes, etatDu })
 
     if (!suppression.success) {
       return suppression

@@ -8,12 +8,12 @@ import type {
   RapprocherLesBeneficiaires,
   RdvServicePublicApi,
 } from '../../../domain/ports'
-import type { EtatConnu, PlanLot } from './plan-rdvs'
+import type { EtatConnu, PlanLot, RdvImporte } from './plan-rdvs'
 
 export type RdvsDejaImportes = (lecture: {
   readonly compte: CompteRdvUtilisable
   readonly portee: PorteeDeSynchronisation
-}) => Promise<Result<readonly RdvId[], EchecTechnique>>
+}) => Promise<Result<readonly RdvImporte[], EchecTechnique>>
 
 export type EtatConnuDuLot = (lecture: {
   readonly rdvIds: readonly RdvId[]
@@ -31,9 +31,10 @@ export type SupprimerMotifsOrphelins = (
   organisationIds: readonly OrganisationId[],
 ) => Promise<Result<number, EchecTechnique>>
 
-export type SupprimerRdvs = (
-  rdvIds: readonly RdvId[],
-) => Promise<Result<void, EchecTechnique>>
+export type SupprimerRdvs = (suppression: {
+  readonly rdvIds: readonly RdvId[]
+  readonly etatDu: Date
+}) => Promise<Result<void, EchecTechnique>>
 
 export type SynchroniserRdvsPorts = {
   readonly listerRdvs: RdvServicePublicApi['listerRdvs']

@@ -119,8 +119,10 @@ export const appliquerPlanLot: AppliquerPlanLot = attraperEnEchecTechnique(
 )
 
 export const supprimerRdvs: SupprimerRdvs = attraperEnEchecTechnique(
-  async (rdvIds) => {
-    await prismaClient.rdv.deleteMany({ where: { id: { in: [...rdvIds] } } })
+  async ({ rdvIds, etatDu }) => {
+    await prismaClient.rdv.deleteMany({
+      where: { id: { in: [...rdvIds] }, ...etatPlusAncienQue(etatDu) },
+    })
   },
 )
 

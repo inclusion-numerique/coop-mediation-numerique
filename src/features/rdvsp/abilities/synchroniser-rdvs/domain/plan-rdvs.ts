@@ -1,3 +1,4 @@
+import { type DateDEtat, remplaceLEtat } from '../../../domain/date-d-etat'
 import type { MotifId } from '../../../domain/identifiants/motif-id'
 import type { RdvId } from '../../../domain/identifiants/rdv-id'
 import type { UsagerId } from '../../../domain/identifiants/usager-id'
@@ -83,14 +84,26 @@ export const planifierLot = ({
   }),
 })
 
+export type RdvImporte = {
+  readonly id: RdvId
+  readonly etatLuLe: DateDEtat
+}
+
 export const rdvsASupprimer = ({
   enBase,
   recus,
+  etatDu,
 }: {
-  enBase: readonly RdvId[]
+  enBase: readonly RdvImporte[]
   recus: readonly Rdv[]
+  etatDu: Date
 }): readonly RdvId[] => {
   const idsRecus = new Set(recus.map((rdv) => rdv.id))
 
-  return enBase.filter((id) => !idsRecus.has(id))
+  return enBase
+    .filter(
+      ({ id, etatLuLe }) =>
+        !idsRecus.has(id) && remplaceLEtat({ recu: etatDu, stocke: etatLuLe }),
+    )
+    .map(({ id }) => id)
 }
