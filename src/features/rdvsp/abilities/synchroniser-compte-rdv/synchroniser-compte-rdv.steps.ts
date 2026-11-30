@@ -1,6 +1,7 @@
 import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
 import { prismaClient } from '@/configuration/prisma'
+import { aDejaReussiUnePasse } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/passes-reussies.query'
 import { EchecTechnique, failure, success } from '@/libraries/result'
 import { bilanVide } from '../../domain/compte/bilan-synchronisation'
 import { estUtilisable } from '../../domain/compte/compte-rdv'
@@ -96,6 +97,7 @@ const synchroniser = synchroniserCompteRdv({
   cloturerJournal,
   echouerJournal,
   noterLaSynchronisationReussie: async () => success(undefined),
+  aDejaReussiUnePasse,
 })
 
 const compteUtilisable = async () => {
@@ -131,7 +133,7 @@ const organisations = (ids: string): readonly OrganisationId[] =>
 
 const journauxDuCompte = async () =>
   prismaClient.rdvSyncLog.findMany({
-    where: { rdvAccountId: AGENT_ID },
+    where: { rdvAccountId: AGENT_ID, started: { gte: MAINTENANT } },
     select: {
       started: true,
       ended: true,
@@ -167,6 +169,25 @@ Given(
     })
   },
 )
+
+const LA_VEILLE = new Date(MAINTENANT.getTime() - 24 * 60 * 60 * 1000)
+
+Given('une passe déjà réussie pour ce compte', async () => {
+  await prismaClient.rdvSyncLog.create({
+    data: { rdvAccountId: AGENT_ID, started: LA_VEILLE, ended: LA_VEILLE },
+  })
+})
+
+Given('une passe en échec pour ce compte', async () => {
+  await prismaClient.rdvSyncLog.create({
+    data: {
+      rdvAccountId: AGENT_ID,
+      started: LA_VEILLE,
+      ended: LA_VEILLE,
+      error: 'service indisponible',
+    },
+  })
+})
 
 Given('la réconciliation des organisations échoue', () => {
   etat.organisations = failure(indisponible)
@@ -306,7 +327,7 @@ Then('aucun journal de passe n’a été ouvert', async () => {
 
 const compteursDesRdvs = async () =>
   prismaClient.rdvSyncLog.findFirstOrThrow({
-    where: { rdvAccountId: AGENT_ID },
+    where: { rdvAccountId: AGENT_ID, started: { gte: MAINTENANT } },
     select: { rdvsCount: true, rdvsIgnored: true },
   })
 
@@ -323,3 +344,7 @@ Then(
     assert.strictEqual((await compteursDesRdvs()).rdvsIgnored, nombre)
   },
 )
+
+Then('la passe rend {int} changements', (nombre: number) => {
+  assert.strictEqual(passeSynchronisee().changements, nombre)
+})

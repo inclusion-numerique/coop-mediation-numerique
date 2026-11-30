@@ -77,6 +77,10 @@ export type NoterLaSynchronisationReussie = (reussite: {
   readonly synchroniseeLe: Date
 }) => Promise<Result<void, EchecTechnique>>
 
+export type ADejaReussiUnePasse = (
+  agentId: RdvAgentId,
+) => Promise<Result<boolean, EchecTechnique>>
+
 export type PoserUnWebhookPorts = {
   readonly listerWebhooksDeLaCoop: RdvServicePublicApi['listerWebhooksDeLaCoop']
   readonly poserWebhook: RdvServicePublicApi['poserWebhook']
@@ -97,4 +101,5 @@ export type SynchroniserCompteRdvPorts = PoserLesWebhooksPorts & {
   readonly cloturerJournal: CloturerJournal
   readonly echouerJournal: EchouerJournal
   readonly noterLaSynchronisationReussie: NoterLaSynchronisationReussie
+  readonly aDejaReussiUnePasse: ADejaReussiUnePasse
 }

@@ -37,7 +37,7 @@ const AfficherLesRdvs = ({
     inject(RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY)().then((resultat) => {
       setSynchronisationEnCours(false)
 
-      if (resultat.success && resultat.data.derive > 0) {
+      if (resultat.success && resultat.data.changements > 0) {
         router.refresh()
       }
     })

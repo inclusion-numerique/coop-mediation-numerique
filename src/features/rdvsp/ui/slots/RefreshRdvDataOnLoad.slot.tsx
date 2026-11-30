@@ -22,7 +22,7 @@ const RefreshRdvDataOnLoad = ({
     rattrapageLance.current = true
 
     inject(RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY)().then((resultat) => {
-      if (resultat.success && resultat.data.derive > 0) {
+      if (resultat.success && resultat.data.changements > 0) {
         router.refresh()
       }
     })

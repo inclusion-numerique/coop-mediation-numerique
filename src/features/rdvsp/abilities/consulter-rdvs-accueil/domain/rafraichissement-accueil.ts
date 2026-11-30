@@ -4,6 +4,6 @@ export type RafraichissementAccueil =
   | { readonly _tag: 'inchange' }
   | {
       readonly _tag: 'rafraichi'
-      readonly derive: number
+      readonly changements: number
       readonly widget: WidgetRdvAccueil
     }

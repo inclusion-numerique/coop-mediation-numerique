@@ -73,7 +73,7 @@ describe('synchroniser tous les comptes RDV', () => {
   it('ne synchronise que les comptes opérationnels ou au jeton renouvelable', async () => {
     const bilan = await synchroniserTousLesComptesRdv({
       lireLesComptes: comptes,
-      declencher: async () => success({ derive: 0 }),
+      declencher: async () => success({ changements: 0 }),
       purgerLesTracesDeSuppression: async () => 0,
     })({ maintenant })
 
@@ -118,7 +118,7 @@ describe('synchroniser tous les comptes RDV', () => {
   it('rend un bilan vide quand aucun compte n’existe', async () => {
     const bilan = await synchroniserTousLesComptesRdv({
       lireLesComptes: async () => [],
-      declencher: async () => success({ derive: 0 }),
+      declencher: async () => success({ changements: 0 }),
       purgerLesTracesDeSuppression: async () => 0,
     })({ maintenant })
 
@@ -136,7 +136,7 @@ describe('synchroniser tous les comptes RDV', () => {
   it('rend compte des traces de suppression purgées', async () => {
     const bilan = await synchroniserTousLesComptesRdv({
       lireLesComptes: async () => [],
-      declencher: async () => success({ derive: 0 }),
+      declencher: async () => success({ changements: 0 }),
       purgerLesTracesDeSuppression: async () => 3,
     })({ maintenant })
 

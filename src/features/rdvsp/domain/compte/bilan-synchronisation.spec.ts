@@ -3,6 +3,7 @@ import {
   type BilanModele,
   bilanSynchronisationVide,
   bilanVide,
+  changementsTotaux,
   cumulerBilans,
   derive,
   deriveTotale,
@@ -65,5 +66,18 @@ describe('totalChezRdv', () => {
         bilan({ noop: 1, created: 2, updated: 3, ignored: 4, deleted: 50 }),
       ),
     ).toBe(10)
+  })
+})
+
+describe('changementsTotaux', () => {
+  it('cumule créations, mises à jour et suppressions de tous les modèles, motifs compris', () => {
+    expect(
+      changementsTotaux({
+        ...bilanSynchronisationVide,
+        rdvs: bilan({ created: 2, noop: 9, ignored: 9 }),
+        organisations: bilan({ updated: 1 }),
+        motifs: bilan({ deleted: 3 }),
+      }),
+    ).toBe(6)
   })
 })

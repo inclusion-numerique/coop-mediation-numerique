@@ -31,7 +31,7 @@ export type Demandeur = {
 }
 
 export type SynchronisationDeclenchee = {
-  readonly derive: number
+  readonly changements: number
   readonly synchroniseeLe: Date | null
 }
 
@@ -108,7 +108,7 @@ export const declencherSynchronisation =
     const { compte, mediateurId } = cible
 
     if (!estUtilisable(compte)) {
-      return success({ derive: 0, synchroniseeLe: null })
+      return success({ changements: 0, synchroniseeLe: null })
     }
 
     const portee = porteePour(
@@ -118,7 +118,7 @@ export const declencherSynchronisation =
     )
 
     if (portee._tag === 'sansObjet') {
-      return success({ derive: 0, synchroniseeLe: null })
+      return success({ changements: 0, synchroniseeLe: null })
     }
 
     const synchronisation = await synchroniser({
@@ -130,7 +130,7 @@ export const declencherSynchronisation =
 
     if (synchronisation.success) {
       return success({
-        derive: synchronisation.data.derive,
+        changements: synchronisation.data.changements,
         synchroniseeLe: maintenant,
       })
     }

@@ -95,6 +95,7 @@ const ports: SynchroniserCompteRdvPorts = {
   cloturerJournal: async () => success(undefined),
   echouerJournal: async () => success(undefined),
   noterLaSynchronisationReussie: async () => success(undefined),
+  aDejaReussiUnePasse: async () => success(true),
 }
 
 const passeComplete = {
@@ -125,6 +126,7 @@ const synchronise = ({
     _tag: 'synchronise',
     bilan,
     derive,
+    changements: derive,
     organisationsSansWebhook,
     synchroniseeLe: maintenant,
     organisationIdsDetachees,
@@ -171,6 +173,33 @@ describe('synchroniser un compte RDV', () => {
     )
   })
 
+  it('ne compte aucune dérive à la première passe réussie d’un compte', async () => {
+    expect(
+      await synchroniserCompteRdv({
+        ...ports,
+        aDejaReussiUnePasse: async () => success(false),
+      })(passeComplete),
+    ).toMatchObject(success({ derive: 0 }))
+  })
+
+  it('rend les changements appliqués par la première passe, pour rafraîchir les écrans', async () => {
+    expect(
+      await synchroniserCompteRdv({
+        ...ports,
+        aDejaReussiUnePasse: async () => success(false),
+      })(passeComplete),
+    ).toMatchObject(success({ changements: 2 }))
+  })
+
+  it('rend l’échec de la lecture des passes réussies du compte', async () => {
+    expect(
+      await synchroniserCompteRdv({
+        ...ports,
+        aDejaReussiUnePasse: async () => failure(panne),
+      })(passeComplete),
+    ).toEqual(failure(panne))
+  })
+
   it('n’a rien à faire pour une portée vide', async () => {
     expect(
       await synchroniserCompteRdv(ports)({
@@ -178,7 +207,12 @@ describe('synchroniser un compte RDV', () => {
         portee: organisationsCiblees([]),
       }),
     ).toEqual(
-      success({ _tag: 'sansObjet', derive: 0, synchroniseeLe: maintenant }),
+      success({
+        _tag: 'sansObjet',
+        derive: 0,
+        changements: 0,
+        synchroniseeLe: maintenant,
+      }),
     )
   })
 

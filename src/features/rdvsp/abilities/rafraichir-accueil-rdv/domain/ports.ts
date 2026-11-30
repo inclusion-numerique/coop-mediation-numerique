@@ -12,7 +12,7 @@ type RattraperLesRdvsSansWebhook = (rattrapage: {
   readonly utilisateurId: UtilisateurCoopId
   readonly seulementSansWebhook: true
   readonly maintenant: Date
-}) => Promise<Result<{ readonly derive: number }, EchecDuRattrapage>>
+}) => Promise<Result<{ readonly changements: number }, EchecDuRattrapage>>
 
 type ConsulterLAccueil<Widget> = (consultation: {
   readonly utilisateurId: UtilisateurCoopId

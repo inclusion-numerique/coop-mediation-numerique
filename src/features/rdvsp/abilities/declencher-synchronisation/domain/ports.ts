@@ -19,7 +19,7 @@ type SynchroniserLeCompte = (synchronisation: {
   readonly mediateurId: MediateurId | null
   readonly portee: PorteeDeSynchronisation
   readonly maintenant: Date
-}) => Promise<Result<{ readonly derive: number }, EchecDeSynchronisation>>
+}) => Promise<Result<{ readonly changements: number }, EchecDeSynchronisation>>
 
 export type MarquerEchecDeSynchronisation = (
   marquage: MarquageDEchec,

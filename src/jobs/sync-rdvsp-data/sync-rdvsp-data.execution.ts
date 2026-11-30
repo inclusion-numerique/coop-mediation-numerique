@@ -18,6 +18,7 @@ import {
   echouerJournal,
   ouvrirJournal,
 } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/journal-synchronisation.mutation'
+import { aDejaReussiUnePasse } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/passes-reussies.query'
 import { noterLaSynchronisationReussie } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/synchronisation-reussie.mutation'
 import { noterLesWebhooksInvalides } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/webhooks-invalides.mutation'
 import { destinationDesWebhooksJoignable } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/webhook/destination-des-webhooks.query'
@@ -91,6 +92,7 @@ const declencher = declencherSynchronisation({
     cloturerJournal,
     echouerJournal,
     noterLaSynchronisationReussie,
+    aDejaReussiUnePasse,
   }),
   marquerEchec: marquerEchecDeSynchronisation,
   signaler,

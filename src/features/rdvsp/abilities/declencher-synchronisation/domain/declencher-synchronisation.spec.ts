@@ -59,7 +59,7 @@ const nonLie: CompteRdv = { ...base, _tag: 'nonLie' }
 
 const ports = (compte: CompteRdv): DeclencherSynchronisationPorts => ({
   compteACible: async () => ({ compte, mediateurId: null }),
-  synchroniser: async () => success({ derive: 3 }),
+  synchroniser: async () => success({ changements: 3 }),
   marquerEchec: async () => undefined,
   signaler: () => undefined,
 })
@@ -79,8 +79,8 @@ const parUnAdministrateur = {
   demandeur: administrateur,
 }
 
-const synchronisee = success({ derive: 3, synchroniseeLe: maintenant })
-const sansObjet = success({ derive: 0, synchroniseeLe: null })
+const synchronisee = success({ changements: 3, synchroniseeLe: maintenant })
+const sansObjet = success({ changements: 0, synchroniseeLe: null })
 
 describe('déclencher une synchronisation', () => {
   it('synchronise le compte du demandeur et rend la date de la passe', async () => {
