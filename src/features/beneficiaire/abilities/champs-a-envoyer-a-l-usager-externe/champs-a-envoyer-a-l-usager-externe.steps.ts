@@ -35,8 +35,6 @@ const chercher = async (mediateurId: string, telephone: string) => {
       anneeNaissance: null,
       adresse: null,
       commune: null,
-      codePostal: null,
-      codeInsee: null,
     }),
     estUnProche: false,
     maintenant,

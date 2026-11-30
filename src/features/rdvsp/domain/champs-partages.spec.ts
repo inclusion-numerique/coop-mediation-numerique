@@ -5,7 +5,11 @@ import {
 } from './champs-partages'
 import { UsagerId } from './identifiants/usager-id'
 import {
+  AdresseExterne,
+  CodeInseeExterne,
+  CodePostalExterne,
   EmailExterne,
+  NomDeCommuneExterne,
   NomExterne,
   PrenomExterne,
   TelephoneExterne,
@@ -24,12 +28,16 @@ const usager: Usager = {
   invitationAcceptee: null,
   dateNaissance: new Date('1960-05-04T00:00:00.000Z'),
   coordonnees: {
-    adresse: '3 rue des Lilas',
+    adresse: AdresseExterne('3 rue des Lilas'),
     complementAdresse: null,
     numeroAllocataire: null,
     caisseAffiliation: null,
     nomNaissance: null,
-    commune: { codeInsee: '44109', codePostal: '44000', nom: 'Nantes' },
+    commune: {
+      codeInsee: CodeInseeExterne('44109'),
+      codePostal: CodePostalExterne('44000'),
+      nom: NomDeCommuneExterne('Nantes'),
+    },
   },
   responsableId: null,
   notifierParEmail: false,
@@ -45,9 +53,7 @@ describe('champs qu’un usager partage avec la fiche bénéficiaire', () => {
       email: 'jean.dupont@example.com',
       anneeNaissance: 1960,
       adresse: '3 rue des Lilas',
-      commune: 'Nantes',
-      codePostal: '44000',
-      codeInsee: '44109',
+      commune: { codeInsee: '44109', codePostal: '44000', nom: 'Nantes' },
     })
   })
 
@@ -58,12 +64,7 @@ describe('champs qu’un usager partage avec la fiche bénéficiaire', () => {
         dateNaissance: null,
         coordonnees: { ...usager.coordonnees, commune: null },
       }),
-    ).toMatchObject({
-      anneeNaissance: null,
-      commune: null,
-      codePostal: null,
-      codeInsee: null,
-    })
+    ).toMatchObject({ anneeNaissance: null, commune: null })
   })
 })
 

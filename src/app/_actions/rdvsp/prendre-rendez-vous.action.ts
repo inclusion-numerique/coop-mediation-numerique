@@ -15,6 +15,7 @@ import { PRENDRE_RENDEZ_VOUS_ERRORS } from '@/features/rdvsp/abilities/prendre-r
 import { PrendreRendezVousValidation } from '@/features/rdvsp/abilities/prendre-rendez-vous/action/prendre-rendez-vous.validation'
 import { MediateurProprietaireId } from '@/features/rdvsp/abilities/prendre-rendez-vous/domain/beneficiaire-cible'
 import { prendreRendezVous } from '@/features/rdvsp/abilities/prendre-rendez-vous/domain/prendre-rendez-vous'
+import { champsAEnvoyerExternes } from '@/features/rdvsp/abilities/prendre-rendez-vous/implementations/api/champs-a-envoyer.transfer'
 import { beneficiaireADemander } from '@/features/rdvsp/abilities/prendre-rendez-vous/implementations/prisma/beneficiaire-a-demander.query'
 import { compteDuMediateur } from '@/features/rdvsp/abilities/prendre-rendez-vous/implementations/prisma/compte-du-mediateur.query'
 import { lierUsagerAuBeneficiaire } from '@/features/rdvsp/abilities/prendre-rendez-vous/implementations/prisma/lier-usager-au-beneficiaire.mutation'
@@ -64,7 +65,9 @@ export const prendreRendezVousAction = actionBuilder()
               },
             )
             return champs.success
-              ? success(champsAEnvoyerBruts(champs.data))
+              ? success(
+                  champsAEnvoyerExternes(champsAEnvoyerBruts(champs.data)),
+                )
               : champs
           },
           modifierUsager: rdvServicePublic.modifierUsager,

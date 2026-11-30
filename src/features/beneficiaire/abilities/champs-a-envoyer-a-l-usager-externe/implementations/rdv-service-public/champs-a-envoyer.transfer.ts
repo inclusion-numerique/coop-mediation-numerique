@@ -6,9 +6,11 @@ export type ChampsAEnvoyerBruts = {
   readonly telephone?: string
   readonly email?: string
   readonly adresse?: string
-  readonly commune?: string
-  readonly codePostal?: string
-  readonly codeInsee?: string
+  readonly commune?: {
+    readonly codeInsee: string
+    readonly codePostal: string
+    readonly nom: string
+  }
 }
 
 export const champsAEnvoyerBruts = ({
@@ -26,8 +28,10 @@ export const champsAEnvoyerBruts = ({
   ...(residence?.commune == null
     ? {}
     : {
-        commune: residence.commune.commune,
-        codePostal: residence.commune.codePostal,
-        codeInsee: residence.commune.codeInsee,
+        commune: {
+          codeInsee: residence.commune.codeInsee,
+          codePostal: residence.commune.codePostal,
+          nom: residence.commune.commune,
+        },
       }),
 })

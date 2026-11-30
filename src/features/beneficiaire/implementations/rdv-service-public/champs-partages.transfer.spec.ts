@@ -17,8 +17,6 @@ const vides: ChampsBruts = {
   anneeNaissance: null,
   adresse: null,
   commune: null,
-  codePostal: null,
-  codeInsee: null,
 }
 
 describe('champs partagés entre une fiche et un usager externe', () => {
@@ -31,9 +29,7 @@ describe('champs partagés entre une fiche et un usager externe', () => {
         email: ' Jean.Dupont@Example.com ',
         anneeNaissance: 1960,
         adresse: ' 3 rue des Lilas ',
-        commune: 'Nantes',
-        codePostal: '44 000',
-        codeInsee: '44109',
+        commune: { codeInsee: '44109', codePostal: '44 000', nom: 'Nantes' },
       }),
     ).toStrictEqual({
       prenom: Prenom('Jean'),
@@ -56,9 +52,7 @@ describe('champs partagés entre une fiche et un usager externe', () => {
     expect(
       champsPartages(maintenant)({
         ...vides,
-        commune: 'Nantes',
-        codePostal: '44000',
-        codeInsee: '44109',
+        commune: { codeInsee: '44109', codePostal: '44000', nom: 'Nantes' },
       }).residence,
     ).toBeNull()
   })

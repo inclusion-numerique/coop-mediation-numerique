@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
@@ -44,7 +45,7 @@ const marie: BeneficiaireAFusionner = {
   prenom: Prenom('Marie'),
   nom: Nom('Martin'),
   email: Email('marie@example.com'),
-  adresse: '3 rue de la République',
+  adresse: Adresse('3 rue de la République'),
   communeResidence: CommuneResidence({
     commune: 'Lyon',
     codePostal: '69002',
@@ -60,7 +61,7 @@ const jeanne: BeneficiaireAFusionner = {
   ...vide,
   prenom: Prenom('Jeanne'),
   telephone: Telephone('+33600000000'),
-  adresse: '   ',
+  adresse: null,
   pasDeTelephone: false,
   creation: new Date('2025-03-10T08:00:00.000Z'),
 }
@@ -86,7 +87,7 @@ describe('fusionner des bénéficiaires', () => {
           nom: Nom('Martin'),
           telephone: Telephone('+33600000000'),
           email: Email('marie@example.com'),
-          adresse: '3 rue de la République',
+          adresse: Adresse('3 rue de la République'),
           communeResidence: CommuneResidence({
             commune: 'Lyon',
             codePostal: '69002',

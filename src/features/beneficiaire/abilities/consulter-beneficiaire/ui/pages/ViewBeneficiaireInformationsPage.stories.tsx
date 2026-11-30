@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, within } from 'storybook/test'
 import BeneficiaireConsultationLayout from '@/features/beneficiaire/abilities/consulter-beneficiaire/ui/layouts/BeneficiaireConsultationLayout'
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
@@ -91,7 +92,7 @@ const beneficiaireAvecInformations = {
   genre: Genre('Masculin'),
   trancheAge: TrancheAge('QuaranteCinquanteNeuf'),
   creation: new Date('2024-01-01'),
-  adresse: '1 rue de la Paix',
+  adresse: Adresse('1 rue de la Paix'),
   telephone: Telephone('0123456789'),
   pasDeTelephone: false,
   statutSocial: StatutSocial('EnEmploi'),

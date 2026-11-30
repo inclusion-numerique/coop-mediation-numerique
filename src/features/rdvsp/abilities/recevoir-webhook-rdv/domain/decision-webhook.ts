@@ -1,3 +1,5 @@
+import { z } from 'zod'
+import { defineModel, type Model } from '@/libraries/model'
 import { type DateDEtat, remplaceLEtat } from '../../../domain/date-d-etat'
 import type { Rdv } from '../../../domain/rdv/rdv'
 
@@ -7,10 +9,19 @@ export type RdvConnu = {
   readonly etatLuLe: DateDEtat
 }
 
-export type RaisonIgnore =
-  | 'etatPlusAncien'
-  | 'horsFenetreDeSynchronisation'
-  | 'reglageDuCompteRenduPreserve'
+export const raisonsDIgnorerUnRdv = [
+  'dejaSupprime',
+  'etatPlusAncien',
+  'horsFenetreDeSynchronisation',
+  'reglageDuCompteRenduPreserve',
+  'compteInconnu',
+  'organisationInconnue',
+] as const
+
+export const RaisonIgnore = defineModel(
+  z.enum(raisonsDIgnorerUnRdv).brand('RaisonIgnore'),
+)
+export type RaisonIgnore = Model.TypeOf<typeof RaisonIgnore>
 
 export type DecisionWebhookRdv =
   | { readonly _tag: 'enregistrer' }
@@ -42,12 +53,15 @@ export const decisionPourWebhookRdv = ({
     connu !== null &&
     !remplaceLEtat({ recu: etatDu, stocke: connu.etatLuLe })
   ) {
-    return { _tag: 'ignorer', raison: 'etatPlusAncien' }
+    return { _tag: 'ignorer', raison: RaisonIgnore('etatPlusAncien') }
   }
 
   if (synchroniserDepuis !== null && recu.debut < synchroniserDepuis) {
     return connu === null
-      ? { _tag: 'ignorer', raison: 'horsFenetreDeSynchronisation' }
+      ? {
+          _tag: 'ignorer',
+          raison: RaisonIgnore('horsFenetreDeSynchronisation'),
+        }
       : { _tag: 'supprimer' }
   }
 
@@ -56,7 +70,10 @@ export const decisionPourWebhookRdv = ({
     connu.compteRenduRegle &&
     !webhookRdvModifie(connu.rdv, recu)
   ) {
-    return { _tag: 'ignorer', raison: 'reglageDuCompteRenduPreserve' }
+    return {
+      _tag: 'ignorer',
+      raison: RaisonIgnore('reglageDuCompteRenduPreserve'),
+    }
   }
 
   return { _tag: 'enregistrer' }

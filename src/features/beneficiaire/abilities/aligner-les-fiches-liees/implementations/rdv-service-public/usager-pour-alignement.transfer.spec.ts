@@ -18,8 +18,6 @@ describe('usager externe lu pour l’alignement', () => {
           anneeNaissance: null,
           adresse: null,
           commune: null,
-          codePostal: null,
-          codeInsee: null,
         },
         estUnProche: false,
         luLe: maintenant,

@@ -7,7 +7,7 @@ import {
 import type { Rdv } from '@/features/rdvsp/domain/rdv/rdv'
 import type { EvenementWebhook } from '@/features/rdvsp/domain/webhook/evenement-webhook'
 import { type Result, success } from '@/libraries/result'
-import { decisionPourWebhookRdv, type RaisonIgnore } from './decision-webhook'
+import { decisionPourWebhookRdv, RaisonIgnore } from './decision-webhook'
 import type { EchecDeRecevoirWebhookRdv } from './errors'
 import type { RecevoirWebhookRdvPorts } from './ports'
 
@@ -18,7 +18,7 @@ export type WebhookRdvTraite =
     }
   | {
       readonly _tag: 'ignore'
-      readonly raison: 'dejaSupprime'
+      readonly raison: Extract<RaisonIgnore, 'dejaSupprime'>
       readonly trace: SuppressionNotifiee
     }
   | {
@@ -65,7 +65,7 @@ export const recevoirWebhookRdv =
     const compte = await comptePourWebhook(agentId)
 
     if (compte === null) {
-      return success({ _tag: 'ignore', raison: 'compteInconnu' })
+      return success({ _tag: 'ignore', raison: RaisonIgnore('compteInconnu') })
     }
 
     if (evenement === 'destroyed') {
@@ -77,7 +77,11 @@ export const recevoirWebhookRdv =
       await tracerLaSuppression(trace)
 
       if ((await rdvConnuParId(rdv.id)) === null) {
-        return success({ _tag: 'ignore', raison: 'dejaSupprime', trace })
+        return success({
+          _tag: 'ignore',
+          raison: RaisonIgnore('dejaSupprime'),
+          trace,
+        })
       }
 
       await supprimer(rdv.id)
@@ -101,7 +105,10 @@ export const recevoirWebhookRdv =
     }
 
     if (!(await organisationConnue(rdv.organisationId))) {
-      return success({ _tag: 'ignore', raison: 'organisationInconnue' })
+      return success({
+        _tag: 'ignore',
+        raison: RaisonIgnore('organisationInconnue'),
+      })
     }
 
     await enregistrer({ rdv, brut: payload, etatDu })

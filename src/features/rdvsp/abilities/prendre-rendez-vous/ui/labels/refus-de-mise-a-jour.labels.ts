@@ -1,6 +1,8 @@
-import type { RefusDeMiseAJour } from '../../domain/rendez-vous-demande'
+import type { refusDeMiseAJour } from '../../domain/rendez-vous-demande'
 
-export const messageDuRefus: Readonly<Record<RefusDeMiseAJour, string>> = {
+export const messageDuRefus: Readonly<
+  Record<(typeof refusDeMiseAJour)[number], string>
+> = {
   emailDejaConfirme:
     'L’e-mail n’a pas pu être mis à jour chez RDV Service Public : l’usager s’est déjà connecté avec le sien.',
   accesRefuse:

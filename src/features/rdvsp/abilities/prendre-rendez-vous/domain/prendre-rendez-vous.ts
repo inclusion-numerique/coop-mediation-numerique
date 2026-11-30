@@ -26,11 +26,11 @@ import {
   type EchecDePrendreRendezVous,
 } from './errors'
 import type { PrendreRendezVousPorts } from './ports'
-import type {
-  LiaisonUsager,
-  MiseAJourDeLUsager,
+import {
+  type LiaisonUsager,
+  type MiseAJourDeLUsager,
   RefusDeMiseAJour,
-  RendezVousDemande,
+  type RendezVousDemande,
 } from './rendez-vous-demande'
 
 const verifierBeneficiaire = ({
@@ -76,12 +76,14 @@ const usagerDeLaDemande = (
 const STATUT_DU_REFUS_DE_L_EMAIL = 422
 
 const refusDe = (erreur: ErreurRdvApi, email: boolean): RefusDeMiseAJour => {
-  if (erreur._tag === 'AccesRefuse') return 'accesRefuse'
-  return email &&
-    erreur._tag === 'ApiIndisponible' &&
-    erreur.statusCode === STATUT_DU_REFUS_DE_L_EMAIL
-    ? 'emailDejaConfirme'
-    : 'rdvIndisponible'
+  if (erreur._tag === 'AccesRefuse') return RefusDeMiseAJour('accesRefuse')
+  return RefusDeMiseAJour(
+    email &&
+      erreur._tag === 'ApiIndisponible' &&
+      erreur.statusCode === STATUT_DU_REFUS_DE_L_EMAIL
+      ? 'emailDejaConfirme'
+      : 'rdvIndisponible',
+  )
 }
 
 const sansEmail = ({ email: _, ...champs }: ChampsAEnvoyer): ChampsAEnvoyer =>
@@ -145,7 +147,8 @@ const mettreAJourLUsager = async ({
     maintenant,
   })
 
-  if (!champs.success) return { envoye: {}, refus: ['ficheIllisible'] }
+  if (!champs.success)
+    return { envoye: {}, refus: [RefusDeMiseAJour('ficheIllisible')] }
 
   const sansLEmail = await envoyer({
     modifierUsager,

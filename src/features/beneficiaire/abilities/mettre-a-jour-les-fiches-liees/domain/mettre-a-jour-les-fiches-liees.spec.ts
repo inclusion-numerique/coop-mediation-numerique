@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type {
@@ -178,7 +179,7 @@ describe('mettre à jour les fiches liées depuis un usager externe', () => {
         [fiche()],
         usager({
           residence: {
-            adresse: '3 rue des Lilas, 44000 Nantes',
+            adresse: Adresse('3 rue des Lilas, 44000 Nantes'),
             commune: nantes,
           },
         }),
@@ -186,7 +187,7 @@ describe('mettre à jour les fiches liées depuis un usager externe', () => {
     ).toEqual(
       misAJourAvec({
         residence: {
-          adresse: '3 rue des Lilas, 44000 Nantes',
+          adresse: Adresse('3 rue des Lilas, 44000 Nantes'),
           commune: nantes,
         },
       }),
@@ -199,7 +200,7 @@ describe('mettre à jour les fiches liées depuis un usager externe', () => {
         [fiche()],
         usager({
           residence: {
-            adresse: '3 rue des Lilas, 44000 Nantes',
+            adresse: Adresse('3 rue des Lilas, 44000 Nantes'),
             commune: null,
           },
         }),
@@ -207,7 +208,7 @@ describe('mettre à jour les fiches liées depuis un usager externe', () => {
     ).toEqual(
       misAJourAvec({
         residence: {
-          adresse: '3 rue des Lilas, 44000 Nantes',
+          adresse: Adresse('3 rue des Lilas, 44000 Nantes'),
           commune: nantes,
         },
       }),

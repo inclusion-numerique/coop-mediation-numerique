@@ -1,6 +1,10 @@
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
-import type { FicheLiee } from '@/features/beneficiaire/domain/champs-partages'
+import type {
+  FicheLiee,
+  Residence,
+} from '@/features/beneficiaire/domain/champs-partages'
 import { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
 import { Email } from '@/features/beneficiaire/domain/email'
 import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
@@ -36,6 +40,11 @@ const communeDeLaLigne = ({
         codeInsee: communeCodeInsee,
       })
 
+const residenceDeLaLigne = (ligne: LigneDeFicheLiee): Residence | null => {
+  const adresse = ligne.adresse === null ? null : Adresse.safe(ligne.adresse)
+  return adresse === null ? null : { adresse, commune: communeDeLaLigne(ligne) }
+}
+
 export const ficheLiee =
   (maintenant: Date) =>
   (ligne: LigneDeFicheLiee): FicheLiee => ({
@@ -51,10 +60,7 @@ export const ficheLiee =
         ligne.anneeNaissance === null
           ? null
           : AnneeNaissance(maintenant).safe(ligne.anneeNaissance),
-      residence:
-        ligne.adresse === null
-          ? null
-          : { adresse: ligne.adresse, commune: communeDeLaLigne(ligne) },
+      residence: residenceDeLaLigne(ligne),
     },
     modifieeLe: ligne.modification,
   })

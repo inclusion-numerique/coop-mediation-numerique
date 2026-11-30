@@ -27,8 +27,6 @@ const champs = (surcharge: Partial<ChampsBruts>): ChampsBruts => ({
   anneeNaissance: null,
   adresse: null,
   commune: null,
-  codePostal: null,
-  codeInsee: null,
   ...surcharge,
 })
 
@@ -106,7 +104,10 @@ When(
   ) => {
     await changer({
       reference: champs({}),
-      recu: champs({ adresse, commune, codePostal, codeInsee }),
+      recu: champs({
+        adresse,
+        commune: { codeInsee, codePostal, nom: commune },
+      }),
       estUnProche: false,
       modifieLe: new Date('2026-11-30T09:00:00.000Z'),
     })

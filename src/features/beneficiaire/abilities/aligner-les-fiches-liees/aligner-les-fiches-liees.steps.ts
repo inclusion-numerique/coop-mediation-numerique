@@ -27,8 +27,6 @@ const champs = (telephone: string): ChampsBruts => ({
   anneeNaissance: null,
   adresse: null,
   commune: null,
-  codePostal: null,
-  codeInsee: null,
 })
 
 const aligner = async (simuler: boolean) => {

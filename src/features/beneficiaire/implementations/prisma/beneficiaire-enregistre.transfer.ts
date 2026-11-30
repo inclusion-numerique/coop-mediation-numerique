@@ -1,3 +1,4 @@
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
@@ -25,6 +26,7 @@ type ColonnesDecodees = {
   readonly telephone: string | null
   readonly email: string | null
   readonly anneeNaissance: number | null
+  readonly adresse: string | null
   readonly notes: string | null
   readonly commune: string | null
   readonly communeCodePostal: string | null
@@ -83,5 +85,6 @@ export const beneficiaireEnregistreDe = <Ligne extends ColonnesDecodees>(
   telephone: siPresent(ligne.telephone, Telephone),
   email: siPresent(ligne.email, Email),
   anneeNaissance: siPresent(ligne.anneeNaissance, AnneeNaissance(maintenant)),
+  adresse: siPresent(ligne.adresse, Adresse.safe),
   notes: siPresent(ligne.notes, Notes.safe),
 })

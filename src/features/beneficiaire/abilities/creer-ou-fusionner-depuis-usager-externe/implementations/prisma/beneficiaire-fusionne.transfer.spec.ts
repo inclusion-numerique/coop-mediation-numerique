@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import { Email } from '@/features/beneficiaire/domain/email'
@@ -18,7 +19,7 @@ const ligne = {
   email: 'lea@example.fr',
   telephone: '+33102030405',
   mediateurId: '8a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d',
-  adresse: '12 rue de la Paix, 27000 Évreux',
+  adresse: Adresse('12 rue de la Paix, 27000 Évreux'),
   anneeNaissance: 1996,
   commune: 'Évreux',
 }
@@ -30,7 +31,7 @@ const fusionne: MergedBeneficiaire = {
   email: Email('lea@example.fr'),
   telephone: Telephone('+33102030405'),
   mediateurId: MediateurId('8a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'),
-  adresse: '12 rue de la Paix, 27000 Évreux',
+  adresse: Adresse('12 rue de la Paix, 27000 Évreux'),
   anneeNaissance: AnneeNaissance(maintenant)(1996),
   commune: 'Évreux',
 }

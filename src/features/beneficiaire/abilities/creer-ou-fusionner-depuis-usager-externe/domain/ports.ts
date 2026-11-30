@@ -1,3 +1,4 @@
+import type { Adresse } from '@/features/beneficiaire/domain/adresse'
 import type { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
 import type { DuplicateBeneficiaire } from '@/features/beneficiaire/domain/doublon-de-beneficiaire'
@@ -25,7 +26,7 @@ export type TrouverUnDoublon = (
 ) => Promise<Result<DuplicateBeneficiaire | null, EchecTechnique>>
 
 export type CommuneDeLAdresse = (
-  adresse: string,
+  adresse: Adresse,
 ) => Promise<Result<CommuneResidence | null, EchecTechnique>>
 
 export type MettreAJourLeBeneficiaire = (miseAJour: {

@@ -10,6 +10,7 @@ import { DureeEnMinutes } from '../../../domain/rdv/duree-en-minutes'
 import type { Rdv } from '../../../domain/rdv/rdv'
 import { StatutPresence } from '../../../domain/rdv/statut-presence'
 import { UrlAgent } from '../../../domain/url-agent'
+import { RaisonIgnore } from './decision-webhook'
 import { AucunAgent, type EchecDeRecevoirWebhookRdv } from './errors'
 import { messageDuWebhookRdv } from './message-du-webhook-rdv'
 import type { WebhookRdvTraite } from './recevoir-webhook-rdv'
@@ -78,7 +79,10 @@ describe('message du webhook rendez-vous', () => {
     },
     {
       cas: 'dit pourquoi la notification est ignorée',
-      resultat: success({ _tag: 'ignore', raison: 'compteInconnu' }),
+      resultat: success({
+        _tag: 'ignore',
+        raison: RaisonIgnore('compteInconnu'),
+      }),
       message: 'notification ignorée : compteInconnu',
     },
     {

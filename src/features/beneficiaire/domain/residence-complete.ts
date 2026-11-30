@@ -1,9 +1,10 @@
 import { type EchecTechnique, type Result, success } from '@/libraries/result'
+import type { Adresse } from './adresse'
 import type { DonneesDeLaFiche } from './champs-partages'
 import type { CommuneResidence } from './commune-residence'
 
 export type CommuneDeLAdresse = (
-  adresse: string,
+  adresse: Adresse,
 ) => Promise<Result<CommuneResidence | null, EchecTechnique>>
 
 export const avecLaCommuneDeLaResidence =

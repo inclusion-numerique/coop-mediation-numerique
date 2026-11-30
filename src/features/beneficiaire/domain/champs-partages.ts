@@ -1,4 +1,5 @@
 import type { Telephone } from '@/libraries/telephone'
+import type { Adresse } from './adresse'
 import type { AnneeNaissance } from './annee-naissance'
 import type { BeneficiaireId } from './beneficiaire-id'
 import type { CommuneResidence } from './commune-residence'
@@ -10,7 +11,7 @@ import type { RdvUserId } from './rdv-user-id'
 import type { TrancheAge } from './tranche-age'
 
 export type Residence = {
-  readonly adresse: string
+  readonly adresse: Adresse
   readonly commune: CommuneResidence | null
 }
 

@@ -1,3 +1,4 @@
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import { Email } from '@/features/beneficiaire/domain/email'
@@ -37,7 +38,7 @@ export const versBeneficiaireFusionne = (
     email: decode(ligne.email, Email.safe),
     telephone: decode(ligne.telephone, Telephone.safe),
     mediateurId: MediateurId(ligne.mediateurId),
-    adresse: ligne.adresse,
+    adresse: ligne.adresse === null ? null : Adresse.safe(ligne.adresse),
     anneeNaissance: decode(
       ligne.anneeNaissance,
       AnneeNaissance(maintenant).safe,

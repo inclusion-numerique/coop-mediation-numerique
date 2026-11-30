@@ -3,8 +3,15 @@ import { MotifId } from '../../domain/identifiants/motif-id'
 import { OrganisationId } from '../../domain/identifiants/organisation-id'
 import { UsagerId } from '../../domain/identifiants/usager-id'
 import {
+  AdresseExterne,
+  CaisseAffiliationExterne,
+  CodeInseeExterne,
+  CodePostalExterne,
+  ComplementAdresseExterne,
   EmailExterne,
+  NomDeCommuneExterne,
   NomExterne,
+  NumeroAllocataireExterne,
   PrenomExterne,
   TelephoneExterne,
 } from '../../domain/identite'
@@ -73,12 +80,16 @@ const usagerComplet: Usager = {
   invitationCreee: new Date('2026-01-11T08:00:00.000Z'),
   invitationAcceptee: new Date('2026-01-12T08:00:00.000Z'),
   coordonnees: {
-    adresse: '3 rue des Lilas, 44000 Nantes',
-    complementAdresse: 'Bâtiment B',
-    numeroAllocataire: '1234567',
-    caisseAffiliation: 'caf',
-    nomNaissance: 'Durand',
-    commune: { codeInsee: '44109', codePostal: '44000', nom: 'Nantes' },
+    adresse: AdresseExterne('3 rue des Lilas, 44000 Nantes'),
+    complementAdresse: ComplementAdresseExterne('Bâtiment B'),
+    numeroAllocataire: NumeroAllocataireExterne('1234567'),
+    caisseAffiliation: CaisseAffiliationExterne('caf'),
+    nomNaissance: NomExterne('Durand'),
+    commune: {
+      codeInsee: CodeInseeExterne('44109'),
+      codePostal: CodePostalExterne('44000'),
+      nom: NomDeCommuneExterne('Nantes'),
+    },
   },
   responsableId: UsagerId(199),
   notifierParEmail: true,

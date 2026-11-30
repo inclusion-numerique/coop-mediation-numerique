@@ -1,3 +1,4 @@
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import type {
   ChampsPartages,
@@ -19,9 +20,11 @@ export type ChampsBruts = {
   readonly email: string | null
   readonly anneeNaissance: number | null
   readonly adresse: string | null
-  readonly commune: string | null
-  readonly codePostal: string | null
-  readonly codeInsee: string | null
+  readonly commune: {
+    readonly codeInsee: string
+    readonly codePostal: string | null
+    readonly nom: string | null
+  } | null
 }
 
 const ANNEE_DE_NAISSANCE_ABSENTE_DE_RDVSP = 1900
@@ -29,21 +32,22 @@ const ANNEE_DE_NAISSANCE_ABSENTE_DE_RDVSP = 1900
 const tronque = (valeur: string, longueurMax: number): string =>
   valeur.trim().slice(0, longueurMax)
 
-const residence = ({
-  adresse,
-  commune,
-  codePostal,
-  codeInsee,
-}: ChampsBruts): Residence | null =>
-  adresse === null || adresse.trim() === ''
+const residence = ({ adresse, commune }: ChampsBruts): Residence | null => {
+  const adresseValide = adresse === null ? null : Adresse.safe(adresse)
+  return adresseValide === null
     ? null
     : {
-        adresse: adresse.trim(),
+        adresse: adresseValide,
         commune:
-          commune === null || codePostal === null || codeInsee === null
+          commune?.codePostal == null || commune.nom === null
             ? null
-            : CommuneResidence.safe({ commune, codePostal, codeInsee }),
+            : CommuneResidence.safe({
+                commune: commune.nom,
+                codePostal: commune.codePostal,
+                codeInsee: commune.codeInsee,
+              }),
       }
+}
 
 export const champsPartages =
   (maintenant: Date) =>

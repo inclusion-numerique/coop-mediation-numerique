@@ -14,8 +14,6 @@ const champs = (nom: string): ChampsBruts => ({
   anneeNaissance: null,
   adresse: null,
   commune: null,
-  codePostal: null,
-  codeInsee: null,
 })
 
 describe('usager externe modifié', () => {

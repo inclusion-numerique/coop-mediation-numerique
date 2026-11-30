@@ -1,3 +1,5 @@
+import { z } from 'zod'
+import { defineModel, type Model } from '@/libraries/model'
 import type { ChampsAEnvoyer } from '../../../domain/champs-partages'
 import type { UsagerId } from '../../../domain/identifiants/usager-id'
 import type {
@@ -11,11 +13,17 @@ export type LiaisonUsager = {
   readonly usagerId: UsagerId
 }
 
-export type RefusDeMiseAJour =
-  | 'emailDejaConfirme'
-  | 'accesRefuse'
-  | 'rdvIndisponible'
-  | 'ficheIllisible'
+export const refusDeMiseAJour = [
+  'emailDejaConfirme',
+  'accesRefuse',
+  'rdvIndisponible',
+  'ficheIllisible',
+] as const
+
+export const RefusDeMiseAJour = defineModel(
+  z.enum(refusDeMiseAJour).brand('RefusDeMiseAJour'),
+)
+export type RefusDeMiseAJour = Model.TypeOf<typeof RefusDeMiseAJour>
 
 export type MiseAJourDeLUsager = {
   readonly envoye: ChampsAEnvoyer

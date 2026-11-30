@@ -1,21 +1,21 @@
-import type {
-  EmailExterne,
-  NomExterne,
-  PrenomExterne,
-  TelephoneExterne,
+import {
+  type AdresseExterne,
+  AnneeDeNaissanceExterne,
+  type EmailExterne,
+  type NomExterne,
+  type PrenomExterne,
+  type TelephoneExterne,
 } from './identite'
-import type { Usager } from './usager'
+import type { CommuneUsager, Usager } from './usager'
 
 export type ChampsPartages = {
   readonly prenom: PrenomExterne | null
   readonly nom: NomExterne | null
   readonly telephone: TelephoneExterne | null
   readonly email: EmailExterne | null
-  readonly anneeNaissance: number | null
-  readonly adresse: string | null
-  readonly commune: string | null
-  readonly codePostal: string | null
-  readonly codeInsee: string | null
+  readonly anneeNaissance: AnneeDeNaissanceExterne | null
+  readonly adresse: AdresseExterne | null
+  readonly commune: CommuneUsager | null
 }
 
 export const champsPartagesDeLUsager = (usager: Usager): ChampsPartages => ({
@@ -23,11 +23,12 @@ export const champsPartagesDeLUsager = (usager: Usager): ChampsPartages => ({
   nom: usager.nom,
   telephone: usager.telephone,
   email: usager.email,
-  anneeNaissance: usager.dateNaissance?.getUTCFullYear() ?? null,
+  anneeNaissance:
+    usager.dateNaissance === null
+      ? null
+      : AnneeDeNaissanceExterne(usager.dateNaissance.getUTCFullYear()),
   adresse: usager.coordonnees.adresse,
-  commune: usager.coordonnees.commune?.nom ?? null,
-  codePostal: usager.coordonnees.commune?.codePostal ?? null,
-  codeInsee: usager.coordonnees.commune?.codeInsee ?? null,
+  commune: usager.coordonnees.commune,
 })
 
 export const modificationDeLUsager = ({
@@ -47,12 +48,10 @@ export const modificationDeLUsager = ({
 })
 
 export type ChampsAEnvoyer = {
-  readonly prenom?: string
-  readonly nom?: string
-  readonly telephone?: string
-  readonly email?: string
-  readonly adresse?: string
-  readonly commune?: string
-  readonly codePostal?: string
-  readonly codeInsee?: string
+  readonly prenom?: PrenomExterne
+  readonly nom?: NomExterne
+  readonly telephone?: TelephoneExterne
+  readonly email?: EmailExterne
+  readonly adresse?: AdresseExterne
+  readonly commune?: CommuneUsager
 }

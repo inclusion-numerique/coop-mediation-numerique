@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
 import { Nom } from '@/features/beneficiaire/domain/nom'
 import { Telephone } from '@/libraries/telephone'
@@ -11,7 +12,7 @@ describe('colonnes d’une fiche liée', () => {
         nom: Nom('Durand'),
         telephone: Telephone('+33622222222'),
         residence: {
-          adresse: '3 rue des Lilas',
+          adresse: Adresse('3 rue des Lilas'),
           commune: CommuneResidence({
             commune: 'Nantes',
             codePostal: '44000',
@@ -23,7 +24,7 @@ describe('colonnes d’une fiche liée', () => {
       nom: 'Durand',
       telephone: '+33622222222',
       pasDeTelephone: false,
-      adresse: '3 rue des Lilas',
+      adresse: Adresse('3 rue des Lilas'),
       commune: 'Nantes',
       communeCodePostal: '44000',
       communeCodeInsee: '44109',
@@ -33,8 +34,8 @@ describe('colonnes d’une fiche liée', () => {
   it('écrit une adresse seule quand la commune est inconnue', () => {
     expect(
       colonnesDeLaFiche({
-        residence: { adresse: '3 rue des Lilas', commune: null },
+        residence: { adresse: Adresse('3 rue des Lilas'), commune: null },
       }),
-    ).toStrictEqual({ adresse: '3 rue des Lilas' })
+    ).toStrictEqual({ adresse: Adresse('3 rue des Lilas') })
   })
 })

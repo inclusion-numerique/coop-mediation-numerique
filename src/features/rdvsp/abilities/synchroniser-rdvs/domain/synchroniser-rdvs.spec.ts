@@ -14,7 +14,11 @@ import { RdvUuid } from '../../../domain/identifiants/rdv-uuid'
 import { UsagerId } from '../../../domain/identifiants/usager-id'
 import { UtilisateurCoopId } from '../../../domain/identifiants/utilisateur-coop-id'
 import {
+  AdresseExterne,
+  CodeInseeExterne,
+  CodePostalExterne,
   EmailExterne,
+  NomDeCommuneExterne,
   NomExterne,
   PrenomExterne,
   TelephoneExterne,
@@ -932,7 +936,7 @@ describe('changement d’un usager', () => {
       {
         coordonnees: {
           ...usagerFixture(200, {}).coordonnees,
-          adresse: '3 rue des Lilas, 44000 Nantes',
+          adresse: AdresseExterne('3 rue des Lilas, 44000 Nantes'),
         },
       },
     ],
@@ -941,7 +945,11 @@ describe('changement d’un usager', () => {
       {
         coordonnees: {
           ...usagerFixture(200, {}).coordonnees,
-          commune: { codeInsee: '44109', codePostal: '44000', nom: 'Nantes' },
+          commune: {
+            codeInsee: CodeInseeExterne('44109'),
+            codePostal: CodePostalExterne('44000'),
+            nom: NomDeCommuneExterne('Nantes'),
+          },
         },
       },
     ],

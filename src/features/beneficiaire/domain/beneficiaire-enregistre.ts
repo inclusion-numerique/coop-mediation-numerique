@@ -1,4 +1,5 @@
 import type { Telephone } from '@/libraries/telephone'
+import type { Adresse } from './adresse'
 import type { AnneeNaissance } from './annee-naissance'
 import type { BeneficiaireId } from './beneficiaire-id'
 import type { CommuneResidence } from './commune-residence'
@@ -22,7 +23,7 @@ export type BeneficiaireEnregistre = {
   readonly pasDeTelephone: boolean | null
   readonly email: Email | null
   readonly anneeNaissance: AnneeNaissance | null
-  readonly adresse: string | null
+  readonly adresse: Adresse | null
   readonly communeResidence: CommuneResidence | null
   readonly genre: Genre
   readonly trancheAge: TrancheAge

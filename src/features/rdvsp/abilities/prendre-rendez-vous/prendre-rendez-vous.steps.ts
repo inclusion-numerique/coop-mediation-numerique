@@ -13,6 +13,10 @@ import type { ChampsAEnvoyer } from '@/features/rdvsp/domain/champs-partages'
 import { ApiIndisponible } from '@/features/rdvsp/domain/errors'
 import { UsagerId } from '@/features/rdvsp/domain/identifiants/usager-id'
 import {
+  EmailExterne,
+  TelephoneExterne,
+} from '@/features/rdvsp/domain/identite'
+import {
   DemandeRdvId,
   UrlPriseRdv,
   UrlRetour,
@@ -136,14 +140,20 @@ Given('aucun compte RDV pour planifier', async () => {
 Given(
   'une fiche dont le téléphone est passé à {string}',
   function (this: Monde, telephone: string) {
-    this.champsDeLaFiche = { ...this.champsDeLaFiche, telephone }
+    this.champsDeLaFiche = {
+      ...this.champsDeLaFiche,
+      telephone: TelephoneExterne(telephone),
+    }
   },
 )
 
 Given(
   'une fiche dont l’e-mail est passé à {string}',
   function (this: Monde, email: string) {
-    this.champsDeLaFiche = { ...this.champsDeLaFiche, email }
+    this.champsDeLaFiche = {
+      ...this.champsDeLaFiche,
+      email: EmailExterne(email),
+    }
   },
 )
 

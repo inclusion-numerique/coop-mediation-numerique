@@ -29,7 +29,7 @@ import {
 } from './beneficiaire-cible'
 import type { PrendreRendezVousPorts } from './ports'
 import { prendreRendezVous } from './prendre-rendez-vous'
-import { refusInattendus } from './rendez-vous-demande'
+import { RefusDeMiseAJour, refusInattendus } from './rendez-vous-demande'
 
 const mediateurId = MediateurProprietaireId(
   'c513c349-46dc-461a-a3dc-a81d53c459b6',
@@ -140,7 +140,10 @@ const rattacheEtModifie = (surcharge: Partial<PrendreRendezVousPorts>) =>
     beneficiaireADemander: async () => beneficiaireRattache,
     usagerDeReference: async () => usagerDeReference,
     champsAEnvoyer: async () =>
-      success({ telephone: '+33611111111', email: 'nouveau@example.com' }),
+      success({
+        telephone: TelephoneExterne('+33611111111'),
+        email: EmailExterne('nouveau@example.com'),
+      }),
     ...surcharge,
   })(demande)
 
@@ -211,7 +214,8 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
     it('rend le refus de l’e-mail d’un usager déjà connecté', async () => {
       expect(
         await rattacheEtModifie({
-          champsAEnvoyer: async () => success({ email: 'nouveau@example.com' }),
+          champsAEnvoyer: async () =>
+            success({ email: EmailExterne('nouveau@example.com') }),
           modifierUsager: async () => failure(emailDejaConfirme),
         }),
       ).toMatchObject(
@@ -224,7 +228,8 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
     it('ne tient pas un refus 422 sur les autres champs pour un refus de l’e-mail', async () => {
       expect(
         await rattacheEtModifie({
-          champsAEnvoyer: async () => success({ telephone: '+33611111111' }),
+          champsAEnvoyer: async () =>
+            success({ telephone: TelephoneExterne('+33611111111') }),
           modifierUsager: async () => failure(emailDejaConfirme),
         }),
       ).toMatchObject(
@@ -382,7 +387,11 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
 describe('refus inattendus', () => {
   it('tient pour attendu le seul refus de l’e-mail d’un usager déjà connecté', () => {
     expect(
-      refusInattendus(['emailDejaConfirme', 'accesRefuse', 'rdvIndisponible']),
+      refusInattendus([
+        RefusDeMiseAJour('emailDejaConfirme'),
+        RefusDeMiseAJour('accesRefuse'),
+        RefusDeMiseAJour('rdvIndisponible'),
+      ]),
     ).toStrictEqual(['accesRefuse', 'rdvIndisponible'])
   })
 })

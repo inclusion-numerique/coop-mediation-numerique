@@ -5,6 +5,7 @@ import {
   type JetonsOAuth,
   PorteeOAuth,
 } from '../../domain/compte/jetons-oauth'
+import { coordonneesDeLUsager } from '../../domain/coordonnees-usager'
 import { MotifId } from '../../domain/identifiants/motif-id'
 import { OrganisationId } from '../../domain/identifiants/organisation-id'
 import { ParticipationId } from '../../domain/identifiants/participation-id'
@@ -88,21 +89,16 @@ export const usagerToDomain = (payload: UsagerPayload): Usager => ({
   creation: payload.created_at,
   invitationCreee: payload.invitation_created_at,
   invitationAcceptee: payload.invitation_accepted_at,
-  coordonnees: {
+  coordonnees: coordonneesDeLUsager({
     adresse: payload.address,
     complementAdresse: payload.address_details,
     numeroAllocataire: payload.affiliation_number,
     caisseAffiliation: payload.caisse_affiliation,
     nomNaissance: payload.birth_name,
-    commune:
-      payload.city_code === null
-        ? null
-        : {
-            codeInsee: payload.city_code,
-            codePostal: payload.post_code,
-            nom: payload.city_name,
-          },
-  },
+    codeInsee: payload.city_code,
+    codePostal: payload.post_code,
+    nomDeCommune: payload.city_name,
+  }),
   responsableId:
     payload.responsible_id === null ? null : UsagerId(payload.responsible_id),
   notifierParEmail: payload.notify_by_email,

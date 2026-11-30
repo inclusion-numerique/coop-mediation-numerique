@@ -1,3 +1,4 @@
+import type { Adresse } from '@/features/beneficiaire/domain/adresse'
 import type { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import type { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
@@ -16,7 +17,7 @@ export type MergedBeneficiaire = {
   readonly email: Email | null
   readonly telephone: Telephone | null
   readonly mediateurId: MediateurId
-  readonly adresse: string | null
+  readonly adresse: Adresse | null
   readonly anneeNaissance: AnneeNaissance | null
   readonly commune: CommuneResidence['commune'] | null
 }
@@ -32,7 +33,7 @@ export type UsagerNormalise = {
   readonly prenom: Prenom | null
   readonly telephone: Telephone | null
   readonly email: Email | null
-  readonly adresse: string | null
+  readonly adresse: Adresse | null
   readonly anneeNaissance: AnneeNaissance | null
 }
 
@@ -42,7 +43,7 @@ export type DonneesDeFusion = {
   readonly telephone?: Telephone
   readonly prenom?: Prenom
   readonly nom?: Nom
-  readonly adresse?: string
+  readonly adresse?: Adresse
   readonly anneeNaissance?: AnneeNaissance
   readonly trancheAge?: TrancheAge | null
   readonly commune?: CommuneResidence['commune']
@@ -56,7 +57,7 @@ export type NouveauBeneficiaire = {
   readonly prenom: Prenom
   readonly telephone: Telephone | null
   readonly email: Email | null
-  readonly adresse: string | null
+  readonly adresse: Adresse | null
   readonly anneeNaissance: AnneeNaissance | null
   readonly trancheAge: TrancheAge | null
   readonly commune: CommuneResidence['commune'] | null
