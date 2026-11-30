@@ -1,4 +1,8 @@
-import { DateDEtat, remplaceLEtat } from '../../../domain/date-d-etat'
+import {
+  DateDEtat,
+  estFraiche,
+  remplaceLEtat,
+} from '../../../domain/date-d-etat'
 import type { MotifId } from '../../../domain/identifiants/motif-id'
 import type { RdvId } from '../../../domain/identifiants/rdv-id'
 import type { UsagerId } from '../../../domain/identifiants/usager-id'
@@ -34,6 +38,12 @@ export type EtatConnu = {
     readonly rdvs: ReadonlyMap<RdvId, Date>
     readonly usagers: ReadonlyMap<UsagerId, Date>
   }
+  readonly ecritsLe: {
+    readonly rdvs: ReadonlyMap<RdvId, DateDEtat>
+    readonly motifs: ReadonlyMap<MotifId, DateDEtat>
+    readonly lieux: ReadonlyMap<LieuId, DateDEtat>
+    readonly usagers: ReadonlyMap<UsagerId, DateDEtat>
+  }
 }
 
 export type DejaTraites = {
@@ -62,6 +72,21 @@ const supprimesApres = <Id>(
       .map(([id]) => id),
   )
 
+const ecritsRecemment = <Id>(
+  ecritsLe: ReadonlyMap<Id, DateDEtat>,
+  maintenant: Date,
+): ReadonlySet<Id> =>
+  new Set(
+    [...ecritsLe]
+      .filter(([, stocke]) => estFraiche({ stocke, maintenant }))
+      .map(([id]) => id),
+  )
+
+const reunis = <Id>(
+  premier: ReadonlySet<Id>,
+  second: ReadonlySet<Id>,
+): ReadonlySet<Id> => new Set([...premier, ...second])
+
 const sansLesUsagers =
   (usagers: ReadonlySet<UsagerId>) =>
   (rdv: Rdv): Rdv => ({
@@ -76,11 +101,13 @@ export const planifierLot = ({
   connu,
   dejaTraites,
   etatDu,
+  maintenant,
 }: {
   recus: readonly Rdv[]
   connu: EtatConnu
   dejaTraites: DejaTraites
   etatDu: Date
+  maintenant: Date
 }): PlanLot => {
   const usagersSupprimes = supprimesApres(connu.suppressions.usagers, etatDu)
   const ecrits = recus.map(sansLesUsagers(usagersSupprimes))
@@ -92,7 +119,10 @@ export const planifierLot = ({
       cle: (rdv) => rdv.id,
       modifie: rdvModifie,
       dejaTraites: new Set(),
-      aIgnorer: supprimesApres(connu.suppressions.rdvs, etatDu),
+      aIgnorer: reunis(
+        supprimesApres(connu.suppressions.rdvs, etatDu),
+        ecritsRecemment(connu.ecritsLe.rdvs, maintenant),
+      ),
     }),
     motifs: planifierModele({
       recus: motifsDe(ecrits),
@@ -100,7 +130,7 @@ export const planifierLot = ({
       cle: (motif) => motif.id,
       modifie: motifModifie,
       dejaTraites: dejaTraites.motifs,
-      aIgnorer: new Set(),
+      aIgnorer: ecritsRecemment(connu.ecritsLe.motifs, maintenant),
     }),
     lieux: planifierModele({
       recus: lieuxDe(ecrits),
@@ -108,7 +138,7 @@ export const planifierLot = ({
       cle: (lieu) => lieu.id,
       modifie: lieuModifie,
       dejaTraites: dejaTraites.lieux,
-      aIgnorer: new Set(),
+      aIgnorer: ecritsRecemment(connu.ecritsLe.lieux, maintenant),
     }),
     usagers: planifierModele({
       recus: usagersDe(recus),
@@ -116,7 +146,10 @@ export const planifierLot = ({
       cle: (usager) => usager.id,
       modifie: usagerModifie,
       dejaTraites: dejaTraites.usagers,
-      aIgnorer: usagersSupprimes,
+      aIgnorer: reunis(
+        usagersSupprimes,
+        ecritsRecemment(connu.ecritsLe.usagers, maintenant),
+      ),
     }),
   }
 }
@@ -130,17 +163,21 @@ export const rdvsASupprimer = ({
   enBase,
   recus,
   etatDu,
+  maintenant,
 }: {
   enBase: readonly RdvImporte[]
   recus: readonly Rdv[]
   etatDu: Date
+  maintenant: Date
 }): readonly RdvId[] => {
   const idsRecus = new Set(recus.map((rdv) => rdv.id))
 
   return enBase
     .filter(
       ({ id, etatLuLe }) =>
-        !idsRecus.has(id) && remplaceLEtat({ recu: etatDu, stocke: etatLuLe }),
+        !idsRecus.has(id) &&
+        remplaceLEtat({ recu: etatDu, stocke: etatLuLe }) &&
+        !estFraiche({ stocke: etatLuLe, maintenant }),
     )
     .map(({ id }) => id)
 }

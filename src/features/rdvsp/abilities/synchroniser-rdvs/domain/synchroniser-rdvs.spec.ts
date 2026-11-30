@@ -151,6 +151,12 @@ const etatInconnu: EtatConnu = {
   lieux: new Map(),
   usagers: new Map(),
   suppressions: { rdvs: new Map(), usagers: new Map() },
+  ecritsLe: {
+    rdvs: new Map(),
+    motifs: new Map(),
+    lieux: new Map(),
+    usagers: new Map(),
+  },
 }
 
 const dependances: SynchroniserRdvsPorts = {
@@ -575,10 +581,10 @@ describe('rendez-vous disparus', () => {
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 0 } }))
   })
 
-  it('supprime un rendez-vous écrit avant le début de la passe', async () => {
+  it('supprime un rendez-vous écrit il y a plus de cinq minutes', async () => {
     const resultat = await synchroniserLot({
       recus: [],
-      enBase: [importe(1, new Date('2026-09-01T09:58:59.999Z'))],
+      enBase: [importe(1, new Date('2026-09-01T09:54:59.999Z'))],
     })
 
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 1 } }))
@@ -651,6 +657,93 @@ describe('suppressions notifiées pendant la passe', () => {
     expect(resultat).toMatchObject(
       success({ lots: [{ rdvs: { aCreer: [{ participations: [] }] } }] }),
     )
+  })
+})
+
+describe('lignes écrites depuis moins de cinq minutes', () => {
+  const ilYAQuatreMinutes = DateDEtat(new Date('2026-09-01T09:56:00.000Z'))
+  const ilYASixMinutes = DateDEtat(new Date('2026-09-01T09:54:00.000Z'))
+
+  const rdvEcritLe = (ecritLe: DateDEtat): EtatConnu => ({
+    ...rdvConnu(rdvFixture(1, {})),
+    ecritsLe: { ...etatVide.ecritsLe, rdvs: new Map([[RdvId(1), ecritLe]]) },
+  })
+
+  const usagerEcritLe = (ecritLe: DateDEtat): EtatConnu => ({
+    ...usagerConnu(usagerFixture(200, {})),
+    ecritsLe: {
+      ...etatVide.ecritsLe,
+      usagers: new Map([[UsagerId(200), ecritLe]]),
+    },
+  })
+
+  const statutModifie = synchronise(
+    rdvFixture(1, { statutPresence: StatutPresence('seen') }),
+  )
+
+  const usagerRenomme = synchronise(
+    rdvFixture(1, {
+      participations: [
+        participationFixture(
+          1,
+          usagerFixture(200, { nom: NomExterne('Durand') }),
+          {},
+        ),
+      ],
+    }),
+  )
+
+  it('ignore un rendez-vous écrit il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [statutModifie],
+      connu: rdvEcritLe(ilYAQuatreMinutes),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { updated: 0, ignored: 1 } }),
+    )
+  })
+
+  it('met à jour un rendez-vous écrit il y a plus de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [statutModifie],
+      connu: rdvEcritLe(ilYASixMinutes),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { updated: 1, ignored: 0 } }),
+    )
+  })
+
+  it('ignore un usager écrit il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [usagerRenomme],
+      connu: usagerEcritLe(ilYAQuatreMinutes),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ usagers: { updated: 0, ignored: 1 } }),
+    )
+  })
+
+  it('ne rapproche pas un usager écrit il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [usagerRenomme],
+      connu: usagerEcritLe(ilYAQuatreMinutes),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rapprochements: [{ _tag: 'sansObjet' }] }),
+    )
+  })
+
+  it('ne supprime pas un rendez-vous écrit il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [],
+      enBase: [importe(1, new Date('2026-09-01T09:56:00.000Z'))],
+    })
+
+    expect(resultat).toMatchObject(success({ rdvs: { deleted: 0 } }))
   })
 })
 

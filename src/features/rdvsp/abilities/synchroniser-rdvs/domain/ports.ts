@@ -35,7 +35,7 @@ export type SupprimerMotifsOrphelins = (
 
 export type SupprimerRdvs = (suppression: {
   readonly rdvIds: readonly RdvId[]
-  readonly etatDu: Date
+  readonly ecritsAvant: Date
 }) => Promise<Result<void, EchecTechnique>>
 
 export type SynchroniserRdvsPorts = {

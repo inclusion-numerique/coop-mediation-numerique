@@ -18,3 +18,18 @@ export const remplaceLEtat = ({
   readonly stocke: DateDEtat
 }): boolean =>
   stocke._tag === 'inconnue' || recu.getTime() > stocke.le.getTime()
+
+const FRAICHEUR_EN_MS = 5 * 60_000
+
+export const limiteDeFraicheur = (maintenant: Date): Date =>
+  new Date(maintenant.getTime() - FRAICHEUR_EN_MS)
+
+export const estFraiche = ({
+  stocke,
+  maintenant,
+}: {
+  readonly stocke: DateDEtat
+  readonly maintenant: Date
+}): boolean =>
+  stocke._tag === 'connue' &&
+  stocke.le.getTime() > limiteDeFraicheur(maintenant).getTime()

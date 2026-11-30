@@ -40,6 +40,9 @@
 
 ## Règle: Une passe n'écrase pas un état plus récent que le sien
 
+Une passe laisse de côté ce qui a été écrit depuis moins de cinq minutes : une
+notification vient de l'apporter, et une autre passe a pu le faire juste avant.
+
 ### Scénario: Rendez-vous notifié pendant la passe
 
 * Étant donné un compte RDV à synchroniser
@@ -47,6 +50,8 @@
 * Et RDV Service Public renvoie ce rendez-vous au statut "unknown"
 * Quand je synchronise les rendez-vous
 * Alors le rendez-vous enregistré porte le statut "seen"
+* Et le bilan compte 1 rendez-vous ignoré
+* Et le bilan compte 0 rendez-vous mis à jour
 
 ### Scénario: Rendez-vous créé par une notification pendant la passe
 

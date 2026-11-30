@@ -15,7 +15,10 @@ import {
   rdvsASupprimer,
 } from '@/features/rdvsp/abilities/synchroniser-rdvs/domain/plan-rdvs'
 import type { CompteRdvUtilisable } from '@/features/rdvsp/domain/compte/compte-rdv'
-import { dateDEtatDeLaPasse } from '@/features/rdvsp/domain/date-d-etat'
+import {
+  dateDEtatDeLaPasse,
+  limiteDeFraicheur,
+} from '@/features/rdvsp/domain/date-d-etat'
 import type { ErreurRdvApi } from '@/features/rdvsp/domain/errors'
 import type { MediateurId } from '@/features/rdvsp/domain/identifiants/mediateur-id'
 import type { OrganisationId } from '@/features/rdvsp/domain/identifiants/organisation-id'
@@ -219,6 +222,7 @@ export const synchroniserRdvs =
           connu: connu.data,
           dejaTraites: acquis.data.traites,
           etatDu: dateDEtatDeLaPasse(maintenant),
+          maintenant,
         })
 
         const application = await appliquerPlan({
@@ -258,9 +262,13 @@ export const synchroniserRdvs =
       enBase: dejaImportes.data,
       recus: rdvsRecus,
       etatDu,
+      maintenant,
     })
 
-    const suppression = await supprimerRdvs({ rdvIds: rdvsSupprimes, etatDu })
+    const suppression = await supprimerRdvs({
+      rdvIds: rdvsSupprimes,
+      ecritsAvant: limiteDeFraicheur(maintenant),
+    })
 
     if (!suppression.success) {
       return suppression
