@@ -1,4 +1,5 @@
 import { prismaClient } from '@/configuration/prisma'
+import { DateDEtat } from '../../../../domain/date-d-etat'
 import { MediateurId } from '../../../../domain/identifiants/mediateur-id'
 import { rdvToDomain } from '../../../../implementations/prisma/rdv.transfer'
 import type {
@@ -44,5 +45,9 @@ export const rdvConnuParId: RdvConnuParId = async (rdvId) => {
 
   return row === null
     ? null
-    : { rdv: rdvToDomain(row), compteRenduRegle: row.compteRenduRegle }
+    : {
+        rdv: rdvToDomain(row),
+        compteRenduRegle: row.compteRenduRegle,
+        etatLuLe: DateDEtat(row.etatLuLe),
+      }
 }

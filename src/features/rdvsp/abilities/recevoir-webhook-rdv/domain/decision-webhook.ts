@@ -1,13 +1,16 @@
+import { type DateDEtat, remplaceLEtat } from '../../../domain/date-d-etat'
 import type { Rdv } from '../../../domain/rdv/rdv'
 import type { EvenementWebhook } from '../../../domain/webhook/evenement-webhook'
 
 export type RdvConnu = {
   readonly rdv: Rdv
   readonly compteRenduRegle: boolean
+  readonly etatLuLe: DateDEtat
 }
 
 export type RaisonIgnore =
   | 'dejaSupprime'
+  | 'etatPlusAncien'
   | 'horsFenetreDeSynchronisation'
   | 'reglageDuCompteRenduPreserve'
 
@@ -29,11 +32,13 @@ const webhookRdvModifie = (connu: Rdv, recu: Rdv): boolean =>
 export const decisionPourWebhookRdv = ({
   evenement,
   recu,
+  etatDu,
   connu,
   synchroniserDepuis,
 }: {
   evenement: EvenementWebhook
   recu: Rdv
+  etatDu: Date
   connu: RdvConnu | null
   synchroniserDepuis: Date | null
 }): DecisionWebhookRdv => {
@@ -41,6 +46,13 @@ export const decisionPourWebhookRdv = ({
     return connu === null
       ? { _tag: 'ignorer', raison: 'dejaSupprime' }
       : { _tag: 'supprimer' }
+  }
+
+  if (
+    connu !== null &&
+    !remplaceLEtat({ recu: etatDu, stocke: connu.etatLuLe })
+  ) {
+    return { _tag: 'ignorer', raison: 'etatPlusAncien' }
   }
 
   if (synchroniserDepuis !== null && recu.debut < synchroniserDepuis) {

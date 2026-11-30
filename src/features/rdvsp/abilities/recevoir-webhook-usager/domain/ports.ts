@@ -1,4 +1,5 @@
 import type { Result } from '@/libraries/result'
+import type { DateDEtat } from '../../../domain/date-d-etat'
 import type { PayloadInexploitable } from '../../../domain/errors'
 import type { UsagerId } from '../../../domain/identifiants/usager-id'
 import type { Usager } from '../../../domain/usager'
@@ -13,7 +14,12 @@ export type BeneficiairesLiesAUsager = (
   usagerId: UsagerId,
 ) => Promise<readonly BeneficiaireLie[]>
 
-export type MettreAJourUsager = (usager: Usager) => Promise<void>
+export type EtatDeLUsager = (usagerId: UsagerId) => Promise<DateDEtat>
+
+export type MettreAJourUsager = (mise: {
+  readonly usager: Usager
+  readonly etatDu: Date
+}) => Promise<void>
 
 export type AnonymiserEtSupprimerUsager = (
   anonymisation: AnonymisationDeLUsager,
@@ -22,6 +28,7 @@ export type AnonymiserEtSupprimerUsager = (
 export type RecevoirWebhookUsagerPorts = {
   readonly lireNotification: LireNotificationUsager
   readonly beneficiairesLies: BeneficiairesLiesAUsager
+  readonly etatDeLUsager: EtatDeLUsager
   readonly mettreAJour: MettreAJourUsager
   readonly anonymiserEtSupprimer: AnonymiserEtSupprimerUsager
 }

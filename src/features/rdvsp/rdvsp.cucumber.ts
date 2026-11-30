@@ -100,6 +100,7 @@ export const seedRdv = async ({
   compteRenduRegle = false,
   debut = new Date('2026-08-16T09:00:00.000Z'),
   dureeEnMinutes = 60,
+  etatLuLe = null,
 }: {
   id: number
   rdvAccountId: number
@@ -109,6 +110,7 @@ export const seedRdv = async ({
   compteRenduRegle?: boolean
   debut?: Date
   dureeEnMinutes?: number
+  etatLuLe?: Date | null
 }): Promise<number> => {
   await seedOrganisation({ id: organisationId })
 
@@ -125,6 +127,7 @@ export const seedRdv = async ({
       durationInMin: dureeEnMinutes,
       status,
       compteRenduRegle,
+      etatLuLe,
       collectif: false,
       usersCount: 0,
       urlForAgents: `https://rdv.anct.gouv.fr/admin/rdvs/${id}`,
@@ -313,6 +316,7 @@ export const rdvEnBase = async (rdvId: number) =>
       status: true,
       compteRenduRegle: true,
       rdvAccountId: true,
+      etatLuLe: true,
     },
   })
 

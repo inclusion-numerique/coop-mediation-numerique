@@ -26,6 +26,7 @@ import { messageDuWebhookUsager } from '@/features/rdvsp/abilities/recevoir-webh
 import { recevoirWebhookUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/domain/recevoir-webhook-usager'
 import { lireNotificationUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/api/notification-usager.params'
 import { beneficiairesLiesAUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/beneficiaires-lies.query'
+import { etatDeLUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/etat-de-l-usager.query'
 import {
   anonymiserEtSupprimerUsager,
   mettreAJourUsager,
@@ -64,28 +65,31 @@ const recevoirLeRdv = recevoirWebhookRdv({
 const recevoirLUsager = recevoirWebhookUsager({
   lireNotification: lireNotificationUsager,
   beneficiairesLies: beneficiairesLiesAUsager,
+  etatDeLUsager,
   mettreAJour: mettreAJourUsager,
   anonymiserEtSupprimer: anonymiserEtSupprimerUsager,
 })
 
 const traiter = aiguillerNotificationWebhook({
-  traiterRdv: async ({ evenement, donnees }) =>
+  traiterRdv: async ({ evenement, donnees, etatDu }) =>
     journaliserWebhook(
       messageDuWebhookRdv(
         await recevoirLeRdv({
           evenement,
           payload: donnees,
           maintenant: new Date(),
+          etatDu,
         }),
       ),
     ),
-  traiterUsager: async ({ evenement, donnees }) =>
+  traiterUsager: async ({ evenement, donnees, etatDu }) =>
     journaliserWebhook(
       messageDuWebhookUsager(
         await recevoirLUsager({
           evenement,
           payload: donnees,
           maintenant: new Date(),
+          etatDu,
         }),
       ),
     ),

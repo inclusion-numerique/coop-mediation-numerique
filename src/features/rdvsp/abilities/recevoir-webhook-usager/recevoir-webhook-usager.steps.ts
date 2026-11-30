@@ -4,6 +4,7 @@ import { prismaClient } from '@/configuration/prisma'
 import { recevoirWebhookUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/domain/recevoir-webhook-usager'
 import { lireNotificationUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/api/notification-usager.params'
 import { beneficiairesLiesAUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/beneficiaires-lies.query'
+import { etatDeLUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/etat-de-l-usager.query'
 import {
   anonymiserEtSupprimerUsager,
   mettreAJourUsager,
@@ -28,6 +29,7 @@ type Monde = World & {
 const recevoir = recevoirWebhookUsager({
   lireNotification: lireNotificationUsager,
   beneficiairesLies: beneficiairesLiesAUsager,
+  etatDeLUsager,
   mettreAJour: mettreAJourUsager,
   anonymiserEtSupprimer: anonymiserEtSupprimerUsager,
 })
@@ -122,6 +124,29 @@ When(
       evenement: EvenementWebhook('updated'),
       payload: notificationUsager(nom),
       maintenant: new Date(),
+      etatDu: new Date(),
+    })
+  },
+)
+
+Given(
+  'l’usager notifié reflète son état du {string}',
+  async (etatDu: string) => {
+    await prismaClient.rdvUser.update({
+      where: { id: USAGER_ID },
+      data: { etatLuLe: new Date(etatDu) },
+    })
+  },
+)
+
+When(
+  'RDV Service Public notifie la mise à jour de l’usager sous le nom {string} dans son état du {string}',
+  async function (this: Monde, nom: string, etatDu: string) {
+    this.resultat = await recevoir({
+      evenement: EvenementWebhook('updated'),
+      payload: notificationUsager(nom),
+      maintenant: new Date(),
+      etatDu: new Date(etatDu),
     })
   },
 )
@@ -133,6 +158,7 @@ When(
       evenement: EvenementWebhook('created'),
       payload: notificationUsager('Durand'),
       maintenant: new Date(),
+      etatDu: new Date(),
     })
   },
 )
@@ -144,6 +170,7 @@ When(
       evenement: EvenementWebhook('destroyed'),
       payload: notificationUsager('Dupont'),
       maintenant: new Date(),
+      etatDu: new Date(),
     })
   },
 )

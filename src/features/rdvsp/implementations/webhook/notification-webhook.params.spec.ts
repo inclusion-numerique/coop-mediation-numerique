@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest'
+import { EvenementWebhook } from '../../domain/webhook/evenement-webhook'
+import { lireNotificationWebhook } from './notification-webhook.params'
+
+const enveloppe = (meta: Record<string, unknown>) => ({
+  data: { id: 1 },
+  meta: { model: 'Rdv', event: 'updated', ...meta },
+})
+
+describe('lireNotificationWebhook', () => {
+  it('date l’état notifié de l’instant où RDV l’a lu', () => {
+    expect(
+      lireNotificationWebhook(
+        enveloppe({
+          payload_computed_at: '2026-11-30T11:00:02.123+01:00',
+          event_occurred_at: '2026-11-30T11:00:01.000+01:00',
+        }),
+      ),
+    ).toStrictEqual({
+      _tag: 'rdv',
+      evenement: EvenementWebhook('updated'),
+      donnees: { id: 1 },
+      etatDu: new Date('2026-11-30T10:00:02.123Z'),
+    })
+  })
+
+  it('se replie sur l’ancien horodatage quand les dates récentes manquent', () => {
+    expect(
+      lireNotificationWebhook(
+        enveloppe({ timestamp: '2026-11-30T10:00:00.000Z' }),
+      ),
+    ).toStrictEqual({
+      _tag: 'rdv',
+      evenement: EvenementWebhook('updated'),
+      donnees: { id: 1 },
+      etatDu: new Date('2026-11-30T10:00:00.000Z'),
+    })
+  })
+
+  it('signale une notification qui ne porte aucune date', () => {
+    expect(lireNotificationWebhook(enveloppe({}))).toStrictEqual({
+      _tag: 'nonDatee',
+      modele: 'Rdv',
+    })
+  })
+
+  it('ignore une date illisible plutôt que d’inventer un instant', () => {
+    expect(
+      lireNotificationWebhook(enveloppe({ payload_computed_at: 'hier' })),
+    ).toStrictEqual({ _tag: 'nonDatee', modele: 'Rdv' })
+  })
+})

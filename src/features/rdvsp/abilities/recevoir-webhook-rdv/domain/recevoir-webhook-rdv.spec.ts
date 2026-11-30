@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { EchecTechnique, failure, success } from '@/libraries/result'
+import { DateDEtat } from '../../../domain/date-d-etat'
 import { PayloadInexploitable } from '../../../domain/errors'
 import { MediateurId } from '../../../domain/identifiants/mediateur-id'
 import { MotifId } from '../../../domain/identifiants/motif-id'
@@ -153,22 +154,30 @@ const dependances: RecevoirWebhookRdvPorts = {
   rapprocherLesBeneficiaires: async () => success({ skipped: [] }),
 }
 
+const etatDu = new Date('2026-08-20T09:59:00.000Z')
+
 const misAJour = {
   evenement: EvenementWebhook('updated'),
   payload: {},
   maintenant,
+  etatDu,
 }
 const detruit = {
   evenement: EvenementWebhook('destroyed'),
   payload: {},
   maintenant,
+  etatDu,
 }
 
 const recu = (rdvRecu: Rdv) => () => success({ agentId, rdv: rdvRecu })
 
 const connu =
-  (rdvConnu: Rdv, compteRenduRegle: boolean) =>
-  async (): Promise<RdvConnu> => ({ rdv: rdvConnu, compteRenduRegle })
+  (rdvConnu: Rdv, compteRenduRegle: boolean, etatLuLe: Date | null = null) =>
+  async (): Promise<RdvConnu> => ({
+    rdv: rdvConnu,
+    compteRenduRegle,
+    etatLuLe: DateDEtat(etatLuLe),
+  })
 
 describe('recevoir une notification portant sur un rendez-vous', () => {
   it('enregistre un rendez-vous inconnu', async () => {
@@ -312,6 +321,72 @@ describe('recevoir une notification portant sur un rendez-vous', () => {
     expect(await recevoirWebhookRdv(dependances)(detruit)).toEqual(
       success({ _tag: 'ignore', raison: 'dejaSupprime' }),
     )
+  })
+
+  describe('ordre des états', () => {
+    it('ignore une notification plus ancienne que l’état enregistré', async () => {
+      const resultat = await recevoirWebhookRdv({
+        ...dependances,
+        rdvConnuParId: connu(
+          rdv({}),
+          false,
+          new Date('2026-08-20T09:59:00.001Z'),
+        ),
+        lireNotification: recu(
+          rdv({ statutPresence: StatutPresence('noshow') }),
+        ),
+      })(misAJour)
+
+      expect(resultat).toEqual(
+        success({ _tag: 'ignore', raison: 'etatPlusAncien' }),
+      )
+    })
+
+    it('ignore une notification du même instant que l’état enregistré', async () => {
+      const resultat = await recevoirWebhookRdv({
+        ...dependances,
+        rdvConnuParId: connu(rdv({}), false, etatDu),
+      })(misAJour)
+
+      expect(resultat).toEqual(
+        success({ _tag: 'ignore', raison: 'etatPlusAncien' }),
+      )
+    })
+
+    it('enregistre une notification plus récente que l’état enregistré', async () => {
+      const resultat = await recevoirWebhookRdv({
+        ...dependances,
+        rdvConnuParId: connu(
+          rdv({}),
+          false,
+          new Date('2026-08-20T09:58:59.999Z'),
+        ),
+      })(misAJour)
+
+      expect(resultat).toEqual(enregistre(rdv({})))
+    })
+
+    it('n’écarte pas une sortie de fenêtre au nom d’un état plus récent quand la notification est plus ancienne', async () => {
+      const resultat = await recevoirWebhookRdv({
+        ...dependances,
+        comptePourWebhook: async () => ({
+          synchroniserDepuis: fenetre,
+          mediateurId: null,
+        }),
+        lireNotification: recu(
+          rdv({ debut: new Date('2026-07-01T09:00:00.000Z') }),
+        ),
+        rdvConnuParId: connu(
+          rdv({}),
+          false,
+          new Date('2026-08-20T10:00:00.000Z'),
+        ),
+      })(misAJour)
+
+      expect(resultat).toEqual(
+        success({ _tag: 'ignore', raison: 'etatPlusAncien' }),
+      )
+    })
   })
 
   describe('fenêtre de synchronisation', () => {

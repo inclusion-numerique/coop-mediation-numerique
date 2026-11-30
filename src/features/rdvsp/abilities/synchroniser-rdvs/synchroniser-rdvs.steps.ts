@@ -165,6 +165,26 @@ Given(
 )
 
 Given(
+  'un rendez-vous enregistré au statut {string} par une notification reçue pendant la passe',
+  async (statut: string) => {
+    await seedRdv({
+      id: RDV_ID,
+      rdvAccountId: AGENT_ID,
+      organisationId: ORGANISATION_ID,
+      status: StatutPresence.schema.parse(statut),
+      debut: new Date('2026-09-01T09:00:00.000Z'),
+      etatLuLe: new Date(),
+    })
+    await seedParticipation({
+      id: PARTICIPATION_ID,
+      rdvId: RDV_ID,
+      usagerId: USAGER_ID,
+      status: StatutPresence.schema.parse(statut),
+    })
+  },
+)
+
+Given(
   'RDV Service Public renvoie ce rendez-vous au statut {string}',
   function (this: Monde, statut: string) {
     this.recus = [{ rdv: rdvRecu(statut), brut: { id: RDV_ID } }]

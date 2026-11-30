@@ -24,6 +24,7 @@ export type AppliquerPlanLot = (application: {
   readonly compte: CompteRdvUtilisable
   readonly plan: PlanLot
   readonly bruts: ReadonlyMap<RdvId, unknown>
+  readonly etatDu: Date
 }) => Promise<Result<void, EchecTechnique>>
 
 export type SupprimerMotifsOrphelins = (

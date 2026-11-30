@@ -12,6 +12,7 @@ export const recevoirWebhookUsager =
   ({
     lireNotification,
     beneficiairesLies,
+    etatDeLUsager,
     mettreAJour,
     anonymiserEtSupprimer,
   }: RecevoirWebhookUsagerPorts) =>
@@ -19,10 +20,12 @@ export const recevoirWebhookUsager =
     evenement,
     payload,
     maintenant,
+    etatDu,
   }: {
     readonly evenement: EvenementWebhook
     readonly payload: unknown
     readonly maintenant: Date
+    readonly etatDu: Date
   }): Promise<Result<WebhookUsagerTraite, EchecDeRecevoirWebhookUsager>> => {
     const notification = lireNotification(payload)
 
@@ -36,6 +39,8 @@ export const recevoirWebhookUsager =
     const decision = decisionPourWebhookUsager({
       evenement,
       beneficiairesLies: beneficiaires,
+      etatDu,
+      etatConnu: await etatDeLUsager(usager.id),
     })
 
     if (decision._tag === 'ignorer') {
@@ -43,7 +48,7 @@ export const recevoirWebhookUsager =
     }
 
     if (decision._tag === 'mettreAJour') {
-      await mettreAJour(usager)
+      await mettreAJour({ usager, etatDu })
       return success({ _tag: 'misAJour', usager })
     }
 

@@ -15,6 +15,7 @@ import {
   rdvsASupprimer,
 } from '@/features/rdvsp/abilities/synchroniser-rdvs/domain/plan-rdvs'
 import type { CompteRdvUtilisable } from '@/features/rdvsp/domain/compte/compte-rdv'
+import { dateDEtatDeLaPasse } from '@/features/rdvsp/domain/date-d-etat'
 import type { ErreurRdvApi } from '@/features/rdvsp/domain/errors'
 import type { MediateurId } from '@/features/rdvsp/domain/identifiants/mediateur-id'
 import type { OrganisationId } from '@/features/rdvsp/domain/identifiants/organisation-id'
@@ -213,7 +214,12 @@ export const synchroniserRdvs =
           dejaTraites: acquis.data.traites,
         })
 
-        const application = await appliquerPlan({ compte, plan, bruts })
+        const application = await appliquerPlan({
+          compte,
+          plan,
+          bruts,
+          etatDu: dateDEtatDeLaPasse(maintenant),
+        })
 
         if (!application.success) {
           return application

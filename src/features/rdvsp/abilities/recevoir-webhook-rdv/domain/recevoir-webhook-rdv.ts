@@ -37,10 +37,12 @@ export const recevoirWebhookRdv =
     evenement,
     payload,
     maintenant,
+    etatDu,
   }: {
     readonly evenement: EvenementWebhook
     readonly payload: unknown
     readonly maintenant: Date
+    readonly etatDu: Date
   }): Promise<Result<WebhookRdvTraite, EchecDeRecevoirWebhookRdv>> => {
     const notification = lireNotification(payload)
 
@@ -58,6 +60,7 @@ export const recevoirWebhookRdv =
     const decision = decisionPourWebhookRdv({
       evenement,
       recu: rdv,
+      etatDu,
       connu: await rdvConnuParId(rdv.id),
       synchroniserDepuis: compte.synchroniserDepuis,
     })
@@ -75,7 +78,7 @@ export const recevoirWebhookRdv =
       return success({ _tag: 'ignore', raison: 'organisationInconnue' })
     }
 
-    await enregistrer({ rdv, brut: payload })
+    await enregistrer({ rdv, brut: payload, etatDu })
 
     const rapprochement = await rapprocherLesUsagers({
       lireLesUsagersARapprocher,

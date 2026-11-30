@@ -1,3 +1,4 @@
+import { type DateDEtat, remplaceLEtat } from '../../../domain/date-d-etat'
 import type { BeneficiaireId } from '../../../domain/identifiants/beneficiaire-id'
 import type { EvenementWebhook } from '../../../domain/webhook/evenement-webhook'
 
@@ -10,14 +11,21 @@ export type DecisionWebhookUsager =
   | { readonly _tag: 'mettreAJour' }
   | { readonly _tag: 'anonymiserEtSupprimer' }
 
-export type RaisonIgnoreUsager = 'creationDeferee' | 'usagerNonSuivi'
+export type RaisonIgnoreUsager =
+  | 'creationDeferee'
+  | 'usagerNonSuivi'
+  | 'etatPlusAncien'
 
 export const decisionPourWebhookUsager = ({
   evenement,
   beneficiairesLies,
+  etatDu,
+  etatConnu,
 }: {
   evenement: EvenementWebhook
   beneficiairesLies: readonly BeneficiaireLie[]
+  etatDu: Date
+  etatConnu: DateDEtat
 }): DecisionWebhookUsager => {
   if (evenement === 'created') {
     return { _tag: 'ignorer', raison: 'creationDeferee' }
@@ -27,7 +35,11 @@ export const decisionPourWebhookUsager = ({
     return { _tag: 'anonymiserEtSupprimer' }
   }
 
-  return beneficiairesLies.length === 0
-    ? { _tag: 'ignorer', raison: 'usagerNonSuivi' }
-    : { _tag: 'mettreAJour' }
+  if (beneficiairesLies.length === 0) {
+    return { _tag: 'ignorer', raison: 'usagerNonSuivi' }
+  }
+
+  return remplaceLEtat({ recu: etatDu, stocke: etatConnu })
+    ? { _tag: 'mettreAJour' }
+    : { _tag: 'ignorer', raison: 'etatPlusAncien' }
 }

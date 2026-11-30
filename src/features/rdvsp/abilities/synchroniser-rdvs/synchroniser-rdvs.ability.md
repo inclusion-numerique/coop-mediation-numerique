@@ -38,6 +38,16 @@
 * Alors le rendez-vous n’est plus enregistré
 * Et le bilan compte 1 rendez-vous supprimé
 
+## Règle: Une passe n'écrase pas un état plus récent que le sien
+
+### Scénario: Rendez-vous notifié pendant la passe
+
+* Étant donné un compte RDV à synchroniser
+* Et un rendez-vous enregistré au statut "seen" par une notification reçue pendant la passe
+* Et RDV Service Public renvoie ce rendez-vous au statut "unknown"
+* Quand je synchronise les rendez-vous
+* Alors le rendez-vous enregistré porte le statut "seen"
+
 ## Règle: Un échec de l'API laisse la base intacte
 
 ### Scénario: RDV Service Public injoignable

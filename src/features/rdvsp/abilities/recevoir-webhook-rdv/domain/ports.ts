@@ -32,6 +32,7 @@ export type RdvConnuParId = (rdvId: RdvId) => Promise<RdvConnu | null>
 export type EnregistrerRdvDeLaNotification = (enregistrement: {
   readonly rdv: Rdv
   readonly brut: unknown
+  readonly etatDu: Date
 }) => Promise<void>
 
 export type SupprimerRdvDeLaNotification = (rdvId: RdvId) => Promise<void>
