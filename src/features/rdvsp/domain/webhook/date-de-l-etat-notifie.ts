@@ -9,3 +9,9 @@ export const dateDeLEtatNotifie = ({
   survenueLe,
   horodatage,
 }: DatesDeLaNotification): Date | null => calculeeLe ?? survenueLe ?? horodatage
+
+export const dateDeLaModification = ({
+  survenueLe,
+  horodatage,
+}: Omit<DatesDeLaNotification, 'calculeeLe'>): Date | null =>
+  survenueLe ?? horodatage

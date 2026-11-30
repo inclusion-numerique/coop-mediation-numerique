@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   type DatesDeLaNotification,
+  dateDeLaModification,
   dateDeLEtatNotifie,
 } from './date-de-l-etat-notifie'
 
@@ -32,5 +33,23 @@ describe('dateDeLEtatNotifie', () => {
     ],
   ])('retient %s', (_, dates, attendu) => {
     expect(dateDeLEtatNotifie(dates)).toStrictEqual(attendu)
+  })
+})
+
+describe('dateDeLaModification', () => {
+  it.each<[string, Omit<DatesDeLaNotification, 'calculeeLe'>, Date | null]>([
+    ['l’instant de la modification', { survenueLe, horodatage }, survenueLe],
+    [
+      'à défaut, l’ancien horodatage',
+      { survenueLe: null, horodatage },
+      horodatage,
+    ],
+    [
+      'aucune date sans horodatage',
+      { survenueLe: null, horodatage: null },
+      null,
+    ],
+  ])('retient %s', (_, dates, attendu) => {
+    expect(dateDeLaModification(dates)).toStrictEqual(attendu)
   })
 })

@@ -1,5 +1,8 @@
 import { z } from 'zod'
-import { dateDeLEtatNotifie } from '../../domain/webhook/date-de-l-etat-notifie'
+import {
+  dateDeLaModification,
+  dateDeLEtatNotifie,
+} from '../../domain/webhook/date-de-l-etat-notifie'
 import {
   EvenementWebhook,
   evenementsWebhook,
@@ -57,7 +60,9 @@ export const lireNotificationWebhook = (
         evenement: EvenementWebhook(event),
         donnees: analyse.data.data,
         etatDu,
-        modifieLe:
-          dateLisible(event_occurred_at) ?? dateLisible(timestamp) ?? null,
+        modifieLe: dateDeLaModification({
+          survenueLe: dateLisible(event_occurred_at),
+          horodatage: dateLisible(timestamp),
+        }),
       }
 }

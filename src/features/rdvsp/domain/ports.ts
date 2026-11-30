@@ -140,11 +140,13 @@ export type RevoquerJetons = (
   jetons: JetonsOAuth,
 ) => Promise<Result<void, ErreurRdvApi>>
 
-export type SuppressionNotifiee = {
-  readonly modele: 'rdv' | 'usager'
-  readonly id: number
-  readonly supprimeLe: Date
-}
+export type SuppressionNotifiee =
+  | { readonly modele: 'rdv'; readonly id: RdvId; readonly supprimeLe: Date }
+  | {
+      readonly modele: 'usager'
+      readonly id: UsagerId
+      readonly supprimeLe: Date
+    }
 
 export type TracerUneSuppression = (
   suppression: SuppressionNotifiee,
@@ -160,7 +162,7 @@ export type ModificationDUsager = {
   readonly modifieLe: Date | null
 }
 
-export type PropagerLaModificationDUsager = (
-  modification: ModificationDUsager,
-  maintenant: Date,
-) => Promise<void>
+export type PropagerLaModificationDUsager = (propagation: {
+  readonly modification: ModificationDUsager
+  readonly maintenant: Date
+}) => Promise<void>

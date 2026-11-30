@@ -49,7 +49,7 @@ describe('message du webhook rendez-vous', () => {
   }>([
     {
       cas: 'dit ce qui est arrivé au rendez-vous traité',
-      resultat: success({ _tag: 'supprime', rdvId: RdvId(1) }),
+      resultat: success({ _tag: 'supprime', rdvId: RdvId(1), trace: null }),
       message: 'rendez-vous supprime',
     },
     {

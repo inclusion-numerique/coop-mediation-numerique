@@ -269,7 +269,7 @@ export const synchroniserRdvs =
 
         await Promise.all(
           modifications.map((modification) =>
-            propagerLaModificationDUsager(modification, maintenant),
+            propagerLaModificationDUsager({ modification, maintenant }),
           ),
         )
 

@@ -48,20 +48,26 @@ const compteApresConnexion = ({
   inclureRdvsDansActivites: existant?.inclureRdvsDansActivites ?? true,
 })
 
+export type Usurpation =
+  | { readonly _tag: 'aucune' }
+  | {
+      readonly _tag: 'enCours'
+      readonly usurpateurId: UtilisateurCoopId
+      readonly compteDeTest: boolean
+    }
+
 const emailsAdmis = async ({
   emailUtilisateur,
-  usurpateurId,
-  compteDeTest,
+  usurpation,
   emailDeLUsurpateur,
 }: {
   emailUtilisateur: EmailExterne
-  usurpateurId: UtilisateurCoopId | null
-  compteDeTest: boolean
+  usurpation: Usurpation
   emailDeLUsurpateur: ConnecterCompteRdvPorts['emailDeLUsurpateur']
 }): Promise<readonly EmailExterne[]> => {
   const emailDeDemonstration =
-    compteDeTest && usurpateurId !== null
-      ? await emailDeLUsurpateur(usurpateurId)
+    usurpation._tag === 'enCours' && usurpation.compteDeTest
+      ? await emailDeLUsurpateur(usurpation.usurpateurId)
       : null
 
   return emailDeDemonstration === null
@@ -93,15 +99,13 @@ export const connecterCompteRdv =
     emailUtilisateur,
     code,
     maintenant,
-    usurpateurId,
-    compteDeTest,
+    usurpation,
   }: {
     readonly utilisateurId: UtilisateurCoopId
     readonly emailUtilisateur: EmailExterne
     readonly code: CodeAutorisation
     readonly maintenant: Date
-    readonly usurpateurId: UtilisateurCoopId | null
-    readonly compteDeTest: boolean
+    readonly usurpation: Usurpation
   }): Promise<Result<CompteConnecte, EchecDeConnecterCompteRdv>> => {
     const jetons = await echangerCode(code)
 
@@ -117,8 +121,7 @@ export const connecterCompteRdv =
 
     const admis = await emailsAdmis({
       emailUtilisateur,
-      usurpateurId,
-      compteDeTest,
+      usurpation,
       emailDeLUsurpateur,
     })
 

@@ -16,7 +16,7 @@ import {
   PrenomExterne,
 } from '../../../domain/identite'
 import { NomAtelier, NomMotif } from '../../../domain/libelle'
-import type { UsagerExterne } from '../../../domain/ports'
+import type { SuppressionNotifiee, UsagerExterne } from '../../../domain/ports'
 import { AdresseRdv } from '../../../domain/rdv/adresse-rdv'
 import { DureeEnMinutes } from '../../../domain/rdv/duree-en-minutes'
 import { type Lieu, LieuId, NomLieu } from '../../../domain/rdv/lieu'
@@ -173,6 +173,12 @@ const detruit = {
 
 const recu = (rdvRecu: Rdv) => () => success({ agentId, rdv: rdvRecu })
 
+const traceDeLaSuppression: SuppressionNotifiee = {
+  modele: 'rdv',
+  id: RdvId(1),
+  supprimeLe: etatDu,
+}
+
 const connu =
   (rdvConnu: Rdv, compteRenduRegle: boolean, etatLuLe: Date | null = null) =>
   async (): Promise<RdvConnu> => ({
@@ -316,12 +322,22 @@ describe('recevoir une notification portant sur un rendez-vous', () => {
       rdvConnuParId: connu(rdv({}), false),
     })(detruit)
 
-    expect(resultat).toEqual(success({ _tag: 'supprime', rdvId: RdvId(1) }))
+    expect(resultat).toEqual(
+      success({
+        _tag: 'supprime',
+        rdvId: RdvId(1),
+        trace: traceDeLaSuppression,
+      }),
+    )
   })
 
   it('ignore une suppression déjà appliquée — la notification peut arriver deux fois', async () => {
     expect(await recevoirWebhookRdv(dependances)(detruit)).toEqual(
-      success({ _tag: 'ignore', raison: 'dejaSupprime' }),
+      success({
+        _tag: 'ignore',
+        raison: 'dejaSupprime',
+        trace: traceDeLaSuppression,
+      }),
     )
   })
 
@@ -419,7 +435,9 @@ describe('recevoir une notification portant sur un rendez-vous', () => {
         rdvConnuParId: connu(ancien, false),
       })(misAJour)
 
-      expect(resultat).toEqual(success({ _tag: 'supprime', rdvId: RdvId(1) }))
+      expect(resultat).toEqual(
+        success({ _tag: 'supprime', rdvId: RdvId(1), trace: null }),
+      )
     })
 
     it('accepte un rendez-vous qui commence à la fenêtre elle-même', async () => {
@@ -528,7 +546,13 @@ describe('recevoir une notification portant sur un rendez-vous', () => {
         rdvConnuParId: connu(rdv({}), true),
       })(detruit)
 
-      expect(resultat).toEqual(success({ _tag: 'supprime', rdvId: RdvId(1) }))
+      expect(resultat).toEqual(
+        success({
+          _tag: 'supprime',
+          rdvId: RdvId(1),
+          trace: traceDeLaSuppression,
+        }),
+      )
     })
   })
 })

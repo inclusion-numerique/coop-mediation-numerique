@@ -4,8 +4,12 @@ import { actionBuilder } from '@/configuration/nextjs'
 import { getServerUrl } from '@/configuration/projet/serveur'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
-import { lireLaFiche } from '@/features/beneficiaire/abilities/synchroniser-avec-l-usager-externe/implementations/prisma/fiche.query'
-import { champsAEnvoyerDepuisLaFiche } from '@/features/beneficiaire/abilities/synchroniser-avec-l-usager-externe/implementations/rdv-service-public/champs-a-envoyer.adapter'
+import { champsAEnvoyerALUsagerExterne } from '@/features/beneficiaire/abilities/champs-a-envoyer-a-l-usager-externe/domain/champs-a-envoyer-a-l-usager-externe'
+import { lireLaFiche } from '@/features/beneficiaire/abilities/champs-a-envoyer-a-l-usager-externe/implementations/prisma/fiche.query'
+import { champsAEnvoyerBruts } from '@/features/beneficiaire/abilities/champs-a-envoyer-a-l-usager-externe/implementations/rdv-service-public/champs-a-envoyer.transfer'
+import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
+import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
+import { champsPartages } from '@/features/beneficiaire/implementations/rdv-service-public/champs-partages.transfer'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
 import { PRENDRE_RENDEZ_VOUS_ERRORS } from '@/features/rdvsp/abilities/prendre-rendez-vous/action/prendre-rendez-vous.errors'
 import { PrendreRendezVousValidation } from '@/features/rdvsp/abilities/prendre-rendez-vous/action/prendre-rendez-vous.validation'
@@ -23,6 +27,7 @@ import { configurationRdvServicePublic } from '@/features/rdvsp/implementations/
 import { enregistrerLesJetons } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.mutation'
 import { jetonsCourants } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.query'
 import { fromResult, withInput } from '@/libraries/nextjs'
+import { success } from '@/libraries/result'
 
 export const prendreRendezVousAction = actionBuilder()
   .use(withAuth())
@@ -43,7 +48,25 @@ export const prendreRendezVousAction = actionBuilder()
           compteDuMediateur,
           creerDemandeRdv: rdvServicePublic.creerDemandeRdv,
           usagerDeReference,
-          champsAEnvoyer: champsAEnvoyerDepuisLaFiche(lireLaFiche),
+          champsAEnvoyer: async ({
+            beneficiaireId,
+            reference,
+            estUnProche,
+            maintenant,
+          }) => {
+            const champs = await champsAEnvoyerALUsagerExterne({ lireLaFiche })(
+              {
+                beneficiaireId: BeneficiaireId(beneficiaireId),
+                mediateurId: MediateurId(mediateur.id),
+                reference: champsPartages(maintenant)(reference),
+                estUnProche,
+                maintenant,
+              },
+            )
+            return champs.success
+              ? success(champsAEnvoyerBruts(champs.data))
+              : champs
+          },
           modifierUsager: rdvServicePublic.modifierUsager,
           lierUsager: lierUsagerAuBeneficiaire,
           urlDossierBeneficiaire: (id) =>

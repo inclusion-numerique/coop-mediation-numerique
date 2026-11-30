@@ -1,6 +1,7 @@
 import { type Result, success } from '@/libraries/result'
 import { modificationDeLUsager } from '../../../domain/champs-partages'
 import { DateDEtat } from '../../../domain/date-d-etat'
+import type { SuppressionNotifiee } from '../../../domain/ports'
 import type { EvenementWebhook } from '../../../domain/webhook/evenement-webhook'
 import { decisionPourWebhookUsager } from './decision-webhook-usager'
 import type { EchecDeRecevoirWebhookUsager } from './errors'
@@ -67,7 +68,7 @@ export const recevoirWebhookUsager =
             })
 
       if (modification !== null) {
-        await propagerLaModification(modification, maintenant)
+        await propagerLaModification({ modification, maintenant })
       }
 
       return success({ _tag: 'misAJour', usager, modification })
@@ -79,12 +80,14 @@ export const recevoirWebhookUsager =
       anonymiseLe: maintenant,
     }
 
-    await tracerLaSuppression({
+    const trace: SuppressionNotifiee = {
       modele: 'usager',
       id: usager.id,
       supprimeLe: etatDu,
-    })
+    }
+
+    await tracerLaSuppression(trace)
     await anonymiserEtSupprimer(anonymisation)
 
-    return success({ _tag: 'anonymiseEtSupprime', ...anonymisation })
+    return success({ _tag: 'anonymiseEtSupprime', ...anonymisation, trace })
   }

@@ -118,13 +118,17 @@ const reunir = (
 })
 
 const mettreAJourLUsager = async ({
-  ports: { usagerDeReference, champsAEnvoyer, modifierUsager },
+  usagerDeReference,
+  champsAEnvoyer,
+  modifierUsager,
   compte,
   beneficiaire,
   usagerId,
   maintenant,
 }: {
-  ports: PrendreRendezVousPorts
+  usagerDeReference: PrendreRendezVousPorts['usagerDeReference']
+  champsAEnvoyer: PrendreRendezVousPorts['champsAEnvoyer']
+  modifierUsager: PrendreRendezVousPorts['modifierUsager']
   compte: CompteRdvUtilisable
   beneficiaire: BeneficiaireCible
   usagerId: UsagerId
@@ -174,7 +178,16 @@ const demandePourBeneficiaire = (
 })
 
 export const prendreRendezVous =
-  (ports: PrendreRendezVousPorts) =>
+  ({
+    beneficiaireADemander,
+    compteDuMediateur,
+    creerDemandeRdv,
+    lierUsager,
+    urlDossierBeneficiaire,
+    usagerDeReference,
+    champsAEnvoyer,
+    modifierUsager,
+  }: PrendreRendezVousPorts) =>
   async ({
     utilisateurId,
     mediateurId,
@@ -186,14 +199,6 @@ export const prendreRendezVous =
     readonly beneficiaireId: BeneficiaireCibleId
     readonly maintenant: Date
   }): Promise<Result<RendezVousDemande, EchecDePrendreRendezVous>> => {
-    const {
-      beneficiaireADemander,
-      compteDuMediateur,
-      creerDemandeRdv,
-      lierUsager,
-      urlDossierBeneficiaire,
-    } = ports
-
     const verifie = verifierBeneficiaire({
       beneficiaire: await beneficiaireADemander(beneficiaireId),
       mediateurId,
@@ -214,7 +219,9 @@ export const prendreRendezVous =
       verifie.data.usagerId === null
         ? null
         : await mettreAJourLUsager({
-            ports,
+            usagerDeReference,
+            champsAEnvoyer,
+            modifierUsager,
             compte: compte.data,
             beneficiaire: verifie.data,
             usagerId: verifie.data.usagerId,

@@ -12,11 +12,11 @@ import { mettreAJourLeBeneficiaire } from '@/features/beneficiaire/abilities/cre
 import { demandeSignalee } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/rdv-service-public/demande-signalee.adapter'
 import type { DemandeDUsagersExternes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/rdv-service-public/usager-externe.transfer'
 import { signalerLesUsagersEcartes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/telemetrie/usagers-ecartes.adapter'
-import { mettreAJourDepuisLUsagerExterne } from '@/features/beneficiaire/abilities/synchroniser-avec-l-usager-externe/domain/mettre-a-jour-depuis-l-usager-externe'
-import { lireLesFichesLiees } from '@/features/beneficiaire/abilities/synchroniser-avec-l-usager-externe/implementations/prisma/fiches-liees.query'
-import { mettreAJourLaFiche } from '@/features/beneficiaire/abilities/synchroniser-avec-l-usager-externe/implementations/prisma/mettre-a-jour-la-fiche.mutation'
-import { usagerModifie } from '@/features/beneficiaire/abilities/synchroniser-avec-l-usager-externe/implementations/rdv-service-public/usager-modifie.transfer'
-import { signalerLEchecDeMiseAJour } from '@/features/beneficiaire/abilities/synchroniser-avec-l-usager-externe/implementations/telemetrie/echec-de-mise-a-jour.adapter'
+import { mettreAJourLesFichesLiees } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/domain/mettre-a-jour-les-fiches-liees'
+import { lireLesFichesLiees } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/prisma/fiches-liees.query'
+import { usagerModifie } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/rdv-service-public/usager-modifie.transfer'
+import { signalerLEchecDeMiseAJour } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/telemetrie/echec-de-mise-a-jour.adapter'
+import { mettreAJourLaFicheLiee } from '@/features/beneficiaire/implementations/prisma/fiche-liee.mutation'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
 import { DECLENCHER_SYNCHRONISATION_ERRORS } from '@/features/rdvsp/abilities/declencher-synchronisation/action/declencher-synchronisation.errors'
 import { DeclencherSynchronisationValidation } from '@/features/rdvsp/abilities/declencher-synchronisation/action/declencher-synchronisation.validation'
@@ -62,17 +62,17 @@ const rdvServicePublic = rdvServicePublicApi({
   jetonsCourants,
 })
 
-const mettreAJourLesFichesLiees = mettreAJourDepuisLUsagerExterne({
+const mettreAJourLesFichesDeLUsager = mettreAJourLesFichesLiees({
   lireLesFichesLiees,
-  mettreAJourLaFiche,
+  mettreAJourLaFiche: mettreAJourLaFicheLiee,
   communeDeLAdresse,
 })
 
-const propagerLaModificationDUsager: PropagerLaModificationDUsager = (
+const propagerLaModificationDUsager: PropagerLaModificationDUsager = ({
   modification,
   maintenant,
-) =>
-  mettreAJourLesFichesLiees({
+}) =>
+  mettreAJourLesFichesDeLUsager({
     usager: usagerModifie(modification, maintenant),
     maintenant,
   }).then(signalerLEchecDeMiseAJour(modification.rdvUserId))

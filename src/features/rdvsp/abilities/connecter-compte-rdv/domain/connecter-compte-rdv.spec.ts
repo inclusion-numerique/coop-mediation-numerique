@@ -17,7 +17,7 @@ import {
   PrenomExterne,
 } from '../../../domain/identite'
 import { CodeAutorisation } from './code-autorisation'
-import { connecterCompteRdv } from './connecter-compte-rdv'
+import { connecterCompteRdv, type Usurpation } from './connecter-compte-rdv'
 import { CodeAutorisationRefuse } from './errors'
 import type { ConnecterCompteRdvPorts } from './ports'
 
@@ -83,24 +83,30 @@ const ports: ConnecterCompteRdvPorts = {
     EmailExterne('agent@coop-numerique.anct.gouv.fr'),
 }
 
+const sansUsurpation: Usurpation = { _tag: 'aucune' }
+
 const demande = {
   utilisateurId,
   emailUtilisateur: EmailExterne('agent@coop-numerique.anct.gouv.fr'),
   code: CodeAutorisation('code-a-usage-unique'),
   maintenant,
-  usurpateurId: null,
-  compteDeTest: false,
+  usurpation: sansUsurpation,
 }
 
 const administrateurId = UtilisateurCoopId(
   'a1b2c3d4-0000-4000-8000-000000000001',
 )
 
+const usurpationDeTest: Usurpation = {
+  _tag: 'enCours',
+  usurpateurId: administrateurId,
+  compteDeTest: true,
+}
+
 const usurpationDuCompteDeTest = {
   ...demande,
   emailUtilisateur: EmailExterne('demo@coop-numerique.anct.gouv.fr'),
-  usurpateurId: administrateurId,
-  compteDeTest: true,
+  usurpation: usurpationDeTest,
 }
 
 describe('connecter un compte RDV', () => {
@@ -213,7 +219,11 @@ describe('connecter un compte RDV', () => {
       expect(
         await connecterCompteRdv(ports)({
           ...usurpationDuCompteDeTest,
-          compteDeTest: false,
+          usurpation: {
+            _tag: 'enCours',
+            usurpateurId: administrateurId,
+            compteDeTest: false,
+          },
         }),
       ).toEqual(
         failure({
@@ -228,7 +238,7 @@ describe('connecter un compte RDV', () => {
       expect(
         await connecterCompteRdv(ports)({
           ...usurpationDuCompteDeTest,
-          usurpateurId: null,
+          usurpation: { _tag: 'aucune' },
         }),
       ).toEqual(
         failure({

@@ -164,8 +164,14 @@ When('je connecte mon compte RDV Service Public', async function (this: Monde) {
     emailUtilisateur: await emailUtilisateurDeTest(),
     code: CodeAutorisation('code-oauth'),
     maintenant: MAINTENANT,
-    usurpateurId: this.usurpateurId ?? null,
-    compteDeTest: !this.compteReel,
+    usurpation:
+      this.usurpateurId === undefined
+        ? { _tag: 'aucune' }
+        : {
+            _tag: 'enCours',
+            usurpateurId: this.usurpateurId,
+            compteDeTest: !this.compteReel,
+          },
   })
 })
 

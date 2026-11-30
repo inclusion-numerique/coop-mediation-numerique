@@ -179,6 +179,7 @@ describe('recevoir une notification portant sur un usager', () => {
         usagerId: UsagerId(200),
         beneficiaires: [{ id: beneficiaireLie }],
         anonymiseLe: maintenant,
+        trace: { modele: 'usager', id: UsagerId(200), supprimeLe: etatDu },
       }),
     )
   })
@@ -192,6 +193,7 @@ describe('recevoir une notification portant sur un usager', () => {
         usagerId: UsagerId(200),
         beneficiaires: [],
         anonymiseLe: maintenant,
+        trace: { modele: 'usager', id: UsagerId(200), supprimeLe: etatDu },
       }),
     )
   })

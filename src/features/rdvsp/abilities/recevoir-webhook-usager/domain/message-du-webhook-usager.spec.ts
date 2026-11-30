@@ -19,6 +19,11 @@ describe('message du webhook usager', () => {
         usagerId: UsagerId(200),
         beneficiaires: [],
         anonymiseLe: new Date('2026-09-01T10:00:00.000Z'),
+        trace: {
+          modele: 'usager',
+          id: UsagerId(200),
+          supprimeLe: new Date('2026-09-01T10:00:00.000Z'),
+        },
       }),
       message: 'usager anonymiseEtSupprime',
     },

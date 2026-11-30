@@ -142,8 +142,8 @@ appliqué.
 ### Confirmation
 
 Les abilities de réception des notifications, de synchronisation, de prise de
-rendez-vous et de synchronisation des fiches décrivent chaque règle ; leurs
-scénarios les jouent sur une base réelle.
+rendez-vous, de mise à jour, d'envoi et d'alignement des fiches décrivent
+chaque règle ; leurs scénarios les jouent sur une base réelle.
 
 ## Pros and Cons of the Options
 
@@ -183,7 +183,9 @@ personnelles d'un effacement RGPD, et revoir les liens et les cascades.
 - [Synchroniser un compte](../../src/features/rdvsp/abilities/synchroniser-compte-rdv/synchroniser-compte-rdv.ability.md)
 - [Synchroniser tous les comptes](../../src/features/rdvsp/abilities/synchroniser-tous-les-comptes-rdv/synchroniser-tous-les-comptes-rdv.ability.md)
 - [Prendre un rendez-vous](../../src/features/rdvsp/abilities/prendre-rendez-vous/prendre-rendez-vous.ability.md)
-- [Synchroniser les fiches avec leur usager](../../src/features/beneficiaire/abilities/synchroniser-avec-l-usager-externe/synchroniser-avec-l-usager-externe.ability.md)
+- [Mettre à jour les fiches liées](../../src/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/mettre-a-jour-les-fiches-liees.ability.md)
+- [Champs à envoyer à l'usager](../../src/features/beneficiaire/abilities/champs-a-envoyer-a-l-usager-externe/champs-a-envoyer-a-l-usager-externe.ability.md)
+- [Aligner les fiches liées](../../src/features/beneficiaire/abilities/aligner-les-fiches-liees/aligner-les-fiches-liees.ability.md)
 
 ### Références
 
