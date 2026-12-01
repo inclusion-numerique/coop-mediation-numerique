@@ -39,7 +39,7 @@ pnpm lint:imports:tables    # Rebuild .dependency-cruiser/*.json from the import
 pnpm tsc                    # TypeScript check only (src, e2e, Storybook)
 ```
 
-Git hooks run the same checks locally: pre-commit formats staged files with Biome, lints changed ADRs and scans for secrets with gitleaks; pre-push refuses merge commits (`pnpm lint:historique`), then runs `pnpm lint` and `pnpm tsc` (about 20 s).
+Git hooks run the same checks locally: pre-commit formats staged files with Biome, lints changed ADRs and scans for secrets with gitleaks; pre-push refuses merge commits (`pnpm lint:historique`), then runs `pnpm lint` and `pnpm tsc` in parallel (about 12 s, set by dependency-cruiser).
 
 ### Testing
 
