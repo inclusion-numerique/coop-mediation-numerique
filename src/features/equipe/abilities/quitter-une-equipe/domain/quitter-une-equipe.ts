@@ -5,12 +5,19 @@ import {
   type MediateurId,
   type UtilisateurId,
 } from '../../../domain'
-import type { Depart } from './depart'
+import type { Depart, DepartEnregistre } from './depart'
 import type { EchecDeQuitterUneEquipe } from './errors'
 import type { QuitterUneEquipePorts } from './ports'
+import { prevenanceDuDepart } from './prevenance-du-depart'
 
 export const quitterUneEquipe =
-  ({ lireLesAdhesionsDeLaPaire, enregistrerLeDepart }: QuitterUneEquipePorts) =>
+  ({
+    lireLesAdhesionsDeLaPaire,
+    enregistrerLeDepart,
+    lireLeCoordinateur,
+    lireLePartant,
+    prevenirDuDepart,
+  }: QuitterUneEquipePorts) =>
   async ({
     mediateurId,
     coordinateurId,
@@ -21,7 +28,7 @@ export const quitterUneEquipe =
     readonly coordinateurId: CoordinateurId
     readonly auteurId: UtilisateurId
     readonly maintenant: Date
-  }): Promise<Result<Depart, EchecDeQuitterUneEquipe>> => {
+  }): Promise<Result<DepartEnregistre, EchecDeQuitterUneEquipe>> => {
     const archivage = archiver(
       await lireLesAdhesionsDeLaPaire({ mediateurId, coordinateurId }),
       maintenant,
@@ -32,5 +39,12 @@ export const quitterUneEquipe =
 
     await enregistrerLeDepart(depart)
 
-    return success(depart)
+    const prevenance = prevenanceDuDepart({
+      adhesion: depart.adhesion,
+      coordinateur: await lireLeCoordinateur(coordinateurId),
+      partant: await lireLePartant(mediateurId),
+    })
+    if (prevenance !== null) await prevenirDuDepart(prevenance)
+
+    return success({ ...depart, prevenance })
   }

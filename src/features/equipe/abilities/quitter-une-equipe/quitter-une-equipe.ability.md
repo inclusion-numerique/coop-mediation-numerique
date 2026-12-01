@@ -25,3 +25,28 @@
 * Étant donné un médiateur qui a déjà quitté une équipe
 * Quand ce médiateur quitte l'équipe
 * Alors le départ est refusé
+
+## Règle: Le coordinateur de l'équipe est prévenu du départ d'un membre
+
+> Seul le départ décidé par le médiateur lui-même prévient le coordinateur :
+> quand c'est le coordinateur qui retire un membre, il le sait déjà. Si l'envoi
+> échoue, le départ reste enregistré et l'échec est signalé.
+
+### Scénario: Le coordinateur apprend qui a quitté son équipe, et quand
+
+* Étant donné un médiateur membre d'une équipe
+* Quand ce médiateur quitte l'équipe
+* Alors le coordinateur de l'équipe est prévenu de son départ
+
+### Scénario: Un départ refusé ne prévient personne
+
+* Étant donné un médiateur qui a déjà quitté une équipe
+* Quand ce médiateur quitte l'équipe
+* Alors personne n'est prévenu du départ
+
+### Scénario: Un coordinateur qui quitte sa propre équipe n'est pas prévenu
+
+* Étant donné un coordinateur membre de sa propre équipe
+* Quand ce médiateur quitte l'équipe
+* Alors le départ réussit
+* Et personne n'est prévenu du départ

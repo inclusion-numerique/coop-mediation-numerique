@@ -183,6 +183,26 @@ export const semerUnMediateurDEquipe = async ({
   return { ...personne, mediateurId: mediateur.id }
 }
 
+export const semerUnCoordinateurQuiEstAussiMediateur = async (): Promise<{
+  coordinateur: CoordinateurSeme
+  mediateur: MediateurSeme
+}> => {
+  const coordinateur = await semerUnCoordinateur()
+  const mediateur = await prismaClient.mediateur.create({
+    data: { userId: coordinateur.userId },
+    select: { id: true },
+  })
+  retenir({ mediateurIds: [mediateur.id] })
+  return {
+    coordinateur,
+    mediateur: {
+      userId: coordinateur.userId,
+      email: coordinateur.email,
+      mediateurId: mediateur.id,
+    },
+  }
+}
+
 export const semerUneInvitation = async ({
   coordinateurId,
   email,
