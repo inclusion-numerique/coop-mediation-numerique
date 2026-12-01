@@ -1,6 +1,6 @@
 'use client'
 
-import { Editor } from '@tiptap/react'
+import { Editor, useEditorState } from '@tiptap/react'
 import classNames from 'classnames'
 import { MouseEventHandler, useState } from 'react'
 import { noop } from '@/libraries/ui/form/rich-text/noop'
@@ -45,6 +45,18 @@ const MenuButton = ({
   />
 )
 
+const etatDeLaBarre = ({ editor }: { editor: Editor }) => ({
+  titre1: editor.isActive('heading', { level: 2 }),
+  titre2: editor.isActive('heading', { level: 3 }),
+  titre3: editor.isActive('heading', { level: 4 }),
+  gras: editor.isActive('bold'),
+  italique: editor.isActive('italic'),
+  listeOrdonnee: editor.isActive('orderedList'),
+  listeNonOrdonnee: editor.isActive('bulletList'),
+  lien: editor.isActive('link'),
+  lienPossible: editor.isActive('link') || isSelectionOkForLink(editor),
+})
+
 const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
   const [editLink, setEditLink] = useState<EditLinkOptions>({
     onSubmit: noop,
@@ -52,8 +64,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
 
   const onLinkClick = linkCommandHandler(editor, setEditLink)
 
-  const linkActive = editor.isActive('link')
-  const canEditLink = linkActive || isSelectionOkForLink(editor)
+  const etat = useEditorState({ editor, selector: etatDeLaBarre })
 
   return (
     <>
@@ -64,7 +75,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleHeading({ level: 2 }).run()
           }}
-          active={editor.isActive('heading', { level: 2 })}
+          active={etat.titre1}
         />
         <MenuButton
           title="Titre 2"
@@ -72,7 +83,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleHeading({ level: 3 }).run()
           }}
-          active={editor.isActive('heading', { level: 3 })}
+          active={etat.titre2}
         />
         <MenuButton
           title="Titre 3"
@@ -80,7 +91,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleHeading({ level: 4 }).run()
           }}
-          active={editor.isActive('heading', { level: 4 })}
+          active={etat.titre3}
         />
         <div className="texte-riche__separateur" />
         <MenuButton
@@ -89,7 +100,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleBold().run()
           }}
-          active={editor.isActive('bold')}
+          active={etat.gras}
         />
         <MenuButton
           title="Italique"
@@ -97,7 +108,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleItalic().run()
           }}
-          active={editor.isActive('italic')}
+          active={etat.italique}
         />
         <div className="texte-riche__separateur" />
         <MenuButton
@@ -106,7 +117,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleOrderedList().run()
           }}
-          active={editor.isActive('orderedList')}
+          active={etat.listeOrdonnee}
         />
         <MenuButton
           title="Liste non ordonnée"
@@ -114,7 +125,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleBulletList().run()
           }}
-          active={editor.isActive('bulletList')}
+          active={etat.listeNonOrdonnee}
         />
         <div className="texte-riche__separateur" />
         <MenuButton
@@ -123,8 +134,8 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             onLinkClick()
           }}
-          disabled={!canEditLink}
-          active={linkActive}
+          disabled={!etat.lienPossible}
+          active={etat.lien}
         />
       </div>
       <RichTextLinkModalForm
