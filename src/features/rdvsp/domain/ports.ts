@@ -1,5 +1,6 @@
 import type { EchecTechnique, Result } from '@/libraries/result'
 import type { Agent } from './agent'
+import type { ChampsAEnvoyer, ChampsPartages } from './champs-partages'
 import type { CompteRdvUtilisable } from './compte/compte-rdv'
 import type { JetonsOAuth } from './compte/jetons-oauth'
 import type { ErreurRdvApi } from './errors'
@@ -71,6 +72,12 @@ export type RdvServicePublicApi = {
     demande: DemandeRdv,
   ) => Promise<Result<DemandeRdvCreee, ErreurRdvApi>>
 
+  readonly modifierUsager: (
+    compte: CompteRdvUtilisable,
+    id: UsagerId,
+    champs: ChampsAEnvoyer,
+  ) => Promise<Result<void, ErreurRdvApi>>
+
   readonly changerStatutRdv: (
     compte: CompteRdvUtilisable,
     id: RdvId,
@@ -132,3 +139,30 @@ export type RapprochementPorts = {
 export type RevoquerJetons = (
   jetons: JetonsOAuth,
 ) => Promise<Result<void, ErreurRdvApi>>
+
+export type SuppressionNotifiee =
+  | { readonly modele: 'rdv'; readonly id: RdvId; readonly supprimeLe: Date }
+  | {
+      readonly modele: 'usager'
+      readonly id: UsagerId
+      readonly supprimeLe: Date
+    }
+
+export type TracerUneSuppression = (
+  suppression: SuppressionNotifiee,
+) => Promise<void>
+
+export type PurgerLesTracesDeSuppression = (avant: Date) => Promise<number>
+
+export type ModificationDUsager = {
+  readonly rdvUserId: UsagerId
+  readonly estUnProche: boolean
+  readonly reference: ChampsPartages
+  readonly recu: ChampsPartages
+  readonly modifieLe: Date | null
+}
+
+export type PropagerLaModificationDUsager = (propagation: {
+  readonly modification: ModificationDUsager
+  readonly maintenant: Date
+}) => Promise<void>

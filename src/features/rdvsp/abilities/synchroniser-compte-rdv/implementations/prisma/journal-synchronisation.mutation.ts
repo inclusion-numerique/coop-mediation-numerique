@@ -4,6 +4,7 @@ import {
   type BilanSynchronisation,
   deriveDuModele,
   type ModeleSynchronise,
+  totalChezRdv,
 } from '../../../../domain/compte/bilan-synchronisation'
 import type {
   CloturerJournal,
@@ -15,12 +16,18 @@ const colonnesDuModele = (
   modele: ModeleSynchronise,
   bilan: BilanSynchronisation,
 ) => ({
+  [`${modele}Count`]: totalChezRdv(bilan[modele]),
   [`${modele}Drift`]: deriveDuModele(modele, bilan),
   [`${modele}Noop`]: bilan[modele].noop,
   [`${modele}Created`]: bilan[modele].created,
   [`${modele}Updated`]: bilan[modele].updated,
   [`${modele}Deleted`]: bilan[modele].deleted,
 })
+
+const ignoresDuModele = (
+  modele: 'rdvs' | 'users' | 'motifs' | 'lieux',
+  bilan: BilanSynchronisation,
+) => ({ [`${modele}Ignored`]: bilan[modele].ignored })
 
 export const ouvrirJournal: OuvrirJournal = attraperEnEchecTechnique(
   async ({ compte, portee, ouvertLe }) => {
@@ -54,6 +61,10 @@ export const cloturerJournal: CloturerJournal = attraperEnEchecTechnique(
         ...colonnesDuModele('users', bilan),
         ...colonnesDuModele('motifs', bilan),
         ...colonnesDuModele('lieux', bilan),
+        ...ignoresDuModele('rdvs', bilan),
+        ...ignoresDuModele('users', bilan),
+        ...ignoresDuModele('motifs', bilan),
+        ...ignoresDuModele('lieux', bilan),
       },
     })
   },

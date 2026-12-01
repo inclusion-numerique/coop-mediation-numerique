@@ -26,9 +26,9 @@ export const rafraichirAccueilRdv =
 
     if (!rattrapage.success) return rattrapage
 
-    const { derive } = rattrapage.data
+    const { changements } = rattrapage.data
 
-    if (derive === 0) return success({ _tag: 'inchange' })
+    if (changements === 0) return success({ _tag: 'inchange' })
 
     const consultation = await consulter({
       utilisateurId: demandeur.id,
@@ -37,7 +37,7 @@ export const rafraichirAccueilRdv =
 
     return success({
       _tag: 'rafraichi',
-      derive,
+      changements,
       widget: consultation.data.widget,
     })
   }

@@ -1,5 +1,9 @@
 import { z } from 'zod'
 import {
+  dateDeLaModification,
+  dateDeLEtatNotifie,
+} from '../../domain/webhook/date-de-l-etat-notifie'
+import {
   EvenementWebhook,
   evenementsWebhook,
 } from '../../domain/webhook/evenement-webhook'
@@ -10,8 +14,21 @@ const enveloppePayload = z.object({
   meta: z.object({
     model: z.string(),
     event: z.enum(evenementsWebhook),
+    payload_computed_at: z.unknown().optional(),
+    event_occurred_at: z.unknown().optional(),
+    timestamp: z.unknown().optional(),
   }),
 })
+
+const dateLisible = (valeur: unknown): Date | null =>
+  typeof valeur === 'string' && !Number.isNaN(Date.parse(valeur))
+    ? new Date(valeur)
+    : null
+
+const modelesTraites: Readonly<Record<string, 'rdv' | 'usager'>> = {
+  Rdv: 'rdv',
+  User: 'usager',
+}
 
 export const lireNotificationWebhook = (
   corps: unknown,
@@ -22,14 +39,30 @@ export const lireNotificationWebhook = (
     return null
   }
 
-  const { model, event } = analyse.data.meta
-  const evenement = EvenementWebhook(event)
+  const { model, event, payload_computed_at, event_occurred_at, timestamp } =
+    analyse.data.meta
+  const modele = modelesTraites[model]
 
-  if (model === 'Rdv') {
-    return { _tag: 'rdv', evenement, donnees: analyse.data.data }
+  if (modele === undefined) {
+    return { _tag: 'ignoree', modele: model }
   }
 
-  return model === 'User'
-    ? { _tag: 'usager', evenement, donnees: analyse.data.data }
-    : { _tag: 'ignoree', modele: model }
+  const etatDu = dateDeLEtatNotifie({
+    calculeeLe: dateLisible(payload_computed_at),
+    survenueLe: dateLisible(event_occurred_at),
+    horodatage: dateLisible(timestamp),
+  })
+
+  return etatDu === null
+    ? { _tag: 'nonDatee', modele: model }
+    : {
+        _tag: modele,
+        evenement: EvenementWebhook(event),
+        donnees: analyse.data.data,
+        etatDu,
+        modifieLe: dateDeLaModification({
+          survenueLe: dateLisible(event_occurred_at),
+          horodatage: dateLisible(timestamp),
+        }),
+      }
 }

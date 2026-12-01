@@ -67,7 +67,15 @@ const planVide: PlanSynchronisation = {
   aDetacher: [],
 }
 
-const bilanVide = { noop: 0, created: 0, updated: 0, deleted: 0, count: 0 }
+const bilanVide = {
+  noop: 0,
+  created: 0,
+  updated: 0,
+  deleted: 0,
+  ignored: 0,
+  importes: 0,
+  count: 0,
+}
 
 describe('synchroniser les organisations d’un compte', () => {
   it('laisse la base intacte quand l’API échoue', async () => {
@@ -122,6 +130,7 @@ describe('synchroniser les organisations d’un compte', () => {
         plan: { ...planVide, inchangees: [premiere, seconde] },
         bilan: { ...bilanVide, noop: 2, count: 2 },
         organisationIdsRecues: [1, 2],
+        organisationIdsRattachees: [],
       }),
     )
   })
@@ -138,8 +147,9 @@ describe('synchroniser les organisations d’un compte', () => {
           aCreer: [premiere],
           aRattacher: [OrganisationId(1)],
         },
-        bilan: { ...bilanVide, created: 1, updated: 1, count: 1 },
+        bilan: { ...bilanVide, created: 1, updated: 1, importes: 1, count: 1 },
         organisationIdsRecues: [1],
+        organisationIdsRattachees: [OrganisationId(1)],
       }),
     )
   })
@@ -169,6 +179,7 @@ describe('synchroniser les organisations d’un compte', () => {
         plan: { ...planVide, aMettreAJour: [modifiee] },
         bilan: { ...bilanVide, updated: 1, count: 1 },
         organisationIdsRecues: [1],
+        organisationIdsRattachees: [],
       }),
     )
   })
@@ -189,8 +200,9 @@ describe('synchroniser les organisations d’un compte', () => {
           inchangees: [premiere, seconde],
           aRattacher: [OrganisationId(2)],
         },
-        bilan: { ...bilanVide, noop: 2, updated: 1, count: 2 },
+        bilan: { ...bilanVide, noop: 2, updated: 1, importes: 1, count: 2 },
         organisationIdsRecues: [1, 2],
+        organisationIdsRattachees: [OrganisationId(2)],
       }),
     )
   })
@@ -213,6 +225,7 @@ describe('synchroniser les organisations d’un compte', () => {
         },
         bilan: { ...bilanVide, noop: 1, deleted: 1, count: 1 },
         organisationIdsRecues: [1],
+        organisationIdsRattachees: [],
       }),
     )
   })
@@ -223,7 +236,12 @@ describe('synchroniser les organisations d’un compte', () => {
     )({ compte })
 
     expect(resultat).toEqual(
-      success({ plan: planVide, bilan: bilanVide, organisationIdsRecues: [] }),
+      success({
+        plan: planVide,
+        bilan: bilanVide,
+        organisationIdsRecues: [],
+        organisationIdsRattachees: [],
+      }),
     )
   })
 
@@ -249,6 +267,7 @@ describe('synchroniser les organisations d’un compte', () => {
         },
         bilan: { ...bilanVide, noop: 1, deleted: 2, count: 1 },
         organisationIdsRecues: [1],
+        organisationIdsRattachees: [],
       }),
     )
   })

@@ -6,7 +6,7 @@ export const DECLENCHER_SYNCHRONISATION_ACTION_KEY = keyFor<
     utilisateurId: string
   }) => Promise<
     ServerActionResult<
-      { readonly derive: number; readonly synchroniseeLe: Date | null },
+      { readonly changements: number; readonly synchroniseeLe: Date | null },
       string
     >
   >

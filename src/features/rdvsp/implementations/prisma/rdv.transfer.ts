@@ -5,6 +5,7 @@ import type {
   RdvParticipation as PrismaRdvParticipation,
   RdvUser as PrismaRdvUser,
 } from '@/generated/prisma/client'
+import { coordonneesDeLUsager } from '../../domain/coordonnees-usager'
 import { MotifId } from '../../domain/identifiants/motif-id'
 import { OrganisationId } from '../../domain/identifiants/organisation-id'
 import { ParticipationId } from '../../domain/identifiants/participation-id'
@@ -85,7 +86,7 @@ const toLieu = (lieu: RdvRow['lieu']): Lieu | null => {
   }
 }
 
-const usagerToDomain = (row: PrismaRdvUser): Usager => ({
+export const usagerToDomain = (row: PrismaRdvUser): Usager => ({
   id: UsagerId(row.id),
   prenom: PrenomExterne(row.firstName),
   nom: NomExterne(row.lastName),
@@ -100,13 +101,16 @@ const usagerToDomain = (row: PrismaRdvUser): Usager => ({
   creation: row.createdAt,
   invitationCreee: row.invitationCreatedAt,
   invitationAcceptee: row.invitationAcceptedAt,
-  coordonnees: {
+  coordonnees: coordonneesDeLUsager({
     adresse: row.address,
     complementAdresse: row.addressDetails,
     numeroAllocataire: row.affiliationNumber,
     caisseAffiliation: row.caisseAffiliation,
     nomNaissance: row.birthName,
-  },
+    codeInsee: row.cityCode,
+    codePostal: row.postCode,
+    nomDeCommune: row.cityName,
+  }),
   responsableId:
     row.responsibleId === null ? null : UsagerId(row.responsibleId),
   notifierParEmail: row.notifyByEmail,

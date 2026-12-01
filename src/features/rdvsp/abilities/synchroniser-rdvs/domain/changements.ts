@@ -20,10 +20,18 @@ export const lieuModifie = (connu: Lieu, recu: Lieu): boolean =>
   connu.usageUnique !== recu.usageUnique ||
   connu.organisationId !== recu.organisationId
 
+const memeDate = (premiere: Date | null, seconde: Date | null): boolean =>
+  (premiere?.getTime() ?? null) === (seconde?.getTime() ?? null)
+
 export const usagerModifie = (connu: Usager, recu: Usager): boolean =>
   connu.prenom !== recu.prenom ||
   connu.nom !== recu.nom ||
-  connu.email !== recu.email
+  connu.email !== recu.email ||
+  connu.telephone !== recu.telephone ||
+  !memeDate(connu.dateNaissance, recu.dateNaissance) ||
+  connu.responsableId !== recu.responsableId ||
+  connu.coordonnees.adresse !== recu.coordonnees.adresse ||
+  connu.coordonnees.commune?.codeInsee !== recu.coordonnees.commune?.codeInsee
 
 const participationModifiee = (
   connue: Participation,

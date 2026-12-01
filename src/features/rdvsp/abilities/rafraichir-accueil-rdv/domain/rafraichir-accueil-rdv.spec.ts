@@ -12,7 +12,7 @@ const maintenant = new Date('2026-09-01T10:00:00.000Z')
 const widget = 'widget relu'
 
 const ports: RafraichirAccueilRdvPorts<string> = {
-  declencher: async () => success({ derive: 2 }),
+  declencher: async () => success({ changements: 2 }),
   consulter: async () => success({ widget }),
 }
 
@@ -26,7 +26,7 @@ const demande = { demandeur, maintenant }
 describe('rafraîchir le bloc rendez-vous de l’accueil', () => {
   it('relit l’accueil quand le rattrapage a changé quelque chose', async () => {
     expect(await rafraichirAccueilRdv(ports)(demande)).toEqual(
-      success({ _tag: 'rafraichi', derive: 2, widget }),
+      success({ _tag: 'rafraichi', changements: 2, widget }),
     )
   })
 
@@ -34,7 +34,7 @@ describe('rafraîchir le bloc rendez-vous de l’accueil', () => {
     expect(
       await rafraichirAccueilRdv({
         ...ports,
-        declencher: async () => success({ derive: 0 }),
+        declencher: async () => success({ changements: 0 }),
       })(demande),
     ).toEqual(success({ _tag: 'inchange' }))
   })

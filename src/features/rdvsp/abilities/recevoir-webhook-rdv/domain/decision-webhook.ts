@@ -1,15 +1,27 @@
+import { z } from 'zod'
+import { defineModel, type Model } from '@/libraries/model'
+import { type DateDEtat, remplaceLEtat } from '../../../domain/date-d-etat'
 import type { Rdv } from '../../../domain/rdv/rdv'
-import type { EvenementWebhook } from '../../../domain/webhook/evenement-webhook'
 
 export type RdvConnu = {
   readonly rdv: Rdv
   readonly compteRenduRegle: boolean
+  readonly etatLuLe: DateDEtat
 }
 
-export type RaisonIgnore =
-  | 'dejaSupprime'
-  | 'horsFenetreDeSynchronisation'
-  | 'reglageDuCompteRenduPreserve'
+const raisonsDIgnorerUnRdv = [
+  'dejaSupprime',
+  'etatPlusAncien',
+  'horsFenetreDeSynchronisation',
+  'reglageDuCompteRenduPreserve',
+  'compteInconnu',
+  'organisationInconnue',
+] as const
+
+export const RaisonIgnore = defineModel(
+  z.enum(raisonsDIgnorerUnRdv).brand('RaisonIgnore'),
+)
+export type RaisonIgnore = Model.TypeOf<typeof RaisonIgnore>
 
 export type DecisionWebhookRdv =
   | { readonly _tag: 'enregistrer' }
@@ -27,25 +39,29 @@ const webhookRdvModifie = (connu: Rdv, recu: Rdv): boolean =>
   (connu.lieu?.id ?? null) !== (recu.lieu?.id ?? null)
 
 export const decisionPourWebhookRdv = ({
-  evenement,
   recu,
+  etatDu,
   connu,
   synchroniserDepuis,
 }: {
-  evenement: EvenementWebhook
   recu: Rdv
+  etatDu: Date
   connu: RdvConnu | null
   synchroniserDepuis: Date | null
 }): DecisionWebhookRdv => {
-  if (evenement === 'destroyed') {
-    return connu === null
-      ? { _tag: 'ignorer', raison: 'dejaSupprime' }
-      : { _tag: 'supprimer' }
+  if (
+    connu !== null &&
+    !remplaceLEtat({ recu: etatDu, stocke: connu.etatLuLe })
+  ) {
+    return { _tag: 'ignorer', raison: RaisonIgnore('etatPlusAncien') }
   }
 
   if (synchroniserDepuis !== null && recu.debut < synchroniserDepuis) {
     return connu === null
-      ? { _tag: 'ignorer', raison: 'horsFenetreDeSynchronisation' }
+      ? {
+          _tag: 'ignorer',
+          raison: RaisonIgnore('horsFenetreDeSynchronisation'),
+        }
       : { _tag: 'supprimer' }
   }
 
@@ -54,7 +70,10 @@ export const decisionPourWebhookRdv = ({
     connu.compteRenduRegle &&
     !webhookRdvModifie(connu.rdv, recu)
   ) {
-    return { _tag: 'ignorer', raison: 'reglageDuCompteRenduPreserve' }
+    return {
+      _tag: 'ignorer',
+      raison: RaisonIgnore('reglageDuCompteRenduPreserve'),
+    }
   }
 
   return { _tag: 'enregistrer' }

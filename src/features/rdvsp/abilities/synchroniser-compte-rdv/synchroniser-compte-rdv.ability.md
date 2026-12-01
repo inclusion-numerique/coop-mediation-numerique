@@ -13,6 +13,7 @@ webhooks en dernier, pour que les notifications reprennent sur un état à jour.
 ### Scénario: Passe complète
 
 * Étant donné un compte RDV à réconcilier
+* Et une passe déjà réussie pour ce compte
 * Quand je synchronise tout le compte
 * Alors le journal de la passe retrace "réconciliation des organisations"
 * Et le journal de la passe retrace "réconciliation des rendez-vous"
@@ -50,6 +51,41 @@ lit quand un compte cesse de se synchroniser.
 * Quand je synchronise tout le compte
 * Alors la passe de synchronisation échoue
 * Et le journal de la passe porte une erreur
+
+## Règle: La première passe réussie d’un compte ne signale aucune dérive
+
+La première passe importe tout ce que le compte détient chez RDV Service Public
+dans une base locale qui n’en a rien : ce n’est pas une notification perdue.
+Une passe qui suit un échec reste la première tant qu’aucune n’a réussi. Les
+écrans, eux, se rafraîchissent sur ce que la passe a changé.
+
+### Scénario: Première passe d’un compte
+
+* Étant donné un compte RDV à réconcilier
+* Quand je synchronise tout le compte
+* Alors la passe rend une dérive de 0
+* Et la passe rend 3 changements
+
+### Scénario: Passe qui suit une passe en échec
+
+* Étant donné un compte RDV à réconcilier
+* Et une passe en échec pour ce compte
+* Quand je synchronise tout le compte
+* Alors la passe rend une dérive de 0
+
+## Règle: Le journal compte, pour chaque modèle, ce que RDV Service Public contient
+
+Ce que contient RDV Service Public à la fin de la passe : ce qui était déjà à jour,
+ce qui a été créé ou mis à jour, et ce que la passe a laissé de côté parce
+qu’une écriture plus récente l’avait précédée.
+
+### Scénario: Passe qui laisse des rendez-vous de côté
+
+* Étant donné un compte RDV à réconcilier
+* Et une réconciliation qui trouve 4 rendez-vous à jour, en met 1 à jour et en laisse 2 de côté
+* Quand je synchronise tout le compte
+* Alors le journal de la passe compte 7 rendez-vous chez RDV Service Public
+* Et le journal de la passe compte 2 rendez-vous ignorés
 
 ## Règle: La portée restreint la passe sans la vider
 

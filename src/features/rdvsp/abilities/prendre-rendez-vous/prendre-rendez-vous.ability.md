@@ -22,6 +22,35 @@
 * Quand je planifie un rendez-vous avec ce bénéficiaire
 * Alors la demande aboutit
 
+## Règle: Les changements de la fiche partent chez RDV Service Public avec la demande
+
+Pour un bénéficiaire déjà rattaché, La Coop envoie à RDV Service Public les champs
+de la fiche qui diffèrent de l’usager, l’e-mail à part et en dernier. Un refus ne
+bloque jamais la demande de rendez-vous : le médiateur en est prévenu.
+
+Deux refus sont attendus et ne remontent pas comme des anomalies : l’e-mail d’un
+usager qui s’est déjà connecté, et un usager encore rattaché à aucune
+organisation de l’agent, ce qui est le cas tant qu’il n’a pas pris son premier
+rendez-vous. Les changements repartent à la demande suivante.
+
+### Scénario: Téléphone et e-mail changés dans la fiche
+
+* Étant donné un bénéficiaire suivi déjà rattaché à l’usager RDV 9001
+* Et une fiche dont le téléphone est passé à "+33622222222"
+* Et une fiche dont l’e-mail est passé à "nouveau@example.com"
+* Quand je planifie un rendez-vous avec ce bénéficiaire
+* Alors la demande aboutit
+* Et RDV Service Public reçoit les changements "{\"telephone\":\"+33622222222\"}" puis "{\"email\":\"nouveau@example.com\"}"
+
+### Scénario: E-mail d’un usager déjà connecté
+
+* Étant donné un bénéficiaire suivi déjà rattaché à l’usager RDV 9001
+* Et une fiche dont l’e-mail est passé à "nouveau@example.com"
+* Et RDV Service Public refusera l’e-mail d’un usager déjà connecté
+* Quand je planifie un rendez-vous avec ce bénéficiaire
+* Alors la demande aboutit
+* Et le médiateur est prévenu du refus "emailDejaConfirme"
+
 ## Règle: On ne planifie que pour ses propres bénéficiaires
 
 ### Scénario: Bénéficiaire d'un autre médiateur

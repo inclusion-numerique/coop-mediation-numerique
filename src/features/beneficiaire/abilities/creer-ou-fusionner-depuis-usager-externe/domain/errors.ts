@@ -1,5 +1,5 @@
+import type { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import type { EchecTechnique } from '@/libraries/result'
-import type { RdvUserId } from './rdv-user-id'
 
 export type IdentiteIncomplete = {
   readonly _tag: 'IdentiteIncomplete'

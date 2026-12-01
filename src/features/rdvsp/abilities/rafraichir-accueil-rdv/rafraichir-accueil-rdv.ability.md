@@ -18,7 +18,7 @@ rattrapage a changé quelque chose.
 * Étant donné un compte RDV consultable à rafraîchir
 * Et un rattrapage qui change 2 éléments
 * Quand je rafraîchis l’accueil
-* Alors l’accueil est relu avec une dérive de 2
+* Alors l’accueil est relu après 2 changements
 
 ## Règle: L’échec du rattrapage remonte tel quel
 

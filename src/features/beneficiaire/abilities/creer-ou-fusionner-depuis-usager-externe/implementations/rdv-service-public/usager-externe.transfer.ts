@@ -1,3 +1,4 @@
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { Email } from '@/features/beneficiaire/domain/email'
 import type { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
@@ -6,8 +7,8 @@ import {
   PRENOM_MAX_LENGTH,
   Prenom,
 } from '@/features/beneficiaire/domain/prenom'
+import type { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import { Telephone } from '@/libraries/telephone'
-import type { RdvUserId } from '../../domain/rdv-user-id'
 import type { UsagerNormalise } from '../../domain/usager-externe'
 
 export type UsagerExterneAFusionner = {
@@ -51,7 +52,7 @@ const usagerNormalise =
       : null,
     telephone: usager.telephone ? Telephone.safe(usager.telephone) : null,
     email: usager.email ? Email.safe(usager.email) : null,
-    adresse: usager.adresse,
+    adresse: usager.adresse === null ? null : Adresse.safe(usager.adresse),
     anneeNaissance: anneeDeNaissance(usager.birthDate, maintenant),
   })
 

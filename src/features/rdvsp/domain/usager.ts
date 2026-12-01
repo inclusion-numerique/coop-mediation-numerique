@@ -1,17 +1,31 @@
 import type { UsagerId } from './identifiants/usager-id'
 import type {
+  AdresseExterne,
+  CaisseAffiliationExterne,
+  CodeInseeExterne,
+  CodePostalExterne,
+  ComplementAdresseExterne,
   EmailExterne,
+  NomDeCommuneExterne,
   NomExterne,
+  NumeroAllocataireExterne,
   PrenomExterne,
   TelephoneExterne,
 } from './identite'
 
-type CoordonneesUsager = {
-  readonly adresse: string | null
-  readonly complementAdresse: string | null
-  readonly numeroAllocataire: string | null
-  readonly caisseAffiliation: string | null
-  readonly nomNaissance: string | null
+export type CommuneUsager = {
+  readonly codeInsee: CodeInseeExterne
+  readonly codePostal: CodePostalExterne | null
+  readonly nom: NomDeCommuneExterne | null
+}
+
+export type CoordonneesUsager = {
+  readonly adresse: AdresseExterne | null
+  readonly complementAdresse: ComplementAdresseExterne | null
+  readonly numeroAllocataire: NumeroAllocataireExterne | null
+  readonly caisseAffiliation: CaisseAffiliationExterne | null
+  readonly nomNaissance: NomExterne | null
+  readonly commune: CommuneUsager | null
 }
 
 export type Usager = {

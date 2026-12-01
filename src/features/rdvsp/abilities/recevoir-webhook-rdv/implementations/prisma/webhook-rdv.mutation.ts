@@ -4,6 +4,7 @@ import {
   motifFromDomain,
   usagerFromDomain,
 } from '../../../../implementations/prisma/entourage.transfer'
+import { etatPlusAncienQue } from '../../../../implementations/prisma/etat-plus-ancien.where'
 import {
   participationFromDomain,
   rdvFromDomain,
@@ -16,40 +17,63 @@ import type {
 const traceJson = (brut: unknown) => JSON.parse(JSON.stringify(brut ?? {}))
 
 export const enregistrerRdvDeLaNotification: EnregistrerRdvDeLaNotification =
-  async ({ rdv, brut }) => {
+  async ({ rdv, brut, etatDu }) => {
     await prismaClient.$transaction(async (transaction) => {
       await transaction.rdvUser.createMany({
-        data: rdv.participations.map((participation) =>
-          usagerFromDomain(participation.usager),
-        ),
+        data: rdv.participations.map((participation) => ({
+          ...usagerFromDomain(participation.usager),
+          etatLuLe: etatDu,
+        })),
         skipDuplicates: true,
       })
 
       if (rdv.lieu !== null) {
-        const lieu = lieuFromDomain(rdv.lieu)
-        await transaction.rdvLieu.upsert({
-          where: { id: rdv.lieu.id },
-          create: lieu,
-          update: lieu,
+        const lieu = { ...lieuFromDomain(rdv.lieu), etatLuLe: etatDu }
+        await transaction.rdvLieu.createMany({
+          data: [lieu],
+          skipDuplicates: true,
+        })
+        await transaction.rdvLieu.updateMany({
+          where: { id: rdv.lieu.id, ...etatPlusAncienQue(etatDu) },
+          data: lieu,
         })
       }
 
       if (rdv.motif !== null) {
-        const motif = motifFromDomain(rdv.motif)
-        await transaction.rdvMotif.upsert({
-          where: { id: rdv.motif.id },
-          create: motif,
-          update: motif,
+        const motif = { ...motifFromDomain(rdv.motif), etatLuLe: etatDu }
+        await transaction.rdvMotif.createMany({
+          data: [motif],
+          skipDuplicates: true,
+        })
+        await transaction.rdvMotif.updateMany({
+          where: { id: rdv.motif.id, ...etatPlusAncienQue(etatDu) },
+          data: motif,
         })
       }
 
-      const colonnes = { ...rdvFromDomain(rdv), rawData: traceJson(brut) }
+      const colonnes = {
+        ...rdvFromDomain(rdv),
+        rawData: traceJson(brut),
+        etatLuLe: etatDu,
+      }
 
-      await transaction.rdv.upsert({
-        where: { id: rdv.id },
-        create: colonnes,
-        update: colonnes,
+      const { count: cree } = await transaction.rdv.createMany({
+        data: [colonnes],
+        skipDuplicates: true,
       })
+
+      const remplace =
+        cree === 1 ||
+        (
+          await transaction.rdv.updateMany({
+            where: { id: rdv.id, ...etatPlusAncienQue(etatDu) },
+            data: colonnes,
+          })
+        ).count === 1
+
+      if (!remplace) {
+        return
+      }
 
       await transaction.rdvParticipation.deleteMany({
         where: { rdvId: rdv.id },

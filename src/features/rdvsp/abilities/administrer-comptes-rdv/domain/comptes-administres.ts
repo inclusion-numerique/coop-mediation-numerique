@@ -50,7 +50,9 @@ type Synchronisation = {
   readonly error: string | null
   readonly drift: number
   readonly log: string | null
-} & { readonly [K in `${EntiteSynchronisee}${Mouvement}`]: number }
+} & { readonly [K in `${EntiteSynchronisee}${Mouvement}`]: number } & {
+  readonly [K in `${Exclude<EntiteSynchronisee, 'organisations' | 'webhooks'>}Ignored`]: number
+}
 
 type OrganisationsDesWebhooks = {
   readonly count: number

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { failure, success } from '@/libraries/result'
+import { EchecTechnique, failure, success } from '@/libraries/result'
 import type { CompteRdv } from '../../../domain/compte/compte-rdv'
 import {
   JetonAcces,
   type JetonsOAuth,
 } from '../../../domain/compte/jetons-oauth'
-import { ApiIndisponible } from '../../../domain/errors'
+import { AccesRefuse, ApiIndisponible } from '../../../domain/errors'
 import { RdvAgentId } from '../../../domain/identifiants/rdv-agent-id'
 import { UsagerId } from '../../../domain/identifiants/usager-id'
 import { UtilisateurCoopId } from '../../../domain/identifiants/utilisateur-coop-id'
@@ -21,6 +21,7 @@ import {
   UrlPriseRdv,
   UrlRetour,
 } from '../../../domain/rdv/demande-rdv'
+import type { Usager } from '../../../domain/usager'
 import {
   type BeneficiaireCible,
   BeneficiaireCibleId,
@@ -28,6 +29,7 @@ import {
 } from './beneficiaire-cible'
 import type { PrendreRendezVousPorts } from './ports'
 import { prendreRendezVous } from './prendre-rendez-vous'
+import { RefusDeMiseAJour, refusInattendus } from './rendez-vous-demande'
 
 const mediateurId = MediateurProprietaireId(
   'c513c349-46dc-461a-a3dc-a81d53c459b6',
@@ -99,9 +101,53 @@ const ports: PrendreRendezVousPorts = {
   creerDemandeRdv: async () => success(creee),
   lierUsager: async () => undefined,
   urlDossierBeneficiaire: () => urlDossier,
+  usagerDeReference: async () => null,
+  champsAEnvoyer: async () => success({}),
+  modifierUsager: async () => success(undefined),
 }
 
-const demande = { utilisateurId, mediateurId, beneficiaireId }
+const maintenant = new Date('2026-11-30T10:00:00.000Z')
+
+const demande = { utilisateurId, mediateurId, beneficiaireId, maintenant }
+
+const usagerDeReference: Usager = {
+  id: UsagerId(9001),
+  prenom: PrenomExterne('Jean'),
+  nom: NomExterne('Dupont'),
+  email: EmailExterne('jean.dupont@example.com'),
+  telephone: TelephoneExterne('+33600000000'),
+  telephoneFormate: null,
+  creation: null,
+  invitationCreee: null,
+  invitationAcceptee: null,
+  dateNaissance: null,
+  coordonnees: {
+    adresse: null,
+    complementAdresse: null,
+    numeroAllocataire: null,
+    caisseAffiliation: null,
+    nomNaissance: null,
+    commune: null,
+  },
+  responsableId: null,
+  notifierParEmail: false,
+  notifierParSms: false,
+}
+
+const rattacheEtModifie = (surcharge: Partial<PrendreRendezVousPorts>) =>
+  prendreRendezVous({
+    ...ports,
+    beneficiaireADemander: async () => beneficiaireRattache,
+    usagerDeReference: async () => usagerDeReference,
+    champsAEnvoyer: async () =>
+      success({
+        telephone: TelephoneExterne('+33611111111'),
+        email: EmailExterne('nouveau@example.com'),
+      }),
+    ...surcharge,
+  })(demande)
+
+const emailDejaConfirme = ApiIndisponible(422, 'email confirmé')
 
 describe('prendre rendez-vous pour un bénéficiaire', () => {
   it('demande un rendez-vous pré-rempli qui revient au dossier d’accompagnement, puis rattache l’usager créé', async () => {
@@ -122,6 +168,7 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
         },
         creee,
         liaison: { beneficiaire, usagerId: UsagerId(9001) },
+        miseAJourDeLUsager: null,
       }),
     )
   })
@@ -144,8 +191,117 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
           beneficiaire: beneficiaireRattache,
           usagerId: UsagerId(9001),
         },
+        miseAJourDeLUsager: { envoye: {}, refus: [] },
       }),
     )
+  })
+
+  describe('mise à jour de l’usager déjà rattaché', () => {
+    it('envoie à RDV ce que la fiche a changé, l’e-mail à part', async () => {
+      expect(await rattacheEtModifie({})).toMatchObject(
+        success({
+          miseAJourDeLUsager: {
+            envoye: {
+              telephone: '+33611111111',
+              email: 'nouveau@example.com',
+            },
+            refus: [],
+          },
+        }),
+      )
+    })
+
+    it('n’envoie que les autres champs quand l’e-mail n’a pas changé', async () => {
+      expect(
+        await rattacheEtModifie({
+          champsAEnvoyer: async () =>
+            success({ telephone: TelephoneExterne('+33611111111') }),
+        }),
+      ).toMatchObject(
+        success({
+          miseAJourDeLUsager: {
+            envoye: { telephone: '+33611111111' },
+            refus: [],
+          },
+        }),
+      )
+    })
+
+    it('rend le refus de l’e-mail d’un usager déjà connecté', async () => {
+      expect(
+        await rattacheEtModifie({
+          champsAEnvoyer: async () =>
+            success({ email: EmailExterne('nouveau@example.com') }),
+          modifierUsager: async () => failure(emailDejaConfirme),
+        }),
+      ).toMatchObject(
+        success({
+          miseAJourDeLUsager: { envoye: {}, refus: ['emailDejaConfirme'] },
+        }),
+      )
+    })
+
+    it('ne tient pas un refus 422 sur les autres champs pour un refus de l’e-mail', async () => {
+      expect(
+        await rattacheEtModifie({
+          champsAEnvoyer: async () =>
+            success({ telephone: TelephoneExterne('+33611111111') }),
+          modifierUsager: async () => failure(emailDejaConfirme),
+        }),
+      ).toMatchObject(
+        success({
+          miseAJourDeLUsager: { envoye: {}, refus: ['rdvIndisponible'] },
+        }),
+      )
+    })
+
+    it('demande quand même le rendez-vous quand RDV refuse l’accès à l’usager', async () => {
+      expect(
+        await rattacheEtModifie({
+          modifierUsager: async () => failure(AccesRefuse('/users/9001', null)),
+        }),
+      ).toMatchObject(
+        success({
+          creee,
+          miseAJourDeLUsager: { envoye: {}, refus: ['accesRefuse'] },
+        }),
+      )
+    })
+
+    it('demande quand même le rendez-vous quand RDV est indisponible', async () => {
+      expect(
+        await rattacheEtModifie({
+          modifierUsager: async () =>
+            failure(ApiIndisponible(503, 'maintenance')),
+        }),
+      ).toMatchObject(
+        success({
+          creee,
+          miseAJourDeLUsager: { envoye: {}, refus: ['rdvIndisponible'] },
+        }),
+      )
+    })
+
+    it('demande quand même le rendez-vous quand la fiche ne peut être lue', async () => {
+      expect(
+        await rattacheEtModifie({
+          champsAEnvoyer: async () => failure(EchecTechnique('panne')),
+        }),
+      ).toMatchObject(
+        success({
+          creee,
+          miseAJourDeLUsager: { envoye: {}, refus: ['ficheIllisible'] },
+        }),
+      )
+    })
+
+    it('n’envoie rien quand l’usager rattaché n’est plus connu de La Coop', async () => {
+      expect(
+        await rattacheEtModifie({ usagerDeReference: async () => null }),
+      ).toMatchObject(
+        success({ miseAJourDeLUsager: { envoye: {}, refus: [] } }),
+      )
+    })
   })
 
   it('accepte un bénéficiaire sans identité — RDV Service Public la complétera', async () => {
@@ -174,6 +330,7 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
           beneficiaire: beneficiaireSansIdentite,
           usagerId: UsagerId(9001),
         },
+        miseAJourDeLUsager: null,
       }),
     )
   })
@@ -240,5 +397,17 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
         message: 'Bad Gateway',
       }),
     )
+  })
+})
+
+describe('refus inattendus', () => {
+  it('tient pour attendus le refus de l’e-mail d’un usager déjà connecté et celui d’un usager hors des organisations de l’agent', () => {
+    expect(
+      refusInattendus([
+        RefusDeMiseAJour('emailDejaConfirme'),
+        RefusDeMiseAJour('accesRefuse'),
+        RefusDeMiseAJour('rdvIndisponible'),
+      ]),
+    ).toStrictEqual(['rdvIndisponible'])
   })
 })

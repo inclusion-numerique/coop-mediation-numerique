@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import { EchecTechnique } from '@/libraries/result'
 import type { UsagerEcarte } from '../../domain/fusion-des-usagers'
-import { RdvUserId } from '../../domain/rdv-user-id'
 import { usagerEcarteEnErreur } from './usagers-ecartes.adapter'
 
 describe('usager écarté de la fusion', () => {

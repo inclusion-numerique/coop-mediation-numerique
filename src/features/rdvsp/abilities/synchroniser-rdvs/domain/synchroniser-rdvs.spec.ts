@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { EchecTechnique, failure, success } from '@/libraries/result'
 import type { CompteRdvLie } from '../../../domain/compte/compte-rdv'
 import { JetonAcces } from '../../../domain/compte/jetons-oauth'
+import { DateDEtat } from '../../../domain/date-d-etat'
 import { AccesRefuse, ApiIndisponible } from '../../../domain/errors'
 import { MediateurId } from '../../../domain/identifiants/mediateur-id'
 import { MotifId } from '../../../domain/identifiants/motif-id'
@@ -13,7 +14,11 @@ import { RdvUuid } from '../../../domain/identifiants/rdv-uuid'
 import { UsagerId } from '../../../domain/identifiants/usager-id'
 import { UtilisateurCoopId } from '../../../domain/identifiants/utilisateur-coop-id'
 import {
+  AdresseExterne,
+  CodeInseeExterne,
+  CodePostalExterne,
   EmailExterne,
+  NomDeCommuneExterne,
   NomExterne,
   PrenomExterne,
   TelephoneExterne,
@@ -32,7 +37,7 @@ import type { Rdv, RdvSynchronise } from '../../../domain/rdv/rdv'
 import { StatutPresence } from '../../../domain/rdv/statut-presence'
 import { UrlAgent } from '../../../domain/url-agent'
 import type { Usager } from '../../../domain/usager'
-import type { EtatConnu } from './plan-rdvs'
+import type { EtatConnu, RdvImporte } from './plan-rdvs'
 import type { SynchroniserRdvsPorts } from './ports'
 import { synchroniserRdvs } from './synchroniser-rdvs'
 
@@ -53,6 +58,7 @@ const usagerFixture = (id: number, surcharge: Partial<Usager>): Usager => ({
     numeroAllocataire: null,
     caisseAffiliation: null,
     nomNaissance: null,
+    commune: null,
   },
   responsableId: null,
   notifierParEmail: false,
@@ -149,17 +155,26 @@ const etatInconnu: EtatConnu = {
   motifs: new Map(),
   lieux: new Map(),
   usagers: new Map(),
+  suppressions: { rdvs: new Map(), usagers: new Map() },
+  ecritsLe: {
+    rdvs: new Map(),
+    motifs: new Map(),
+    lieux: new Map(),
+    usagers: new Map(),
+  },
 }
 
 const dependances: SynchroniserRdvsPorts = {
   listerRdvs: async () => success([]),
-  rdvsDejaImportes: async () => success([RdvId(1)]),
+  rdvsDejaImportes: async () =>
+    success([{ id: RdvId(1), etatLuLe: DateDEtat(null) }]),
   etatConnuDuLot: async () => success(etatInconnu),
   appliquerPlan: async () => success(undefined),
   supprimerRdvs: async () => success(undefined),
   supprimerMotifsOrphelins: async () => success(2),
   lireLesUsagersARapprocher: async () => success([]),
   rapprocherLesBeneficiaires: async () => success({ skipped: [] }),
+  propagerLaModificationDUsager: async () => undefined,
 }
 
 const passe = {
@@ -168,6 +183,7 @@ const passe = {
   mediateurId,
   tailleLot: 250,
   maintenant,
+  organisationsRattachees: [],
 }
 
 describe('ramassage des motifs orphelins', () => {
@@ -313,13 +329,15 @@ const synchronise = (rdv: Rdv): RdvSynchronise => ({
 const synchroniserLot = (surcharge: {
   readonly recus: readonly RdvSynchronise[]
   readonly connu?: EtatConnu
-  readonly enBase?: readonly RdvId[]
+  readonly enBase?: readonly RdvImporte[]
   readonly tailleLot?: number
+  readonly organisationsRattachees?: readonly OrganisationId[]
 }) => {
-  const { recus, connu, enBase, tailleLot } = {
+  const { recus, connu, enBase, tailleLot, organisationsRattachees } = {
     connu: etatVide,
     enBase: [],
     tailleLot: 250,
+    organisationsRattachees: [],
     ...surcharge,
   }
 
@@ -335,8 +353,14 @@ const synchroniserLot = (surcharge: {
     mediateurId,
     tailleLot,
     maintenant,
+    organisationsRattachees,
   })
 }
+
+const importe = (id: number, ecritLe: Date | null = null): RdvImporte => ({
+  id: RdvId(id),
+  etatLuLe: DateDEtat(ecritLe),
+})
 
 const rdvConnu = (rdv: Rdv): EtatConnu => ({
   ...etatVide,
@@ -460,6 +484,7 @@ describe('plan d’un lot de rendez-vous', () => {
     const resultat = await synchroniserLot({
       recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(2, {}))],
       connu: {
+        ...etatVide,
         rdvs: new Map(),
         motifs: new Map([[MotifId(3), motifFixture(3, {})]]),
         lieux: new Map([[LieuId(11), lieuFixture(11, {})]]),
@@ -481,6 +506,7 @@ describe('plan d’un lot de rendez-vous', () => {
     const resultat = await synchroniserLot({
       recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(2, {}))],
       connu: {
+        ...etatVide,
         rdvs: new Map(),
         motifs: new Map([
           [MotifId(3), motifFixture(3, { nom: NomMotif('Ancien motif') })],
@@ -541,7 +567,7 @@ describe('rendez-vous disparus', () => {
   it('supprime ce que La Coop détient et que l’API ne renvoie plus', async () => {
     const resultat = await synchroniserLot({
       recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(3, {}))],
-      enBase: [RdvId(1), RdvId(2), RdvId(3)],
+      enBase: [importe(1), importe(2), importe(3)],
     })
 
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 1, count: 2 } }))
@@ -550,16 +576,258 @@ describe('rendez-vous disparus', () => {
   it('ne supprime rien quand tout est confirmé', async () => {
     const resultat = await synchroniserLot({
       recus: [synchronise(rdvFixture(1, {}))],
-      enBase: [RdvId(1)],
+      enBase: [importe(1)],
     })
 
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 0 } }))
   })
 
+  it('ne supprime pas un rendez-vous écrit après le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [],
+      enBase: [importe(1, new Date('2026-09-01T09:59:30.000Z'))],
+    })
+
+    expect(resultat).toMatchObject(success({ rdvs: { deleted: 0 } }))
+  })
+
+  it('supprime un rendez-vous écrit il y a plus de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [],
+      enBase: [importe(1, new Date('2026-09-01T09:54:59.999Z'))],
+    })
+
+    expect(resultat).toMatchObject(success({ rdvs: { deleted: 1 } }))
+  })
+
   it('supprime tout si l’API ne renvoie plus rien', async () => {
-    const resultat = await synchroniserLot({ recus: [], enBase: [RdvId(1)] })
+    const resultat = await synchroniserLot({ recus: [], enBase: [importe(1)] })
 
     expect(resultat).toMatchObject(success({ rdvs: { deleted: 1, count: 0 } }))
+  })
+})
+
+describe('suppressions notifiées pendant la passe', () => {
+  const apresLeDebut = new Date('2026-09-01T09:59:30.000Z')
+  const avantLeDebut = new Date('2026-09-01T09:58:00.000Z')
+
+  const rdvSupprimeLe = (le: Date): EtatConnu => ({
+    ...etatVide,
+    suppressions: { rdvs: new Map([[RdvId(1), le]]), usagers: new Map() },
+  })
+
+  const usagerSupprimeLe = (le: Date): EtatConnu => ({
+    ...etatVide,
+    suppressions: { rdvs: new Map(), usagers: new Map([[UsagerId(200), le]]) },
+  })
+
+  const avecUnParticipant = rdvFixture(1, {
+    participations: [participationFixture(1, usagerFixture(200, {}), {})],
+  })
+
+  it('ne recrée pas un rendez-vous supprimé après le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(rdvFixture(1, {}))],
+      connu: rdvSupprimeLe(apresLeDebut),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { created: 0, ignored: 1 } }),
+    )
+  })
+
+  it('recrée un rendez-vous supprimé avant le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(rdvFixture(1, {}))],
+      connu: rdvSupprimeLe(avantLeDebut),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { created: 1, ignored: 0 } }),
+    )
+  })
+
+  it('ne recrée pas un usager effacé après le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(avecUnParticipant)],
+      connu: usagerSupprimeLe(apresLeDebut),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ usagers: { created: 0, ignored: 1 } }),
+    )
+  })
+
+  it('retire du rendez-vous la participation d’un usager effacé après le début de la passe', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(avecUnParticipant)],
+      connu: usagerSupprimeLe(apresLeDebut),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ lots: [{ rdvs: { aCreer: [{ participations: [] }] } }] }),
+    )
+  })
+})
+
+describe('lignes écrites depuis moins de cinq minutes', () => {
+  const ilYAQuatreMinutes = DateDEtat(new Date('2026-09-01T09:56:00.000Z'))
+  const ilYASixMinutes = DateDEtat(new Date('2026-09-01T09:54:00.000Z'))
+
+  const rdvEcritLe = (ecritLe: DateDEtat): EtatConnu => ({
+    ...rdvConnu(rdvFixture(1, {})),
+    ecritsLe: { ...etatVide.ecritsLe, rdvs: new Map([[RdvId(1), ecritLe]]) },
+  })
+
+  const usagerEcritLe = (ecritLe: DateDEtat): EtatConnu => ({
+    ...usagerConnu(usagerFixture(200, {})),
+    ecritsLe: {
+      ...etatVide.ecritsLe,
+      usagers: new Map([[UsagerId(200), ecritLe]]),
+    },
+  })
+
+  const statutModifie = synchronise(
+    rdvFixture(1, { statutPresence: StatutPresence('seen') }),
+  )
+
+  const usagerRenomme = synchronise(
+    rdvFixture(1, {
+      participations: [
+        participationFixture(
+          1,
+          usagerFixture(200, { nom: NomExterne('Durand') }),
+          {},
+        ),
+      ],
+    }),
+  )
+
+  it('ignore un rendez-vous écrit il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [statutModifie],
+      connu: rdvEcritLe(ilYAQuatreMinutes),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { updated: 0, ignored: 1 } }),
+    )
+  })
+
+  it('met à jour un rendez-vous écrit il y a plus de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [statutModifie],
+      connu: rdvEcritLe(ilYASixMinutes),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { updated: 1, ignored: 0 } }),
+    )
+  })
+
+  it('ignore un usager écrit il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [usagerRenomme],
+      connu: usagerEcritLe(ilYAQuatreMinutes),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ usagers: { updated: 0, ignored: 1 } }),
+    )
+  })
+
+  it('ignore un motif et un lieu écrits il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(rdvFixture(1, {}))],
+      connu: {
+        ...etatVide,
+        ecritsLe: {
+          ...etatVide.ecritsLe,
+          motifs: new Map([[MotifId(3), ilYAQuatreMinutes]]),
+          lieux: new Map([[LieuId(11), ilYAQuatreMinutes]]),
+        },
+      },
+    })
+
+    expect(resultat).toMatchObject(
+      success({ motifs: { ignored: 1 }, lieux: { ignored: 1 } }),
+    )
+  })
+
+  it('ne rapproche pas un usager écrit il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [usagerRenomme],
+      connu: usagerEcritLe(ilYAQuatreMinutes),
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rapprochements: [{ _tag: 'sansObjet' }] }),
+    )
+  })
+
+  it('ne supprime pas un rendez-vous écrit il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [],
+      enBase: [importe(1, new Date('2026-09-01T09:56:00.000Z'))],
+    })
+
+    expect(resultat).toMatchObject(success({ rdvs: { deleted: 0 } }))
+  })
+})
+
+describe('organisation rattachée pendant la passe', () => {
+  const dansLaNouvelle = synchronise(
+    rdvFixture(1, {
+      organisationId: OrganisationId(7),
+      participations: [participationFixture(1, usagerFixture(200, {}), {})],
+    }),
+  )
+
+  it('compte comme import initial les rendez-vous de l’organisation rattachée', async () => {
+    const resultat = await synchroniserLot({
+      recus: [dansLaNouvelle],
+      organisationsRattachees: [OrganisationId(7)],
+    })
+
+    expect(resultat).toMatchObject(
+      success({ rdvs: { created: 1, importes: 1 } }),
+    )
+  })
+
+  it('compte comme import initial les usagers venus seulement de l’organisation rattachée', async () => {
+    const resultat = await synchroniserLot({
+      recus: [dansLaNouvelle],
+      organisationsRattachees: [OrganisationId(7)],
+    })
+
+    expect(resultat).toMatchObject(
+      success({ usagers: { created: 1, importes: 1 } }),
+    )
+  })
+
+  it('ne compte pas comme import initial un usager venu aussi d’une organisation déjà suivie', async () => {
+    const resultat = await synchroniserLot({
+      recus: [
+        dansLaNouvelle,
+        synchronise(
+          rdvFixture(2, {
+            organisationId: OrganisationId(9),
+            participations: [
+              participationFixture(2, usagerFixture(200, {}), {}),
+            ],
+          }),
+        ),
+      ],
+      organisationsRattachees: [OrganisationId(7)],
+    })
+
+    expect(resultat).toMatchObject(success({ usagers: { importes: 0 } }))
+  })
+
+  it('ne compte rien comme import initial sans organisation rattachée', async () => {
+    const resultat = await synchroniserLot({ recus: [dansLaNouvelle] })
+
+    expect(resultat).toMatchObject(success({ rdvs: { importes: 0 } }))
   })
 })
 
@@ -622,7 +890,38 @@ describe('changement d’un lieu', () => {
 })
 
 describe('changement d’un usager', () => {
-  it('ne compare que l’identité', async () => {
+  it('propage aux fiches liées la modification d’un usager, sans date de modification', async () => {
+    const resultat = await synchroniserLot({
+      recus: [
+        synchronise(
+          rdvFixture(1, {
+            participations: [
+              participationFixture(
+                100,
+                usagerFixture(200, { nom: NomExterne('Durand') }),
+                {},
+              ),
+            ],
+          }),
+        ),
+      ],
+      connu: usagerConnu(usagerFixture(200, {})),
+    })
+
+    expect(resultat).toMatchObject(
+      success({
+        modificationsDUsagers: [
+          {
+            reference: { nom: 'Dupont' },
+            recu: { nom: 'Durand' },
+            modifieLe: null,
+          },
+        ],
+      }),
+    )
+  })
+
+  it('ne compare que ce que La Coop partage avec la fiche bénéficiaire', async () => {
     const resultat = await synchroniserLot({
       recus: [
         synchronise(
@@ -647,6 +946,31 @@ describe('changement d’un usager', () => {
     ['le prénom', { prenom: PrenomExterne('Jeanne') }],
     ['le nom', { nom: NomExterne('Durand') }],
     ['l’e-mail', { email: EmailExterne('autre@example.com') }],
+    ['le téléphone', { telephone: TelephoneExterne('0611223344') }],
+    ['la date de naissance', { dateNaissance: new Date('1980-01-01') }],
+    ['le responsable', { responsableId: UsagerId(199) }],
+    [
+      'l’adresse',
+      {
+        coordonnees: {
+          ...usagerFixture(200, {}).coordonnees,
+          adresse: AdresseExterne('3 rue des Lilas, 44000 Nantes'),
+        },
+      },
+    ],
+    [
+      'la commune',
+      {
+        coordonnees: {
+          ...usagerFixture(200, {}).coordonnees,
+          commune: {
+            codeInsee: CodeInseeExterne('44109'),
+            codePostal: CodePostalExterne('44000'),
+            nom: NomDeCommuneExterne('Nantes'),
+          },
+        },
+      },
+    ],
   ])('détecte un changement sur %s', async (_, changement) => {
     const resultat = await synchroniserLot({
       recus: [

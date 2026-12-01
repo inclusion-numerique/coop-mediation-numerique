@@ -12,7 +12,9 @@ import {
   organisationConnue,
   rdvConnuParId,
 } from '@/features/rdvsp/abilities/recevoir-webhook-rdv/implementations/prisma/webhook-rdv.query'
+import { StatutPresence } from '@/features/rdvsp/domain/rdv/statut-presence'
 import { EvenementWebhook } from '@/features/rdvsp/domain/webhook/evenement-webhook'
+import { tracerUneSuppression } from '@/features/rdvsp/implementations/prisma/traces-de-suppression.mutation'
 import {
   ID_TEST,
   rdvEnBase,
@@ -21,6 +23,7 @@ import {
   seedOrganisation,
   seedRdv,
   suivreUsagerRdv,
+  suppressionEnBase,
 } from '@/features/rdvsp/rdvsp.cucumber'
 import { success } from '@/libraries/result'
 
@@ -42,6 +45,7 @@ const recevoir = recevoirWebhookRdv({
   organisationConnue,
   enregistrer: enregistrerRdvDeLaNotification,
   supprimer: supprimerRdvDeLaNotification,
+  tracerLaSuppression: tracerUneSuppression,
   lireLesUsagersARapprocher: async () => success([]),
   rapprocherLesBeneficiaires: async () => success({ skipped: [] }),
 })
@@ -173,6 +177,7 @@ When(
     this.resultat = await recevoir({
       evenement: EvenementWebhook('created'),
       maintenant: new Date(),
+      etatDu: new Date(),
       payload: notification(),
     })
   },
@@ -184,6 +189,7 @@ When(
     this.resultat = await recevoir({
       evenement: EvenementWebhook('updated'),
       maintenant: new Date(),
+      etatDu: new Date(),
       payload: { id: 'pas un identifiant' },
     })
   },
@@ -195,6 +201,7 @@ When(
     this.resultat = await recevoir({
       evenement: EvenementWebhook('updated'),
       maintenant: new Date(),
+      etatDu: new Date(),
       payload: notification({ debut: `${jour}T09:00:00.000Z` }),
     })
   },
@@ -206,6 +213,7 @@ When(
     this.resultat = await recevoir({
       evenement: EvenementWebhook('updated'),
       maintenant: new Date(),
+      etatDu: new Date(),
       payload: notification(),
     })
   },
@@ -217,6 +225,33 @@ When(
     this.resultat = await recevoir({
       evenement: EvenementWebhook('updated'),
       maintenant: new Date(),
+      etatDu: new Date(),
+      payload: notification({ statut }),
+    })
+  },
+)
+
+Given(
+  'le rendez-vous notifié est enregistré au statut {string} dans son état du {string}',
+  async (statut: string, etatDu: string) => {
+    await seedRdv({
+      id: RDV_ID,
+      rdvAccountId: AGENT_ID,
+      organisationId: ORGANISATION_ID,
+      debut: new Date('2026-09-01T09:00:00.000Z'),
+      status: StatutPresence.schema.parse(statut),
+      etatLuLe: new Date(etatDu),
+    })
+  },
+)
+
+When(
+  'RDV Service Public notifie ce rendez-vous au statut {string} dans son état du {string}',
+  async function (this: Monde, statut: string, etatDu: string) {
+    this.resultat = await recevoir({
+      evenement: EvenementWebhook('updated'),
+      maintenant: new Date(),
+      etatDu: new Date(etatDu),
       payload: notification({ statut }),
     })
   },
@@ -228,6 +263,7 @@ When(
     this.resultat = await recevoir({
       evenement: EvenementWebhook('destroyed'),
       maintenant: new Date(),
+      etatDu: new Date(),
       payload: notification(),
     })
   },
@@ -267,3 +303,20 @@ Then(
     assert.strictEqual((await rdvEnBase(RDV_ID))?.status, statut)
   },
 )
+
+Then(
+  'le rendez-vous notifié reflète son état du {string}',
+  async (etatDu: string) => {
+    assert.deepStrictEqual(
+      (await rdvEnBase(RDV_ID))?.etatLuLe,
+      new Date(etatDu),
+    )
+  },
+)
+
+Then('la suppression du rendez-vous notifié est tracée', async () => {
+  assert.ok(
+    await suppressionEnBase('rdv', RDV_ID),
+    'La suppression devrait être tracée',
+  )
+})

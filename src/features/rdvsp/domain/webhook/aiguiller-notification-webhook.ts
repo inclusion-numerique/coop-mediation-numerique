@@ -4,6 +4,8 @@ import type { NotificationWebhook } from './notification-webhook'
 type NotificationATraiter = {
   readonly evenement: EvenementWebhook
   readonly donnees: unknown
+  readonly etatDu: Date
+  readonly modifieLe: Date | null
 }
 
 export type AiguillageWebhook<T> = {
@@ -20,11 +22,18 @@ export const aiguillerNotificationWebhook =
       return null
     }
 
+    if (notification._tag === 'nonDatee') {
+      journaliser(
+        `notification ${notification.modele} ignorée : payloadInexploitable`,
+      )
+      return null
+    }
+
     journaliser(`traitement d'une notification ${notification._tag}`)
 
-    const { evenement, donnees } = notification
+    const { evenement, donnees, etatDu, modifieLe } = notification
 
     return notification._tag === 'rdv'
-      ? traiterRdv({ evenement, donnees })
-      : traiterUsager({ evenement, donnees })
+      ? traiterRdv({ evenement, donnees, etatDu, modifieLe })
+      : traiterUsager({ evenement, donnees, etatDu, modifieLe })
   }

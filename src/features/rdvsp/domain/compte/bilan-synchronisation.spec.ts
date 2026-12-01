@@ -3,9 +3,11 @@ import {
   type BilanModele,
   bilanSynchronisationVide,
   bilanVide,
+  changementsTotaux,
   cumulerBilans,
   derive,
   deriveTotale,
+  totalChezRdv,
 } from './bilan-synchronisation'
 
 const bilan = (surcharge: Partial<BilanModele> = {}): BilanModele => ({
@@ -16,6 +18,14 @@ const bilan = (surcharge: Partial<BilanModele> = {}): BilanModele => ({
 describe('derive', () => {
   it('ne compte rien quand rien n’a changé', () => {
     expect(derive(bilan({ noop: 42 }), true)).toBe(0)
+  })
+
+  it('ne compte pas ce qui a été importé d’une organisation nouvellement rattachée', () => {
+    expect(derive(bilan({ created: 5, importes: 3 }), true)).toBe(2)
+  })
+
+  it('ne compte pas les lignes ignorées', () => {
+    expect(derive(bilan({ ignored: 7 }), true)).toBe(0)
   })
 
   it('additionne créations, mises à jour et suppressions', () => {
@@ -46,9 +56,53 @@ describe('cumulerBilans', () => {
   it('additionne terme à terme', () => {
     expect(
       cumulerBilans(
-        bilan({ noop: 1, created: 2, updated: 3, deleted: 4 }),
-        bilan({ noop: 10, created: 20, updated: 30, deleted: 40 }),
+        bilan({
+          noop: 1,
+          created: 2,
+          updated: 3,
+          deleted: 4,
+          ignored: 5,
+          importes: 6,
+        }),
+        bilan({
+          noop: 10,
+          created: 20,
+          updated: 30,
+          deleted: 40,
+          ignored: 50,
+          importes: 60,
+        }),
       ),
-    ).toEqual({ noop: 11, created: 22, updated: 33, deleted: 44 })
+    ).toEqual({
+      noop: 11,
+      created: 22,
+      updated: 33,
+      deleted: 44,
+      ignored: 55,
+      importes: 66,
+    })
+  })
+})
+
+describe('totalChezRdv', () => {
+  it('compte ce que RDV Service Public contient à la fin de la passe, sans ce qu’elle a supprimé', () => {
+    expect(
+      totalChezRdv(
+        bilan({ noop: 1, created: 2, updated: 3, ignored: 4, deleted: 50 }),
+      ),
+    ).toBe(10)
+  })
+})
+
+describe('changementsTotaux', () => {
+  it('cumule créations, mises à jour et suppressions de tous les modèles, motifs compris', () => {
+    expect(
+      changementsTotaux({
+        ...bilanSynchronisationVide,
+        rdvs: bilan({ created: 2, noop: 9, ignored: 9 }),
+        organisations: bilan({ updated: 1 }),
+        motifs: bilan({ deleted: 3 }),
+      }),
+    ).toBe(6)
   })
 })

@@ -21,6 +21,33 @@
 * Quand RDV Service Public notifie un rendez-vous illisible
 * Alors la notification est ignorée pour la raison "payloadInexploitable"
 
+## Règle: Une notification ne remplace pas un état plus récent que le sien
+
+### Scénario: Notification plus ancienne que l'état enregistré
+
+* Étant donné un compte notifié
+* Et le rendez-vous notifié est enregistré au statut "seen" dans son état du "2026-09-01T10:00:00.000Z"
+* Quand RDV Service Public notifie ce rendez-vous au statut "noshow" dans son état du "2026-09-01T09:00:00.000Z"
+* Alors la notification est ignorée pour la raison "etatPlusAncien"
+* Et le rendez-vous notifié porte le statut "seen"
+
+### Scénario: Notification plus récente que l'état enregistré
+
+* Étant donné un compte notifié
+* Et le rendez-vous notifié est enregistré au statut "seen" dans son état du "2026-09-01T09:00:00.000Z"
+* Quand RDV Service Public notifie ce rendez-vous au statut "noshow" dans son état du "2026-09-01T10:00:00.000Z"
+* Alors la notification est traitée
+* Et le rendez-vous notifié porte le statut "noshow"
+* Et le rendez-vous notifié reflète son état du "2026-09-01T10:00:00.000Z"
+
+### Scénario: Rendez-vous enregistré avant que La Coop date ses états
+
+* Étant donné un compte notifié
+* Et le rendez-vous notifié est déjà enregistré
+* Quand RDV Service Public notifie ce rendez-vous au statut "noshow" dans son état du "2026-09-01T09:00:00.000Z"
+* Alors la notification est traitée
+* Et le rendez-vous notifié porte le statut "noshow"
+
 ## Règle: La fenêtre de synchronisation fait autorité
 
 ### Scénario: Rendez-vous antérieur à la fenêtre
@@ -57,12 +84,14 @@
 * Quand RDV Service Public notifie la suppression du rendez-vous
 * Alors la notification est traitée
 * Et le rendez-vous notifié n’est pas enregistré
+* Et la suppression du rendez-vous notifié est tracée
 
 ### Scénario: Suppression notifiée deux fois
 
 * Étant donné un compte notifié
 * Quand RDV Service Public notifie la suppression du rendez-vous
 * Alors la notification est ignorée pour la raison "dejaSupprime"
+* Et la suppression du rendez-vous notifié est tracée
 
 ## Règle: Une organisation que La Coop ne connaît pas fait renoncer
 

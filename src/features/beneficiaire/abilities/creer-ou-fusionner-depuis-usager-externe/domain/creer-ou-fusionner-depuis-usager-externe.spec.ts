@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
@@ -7,20 +8,20 @@ import { Email } from '@/features/beneficiaire/domain/email'
 import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
 import { Nom } from '@/features/beneficiaire/domain/nom'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
+import { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import { TrancheAge } from '@/features/beneficiaire/domain/tranche-age'
 import { EchecTechnique, failure, success } from '@/libraries/result'
 import { Telephone } from '@/libraries/telephone'
 import { creerOuFusionnerDepuisUsagerExterne } from './creer-ou-fusionner-depuis-usager-externe'
 import type { FusionDesUsagers } from './fusion-des-usagers'
 import type { CreerOuFusionnerDepuisUsagerExternePorts } from './ports'
-import { RdvUserId } from './rdv-user-id'
 import type { MergedBeneficiaire, UsagerNormalise } from './usager-externe'
 
 const maintenant = new Date('2026-06-15T12:00:00.000Z')
 
 const mediateurId = MediateurId('8a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d')
 
-const adresse = '12 rue de la Paix, 27000 Évreux'
+const adresse = Adresse('12 rue de la Paix, 27000 Évreux')
 
 const evreux = CommuneResidence({
   commune: 'Évreux',

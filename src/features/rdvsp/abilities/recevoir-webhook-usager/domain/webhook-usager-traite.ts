@@ -1,4 +1,8 @@
 import type { UsagerId } from '../../../domain/identifiants/usager-id'
+import type {
+  ModificationDUsager,
+  SuppressionNotifiee,
+} from '../../../domain/ports'
 import type { Usager } from '../../../domain/usager'
 import type {
   BeneficiaireLie,
@@ -13,5 +17,12 @@ export type AnonymisationDeLUsager = {
 
 export type WebhookUsagerTraite =
   | { readonly _tag: 'ignore'; readonly raison: RaisonIgnoreUsager }
-  | { readonly _tag: 'misAJour'; readonly usager: Usager }
-  | ({ readonly _tag: 'anonymiseEtSupprime' } & AnonymisationDeLUsager)
+  | {
+      readonly _tag: 'misAJour'
+      readonly usager: Usager
+      readonly modification: ModificationDUsager | null
+    }
+  | ({
+      readonly _tag: 'anonymiseEtSupprime'
+      readonly trace: SuppressionNotifiee
+    } & AnonymisationDeLUsager)

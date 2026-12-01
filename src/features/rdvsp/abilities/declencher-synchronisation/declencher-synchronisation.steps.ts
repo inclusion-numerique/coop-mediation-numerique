@@ -34,7 +34,7 @@ const declencherPour = (monde: Monde) =>
 
       return monde.echoue
         ? failure(JetonRevoque(compte.agentId))
-        : success({ derive: 3 })
+        : success({ changements: 3 })
     },
     marquerEchec: marquerEchecDeSynchronisation,
     signaler: () => undefined,
@@ -153,9 +153,9 @@ Then(
   },
 )
 
-Then('le déclenchement réussit sans dérive', function (this: Monde) {
+Then('le déclenchement réussit sans changement', function (this: Monde) {
   assert.ok(this.resultat?.success, 'Le déclenchement a échoué')
-  assert.strictEqual(this.resultat.data.derive, 0)
+  assert.strictEqual(this.resultat.data.changements, 0)
 })
 
 Then(

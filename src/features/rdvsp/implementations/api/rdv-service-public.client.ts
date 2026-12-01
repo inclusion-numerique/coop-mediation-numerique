@@ -7,6 +7,7 @@ import {
   type Result,
   success,
 } from '@/libraries/result'
+import type { ChampsAEnvoyer } from '../../domain/champs-partages'
 import type { CompteRdvUtilisable } from '../../domain/compte/compte-rdv'
 import {
   type JetonsOAuth,
@@ -454,6 +455,29 @@ export const rdvServicePublicApi = ({
       return reponse.success
         ? success(demandeRdvToDomain(reponse.data))
         : reponse
+    },
+
+    modifierUsager: async (compte, id: UsagerId, champs: ChampsAEnvoyer) => {
+      const reponse = await executer(
+        compte,
+        {
+          chemin: `/users/${id}`,
+          methode: 'PATCH',
+          corps: {
+            first_name: champs.prenom,
+            last_name: champs.nom,
+            email: champs.email,
+            phone_number: champs.telephone,
+            address: champs.adresse,
+            city_code: champs.commune?.codeInsee,
+            post_code: champs.commune?.codePostal ?? undefined,
+            city_name: champs.commune?.nom ?? undefined,
+          },
+        },
+        usagerUniquePayload,
+      )
+
+      return reponse.success ? success(undefined) : reponse
     },
 
     changerStatutRdv: async (compte, id: RdvId, statut) => {

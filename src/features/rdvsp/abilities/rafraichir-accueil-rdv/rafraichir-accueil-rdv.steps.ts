@@ -15,12 +15,12 @@ import type { EchecDuRattrapage } from './domain/errors'
 const AGENT_ID = ID_TEST.compte + 12
 const MAINTENANT = new Date('2026-09-01T10:00:00.000Z')
 
-type Rattrapage = Result<{ readonly derive: number }, EchecDuRattrapage>
+type Rattrapage = Result<{ readonly changements: number }, EchecDuRattrapage>
 
 const etat: {
   rattrapage: Rattrapage
   resultat: Awaited<ReturnType<ReturnType<typeof rafraichirAvec>>> | undefined
-} = { rattrapage: success({ derive: 0 }), resultat: undefined }
+} = { rattrapage: success({ changements: 0 }), resultat: undefined }
 
 const rafraichirAvec = (rattrapage: Rattrapage) =>
   rafraichirAccueilRdv({
@@ -37,11 +37,11 @@ Given('un compte RDV consultable à rafraîchir', async () => {
 })
 
 Given('un rattrapage qui ne change rien', () => {
-  etat.rattrapage = success({ derive: 0 })
+  etat.rattrapage = success({ changements: 0 })
 })
 
-Given('un rattrapage qui change {int} éléments', (derive: number) => {
-  etat.rattrapage = success({ derive })
+Given('un rattrapage qui change {int} éléments', (changements: number) => {
+  etat.rattrapage = success({ changements })
 })
 
 Given('un rattrapage refusé', () => {
@@ -59,11 +59,11 @@ Then('l’accueil reste inchangé', () => {
   assert.deepStrictEqual(etat.resultat, success({ _tag: 'inchange' }))
 })
 
-Then('l’accueil est relu avec une dérive de {int}', (derive: number) => {
+Then('l’accueil est relu après {int} changements', (changements: number) => {
   const { resultat } = etat
   assert.ok(resultat?.success, 'Le rafraîchissement a échoué')
   assert.ok(resultat.data._tag === 'rafraichi', 'L’accueil n’a pas été relu')
-  assert.strictEqual(resultat.data.derive, derive)
+  assert.strictEqual(resultat.data.changements, changements)
 })
 
 Then('le rafraîchissement échoue sur {string}', (tag: string) => {

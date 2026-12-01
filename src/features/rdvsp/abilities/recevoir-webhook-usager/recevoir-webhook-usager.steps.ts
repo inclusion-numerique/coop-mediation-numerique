@@ -4,16 +4,19 @@ import { prismaClient } from '@/configuration/prisma'
 import { recevoirWebhookUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/domain/recevoir-webhook-usager'
 import { lireNotificationUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/api/notification-usager.params'
 import { beneficiairesLiesAUsager } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/beneficiaires-lies.query'
+import { usagerConnu } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/usager-connu.query'
 import {
   anonymiserEtSupprimerUsager,
   mettreAJourUsager,
 } from '@/features/rdvsp/abilities/recevoir-webhook-usager/implementations/prisma/webhook-usager.mutation'
 import { EvenementWebhook } from '@/features/rdvsp/domain/webhook/evenement-webhook'
+import { tracerUneSuppression } from '@/features/rdvsp/implementations/prisma/traces-de-suppression.mutation'
 import {
   beneficiaireEnBase,
   ID_TEST,
   seedBeneficiaire,
   seedUsagerRdv,
+  suppressionEnBase,
   testMediateurId,
 } from '@/features/rdvsp/rdvsp.cucumber'
 
@@ -28,8 +31,11 @@ type Monde = World & {
 const recevoir = recevoirWebhookUsager({
   lireNotification: lireNotificationUsager,
   beneficiairesLies: beneficiairesLiesAUsager,
+  usagerConnu,
   mettreAJour: mettreAJourUsager,
   anonymiserEtSupprimer: anonymiserEtSupprimerUsager,
+  tracerLaSuppression: tracerUneSuppression,
+  propagerLaModification: async () => undefined,
 })
 
 const notificationUsager = (nom: string) => ({
@@ -122,6 +128,31 @@ When(
       evenement: EvenementWebhook('updated'),
       payload: notificationUsager(nom),
       maintenant: new Date(),
+      etatDu: new Date(),
+      modifieLe: new Date(),
+    })
+  },
+)
+
+Given(
+  'l’usager notifié reflète son état du {string}',
+  async (etatDu: string) => {
+    await prismaClient.rdvUser.update({
+      where: { id: USAGER_ID },
+      data: { etatLuLe: new Date(etatDu) },
+    })
+  },
+)
+
+When(
+  'RDV Service Public notifie la mise à jour de l’usager sous le nom {string} dans son état du {string}',
+  async function (this: Monde, nom: string, etatDu: string) {
+    this.resultat = await recevoir({
+      evenement: EvenementWebhook('updated'),
+      payload: notificationUsager(nom),
+      maintenant: new Date(),
+      etatDu: new Date(etatDu),
+      modifieLe: new Date(etatDu),
     })
   },
 )
@@ -133,6 +164,8 @@ When(
       evenement: EvenementWebhook('created'),
       payload: notificationUsager('Durand'),
       maintenant: new Date(),
+      etatDu: new Date(),
+      modifieLe: new Date(),
     })
   },
 )
@@ -144,6 +177,8 @@ When(
       evenement: EvenementWebhook('destroyed'),
       payload: notificationUsager('Dupont'),
       maintenant: new Date(),
+      etatDu: new Date(),
+      modifieLe: new Date(),
     })
   },
 )
@@ -216,3 +251,10 @@ Then(
     })
   },
 )
+
+Then('la suppression de l’usager notifié est tracée', async () => {
+  assert.ok(
+    await suppressionEnBase('usager', USAGER_ID),
+    'La suppression devrait être tracée',
+  )
+})

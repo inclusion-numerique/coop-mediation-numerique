@@ -12,6 +12,9 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { PRENDRE_RENDEZ_VOUS_ACTION_KEY } from '../../action/prendre-rendez-vous.key'
+import { avertissementDesRefus } from '../presenters/refus-de-mise-a-jour.presenter'
+
+const DELAI_DE_LECTURE_EN_MS = 5000
 
 const PrendreRendezVousAvecBeneficiaireButton = ({
   beneficiaire,
@@ -50,7 +53,21 @@ const PrendreRendezVousAvecBeneficiaireButton = ({
       return
     }
 
-    router.push(routeConstruite(result.data.url))
+    const avertissement = avertissementDesRefus(result.data.refus)
+
+    if (avertissement === null) {
+      router.push(routeConstruite(result.data.url))
+      return
+    }
+
+    createToast({
+      priority: 'warning',
+      message: avertissement,
+    })
+    setTimeout(
+      () => router.push(routeConstruite(result.data.url)),
+      DELAI_DE_LECTURE_EN_MS,
+    )
   }
 
   return (

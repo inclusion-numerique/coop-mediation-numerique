@@ -6,3 +6,6 @@ const sansAccent = (texte: string): string =>
 
 export const contientSansAccent = (texte: string, recherche: string): boolean =>
   sansAccent(texte).includes(sansAccent(recherche))
+
+export const egauxSansAccent = (premier: string, second: string): boolean =>
+  sansAccent(premier) === sansAccent(second)

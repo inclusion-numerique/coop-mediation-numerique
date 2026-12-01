@@ -4,7 +4,18 @@ import { keyFor } from '@/libraries/nextjs/injection'
 import type { PrendreRendezVousValidation } from './prendre-rendez-vous.validation'
 
 export const PRENDRE_RENDEZ_VOUS_ACTION_KEY = keyFor<
-  (
-    input: z.input<typeof PrendreRendezVousValidation>,
-  ) => Promise<ServerActionResult<{ readonly url: string }, string>>
+  (input: z.input<typeof PrendreRendezVousValidation>) => Promise<
+    ServerActionResult<
+      {
+        readonly url: string
+        readonly refus: readonly (
+          | 'emailDejaConfirme'
+          | 'accesRefuse'
+          | 'rdvIndisponible'
+          | 'ficheIllisible'
+        )[]
+      },
+      string
+    >
+  >
 >('prendre-rendez-vous.action')

@@ -1,6 +1,7 @@
 import {
   type BilanSynchronisation,
   bilanVide,
+  changementsTotaux,
   deriveTotale,
 } from '@/features/rdvsp/domain/compte/bilan-synchronisation'
 import type { CompteRdvUtilisable } from '@/features/rdvsp/domain/compte/compte-rdv'
@@ -27,6 +28,7 @@ export type CompteSynchronise =
   | {
       readonly _tag: 'sansObjet'
       readonly derive: 0
+      readonly changements: 0
       readonly synchroniseeLe: Date
     }
   | (ResultatSynchronisation & {
@@ -44,6 +46,7 @@ const estSansObjet = (portee: PorteeDeSynchronisation): boolean =>
 const sansObjet = (maintenant: Date): CompteSynchronise => ({
   _tag: 'sansObjet',
   derive: 0,
+  changements: 0,
   synchroniseeLe: maintenant,
 })
 
@@ -62,6 +65,7 @@ const rdvsDuMediateur = (
   portee: PorteeDeSynchronisation,
   mediateurId: MediateurId | null,
   maintenant: Date,
+  organisationsRattachees: readonly OrganisationId[],
 ): ReturnType<ReconcilierRdvs> =>
   mediateurId === null
     ? Promise.resolve(success(bilanRdvsVide))
@@ -71,6 +75,7 @@ const rdvsDuMediateur = (
         mediateurId,
         tailleLot: TAILLE_DES_LOTS_DE_RDVS,
         maintenant,
+        organisationsRattachees,
       })
 
 const organisationsDeLaPasse = (
@@ -84,6 +89,7 @@ const organisationsDeLaPasse = (
         success({
           bilan: bilanVide,
           organisationIdsRecues: compte.organisationIds,
+          organisationIdsRattachees: [],
         }),
       )
 
@@ -102,6 +108,7 @@ export const synchroniserCompteRdv =
     cloturerJournal,
     echouerJournal,
     noterLaSynchronisationReussie,
+    aDejaReussiUnePasse,
   }: SynchroniserCompteRdvPorts) =>
   async ({
     compte,
@@ -119,6 +126,10 @@ export const synchroniserCompteRdv =
       : await (async (): Promise<
           Result<CompteSynchronise, EchecDeSynchroniserCompteRdv>
         > => {
+          const dejaReussie = await aDejaReussiUnePasse(compte.agentId)
+
+          if (!dejaReussie.success) return dejaReussie
+
           const ouverture = await ouvrirJournal({
             compte,
             portee,
@@ -169,6 +180,7 @@ export const synchroniserCompteRdv =
             portee,
             mediateurId,
             maintenant,
+            organisations.data.organisationIdsRattachees,
           )
 
           if (!rdvs.success) return echouer(rdvs.error, traceRdvs)
@@ -231,7 +243,8 @@ export const synchroniserCompteRdv =
 
           const resultat: ResultatSynchronisation = {
             bilan,
-            derive: deriveTotale(bilan),
+            derive: dejaReussie.data ? deriveTotale(bilan) : 0,
+            changements: changementsTotaux(bilan),
             organisationsSansWebhook: webhooks.data.organisationsSansWebhook,
           }
 

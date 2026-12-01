@@ -12,6 +12,11 @@ import { mettreAJourLeBeneficiaire } from '@/features/beneficiaire/abilities/cre
 import { demandeSignalee } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/rdv-service-public/demande-signalee.adapter'
 import type { DemandeDUsagersExternes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/rdv-service-public/usager-externe.transfer'
 import { signalerLesUsagersEcartes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/telemetrie/usagers-ecartes.adapter'
+import { mettreAJourLesFichesLiees } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/domain/mettre-a-jour-les-fiches-liees'
+import { lireLesFichesLiees } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/prisma/fiches-liees.query'
+import { usagerModifie } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/rdv-service-public/usager-modifie.transfer'
+import { signalerLEchecDeMiseAJour } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/telemetrie/echec-de-mise-a-jour.adapter'
+import { mettreAJourLaFicheLiee } from '@/features/beneficiaire/implementations/prisma/fiche-liee.mutation'
 import {
   CODE_AUTORISATION_MANQUANT,
   CONNECTER_COMPTE_RDV_ERRORS,
@@ -26,6 +31,7 @@ import { echangerCodeAutorisation } from '@/features/rdvsp/abilities/connecter-c
 import { destinationsDeRetour } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/next/destinations-de-retour.params'
 import { redirection } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/next/redirection.transfer'
 import { compteRdvExistant } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/compte-rdv-existant.query'
+import { emailDeLUsurpateur } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/email-de-l-usurpateur.query'
 import { enregistrerCompteConnecte } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/enregistrer-compte-connecte.mutation'
 import { declencherSynchronisation } from '@/features/rdvsp/abilities/declencher-synchronisation/domain/declencher-synchronisation'
 import { compteACible } from '@/features/rdvsp/abilities/declencher-synchronisation/implementations/prisma/compte-a-cible.query'
@@ -37,6 +43,7 @@ import {
   echouerJournal,
   ouvrirJournal,
 } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/journal-synchronisation.mutation'
+import { aDejaReussiUnePasse } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/passes-reussies.query'
 import { noterLaSynchronisationReussie } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/synchronisation-reussie.mutation'
 import { noterLesWebhooksInvalides } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/webhooks-invalides.mutation'
 import { destinationDesWebhooksJoignable } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/webhook/destination-des-webhooks.query'
@@ -55,6 +62,7 @@ import {
 } from '@/features/rdvsp/abilities/synchroniser-rdvs/implementations/prisma/etat-connu.query'
 import { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
 import { EmailExterne } from '@/features/rdvsp/domain/identite'
+import type { PropagerLaModificationDUsager } from '@/features/rdvsp/domain/ports'
 import { rdvServicePublicApi } from '@/features/rdvsp/implementations/api/rdv-service-public.client'
 import { configurationRdvServicePublic } from '@/features/rdvsp/implementations/api/rdv-service-public-configuration.client'
 import { rdvspOAuthHostname } from '@/features/rdvsp/implementations/oauth/rdvsp-oauth.client'
@@ -71,6 +79,21 @@ const rdvServicePublic = rdvServicePublicApi({
   onJetonsRenouveles: enregistrerLesJetons,
   jetonsCourants,
 })
+
+const mettreAJourLesFichesDeLUsager = mettreAJourLesFichesLiees({
+  lireLesFichesLiees,
+  mettreAJourLaFiche: mettreAJourLaFicheLiee,
+  communeDeLAdresse,
+})
+
+const propagerLaModificationDUsager: PropagerLaModificationDUsager = ({
+  modification,
+  maintenant,
+}) =>
+  mettreAJourLesFichesDeLUsager({
+    usager: usagerModifie(modification, maintenant),
+    maintenant,
+  }).then(signalerLEchecDeMiseAJour(modification.rdvUserId))
 
 const fusionnerLesUsagers = creerOuFusionnerDepuisUsagerExterne({
   lireLeBeneficiaireLie,
@@ -100,6 +123,7 @@ const declencher = declencherSynchronisation({
       supprimerMotifsOrphelins,
       lireLesUsagersARapprocher,
       rapprocherLesBeneficiaires: creerOuFusionnerLesUsagers,
+      propagerLaModificationDUsager,
     }),
     listerWebhooksDeLaCoop: rdvServicePublic.listerWebhooksDeLaCoop,
     poserWebhook: rdvServicePublic.poserWebhook,
@@ -112,6 +136,7 @@ const declencher = declencherSynchronisation({
     cloturerJournal,
     echouerJournal,
     noterLaSynchronisationReussie,
+    aDejaReussiUnePasse,
   }),
   marquerEchec: marquerEchecDeSynchronisation,
   signaler,
@@ -169,11 +194,20 @@ export const GET = async (request: NextRequest) => {
     identifierAgent: rdvServicePublic.identifierAgent,
     compteExistant: compteRdvExistant,
     enregistrer: enregistrerCompteConnecte,
+    emailDeLUsurpateur,
   })({
     utilisateurId,
     emailUtilisateur: EmailExterne(user.email),
     code: CodeAutorisation(code),
     maintenant,
+    usurpation:
+      user.usurper === null
+        ? { _tag: 'aucune' }
+        : {
+            _tag: 'enCours',
+            usurpateurId: UtilisateurCoopId(user.usurper.id),
+            compteDeTest: user.isFixture,
+          },
   })
 
   if (!connexion.success) {

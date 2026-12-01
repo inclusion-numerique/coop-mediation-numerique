@@ -6,6 +6,7 @@ import {
   motifFromDomain,
   usagerFromDomain,
 } from '../../../../implementations/prisma/entourage.transfer'
+import { etatPlusAncienQue } from '../../../../implementations/prisma/etat-plus-ancien.where'
 import {
   participationFromDomain,
   rdvFromDomain,
@@ -18,15 +19,31 @@ import type {
 
 const traceJson = (brut: unknown) => JSON.parse(JSON.stringify(brut ?? {}))
 
-const ecrireRdv = async (rdv: Rdv, brut: unknown) =>
+const ecrireRdv = async (rdv: Rdv, brut: unknown, etatDu: Date) =>
   prismaClient.$transaction(async (transaction) => {
-    const colonnes = { ...rdvFromDomain(rdv), rawData: traceJson(brut) }
+    const colonnes = {
+      ...rdvFromDomain(rdv),
+      rawData: traceJson(brut),
+      etatLuLe: etatDu,
+    }
 
-    await transaction.rdv.upsert({
-      where: { id: rdv.id },
-      create: colonnes,
-      update: colonnes,
+    const { count: cree } = await transaction.rdv.createMany({
+      data: [colonnes],
+      skipDuplicates: true,
     })
+
+    const remplace =
+      cree === 1 ||
+      (
+        await transaction.rdv.updateMany({
+          where: { id: rdv.id, ...etatPlusAncienQue(etatDu) },
+          data: colonnes,
+        })
+      ).count === 1
+
+    if (!remplace) {
+      return
+    }
 
     await transaction.rdvParticipation.deleteMany({ where: { rdvId: rdv.id } })
 
@@ -39,45 +56,54 @@ const ecrireRdv = async (rdv: Rdv, brut: unknown) =>
   })
 
 export const appliquerPlanLot: AppliquerPlanLot = attraperEnEchecTechnique(
-  async ({ plan, bruts }) => {
+  async ({ plan, bruts, etatDu }) => {
     await prismaClient.rdvUser.createMany({
-      data: plan.usagers.aCreer.map(usagerFromDomain),
+      data: plan.usagers.aCreer.map((usager) => ({
+        ...usagerFromDomain(usager),
+        etatLuLe: etatDu,
+      })),
       skipDuplicates: true,
     })
 
     await Promise.all(
       plan.usagers.aMettreAJour.map((usager) =>
-        prismaClient.rdvUser.update({
-          where: { id: usager.id },
-          data: usagerFromDomain(usager),
+        prismaClient.rdvUser.updateMany({
+          where: { id: usager.id, ...etatPlusAncienQue(etatDu) },
+          data: { ...usagerFromDomain(usager), etatLuLe: etatDu },
         }),
       ),
     )
 
     await prismaClient.rdvLieu.createMany({
-      data: plan.lieux.aCreer.map(lieuFromDomain),
+      data: plan.lieux.aCreer.map((lieu) => ({
+        ...lieuFromDomain(lieu),
+        etatLuLe: etatDu,
+      })),
       skipDuplicates: true,
     })
 
     await Promise.all(
       plan.lieux.aMettreAJour.map((lieu) =>
-        prismaClient.rdvLieu.update({
-          where: { id: lieu.id },
-          data: lieuFromDomain(lieu),
+        prismaClient.rdvLieu.updateMany({
+          where: { id: lieu.id, ...etatPlusAncienQue(etatDu) },
+          data: { ...lieuFromDomain(lieu), etatLuLe: etatDu },
         }),
       ),
     )
 
     await prismaClient.rdvMotif.createMany({
-      data: plan.motifs.aCreer.map(motifFromDomain),
+      data: plan.motifs.aCreer.map((motif) => ({
+        ...motifFromDomain(motif),
+        etatLuLe: etatDu,
+      })),
       skipDuplicates: true,
     })
 
     await Promise.all(
       plan.motifs.aMettreAJour.map((motif) =>
-        prismaClient.rdvMotif.update({
-          where: { id: motif.id },
-          data: motifFromDomain(motif),
+        prismaClient.rdvMotif.updateMany({
+          where: { id: motif.id, ...etatPlusAncienQue(etatDu) },
+          data: { ...motifFromDomain(motif), etatLuLe: etatDu },
         }),
       ),
     )
@@ -85,7 +111,7 @@ export const appliquerPlanLot: AppliquerPlanLot = attraperEnEchecTechnique(
     await [...plan.rdvs.aCreer, ...plan.rdvs.aMettreAJour].reduce(
       async (precedent, rdv) => {
         await precedent
-        await ecrireRdv(rdv, bruts.get(rdv.id) ?? {})
+        await ecrireRdv(rdv, bruts.get(rdv.id) ?? {}, etatDu)
       },
       Promise.resolve(),
     )
@@ -93,8 +119,10 @@ export const appliquerPlanLot: AppliquerPlanLot = attraperEnEchecTechnique(
 )
 
 export const supprimerRdvs: SupprimerRdvs = attraperEnEchecTechnique(
-  async (rdvIds) => {
-    await prismaClient.rdv.deleteMany({ where: { id: { in: [...rdvIds] } } })
+  async ({ rdvIds, ecritsAvant }) => {
+    await prismaClient.rdv.deleteMany({
+      where: { id: { in: [...rdvIds] }, ...etatPlusAncienQue(ecritsAvant) },
+    })
   },
 )
 

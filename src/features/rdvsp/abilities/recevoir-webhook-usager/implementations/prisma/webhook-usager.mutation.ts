@@ -1,16 +1,20 @@
 import { prismaClient } from '@/configuration/prisma'
 import { Prisma } from '@/generated/prisma/client'
 import { usagerFromDomain } from '../../../../implementations/prisma/entourage.transfer'
+import { etatPlusAncienQue } from '../../../../implementations/prisma/etat-plus-ancien.where'
 import type {
   AnonymiserEtSupprimerUsager,
   MettreAJourUsager,
 } from '../../domain/ports'
 import { garderUnSeulCodePostal } from './un-seul-code-postal.mutation'
 
-export const mettreAJourUsager: MettreAJourUsager = async (usager) => {
-  await prismaClient.rdvUser.update({
-    where: { id: usager.id },
-    data: usagerFromDomain(usager),
+export const mettreAJourUsager: MettreAJourUsager = async ({
+  usager,
+  etatDu,
+}) => {
+  await prismaClient.rdvUser.updateMany({
+    where: { id: usager.id, ...etatPlusAncienQue(etatDu) },
+    data: { ...usagerFromDomain(usager), etatLuLe: etatDu },
   })
 }
 

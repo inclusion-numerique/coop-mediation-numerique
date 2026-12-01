@@ -1,9 +1,10 @@
+import type { Adresse } from '@/features/beneficiaire/domain/adresse'
 import type { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
 import type { DuplicateBeneficiaire } from '@/features/beneficiaire/domain/doublon-de-beneficiaire'
 import type { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
+import type { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import type { EchecTechnique, Result } from '@/libraries/result'
-import type { RdvUserId } from './rdv-user-id'
 import type {
   DonneesDeFusion,
   MergedBeneficiaire,
@@ -25,7 +26,7 @@ export type TrouverUnDoublon = (
 ) => Promise<Result<DuplicateBeneficiaire | null, EchecTechnique>>
 
 export type CommuneDeLAdresse = (
-  adresse: string,
+  adresse: Adresse,
 ) => Promise<Result<CommuneResidence | null, EchecTechnique>>
 
 export type MettreAJourLeBeneficiaire = (miseAJour: {

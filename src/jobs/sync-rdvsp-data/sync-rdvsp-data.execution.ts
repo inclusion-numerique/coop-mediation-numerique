@@ -8,6 +8,11 @@ import { mettreAJourLeBeneficiaire } from '@/features/beneficiaire/abilities/cre
 import { demandeSignalee } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/rdv-service-public/demande-signalee.adapter'
 import type { DemandeDUsagersExternes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/rdv-service-public/usager-externe.transfer'
 import { signalerLesUsagersEcartes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/telemetrie/usagers-ecartes.adapter'
+import { mettreAJourLesFichesLiees } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/domain/mettre-a-jour-les-fiches-liees'
+import { lireLesFichesLiees } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/prisma/fiches-liees.query'
+import { usagerModifie } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/rdv-service-public/usager-modifie.transfer'
+import { signalerLEchecDeMiseAJour } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/telemetrie/echec-de-mise-a-jour.adapter'
+import { mettreAJourLaFicheLiee } from '@/features/beneficiaire/implementations/prisma/fiche-liee.mutation'
 import { declencherSynchronisation } from '@/features/rdvsp/abilities/declencher-synchronisation/domain/declencher-synchronisation'
 import { compteACible } from '@/features/rdvsp/abilities/declencher-synchronisation/implementations/prisma/compte-a-cible.query'
 import { marquerEchecDeSynchronisation } from '@/features/rdvsp/abilities/declencher-synchronisation/implementations/prisma/marquer-echec.mutation'
@@ -18,6 +23,7 @@ import {
   echouerJournal,
   ouvrirJournal,
 } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/journal-synchronisation.mutation'
+import { aDejaReussiUnePasse } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/passes-reussies.query'
 import { noterLaSynchronisationReussie } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/synchronisation-reussie.mutation'
 import { noterLesWebhooksInvalides } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/prisma/webhooks-invalides.mutation'
 import { destinationDesWebhooksJoignable } from '@/features/rdvsp/abilities/synchroniser-compte-rdv/implementations/webhook/destination-des-webhooks.query'
@@ -36,10 +42,12 @@ import {
 } from '@/features/rdvsp/abilities/synchroniser-rdvs/implementations/prisma/etat-connu.query'
 import { synchroniserTousLesComptesRdv } from '@/features/rdvsp/abilities/synchroniser-tous-les-comptes-rdv/domain/synchroniser-tous-les-comptes-rdv'
 import { lireLesComptesRdv } from '@/features/rdvsp/abilities/synchroniser-tous-les-comptes-rdv/implementations/prisma/comptes-rdv.query'
+import type { PropagerLaModificationDUsager } from '@/features/rdvsp/domain/ports'
 import { rdvServicePublicApi } from '@/features/rdvsp/implementations/api/rdv-service-public.client'
 import { configurationRdvServicePublic } from '@/features/rdvsp/implementations/api/rdv-service-public-configuration.client'
 import { enregistrerLesJetons } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.mutation'
 import { jetonsCourants } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.query'
+import { purgerLesTracesDeSuppression } from '@/features/rdvsp/implementations/prisma/traces-de-suppression.mutation'
 import { lireLesUsagersARapprocher } from '@/features/rdvsp/implementations/prisma/usagers-a-rapprocher.query'
 import { output } from '@/libraries/console'
 import type { SyncRdvspDataJob } from './sync-rdvsp-data.job'
@@ -49,6 +57,21 @@ const rdvServicePublic = rdvServicePublicApi({
   onJetonsRenouveles: enregistrerLesJetons,
   jetonsCourants,
 })
+
+const mettreAJourLesFichesDeLUsager = mettreAJourLesFichesLiees({
+  lireLesFichesLiees,
+  mettreAJourLaFiche: mettreAJourLaFicheLiee,
+  communeDeLAdresse,
+})
+
+const propagerLaModificationDUsager: PropagerLaModificationDUsager = ({
+  modification,
+  maintenant,
+}) =>
+  mettreAJourLesFichesDeLUsager({
+    usager: usagerModifie(modification, maintenant),
+    maintenant,
+  }).then(signalerLEchecDeMiseAJour(modification.rdvUserId))
 
 const fusionnerLesUsagers = creerOuFusionnerDepuisUsagerExterne({
   lireLeBeneficiaireLie,
@@ -78,6 +101,7 @@ const declencher = declencherSynchronisation({
       supprimerMotifsOrphelins,
       lireLesUsagersARapprocher,
       rapprocherLesBeneficiaires: creerOuFusionnerLesUsagers,
+      propagerLaModificationDUsager,
     }),
     listerWebhooksDeLaCoop: rdvServicePublic.listerWebhooksDeLaCoop,
     poserWebhook: rdvServicePublic.poserWebhook,
@@ -90,6 +114,7 @@ const declencher = declencherSynchronisation({
     cloturerJournal,
     echouerJournal,
     noterLaSynchronisationReussie,
+    aDejaReussiUnePasse,
   }),
   marquerEchec: marquerEchecDeSynchronisation,
   signaler,
@@ -98,6 +123,7 @@ const declencher = declencherSynchronisation({
 const synchroniserTousLesComptes = synchroniserTousLesComptesRdv({
   lireLesComptes: lireLesComptesRdv,
   declencher,
+  purgerLesTracesDeSuppression,
 })
 
 export const executeSyncRdvspData = async (_job: SyncRdvspDataJob) => {
@@ -119,7 +145,7 @@ export const executeSyncRdvspData = async (_job: SyncRdvspDataJob) => {
   }
 
   output(
-    `Completed RDVSP sync. Synced ${bilan.synchronises.length}/${bilan.eligibles} eligible users out of ${bilan.comptes} with RDV account`,
+    `Completed RDVSP sync. Synced ${bilan.synchronises.length}/${bilan.eligibles} eligible users out of ${bilan.comptes} with RDV account, purged ${bilan.tracesPurgees} deletion traces`,
   )
 
   return {

@@ -6,6 +6,7 @@ import type { RdvId } from '../../../domain/identifiants/rdv-id'
 import type {
   LireLesUsagersARapprocher,
   RapprocherLesBeneficiaires,
+  TracerUneSuppression,
 } from '../../../domain/ports'
 import type { Rdv } from '../../../domain/rdv/rdv'
 import type { RdvConnu } from './decision-webhook'
@@ -32,6 +33,7 @@ export type RdvConnuParId = (rdvId: RdvId) => Promise<RdvConnu | null>
 export type EnregistrerRdvDeLaNotification = (enregistrement: {
   readonly rdv: Rdv
   readonly brut: unknown
+  readonly etatDu: Date
 }) => Promise<void>
 
 export type SupprimerRdvDeLaNotification = (rdvId: RdvId) => Promise<void>
@@ -43,6 +45,7 @@ export type RecevoirWebhookRdvPorts = {
   readonly organisationConnue: OrganisationConnue
   readonly enregistrer: EnregistrerRdvDeLaNotification
   readonly supprimer: SupprimerRdvDeLaNotification
+  readonly tracerLaSuppression: TracerUneSuppression
   readonly lireLesUsagersARapprocher: LireLesUsagersARapprocher
   readonly rapprocherLesBeneficiaires: RapprocherLesBeneficiaires
 }

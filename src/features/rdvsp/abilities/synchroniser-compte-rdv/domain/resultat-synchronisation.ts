@@ -11,5 +11,6 @@ export type OrganisationsSansWebhook =
 export type ResultatSynchronisation = {
   readonly bilan: BilanSynchronisation
   readonly derive: number
+  readonly changements: number
   readonly organisationsSansWebhook: OrganisationsSansWebhook
 }

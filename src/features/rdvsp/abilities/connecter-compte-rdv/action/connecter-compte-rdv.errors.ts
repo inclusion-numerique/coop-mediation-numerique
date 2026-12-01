@@ -18,6 +18,11 @@ export const CONNECTER_COMPTE_RDV_ERRORS: Record<
     error_description:
       'Le compte RDV Service Public ne correspond pas à l’adresse email du compte de La coop',
   },
+  AgentDejaLie: {
+    error: 'account_already_linked',
+    error_description:
+      'Ce compte RDV Service Public est déjà relié à un autre compte de La coop. Pour une démonstration, utilisez un agent RDV Service Public réservé à ce compte de test.',
+  },
   JetonRevoque: {
     error: 'invalid_oauth_account',
     error_description:

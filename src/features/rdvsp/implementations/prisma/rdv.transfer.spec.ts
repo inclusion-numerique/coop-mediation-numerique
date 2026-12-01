@@ -60,6 +60,7 @@ const usager: Usager = {
     numeroAllocataire: null,
     caisseAffiliation: null,
     nomNaissance: null,
+    commune: null,
   },
   responsableId: null,
   notifierParEmail: false,
@@ -104,6 +105,7 @@ const ligneMotif = (motifDomaine: Motif) => ({
   instructionForRdv: motifDomaine.instruction,
   locationType: motifDomaine.typeDeLieu,
   motifCategoryId: motifDomaine.categorieId,
+  etatLuLe: null,
 })
 
 const ligneLieu = (lieuDomaine: Lieu) => ({
@@ -114,6 +116,7 @@ const ligneLieu = (lieuDomaine: Lieu) => ({
   phoneNumber: lieuDomaine.telephone,
   singleUse: lieuDomaine.usageUnique,
   syncedAt: new Date('2026-08-17T06:00:00.000Z'),
+  etatLuLe: null,
 })
 
 const ligneUsager = (usagerDomaine: Usager) => ({
@@ -135,7 +138,11 @@ const ligneUsager = (usagerDomaine: Usager) => ({
   createdAt: null,
   invitationAcceptedAt: null,
   invitationCreatedAt: null,
+  cityCode: null,
+  postCode: null,
+  cityName: null,
   syncedAt: new Date('2026-08-17T06:00:00.000Z'),
+  etatLuLe: null,
 })
 
 const toRow = (rdv: Rdv): RdvRow => ({
@@ -160,6 +167,7 @@ const toRow = (rdv: Rdv): RdvRow => ({
   createdById: null,
   compteRenduRegle: false,
   syncedAt: new Date('2026-08-17T06:00:00.000Z'),
+  etatLuLe: null,
   rawData: { id: 1 },
 })
 

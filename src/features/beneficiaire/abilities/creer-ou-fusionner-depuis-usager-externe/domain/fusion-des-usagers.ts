@@ -1,7 +1,7 @@
 import type { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
+import type { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import type { MotifDEcart } from './errors'
-import type { RdvUserId } from './rdv-user-id'
 import type {
   DonneesDeFusion,
   MergedBeneficiaire,

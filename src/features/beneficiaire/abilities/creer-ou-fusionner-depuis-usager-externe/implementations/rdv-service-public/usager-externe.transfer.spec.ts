@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { Email } from '@/features/beneficiaire/domain/email'
 import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
 import { NOM_MAX_LENGTH, Nom } from '@/features/beneficiaire/domain/nom'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
+import { RdvUserId } from '@/features/beneficiaire/domain/rdv-user-id'
 import { Telephone } from '@/libraries/telephone'
-import { RdvUserId } from '../../domain/rdv-user-id'
 import type { UsagerNormalise } from '../../domain/usager-externe'
 import {
   type DemandeDUsagersExternes,
@@ -59,7 +60,7 @@ describe('demande de fusion reçue de RDV Service Public', () => {
         prenom: 'Léa',
         telephone: '0102030405',
         email: ' Lea@Example.fr ',
-        adresse: '12 rue de la Paix, 27000 Évreux',
+        adresse: Adresse('12 rue de la Paix, 27000 Évreux'),
         birthDate: new Date('1996-03-01T12:00:00.000Z'),
       },
       attendu: {
@@ -68,7 +69,7 @@ describe('demande de fusion reçue de RDV Service Public', () => {
         prenom: Prenom('Léa'),
         telephone: Telephone('0102030405'),
         email: Email('lea@example.fr'),
-        adresse: '12 rue de la Paix, 27000 Évreux',
+        adresse: Adresse('12 rue de la Paix, 27000 Évreux'),
         anneeNaissance: AnneeNaissance(maintenant)(1996),
       },
     },

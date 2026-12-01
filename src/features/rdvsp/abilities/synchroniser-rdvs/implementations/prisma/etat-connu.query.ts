@@ -1,8 +1,11 @@
 import { prismaClient } from '@/configuration/prisma'
 import { attraperEnEchecTechnique } from '@/libraries/result'
+import { DateDEtat } from '../../../../domain/date-d-etat'
+import { MotifId } from '../../../../domain/identifiants/motif-id'
 import { RdvId } from '../../../../domain/identifiants/rdv-id'
+import { UsagerId } from '../../../../domain/identifiants/usager-id'
 import type { PorteeDeSynchronisation } from '../../../../domain/portee-de-synchronisation'
-import type { Lieu } from '../../../../domain/rdv/lieu'
+import { type Lieu, LieuId } from '../../../../domain/rdv/lieu'
 import type { Motif } from '../../../../domain/rdv/motif'
 import type { Usager } from '../../../../domain/usager'
 import { rdvToDomain } from '../../../../implementations/prisma/rdv.transfer'
@@ -21,13 +24,37 @@ export const rdvsDejaImportes: RdvsDejaImportes = attraperEnEchecTechnique(
           rdvAccountId: compte.agentId,
           ...filtreDeLaPortee(portee),
         },
-        select: { id: true },
+        select: { id: true, etatLuLe: true },
       })
-    ).map(({ id }) => RdvId(id)),
+    ).map(({ id, etatLuLe }) => ({
+      id: RdvId(id),
+      etatLuLe: DateDEtat(etatLuLe),
+    })),
 )
 
+const suppressionsDe = (
+  traces: readonly {
+    readonly modele: 'rdv' | 'usager'
+    readonly id: number
+    readonly supprimeLe: Date
+  }[],
+  modele: 'rdv' | 'usager',
+): readonly [number, Date][] =>
+  traces
+    .filter((trace) => trace.modele === modele)
+    .map(({ id, supprimeLe }) => [id, supprimeLe])
+
 export const etatConnuDuLot: EtatConnuDuLot = attraperEnEchecTechnique(
-  async ({ rdvIds, portee }) => {
+  async ({ rdvIds, usagerIds, portee }) => {
+    const traces = await prismaClient.rdvSuppression.findMany({
+      where: {
+        OR: [
+          { modele: 'rdv', id: { in: [...rdvIds] } },
+          { modele: 'usager', id: { in: [...usagerIds] } },
+        ],
+      },
+    })
+
     const rows = await prismaClient.rdv.findMany({
       where: {
         id: { in: [...rdvIds] },
@@ -41,6 +68,9 @@ export const etatConnuDuLot: EtatConnuDuLot = attraperEnEchecTechnique(
     })
 
     const rdvs = rows.map(rdvToDomain)
+    const participants = rows.flatMap((row) =>
+      row.participations.map((participation) => participation.user),
+    )
 
     return {
       rdvs: new Map(rdvs.map((rdv) => [rdv.id, rdv])),
@@ -64,6 +94,38 @@ export const etatConnuDuLot: EtatConnuDuLot = attraperEnEchecTechnique(
             participation.usager,
           ]),
       ),
+      ecritsLe: {
+        rdvs: new Map(
+          rows.map((row) => [RdvId(row.id), DateDEtat(row.etatLuLe)]),
+        ),
+        motifs: new Map(
+          rows
+            .flatMap((row) => (row.motif === null ? [] : [row.motif]))
+            .map((motif) => [MotifId(motif.id), DateDEtat(motif.etatLuLe)]),
+        ),
+        lieux: new Map(
+          rows
+            .flatMap((row) => (row.lieu === null ? [] : [row.lieu]))
+            .map((lieu) => [LieuId(lieu.id), DateDEtat(lieu.etatLuLe)]),
+        ),
+        usagers: new Map(
+          participants.map((usager) => [
+            UsagerId(usager.id),
+            DateDEtat(usager.etatLuLe),
+          ]),
+        ),
+      },
+      suppressions: {
+        rdvs: new Map(
+          suppressionsDe(traces, 'rdv').map(([id, le]) => [RdvId(id), le]),
+        ),
+        usagers: new Map(
+          suppressionsDe(traces, 'usager').map(([id, le]) => [
+            UsagerId(id),
+            le,
+          ]),
+        ),
+      },
     }
   },
 )

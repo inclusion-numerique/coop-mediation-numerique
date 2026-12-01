@@ -14,7 +14,12 @@ import {
   planifierLot,
   rdvsASupprimer,
 } from '@/features/rdvsp/abilities/synchroniser-rdvs/domain/plan-rdvs'
+import { modificationDeLUsager } from '@/features/rdvsp/domain/champs-partages'
 import type { CompteRdvUtilisable } from '@/features/rdvsp/domain/compte/compte-rdv'
+import {
+  dateDEtatDeLaPasse,
+  limiteDeFraicheur,
+} from '@/features/rdvsp/domain/date-d-etat'
 import type { ErreurRdvApi } from '@/features/rdvsp/domain/errors'
 import type { MediateurId } from '@/features/rdvsp/domain/identifiants/mediateur-id'
 import type { OrganisationId } from '@/features/rdvsp/domain/identifiants/organisation-id'
@@ -23,7 +28,10 @@ import {
   type PorteeDeSynchronisation,
   porteeAccessible,
 } from '@/features/rdvsp/domain/portee-de-synchronisation'
-import type { RdvServicePublicApi } from '@/features/rdvsp/domain/ports'
+import type {
+  ModificationDUsager,
+  RdvServicePublicApi,
+} from '@/features/rdvsp/domain/ports'
 import {
   type Rapprochement,
   rapprocherLesUsagers,
@@ -43,6 +51,7 @@ export type RdvsSynchronises = {
   readonly organisationIdsInaccessibles: readonly OrganisationId[]
   readonly lots: readonly PlanLot[]
   readonly rapprochements: readonly Rapprochement[]
+  readonly modificationsDUsagers: readonly ModificationDUsager[]
   readonly rdvsSupprimes: readonly RdvId[]
   readonly motifsOrphelinsDans: readonly OrganisationId[]
 }
@@ -93,6 +102,7 @@ type Cumul = {
   readonly traites: DejaTraites
   readonly lots: readonly PlanLot[]
   readonly rapprochements: readonly Rapprochement[]
+  readonly modificationsDUsagers: readonly ModificationDUsager[]
 }
 
 const cumulVide: Cumul = {
@@ -103,12 +113,14 @@ const cumulVide: Cumul = {
   traites: { motifs: new Set(), lieux: new Set(), usagers: new Set() },
   lots: [],
   rapprochements: [],
+  modificationsDUsagers: [],
 }
 
 const cumuler = (
   acquis: Cumul,
   plan: PlanLot,
   rapprochement: Rapprochement,
+  modifications: readonly ModificationDUsager[],
 ): Cumul => ({
   rdvs: cumulerBilans(acquis.rdvs, bilanDuPlan(plan.rdvs)),
   usagers: cumulerBilans(acquis.usagers, bilanDuPlan(plan.usagers)),
@@ -120,22 +132,26 @@ const cumuler = (
       ...plan.motifs.aCreer.map((motif) => motif.id),
       ...plan.motifs.aMettreAJour.map((motif) => motif.id),
       ...plan.motifs.inchanges.map((motif) => motif.id),
+      ...plan.motifs.ignores.map((motif) => motif.id),
     ]),
     lieux: new Set([
       ...acquis.traites.lieux,
       ...plan.lieux.aCreer.map((lieu) => lieu.id),
       ...plan.lieux.aMettreAJour.map((lieu) => lieu.id),
       ...plan.lieux.inchanges.map((lieu) => lieu.id),
+      ...plan.lieux.ignores.map((lieu) => lieu.id),
     ]),
     usagers: new Set([
       ...acquis.traites.usagers,
       ...plan.usagers.aCreer.map((usager) => usager.id),
       ...plan.usagers.aMettreAJour.map((usager) => usager.id),
       ...plan.usagers.inchanges.map((usager) => usager.id),
+      ...plan.usagers.ignores.map((usager) => usager.id),
     ]),
   },
   lots: [...acquis.lots, plan],
   rapprochements: [...acquis.rapprochements, rapprochement],
+  modificationsDUsagers: [...acquis.modificationsDUsagers, ...modifications],
 })
 
 export const synchroniserRdvs =
@@ -148,6 +164,7 @@ export const synchroniserRdvs =
     supprimerMotifsOrphelins,
     lireLesUsagersARapprocher,
     rapprocherLesBeneficiaires,
+    propagerLaModificationDUsager,
   }: SynchroniserRdvsPorts) =>
   async ({
     compte,
@@ -155,12 +172,14 @@ export const synchroniserRdvs =
     mediateurId,
     tailleLot,
     maintenant,
+    organisationsRattachees,
   }: {
     readonly compte: CompteRdvUtilisable
     readonly portee: PorteeDeSynchronisation
     readonly mediateurId: MediateurId
     readonly tailleLot: number
     readonly maintenant: Date
+    readonly organisationsRattachees: readonly OrganisationId[]
   }): Promise<Result<RdvsSynchronises, EchecDeSynchroniserRdvs>> => {
     const lus = await lireRdvs(listerRdvs, compte, porteeDemandee)
 
@@ -200,6 +219,9 @@ export const synchroniserRdvs =
 
         const connu = await etatConnuDuLot({
           rdvIds: rdvsDuLot.map((rdv) => rdv.id),
+          usagerIds: rdvsDuLot.flatMap((rdv) =>
+            rdv.participations.map((participation) => participation.usagerId),
+          ),
           portee,
         })
 
@@ -211,9 +233,17 @@ export const synchroniserRdvs =
           recus: rdvsDuLot,
           connu: connu.data,
           dejaTraites: acquis.data.traites,
+          etatDu: dateDEtatDeLaPasse(maintenant),
+          maintenant,
+          organisationsRattachees: new Set(organisationsRattachees),
         })
 
-        const application = await appliquerPlan({ compte, plan, bruts })
+        const application = await appliquerPlan({
+          compte,
+          plan,
+          bruts,
+          etatDu: dateDEtatDeLaPasse(maintenant),
+        })
 
         if (!application.success) {
           return application
@@ -230,7 +260,20 @@ export const synchroniserRdvs =
           maintenant,
         })
 
-        return success(cumuler(acquis.data, plan, rapprochement.data))
+        const modifications = plan.usagers.remplacements.map(
+          ({ connu: reference, recu }) =>
+            modificationDeLUsager({ reference, recu, modifieLe: null }),
+        )
+
+        await Promise.all(
+          modifications.map((modification) =>
+            propagerLaModificationDUsager({ modification, maintenant }),
+          ),
+        )
+
+        return success(
+          cumuler(acquis.data, plan, rapprochement.data, modifications),
+        )
       },
       Promise.resolve(success(cumulVide)),
     )
@@ -239,12 +282,19 @@ export const synchroniserRdvs =
       return cumul
     }
 
+    const etatDu = dateDEtatDeLaPasse(maintenant)
+
     const rdvsSupprimes = rdvsASupprimer({
       enBase: dejaImportes.data,
       recus: rdvsRecus,
+      etatDu,
+      maintenant,
     })
 
-    const suppression = await supprimerRdvs(rdvsSupprimes)
+    const suppression = await supprimerRdvs({
+      rdvIds: rdvsSupprimes,
+      ecritsAvant: limiteDeFraicheur(maintenant),
+    })
 
     if (!suppression.success) {
       return suppression
@@ -278,6 +328,7 @@ export const synchroniserRdvs =
       organisationIdsInaccessibles,
       lots: cumul.data.lots,
       rapprochements: cumul.data.rapprochements,
+      modificationsDUsagers: cumul.data.modificationsDUsagers,
       rdvsSupprimes,
       motifsOrphelinsDans,
     })

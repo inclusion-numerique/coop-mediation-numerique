@@ -1941,8 +1941,32 @@ model RdvSyncLog {
   lieuxUpdated Int @default(0) @map("lieux_updated") // lieux updated during this sync
   lieuxDeleted Int @default(0) @map("lieux_deleted") // lieux deleted during this sync
 
+  rdvsIgnored   Int @default(0) @map("rdvs_ignored")
+  usersIgnored  Int @default(0) @map("users_ignored")
+  motifsIgnored Int @default(0) @map("motifs_ignored")
+  lieuxIgnored  Int @default(0) @map("lieux_ignored")
+
   @@index([rdvAccountId])
   @@map("rdv_sync_logs")
+  @@schema("coop")
+}
+
+enum RdvModeleSupprime {
+  rdv
+  usager
+
+  @@map("rdv_modele_supprime")
+  @@schema("coop")
+}
+
+model RdvSuppression {
+  modele     RdvModeleSupprime
+  id         Int
+  supprimeLe DateTime          @map("supprime_le")
+
+  @@id([modele, id])
+  @@index([supprimeLe])
+  @@map("rdv_suppressions")
   @@schema("coop")
 }
 
@@ -2015,6 +2039,9 @@ enum RdvCreatorType {
 model RdvUser {
   id                   Int       @id
   address              String?
+  cityCode             String?   @map("city_code")
+  postCode             String?   @map("post_code")
+  cityName             String?   @map("city_name")
   addressDetails       String?   @map("address_details")
   affiliationNumber    String?   @map("affiliation_number")
   birthDate            DateTime? @map("birth_date") @db.Date
@@ -2038,7 +2065,8 @@ model RdvUser {
   beneficiaires  Beneficiaire[]
   participations RdvParticipation[]
 
-  syncedAt DateTime @updatedAt @map("synced_at")
+  syncedAt DateTime  @updatedAt @map("synced_at")
+  etatLuLe DateTime? @map("etat_lu_le")
 
   @@index([responsibleId])
   @@map("rdv_users")
@@ -2056,7 +2084,8 @@ model RdvLieu {
   organisation RdvOrganisation @relation(fields: [organisationId], references: [id])
   rdvs         Rdv[]
 
-  syncedAt DateTime @updatedAt @map("synced_at")
+  syncedAt DateTime  @updatedAt @map("synced_at")
+  etatLuLe DateTime? @map("etat_lu_le")
 
   @@index([organisationId])
   @@map("rdv_lieux")
@@ -2075,6 +2104,8 @@ model RdvMotif {
 
   organisation RdvOrganisation @relation(fields: [organisationId], references: [id])
   rdvs         Rdv[]
+
+  etatLuLe DateTime? @map("etat_lu_le")
 
   @@map("rdv_motifs")
   @@schema("coop")
@@ -2114,7 +2145,8 @@ model Rdv {
   activite       Activite?
   participations RdvParticipation[]
 
-  syncedAt DateTime @updatedAt @map("synced_at")
+  syncedAt DateTime  @updatedAt @map("synced_at")
+  etatLuLe DateTime? @map("etat_lu_le")
 
   rawData Json @map("raw_data") // Raw data from the RDV API
 

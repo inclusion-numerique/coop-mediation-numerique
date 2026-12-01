@@ -49,7 +49,7 @@
 * Étant donné un compte RDV déconnecté à synchroniser
 * Quand je déclenche une synchronisation complète pour moi-même
 * Alors aucune synchronisation n’a été lancée
-* Et le déclenchement réussit sans dérive
+* Et le déclenchement réussit sans changement
 
 ## Règle: Un compte en erreur n'est plus appelé
 
@@ -62,7 +62,7 @@ reconnexion OAuth du médiateur, ou par une relance de l'assistance.
 * Étant donné un compte RDV en erreur à synchroniser
 * Quand je déclenche une synchronisation complète pour moi-même
 * Alors aucune synchronisation n’a été lancée
-* Et le déclenchement réussit sans dérive
+* Et le déclenchement réussit sans changement
 
 ### Scénario: Aucun rattrapage au chargement d'un écran
 

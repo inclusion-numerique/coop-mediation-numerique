@@ -72,6 +72,15 @@ const organisationsSuivies = new Set<number>()
 const rdvsSuivis = new Set<number>()
 const utilisateursSuivis = new Set<string>()
 
+export const seedAdministrateur = async (email: string): Promise<string> => {
+  const administrateur = await prismaClient.user.create({
+    data: { email, role: 'Admin' },
+    select: { id: true },
+  })
+  utilisateursSuivis.add(administrateur.id)
+  return administrateur.id
+}
+
 export const seedCompteRdvAutreMediateur = async ({
   id,
 }: {
@@ -100,6 +109,7 @@ export const seedRdv = async ({
   compteRenduRegle = false,
   debut = new Date('2026-08-16T09:00:00.000Z'),
   dureeEnMinutes = 60,
+  etatLuLe = null,
 }: {
   id: number
   rdvAccountId: number
@@ -109,6 +119,7 @@ export const seedRdv = async ({
   compteRenduRegle?: boolean
   debut?: Date
   dureeEnMinutes?: number
+  etatLuLe?: Date | null
 }): Promise<number> => {
   await seedOrganisation({ id: organisationId })
 
@@ -125,6 +136,7 @@ export const seedRdv = async ({
       durationInMin: dureeEnMinutes,
       status,
       compteRenduRegle,
+      etatLuLe,
       collectif: false,
       usersCount: 0,
       urlForAgents: `https://rdv.anct.gouv.fr/admin/rdvs/${id}`,
@@ -313,6 +325,7 @@ export const rdvEnBase = async (rdvId: number) =>
       status: true,
       compteRenduRegle: true,
       rdvAccountId: true,
+      etatLuLe: true,
     },
   })
 
@@ -337,7 +350,29 @@ Before(async () => {
   })
 })
 
+export const seedSuppression = async ({
+  modele,
+  id,
+  supprimeLe,
+}: {
+  modele: 'rdv' | 'usager'
+  id: number
+  supprimeLe: Date
+}): Promise<void> => {
+  await prismaClient.rdvSuppression.create({
+    data: { modele, id, supprimeLe },
+  })
+}
+
+export const suppressionEnBase = async (modele: 'rdv' | 'usager', id: number) =>
+  await prismaClient.rdvSuppression.findUnique({
+    where: { modele_id: { modele, id } },
+  })
+
 After(async () => {
+  await prismaClient.rdvSuppression.deleteMany({
+    where: { id: { gte: ID_TEST.compte } },
+  })
   await prismaClient.beneficiaire.deleteMany({
     where: {
       OR: [

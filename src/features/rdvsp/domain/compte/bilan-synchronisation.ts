@@ -3,6 +3,8 @@ export type BilanModele = {
   readonly created: number
   readonly updated: number
   readonly deleted: number
+  readonly ignored: number
+  readonly importes: number
 }
 
 export const bilanVide: BilanModele = {
@@ -10,6 +12,8 @@ export const bilanVide: BilanModele = {
   created: 0,
   updated: 0,
   deleted: 0,
+  ignored: 0,
+  importes: 0,
 }
 
 export const cumulerBilans = (
@@ -20,6 +24,8 @@ export const cumulerBilans = (
   created: premier.created + second.created,
   updated: premier.updated + second.updated,
   deleted: premier.deleted + second.deleted,
+  ignored: premier.ignored + second.ignored,
+  importes: premier.importes + second.importes,
 })
 
 export type ModeleSynchronise =
@@ -56,7 +62,10 @@ export const derive = (
   bilan: BilanModele,
   suppressionEstUnEcart: boolean,
 ): number =>
-  bilan.created + bilan.updated + (suppressionEstUnEcart ? bilan.deleted : 0)
+  bilan.created -
+  bilan.importes +
+  bilan.updated +
+  (suppressionEstUnEcart ? bilan.deleted : 0)
 
 const suppressionEstUnEcart: Readonly<Record<ModeleSynchronise, boolean>> = {
   rdvs: true,
@@ -75,5 +84,18 @@ export const deriveDuModele = (
 export const deriveTotale = (bilan: BilanSynchronisation): number =>
   modelesSynchronises.reduce(
     (total, modele) => total + deriveDuModele(modele, bilan),
+    0,
+  )
+
+export const totalChezRdv = (bilan: BilanModele): number =>
+  bilan.noop + bilan.created + bilan.updated + bilan.ignored
+
+export const changementsTotaux = (bilan: BilanSynchronisation): number =>
+  modelesSynchronises.reduce(
+    (total, modele) =>
+      total +
+      bilan[modele].created +
+      bilan[modele].updated +
+      bilan[modele].deleted,
     0,
   )
