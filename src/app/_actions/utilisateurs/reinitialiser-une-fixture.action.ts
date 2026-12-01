@@ -12,6 +12,14 @@ import {
   mediateque,
   structureEmployeuse,
 } from '@/features/lieux-activite/fixtures/lieux-de-demonstration'
+import { reinitialiserLeCompteRdv } from '@/features/rdvsp/abilities/reinitialiser-le-compte-rdv/domain/reinitialiser-le-compte-rdv'
+import { supprimerLeCompteRdv } from '@/features/rdvsp/abilities/reinitialiser-le-compte-rdv/implementations/prisma/supprimer-le-compte-rdv.mutation'
+import { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
+import {
+  compteTenuPar,
+  tientUnCompte,
+} from '@/features/rdvsp/implementations/prisma/compte-tenu-par.query'
+import { restituer } from '@/features/rdvsp/implementations/prisma/rattachement.mutation'
 import { REINITIALISER_UNE_FIXTURE_ERRORS } from '@/features/utilisateurs/abilities/reinitialiser-une-fixture/action/reinitialiser-une-fixture.errors'
 import { ReinitialiserUneFixtureValidation } from '@/features/utilisateurs/abilities/reinitialiser-une-fixture/action/reinitialiser-une-fixture.validation'
 import { reinitialiserUneFixture as reinitialiserLaFixture } from '@/features/utilisateurs/abilities/reinitialiser-une-fixture/domain/reinitialiser-une-fixture'
@@ -21,6 +29,13 @@ import { UtilisateurId } from '@/features/utilisateurs/domain'
 import { mediateursDesPersonas } from '@/features/utilisateurs/fixtures/personas'
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
+
+const reinitialiserLeCompteRdvDeLaFixture = reinitialiserLeCompteRdv({
+  compteTenuPar,
+  tientUnCompte,
+  restituer,
+  supprimer: supprimerLeCompteRdv,
+})
 
 const reinitialiserUneFixture = reinitialiserLaFixture({
   lireLeMarquageFixture,
@@ -49,6 +64,10 @@ export const reinitialiserUneFixtureAction = actionBuilder()
               lieux: { mediateque },
             }),
             semerLesCoordinations: semerLesCoordinationsDeDemonstration,
+            reinitialiserLeCompteRdv: (utilisateurId) =>
+              reinitialiserLeCompteRdvDeLaFixture({
+                utilisateurId: UtilisateurCoopId(utilisateurId),
+              }),
           },
         })
         return resultat.success ? success({ nom: resultat.data.nom }) : resultat

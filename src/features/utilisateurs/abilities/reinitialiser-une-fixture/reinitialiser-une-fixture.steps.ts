@@ -49,6 +49,7 @@ When('ce compte est réinitialisé', async () => {
       semerLesBeneficiaires: async () => undefined,
       semerLesCras: async () => undefined,
       semerLesCoordinations: async () => undefined,
+      reinitialiserLeCompteRdv: async () => undefined,
     },
   })
 })

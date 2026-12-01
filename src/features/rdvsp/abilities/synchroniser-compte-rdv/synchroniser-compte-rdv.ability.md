@@ -146,3 +146,18 @@ s’adresse qu’aux organisations que la passe vient de recevoir.
 * Étant donné un compte RDV à réconcilier
 * Quand je synchronise les organisations "101,102"
 * Alors la passe n’a détaché aucune organisation
+
+## Règle: Un compte tenu par un utilisateur sans médiateur ne réconcilie aucun rendez-vous
+
+Un compte RDV relié pour une démonstration revient à l'administrateur qui l'a
+relié quand un autre administrateur prend le compte de test. Sans médiateur, il
+n'y a ni bénéficiaire à rapprocher ni rendez-vous à importer : la passe réussit
+sans toucher aux rendez-vous.
+
+### Scénario: Compte RDV rendu à un administrateur
+
+* Étant donné un compte RDV à réconcilier
+* Et une passe déjà réussie pour ce compte
+* Et la réconciliation des rendez-vous échoue
+* Quand je synchronise tout le compte d’un administrateur sans médiateur
+* Alors la passe de synchronisation réussit

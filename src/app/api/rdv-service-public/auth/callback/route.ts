@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { environnementServeur } from '@/configuration/environnement/serveur'
+import { estMain } from '@/configuration/projet'
 import { signaler } from '@/configuration/telemetry/serveur'
 import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
 import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
@@ -30,6 +31,7 @@ import {
 import { echangerCodeAutorisation } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/api/echanger-code-autorisation.mutation'
 import { destinationsDeRetour } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/next/destinations-de-retour.params'
 import { redirection } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/next/redirection.transfer'
+import { compteDeLAgent } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/compte-de-l-agent.query'
 import { compteRdvExistant } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/compte-rdv-existant.query'
 import { emailDeLUsurpateur } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/email-de-l-usurpateur.query'
 import { enregistrerCompteConnecte } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/enregistrer-compte-connecte.mutation'
@@ -70,8 +72,13 @@ import {
   rdvServicePublicOAuthConfig,
   rdvServicePublicOauthCallbackUrl,
 } from '@/features/rdvsp/implementations/oauth/rdvsp-oauth-callback.client'
+import {
+  compteTenuPar,
+  tientUnCompte,
+} from '@/features/rdvsp/implementations/prisma/compte-tenu-par.query'
 import { enregistrerLesJetons } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.mutation'
 import { jetonsCourants } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.query'
+import { rattacher } from '@/features/rdvsp/implementations/prisma/rattachement.mutation'
 import { lireLesUsagersARapprocher } from '@/features/rdvsp/implementations/prisma/usagers-a-rapprocher.query'
 
 const rdvServicePublic = rdvServicePublicApi({
@@ -192,6 +199,10 @@ export const GET = async (request: NextRequest) => {
       redirectUri: rdvServicePublicOauthCallbackUrl,
     }),
     identifierAgent: rdvServicePublic.identifierAgent,
+    compteDeLAgent,
+    compteTenuPar,
+    tientUnCompte,
+    rattacher,
     compteExistant: compteRdvExistant,
     enregistrer: enregistrerCompteConnecte,
     emailDeLUsurpateur,
@@ -208,6 +219,7 @@ export const GET = async (request: NextRequest) => {
             usurpateurId: UtilisateurCoopId(user.usurper.id),
             compteDeTest: user.isFixture,
           },
+    enProduction: estMain(),
   })
 
   if (!connexion.success) {

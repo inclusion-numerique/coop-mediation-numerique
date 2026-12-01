@@ -57,6 +57,9 @@
     "configuration/environnement/serveur.ts": [
       "app/_actions/utilisateurs/usurper-un-utilisateur.action.ts"
     ],
+    "configuration/projet/index.ts": [
+      "app/_actions/utilisateurs/usurper-un-utilisateur.action.ts"
+    ],
     "configuration/projet/serveur.ts": [
       "app/_actions/rdvsp/creer-activite-depuis-rdv.action.ts",
       "app/_actions/rdvsp/prendre-rendez-vous.action.ts"

@@ -67,3 +67,16 @@
 * Étant donné aucun compte RDV à consulter
 * Quand je consulte l’accueil
 * Alors l’accueil masque le bloc rendez-vous
+
+## Règle: Un compte RDV rendu à un administrateur reste consultable sans erreur
+
+Un compte RDV relié pour une démonstration revient à l'administrateur qui l'a
+relié quand un autre administrateur prend le compte de test. Cet administrateur
+n'est pas médiateur : l'accueil lit le compte comme un autre.
+
+### Scénario: Compte RDV tenu par un administrateur
+
+* Étant donné un compte RDV tenu par un administrateur à consulter
+* Et un rendez-vous "unknown" dans 3 jours
+* Quand cet administrateur consulte l’accueil
+* Alors l’accueil annonce 1 rendez-vous à venir

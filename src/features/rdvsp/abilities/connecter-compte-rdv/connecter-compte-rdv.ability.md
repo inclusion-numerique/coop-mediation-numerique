@@ -19,8 +19,9 @@
 ## Règle: Pendant l'usurpation d'un compte de test, l'agent peut porter l'e-mail de l'administrateur
 
 Pour une démonstration, un administrateur usurpe un compte de test et le relie à
-son propre agent RDV Service Public. Un compte réel ne récupère jamais l'agent
-d'un administrateur, et un agent ne se relie qu'à un seul compte La Coop.
+son propre agent RDV Service Public. Le compte RDV retient l'administrateur qui
+l'a relié. Un compte réel ne récupère jamais l'agent d'un administrateur, et un
+agent ne se relie qu'à un seul compte La Coop.
 
 ### Scénario: Démonstration sur un compte de test usurpé
 
@@ -28,6 +29,13 @@ d'un administrateur, et un agent ne se relie qu'à un seul compte La Coop.
 * Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
 * Quand je connecte mon compte RDV Service Public
 * Alors le compte est lié
+* Et le compte RDV retient l’administrateur qui l’a relié
+
+### Scénario: Connexion sans usurpation
+
+* Étant donné un agent RDV Service Public portant l’e-mail du médiateur
+* Quand je connecte mon compte RDV Service Public
+* Alors le compte RDV ne retient aucun administrateur
 
 ### Scénario: Usurpation d'un compte réel
 
@@ -36,13 +44,85 @@ d'un administrateur, et un agent ne se relie qu'à un seul compte La Coop.
 * Quand je connecte mon compte RDV Service Public
 * Alors la connexion échoue avec l’erreur "EmailAgentDifferent"
 
-### Scénario: Agent déjà relié à un autre compte La Coop
+### Scénario: Agent déjà relié à un compte réel
 
 * Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
 * Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
-* Et cet agent est déjà relié à un autre compte La Coop
+* Et cet agent est déjà relié à un compte réel de La Coop
 * Quand je connecte mon compte RDV Service Public
 * Alors la connexion échoue avec l’erreur "AgentDejaLie"
+
+## Règle: L'agent de l'administrateur relié à un autre compte de test suit l'usurpation
+
+La connexion prouve à qui appartient l'agent : quand il porte l'e-mail de
+l'administrateur qui usurpe, son compte RDV relié à un autre compte de test
+passe au compte usurpé et retient cet administrateur, quel que soit
+l'administrateur retenu jusque-là, connu ou non.
+
+### Scénario: Agent relié par le même administrateur à un autre compte de test
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Et cet agent est relié par cet administrateur à un autre compte de test
+* Quand je connecte mon compte RDV Service Public
+* Alors le compte est lié
+* Et le compte est enregistré avec les jetons reçus
+* Et le compte RDV retient l’administrateur qui l’a relié
+
+### Scénario: Agent relié par le même administrateur, le compte de test tenant déjà un compte RDV
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Et cet agent est relié par cet administrateur à un autre compte de test
+* Et le compte de test tient déjà un compte RDV relié par un autre administrateur
+* Quand je connecte mon compte RDV Service Public
+* Alors le compte est enregistré avec les jetons reçus
+* Et le compte RDV que tenait le compte de test revient à l’autre administrateur
+
+### Scénario: Agent de l'administrateur relié sans usurpateur connu à un autre compte de test
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Et cet agent est relié sans usurpateur connu à un autre compte de test
+* Quand je connecte mon compte RDV Service Public
+* Alors le compte est lié
+* Et le compte est enregistré avec les jetons reçus
+* Et le compte RDV retient l’administrateur qui l’a relié
+
+### Scénario: Agent de l'administrateur relié par un autre administrateur
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Et cet agent est relié par un autre administrateur à un autre compte de test
+* Quand je connecte mon compte RDV Service Public
+* Alors le compte est enregistré avec les jetons reçus
+* Et le compte RDV retient l’administrateur qui l’a relié
+
+### Scénario: Agent relié par le même administrateur à un compte réel
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Et cet agent est relié par cet administrateur à un compte réel
+* Quand je connecte mon compte RDV Service Public
+* Alors la connexion échoue avec l’erreur "AgentDejaLie"
+
+## Règle: En production, la connexion ne rattache rien et ne retient aucun administrateur
+
+### Scénario: Agent de l'administrateur relié à un autre compte de test, en production
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Et cet agent est relié par cet administrateur à un autre compte de test
+* Quand je connecte mon compte RDV Service Public en production
+* Alors la connexion échoue avec l’erreur "AgentDejaLie"
+
+### Scénario: Démonstration sur un compte de test usurpé, en production
+
+* Étant donné un administrateur "admin.demo@example.com" qui usurpe le compte de test
+* Et un agent RDV Service Public portant l’e-mail "admin.demo@example.com"
+* Quand je connecte mon compte RDV Service Public en production
+* Alors le compte est lié
+* Et le compte RDV ne retient aucun administrateur
 
 ## Règle: La fenêtre de synchronisation n'est ouverte qu'à la première connexion
 

@@ -2,6 +2,11 @@ import type { EchecTechnique, Result } from '@/libraries/result'
 import type { Agent } from './agent'
 import type { ChampsAEnvoyer, ChampsPartages } from './champs-partages'
 import type { CompteRdvUtilisable } from './compte/compte-rdv'
+import type {
+  CompteRelie,
+  Rattachement,
+  Restitution,
+} from './compte/compte-relie'
 import type { JetonsOAuth } from './compte/jetons-oauth'
 import type { ErreurRdvApi } from './errors'
 import type { MediateurId } from './identifiants/mediateur-id'
@@ -9,6 +14,7 @@ import type { OrganisationId } from './identifiants/organisation-id'
 import type { RdvAgentId } from './identifiants/rdv-agent-id'
 import type { RdvId } from './identifiants/rdv-id'
 import type { UsagerId } from './identifiants/usager-id'
+import type { UtilisateurCoopId } from './identifiants/utilisateur-coop-id'
 import type {
   EmailExterne,
   NomExterne,
@@ -166,3 +172,23 @@ export type PropagerLaModificationDUsager = (propagation: {
   readonly modification: ModificationDUsager
   readonly maintenant: Date
 }) => Promise<void>
+
+export type CompteTenuPar = (
+  utilisateurId: UtilisateurCoopId,
+) => Promise<CompteRelie | null>
+
+export type TientUnCompte = (
+  utilisateurId: UtilisateurCoopId,
+) => Promise<boolean>
+
+export type RestitutionPorts = {
+  readonly tientUnCompte: TientUnCompte
+}
+
+export type RattachementPorts = RestitutionPorts & {
+  readonly compteTenuPar: CompteTenuPar
+}
+
+export type Rattacher = (rattachement: Rattachement) => Promise<void>
+
+export type Restituer = (restitution: Restitution) => Promise<void>

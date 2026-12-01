@@ -167,8 +167,9 @@ model User {
   // Rattachement à main.personne via personne.coop_id (ADR-002 périmètre élargi 2026-07-23).
   personneMain PersonneMain?
 
-  usurpateur Session?    @relation(name: "usurper")
-  rdvAccount RdvAccount?
+  usurpateur                 Session?     @relation(name: "usurper")
+  rdvAccount                 RdvAccount?  @relation(name: "titulaire_du_compte_rdv")
+  comptesRdvLiesEnUsurpation RdvAccount[] @relation(name: "compte_rdv_lie_par_usurpateur")
 
   lieuxInclusionCrees     LieuInclusion[] @relation(name: "structure_crees")
   lieuxInclusionModifies  LieuInclusion[] @relation(name: "structure_modifiees")
@@ -1852,7 +1853,10 @@ model RdvAccount {
   id Int @id // external id of the "agent" account in rdv systems
 
   userId String @unique @map("user_id") @db.Uuid
-  user   User   @relation(fields: [userId], references: [id])
+  user   User   @relation(fields: [userId], references: [id], name: "titulaire_du_compte_rdv")
+
+  lieParUsurpateurId String? @map("lie_par_usurpateur_id") @db.Uuid
+  lieParUsurpateur   User?   @relation(fields: [lieParUsurpateurId], references: [id], onDelete: SetNull, name: "compte_rdv_lie_par_usurpateur")
 
   // Timestamp from which we import RDVs for this account
   syncFrom DateTime? @map("sync_from")
@@ -1877,6 +1881,7 @@ model RdvAccount {
   error      String? // If on a sync operation, there was a invalid token error or external RDV API error (unreachable, etc...)
 
   @@index([userId])
+  @@index([lieParUsurpateurId])
   @@index([lastSynced])
   @@map("rdv_accounts")
   @@schema("coop")

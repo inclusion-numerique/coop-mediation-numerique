@@ -114,10 +114,13 @@ const compteUtilisable = async () => {
   return { ...compte, organisationIds: ORGANISATIONS_DU_COMPTE }
 }
 
-const synchroniserSur = async (portee: PorteeDeSynchronisation) => {
+const synchroniserSur = async (
+  portee: PorteeDeSynchronisation,
+  mediateurId: MediateurId | null = MEDIATEUR_ID,
+) => {
   const reponse = await synchroniser({
     compte: await compteUtilisable(),
-    mediateurId: MEDIATEUR_ID,
+    mediateurId,
     portee,
     maintenant: MAINTENANT,
   })
@@ -225,6 +228,17 @@ Given('la lecture des webhooks échoue', () => {
 
 When('je synchronise tout le compte', async () => {
   await synchroniserSur(toutesOrganisations)
+})
+
+When(
+  'je synchronise tout le compte d’un administrateur sans médiateur',
+  async () => {
+    await synchroniserSur(toutesOrganisations, null)
+  },
+)
+
+Then('la passe de synchronisation réussit', () => {
+  assert.ok(!etat.echoue, 'La passe aurait dû réussir')
 })
 
 When('je synchronise une portée vide', async () => {

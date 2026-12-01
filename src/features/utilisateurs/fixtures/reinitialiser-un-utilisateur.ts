@@ -28,6 +28,7 @@ export type DonneesDeDemonstration = {
   readonly semerLesCoordinations: (
     coordinations: Coordination[],
   ) => Promise<unknown>
+  readonly reinitialiserLeCompteRdv: (utilisateurId: string) => Promise<unknown>
 }
 
 const compteSelect = {
@@ -37,7 +38,6 @@ const compteSelect = {
   lastName: true,
   name: true,
   email: true,
-  rdvAccount: { select: { id: true } },
   mediateur: { select: { id: true } },
   coordinateur: { select: { id: true } },
 } as const
@@ -92,19 +92,7 @@ export const reinitialiserUnUtilisateur = async (
     : []
 
   if (user) {
-    if (user.rdvAccount) {
-      const duCompte = { rdvAccountId: user.rdvAccount.id }
-      await prismaClient.rdv.deleteMany({ where: duCompte })
-      await prismaClient.rdvSyncLog.deleteMany({ where: duCompte })
-      await prismaClient.rdvAccountOrganisation.deleteMany({
-        where: { accountId: user.rdvAccount.id },
-      })
-      await prismaClient.rdvAccount.delete({
-        where: {
-          id: user.rdvAccount.id,
-        },
-      })
-    }
+    await demonstration.reinitialiserLeCompteRdv(user.id)
 
     const mediateurId = user.mediateur?.id
 
