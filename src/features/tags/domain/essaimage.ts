@@ -1,16 +1,53 @@
-import { type MediateurId, memeNom, type NomDuTag } from '../../../domain'
-import type { TagDetenu, TagDuCoordinateur, TagsDetenus } from './ports'
-import type { CopieDeTag, RepriseDeTag } from './retrait-des-tags'
+import type { CodeDepartement } from '@/libraries/insee'
+import type { DescriptionDuTag } from './description-du-tag'
+import type { MediateurId } from './mediateur-id'
+import { memeNom, type NomDuTag } from './nom-du-tag'
+import type { TagId } from './tag-id'
+
+export type TagDuCoordinateur = {
+  readonly id: TagId
+  readonly nom: NomDuTag
+  readonly description: DescriptionDuTag | null
+  readonly departement: CodeDepartement | null
+  readonly utilisateurs: readonly MediateurId[]
+}
+
+type TagDetenu = {
+  readonly id: TagId
+  readonly nom: NomDuTag
+}
+
+export type TagsDetenus = {
+  readonly mediateurId: MediateurId
+  readonly tags: readonly TagDetenu[]
+}
+
+export type CopieDeTag = {
+  readonly mediateurId: MediateurId
+  readonly nom: NomDuTag
+  readonly description: DescriptionDuTag | null
+  readonly departement: CodeDepartement | null
+  readonly depuis: readonly TagId[]
+}
+
+export type RepriseDeTag = {
+  readonly depuis: TagId
+  readonly mediateurId: MediateurId
+  readonly vers: TagId
+}
+
+export type Essaimage = {
+  readonly copies: readonly CopieDeTag[]
+  readonly reprises: readonly RepriseDeTag[]
+}
 
 type Destination = {
   readonly tag: TagDuCoordinateur
   readonly mediateurId: MediateurId
 }
 
-type Essaimage = {
+type EssaimageEnCours = Essaimage & {
   readonly detenus: readonly TagsDetenus[]
-  readonly copies: readonly CopieDeTag[]
-  readonly reprises: readonly RepriseDeTag[]
 }
 
 export const destinatairesDe = (
@@ -70,9 +107,9 @@ const copier = (
 }
 
 const essaimer = (
-  essaimage: Essaimage,
+  essaimage: EssaimageEnCours,
   destination: Destination,
-): Essaimage => {
+): EssaimageEnCours => {
   const detenu = tagDetenu(essaimage.detenus, destination)
 
   return detenu === undefined
@@ -98,9 +135,12 @@ export const essaimageDes = ({
   readonly tags: readonly TagDuCoordinateur[]
   readonly detenus: readonly TagsDetenus[]
   readonly partant: MediateurId | null
-}): Essaimage =>
-  destinationsDe(tags).reduce(essaimer, {
+}): Essaimage => {
+  const { copies, reprises } = destinationsDe(tags).reduce(essaimer, {
     detenus: detenus.filter(({ mediateurId }) => mediateurId !== partant),
     copies: [],
     reprises: [],
   })
+
+  return { copies, reprises }
+}

@@ -1,29 +1,7 @@
-import type { CodeDepartement } from '@/libraries/insee'
-import type {
-  DescriptionDuTag,
-  MediateurId,
-  NomDuTag,
-  TagId,
-} from '../../../domain'
+import type { Essaimage, TagId } from '../../../domain'
 
-export type CopieDeTag = {
-  readonly mediateurId: MediateurId
-  readonly nom: NomDuTag
-  readonly description: DescriptionDuTag | null
-  readonly departement: CodeDepartement | null
-  readonly depuis: readonly TagId[]
-}
-
-export type RepriseDeTag = {
-  readonly depuis: TagId
-  readonly mediateurId: MediateurId
-  readonly vers: TagId
-}
-
-export type RetraitApplique = {
+export type RetraitApplique = Essaimage & {
   readonly supprimes: readonly TagId[]
-  readonly copies: readonly CopieDeTag[]
-  readonly reprises: readonly RepriseDeTag[]
 }
 
 export type RetraitDesTags = RetraitApplique & {

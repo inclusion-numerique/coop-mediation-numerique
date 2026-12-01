@@ -6,9 +6,11 @@ import {
   MediateurId,
   NomDuTag,
   type Role,
+  type TagDuCoordinateur,
   TagId,
+  type TagsDetenus,
 } from '../../../domain'
-import type { TagDuCoordinateur, TagsDetenus, TagsDuCompte } from './ports'
+import type { TagsDuCompte } from './ports'
 import { retirerLesTagsDUnCompte } from './retirer-les-tags-d-un-compte'
 import { bilanDuRetrait, type RetraitDesTags } from './retrait-des-tags'
 

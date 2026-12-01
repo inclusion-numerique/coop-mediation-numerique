@@ -2,6 +2,7 @@ import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
 import { prismaClient } from '@/configuration/prisma'
 import { CoordinateurId, MediateurId, type Role } from '@/features/tags/domain'
+import { lireLesTagsDetenus } from '@/features/tags/implementations/prisma/tags-detenus.query'
 import {
   semerUnCoordinateur,
   semerUneActiviteTaguee,
@@ -13,10 +14,7 @@ import {
 import { type BilanDuRetrait, bilanDuRetrait } from './domain'
 import { retirerLesTagsDUnCompte } from './domain/retirer-les-tags-d-un-compte'
 import { appliquerLeRetraitDesTags } from './implementations/prisma/retirer-les-tags-d-un-compte.mutation'
-import {
-  lireLesTagsDetenus,
-  lireLesTagsDuCompte,
-} from './implementations/prisma/tags-du-compte.query'
+import { lireLesTagsDuCompte } from './implementations/prisma/tags-du-compte.query'
 
 const retirerEnBase = retirerLesTagsDUnCompte({
   lireLesTagsDuCompte,
