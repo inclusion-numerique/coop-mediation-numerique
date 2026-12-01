@@ -11,7 +11,7 @@ export type LireLesFichesLiees = (lecture: {
   readonly maintenant: Date
 }) => Promise<Result<readonly FicheLiee[], EchecTechnique>>
 
-export type MettreAJourLaFiche = (
+type MettreAJourLaFiche = (
   miseAJour: FicheMiseAJour & { readonly maintenant: Date },
 ) => Promise<Result<void, EchecTechnique>>
 

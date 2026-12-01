@@ -29,7 +29,7 @@ type UrlDossierBeneficiaire = (id: BeneficiaireCibleId) => UrlRetour
 
 export type UsagerDeReference = (id: UsagerId) => Promise<Usager | null>
 
-export type ChampsAEnvoyerALUsager = (demande: {
+type ChampsAEnvoyerALUsager = (demande: {
   readonly beneficiaireId: BeneficiaireCibleId
   readonly reference: ChampsPartages
   readonly estUnProche: boolean

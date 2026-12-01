@@ -9,7 +9,7 @@ export type RdvConnu = {
   readonly etatLuLe: DateDEtat
 }
 
-export const raisonsDIgnorerUnRdv = [
+const raisonsDIgnorerUnRdv = [
   'dejaSupprime',
   'etatPlusAncien',
   'horsFenetreDeSynchronisation',

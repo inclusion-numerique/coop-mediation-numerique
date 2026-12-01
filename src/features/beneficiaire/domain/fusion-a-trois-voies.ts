@@ -34,7 +34,7 @@ export const egaux = <T>(
     ? premier === second
     : memes(premier, second)
 
-export const valeurRetenue = <T>({
+const valeurRetenue = <T>({
   reference,
   recu,
   coop,

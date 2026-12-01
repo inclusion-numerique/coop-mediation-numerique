@@ -11,12 +11,12 @@ export type LireUnePageDeFichesLiees = (page: {
   readonly maintenant: Date
 }) => Promise<Result<readonly FicheAAligner[], EchecTechnique>>
 
-export type LireLesUsagersPourAlignement = (lecture: {
+type LireLesUsagersPourAlignement = (lecture: {
   readonly rdvUserIds: readonly RdvUserId[]
   readonly maintenant: Date
 }) => Promise<Result<readonly UsagerPourAlignement[], EchecTechnique>>
 
-export type MettreAJourLaFiche = (
+type MettreAJourLaFiche = (
   miseAJour: FicheMiseAJour & { readonly maintenant: Date },
 ) => Promise<Result<void, EchecTechnique>>
 

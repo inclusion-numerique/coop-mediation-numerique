@@ -13,7 +13,7 @@ export type DecisionWebhookUsager =
   | { readonly _tag: 'mettreAJour' }
   | { readonly _tag: 'anonymiserEtSupprimer' }
 
-export const raisonsDIgnorerUnUsager = [
+const raisonsDIgnorerUnUsager = [
   'creationDeferee',
   'usagerNonSuivi',
   'etatPlusAncien',
