@@ -1,13 +1,11 @@
 'use client'
 
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { FormEventHandler, useEffect } from 'react'
+import { FormEvent, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useForm } from 'react-hook-form'
 import z from 'zod'
-import InputFormField from '@/libraries/ui/form/InputFormField'
 import { useModalVisibility } from '@/libraries/ui/hooks'
+import { Input } from '@/libraries/ui/primitives/form/Input'
 
 export const RichTextLinkModal = createModal({
   id: 'rich-input-form-link-config',
@@ -42,40 +40,31 @@ const RichTextLinkModalForm = ({
         confirmLabel: 'Ajouter',
       }
 
-  const {
-    control,
-    reset,
-    handleSubmit,
-    formState: { isSubmitting },
-  } = useForm<RichTextLink>({
-    resolver: zodResolver(RichTextLinkValidation),
-    defaultValues: url === undefined ? {} : { url },
-  })
+  const [saisie, setSaisie] = useState<string | undefined>(url)
+  const [erreur, setErreur] = useState<string | undefined>(undefined)
 
   useModalVisibility(RichTextLinkModal.id, {
     onClosed: () => {
-      reset({})
+      setSaisie(undefined)
+      setErreur(undefined)
     },
   })
 
-  const onSubmitHandler: FormEventHandler = (event) => {
+  useEffect(() => {
+    setSaisie(url)
+    setErreur(undefined)
+  }, [url])
+
+  const soumettre = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
     event.stopPropagation()
-    handleSubmit((data: RichTextLink) => {
-      if (isSubmitting) {
-        return
-      }
-      onSubmitProperty(data)
-    })(event)
+    const lien = RichTextLinkValidation.safeParse({ url: saisie })
+    setErreur(lien.success ? undefined : lien.error.issues[0]?.message)
+    if (lien.success) onSubmitProperty(lien.data)
   }
 
-  useEffect(() => {
-    reset(url === undefined ? {} : { url })
-  }, [reset, url])
-
-  const disabled = isSubmitting
-
   return createPortal(
-    <form onSubmit={onSubmitHandler}>
+    <form onSubmit={soumettre}>
       <RichTextLinkModal.Component
         title={title}
         buttons={[
@@ -88,7 +77,6 @@ const RichTextLinkModalForm = ({
             ...(onCancelProperty === undefined
               ? {}
               : { onClick: onCancelProperty }),
-            disabled,
           },
           {
             type: 'submit',
@@ -96,16 +84,19 @@ const RichTextLinkModalForm = ({
             title: confirmLabel,
             doClosesModal: false,
             children: confirmLabel,
-            disabled,
           },
         ]}
       >
-        <InputFormField
-          control={control}
-          path="url"
+        <Input
           label="Copier le lien ici"
-          placeholder="https://"
-          disabled={disabled}
+          state={erreur === undefined ? 'default' : 'error'}
+          stateRelatedMessage={erreur}
+          nativeInputProps={{
+            name: 'url',
+            placeholder: 'https://',
+            value: saisie ?? '',
+            onChange: (event) => setSaisie(event.target.value),
+          }}
         />
       </RichTextLinkModal.Component>
     </form>,

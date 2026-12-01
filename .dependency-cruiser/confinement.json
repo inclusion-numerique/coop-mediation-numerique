@@ -34,17 +34,6 @@
     "^src/libraries/tableur/",
     "tests de composition"
   ],
-  "react-hook-form": [
-    "^src/features/authentification/abilities/se-connecter/ui/forms/",
-    "^src/libraries/ui/",
-    "^src/libraries/adresse/",
-    "^src/features/beneficiaire/ui/forms/"
-  ],
-  "@hookform/resolvers": [
-    "^src/features/authentification/abilities/se-connecter/ui/forms/",
-    "^src/libraries/ui/",
-    "^src/features/beneficiaire/ui/forms/"
-  ],
   "nuqs": ["^src/libraries/etat-d-url/", "^src/app/layout[.]tsx$", "^e2e/"],
   "piqure": ["^src/libraries/nextjs/"],
   "mjml": ["^src/libraries/emails/"],

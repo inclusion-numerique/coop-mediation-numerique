@@ -1,4 +1,9 @@
-import { ChangeEvent, DetailedHTMLProps, LabelHTMLAttributes } from 'react'
+import {
+  ChangeEvent,
+  DetailedHTMLProps,
+  HTMLInputTypeAttribute,
+  LabelHTMLAttributes,
+} from 'react'
 import { useFieldContext } from '@/libraries/formulaire/form-context'
 import {
   Input as DsfrInput,
@@ -9,6 +14,15 @@ export type InputProps = Omit<DsfrInputProps, 'name'> & {
   isPending: boolean
   isConnected?: boolean | undefined
 }
+
+const valeurNumerique = (saisie: string): number | undefined =>
+  saisie === '' ? undefined : Number(saisie)
+
+const valeurSaisie = (
+  type: HTMLInputTypeAttribute | undefined,
+  saisie: string,
+): string | number | undefined =>
+  type === 'number' ? valeurNumerique(saisie) : saisie
 
 export const Input = ({
   isPending,
@@ -22,7 +36,7 @@ export const Input = ({
   ...props
 }: InputProps) => {
   const { name, state, handleBlur, handleChange } = useFieldContext<
-    string | number
+    string | number | undefined
   >()
   const errors: Error[] = state.meta.errors
   const hasErrors = errors.length > 0
@@ -51,16 +65,8 @@ export const Input = ({
           name,
           value: state.value ?? '',
           onBlur: handleBlur,
-          onChange: (e: ChangeEvent<HTMLInputElement>) => {
-            if (e.target.value == null || e.target.value === '')
-              return handleChange('')
-
-            handleChange(
-              nativeInputProps?.type === 'number'
-                ? +e.target.value
-                : e.target.value,
-            )
-          },
+          onChange: (e: ChangeEvent<HTMLInputElement>) =>
+            handleChange(valeurSaisie(nativeInputProps?.type, e.target.value)),
           ...nativeInputProps,
         },
         nativeLabelProps: nativeLabelProps as

@@ -5,7 +5,6 @@ import { useSelector } from '@tanstack/react-form'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
-import type { DefaultValues } from 'react-hook-form'
 import { z } from 'zod'
 import {
   AnneeNaissance,
@@ -27,6 +26,7 @@ import type { AdresseBanData } from '@/libraries/adresse'
 import { CommuneComboBox, CommuneOptions } from '@/libraries/ban/composants'
 import { cheminInterne } from '@/libraries/chemin-interne'
 import { encodeSerializableState } from '@/libraries/etat-encode'
+import type { DefaultValues } from '@/libraries/formulaire'
 import { handleSubmit, useAppForm } from '@/libraries/formulaire/hooks'
 import type { ServerActionResult } from '@/libraries/nextjs'
 import { adresseAvec, routeConstruite } from '@/libraries/nextjs'
@@ -35,14 +35,10 @@ import { Options } from '@/libraries/ui/primitives'
 import { createToast } from '@/libraries/ui/toast'
 
 const anneeSaisie = (
-  valeur: number | string | null,
+  valeur: number | null,
   maintenant: Date,
 ): AnneeNaissance | null =>
-  valeur === null
-    ? null
-    : AnneeNaissance(maintenant).safe(
-        typeof valeur === 'string' ? Number.parseInt(valeur, 10) : valeur,
-      )
+  valeur === null ? null : AnneeNaissance(maintenant).safe(valeur)
 
 export type SaisieEnCours = Readonly<Record<string, unknown>> & {
   readonly participants?: readonly unknown[]
@@ -191,12 +187,8 @@ const BeneficiaireForm = ({
   const deriveTrancheAge = ({
     value,
   }: {
-    value?: number | string | null | undefined
+    value?: number | null | undefined
   }) => {
-    if (value === '') {
-      form.setFieldValue('anneeNaissance', null)
-      return
-    }
     const maintenant = new Date()
     const trancheAgeFromAnnee = effectiveTrancheAge(
       anneeSaisie(value ?? null, maintenant),

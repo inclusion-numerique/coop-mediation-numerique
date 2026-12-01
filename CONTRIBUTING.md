@@ -192,7 +192,7 @@ Tout incident de sécurité, ou toute vulnérabilité découverte, se signale et
 - [TypeScript](https://www.typescriptlang.org/), [React 19](https://react.dev/) et [Next.js 16](https://nextjs.org/) (App Router)
 - [Système de Design de l'État](https://www.systeme-de-design.gouv.fr/), avec [react-dsfr](https://react-dsfr.codegouv.studio/)
 - [Prisma](https://www.prisma.io/) et [PostgreSQL](https://www.postgresql.org/)
-- [Zod](https://zod.dev/) pour la validation, [TanStack Form](https://tanstack.com/form) et [React Hook Form](https://react-hook-form.com/) pour les formulaires
+- [Zod](https://zod.dev/) pour la validation, [TanStack Form](https://tanstack.com/form) pour les formulaires
 - [NextAuth.js](https://next-auth.js.org/) avec [ProConnect](https://www.proconnect.gouv.fr)
 - [MJML](https://mjml.io/) et [Nodemailer](https://nodemailer.com/) pour les e-mails
 - [Recharts](https://recharts.org/) pour les graphiques

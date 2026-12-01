@@ -24,13 +24,9 @@ export const linkCommandHandler =
       })
 
     if (currentUrl) {
-      // We are editing an existing link
-      // The url is the already existing one
       setEditLink({
         url: currentUrl,
         onSubmit: (data) => {
-          // On save we update the link and the text content of the link element
-
           RichTextLinkModal.close()
 
           if (data.url) {
@@ -51,7 +47,6 @@ export const linkCommandHandler =
       return
     }
 
-    // We are creating a new link
     setEditLink({
       url: undefined,
       onSubmit: (data) => {
@@ -66,14 +61,5 @@ export const linkCommandHandler =
     RichTextLinkModal.open()
   }
 
-// Cannot link multiple element of a list
-export const isSelectionOkForLink = (editor: Editor) => {
-  const { selection } = editor.view.state
-  if (selection.empty) {
-    // Cannot create link without selected text
-    return false
-  }
-
-  // TODO Can only link if the selected content is not multiple items of a list ?
-  return true
-}
+export const isSelectionOkForLink = (editor: Editor): boolean =>
+  !editor.view.state.selection.empty
