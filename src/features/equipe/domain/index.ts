@@ -59,6 +59,7 @@ export {
 export { NomStructure } from './nom-structure'
 export type {
   EnvoyerUneInvitation,
+  GarderLesTagsDeLEquipe,
   InvitationLue,
   LireLeCoordinateur,
   LireLesAdhesionsDeLaPaire,

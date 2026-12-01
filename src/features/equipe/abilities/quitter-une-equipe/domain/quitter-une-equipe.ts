@@ -14,6 +14,7 @@ export const quitterUneEquipe =
   ({
     lireLesAdhesionsDeLaPaire,
     enregistrerLeDepart,
+    garderLesTagsDeLEquipe,
     lireLeCoordinateur,
     lireLePartant,
     prevenirDuDepart,
@@ -38,6 +39,7 @@ export const quitterUneEquipe =
     const depart: Depart = { adhesion: archivage.data, auteurId }
 
     await enregistrerLeDepart(depart)
+    await garderLesTagsDeLEquipe({ mediateurId, coordinateurId })
 
     const prevenance = prevenanceDuDepart({
       adhesion: depart.adhesion,

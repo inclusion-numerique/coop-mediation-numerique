@@ -32,6 +32,7 @@ describe('retirer un membre', () => {
     const retirer = retirerUnMembre({
       lireLesAdhesionsDeLaPaire: async () => [adhesionActive],
       archiverLAdhesion: async () => undefined,
+      garderLesTagsDeLEquipe: async () => undefined,
     })
 
     expect(
@@ -59,6 +60,7 @@ describe('retirer un membre', () => {
     const retirer = retirerUnMembre({
       lireLesAdhesionsDeLaPaire: async () => [adhesionActive],
       archiverLAdhesion: async () => undefined,
+      garderLesTagsDeLEquipe: async () => undefined,
     })
 
     expect(
@@ -76,6 +78,7 @@ describe('retirer un membre', () => {
     const retirer = retirerUnMembre({
       lireLesAdhesionsDeLaPaire: async () => [],
       archiverLAdhesion: async () => undefined,
+      garderLesTagsDeLEquipe: async () => undefined,
     })
 
     expect(

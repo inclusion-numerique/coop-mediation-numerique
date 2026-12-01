@@ -1,7 +1,11 @@
 import { type Result, success } from '@/libraries/result'
-import { mediateurDe, type Role } from '../../../domain'
+import {
+  destinatairesDe,
+  essaimageDes,
+  mediateurDe,
+  type Role,
+} from '../../../domain'
 import type { EchecDeRetirerLesTagsDUnCompte } from './errors'
-import { destinatairesDe, essaimageDes } from './essaimage'
 import type { RetirerLesTagsDUnComptePorts } from './ports'
 import type { RetraitDesTags } from './retrait-des-tags'
 

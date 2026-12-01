@@ -13,7 +13,11 @@ import type { RetirerUnMembrePorts } from './ports'
 import type { Retrait } from './retrait'
 
 export const retirerUnMembre =
-  ({ lireLesAdhesionsDeLaPaire, archiverLAdhesion }: RetirerUnMembrePorts) =>
+  ({
+    lireLesAdhesionsDeLaPaire,
+    archiverLAdhesion,
+    garderLesTagsDeLEquipe,
+  }: RetirerUnMembrePorts) =>
   async ({
     mediateurId,
     coordinateurId,
@@ -39,6 +43,7 @@ export const retirerUnMembre =
     const retrait: Retrait = { adhesion: archivage.data, auteurId }
 
     await archiverLAdhesion(retrait)
+    await garderLesTagsDeLEquipe({ mediateurId, coordinateurId })
 
     return success(retrait)
   }

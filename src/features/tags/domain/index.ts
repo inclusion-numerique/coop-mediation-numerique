@@ -15,14 +15,23 @@ export {
   TagIntrouvable,
   VisibiliteNonAutorisee,
 } from './errors'
+export {
+  type CopieDeTag,
+  destinatairesDe,
+  type Essaimage,
+  essaimageDes,
+  type RepriseDeTag,
+  type TagDuCoordinateur,
+  type TagsDetenus,
+} from './essaimage'
 export { MediateurId } from './mediateur-id'
 export { NomDuCoordinateur } from './nom-du-coordinateur'
-export { memeNom, NomDuTag } from './nom-du-tag'
+export { NomDuTag } from './nom-du-tag'
 export {
   type Portee,
   type TypeDePortee,
 } from './portee'
-export type { LireUnTagActif } from './ports'
+export type { LireLesTagsDetenus, LireUnTagActif } from './ports'
 export { peutFusionnerVers, peutGerer } from './regles'
 export {
   DESCRIPTION_DU_TAG_LONGUEUR_MAX,

@@ -20,6 +20,7 @@ import { lireLesAdhesionsDeLaPaire } from '@/features/equipe/implementations/pri
 const retirerUnMembre = retirerUnMembreAvec({
   lireLesAdhesionsDeLaPaire,
   archiverLAdhesion,
+  garderLesTagsDeLEquipe: async () => undefined,
 })
 
 const contexte: {

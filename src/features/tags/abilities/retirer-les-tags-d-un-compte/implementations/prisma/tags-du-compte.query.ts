@@ -7,13 +7,10 @@ import {
   MediateurId,
   mediateurDe,
   NomDuTag,
+  type TagDuCoordinateur,
   TagId,
 } from '../../../../domain'
-import type {
-  LireLesTagsDetenus,
-  LireLesTagsDuCompte,
-  TagDuCoordinateur,
-} from '../../domain/ports'
+import type { LireLesTagsDuCompte } from '../../domain/ports'
 
 const tagsDuMediateur = async (
   mediateurId: MediateurId | null,
@@ -64,18 +61,4 @@ export const lireLesTagsDuCompte: LireLesTagsDuCompte = async (compte) => {
   ])
 
   return { duMediateur, duCoordinateur }
-}
-
-export const lireLesTagsDetenus: LireLesTagsDetenus = async (mediateurIds) => {
-  const tags = await prismaClient.tag.findMany({
-    where: { mediateurId: { in: [...mediateurIds] }, suppression: null },
-    select: { id: true, nom: true, mediateurId: true },
-  })
-
-  return mediateurIds.map((mediateurId) => ({
-    mediateurId,
-    tags: tags
-      .filter((tag) => tag.mediateurId === mediateurId)
-      .map(({ id, nom }) => ({ id: TagId(id), nom: NomDuTag(nom) })),
-  }))
 }

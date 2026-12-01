@@ -27,6 +27,11 @@ export type LireLesAdhesionsDeLaPaire = (paire: {
   readonly coordinateurId: CoordinateurId
 }) => Promise<readonly Adhesion[]>
 
+export type GarderLesTagsDeLEquipe = (paire: {
+  readonly mediateurId: MediateurId
+  readonly coordinateurId: CoordinateurId
+}) => Promise<void>
+
 export type EnvoyerUneInvitation = (
   envoi: EnvoiDInvitation,
 ) => Promise<Result<void, EnvoiEchoue>>
