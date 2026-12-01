@@ -102,6 +102,33 @@ export const PayloadInexploitable = (): PayloadInexploitable => ({
   _tag: 'PayloadInexploitable',
 })
 
+export type UsurpateurInconnu = {
+  readonly _tag: 'UsurpateurInconnu'
+  readonly agentId: RdvAgentId
+}
+
+export const UsurpateurInconnu = (agentId: RdvAgentId): UsurpateurInconnu => ({
+  _tag: 'UsurpateurInconnu',
+  agentId,
+})
+
+export type UsurpateurTientDejaUnCompte = {
+  readonly _tag: 'UsurpateurTientDejaUnCompte'
+  readonly agentId: RdvAgentId
+  readonly usurpateurId: UtilisateurCoopId
+}
+
+export const UsurpateurTientDejaUnCompte = (
+  agentId: RdvAgentId,
+  usurpateurId: UtilisateurCoopId,
+): UsurpateurTientDejaUnCompte => ({
+  _tag: 'UsurpateurTientDejaUnCompte',
+  agentId,
+  usurpateurId,
+})
+
+export type EchecDeRestitution = UsurpateurInconnu | UsurpateurTientDejaUnCompte
+
 export type ErreurRdvApi =
   | JetonRevoque
   | AccesRefuse

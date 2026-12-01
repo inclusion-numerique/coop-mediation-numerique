@@ -30,6 +30,7 @@ import {
 import { echangerCodeAutorisation } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/api/echanger-code-autorisation.mutation'
 import { destinationsDeRetour } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/next/destinations-de-retour.params'
 import { redirection } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/next/redirection.transfer'
+import { compteDeLAgent } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/compte-de-l-agent.query'
 import { compteRdvExistant } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/compte-rdv-existant.query'
 import { emailDeLUsurpateur } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/email-de-l-usurpateur.query'
 import { enregistrerCompteConnecte } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/enregistrer-compte-connecte.mutation'
@@ -70,8 +71,13 @@ import {
   rdvServicePublicOAuthConfig,
   rdvServicePublicOauthCallbackUrl,
 } from '@/features/rdvsp/implementations/oauth/rdvsp-oauth-callback.client'
+import {
+  compteTenuPar,
+  tientUnCompte,
+} from '@/features/rdvsp/implementations/prisma/compte-tenu-par.query'
 import { enregistrerLesJetons } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.mutation'
 import { jetonsCourants } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.query'
+import { rattacher } from '@/features/rdvsp/implementations/prisma/rattachement.mutation'
 import { lireLesUsagersARapprocher } from '@/features/rdvsp/implementations/prisma/usagers-a-rapprocher.query'
 
 const rdvServicePublic = rdvServicePublicApi({
@@ -192,6 +198,10 @@ export const GET = async (request: NextRequest) => {
       redirectUri: rdvServicePublicOauthCallbackUrl,
     }),
     identifierAgent: rdvServicePublic.identifierAgent,
+    compteDeLAgent,
+    compteTenuPar,
+    tientUnCompte,
+    rattacher,
     compteExistant: compteRdvExistant,
     enregistrer: enregistrerCompteConnecte,
     emailDeLUsurpateur,

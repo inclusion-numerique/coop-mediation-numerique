@@ -81,6 +81,43 @@ export const seedAdministrateur = async (email: string): Promise<string> => {
   return administrateur.id
 }
 
+export const seedUtilisateur = async ({
+  compteDeTest,
+}: {
+  compteDeTest: boolean
+}): Promise<string> => {
+  const utilisateur = await prismaClient.user.create({
+    data: {
+      email: `utilisateur-${utilisateursSuivis.size}-${Date.now()}@rdvsp.test`,
+      isFixture: compteDeTest,
+    },
+    select: { id: true },
+  })
+  utilisateursSuivis.add(utilisateur.id)
+  return utilisateur.id
+}
+
+export const seedCompteRdvTenuPar = async ({
+  id,
+  titulaireId,
+  lieParUsurpateurId = null,
+}: {
+  id: number
+  titulaireId: string
+  lieParUsurpateurId?: string | null
+}): Promise<number> => {
+  await prismaClient.rdvAccount.create({
+    data: {
+      id,
+      userId: titulaireId,
+      lieParUsurpateurId,
+      accessToken: 'jeton-acces',
+    },
+  })
+  suivreCompteRdv(id)
+  return id
+}
+
 export const seedCompteRdvAutreMediateur = async ({
   id,
 }: {

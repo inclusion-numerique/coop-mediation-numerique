@@ -3,6 +3,7 @@ import { failure, success } from '@/libraries/result'
 import type { Agent } from '../../../domain/agent'
 import type { CompteRdv, CompteRdvLie } from '../../../domain/compte/compte-rdv'
 import { MessageErreurCompte } from '../../../domain/compte/compte-rdv'
+import type { CompteRelie } from '../../../domain/compte/compte-relie'
 import {
   JetonAcces,
   type JetonsOAuth,
@@ -74,9 +75,20 @@ const compteRelie: CompteRdvLie = {
   jetons,
 }
 
+const premiereConnexion = {
+  compte: premierCompte,
+  agentIdPrecedent: null,
+  liaison: { _tag: 'directe' },
+  rattachement: null,
+}
+
 const ports: ConnecterCompteRdvPorts = {
   echangerCode: async () => success(jetons),
   identifierAgent: async () => success(agent),
+  compteDeLAgent: async () => null,
+  compteTenuPar: async () => null,
+  tientUnCompte: async () => false,
+  rattacher: async () => undefined,
   compteExistant: async () => null,
   enregistrer: async () => undefined,
   emailDeLUsurpateur: async () =>
@@ -103,6 +115,33 @@ const usurpationDeTest: Usurpation = {
   compteDeTest: true,
 }
 
+const autreAdministrateurId = UtilisateurCoopId(
+  'a1b2c3d4-0000-4000-8000-000000000002',
+)
+
+const autreCompteDeTestId = UtilisateurCoopId(
+  'e10e5c5f-4713-4a14-bba8-3b6051b3b4a2',
+)
+
+const autreAgentId = RdvAgentId(5151)
+
+const lieParLAdministrateur = {
+  _tag: 'parUsurpateur',
+  usurpateurId: administrateurId,
+}
+
+const agentReliePlusTot: CompteRelie = {
+  agentId,
+  titulaire: { id: autreCompteDeTestId, compteDeTest: true },
+  liaison: { _tag: 'parUsurpateur', usurpateurId: administrateurId },
+}
+
+const compteDuCompteDeTest: CompteRelie = {
+  agentId: autreAgentId,
+  titulaire: { id: utilisateurId, compteDeTest: true },
+  liaison: { _tag: 'parUsurpateur', usurpateurId: autreAdministrateurId },
+}
+
 const usurpationDuCompteDeTest = {
   ...demande,
   emailUtilisateur: EmailExterne('demo@coop-numerique.anct.gouv.fr'),
@@ -112,7 +151,7 @@ const usurpationDuCompteDeTest = {
 describe('connecter un compte RDV', () => {
   it('lie un premier compte : fenêtre ouverte au début du jour, sans organisation, rendez-vous affichés', async () => {
     expect(await connecterCompteRdv(ports)(demande)).toEqual(
-      success({ compte: premierCompte, agentIdPrecedent: null }),
+      success(premiereConnexion),
     )
   })
 
@@ -144,7 +183,13 @@ describe('connecter un compte RDV', () => {
         ...ports,
         compteExistant: async () => existant,
       })(demande),
-    ).toEqual(success({ compte: compteRelie, agentIdPrecedent: agentId }))
+    ).toEqual(
+      success({
+        ...premiereConnexion,
+        compte: compteRelie,
+        agentIdPrecedent: agentId,
+      }),
+    )
   })
 
   it('lie un agent dont l’adresse ne diffère que par la casse et les espaces', async () => {
@@ -153,7 +198,7 @@ describe('connecter un compte RDV', () => {
         ...demande,
         emailUtilisateur: EmailExterne('  Agent@Coop-Numerique.anct.gouv.fr  '),
       }),
-    ).toEqual(success({ compte: premierCompte, agentIdPrecedent: null }))
+    ).toEqual(success(premiereConnexion))
   })
 
   it('remonte le refus du code d’autorisation sans identifier l’agent', async () => {
@@ -209,9 +254,142 @@ describe('connecter un compte RDV', () => {
   })
 
   describe('usurpation d’un compte de test, pour les démonstrations', () => {
-    it('lie l’agent qui porte l’adresse de l’administrateur qui usurpe', async () => {
+    it('lie l’agent qui porte l’adresse de l’administrateur qui usurpe, et retient cet administrateur', async () => {
       expect(await connecterCompteRdv(ports)(usurpationDuCompteDeTest)).toEqual(
-        success({ compte: premierCompte, agentIdPrecedent: null }),
+        success({ ...premiereConnexion, liaison: lieParLAdministrateur }),
+      )
+    })
+
+    it('ne retient pas l’administrateur quand l’agent porte l’adresse du compte de test', async () => {
+      expect(
+        await connecterCompteRdv({
+          ...ports,
+          emailDeLUsurpateur: async () =>
+            EmailExterne('admin@coop-numerique.anct.gouv.fr'),
+        })({
+          ...usurpationDuCompteDeTest,
+          emailUtilisateur: EmailExterne('agent@coop-numerique.anct.gouv.fr'),
+        }),
+      ).toEqual(success(premiereConnexion))
+    })
+
+    it('rattache au compte de test usurpé l’agent que l’administrateur a relié à un autre compte de test', async () => {
+      expect(
+        await connecterCompteRdv({
+          ...ports,
+          compteDeLAgent: async () => agentReliePlusTot,
+        })(usurpationDuCompteDeTest),
+      ).toEqual(
+        success({
+          ...premiereConnexion,
+          liaison: lieParLAdministrateur,
+          rattachement: {
+            agentId,
+            ancienTitulaireId: autreCompteDeTestId,
+            nouveauTitulaireId: utilisateurId,
+            restitution: null,
+          },
+        }),
+      )
+    })
+
+    it('rend à son administrateur le compte RDV que le compte de test tenait déjà', async () => {
+      expect(
+        await connecterCompteRdv({
+          ...ports,
+          compteDeLAgent: async () => agentReliePlusTot,
+          compteTenuPar: async () => compteDuCompteDeTest,
+        })(usurpationDuCompteDeTest),
+      ).toEqual(
+        success({
+          ...premiereConnexion,
+          liaison: lieParLAdministrateur,
+          rattachement: {
+            agentId,
+            ancienTitulaireId: autreCompteDeTestId,
+            nouveauTitulaireId: utilisateurId,
+            restitution: {
+              agentId: autreAgentId,
+              ancienTitulaireId: utilisateurId,
+              usurpateurId: autreAdministrateurId,
+            },
+          },
+        }),
+      )
+    })
+
+    it('refuse le rattachement quand le compte RDV du compte de test ne peut pas être rendu', async () => {
+      expect(
+        await connecterCompteRdv({
+          ...ports,
+          compteDeLAgent: async () => agentReliePlusTot,
+          compteTenuPar: async () => compteDuCompteDeTest,
+          tientUnCompte: async () => true,
+        })(usurpationDuCompteDeTest),
+      ).toEqual(
+        failure({
+          _tag: 'AgentDejaLie',
+          agentId,
+          utilisateurId: autreCompteDeTestId,
+        }),
+      )
+    })
+
+    it('reconnecte sans rattachement l’agent déjà tenu par le compte usurpé', async () => {
+      expect(
+        await connecterCompteRdv({
+          ...ports,
+          compteDeLAgent: async () => ({
+            ...agentReliePlusTot,
+            titulaire: { id: utilisateurId, compteDeTest: true },
+          }),
+        })(usurpationDuCompteDeTest),
+      ).toEqual(
+        success({ ...premiereConnexion, liaison: lieParLAdministrateur }),
+      )
+    })
+
+    it.each<{ cas: string; compte: CompteRelie; usurpation: Usurpation }>([
+      {
+        cas: 'relié par un autre administrateur',
+        compte: {
+          ...agentReliePlusTot,
+          liaison: {
+            _tag: 'parUsurpateur',
+            usurpateurId: autreAdministrateurId,
+          },
+        },
+        usurpation: usurpationDeTest,
+      },
+      {
+        cas: 'relié par le même administrateur à un compte réel',
+        compte: {
+          ...agentReliePlusTot,
+          titulaire: { id: autreCompteDeTestId, compteDeTest: false },
+        },
+        usurpation: usurpationDeTest,
+      },
+      {
+        cas: 'relié par cet administrateur, pendant l’usurpation d’un compte réel',
+        compte: agentReliePlusTot,
+        usurpation: { ...usurpationDeTest, compteDeTest: false },
+      },
+    ])('refuse un agent $cas', async ({ compte, usurpation }) => {
+      expect(
+        await connecterCompteRdv({
+          ...ports,
+          compteDeLAgent: async () => compte,
+        })({
+          ...usurpationDuCompteDeTest,
+          emailUtilisateur: EmailExterne('agent@coop-numerique.anct.gouv.fr'),
+          usurpation,
+        }),
+      ).toEqual(
+        failure({
+          _tag: 'AgentDejaLie',
+          agentId,
+          utilisateurId: autreCompteDeTestId,
+        }),
       )
     })
 
@@ -249,20 +427,35 @@ describe('connecter un compte RDV', () => {
       )
     })
 
-    it('refuse un agent déjà relié à un autre compte La Coop', async () => {
+    it('refuse, hors usurpation, un agent tenu par un autre compte La Coop', async () => {
       expect(
         await connecterCompteRdv({
           ...ports,
-          compteExistant: async () => ({
-            ...compteRelie,
-            utilisateurId: administrateurId,
+          compteDeLAgent: async () => agentReliePlusTot,
+        })(demande),
+      ).toEqual(
+        failure({
+          _tag: 'AgentDejaLie',
+          agentId,
+          utilisateurId: autreCompteDeTestId,
+        }),
+      )
+    })
+
+    it('refuse un agent déjà relié sans usurpation à un autre compte La Coop', async () => {
+      expect(
+        await connecterCompteRdv({
+          ...ports,
+          compteDeLAgent: async () => ({
+            ...agentReliePlusTot,
+            liaison: { _tag: 'directe' },
           }),
         })(usurpationDuCompteDeTest),
       ).toEqual(
         failure({
           _tag: 'AgentDejaLie',
           agentId,
-          utilisateurId: administrateurId,
+          utilisateurId: autreCompteDeTestId,
         }),
       )
     })

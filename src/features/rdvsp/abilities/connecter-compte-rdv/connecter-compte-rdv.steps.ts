@@ -3,6 +3,7 @@ import { Given, Then, When, type World } from '@cucumber/cucumber'
 import { CodeAutorisation } from '@/features/rdvsp/abilities/connecter-compte-rdv/domain/code-autorisation'
 import { connecterCompteRdv } from '@/features/rdvsp/abilities/connecter-compte-rdv/domain/connecter-compte-rdv'
 import { CodeAutorisationRefuse } from '@/features/rdvsp/abilities/connecter-compte-rdv/domain/errors'
+import { compteDeLAgent } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/compte-de-l-agent.query'
 import { compteRdvExistant } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/compte-rdv-existant.query'
 import { enregistrerCompteConnecte } from '@/features/rdvsp/abilities/connecter-compte-rdv/implementations/prisma/enregistrer-compte-connecte.mutation'
 import type { Agent } from '@/features/rdvsp/domain/agent'
@@ -19,12 +20,19 @@ import {
   PrenomExterne,
 } from '@/features/rdvsp/domain/identite'
 import {
+  compteTenuPar,
+  tientUnCompte,
+} from '@/features/rdvsp/implementations/prisma/compte-tenu-par.query'
+import { rattacher } from '@/features/rdvsp/implementations/prisma/rattachement.mutation'
+import {
   compteRdvEnBase,
   emailUtilisateurDeTest,
   ID_TEST,
   seedAdministrateur,
   seedCompteRdv,
   seedCompteRdvAutreMediateur,
+  seedCompteRdvTenuPar,
+  seedUtilisateur,
   suivreCompteRdv,
   testUtilisateurId,
 } from '@/features/rdvsp/rdvsp.cucumber'
@@ -32,6 +40,7 @@ import { failure, success } from '@/libraries/result'
 import { emailDeLUsurpateur } from './implementations/prisma/email-de-l-usurpateur.query'
 
 const AGENT_ID = ID_TEST.compte + 1
+const AGENT_DU_COMPTE_DE_TEST = ID_TEST.compte + 70
 const MAINTENANT = new Date('2026-08-17T14:30:00.000Z')
 
 const jetonsEchanges: JetonsOAuth = {
@@ -45,6 +54,7 @@ type Monde = World & {
   agentAttendu?: Agent
   echangeRefuse?: boolean
   usurpateurId?: UtilisateurCoopId
+  autreAdministrateurId?: string
   compteReel?: boolean
   resultat?: Awaited<ReturnType<ReturnType<typeof connecterPour>>>
 }
@@ -59,6 +69,10 @@ const connecterPour = (monde: Monde) =>
       assert.ok(monde.agentAttendu, 'Aucun agent RDV Service Public défini')
       return success(monde.agentAttendu)
     },
+    compteDeLAgent,
+    compteTenuPar,
+    tientUnCompte,
+    rattacher,
     compteExistant: compteRdvExistant,
     enregistrer: enregistrerCompteConnecte,
     emailDeLUsurpateur,
@@ -102,6 +116,94 @@ Given(
 
 Given('cet agent est déjà relié à un autre compte La Coop', async () => {
   await seedCompteRdvAutreMediateur({ id: AGENT_ID })
+})
+
+const usurpateurDe = (monde: Monde): UtilisateurCoopId => {
+  assert.ok(monde.usurpateurId, 'Aucun administrateur ne usurpe le compte')
+  return monde.usurpateurId
+}
+
+const relierLAgentA = async ({
+  compteDeTest,
+  lieParUsurpateurId,
+}: {
+  compteDeTest: boolean
+  lieParUsurpateurId: string
+}) => {
+  await seedCompteRdvTenuPar({
+    id: AGENT_ID,
+    titulaireId: await seedUtilisateur({ compteDeTest }),
+    lieParUsurpateurId,
+  })
+}
+
+Given(
+  'cet agent est relié par cet administrateur à un autre compte de test',
+  async function (this: Monde) {
+    await relierLAgentA({
+      compteDeTest: true,
+      lieParUsurpateurId: usurpateurDe(this),
+    })
+  },
+)
+
+Given(
+  'cet agent est relié par cet administrateur à un compte réel',
+  async function (this: Monde) {
+    await relierLAgentA({
+      compteDeTest: false,
+      lieParUsurpateurId: usurpateurDe(this),
+    })
+  },
+)
+
+Given(
+  'cet agent est relié par un autre administrateur à un autre compte de test',
+  async () => {
+    await relierLAgentA({
+      compteDeTest: true,
+      lieParUsurpateurId: await seedAdministrateur(
+        `autre.admin.connexion.${Date.now()}@rdvsp.test`,
+      ),
+    })
+  },
+)
+
+Given(
+  'le compte de test tient déjà un compte RDV relié par un autre administrateur',
+  async function (this: Monde) {
+    this.autreAdministrateurId = await seedAdministrateur(
+      `autre.admin.connexion.${Date.now()}@rdvsp.test`,
+    )
+    await seedCompteRdvTenuPar({
+      id: AGENT_DU_COMPTE_DE_TEST,
+      titulaireId: testUtilisateurId,
+      lieParUsurpateurId: this.autreAdministrateurId,
+    })
+  },
+)
+
+Then(
+  'le compte RDV que tenait le compte de test revient à l’autre administrateur',
+  async function (this: Monde) {
+    assert.ok(this.autreAdministrateurId, 'Aucun autre administrateur semé')
+    const row = await compteRdvEnBase(AGENT_DU_COMPTE_DE_TEST)
+    assert.strictEqual(row?.userId, this.autreAdministrateurId)
+  },
+)
+
+Then(
+  'le compte RDV retient l’administrateur qui l’a relié',
+  async function (this: Monde) {
+    const row = await compteRdvEnBase(AGENT_ID)
+    assert.strictEqual(row?.lieParUsurpateurId, usurpateurDe(this))
+  },
+)
+
+Then('le compte RDV ne retient aucun administrateur', async () => {
+  const row = await compteRdvEnBase(AGENT_ID)
+  assert.ok(row, 'Le compte devrait être enregistré')
+  assert.strictEqual(row.lieParUsurpateurId, null)
 })
 
 Given('un code d’autorisation refusé', function (this: Monde) {
