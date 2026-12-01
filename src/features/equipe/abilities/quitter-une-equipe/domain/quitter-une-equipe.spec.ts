@@ -55,6 +55,7 @@ const departDe = (
   quitterUneEquipe({
     lireLesAdhesionsDeLaPaire: async () => [adhesionArchivee, adhesionActive],
     enregistrerLeDepart: async () => undefined,
+    garderLesTagsDeLEquipe: async () => undefined,
     lireLeCoordinateur: async () => coordinateur,
     lireLePartant: async () => lePartant,
     prevenirDuDepart: async () => undefined,
@@ -116,6 +117,7 @@ describe('quitter une équipe', () => {
     const quitter = quitterUneEquipe({
       lireLesAdhesionsDeLaPaire: async () => [adhesionArchivee],
       enregistrerLeDepart: async () => undefined,
+      garderLesTagsDeLEquipe: async () => undefined,
       lireLeCoordinateur: async () => coordinatrice,
       lireLePartant: async () => partant,
       prevenirDuDepart: async () => undefined,

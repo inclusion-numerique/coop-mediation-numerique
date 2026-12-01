@@ -1,4 +1,5 @@
 import type {
+  GarderLesTagsDeLEquipe,
   LireLeCoordinateur,
   LireLesAdhesionsDeLaPaire,
   MediateurId,
@@ -17,6 +18,7 @@ export type PrevenirDuDepart = (prevenance: PrevenanceDuDepart) => Promise<void>
 export type QuitterUneEquipePorts = {
   readonly lireLesAdhesionsDeLaPaire: LireLesAdhesionsDeLaPaire
   readonly enregistrerLeDepart: EnregistrerLeDepart
+  readonly garderLesTagsDeLEquipe: GarderLesTagsDeLEquipe
   readonly lireLeCoordinateur: LireLeCoordinateur
   readonly lireLePartant: LireLePartant
   readonly prevenirDuDepart: PrevenirDuDepart

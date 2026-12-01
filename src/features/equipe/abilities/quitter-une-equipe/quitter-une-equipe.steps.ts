@@ -26,6 +26,7 @@ import { lireLeCoordinateur } from '@/features/equipe/implementations/prisma/coo
 const quitterUneEquipe = quitterUneEquipeAvec({
   lireLesAdhesionsDeLaPaire,
   enregistrerLeDepart,
+  garderLesTagsDeLEquipe: async () => undefined,
   lireLeCoordinateur,
   lireLePartant,
   prevenirDuDepart,

@@ -66,15 +66,31 @@ export const semerUnCoordinateur = async (): Promise<{
   return { userId, coordinateurId: id }
 }
 
+export const semerUnCoordinateurMediateur = async (): Promise<{
+  readonly mediateurId: string
+  readonly coordinateurId: string
+}> => {
+  const { userId, mediateurId } = await semerUnMediateur()
+  const { id } = await prismaClient.coordinateur.create({
+    data: { userId },
+    select: { id: true },
+  })
+  semes.coordinateurIds.add(id)
+
+  return { mediateurId, coordinateurId: id }
+}
+
 export const coordonner = async ({
   coordinateurId,
   mediateurId,
+  quitteeLe = null,
 }: {
   readonly coordinateurId: string
   readonly mediateurId: string
+  readonly quitteeLe?: Date | null
 }): Promise<void> => {
   await prismaClient.mediateurCoordonne.create({
-    data: { coordinateurId, mediateurId },
+    data: { coordinateurId, mediateurId, suppression: quitteeLe },
   })
 }
 
