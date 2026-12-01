@@ -8,7 +8,7 @@ export type LiaisonDuCompte =
       readonly usurpateurId: UtilisateurCoopId
     }
 
-export type TitulaireDuCompte = {
+type TitulaireDuCompte = {
   readonly id: UtilisateurCoopId
   readonly compteDeTest: boolean
 }

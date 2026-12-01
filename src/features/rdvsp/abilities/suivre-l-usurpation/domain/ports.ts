@@ -16,7 +16,7 @@ export type DemandeDeSynchronisation = {
   readonly maintenant: Date
 }
 
-export type DemanderLaSynchronisation = (
+type DemanderLaSynchronisation = (
   demande: DemandeDeSynchronisation,
 ) => Promise<void>
 
