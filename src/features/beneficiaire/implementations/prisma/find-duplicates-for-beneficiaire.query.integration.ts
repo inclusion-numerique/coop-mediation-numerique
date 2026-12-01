@@ -94,6 +94,40 @@ const beneficiaireLegacyBadPhone = beneficiaire({
   mediateurId: testMediateurId,
 })
 
+const beneficiaireEmailGenerique1 = beneficiaire({
+  id: 'e9999999-9999-9999-9999-999999999991',
+  prenom: 'Paul',
+  nom: 'Leroy',
+  email: 'noemail@email.fr',
+  telephone: Telephone('0605060708'),
+  mediateurId: testMediateurId,
+})
+
+const beneficiaireEmailGenerique2 = beneficiaire({
+  id: 'e9999999-9999-9999-9999-999999999992',
+  prenom: 'Paula',
+  nom: 'Lefort',
+  email: 'noemail@email.fr',
+  telephone: Telephone('0605060708'),
+  mediateurId: testMediateurId,
+})
+
+const beneficiaireCivilite1 = beneficiaire({
+  id: 'e9999999-9999-9999-9999-999999999993',
+  prenom: 'Madame',
+  nom: 'Bernard',
+  email: 'famille.bernard@test.com',
+  mediateurId: testMediateurId,
+})
+
+const beneficiaireCivilite2 = beneficiaire({
+  id: 'e9999999-9999-9999-9999-999999999994',
+  prenom: 'Madame',
+  nom: 'Ferrand',
+  email: 'famille.bernard@test.com',
+  mediateurId: testMediateurId,
+})
+
 const legacyInvalidTelephone = 'NUMERO-LEGACY-INVALIDE'
 
 describe('findDuplicateForBeneficiaire', () => {
@@ -128,6 +162,10 @@ describe('findDuplicateForBeneficiaire', () => {
             beneficiaireSameEmail2.id,
             beneficiaireLegacyTarget.id,
             beneficiaireLegacyBadPhone.id,
+            beneficiaireEmailGenerique1.id,
+            beneficiaireEmailGenerique2.id,
+            beneficiaireCivilite1.id,
+            beneficiaireCivilite2.id,
           ],
         },
       },
@@ -143,6 +181,10 @@ describe('findDuplicateForBeneficiaire', () => {
         beneficiaireSameEmail2,
         beneficiaireLegacyTarget,
         beneficiaireLegacyBadPhone,
+        beneficiaireEmailGenerique1,
+        beneficiaireEmailGenerique2,
+        beneficiaireCivilite1,
+        beneficiaireCivilite2,
       ],
     })
 
@@ -165,6 +207,10 @@ describe('findDuplicateForBeneficiaire', () => {
             beneficiaireSameEmail2.id,
             beneficiaireLegacyTarget.id,
             beneficiaireLegacyBadPhone.id,
+            beneficiaireEmailGenerique1.id,
+            beneficiaireEmailGenerique2.id,
+            beneficiaireCivilite1.id,
+            beneficiaireCivilite2.id,
           ],
         },
       },
@@ -268,6 +314,28 @@ describe('findDuplicateForBeneficiaire', () => {
 
       expect(duplicates).toHaveLength(1)
       expect(duplicates[0]?.id).toBe(beneficiaireSameEmail2.id)
+    })
+  })
+
+  describe('identifiants qui ne distinguent personne', () => {
+    it('ne tient pas un e-mail générique pour un point commun', async () => {
+      expect(
+        await findDuplicateForBeneficiaire({
+          beneficiaire: withBrandedFields(beneficiaireEmailGenerique1),
+          withConflictingFields: 'include',
+          maintenant: new Date(),
+        }),
+      ).toEqual([])
+    })
+
+    it('ne tient pas une civilité en guise de prénom pour un point commun', async () => {
+      expect(
+        await findDuplicateForBeneficiaire({
+          beneficiaire: withBrandedFields(beneficiaireCivilite1),
+          withConflictingFields: 'include',
+          maintenant: new Date(),
+        }),
+      ).toEqual([])
     })
   })
 
