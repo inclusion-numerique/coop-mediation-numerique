@@ -35,14 +35,10 @@ import { Options } from '@/libraries/ui/primitives'
 import { createToast } from '@/libraries/ui/toast'
 
 const anneeSaisie = (
-  valeur: number | string | null,
+  valeur: number | null,
   maintenant: Date,
 ): AnneeNaissance | null =>
-  valeur === null
-    ? null
-    : AnneeNaissance(maintenant).safe(
-        typeof valeur === 'string' ? Number.parseInt(valeur, 10) : valeur,
-      )
+  valeur === null ? null : AnneeNaissance(maintenant).safe(valeur)
 
 export type SaisieEnCours = Readonly<Record<string, unknown>> & {
   readonly participants?: readonly unknown[]
@@ -191,12 +187,8 @@ const BeneficiaireForm = ({
   const deriveTrancheAge = ({
     value,
   }: {
-    value?: number | string | null | undefined
+    value?: number | null | undefined
   }) => {
-    if (value === '') {
-      form.setFieldValue('anneeNaissance', null)
-      return
-    }
     const maintenant = new Date()
     const trancheAgeFromAnnee = effectiveTrancheAge(
       anneeSaisie(value ?? null, maintenant),

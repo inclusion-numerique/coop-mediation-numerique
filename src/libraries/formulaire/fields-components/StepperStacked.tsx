@@ -24,7 +24,8 @@ export const StepperStacked = ({
   nativeInputProps,
   ...props
 }: StepperStackedProps) => {
-  const field = useFieldContext<number>()
+  const field = useFieldContext<number | undefined>()
+  const valeur = field.state.value ?? 0
 
   return (
     <Input
@@ -46,21 +47,21 @@ export const StepperStacked = ({
         <span className="fr-flex fr-direction-column">
           <Button
             className="fr-input-control--plus-stacked"
-            disabled={field.state.value >= max}
+            disabled={valeur >= max}
             priority="tertiary"
             iconId="fr-icon-add-line"
             title={addTitle}
             nativeButtonProps={{ type: 'button', tabIndex: -1 }}
-            onClick={() => field.setValue(Math.min(field.state.value + 1, max))}
+            onClick={() => field.setValue(Math.min(valeur + 1, max))}
           />
           <Button
             className="fr-input-control--minus-stacked"
-            disabled={field.state.value <= min}
+            disabled={valeur <= min}
             priority="tertiary"
             iconId="fr-icon-subtract-line"
             title={removeTitle}
             nativeButtonProps={{ type: 'button', tabIndex: -1 }}
-            onClick={() => field.setValue(Math.max(field.state.value - 1, min))}
+            onClick={() => field.setValue(Math.max(valeur - 1, min))}
           />
         </span>
       }

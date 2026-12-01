@@ -35,8 +35,8 @@ ADR-009 (`docs/decisions/`) pour le pourquoi.
 - Réagir à un changement : `<form.AppField listeners={{ onChange }}>` + `form.setFieldValue`.
 
 ## Pièges connus
-- **Champ numérique optionnel** : listener `'' → null` ; l'adaptateur `Input` affiche vide pour une
-  valeur absente (UI-6).
+- **Champ numérique vidé** : l'adaptateur `Input` émet `undefined`, que le schéma traite avec
+  `.optional()` ; pas d'écouteur de conversion (UI-6).
 - **Champ requis** : `<RedAsterisk />` dans le label (l'`Input` DSFR n'a pas de prop `asterisk`, UI-5).
 - **Champ sans adaptateur** : **point d'arrêt humain** — construire l'adaptateur d'abord, calqué sur
   le composant DSFR, l'enregistrer dans `use-app-form.ts` (lazy), puis l'utiliser.

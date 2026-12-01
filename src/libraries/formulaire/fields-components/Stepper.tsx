@@ -25,7 +25,8 @@ export const Stepper = ({
   classes,
   ...props
 }: StepperProps) => {
-  const field = useFieldContext<number>()
+  const field = useFieldContext<number | undefined>()
+  const valeur = field.state.value ?? 0
 
   return (
     <Input
@@ -50,9 +51,7 @@ export const Stepper = ({
           iconId="fr-icon-subtract-line"
           title={removeTitle}
           nativeButtonProps={{ type: 'button', tabIndex: -1 }}
-          onClick={() =>
-            field.setValue(Math.max((field.state.value ?? 0) - 1, min))
-          }
+          onClick={() => field.setValue(Math.max(valeur - 1, min))}
         />
       }
       addonEnd={
@@ -65,8 +64,8 @@ export const Stepper = ({
           nativeButtonProps={{ type: 'button', tabIndex: -1 }}
           onClick={() =>
             max != null
-              ? field.setValue(Math.min(field.state.value + 1, max))
-              : field.setValue((field.state.value ?? 0) + 1)
+              ? field.setValue(Math.min(valeur + 1, max))
+              : field.setValue(valeur + 1)
           }
         />
       }
