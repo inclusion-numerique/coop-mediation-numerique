@@ -183,7 +183,7 @@
     "husky": "^9.1.7",
     "knip": "^6.44.1",
     "lint-staged": "^17.5.1",
-    "markdownlint-cli2": "^0.24.0",
+    "markdownlint-cli2": "^0.24.1",
     "mermaid": "12.3.0",
     "prisma-erd-generator": "^3.2.1",
     "sass": "^1.107.1",
