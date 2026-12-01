@@ -5,7 +5,7 @@
     ":timezone(Europe/Paris)",
     ":semanticCommits"
   ],
-  "description": "Paquets npm par pnpm, actions GitHub, images Docker (Dockerfile, Compose, services de la CI) et fournisseurs OpenTofu. Chaque semaine, montées mineures et correctives regroupées ; une version publiée depuis moins de quinze jours est écartée, comme le fait la quarantaine de pnpm (minimumReleaseAge).",
+  "description": "Paquets npm par pnpm, actions GitHub, images Docker (Dockerfile, Compose, services de la CI), fournisseurs OpenTofu et version d'OpenTofu. Chaque semaine, montées mineures et correctives regroupées ; une version publiée depuis moins de quinze jours est écartée, comme le fait la quarantaine de pnpm (minimumReleaseAge).",
   "schedule": ["before 8am on saturday"],
   "minimumReleaseAge": "15 days",
   "internalChecksFilter": "strict",
@@ -87,7 +87,7 @@
       "registryUrls": ["https://registry.opentofu.org"]
     },
     {
-      "description": "La contrainte required_version vise OpenTofu, alors que Renovate la compare aux versions de Terraform : elle se monte à la main, avec la version d'OpenTofu installée en CI.",
+      "description": "La contrainte required_version vise OpenTofu, alors que le manager terraform la compare aux versions de Terraform : un manager dédié la suit à sa place.",
       "matchManagers": ["terraform"],
       "matchDepTypes": ["required_version"],
       "enabled": false
@@ -100,6 +100,24 @@
         "coop-postgis-pgvector"
       ],
       "enabled": false
+    },
+    {
+      "description": "La contrainte de version de l'infrastructure, suivie par le manager dédié, et la version installée en CI, que le manager github-actions lit dans l'entrée tofu_version de setup-opentofu, montent ensemble dans une PR à part.",
+      "matchDepNames": ["opentofu"],
+      "groupName": "OpenTofu"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "La contrainte de version d'OpenTofu de l'infrastructure suit les versions publiées par OpenTofu, pas celles de Terraform que lirait le manager terraform.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^infrastructure/.+\\.tf$/"],
+      "matchStrings": ["required_version\\s*=\\s*\"(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "opentofu",
+      "packageNameTemplate": "opentofu/opentofu",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "hashicorp",
+      "extractVersionTemplate": "^v(?<version>.+)$"
     }
   ]
 }
