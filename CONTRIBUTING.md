@@ -118,7 +118,8 @@ L'application répond sur http://localhost:3000. `pnpm storybook` lance Storyboo
 ### Branches
 
 - Partir de `main` à jour, et mettre une branche à jour par rebase, jamais par fusion.
-- Préfixer la branche selon la nature du changement : `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/` ou `test/`. Seules ces branches déclenchent la CI.
+- Préfixer la branche selon la nature du changement : `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/` ou `test/`. Seules ces branches déclenchent la CI, avec les branches `renovate/` que Renovate crée pour ses PR. GitHub refuse la création de toute autre branche que `main`.
+- Les branches de travail exigent des commits signés et un historique linéaire ; le push forcé reste admis pour les rebaser.
 
 ### Commits
 
@@ -130,6 +131,7 @@ L'application répond sur http://localhost:3000. `pnpm storybook` lance Storyboo
 
 - Une PR vise `main` et se fusionne par « Squash and merge » : son titre devient le message du commit, il suit donc lui aussi les Commits Conventionnels (check « Lint PR title »).
 - Les checks Lint, Lint commits, Lint PR title, Test web, Integration tests, Cucumber, Components, E2E 0, 1 et 2 et Dependency review doivent passer pour fusionner.
+- Les PR de Renovate se relisent et se fusionnent de la même façon, une fois la CI au vert ; aucune n'est fusionnée automatiquement.
 - La fusion dans `main` déploie l'environnement `dev`, puis la production si `dev` a réussi.
 
 ### Code
@@ -176,6 +178,8 @@ Les workflows GitHub Actions sont dans `.github/workflows/` :
 - **security.txt** : chaque lundi, valide le `security.txt` de la production selon la RFC 9116 avec [sectxt](https://github.com/DigitalTrustCenter/sectxt), et échoue s'il expire dans moins de 30 jours. L'échec est notifié par e-mail à l'auteur du dernier changement de son planning.
 
 Le détail du déploiement et de l'approbation des changements d'infrastructure est dans [l'infrastructure](./infrastructure/README.md#deploiement).
+
+Les montées de dépendances (paquets npm, actions GitHub, images Docker, fournisseurs OpenTofu) sont proposées chaque samedi par l'application [Renovate](https://docs.renovatebot.com), configurée dans `renovate.json`, après la même quarantaine de 15 jours que pnpm. Ses PR passent toute la CI et se relisent comme les autres ; son tableau de bord des dépendances, une issue du dépôt, liste les montées en attente et celles qui attendent une approbation, comme une version majeure de Node.js.
 
 <h2 id="securite">🔐 Sécurité</h2>
 
