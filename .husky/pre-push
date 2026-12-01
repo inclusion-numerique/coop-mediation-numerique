@@ -1,0 +1,2 @@
+pnpm --silent lint:historique
+pnpm run "/^(lint|tsc)$/"

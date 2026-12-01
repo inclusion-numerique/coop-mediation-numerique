@@ -32,12 +32,14 @@ pnpm fixtures:load          # Load test data
 
 ```bash
 pnpm lint:fix && pnpm tsc   # Lint fix + type check (preferred)
-pnpm lint                   # Check formatting and linting, then the OpenAPI spec, the structure and the imports
+pnpm lint                   # Everything the CI Lint check runs but tsc: Biome, OpenAPI spec up to date, API, structure, imports, ADRs, dead code (knip)
 pnpm lint:structure         # Structure of src and e2e (folders, file names, categories), checked by alint against .alint.yml
 pnpm lint:imports           # What each zone may import (cycles, app, features, libraries…), checked by dependency-cruiser against .dependency-cruiser.cjs (rules) and .dependency-cruiser/*.json (admitted imports, by target)
 pnpm lint:imports:tables    # Rebuild .dependency-cruiser/*.json from the imports still refused, dropping stale lines; fails on any refusal no table covers
 pnpm tsc                    # TypeScript check only (src, e2e, Storybook)
 ```
+
+Git hooks run the same checks locally: pre-commit formats staged files with Biome, lints changed ADRs and scans for secrets with gitleaks; pre-push refuses merge commits (`pnpm lint:historique`), then runs `pnpm lint` and `pnpm tsc` in parallel (about 12 s, set by dependency-cruiser).
 
 ### Testing
 

@@ -83,7 +83,7 @@ L'application répond sur http://localhost:3000. `pnpm storybook` lance Storyboo
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm dev`                             | Lance l'application en développement                                                                                                                                          |
 | `pnpm storybook`                       | Lance Storybook                                                                                                                                                               |
-| `pnpm lint`                            | Vérifie le code avec Biome, puis la spécification OpenAPI                                                                                                                     |
+| `pnpm lint`                            | Vérifie le code avec Biome, la spécification OpenAPI, la structure, les imports, les ADR et le code mort (knip), comme le check « Lint » de la CI                             |
 | `pnpm lint:fix`                        | Corrige le format et les erreurs que Biome sait corriger                                                                                                                      |
 | `pnpm lint:adr`                        | Vérifie le format MADR des ADR de `docs/decisions`                                                                                                                            |
 | `pnpm tsc`                             | Vérifie les types                                                                                                                                                             |
@@ -125,7 +125,7 @@ L'application répond sur http://localhost:3000. `pnpm storybook` lance Storyboo
 
 - Les messages suivent les [Commits Conventionnels](https://www.conventionalcommits.org/fr), vérifiés par commitlint au commit (hook `commit-msg`) et en CI (check « Lint commits »).
 - Les commits sont signés avec une clé GPG ; la [documentation GitHub](https://docs.github.com/fr/authentication/managing-commit-signature-verification) explique comment configurer la signature.
-- Au commit, le hook de pré-commit formate les fichiers indexés avec Biome et cherche des secrets avec gitleaks. Ne jamais le contourner (`--no-verify`).
+- Au commit, le hook de pré-commit formate les fichiers indexés avec Biome, vérifie les ADR modifiés et cherche des secrets avec gitleaks. Au push, le hook de pré-push refuse une branche qui contient des commits de fusion, puis lance `pnpm lint` et `pnpm tsc` en parallèle. Ne jamais contourner ces hooks (`--no-verify`).
 
 ### Pull requests
 
