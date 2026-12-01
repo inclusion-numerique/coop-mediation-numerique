@@ -145,7 +145,7 @@
   "devDependencies": {
     "@arckit/cucumber": "^1.0.1",
     "@asamarts/alint": "0.23.0",
-    "@astrojs/starlight": "0.42.11",
+    "@astrojs/starlight": "0.43.1",
     "@biomejs/biome": "^2.6.8",
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
