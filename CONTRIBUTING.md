@@ -118,7 +118,7 @@ L'application répond sur http://localhost:3000. `pnpm storybook` lance Storyboo
 ### Branches
 
 - Partir de `main` à jour, et mettre une branche à jour par rebase, jamais par fusion.
-- Préfixer la branche selon la nature du changement : `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/` ou `test/`. Seules ces branches déclenchent la CI.
+- Préfixer la branche selon la nature du changement : `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/` ou `test/`. Seules ces branches déclenchent la CI, avec les branches `renovate/` que Renovate crée pour ses PR.
 
 ### Commits
 
@@ -176,6 +176,8 @@ Les workflows GitHub Actions sont dans `.github/workflows/` :
 - **security.txt** : chaque lundi, valide le `security.txt` de la production selon la RFC 9116 avec [sectxt](https://github.com/DigitalTrustCenter/sectxt), et échoue s'il expire dans moins de 30 jours. L'échec est notifié par e-mail à l'auteur du dernier changement de son planning.
 
 Le détail du déploiement et de l'approbation des changements d'infrastructure est dans [l'infrastructure](./infrastructure/README.md#deploiement).
+
+Les montées de dépendances (paquets npm, actions GitHub, images Docker, fournisseurs OpenTofu) sont proposées chaque samedi par l'application [Renovate](https://docs.renovatebot.com), configurée dans `renovate.json`, après la même quarantaine de 15 jours que pnpm. Ses PR passent toute la CI et se relisent comme les autres ; son tableau de bord des dépendances, une issue du dépôt, liste les montées en attente et celles qui attendent une approbation, comme une version majeure de Node.js.
 
 <h2 id="securite">🔐 Sécurité</h2>
 
