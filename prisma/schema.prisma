@@ -1891,9 +1891,8 @@ model RdvSyncLog {
   started DateTime
   ended   DateTime?
 
-  error  String?
-  log    String?
-  output Json?
+  error String?
+  log   String?
 
   organisationIds Int[] @default([]) @map("organisation_ids") // if the sync was only scoped to a subset of organisations, this will be the ids of the organisations that were synced
 
