@@ -10,6 +10,14 @@ import {
   semerLesLieuxDeDemonstration,
   structureEmployeuse,
 } from '@/features/lieux-activite/fixtures/lieux-de-demonstration'
+import { reinitialiserLeCompteRdv } from '@/features/rdvsp/abilities/reinitialiser-le-compte-rdv/domain/reinitialiser-le-compte-rdv'
+import { supprimerLeCompteRdv } from '@/features/rdvsp/abilities/reinitialiser-le-compte-rdv/implementations/prisma/supprimer-le-compte-rdv.mutation'
+import { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
+import {
+  compteTenuPar,
+  tientUnCompte,
+} from '@/features/rdvsp/implementations/prisma/compte-tenu-par.query'
+import { restituer } from '@/features/rdvsp/implementations/prisma/rattachement.mutation'
 import {
   mediateursDesPersonas,
   personas,
@@ -17,6 +25,13 @@ import {
 import { seedPersonnesMain } from '@/features/utilisateurs/fixtures/personnes-main-conseiller-numerique'
 import { reinitialiserUnUtilisateur } from '@/features/utilisateurs/fixtures/reinitialiser-un-utilisateur'
 import { enSerie } from '@/libraries/fixtures'
+
+const reinitialiserLeCompteRdvDuPersona = reinitialiserLeCompteRdv({
+  compteTenuPar,
+  tientUnCompte,
+  restituer,
+  supprimer: supprimerLeCompteRdv,
+})
 
 const demonstration = {
   employeuse: { structureCoopId: structureEmployeuse.id },
@@ -32,6 +47,10 @@ const demonstration = {
     lieux: { mediateque },
   }),
   semerLesCoordinations: semerLesCoordinationsDeDemonstration,
+  reinitialiserLeCompteRdv: (utilisateurId: string) =>
+    reinitialiserLeCompteRdvDuPersona({
+      utilisateurId: UtilisateurCoopId(utilisateurId),
+    }),
 }
 
 export const preparerLesPersonas = async ({
