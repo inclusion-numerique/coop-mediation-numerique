@@ -8,10 +8,7 @@ import type {
   Rattachement,
 } from '@/features/rdvsp/domain/compte/compte-relie'
 import type { JetonsOAuth } from '@/features/rdvsp/domain/compte/jetons-oauth'
-import {
-  rattachementVers,
-  suitSonUsurpateur,
-} from '@/features/rdvsp/domain/compte/rattachement'
+import { rattachementVers } from '@/features/rdvsp/domain/compte/rattachement'
 import type { RdvAgentId } from '@/features/rdvsp/domain/identifiants/rdv-agent-id'
 import type { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
 import type { EmailExterne } from '@/features/rdvsp/domain/identite'
@@ -80,33 +77,35 @@ const liaisonDeLaConnexion = ({
   usurpation,
   emailAgent,
   demonstration,
+  enProduction,
 }: {
   usurpation: Usurpation
   emailAgent: EmailExterne
   demonstration: EmailExterne | null
+  enProduction: boolean
 }): LiaisonDuCompte =>
-  usurpation._tag === 'enCours' && emailAgent === demonstration
+  usurpation._tag === 'enCours' && !enProduction && emailAgent === demonstration
     ? { _tag: 'parUsurpateur', usurpateurId: usurpation.usurpateurId }
     : { _tag: 'directe' }
 
-const suitLUsurpation = (
+const recuperableParLUsurpateur = (
   compte: CompteRelie,
-  usurpation: Usurpation,
+  liaison: LiaisonDuCompte,
 ): boolean =>
-  usurpation._tag === 'enCours' &&
-  usurpation.compteDeTest &&
-  suitSonUsurpateur(compte, usurpation.usurpateurId)
+  liaison._tag === 'parUsurpateur' &&
+  (compte.titulaire.compteDeTest ||
+    compte.titulaire.id === liaison.usurpateurId)
 
 const rattachementDeLAgent = async ({
   compte,
   utilisateurId,
-  usurpation,
+  liaison,
   compteTenuPar,
   tientUnCompte,
 }: {
   compte: CompteRelie | null
   utilisateurId: UtilisateurCoopId
-  usurpation: Usurpation
+  liaison: LiaisonDuCompte
   compteTenuPar: ConnecterCompteRdvPorts['compteTenuPar']
   tientUnCompte: ConnecterCompteRdvPorts['tientUnCompte']
 }): Promise<Result<Rattachement | null, AgentDejaLie>> => {
@@ -116,7 +115,7 @@ const rattachementDeLAgent = async ({
 
   const dejaLie = failure(AgentDejaLie(compte.agentId, compte.titulaire.id))
 
-  if (!suitLUsurpation(compte, usurpation)) return dejaLie
+  if (!recuperableParLUsurpateur(compte, liaison)) return dejaLie
 
   const rattachement = await rattachementVers({
     compteTenuPar,
@@ -144,12 +143,14 @@ export const connecterCompteRdv =
     code,
     maintenant,
     usurpation,
+    enProduction,
   }: {
     readonly utilisateurId: UtilisateurCoopId
     readonly emailUtilisateur: EmailExterne
     readonly code: CodeAutorisation
     readonly maintenant: Date
     readonly usurpation: Usurpation
+    readonly enProduction: boolean
   }): Promise<Result<CompteConnecte, EchecDeConnecterCompteRdv>> => {
     const jetons = await echangerCode(code)
 
@@ -175,10 +176,17 @@ export const connecterCompteRdv =
       return failure(EmailAgentDifferent(emailUtilisateur, agent.data.email))
     }
 
+    const liaison = liaisonDeLaConnexion({
+      usurpation,
+      emailAgent: agent.data.email,
+      demonstration,
+      enProduction,
+    })
+
     const rattachement = await rattachementDeLAgent({
       compte: await compteDeLAgent(agent.data.id),
       utilisateurId,
-      usurpation,
+      liaison,
       compteTenuPar,
       tientUnCompte,
     })
@@ -201,11 +209,7 @@ export const connecterCompteRdv =
         maintenant,
       }),
       agentIdPrecedent: existant?.agentId ?? null,
-      liaison: liaisonDeLaConnexion({
-        usurpation,
-        emailAgent: agent.data.email,
-        demonstration,
-      }),
+      liaison,
       rattachement: rattachement.data,
     }
 

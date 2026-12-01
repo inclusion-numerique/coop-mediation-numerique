@@ -30,7 +30,6 @@ import {
   ID_TEST,
   seedAdministrateur,
   seedCompteRdv,
-  seedCompteRdvAutreMediateur,
   seedCompteRdvTenuPar,
   seedUtilisateur,
   suivreCompteRdv,
@@ -114,8 +113,8 @@ Given(
   },
 )
 
-Given('cet agent est déjà relié à un autre compte La Coop', async () => {
-  await seedCompteRdvAutreMediateur({ id: AGENT_ID })
+Given('cet agent est déjà relié à un compte réel de La Coop', async () => {
+  await relierLAgentA({ compteDeTest: false, lieParUsurpateurId: null })
 })
 
 const usurpateurDe = (monde: Monde): UtilisateurCoopId => {
@@ -128,7 +127,7 @@ const relierLAgentA = async ({
   lieParUsurpateurId,
 }: {
   compteDeTest: boolean
-  lieParUsurpateurId: string
+  lieParUsurpateurId: string | null
 }) => {
   await seedCompteRdvTenuPar({
     id: AGENT_ID,
@@ -154,6 +153,13 @@ Given(
       compteDeTest: false,
       lieParUsurpateurId: usurpateurDe(this),
     })
+  },
+)
+
+Given(
+  'cet agent est relié sans usurpateur connu à un autre compte de test',
+  async () => {
+    await relierLAgentA({ compteDeTest: true, lieParUsurpateurId: null })
   },
 )
 
@@ -259,23 +265,35 @@ Given(
   },
 )
 
-When('je connecte mon compte RDV Service Public', async function (this: Monde) {
+const connecterSur = async (monde: Monde, enProduction: boolean) => {
   suivreCompteRdv(AGENT_ID)
-  this.resultat = await connecterPour(this)({
+  monde.resultat = await connecterPour(monde)({
     utilisateurId: testUtilisateurId,
     emailUtilisateur: await emailUtilisateurDeTest(),
     code: CodeAutorisation('code-oauth'),
     maintenant: MAINTENANT,
     usurpation:
-      this.usurpateurId === undefined
+      monde.usurpateurId === undefined
         ? { _tag: 'aucune' }
         : {
             _tag: 'enCours',
-            usurpateurId: this.usurpateurId,
-            compteDeTest: !this.compteReel,
+            usurpateurId: monde.usurpateurId,
+            compteDeTest: !monde.compteReel,
           },
+    enProduction,
   })
+}
+
+When('je connecte mon compte RDV Service Public', async function (this: Monde) {
+  await connecterSur(this, false)
 })
+
+When(
+  'je connecte mon compte RDV Service Public en production',
+  async function (this: Monde) {
+    await connecterSur(this, true)
+  },
+)
 
 Then('le compte est lié', function (this: Monde) {
   assert.ok(this.resultat?.success, 'La connexion a échoué')

@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { environnementServeur } from '@/configuration/environnement/serveur'
+import { estMain } from '@/configuration/projet'
 import { signaler } from '@/configuration/telemetry/serveur'
 import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
 import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
@@ -218,6 +219,7 @@ export const GET = async (request: NextRequest) => {
             usurpateurId: UtilisateurCoopId(user.usurper.id),
             compteDeTest: user.isFixture,
           },
+    enProduction: estMain(),
   })
 
   if (!connexion.success) {

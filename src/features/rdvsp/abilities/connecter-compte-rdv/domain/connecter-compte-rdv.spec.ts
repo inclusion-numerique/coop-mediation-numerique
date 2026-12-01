@@ -103,6 +103,7 @@ const demande = {
   code: CodeAutorisation('code-a-usage-unique'),
   maintenant,
   usurpation: sansUsurpation,
+  enProduction: false,
 }
 
 const administrateurId = UtilisateurCoopId(
@@ -351,17 +352,6 @@ describe('connecter un compte RDV', () => {
 
     it.each<{ cas: string; compte: CompteRelie; usurpation: Usurpation }>([
       {
-        cas: 'relié par un autre administrateur',
-        compte: {
-          ...agentReliePlusTot,
-          liaison: {
-            _tag: 'parUsurpateur',
-            usurpateurId: autreAdministrateurId,
-          },
-        },
-        usurpation: usurpationDeTest,
-      },
-      {
         cas: 'relié par le même administrateur à un compte réel',
         compte: {
           ...agentReliePlusTot,
@@ -442,15 +432,73 @@ describe('connecter un compte RDV', () => {
       )
     })
 
-    it('refuse un agent déjà relié sans usurpation à un autre compte La Coop', async () => {
+    it.each<{ cas: string; compte: CompteRelie }>([
+      {
+        cas: 'relié sans usurpateur connu',
+        compte: { ...agentReliePlusTot, liaison: { _tag: 'directe' } },
+      },
+      {
+        cas: 'relié par un autre administrateur',
+        compte: {
+          ...agentReliePlusTot,
+          liaison: {
+            _tag: 'parUsurpateur',
+            usurpateurId: autreAdministrateurId,
+          },
+        },
+      },
+    ])(
+      'rattache au compte de test usurpé l’agent de l’administrateur $cas à un autre compte de test',
+      async ({ compte }) => {
+        expect(
+          await connecterCompteRdv({
+            ...ports,
+            compteDeLAgent: async () => compte,
+          })(usurpationDuCompteDeTest),
+        ).toEqual(
+          success({
+            ...premiereConnexion,
+            liaison: lieParLAdministrateur,
+            rattachement: {
+              agentId,
+              ancienTitulaireId: autreCompteDeTestId,
+              nouveauTitulaireId: utilisateurId,
+              restitution: null,
+            },
+          }),
+        )
+      },
+    )
+
+    it('rattache au compte de test usurpé l’agent dont l’administrateur tient lui-même le compte', async () => {
       expect(
         await connecterCompteRdv({
           ...ports,
           compteDeLAgent: async () => ({
             ...agentReliePlusTot,
-            liaison: { _tag: 'directe' },
+            titulaire: { id: administrateurId, compteDeTest: false },
           }),
         })(usurpationDuCompteDeTest),
+      ).toEqual(
+        success({
+          ...premiereConnexion,
+          liaison: lieParLAdministrateur,
+          rattachement: {
+            agentId,
+            ancienTitulaireId: administrateurId,
+            nouveauTitulaireId: utilisateurId,
+            restitution: null,
+          },
+        }),
+      )
+    })
+
+    it('refuse en production l’agent de l’administrateur relié à un autre compte de test', async () => {
+      expect(
+        await connecterCompteRdv({
+          ...ports,
+          compteDeLAgent: async () => agentReliePlusTot,
+        })({ ...usurpationDuCompteDeTest, enProduction: true }),
       ).toEqual(
         failure({
           _tag: 'AgentDejaLie',
@@ -458,6 +506,15 @@ describe('connecter un compte RDV', () => {
           utilisateurId: autreCompteDeTestId,
         }),
       )
+    })
+
+    it('ne retient aucun administrateur en production', async () => {
+      expect(
+        await connecterCompteRdv(ports)({
+          ...usurpationDuCompteDeTest,
+          enProduction: true,
+        }),
+      ).toEqual(success(premiereConnexion))
     })
   })
 })
