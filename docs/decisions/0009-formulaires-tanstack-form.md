@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-11-17
+date: 2026-12-01
 decision-makers:
   - Marc Gavanier
 ---
@@ -68,17 +68,15 @@ exception tolérée à l'interdiction des forçages de type.
   enveloppe dans le paquet d'interface.
 - Good, because un écart entre le type de la valeur du formulaire et l'entrée
   du validateur se voit à la compilation.
+- Good, because tous les formulaires sont sur TanStack Form : un seul moteur
+  de formulaire, et react-hook-form ne fait plus partie des dépendances.
+- Good, because un champ numérique vidé émet une valeur absente, que le schéma
+  de validation traite comme facultative, sans écouteur de conversion dans le
+  formulaire.
 
-- Bad, because deux moteurs de formulaire coexistent tant que la migration n'est
-  pas finie, et react-hook-form reste une dépendance. Cible à atteindre,
-  ticket à ouvrir : tous les formulaires sur TanStack Form et react-hook-form
-  retiré des dépendances.
-- Bad, because le texte riche charge encore l'ancien moteur : sa barre d'outils
-  embarque une modale de lien écrite avec react-hook-form.
-- Bad, because les adaptateurs n'ont pas tous la surface des anciens champs. Par
-  exemple, un champ numérique vidé émet une chaîne vide, qu'un écouteur du
-  formulaire doit ramener à null pour que la validation la traite comme une
-  valeur absente.
+- Neutral, because la modale de lien du texte riche, qui n'a qu'un champ,
+  reste un formulaire natif sans bibliothèque de formulaires : la bibliothèque
+  maison charge elle-même le texte riche.
 
 ## Pros and Cons of the Options
 
@@ -119,3 +117,4 @@ Les règles normatives sur les formulaires sont dans les
 
 - 2026-11-17, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
+- 2026-12-01, Marc Gavanier : révision à la fin de la migration.
