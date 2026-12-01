@@ -51,7 +51,6 @@
     "lieux-activite/domain",
     "lieux-activite/ui/forms"
   ],
-  "@hookform/resolvers": ["authentification/abilities/se-connecter/ui/forms"],
   "@scalar/api-reference-react": ["clients-api/ui/pages"],
   "axios": [
     "authentification/abilities/se-deconnecter/implementations/proconnect",
@@ -313,10 +312,6 @@
     "equipe/abilities/supprimer-un-ancien-membre/ui/slots",
     "equipe/ui/components",
     "mon-reseau/abilities/consulter-un-acteur/ui/components"
-  ],
-  "react-hook-form": [
-    "authentification/abilities/se-connecter/ui/forms",
-    "beneficiaire/ui/forms"
   ],
   "recharts": [
     "activites/abilities/compter-les-accompagnements-par-periode/ui/components",
