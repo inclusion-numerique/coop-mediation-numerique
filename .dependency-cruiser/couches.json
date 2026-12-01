@@ -253,7 +253,6 @@
     "utilisateurs/ui/presenters"
   ],
   "libraries/telephone": [
-    "beneficiaire/abilities/aligner-les-fiches-liees/domain",
     "beneficiaire/abilities/champs-a-envoyer-a-l-usager-externe/domain",
     "beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/domain",
     "beneficiaire/abilities/detecter-doublons/domain",

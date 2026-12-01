@@ -208,7 +208,6 @@ personnelles d'un effacement RGPD, et revoir les liens et les cascades.
 - [Prendre un rendez-vous](../../src/features/rdvsp/abilities/prendre-rendez-vous/prendre-rendez-vous.ability.md)
 - [Mettre à jour les fiches liées](../../src/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/mettre-a-jour-les-fiches-liees.ability.md)
 - [Champs à envoyer à l'usager](../../src/features/beneficiaire/abilities/champs-a-envoyer-a-l-usager-externe/champs-a-envoyer-a-l-usager-externe.ability.md)
-- [Aligner les fiches liées](../../src/features/beneficiaire/abilities/aligner-les-fiches-liees/aligner-les-fiches-liees.ability.md)
 
 ### Références
 
