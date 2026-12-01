@@ -214,7 +214,7 @@ ADRs in `docs/decisions/` are written in French, in the [MADR](https://adr.githu
 
 ## Branch Conventions
 
-Prefix branches with: `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/` or `test/`; only these branches trigger the CI, with the `renovate/` branches Renovate creates for its pull requests.
+Prefix branches with: `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/` or `test/`; only these branches trigger the CI, with the `renovate/` branches Renovate creates for its pull requests. GitHub refuses to create any other branch than `main`; working branches require signed commits and a linear history. Renovate's pull requests are reviewed and squash-merged like any other, never merged automatically.
 Branch names can be of any length: a preview's namespace (see `src/cli/branch-namespace.ts`) is the first 7 characters of the branch slug followed by 6 letters derived from the whole branch name, 14 characters at most, the room left for the preview subdomain.
 
 ## Important Notes

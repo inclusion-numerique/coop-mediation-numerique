@@ -118,7 +118,8 @@ L'application répond sur http://localhost:3000. `pnpm storybook` lance Storyboo
 ### Branches
 
 - Partir de `main` à jour, et mettre une branche à jour par rebase, jamais par fusion.
-- Préfixer la branche selon la nature du changement : `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/` ou `test/`. Seules ces branches déclenchent la CI, avec les branches `renovate/` que Renovate crée pour ses PR.
+- Préfixer la branche selon la nature du changement : `build/`, `chore/`, `ci/`, `docs/`, `feat/`, `fix/`, `perf/`, `refactor/`, `revert/`, `style/` ou `test/`. Seules ces branches déclenchent la CI, avec les branches `renovate/` que Renovate crée pour ses PR. GitHub refuse la création de toute autre branche que `main`.
+- Les branches de travail exigent des commits signés et un historique linéaire ; le push forcé reste admis pour les rebaser.
 
 ### Commits
 
@@ -130,6 +131,7 @@ L'application répond sur http://localhost:3000. `pnpm storybook` lance Storyboo
 
 - Une PR vise `main` et se fusionne par « Squash and merge » : son titre devient le message du commit, il suit donc lui aussi les Commits Conventionnels (check « Lint PR title »).
 - Les checks Lint, Lint commits, Lint PR title, Test web, Integration tests, Cucumber, Components, E2E 0, 1 et 2 et Dependency review doivent passer pour fusionner.
+- Les PR de Renovate se relisent et se fusionnent de la même façon, une fois la CI au vert ; aucune n'est fusionnée automatiquement.
 - La fusion dans `main` déploie l'environnement `dev`, puis la production si `dev` a réussi.
 
 ### Code
