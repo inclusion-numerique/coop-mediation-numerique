@@ -17,12 +17,7 @@ import {
 import { estUnUsagerSupprime } from '@/features/beneficiaire/domain/nom-altere'
 import { avecLaCommuneDeLaResidence } from '@/features/beneficiaire/domain/residence-complete'
 import { effectiveTrancheAge } from '@/features/beneficiaire/domain/tranche-age'
-import {
-  type EchecTechnique,
-  type Result,
-  reunir,
-  success,
-} from '@/libraries/result'
+import { type EchecTechnique, type Result, success } from '@/libraries/result'
 import type {
   FicheAAligner,
   ReleveDAlignement,
@@ -254,10 +249,14 @@ export const alignerLesFichesLiees =
         }
       })
 
-      const ecritures = reunir(
-        await Promise.all(
-          alignements.map(({ fiche, alignement }) => ecrire(fiche, alignement)),
-        ),
+      const ecritures = await alignements.reduce<
+        Promise<Result<void, EchecTechnique>>
+      >(
+        async (precedentes, { fiche, alignement }) => {
+          const acquises = await precedentes
+          return acquises.success ? ecrire(fiche, alignement) : acquises
+        },
+        Promise.resolve(success(undefined)),
       )
       if (!ecritures.success) return ecritures
 
