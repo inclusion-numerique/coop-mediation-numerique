@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-11-17
+date: 2026-12-01
 decision-makers:
   - Marc Gavanier
 ---
@@ -180,8 +180,6 @@ lockfile.
 
 - [Configuration de pnpm](../../pnpm-workspace.yaml) : délai de quarantaine,
   liste d'exclusions, liste des scripts d'installation et surcharges.
-- [Configuration de Dependabot](../../.github/dependabot.yml) : écosystèmes
-  suivis, fréquence et délai d'attente.
 - [Hook de pré-commit](../../.husky/pre-commit) : lancement de gitleaks.
 - [Guide de contribution](../../CONTRIBUTING.md) : prérequis du poste, dont
   gitleaks, sans lequel le hook de pré-commit refuse le commit, et rôle de ce
@@ -198,3 +196,5 @@ lockfile.
 
 - 2026-11-17, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
+- 2026-12-01, Marc Gavanier : révision, retrait du lien vers la
+  configuration de Dependabot, supprimée au passage à Renovate.
