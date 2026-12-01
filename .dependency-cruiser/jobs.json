@@ -6,7 +6,6 @@
   "libraries/chronometre": ["job-executors.ts"],
   "libraries/emails": ["verifier-le-bundle.ts"],
   "libraries/result": [
-    "aligner-les-fiches-rdvsp",
     "anonymiser-les-comptes-inactifs",
     "inactive-users-reminders",
     "synchroniser-les-roles-brevo"

@@ -1,7 +1,5 @@
 import { z } from 'zod'
-import { AlignerLesFichesRdvspJobValidation } from './aligner-les-fiches-rdvsp/aligner-les-fiches-rdvsp.job'
 import { AnonymiserLesComptesInactifsJobValidation } from './anonymiser-les-comptes-inactifs/anonymiser-les-comptes-inactifs.job'
-import { FusionnerLesFichesRdvspEnDoubleJobValidation } from './fusionner-les-fiches-rdvsp-en-double/fusionner-les-fiches-rdvsp-en-double.job'
 import { InactiveUsersRemindersJobValidation } from './inactive-users-reminders/inactive-users-reminders.job'
 import { RemoveOrphanBrevoContactsJobValidation } from './remove-orphan-brevo-contacts/remove-orphan-brevo-contacts.job'
 import { RetirerLesRolesVacantsJobValidation } from './retirer-les-roles-vacants/retirer-les-roles-vacants.job'
@@ -29,8 +27,6 @@ import { SynchroniserLesRolesBrevoJobValidation } from './synchroniser-les-roles
  */
 
 export const JobValidation = z.discriminatedUnion('name', [
-  AlignerLesFichesRdvspJobValidation,
-  FusionnerLesFichesRdvspEnDoubleJobValidation,
   AnonymiserLesComptesInactifsJobValidation,
   InactiveUsersRemindersJobValidation,
   RemoveOrphanBrevoContactsJobValidation,

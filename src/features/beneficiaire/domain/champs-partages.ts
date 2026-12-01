@@ -24,8 +24,6 @@ export type ChampsPartages = {
   readonly residence: Residence | null
 }
 
-export type ChampPartage = keyof ChampsPartages
-
 export type FicheLiee = {
   readonly id: BeneficiaireId
   readonly mediateurId: MediateurId

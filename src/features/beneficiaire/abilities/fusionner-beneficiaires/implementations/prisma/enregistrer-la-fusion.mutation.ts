@@ -12,6 +12,16 @@ export const enregistrerLaFusion: EnregistrerLaFusion = async ({
 }) => {
   await prismaClient.$transaction(async (tx) => {
     await tx.beneficiaire.update({
+      where: { id: sourceId, mediateurId, suppression: null },
+      data: {
+        suppression: now,
+        modification: now,
+        rdvUserId: null,
+        fusionVersId: destinationId,
+      },
+    })
+
+    await tx.beneficiaire.update({
       where: { id: destinationId, mediateurId, suppression: null },
       data: {
         ...donneesDeLaDestinationEnBase(donneesDeLaDestination),
@@ -40,16 +50,6 @@ export const enregistrerLaFusion: EnregistrerLaFusion = async ({
       AND mediateur_id = ${mediateurId}::uuid
       AND anonyme = false
     `
-
-    await tx.beneficiaire.update({
-      where: { id: sourceId, mediateurId, suppression: null },
-      data: {
-        suppression: now,
-        modification: now,
-        rdvUserId: null,
-        fusionVersId: destinationId,
-      },
-    })
 
     await tx.$executeRaw`
       UPDATE accompagnements

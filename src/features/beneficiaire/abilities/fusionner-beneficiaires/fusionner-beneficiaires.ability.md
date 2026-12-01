@@ -11,6 +11,14 @@
 * Et la destination porte l'email "source@example.com"
 * Et la source est marquée fusionnée vers la destination
 
+### Scénario: La destination reprend le lien de la source avec RDV Service Public
+
+* Étant donné un bénéficiaire destination sans email
+* Et un bénéficiaire source lié à l'usager RDV 990404
+* Quand je fusionne la source dans la destination
+* Alors la fusion réussit
+* Et la destination est liée à l'usager RDV 990404
+
 ## Règle: La fusion exige que la source et la destination existent
 
 ### Scénario: Source introuvable
