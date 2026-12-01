@@ -9,7 +9,6 @@ export type UsagerPourAlignement = {
   readonly rdvUserId: RdvUserId
   readonly champs: ChampsPartages
   readonly estUnProche: boolean
-  readonly luLe: Date
 }
 
 export type FicheAAligner = FicheLiee & { readonly rdvUserId: RdvUserId }

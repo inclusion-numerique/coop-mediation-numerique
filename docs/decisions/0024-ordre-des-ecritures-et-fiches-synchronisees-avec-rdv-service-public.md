@@ -52,6 +52,7 @@ notification n'avait été perdue.
 - Dater chaque état et fusionner les fiches à trois voies
 - Faire foi à celui qui prend le rendez-vous
 - Dater chaque champ de la fiche
+- Aligner les écarts accumulés en donnant raison au plus récent
 - Verrouiller le compte pendant une passe
 - Supprimer logiquement plutôt que physiquement
 
@@ -116,9 +117,22 @@ seul et en dernier, parce que RDV refuse de modifier celui d'un usager déjà
 connecté. Aucun refus ne bloque la demande de rendez-vous ; le médiateur en
 est prévenu.
 
-Les écarts accumulés avant cette décision sont alignés une fois, fiche par
-fiche, en donnant raison au plus récent ; l'alignement se simule avant d'être
-appliqué.
+### Un nom altéré ne remplace jamais un nom fiable
+
+Un nom ou un prénom qui porte une civilité, un chiffre, une étoile, une
+parenthèse, un point d'interrogation, une seule lettre ou un bouche-trou est
+altéré. Il ne remplace jamais un nom fiable, de quelque côté qu'il vienne, et
+cède devant lui sans que les dates comptent. Une fiche d'usager supprimé ne
+change jamais et n'envoie rien à RDV.
+
+### Les écarts accumulés ne sont corrigés que s'ils sont manifestes
+
+RDV ne date pas les modifications de ses usagers : rien ne dit lequel des deux
+côtés d'un écart accumulé avant cette décision est le bon. L'alignement, simulé
+avant d'être appliqué, ne corrige donc dans les fiches que les valeurs vides ou
+altérées face à une valeur fiable de RDV. Les autres écarts partent vers RDV à
+la prochaine demande de rendez-vous, quand le médiateur a la fiche sous les
+yeux.
 
 ### Consequences
 
@@ -136,6 +150,8 @@ appliqué.
   atteindre, ticket à ouvrir.
 - Bad, because un usager connecté par FranceConnect garde chez RDV son prénom
   et sa date de naissance certifiés, que La Coop ne peut pas corriger.
+- Bad, because un écart accumulé entre deux valeurs fiables donne raison à
+  La Coop, même quand la correction avait été faite chez RDV.
 - Neutral, because les compteurs du journal de synchronisation retrouvent le
   total par modèle, et y ajoutent les lignes laissées de côté.
 
@@ -159,6 +175,13 @@ demande prise depuis la Coop écrase une correction plus récente faite chez RDV
 Lèverait la limite de la date unique de la fiche, au prix d'une date par champ
 à tenir dans le schéma et dans chaque écriture de la fiche. La fusion à trois
 voies obtient le même résultat dès qu'un seul côté a changé un champ.
+
+### Aligner les écarts accumulés en donnant raison au plus récent
+
+RDV ne date pas les modifications de ses usagers ; la seule date disponible
+est celle de la dernière relecture par La Coop, qu'une passe renouvelle même
+sans changement. Elle aurait donné raison à RDV contre presque toute fiche
+ancienne, y compris contre un nom fiable face à un nom altéré.
 
 ### Verrouiller le compte pendant une passe
 

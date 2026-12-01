@@ -1,17 +1,22 @@
 import type { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type {
   ChampPartage,
+  ChampsPartages,
   DonneesDeLaFiche,
 } from '@/features/beneficiaire/domain/champs-partages'
 import {
   type Comparaison,
-  donneesRetenues,
   egaux,
+  type Fiabilite,
   identiques,
   memeNom,
   memeResidence,
+  nomFiable,
+  toujoursFiable,
 } from '@/features/beneficiaire/domain/fusion-a-trois-voies'
+import { estUnUsagerSupprime } from '@/features/beneficiaire/domain/nom-altere'
 import { avecLaCommuneDeLaResidence } from '@/features/beneficiaire/domain/residence-complete'
+import { effectiveTrancheAge } from '@/features/beneficiaire/domain/tranche-age'
 import {
   type EchecTechnique,
   type Result,
@@ -24,27 +29,6 @@ import type {
   UsagerPourAlignement,
 } from './alignement'
 import type { AlignerLesFichesLieesPorts } from './ports'
-
-const champsPartages: readonly ChampPartage[] = [
-  'prenom',
-  'nom',
-  'telephone',
-  'email',
-  'anneeNaissance',
-  'residence',
-]
-
-const comparaisonDuChamp = (champ: ChampPartage): Comparaison<unknown> =>
-  champ === 'prenom' || champ === 'nom'
-    ? (premier, second) =>
-        typeof premier === 'string' &&
-        typeof second === 'string' &&
-        memeNom(premier, second)
-    : identiques
-
-const champsEnvoyesARdv = champsPartages.filter(
-  (champ) => champ !== 'anneeNaissance',
-)
 
 const aucunChamp: Readonly<Record<ChampPartage, number>> = {
   prenom: 0,
@@ -70,46 +54,119 @@ type Alignement = {
 
 const sansEcart: Alignement = { donnees: {}, versLaCoop: [], versRdv: [] }
 
-const champsDesDonnees = (donnees: DonneesDeLaFiche): readonly ChampPartage[] =>
-  champsPartages.filter((champ) => donnees[champ] !== undefined)
+type Ecart<T> = {
+  readonly coop: T | null
+  readonly rdv: T | null
+  readonly memes: Comparaison<T>
+  readonly fiable: Fiabilite<T>
+}
 
-const ecartsVersRdv = (
-  fiche: FicheAAligner,
-  usager: UsagerPourAlignement,
-): readonly ChampPartage[] =>
-  champsEnvoyesARdv.filter((champ) => {
-    if (usager.estUnProche && (champ === 'telephone' || champ === 'email'))
-      return false
-    const coop = fiche.champs[champ]
-    return champ === 'residence'
-      ? fiche.champs.residence !== null &&
-          !egaux(fiche.champs.residence, usager.champs.residence, memeResidence)
-      : coop !== null &&
-          !egaux<unknown>(coop, usager.champs[champ], comparaisonDuChamp(champ))
-  })
+const rattrapable = <T>({ coop, rdv, fiable }: Ecart<T>): T | null =>
+  rdv !== null && fiable(rdv) && (coop === null || !fiable(coop)) ? rdv : null
+
+const partiraVersRdv = <T>({ coop, rdv, memes, fiable }: Ecart<T>): boolean =>
+  coop !== null && fiable(coop) && !egaux(coop, rdv, memes)
+
+const ecarts = (
+  fiche: ChampsPartages,
+  usager: ChampsPartages,
+  estUnProche: boolean,
+) => ({
+  prenom: {
+    coop: fiche.prenom,
+    rdv: usager.prenom,
+    memes: memeNom,
+    fiable: nomFiable,
+  },
+  nom: { coop: fiche.nom, rdv: usager.nom, memes: memeNom, fiable: nomFiable },
+  telephone: {
+    coop: fiche.telephone,
+    rdv: estUnProche ? null : usager.telephone,
+    memes: identiques,
+    fiable: toujoursFiable,
+  },
+  email: {
+    coop: fiche.email,
+    rdv: estUnProche ? null : usager.email,
+    memes: identiques,
+    fiable: toujoursFiable,
+  },
+  anneeNaissance: {
+    coop: fiche.anneeNaissance,
+    rdv: usager.anneeNaissance,
+    memes: identiques,
+    fiable: toujoursFiable,
+  },
+  residence: {
+    coop: fiche.residence,
+    rdv: usager.residence,
+    memes: memeResidence,
+    fiable: toujoursFiable,
+  },
+})
+
+const champsVersRdv = (
+  ecartsDeLaFiche: ReturnType<typeof ecarts>,
+  estUnProche: boolean,
+): readonly ChampPartage[] => [
+  ...(partiraVersRdv(ecartsDeLaFiche.prenom) ? ['prenom' as const] : []),
+  ...(partiraVersRdv(ecartsDeLaFiche.nom) ? ['nom' as const] : []),
+  ...(!estUnProche && partiraVersRdv(ecartsDeLaFiche.telephone)
+    ? ['telephone' as const]
+    : []),
+  ...(!estUnProche && partiraVersRdv(ecartsDeLaFiche.email)
+    ? ['email' as const]
+    : []),
+  ...(partiraVersRdv(ecartsDeLaFiche.residence) ? ['residence' as const] : []),
+]
 
 const alignerUneFiche = (
   fiche: FicheAAligner,
   usager: UsagerPourAlignement,
   maintenant: Date,
 ): Alignement => {
-  if (fiche.modifieeLe.getTime() > usager.luLe.getTime()) {
-    return { ...sansEcart, versRdv: ecartsVersRdv(fiche, usager) }
+  if (estUnUsagerSupprime(fiche.champs)) {
+    return sansEcart
   }
 
-  const donnees = donneesRetenues({
-    usager: {
-      rdvUserId: usager.rdvUserId,
-      estUnProche: usager.estUnProche,
-      reference: fiche.champs,
-      recu: usager.champs,
-      modifieLe: null,
-    },
-    fiche,
-    maintenant,
-  })
+  const ecartsDeLaFiche = ecarts(
+    fiche.champs,
+    usager.champs,
+    usager.estUnProche,
+  )
+  const prenom = rattrapable(ecartsDeLaFiche.prenom)
+  const nom = rattrapable(ecartsDeLaFiche.nom)
+  const telephone = rattrapable(ecartsDeLaFiche.telephone)
+  const email = rattrapable(ecartsDeLaFiche.email)
+  const anneeNaissance = rattrapable(ecartsDeLaFiche.anneeNaissance)
+  const residence = rattrapable(ecartsDeLaFiche.residence)
 
-  return { donnees, versLaCoop: champsDesDonnees(donnees), versRdv: [] }
+  const donnees: DonneesDeLaFiche = {
+    ...(prenom === null ? {} : { prenom }),
+    ...(nom === null ? {} : { nom }),
+    ...(telephone === null ? {} : { telephone }),
+    ...(email === null ? {} : { email }),
+    ...(anneeNaissance === null
+      ? {}
+      : {
+          anneeNaissance,
+          trancheAge: effectiveTrancheAge(anneeNaissance, null, maintenant),
+        }),
+    ...(residence === null ? {} : { residence }),
+  }
+
+  return {
+    donnees,
+    versLaCoop: [
+      ...(prenom === null ? [] : ['prenom' as const]),
+      ...(nom === null ? [] : ['nom' as const]),
+      ...(telephone === null ? [] : ['telephone' as const]),
+      ...(email === null ? [] : ['email' as const]),
+      ...(anneeNaissance === null ? [] : ['anneeNaissance' as const]),
+      ...(residence === null ? [] : ['residence' as const]),
+    ],
+    versRdv: champsVersRdv(ecartsDeLaFiche, usager.estUnProche),
+  }
 }
 
 const compter = (

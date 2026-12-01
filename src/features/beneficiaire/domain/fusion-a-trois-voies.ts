@@ -6,9 +6,18 @@ import type {
   Residence,
   UsagerModifie,
 } from './champs-partages'
+import type { Nom } from './nom'
+import { estUnNomAltere, estUnUsagerSupprime } from './nom-altere'
+import type { Prenom } from './prenom'
 import { effectiveTrancheAge } from './tranche-age'
 
 export type Comparaison<T> = (premier: T, second: T) => boolean
+
+export type Fiabilite<T> = (valeur: T) => boolean
+
+export const toujoursFiable = (): boolean => true
+
+export const nomFiable = (nom: Nom | Prenom): boolean => !estUnNomAltere(nom)
 
 export const memeNom = (premier: string, second: string): boolean =>
   egauxSansAccent(premier, second)
@@ -31,22 +40,28 @@ export const valeurRetenue = <T>({
   coop,
   rdvPlusRecent,
   memes,
+  fiable,
 }: {
   readonly reference: T | null
   readonly recu: T | null
   readonly coop: T | null
   readonly rdvPlusRecent: boolean
   readonly memes: Comparaison<T>
+  readonly fiable: Fiabilite<T>
 }): T | null => {
   if (
     recu === null ||
+    !fiable(recu) ||
     egaux(recu, reference, memes) ||
     egaux(recu, coop, memes)
   ) {
     return null
   }
 
-  return coop === null || egaux(coop, reference, memes) || rdvPlusRecent
+  return coop === null ||
+    !fiable(coop) ||
+    egaux(coop, reference, memes) ||
+    rdvPlusRecent
     ? recu
     : null
 }
@@ -66,6 +81,7 @@ const retenir =
   <T>(
     lire: (champs: ChampsPartages) => T | null,
     memes: Comparaison<T>,
+    fiable: Fiabilite<T>,
   ): T | null =>
     valeurRetenue<T>({
       reference: lire(usager.reference),
@@ -73,6 +89,7 @@ const retenir =
       coop: lire(fiche.champs),
       rdvPlusRecent: rdvPlusRecentQue(usager, fiche),
       memes,
+      fiable,
     })
 
 export const donneesRetenues = ({
@@ -84,21 +101,30 @@ export const donneesRetenues = ({
   readonly fiche: FicheLiee
   readonly maintenant: Date
 }): DonneesDeLaFiche => {
+  if (estUnUsagerSupprime(fiche.champs)) {
+    return {}
+  }
+
   const retenu = retenir(usager, fiche)
-  const prenom = retenu(({ prenom }) => prenom, memeNom)
-  const nom = retenu(({ nom }) => nom, memeNom)
+  const prenom = retenu(({ prenom }) => prenom, memeNom, nomFiable)
+  const nom = retenu(({ nom }) => nom, memeNom, nomFiable)
   const telephone = usager.estUnProche
     ? null
-    : retenu(({ telephone }) => telephone, identiques)
+    : retenu(({ telephone }) => telephone, identiques, toujoursFiable)
   const email = usager.estUnProche
     ? null
-    : retenu(({ email }) => email, identiques)
+    : retenu(({ email }) => email, identiques, toujoursFiable)
   const anneeNaissance = retenu(
     ({ anneeNaissance }) => anneeNaissance,
     identiques,
+    toujoursFiable,
   )
 
-  const residence = retenu(({ residence }) => residence, memeResidence)
+  const residence = retenu(
+    ({ residence }) => residence,
+    memeResidence,
+    toujoursFiable,
+  )
 
   return {
     ...(prenom === null ? {} : { prenom }),

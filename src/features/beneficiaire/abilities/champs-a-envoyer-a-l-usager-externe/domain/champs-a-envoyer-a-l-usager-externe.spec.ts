@@ -60,6 +60,20 @@ describe('champs à envoyer à l’usager externe', () => {
     expect(await envoyer({ prenom: Prenom('JÉAN') })).toEqual(success({}))
   })
 
+  it('n’envoie pas un nom altéré de la fiche', async () => {
+    expect(await envoyer({ nom: Nom('Durand (1952)') })).toEqual(success({}))
+  })
+
+  it('n’envoie rien d’une fiche d’usager supprimé', async () => {
+    expect(
+      await envoyer({
+        prenom: Prenom('Usager supprimé'),
+        nom: Nom('Usager supprimé'),
+        telephone: Telephone('+33622222222'),
+      }),
+    ).toEqual(success({}))
+  })
+
   it('n’envoie pas un champ que la fiche a vidé', async () => {
     expect(await envoyer({ telephone: null })).toEqual(success({}))
   })

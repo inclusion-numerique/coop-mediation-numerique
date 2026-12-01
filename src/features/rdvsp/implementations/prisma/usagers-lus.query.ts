@@ -16,7 +16,6 @@ export const lireLesUsagers = attraperEnEchecTechnique(
         rdvUserId: usager.id,
         champs: champsPartagesDeLUsager(usager),
         estUnProche: usager.responsableId !== null,
-        luLe: ligne.etatLuLe ?? ligne.syncedAt,
       }
     }),
 )

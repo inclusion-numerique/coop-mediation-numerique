@@ -9,7 +9,6 @@ export type UsagerExterneLu = {
   readonly rdvUserId: number
   readonly champs: ChampsBruts
   readonly estUnProche: boolean
-  readonly luLe: Date
 }
 
 export const usagerPourAlignement =
@@ -18,5 +17,4 @@ export const usagerPourAlignement =
     rdvUserId: RdvUserId(usager.rdvUserId),
     champs: champsPartages(maintenant)(usager.champs),
     estUnProche: usager.estUnProche,
-    luLe: usager.luLe,
   })

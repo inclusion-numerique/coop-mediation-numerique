@@ -19,10 +19,10 @@ const contexte: {
   usagerLu: UsagerExterneLu | undefined
 } = { ficheId: undefined, usagerLu: undefined }
 
-const champs = (telephone: string): ChampsBruts => ({
-  prenom: 'Jean',
+const champs = (prenom: string): ChampsBruts => ({
+  prenom,
   nom: 'Dupont',
-  telephone,
+  telephone: null,
   email: null,
   anneeNaissance: null,
   adresse: null,
@@ -45,39 +45,30 @@ const aligner = async (simuler: boolean) => {
   assert.ok(resultat.success, 'L’alignement a échoué')
 }
 
-Given(
-  'une fiche à aligner au téléphone {string}, modifiée le {string}',
-  async (telephone: string, modifieeLe: string) => {
-    await prismaClient.rdvUser.create({
-      data: {
-        id: RDV_USER_ID,
-        firstName: 'Jean',
-        lastName: 'Dupont',
-        notifyByEmail: false,
-        notifyBySms: false,
-      },
-    })
-    contexte.ficheId = await seedBeneficiaire({
-      prenom: 'Jean',
-      nom: 'Dupont',
-      telephone,
-      rdvUserId: RDV_USER_ID,
-      modification: new Date(modifieeLe),
-    })
-  },
-)
+Given('une fiche à aligner au prénom {string}', async (prenom: string) => {
+  await prismaClient.rdvUser.create({
+    data: {
+      id: RDV_USER_ID,
+      firstName: 'Jean',
+      lastName: 'Dupont',
+      notifyByEmail: false,
+      notifyBySms: false,
+    },
+  })
+  contexte.ficheId = await seedBeneficiaire({
+    prenom,
+    nom: 'Dupont',
+    rdvUserId: RDV_USER_ID,
+  })
+})
 
-Given(
-  'un usager lu le {string} au téléphone {string}',
-  (luLe: string, telephone: string) => {
-    contexte.usagerLu = {
-      rdvUserId: RDV_USER_ID,
-      champs: champs(telephone),
-      estUnProche: false,
-      luLe: new Date(luLe),
-    }
-  },
-)
+Given('un usager au prénom {string}', (prenom: string) => {
+  contexte.usagerLu = {
+    rdvUserId: RDV_USER_ID,
+    champs: champs(prenom),
+    estUnProche: false,
+  }
+})
 
 When('j’aligne les fiches liées', async () => {
   await aligner(false)
@@ -87,13 +78,13 @@ When('je simule l’alignement des fiches liées', async () => {
   await aligner(true)
 })
 
-Then('la fiche alignée a le téléphone {string}', async (telephone: string) => {
+Then('la fiche alignée a le prénom {string}', async (prenom: string) => {
   assert.ok(contexte.ficheId, 'Aucune fiche à aligner')
   const fiche = await prismaClient.beneficiaire.findUniqueOrThrow({
     where: { id: contexte.ficheId },
-    select: { telephone: true },
+    select: { prenom: true },
   })
-  assert.strictEqual(fiche.telephone, telephone)
+  assert.strictEqual(fiche.prenom, prenom)
 })
 
 After(async () => {

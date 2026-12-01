@@ -135,6 +135,35 @@ describe('mettre à jour les fiches liées depuis un usager externe', () => {
     ).toEqual(sansMiseAJour)
   })
 
+  it('ne remplace jamais un nom fiable de la fiche par un nom altéré venu de RDV', async () => {
+    expect(
+      await mettreAJour([fiche()], usager({ prenom: Prenom('Mr Jean') })),
+    ).toEqual(sansMiseAJour)
+  })
+
+  it('remplace un nom altéré de la fiche par un nom fiable venu de RDV, quelle que soit la date', async () => {
+    expect(
+      await mettreAJour(
+        [fiche({ prenom: Prenom('?') })],
+        usager({ prenom: Prenom('Jeanne') }, { modifieLe: null }),
+      ),
+    ).toEqual(misAJourAvec({ prenom: Prenom('Jeanne') }))
+  })
+
+  it('ne touche jamais une fiche d’usager supprimé', async () => {
+    expect(
+      await mettreAJour(
+        [
+          fiche({
+            prenom: Prenom('Usager supprimé'),
+            nom: Nom('Usager supprimé'),
+          }),
+        ],
+        usager({ telephone: nouveauTelephone }),
+      ),
+    ).toEqual(sansMiseAJour)
+  })
+
   it('ne vide jamais un champ que RDV a vidé', async () => {
     expect(await mettreAJour([fiche()], usager({ telephone: null }))).toEqual(
       sansMiseAJour,

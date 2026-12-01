@@ -54,6 +54,14 @@ Given(
   },
 )
 
+Given('une fiche à envoyer au prénom {string}', async (prenom: string) => {
+  contexte.ficheId = await seedBeneficiaire({
+    prenom,
+    nom: 'Dupont',
+    telephone: '+33611111111',
+  })
+})
+
 When(
   'je cherche ce qu’il faut envoyer à l’usager au téléphone {string}',
   async (telephone: string) => {

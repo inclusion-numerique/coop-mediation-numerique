@@ -37,6 +37,33 @@
 * Quand RDV Service Public change le téléphone de l’usager de "06 11 11 11 11" à "06 22 22 22 22" le "2026-11-30T09:00:00.000Z"
 * Alors la fiche liée a le téléphone "+33633333333"
 
+## Règle: Un nom altéré ne remplace jamais un nom fiable, et cède devant lui
+
+Un nom ou un prénom est altéré quand il porte une civilité, un chiffre, une
+étoile, une parenthèse, un point d’interrogation, une seule lettre ou un
+bouche-trou. Sans date pour départager, seule cette règle désigne la valeur à
+garder.
+
+### Scénario: Prénom altéré chez RDV Service Public
+
+* Étant donné une fiche liée à l’usager au prénom "Jean"
+* Quand une passe trouve le prénom de l’usager changé de "Jean" à "Mr Jean"
+* Alors la fiche liée a le prénom "Jean"
+
+### Scénario: Prénom altéré dans la fiche
+
+* Étant donné une fiche liée à l’usager au prénom "?"
+* Quand une passe trouve le prénom de l’usager changé de "Jean" à "Jeanne"
+* Alors la fiche liée a le prénom "Jeanne"
+
+## Règle: Une fiche d’usager supprimé ne change jamais
+
+### Scénario: Fiche d’usager supprimé
+
+* Étant donné une fiche liée à l’usager au prénom "Usager supprimé"
+* Quand une passe trouve le prénom de l’usager changé de "Jean" à "Jeanne"
+* Alors la fiche liée a le prénom "Usager supprimé"
+
 ## Règle: Le téléphone et l’e-mail d’un proche ne sont pas repris
 
 Chez RDV Service Public, un proche porte souvent le téléphone et l’e-mail de

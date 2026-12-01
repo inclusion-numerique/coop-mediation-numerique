@@ -2,32 +2,41 @@
 
 > Avant que les fiches et les usagers de RDV Service Public se synchronisent,
 > La Coop ne faisait que compléter les fiches, et des écarts se sont
-> accumulés. L’alignement les traite une fois, fiche par fiche, en donnant
-> raison au plus récent. Il se simule avant d’être appliqué.
+> accumulés. Rien ne date les modifications faites chez RDV Service Public :
+> l’alignement ne corrige donc que ce qui est manifestement faux dans une
+> fiche, et laisse les autres écarts partir vers RDV Service Public à la
+> prochaine demande de rendez-vous. Il se simule avant d’être appliqué.
 
-## Règle: L’alignement des écarts déjà en base donne raison au plus récent
+## Règle: Une valeur vide ou altérée de la fiche reprend la valeur fiable de RDV Service Public
 
-Une fiche modifiée depuis la dernière lecture de l’usager garde sa valeur, qui
-partira vers RDV Service Public à la prochaine demande de rendez-vous ; sinon,
-la fiche reprend celle de RDV Service Public.
+Un nom ou un prénom est altéré quand il porte une civilité, un chiffre, une
+étoile, une parenthèse, un point d’interrogation, une seule lettre ou un
+bouche-trou. Une fiche d’usager supprimé ne change jamais.
 
-### Scénario: Fiche plus ancienne que la dernière lecture de l’usager
+### Scénario: Prénom altéré dans la fiche
 
-* Étant donné une fiche à aligner au téléphone "+33611111111", modifiée le "2026-11-19T10:00:00.000Z"
-* Et un usager lu le "2026-11-20T10:00:00.000Z" au téléphone "06 22 22 22 22"
+* Étant donné une fiche à aligner au prénom "?"
+* Et un usager au prénom "Jeanne"
 * Quand j’aligne les fiches liées
-* Alors la fiche alignée a le téléphone "+33622222222"
+* Alors la fiche alignée a le prénom "Jeanne"
 
-### Scénario: Fiche modifiée depuis la dernière lecture de l’usager
+### Scénario: Prénom altéré chez RDV Service Public
 
-* Étant donné une fiche à aligner au téléphone "+33611111111", modifiée le "2026-11-21T10:00:00.000Z"
-* Et un usager lu le "2026-11-20T10:00:00.000Z" au téléphone "06 22 22 22 22"
+* Étant donné une fiche à aligner au prénom "Jean"
+* Et un usager au prénom "Mr Jean"
 * Quand j’aligne les fiches liées
-* Alors la fiche alignée a le téléphone "+33611111111"
+* Alors la fiche alignée a le prénom "Jean"
+
+### Scénario: Fiche d’usager supprimé
+
+* Étant donné une fiche à aligner au prénom "Usager supprimé"
+* Et un usager au prénom "Jeanne"
+* Quand j’aligne les fiches liées
+* Alors la fiche alignée a le prénom "Usager supprimé"
 
 ### Scénario: Simulation de l’alignement
 
-* Étant donné une fiche à aligner au téléphone "+33611111111", modifiée le "2026-11-19T10:00:00.000Z"
-* Et un usager lu le "2026-11-20T10:00:00.000Z" au téléphone "06 22 22 22 22"
+* Étant donné une fiche à aligner au prénom "?"
+* Et un usager au prénom "Jeanne"
 * Quand je simule l’alignement des fiches liées
-* Alors la fiche alignée a le téléphone "+33611111111"
+* Alors la fiche alignée a le prénom "?"

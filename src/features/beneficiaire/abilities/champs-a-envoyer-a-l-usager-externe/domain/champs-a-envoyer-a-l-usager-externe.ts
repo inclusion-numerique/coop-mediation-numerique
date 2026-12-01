@@ -6,11 +6,15 @@ import type {
 import {
   type Comparaison,
   egaux,
+  type Fiabilite,
   identiques,
   memeNom,
   memeResidence,
+  nomFiable,
+  toujoursFiable,
 } from '@/features/beneficiaire/domain/fusion-a-trois-voies'
 import type { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
+import { estUnUsagerSupprime } from '@/features/beneficiaire/domain/nom-altere'
 import { type EchecTechnique, type Result, success } from '@/libraries/result'
 import type { ChampsAEnvoyer } from './champs-a-envoyer'
 import type { ChampsAEnvoyerALUsagerExternePorts } from './ports'
@@ -19,25 +23,42 @@ const aEnvoyer = <T>(
   coop: T | null,
   reference: T | null,
   memes: Comparaison<T>,
-): T | null => (coop === null || egaux(coop, reference, memes) ? null : coop)
+  fiable: Fiabilite<T>,
+): T | null =>
+  coop === null || !fiable(coop) || egaux(coop, reference, memes) ? null : coop
 
 const champsDeLaFiche = (
   fiche: FicheLiee,
   reference: ChampsPartages,
   estUnProche: boolean,
 ): ChampsAEnvoyer => {
-  const prenom = aEnvoyer(fiche.champs.prenom, reference.prenom, memeNom)
-  const nom = aEnvoyer(fiche.champs.nom, reference.nom, memeNom)
+  if (estUnUsagerSupprime(fiche.champs)) {
+    return {}
+  }
+
+  const prenom = aEnvoyer(
+    fiche.champs.prenom,
+    reference.prenom,
+    memeNom,
+    nomFiable,
+  )
+  const nom = aEnvoyer(fiche.champs.nom, reference.nom, memeNom, nomFiable)
   const telephone = estUnProche
     ? null
-    : aEnvoyer(fiche.champs.telephone, reference.telephone, identiques)
+    : aEnvoyer(
+        fiche.champs.telephone,
+        reference.telephone,
+        identiques,
+        toujoursFiable,
+      )
   const email = estUnProche
     ? null
-    : aEnvoyer(fiche.champs.email, reference.email, identiques)
+    : aEnvoyer(fiche.champs.email, reference.email, identiques, toujoursFiable)
   const residence = aEnvoyer(
     fiche.champs.residence,
     reference.residence,
     memeResidence,
+    toujoursFiable,
   )
 
   return {

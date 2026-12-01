@@ -20,7 +20,6 @@ describe('usager externe lu pour l’alignement', () => {
           commune: null,
         },
         estUnProche: false,
-        luLe: maintenant,
       }),
     ).toMatchObject({
       rdvUserId: RdvUserId(200),

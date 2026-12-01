@@ -56,28 +56,49 @@ const ficheLiee = async () => {
   assert.ok(contexte.ficheId, 'Aucune fiche liée')
   return prismaClient.beneficiaire.findUniqueOrThrow({
     where: { id: contexte.ficheId },
-    select: { telephone: true, adresse: true, commune: true },
+    select: { prenom: true, telephone: true, adresse: true, commune: true },
+  })
+}
+
+const lierUneFiche = async (fiche: {
+  prenom: string
+  telephone: string | null
+  modification: Date
+}) => {
+  await prismaClient.rdvUser.create({
+    data: {
+      id: RDV_USER_ID,
+      firstName: 'Jean',
+      lastName: 'Dupont',
+      notifyByEmail: false,
+      notifyBySms: false,
+    },
+  })
+  contexte.ficheId = await seedBeneficiaire({
+    ...fiche,
+    nom: 'Dupont',
+    rdvUserId: RDV_USER_ID,
   })
 }
 
 Given(
   'une fiche liée à l’usager au téléphone {string}, modifiée le {string}',
   async (telephone: string, modifieeLe: string) => {
-    await prismaClient.rdvUser.create({
-      data: {
-        id: RDV_USER_ID,
-        firstName: 'Jean',
-        lastName: 'Dupont',
-        notifyByEmail: false,
-        notifyBySms: false,
-      },
-    })
-    contexte.ficheId = await seedBeneficiaire({
+    await lierUneFiche({
       prenom: 'Jean',
-      nom: 'Dupont',
       telephone,
-      rdvUserId: RDV_USER_ID,
       modification: new Date(modifieeLe),
+    })
+  },
+)
+
+Given(
+  'une fiche liée à l’usager au prénom {string}',
+  async (prenom: string) => {
+    await lierUneFiche({
+      prenom,
+      telephone: null,
+      modification: new Date('2026-11-29T10:00:00.000Z'),
     })
   },
 )
@@ -113,6 +134,22 @@ When(
     })
   },
 )
+
+When(
+  'une passe trouve le prénom de l’usager changé de {string} à {string}',
+  async (avant: string, apres: string) => {
+    await changer({
+      reference: champs({ prenom: avant }),
+      recu: champs({ prenom: apres }),
+      estUnProche: false,
+      modifieLe: null,
+    })
+  },
+)
+
+Then('la fiche liée a le prénom {string}', async (prenom: string) => {
+  assert.strictEqual((await ficheLiee()).prenom, prenom)
+})
 
 Then('la fiche liée a le téléphone {string}', async (telephone: string) => {
   assert.strictEqual((await ficheLiee()).telephone, telephone)
