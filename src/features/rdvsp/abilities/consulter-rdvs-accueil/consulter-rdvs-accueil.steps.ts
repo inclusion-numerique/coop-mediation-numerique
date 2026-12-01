@@ -4,10 +4,13 @@ import { consulterRdvsAccueil } from '@/features/rdvsp/abilities/consulter-rdvs-
 import type { WidgetRdvAccueil } from '@/features/rdvsp/abilities/consulter-rdvs-accueil/domain/widget-rdv'
 import { compteDuMediateur } from '@/features/rdvsp/abilities/consulter-rdvs-accueil/implementations/prisma/compte-du-mediateur.query'
 import { lireDonneesAccueilRdv } from '@/features/rdvsp/abilities/consulter-rdvs-accueil/implementations/prisma/donnees-accueil-rdv.query'
+import { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
 import { StatutPresence } from '@/features/rdvsp/domain/rdv/statut-presence'
 import {
   ID_TEST,
+  seedAdministrateur,
   seedCompteRdv,
+  seedCompteRdvTenuPar,
   seedRdv,
   testUtilisateurId,
 } from '@/features/rdvsp/rdvsp.cucumber'
@@ -18,6 +21,7 @@ const MAINTENANT = new Date('2026-08-17T12:00:00.000Z')
 const JOUR_EN_MS = 24 * 60 * 60 * 1000
 
 type Monde = World & {
+  administrateurId?: string
   rdvsCrees?: number
   resultat?: WidgetRdvAccueil
 }
@@ -75,6 +79,20 @@ Given('un compte RDV délié à consulter', async () => {
 Given('aucun compte RDV à consulter', () => undefined)
 
 Given(
+  'un compte RDV tenu par un administrateur à consulter',
+  async function (this: Monde) {
+    this.administrateurId = await seedAdministrateur(
+      `admin.accueil.${Date.now()}@rdvsp.test`,
+    )
+    await seedCompteRdvTenuPar({
+      id: AGENT_ID,
+      titulaireId: this.administrateurId,
+      lieParUsurpateurId: this.administrateurId,
+    })
+  },
+)
+
+Given(
   'un rendez-vous {string} dans {int} jours',
   async function (this: Monde, statut: string, jours: number) {
     await creerRdv(this, { statut, debut: dans(jours) })
@@ -102,6 +120,16 @@ Given(
 When('je consulte l’accueil', async function (this: Monde) {
   const consultation = await consulter({
     utilisateurId: testUtilisateurId,
+    maintenant: MAINTENANT,
+  })
+
+  this.resultat = consultation.data.widget
+})
+
+When('cet administrateur consulte l’accueil', async function (this: Monde) {
+  assert.ok(this.administrateurId, 'Aucun administrateur semé')
+  const consultation = await consulter({
+    utilisateurId: UtilisateurCoopId(this.administrateurId),
     maintenant: MAINTENANT,
   })
 
