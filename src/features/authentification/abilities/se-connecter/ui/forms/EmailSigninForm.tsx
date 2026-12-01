@@ -1,13 +1,12 @@
 'use client'
 
 import ButtonsGroup from '@codegouvfr/react-dsfr/ButtonsGroup'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { revalidateLogic, useSelector } from '@tanstack/react-form'
 import Cookies from 'js-cookie'
 import { Route } from 'next'
 import { signIn } from 'next-auth/react'
-import { useForm } from 'react-hook-form'
 import z from 'zod'
-import { InputFormField } from '@/libraries/ui/form'
+import { handleSubmit, useAppForm } from '@/libraries/formulaire/hooks'
 
 const SigninFormValidation = z.object({
   email: z
@@ -15,42 +14,52 @@ const SigninFormValidation = z.object({
     .min(1, 'Veuillez renseigner votre email')
     .pipe(z.email('Merci de renseigner un email valide')),
 })
-type SigninFormData = z.infer<typeof SigninFormValidation>
 
 export const EmailSigninForm = ({ callbackUrl }: { callbackUrl: Route }) => {
-  const form = useForm<SigninFormData>({
-    resolver: zodResolver(SigninFormValidation),
-    mode: 'onBlur',
-    reValidateMode: 'onChange',
+  const form = useAppForm({
+    defaultValues: { email: '' },
+    validationLogic: revalidateLogic({
+      mode: 'blur',
+      modeAfterSubmission: 'change',
+    }),
+    validators: { onDynamic: SigninFormValidation },
+    onSubmit: ({ value: { email } }) => {
+      Cookies.set('email-signin', email, { sameSite: 'strict' })
+      return signIn('email', { email, callbackUrl })
+    },
   })
 
-  const onSubmit = ({ email }: SigninFormData) => {
-    Cookies.set('email-signin', email, { sameSite: 'strict' })
-    return signIn('email', { email, callbackUrl })
-  }
-  const disabled =
-    form.formState.isSubmitting || form.formState.isSubmitSuccessful
+  const disabled = useSelector(
+    form.store,
+    (state) => state.isSubmitting || state.isSubmitSuccessful,
+  )
+
   return (
-    <form id="signin-with-email" onSubmit={form.handleSubmit(onSubmit)}>
-      <InputFormField
-        control={form.control}
-        path="email"
-        label="Email"
-        classes={{
-          input: 'fr-input--white',
-        }}
-        disabled={disabled}
-      />
-      <ButtonsGroup
-        buttons={[
-          {
-            iconId: 'fr-icon-account-circle-line',
-            children: 'Se connecter',
-            type: 'submit',
-            ...(disabled ? { className: 'fr-btn--loading' } : {}),
-          },
-        ]}
-      />
-    </form>
+    <form.AppForm>
+      <form id="signin-with-email" onSubmit={handleSubmit(form)}>
+        <form.AppField name="email">
+          {(field) => (
+            <field.Input
+              isPending={disabled}
+              label="Email"
+              classes={{
+                label: 'fr-mb-1v',
+                nativeInputOrTextArea: 'fr-input--white',
+              }}
+            />
+          )}
+        </form.AppField>
+        <ButtonsGroup
+          buttons={[
+            {
+              iconId: 'fr-icon-account-circle-line',
+              children: 'Se connecter',
+              type: 'submit',
+              ...(disabled ? { className: 'fr-btn--loading' } : {}),
+            },
+          ]}
+        />
+      </form>
+    </form.AppForm>
   )
 }
