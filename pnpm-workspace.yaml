@@ -20,6 +20,9 @@ packageExtensions:
       typescript: 5.9.3
 
 overrides:
+  "effect@<3.22.1": ^3.22.1
+  "glob@>=11 <14.0.6": ^14.0.6
+  "minimatch@>=7 <11.0.1": ^11.0.1
   "undici@<7.29.1": ^7.29.1
 
 allowBuilds:
