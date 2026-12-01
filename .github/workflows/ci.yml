@@ -119,6 +119,13 @@ jobs:
         uses: ./.github/actions/setup
       - name: Lint commits
         run: pnpm lint:commit
+      - name: Linear history
+        run: |
+          fusions=$(git rev-list --merges origin/main..HEAD)
+          if [ -n "$fusions" ]; then
+            echo "::error::La branche contient des commits de fusion, à rebaser sur main : $fusions"
+            exit 1
+          fi
 
   test-web:
     name: Test web
