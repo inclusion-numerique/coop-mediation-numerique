@@ -172,7 +172,7 @@ Les workflows GitHub Actions sont dans `.github/workflows/` :
 - **CI** : lint, tests unitaires, d'intégration, Cucumber, Cypress, Chromatic, contrôle du bundle des tâches, revue des dépendances et, quand `infrastructure/` change, plan d'infrastructure, sur les branches préfixées et sur `main`. Sur `main`, ils publient la documentation technique, avec la couverture agrégée des tests, et tiennent à jour les captures de référence de Chromatic.
 - **PR title** : vérifie que le titre d'une PR suit les Commits Conventionnels, puisqu'il devient le message du commit de fusion.
 - **Preview** : poser le label `preview` sur une PR déploie l'environnement de sa branche, et chaque push le redéploie. Retirer le label, fermer ou fusionner la PR le détruit.
-- **Release** : à chaque fusion dans `main`, construit les images et déploie `dev` puis la production.
+- **Release** : à chaque fusion dans `main`, construit les images et déploie `dev` puis la production. Une seule release tourne à la fois : la suivante attend la fin de la précédente, et si plusieurs attendent, seule la plus récente part, puisqu'elle contient les autres.
 - **Remove ephemeral environment** : détruit l'environnement de preview d'une branche.
 - **Postgres CI image** : publie l'image PostgreSQL de la CI (`docker/postgres-ci`).
 - **security.txt** : chaque lundi, valide le `security.txt` de la production selon la RFC 9116 avec [sectxt](https://github.com/DigitalTrustCenter/sectxt), et échoue s'il expire dans moins de 30 jours. L'échec est notifié par e-mail à l'auteur du dernier changement de son planning.
