@@ -1,5 +1,5 @@
 import assert from 'node:assert'
-import { Given, Then, When } from '@cucumber/cucumber'
+import { After, Given, Then, When } from '@cucumber/cucumber'
 import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import { fusionnerBeneficiaires as fusionnerBeneficiairesAvec } from '@/features/beneficiaire/abilities/fusionner-beneficiaires/domain/fusionner-beneficiaires'
@@ -26,6 +26,7 @@ const contexte: {
   sourceId?: string | undefined
   result?: FusionResult | undefined
   ecritureRefusee?: boolean
+  rdvUserId?: number | undefined
 } = {}
 
 Given('un bénéficiaire destination sans email', async () => {
@@ -43,6 +44,27 @@ Given("un bénéficiaire source avec l'email {string}", async (email: string) =>
     email,
   })
 })
+
+Given(
+  "un bénéficiaire source lié à l'usager RDV {int}",
+  async (rdvUserId: number) => {
+    await prismaClient.rdvUser.create({
+      data: {
+        id: rdvUserId,
+        firstName: 'Jean',
+        lastName: 'Dupont',
+        notifyByEmail: false,
+        notifyBySms: false,
+      },
+    })
+    contexte.rdvUserId = rdvUserId
+    contexte.sourceId = await seedBeneficiaire({
+      prenom: 'Jean',
+      nom: 'Dupont',
+      rdvUserId,
+    })
+  },
+)
 
 When('je fusionne la source dans la destination', async () => {
   assert.ok(contexte.sourceId && contexte.destinationId)
@@ -138,4 +160,26 @@ Then("la fusion échoue avec l'erreur {string}", (tag: string) => {
     'La fusion aurait dû échouer',
   )
   assert.strictEqual(contexte.result.error._tag, tag)
+})
+
+Then(
+  "la destination est liée à l'usager RDV {int}",
+  async (rdvUserId: number) => {
+    assert.ok(contexte.destinationId)
+    const row = await prismaClient.beneficiaire.findUniqueOrThrow({
+      where: { id: contexte.destinationId },
+      select: { rdvUserId: true },
+    })
+    assert.strictEqual(row.rdvUserId, rdvUserId)
+  },
+)
+
+After(async () => {
+  if (contexte.rdvUserId === undefined) return
+  await prismaClient.beneficiaire.updateMany({
+    where: { rdvUserId: contexte.rdvUserId },
+    data: { rdvUserId: null },
+  })
+  await prismaClient.rdvUser.deleteMany({ where: { id: contexte.rdvUserId } })
+  contexte.rdvUserId = undefined
 })
