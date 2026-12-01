@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
-import type { ChampsPartages } from '@/features/beneficiaire/domain/champs-partages'
+import type {
+  ChampPartage,
+  ChampsPartages,
+  Residence,
+} from '@/features/beneficiaire/domain/champs-partages'
 import { Email } from '@/features/beneficiaire/domain/email'
 import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
 import { Nom } from '@/features/beneficiaire/domain/nom'
@@ -68,7 +73,29 @@ const aucun = {
   residence: 0,
 }
 
+const releveVide = {
+  fiches: 0,
+  fichesModifiees: 0,
+  versLaCoop: aucun,
+  versRdv: aucun,
+}
+
 const autreTelephone = Telephone('+33622222222')
+
+const residence: Residence = {
+  adresse: Adresse('3 rue des Lilas'),
+  commune: null,
+}
+
+const fichesLues = (
+  fiches: readonly FicheAAligner[],
+): AlignerLesFichesLieesPorts['lireUnePageDeFiches'] => {
+  const pages = new Map<BeneficiaireId | null, readonly FicheAAligner[]>([
+    [null, fiches],
+    [BeneficiaireId('3f2504e0-4f89-41d3-9a0c-0305e82c3301'), []],
+  ])
+  return async ({ apres }) => success(pages.get(apres) ?? [])
+}
 
 describe('aligner les fiches liées sur leur usager externe', () => {
   it('reprend le nom fiable de RDV dans une fiche au nom altéré', async () => {
@@ -154,6 +181,97 @@ describe('aligner les fiches liées sur leur usager externe', () => {
     expect(await aligner({ nom: Nom('DUPONT') }, {})).toMatchObject(
       success({ versLaCoop: aucun, versRdv: aucun }),
     )
+  })
+
+  it.each<{
+    champ: ChampPartage
+    coop: Partial<ChampsPartages>
+    rdv: Partial<ChampsPartages>
+  }>([
+    { champ: 'nom', coop: { nom: Nom('X') }, rdv: {} },
+    { champ: 'email', coop: { email: null }, rdv: {} },
+    { champ: 'residence', coop: {}, rdv: { residence } },
+  ])(
+    'reprend de RDV le champ $champ vide ou altéré dans la fiche',
+    async ({ champ, coop, rdv }) => {
+      expect(await aligner(coop, rdv)).toMatchObject(
+        success({ versLaCoop: { ...aucun, [champ]: 1 } }),
+      )
+    },
+  )
+
+  it.each<{
+    champ: ChampPartage
+    coop: Partial<ChampsPartages>
+  }>([
+    { champ: 'nom', coop: { nom: Nom('Durand') } },
+    { champ: 'email', coop: { email: Email('autre@example.com') } },
+    { champ: 'residence', coop: { residence } },
+  ])(
+    'compte vers RDV le champ $champ fiable que la fiche porte de différent',
+    async ({ champ, coop }) => {
+      expect(await aligner(coop, {})).toMatchObject(
+        success({ versRdv: { ...aucun, [champ]: 1 } }),
+      )
+    },
+  )
+
+  it('lit les fiches page après page', async () => {
+    expect(
+      await alignerLesFichesLiees({
+        ...ports([], usager({}, false)),
+        lireUnePageDeFiches: fichesLues([fiche({ prenom: Prenom('?') })]),
+      })({ simuler: true, taille: 1, maintenant }),
+    ).toMatchObject(success({ fiches: 1, fichesModifiees: 1 }))
+  })
+
+  it('s’arrête sur une page vide', async () => {
+    expect(
+      await alignerLesFichesLiees(ports([], usager({}, false)))({
+        simuler: false,
+        taille: 0,
+        maintenant,
+      }),
+    ).toEqual(success(releveVide))
+  })
+
+  it('rend l’échec de la lecture des fiches', async () => {
+    expect(
+      await alignerLesFichesLiees({
+        ...ports([], usager({}, false)),
+        lireUnePageDeFiches: async () => failure(EchecTechnique('lecture')),
+      })({ simuler: false, taille: 2, maintenant }),
+    ).toEqual(failure(EchecTechnique('lecture')))
+  })
+
+  it('rend l’échec de la lecture des usagers', async () => {
+    expect(
+      await alignerLesFichesLiees({
+        ...ports([fiche({})], usager({}, false)),
+        lireLesUsagers: async () => failure(EchecTechnique('usagers')),
+      })({ simuler: false, taille: 2, maintenant }),
+    ).toEqual(failure(EchecTechnique('usagers')))
+  })
+
+  it('rend l’échec de la recherche de la commune', async () => {
+    expect(
+      await alignerLesFichesLiees({
+        ...ports([fiche({})], usager({ residence }, false)),
+        communeDeLAdresse: async () => failure(EchecTechnique('commune')),
+      })({ simuler: false, taille: 2, maintenant }),
+    ).toEqual(failure(EchecTechnique('commune')))
+  })
+
+  it('n’écrit plus après l’échec d’une écriture', async () => {
+    expect(
+      await alignerLesFichesLiees({
+        ...ports(
+          [fiche({ prenom: Prenom('?') }), fiche({ prenom: Prenom('?') })],
+          usager({}, false),
+        ),
+        mettreAJourLaFiche: async () => failure(EchecTechnique('écriture')),
+      })({ simuler: false, taille: 3, maintenant }),
+    ).toEqual(failure(EchecTechnique('écriture')))
   })
 
   it('n’écrit rien en simulation', async () => {

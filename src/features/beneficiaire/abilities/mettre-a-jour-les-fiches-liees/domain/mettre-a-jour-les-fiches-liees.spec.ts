@@ -84,6 +84,59 @@ describe('mettre à jour les fiches liées depuis un usager externe', () => {
     ).toEqual(misAJourAvec({ telephone: nouveauTelephone }))
   })
 
+  it('reprend un nom que seul RDV a changé', async () => {
+    expect(
+      await mettreAJour([fiche()], usager({ nom: Nom('Durand') })),
+    ).toEqual(misAJourAvec({ nom: Nom('Durand') }))
+  })
+
+  it('reprend une résidence dont seule la commune change chez RDV', async () => {
+    const adresse = Adresse('3 rue des Lilas')
+    const reze = CommuneResidence({
+      commune: 'Rezé',
+      codePostal: '44400',
+      codeInsee: '44143',
+    })
+
+    expect(
+      await mettreAJour(
+        [fiche({ residence: { adresse, commune: nantes } })],
+        usager(
+          { residence: { adresse, commune: reze } },
+          {
+            reference: {
+              ...reference,
+              residence: { adresse, commune: nantes },
+            },
+          },
+        ),
+      ),
+    ).toEqual(misAJourAvec({ residence: { adresse, commune: reze } }))
+  })
+
+  it('rend l’échec de la recherche de la commune', async () => {
+    expect(
+      await mettreAJourLesFichesLiees({
+        ...ports([fiche()]),
+        communeDeLAdresse: async () => failure(EchecTechnique('commune')),
+      })({
+        usager: usager({
+          residence: { adresse: Adresse('3 rue des Lilas'), commune: null },
+        }),
+        maintenant,
+      }),
+    ).toEqual(failure(EchecTechnique('commune')))
+  })
+
+  it('rend l’échec de l’écriture d’une fiche', async () => {
+    expect(
+      await mettreAJourLesFichesLiees({
+        ...ports([fiche()]),
+        mettreAJourLaFiche: async () => failure(EchecTechnique('écriture')),
+      })({ usager: usager({ telephone: nouveauTelephone }), maintenant }),
+    ).toEqual(failure(EchecTechnique('écriture')))
+  })
+
   it('ne tient pas pour changé chez RDV un nom qui ne change que de casse ou d’accents', async () => {
     expect(
       await mettreAJour([fiche({})], usager({ nom: Nom('DUPONT') })),

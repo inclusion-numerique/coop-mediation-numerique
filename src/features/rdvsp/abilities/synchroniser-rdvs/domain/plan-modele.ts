@@ -3,6 +3,7 @@ import type { BilanModele } from '../../../domain/compte/bilan-synchronisation'
 export type PlanModele<T> = {
   readonly aCreer: readonly T[]
   readonly aMettreAJour: readonly T[]
+  readonly remplacements: readonly { readonly connu: T; readonly recu: T }[]
   readonly inchanges: readonly T[]
   readonly ignores: readonly T[]
   readonly importes: readonly T[]
@@ -37,13 +38,15 @@ export const planifierModele = <T, Id>({
   ]
   const uniques = tous.filter((element) => !aIgnorer.has(cle(element)))
   const aCreer = uniques.filter((element) => !connus.has(cle(element)))
+  const remplacements = uniques.flatMap((recu) => {
+    const connu = connus.get(cle(recu))
+    return connu !== undefined && modifie(connu, recu) ? [{ connu, recu }] : []
+  })
 
   return {
     aCreer,
-    aMettreAJour: uniques.filter((element) => {
-      const connu = connus.get(cle(element))
-      return connu !== undefined && modifie(connu, element)
-    }),
+    aMettreAJour: remplacements.map(({ recu }) => recu),
+    remplacements,
     inchanges: uniques.filter((element) => {
       const connu = connus.get(cle(element))
       return connu !== undefined && !modifie(connu, element)

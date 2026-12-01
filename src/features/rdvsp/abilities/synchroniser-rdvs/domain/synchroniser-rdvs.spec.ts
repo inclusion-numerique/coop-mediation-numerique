@@ -736,6 +736,24 @@ describe('lignes écrites depuis moins de cinq minutes', () => {
     )
   })
 
+  it('ignore un motif et un lieu écrits il y a moins de cinq minutes', async () => {
+    const resultat = await synchroniserLot({
+      recus: [synchronise(rdvFixture(1, {}))],
+      connu: {
+        ...etatVide,
+        ecritsLe: {
+          ...etatVide.ecritsLe,
+          motifs: new Map([[MotifId(3), ilYAQuatreMinutes]]),
+          lieux: new Map([[LieuId(11), ilYAQuatreMinutes]]),
+        },
+      },
+    })
+
+    expect(resultat).toMatchObject(
+      success({ motifs: { ignored: 1 }, lieux: { ignored: 1 } }),
+    )
+  })
+
   it('ne rapproche pas un usager écrit il y a moins de cinq minutes', async () => {
     const resultat = await synchroniserLot({
       recus: [usagerRenomme],

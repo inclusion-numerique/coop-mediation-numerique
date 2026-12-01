@@ -60,6 +60,20 @@ describe('champs à envoyer à l’usager externe', () => {
     expect(await envoyer({ prenom: Prenom('JÉAN') })).toEqual(success({}))
   })
 
+  it('envoie un prénom et un e-mail différents', async () => {
+    expect(
+      await envoyer({
+        prenom: Prenom('Jeanne'),
+        email: Email('jeanne@example.com'),
+      }),
+    ).toEqual(
+      success({
+        prenom: Prenom('Jeanne'),
+        email: Email('jeanne@example.com'),
+      }),
+    )
+  })
+
   it('n’envoie pas un nom altéré de la fiche', async () => {
     expect(await envoyer({ nom: Nom('Durand (1952)') })).toEqual(success({}))
   })

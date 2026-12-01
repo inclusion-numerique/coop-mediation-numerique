@@ -260,12 +260,10 @@ export const synchroniserRdvs =
           maintenant,
         })
 
-        const modifications = plan.usagers.aMettreAJour.flatMap((recu) => {
-          const reference = connu.data.usagers.get(recu.id)
-          return reference === undefined
-            ? []
-            : [modificationDeLUsager({ reference, recu, modifieLe: null })]
-        })
+        const modifications = plan.usagers.remplacements.map(
+          ({ connu: reference, recu }) =>
+            modificationDeLUsager({ reference, recu, modifieLe: null }),
+        )
 
         await Promise.all(
           modifications.map((modification) =>

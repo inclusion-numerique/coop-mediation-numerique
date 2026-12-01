@@ -211,6 +211,22 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
       )
     })
 
+    it('n’envoie que les autres champs quand l’e-mail n’a pas changé', async () => {
+      expect(
+        await rattacheEtModifie({
+          champsAEnvoyer: async () =>
+            success({ telephone: TelephoneExterne('+33611111111') }),
+        }),
+      ).toMatchObject(
+        success({
+          miseAJourDeLUsager: {
+            envoye: { telephone: '+33611111111' },
+            refus: [],
+          },
+        }),
+      )
+    })
+
     it('rend le refus de l’e-mail d’un usager déjà connecté', async () => {
       expect(
         await rattacheEtModifie({
