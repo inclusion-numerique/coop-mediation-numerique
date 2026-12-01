@@ -4,6 +4,7 @@ import { signaler } from '@/configuration/telemetry/serveur'
 import { createStopwatch } from '@/libraries/chronometre'
 import { executeAlignerLesFichesRdvsp } from './aligner-les-fiches-rdvsp/aligner-les-fiches-rdvsp.execution'
 import { executeAnonymiserLesComptesInactifs } from './anonymiser-les-comptes-inactifs/anonymiser-les-comptes-inactifs.execution'
+import { executeFusionnerLesFichesRdvspEnDouble } from './fusionner-les-fiches-rdvsp-en-double/fusionner-les-fiches-rdvsp-en-double.execution'
 import { executeInactiveUsersReminders } from './inactive-users-reminders/inactive-users-reminders.execution'
 import type { Job, JobExecutor, JobName } from './jobs'
 import { executeRemoveOrphanBrevoContacts } from './remove-orphan-brevo-contacts/remove-orphan-brevo-contacts.execution'
@@ -17,6 +18,8 @@ const jobExecutors: {
 } = {
   'aligner-les-fiches-rdvsp': executeAlignerLesFichesRdvsp,
   'anonymiser-les-comptes-inactifs': executeAnonymiserLesComptesInactifs,
+  'fusionner-les-fiches-rdvsp-en-double':
+    executeFusionnerLesFichesRdvspEnDouble,
   'inactive-users-reminders': executeInactiveUsersReminders,
   'remove-orphan-brevo-contacts': executeRemoveOrphanBrevoContacts,
   'retirer-les-roles-vacants': executeRetirerLesRolesVacants,
