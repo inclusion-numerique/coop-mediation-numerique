@@ -401,13 +401,13 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
 })
 
 describe('refus inattendus', () => {
-  it('tient pour attendu le seul refus de l’e-mail d’un usager déjà connecté', () => {
+  it('tient pour attendus le refus de l’e-mail d’un usager déjà connecté et celui d’un usager hors des organisations de l’agent', () => {
     expect(
       refusInattendus([
         RefusDeMiseAJour('emailDejaConfirme'),
         RefusDeMiseAJour('accesRefuse'),
         RefusDeMiseAJour('rdvIndisponible'),
       ]),
-    ).toStrictEqual(['accesRefuse', 'rdvIndisponible'])
+    ).toStrictEqual(['rdvIndisponible'])
   })
 })

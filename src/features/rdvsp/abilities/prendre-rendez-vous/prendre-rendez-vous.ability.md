@@ -28,6 +28,11 @@ Pour un bénéficiaire déjà rattaché, La Coop envoie à RDV Service Public le
 de la fiche qui diffèrent de l’usager, l’e-mail à part et en dernier. Un refus ne
 bloque jamais la demande de rendez-vous : le médiateur en est prévenu.
 
+Deux refus sont attendus et ne remontent pas comme des anomalies : l’e-mail d’un
+usager qui s’est déjà connecté, et un usager encore rattaché à aucune
+organisation de l’agent, ce qui est le cas tant qu’il n’a pas pris son premier
+rendez-vous. Les changements repartent à la demande suivante.
+
 ### Scénario: Téléphone et e-mail changés dans la fiche
 
 * Étant donné un bénéficiaire suivi déjà rattaché à l’usager RDV 9001

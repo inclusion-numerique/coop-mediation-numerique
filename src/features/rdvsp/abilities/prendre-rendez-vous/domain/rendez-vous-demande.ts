@@ -37,7 +37,12 @@ export type RendezVousDemande = {
   readonly miseAJourDeLUsager: MiseAJourDeLUsager | null
 }
 
+const refusAttendus: ReadonlySet<RefusDeMiseAJour> = new Set([
+  RefusDeMiseAJour('emailDejaConfirme'),
+  RefusDeMiseAJour('accesRefuse'),
+])
+
 export const refusInattendus = (
   refus: readonly RefusDeMiseAJour[],
 ): readonly RefusDeMiseAJour[] =>
-  refus.filter((motif) => motif !== 'emailDejaConfirme')
+  refus.filter((motif) => !refusAttendus.has(motif))
