@@ -17,6 +17,9 @@ on:
       - "test/*"
       - "renovate/**"
       - "main"
+  merge_group:
+    types:
+      - checks_requested
 
 permissions:
   contents: read
@@ -27,7 +30,7 @@ env:
 jobs:
   regles-modifiees:
     name: Architecture rules changes
-    if: github.ref != 'refs/heads/main'
+    if: github.ref != 'refs/heads/main' && github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     outputs:
       changes: ${{ steps.changes.outputs.changes }}
@@ -102,6 +105,7 @@ jobs:
 
   commit-check:
     name: Lint commits
+    if: github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}-commit-check
@@ -115,6 +119,13 @@ jobs:
         uses: ./.github/actions/setup
       - name: Lint commits
         run: pnpm lint:commit
+      - name: Linear history
+        run: |
+          fusions=$(git rev-list --merges origin/main..HEAD)
+          if [ -n "$fusions" ]; then
+            echo "::error::La branche contient des commits de fusion, à rebaser sur main : $fusions"
+            exit 1
+          fi
 
   test-web:
     name: Test web
@@ -288,6 +299,7 @@ jobs:
 
   chromatic:
     name: Chromatic
+    if: github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}-chromatic
@@ -552,7 +564,7 @@ jobs:
 
   dependency-review:
     name: Dependency review
-    if: github.ref_name != 'main'
+    if: github.ref_name != 'main' && github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}-dependency-review
@@ -569,7 +581,7 @@ jobs:
 
   secrets-scan:
     name: Secrets scan
-    if: github.ref_name != 'main'
+    if: github.ref_name != 'main' && github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}-secrets-scan
@@ -595,7 +607,7 @@ jobs:
 
   infrastructure-changes:
     name: Infrastructure changes
-    if: github.ref_name != 'main'
+    if: github.ref_name != 'main' && github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
