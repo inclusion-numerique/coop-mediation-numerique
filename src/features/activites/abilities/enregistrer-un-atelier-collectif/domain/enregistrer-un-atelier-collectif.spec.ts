@@ -98,6 +98,8 @@ const sansAnonyme: ParticipantsAnonymes = {
 
 const existante: ActiviteDeMediationExistante = {
   type: TypeDActivite('Collectif'),
+  date: DateDActivite('2026-11-05'),
+  situation: { employeuse: null, conseillerNumerique: false },
   creation: creationExistante,
   identifiantV1: null,
   precedente,
@@ -111,7 +113,11 @@ const ports: EnregistrerUnAtelierCollectifPorts = {
   tagsUtilisables: async () => [],
   rendezVousDUnAutreMediateur: async () => false,
   rendezVousDejaSaisi: async () => false,
-  employeuseDeLaDate: async () => null,
+  situationDeLaDate: async () => ({
+    employeuse: null,
+    conseillerNumerique: false,
+  }),
+  communeDeLEmployeuse: async () => null,
   creer: async () => undefined,
   modifier: async () => undefined,
   marquerLeRendezVousHonore: async () => undefined,
@@ -155,6 +161,7 @@ const atelier: AtelierCollectif = {
   notes: null,
   origine: { _tag: 'Saisie' },
   employeuse: null,
+  conseillerNumerique: false,
   creation: maintenant,
   modification: maintenant,
   titre: null,
@@ -266,19 +273,23 @@ describe('enregistrer un atelier collectif', () => {
       }),
     },
     {
-      cas: 'rattache l’atelier à l’employeuse du jour',
+      cas: 'rattache l’atelier à l’employeuse et au statut de conseiller numérique du jour',
       ports: {
         ...ports,
-        employeuseDeLaDate: async () => ({
-          id: EmployeuseId(17),
-          commune: lyon,
+        situationDeLaDate: async () => ({
+          employeuse: { id: EmployeuseId(17), commune: lyon },
+          conseillerNumerique: true,
         }),
       },
       entree: { saisie, mediateurId },
       attendu: success({
         ecriture: {
           _tag: 'Creation',
-          activite: { ...atelier, employeuse: EmployeuseId(17) },
+          activite: {
+            ...atelier,
+            employeuse: EmployeuseId(17),
+            conseillerNumerique: true,
+          },
         },
         rendezVousHonore: null,
       }),

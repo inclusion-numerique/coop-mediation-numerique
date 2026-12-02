@@ -11,7 +11,6 @@ import {
   dateDActiviteBornee,
   dateDActiviteDuJour,
   type EcritureDeMediation,
-  type EmployeuseALaDate,
   type Equipement,
   type LieuSaisi,
   lieuDeLaSaisie,
@@ -21,6 +20,8 @@ import {
   type Origine,
   type ProfilAnonyme,
   type RdvId,
+  type SituationDuJour,
+  situationFigee,
   type TagId,
   type Thematiques,
 } from '../../../domain'
@@ -68,7 +69,7 @@ export const accompagnementDeLaSaisie = ({
   id,
   mediateurId,
   beneficiaire,
-  employeuse,
+  situation,
   origine,
   creation,
   maintenant,
@@ -77,7 +78,7 @@ export const accompagnementDeLaSaisie = ({
   readonly id: ActiviteId
   readonly mediateurId: MediateurId
   readonly beneficiaire: BeneficiaireAccompagne
-  readonly employeuse: EmployeuseALaDate | null
+  readonly situation: SituationDuJour
   readonly origine: Origine
   readonly creation: Date
   readonly maintenant: Date
@@ -90,13 +91,13 @@ export const accompagnementDeLaSaisie = ({
     mediateurId,
     date: date.data,
     duree: saisie.duree,
-    lieu: lieuDeLaSaisie(saisie.lieu, employeuse),
+    lieu: lieuDeLaSaisie(saisie.lieu, situation.employeuse),
     thematiques: saisie.thematiques,
     equipement: saisie.equipement,
     tags: saisie.tags,
     notes: saisie.notes,
     origine,
-    employeuse: employeuse?.id ?? null,
+    ...situationFigee(situation),
     creation,
     modification: maintenant,
     beneficiaire,

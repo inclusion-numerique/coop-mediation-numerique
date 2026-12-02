@@ -17,7 +17,7 @@ import { dureesFrequentesDuMediateur } from '@/features/activites/implementation
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
 import { authenticateMediateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { beneficiairesLesPlusSuivis } from '@/features/beneficiaire/abilities/rechercher-beneficiaires/implementations/prisma/beneficiaires-les-plus-suivis.query'
-import { consulterEmployeuseAUneDate } from '@/features/employeuse/abilities/consulter-employeuse-a-une-date/domain/consulter-employeuse-a-une-date'
+import { consulterLaSituationAUneDate } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/domain/consulter-la-situation-a-une-date'
 import RattacherEmployeusePage from '@/features/employeuse/abilities/rattacher-a-une-employeuse/ui/pages/RattacherEmployeusePage'
 import RattacherEmployeuseForm from '@/features/employeuse/abilities/rattacher-a-une-employeuse/ui/slots/RattacherEmployeuseForm.slot'
 import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
@@ -42,12 +42,13 @@ const UpdateCraIndividuelPage = async ({
   const user = await authenticateMediateur()
 
   const maintenant = new Date()
-  const { data: employeuse } = await consulterEmployeuseAUneDate({
+  const {
+    data: { employeuse },
+  } = await consulterLaSituationAUneDate({
     lireLEmploiActuel,
   })({
     utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
     date: maintenant,
-    maintenant,
   })
 
   if (!employeuse) {

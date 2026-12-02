@@ -75,6 +75,8 @@ const precedente = { lieuActiviteId, suivis: [], anonymesOrphelins: [] }
 
 const existante: ActiviteDeMediationExistante = {
   type: TypeDActivite('Individuel'),
+  date: DateDActivite('2026-11-05'),
+  situation: { employeuse: null, conseillerNumerique: false },
   creation: creationExistante,
   identifiantV1: null,
   precedente,
@@ -88,7 +90,11 @@ const ports: EnregistrerUnAccompagnementIndividuelPorts = {
   tagsUtilisables: async () => [],
   rendezVousDUnAutreMediateur: async () => false,
   rendezVousDejaSaisi: async () => false,
-  employeuseDeLaDate: async () => null,
+  situationDeLaDate: async () => ({
+    employeuse: null,
+    conseillerNumerique: false,
+  }),
+  communeDeLEmployeuse: async () => null,
   creer: async () => undefined,
   modifier: async () => undefined,
   marquerLeRendezVousHonore: async () => undefined,
@@ -148,6 +154,7 @@ const accompagnement: AccompagnementIndividuel = {
   notes: null,
   origine: { _tag: 'Saisie' },
   employeuse: null,
+  conseillerNumerique: false,
   creation: maintenant,
   modification: maintenant,
   beneficiaire: { _tag: 'Anonyme', dejaAccompagne: true, profil },
@@ -258,7 +265,7 @@ describe('enregistrer un accompagnement individuel', () => {
       }),
     },
     {
-      cas: 'garde l’origine d’un accompagnement importé de la V1',
+      cas: 'garde l’origine d’un accompagnement importé de la V1 et le compte pour le dispositif',
       ports: {
         ...ports,
         activiteDuMediateur: async () => ({
@@ -276,6 +283,7 @@ describe('enregistrer un accompagnement individuel', () => {
               _tag: 'ImportV1',
               identifiant: IdentifiantCraV1('cra-v1'),
             },
+            conseillerNumerique: true,
           },
           precedente,
         },
@@ -342,12 +350,12 @@ describe('enregistrer un accompagnement individuel', () => {
       }),
     },
     {
-      cas: 'rattache l’accompagnement à distance à l’employeuse du jour et à sa commune',
+      cas: 'rattache l’accompagnement à distance à l’employeuse du jour, à sa commune et au statut de conseiller numérique',
       ports: {
         ...ports,
-        employeuseDeLaDate: async () => ({
-          id: EmployeuseId(17),
-          commune: lyon,
+        situationDeLaDate: async () => ({
+          employeuse: { id: EmployeuseId(17), commune: lyon },
+          conseillerNumerique: true,
         }),
       },
       entree: { saisie, mediateurId },
@@ -358,6 +366,7 @@ describe('enregistrer un accompagnement individuel', () => {
             ...accompagnement,
             lieu: { _tag: 'ADistance', communeDeRattachement: lyon },
             employeuse: EmployeuseId(17),
+            conseillerNumerique: true,
           },
         },
         rendezVousHonore: null,

@@ -4,6 +4,8 @@ import {
   type ActiviteDeMediationDuMediateur,
   ActiviteId,
   BeneficiaireId,
+  DateDActivite,
+  EmployeuseId,
   IdentifiantCraV1,
   LieuActiviteId,
   type RendezVousDejaSaisi,
@@ -34,6 +36,9 @@ export const activiteDeMediationDuMediateur: ActiviteDeMediationDuMediateur =
       where: { id, mediateurId, suppression: null },
       select: {
         type: true,
+        date: true,
+        structureEmployeuseMainId: true,
+        conseillerNumerique: true,
         structureId: true,
         creation: true,
         v1CraId: true,
@@ -50,6 +55,14 @@ export const activiteDeMediationDuMediateur: ActiviteDeMediationDuMediateur =
 
     return {
       type: TypeDActivite(activite.type),
+      date: DateDActivite(activite.date.toISOString().slice(0, 10)),
+      situation: {
+        employeuse:
+          activite.structureEmployeuseMainId === null
+            ? null
+            : EmployeuseId(activite.structureEmployeuseMainId),
+        conseillerNumerique: activite.conseillerNumerique,
+      },
       creation: activite.creation,
       identifiantV1:
         activite.v1CraId === null ? null : IdentifiantCraV1(activite.v1CraId),

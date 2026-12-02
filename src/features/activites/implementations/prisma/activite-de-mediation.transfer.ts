@@ -52,6 +52,7 @@ export const activiteDeMediationSelect = {
   rdvId: true,
   v1CraId: true,
   structureEmployeuseMainId: true,
+  conseillerNumerique: true,
   typeLieu: true,
   structureId: true,
   lieuCommune: true,
@@ -446,6 +447,7 @@ export const activiteDeMediationToDomain = (
       row.structureEmployeuseMainId === null
         ? null
         : EmployeuseId(row.structureEmployeuseMainId),
+    conseillerNumerique: row.conseillerNumerique,
     creation: row.creation,
     modification: row.modification,
   }
@@ -646,6 +648,7 @@ export const activiteDeMediationFromDomain = (
         ? activite.origine.identifiant
         : null,
     structureEmployeuseMainId: activite.employeuse,
+    conseillerNumerique: activite.conseillerNumerique,
     typeLieu: activite.lieu._tag,
     structureId:
       activite.lieu._tag === 'LieuActivite'

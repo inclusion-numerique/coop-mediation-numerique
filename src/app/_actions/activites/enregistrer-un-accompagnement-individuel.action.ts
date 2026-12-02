@@ -12,8 +12,10 @@ import {
   creerLActiviteDeMediation,
   modifierLActiviteDeMediation,
 } from '@/features/activites/implementations/prisma/activite-de-mediation.mutation'
+import { adresseDeLEmployeuse } from '@/features/activites/implementations/prisma/adresse-de-l-employeuse.query'
 import {
-  employeuseDeLaDateDepuis,
+  communeDeLEmployeuseDepuis,
+  situationDeLaDateDepuis,
   tagsUtilisablesDepuis,
 } from '@/features/activites/implementations/prisma/fournisseurs-de-la-saisie.transfer'
 import {
@@ -24,7 +26,7 @@ import {
 } from '@/features/activites/implementations/prisma/saisie-de-mediation.query'
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { consulterEmployeuseAUneDate } from '@/features/employeuse/abilities/consulter-employeuse-a-une-date/domain/consulter-employeuse-a-une-date'
+import { consulterLaSituationAUneDate } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/domain/consulter-la-situation-a-une-date'
 import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
 import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/emploi-actuel.query'
 import { lieuUtilisablePar } from '@/features/lieux-activite/abilities/verifier-un-lieu-d-activite/implementations/prisma/lieu-utilisable-par.where'
@@ -87,13 +89,14 @@ export const enregistrerUnAccompagnementIndividuelAction = actionBuilder()
           activiteDuMediateur: activiteDeMediationDuMediateur,
           nouvelIdentifiant: nouvelIdentifiantDActivite,
           beneficiaireDuMediateur,
-          employeuseDeLaDate: employeuseDeLaDateDepuis((date) =>
-            consulterEmployeuseAUneDate({ lireLEmploiActuel })({
+          situationDeLaDate: situationDeLaDateDepuis((date) =>
+            consulterLaSituationAUneDate({ lireLEmploiActuel })({
               utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
               date,
-              maintenant,
             }).then(({ data }) => data),
           ),
+          communeDeLEmployeuse:
+            communeDeLEmployeuseDepuis(adresseDeLEmployeuse),
           lieuUtilisable: lieuUtilisablePar(user.mediateur?.id ?? null),
           tagsUtilisables: tagsUtilisablesDepuis(
             tagsVisiblesPar(acteurDe(profilDeLaSession(user))),

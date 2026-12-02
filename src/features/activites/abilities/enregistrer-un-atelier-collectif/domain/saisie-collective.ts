@@ -11,7 +11,6 @@ import {
   dateDActiviteBornee,
   dateDActiviteDuJour,
   type EcritureDeMediation,
-  type EmployeuseALaDate,
   type Equipement,
   type LieuSaisi,
   lieuDeLaSaisie,
@@ -22,6 +21,8 @@ import {
   type ParticipantsAnonymes,
   participantsDeLAtelier,
   type RdvId,
+  type SituationDuJour,
+  situationFigee,
   type TagId,
   type Thematiques,
   type TitreDAtelier,
@@ -52,7 +53,7 @@ export const atelierDeLaSaisie = ({
   saisie,
   id,
   mediateurId,
-  employeuse,
+  situation,
   origine,
   creation,
   maintenant,
@@ -60,7 +61,7 @@ export const atelierDeLaSaisie = ({
   readonly saisie: SaisieCollective
   readonly id: ActiviteId
   readonly mediateurId: MediateurId
-  readonly employeuse: EmployeuseALaDate | null
+  readonly situation: SituationDuJour
   readonly origine: Origine
   readonly creation: Date
   readonly maintenant: Date
@@ -81,13 +82,13 @@ export const atelierDeLaSaisie = ({
     mediateurId,
     date: date.data,
     duree: saisie.duree,
-    lieu: lieuDeLaSaisie(saisie.lieu, employeuse),
+    lieu: lieuDeLaSaisie(saisie.lieu, situation.employeuse),
     thematiques: saisie.thematiques,
     equipement: saisie.equipement,
     tags: saisie.tags,
     notes: saisie.notes,
     origine,
-    employeuse: employeuse?.id ?? null,
+    ...situationFigee(situation),
     creation,
     modification: maintenant,
     titre: saisie.titre,

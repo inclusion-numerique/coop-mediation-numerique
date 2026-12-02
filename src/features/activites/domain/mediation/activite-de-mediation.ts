@@ -140,6 +140,7 @@ type Commun = {
   readonly notes: Notes | null
   readonly origine: Origine
   readonly employeuse: EmployeuseId | null
+  readonly conseillerNumerique: boolean
   readonly creation: Date
   readonly modification: Date
 }

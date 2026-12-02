@@ -45,6 +45,7 @@ const accompagnement: AccompagnementIndividuel = {
   notes: Notes('<p>À revoir</p>'),
   origine: { _tag: 'Saisie' },
   employeuse: null,
+  conseillerNumerique: false,
   creation: instant,
   modification: instant,
   beneficiaire: {

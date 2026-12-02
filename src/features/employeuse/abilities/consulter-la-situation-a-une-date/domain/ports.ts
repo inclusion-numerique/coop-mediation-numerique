@@ -1,5 +1,5 @@
 import type { LireLEmploiActuel } from '../../../domain/ports'
 
-export type ConsulterEmployeuseAUneDatePorts = {
+export type ConsulterLaSituationAUneDatePorts = {
   readonly lireLEmploiActuel: LireLEmploiActuel
 }

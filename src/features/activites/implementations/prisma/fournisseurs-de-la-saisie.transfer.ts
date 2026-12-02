@@ -1,21 +1,27 @@
 import {
   Commune,
+  type CommuneDeLEmployeuse,
   type DateDActivite,
-  type EmployeuseDeLaDate,
   EmployeuseId,
   NomDeTag,
+  type SituationDeLaDate,
   TagId,
   type TagsUtilisables,
 } from '../../domain'
 
 type TagFourni = { readonly id: string; readonly nom: string }
 
-type EmployeuseFournie = {
-  readonly id: number
-  readonly adresse: {
-    readonly commune: string
-    readonly codePostal: string
-    readonly codeInsee: string
+type AdresseFournie = {
+  readonly commune: string
+  readonly codePostal: string
+  readonly codeInsee: string
+}
+
+type SituationFournie = {
+  readonly conseillerNumerique: boolean
+  readonly employeuse: {
+    readonly id: number
+    readonly adresse: AdresseFournie | null
   } | null
 }
 
@@ -32,23 +38,38 @@ export const tagsUtilisablesDepuis =
 export const instantDuJour = (date: DateDActivite): Date =>
   new Date(`${date}T00:00:00.000Z`)
 
-export const employeuseDeLaDateDepuis =
+const communeFournie = (adresse: AdresseFournie | null): Commune | null =>
+  adresse === null
+    ? null
+    : Commune.safe({
+        nom: adresse.commune,
+        codePostal: adresse.codePostal,
+        codeInsee: adresse.codeInsee,
+      })
+
+export const situationDeLaDateDepuis =
   (
-    employeuseALaDate: (date: Date) => Promise<EmployeuseFournie | null>,
-  ): EmployeuseDeLaDate =>
+    situationALaDate: (date: Date) => Promise<SituationFournie>,
+  ): SituationDeLaDate =>
   async (date) => {
-    const employeuse = await employeuseALaDate(instantDuJour(date))
-    if (employeuse === null) return null
-    const { adresse } = employeuse
+    const { conseillerNumerique, employeuse } = await situationALaDate(
+      instantDuJour(date),
+    )
     return {
-      id: EmployeuseId(employeuse.id),
-      commune:
-        adresse === null
+      conseillerNumerique,
+      employeuse:
+        employeuse === null
           ? null
-          : Commune.safe({
-              nom: adresse.commune,
-              codePostal: adresse.codePostal,
-              codeInsee: adresse.codeInsee,
-            }),
+          : {
+              id: EmployeuseId(employeuse.id),
+              commune: communeFournie(employeuse.adresse),
+            },
     }
   }
+
+export const communeDeLEmployeuseDepuis =
+  (
+    adresseDeLEmployeuse: (id: number) => Promise<AdresseFournie | null>,
+  ): CommuneDeLEmployeuse =>
+  async (id) =>
+    communeFournie(await adresseDeLEmployeuse(id))

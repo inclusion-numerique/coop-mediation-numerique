@@ -18,8 +18,17 @@ export type ActiviteDeMediationPrecedente = {
   readonly anonymesOrphelins: readonly BeneficiaireId[]
 }
 
+// Ce que la saisie a figé : l'employeuse du médiateur et son statut de
+// conseiller numérique à la date de l'activité.
+export type SituationFigee = {
+  readonly employeuse: EmployeuseId | null
+  readonly conseillerNumerique: boolean
+}
+
 export type ActiviteDeMediationExistante = {
   readonly type: TypeDActivite
+  readonly date: DateDActivite
+  readonly situation: SituationFigee
   readonly creation: Date
   readonly identifiantV1: IdentifiantCraV1 | null
   readonly precedente: ActiviteDeMediationPrecedente
@@ -56,9 +65,21 @@ export type EmployeuseALaDate = {
   readonly commune: Commune | null
 }
 
-export type EmployeuseDeLaDate = (
+export type SituationDuJour = {
+  readonly employeuse: EmployeuseALaDate | null
+  readonly conseillerNumerique: boolean
+}
+
+export type SituationDeLaDate = (
   date: DateDActivite,
-) => Promise<EmployeuseALaDate | null>
+) => Promise<SituationDuJour>
+
+export type CommuneDeLEmployeuse = (id: EmployeuseId) => Promise<Commune | null>
+
+export type SituationDeLaSaisiePorts = {
+  readonly situationDeLaDate: SituationDeLaDate
+  readonly communeDeLEmployeuse: CommuneDeLEmployeuse
+}
 
 type LieuUtilisable = (
   lieu: LieuActiviteId,
@@ -98,7 +119,7 @@ export type SaisieDeMediationPorts = EnregistrementDeMediationPorts &
   LieuVerifiePorts &
   RendezVousVerifiePorts &
   EcritureDeMediationPorts &
-  RendezVousHonorePorts & {
+  RendezVousHonorePorts &
+  SituationDeLaSaisiePorts & {
     readonly tagsUtilisables: TagsUtilisables
-    readonly employeuseDeLaDate: EmployeuseDeLaDate
   }

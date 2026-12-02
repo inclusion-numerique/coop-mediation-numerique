@@ -116,11 +116,13 @@ export const seedContrat = async ({
   employeuseId,
   debut,
   fin,
+  rupture = null,
 }: {
   userId: string
   employeuseId: number
   debut: Date | null
   fin: Date | null
+  rupture?: Date | null
 }): Promise<void> => {
   const personneId = await personneDe(userId)
   const { id } = await prismaClient.contratMain.create({
@@ -129,6 +131,7 @@ export const seedContrat = async ({
       structureId: employeuseId,
       dateDebut: debut,
       dateFin: fin,
+      dateRupture: rupture,
     },
     select: { id: true },
   })

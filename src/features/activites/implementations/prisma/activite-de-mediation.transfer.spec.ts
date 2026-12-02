@@ -75,6 +75,7 @@ const individuelMinimal: AccompagnementIndividuel = {
   notes: null,
   origine: { _tag: 'Saisie' },
   employeuse: null,
+  conseillerNumerique: false,
   creation: instant,
   modification: instant,
   beneficiaire: {
@@ -118,6 +119,7 @@ const individuelComplet: AccompagnementIndividuel = {
   notes: Notes('<p>Prochain rendez-vous dans un mois</p>'),
   origine: { _tag: 'RendezVous', rdvId: RdvId(4242) },
   employeuse: EmployeuseId(17),
+  conseillerNumerique: true,
   beneficiaire: {
     _tag: 'Anonyme',
     dejaAccompagne: true,

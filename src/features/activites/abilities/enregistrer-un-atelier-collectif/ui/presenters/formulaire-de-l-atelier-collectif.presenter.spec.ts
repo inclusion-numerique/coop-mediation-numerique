@@ -57,6 +57,7 @@ const atelier = (): AtelierCollectif => {
     notes: null,
     origine: { _tag: 'Saisie' },
     employeuse: null,
+    conseillerNumerique: false,
     creation: instant,
     modification: instant,
     titre: TitreDAtelier('Découvrir sa messagerie'),
