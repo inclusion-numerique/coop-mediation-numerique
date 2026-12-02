@@ -5,6 +5,7 @@ import { createStopwatch } from '@/libraries/chronometre'
 import { executeAnonymiserLesComptesInactifs } from './anonymiser-les-comptes-inactifs/anonymiser-les-comptes-inactifs.execution'
 import { executeInactiveUsersReminders } from './inactive-users-reminders/inactive-users-reminders.execution'
 import type { Job, JobExecutor, JobName } from './jobs'
+import { executeRecalerLaSituationDesActivites } from './recaler-la-situation-des-activites/recaler-la-situation-des-activites.execution'
 import { executeRemoveOrphanBrevoContacts } from './remove-orphan-brevo-contacts/remove-orphan-brevo-contacts.execution'
 import { executeRetirerLesRolesVacants } from './retirer-les-roles-vacants/retirer-les-roles-vacants.execution'
 import { executeSyncRdvspData } from './sync-rdvsp-data/sync-rdvsp-data.execution'
@@ -16,6 +17,7 @@ const jobExecutors: {
 } = {
   'anonymiser-les-comptes-inactifs': executeAnonymiserLesComptesInactifs,
   'inactive-users-reminders': executeInactiveUsersReminders,
+  'recaler-la-situation-des-activites': executeRecalerLaSituationDesActivites,
   'remove-orphan-brevo-contacts': executeRemoveOrphanBrevoContacts,
   'retirer-les-roles-vacants': executeRetirerLesRolesVacants,
   'sync-rdvsp-data': executeSyncRdvspData,

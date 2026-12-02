@@ -191,12 +191,14 @@ export type {
   ActiviteDeMediationExistante,
   CommuneDeLEmployeuse,
   CreerLActiviteDeMediation,
+  EmployeuseALaDate,
   ModifierLActiviteDeMediation,
   RendezVousDejaSaisi,
   RendezVousDUnAutreMediateur,
   SaisieDeMediationPorts,
   SituationDeLaDate,
   SituationDuJour,
+  SituationFigee,
   TagsUtilisables,
 } from './ports'
 export { Precision } from './precision'
