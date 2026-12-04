@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 const destinationsAutorisees: ReadonlySet<string> = new Set([
   'https://identite.proconnect.gouv.fr/personal-information',
+  'https://identite.proconnect.gouv.fr/manage-organizations',
 ])
 
 export const GET = async (request: NextRequest) => {

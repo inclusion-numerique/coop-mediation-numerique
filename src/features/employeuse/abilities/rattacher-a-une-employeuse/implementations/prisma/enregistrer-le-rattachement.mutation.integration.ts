@@ -61,6 +61,7 @@ const importer = ({
   rattacher({
     userId: UtilisateurId(userId),
     source: { _tag: 'ProConnect', siret },
+    maintenant: new Date(),
   })
 
 const employeusesActivesDe = async (userId: string) =>
@@ -191,6 +192,35 @@ describe('rattacher une employeuse depuis ProConnect', () => {
       }),
     )
     expect(await employeusesActivesDe(CONSEILLER)).not.toContain(
+      state.proconnectMainId,
+    )
+  })
+
+  test('conseiller numerique encore en poste dont le contrat est rompu, sans contrat actif : rattaché au SIRET fourni', async () => {
+    await prismaClient.personneMain.create({
+      data: {
+        coopId: CONSEILLER,
+        affectationsEmploi: {
+          create: {
+            structureAdministrativeId: state.otherMainId,
+            source: 'idposte',
+            estActive: true,
+          },
+        },
+        contrats: {
+          create: {
+            structureId: state.otherMainId,
+            dateDebut: new Date('2024-01-01'),
+            dateFin: new Date('2026-12-31'),
+            dateRupture: new Date('2026-06-30'),
+          },
+        },
+      },
+    })
+
+    await importer({ userId: CONSEILLER, siret: Siret(PROCONNECT_SIRET) })
+
+    expect(await employeusesActivesDe(CONSEILLER)).toContain(
       state.proconnectMainId,
     )
   })

@@ -98,6 +98,7 @@ When('je le rattache à {string}', async (nom: string) => {
   await rattacher({
     userId: UtilisateurId(contexte.inscritId),
     source: { _tag: 'Saisie', identite: identitePour(nom) },
+    maintenant: new Date(),
   })
 })
 
@@ -105,6 +106,7 @@ When('je le rattache à nouveau à {string}', async (nom: string) => {
   await rattacher({
     userId: UtilisateurId(contexte.inscritId),
     source: { _tag: 'Saisie', identite: identitePour(nom) },
+    maintenant: new Date(),
   })
 })
 

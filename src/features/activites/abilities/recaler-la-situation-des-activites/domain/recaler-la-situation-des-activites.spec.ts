@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { success } from '@/libraries/result'
 import {
+  type ActiviteARecaler,
   ActiviteId,
   Commune,
   DateDActivite,
@@ -8,7 +9,7 @@ import {
   UtilisateurId,
 } from '../../../domain'
 import type { RecalerLaSituationDesActivitesPorts } from './ports'
-import type { ActiviteARecaler, ContratDuJour } from './recalage'
+import type { ContratDuJour } from './recalage'
 import {
   type ActivitesRecalees,
   type PointDeDepart,

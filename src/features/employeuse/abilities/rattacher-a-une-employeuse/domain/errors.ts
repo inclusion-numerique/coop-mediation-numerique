@@ -1,3 +1,5 @@
+import type { UtilisateurIntrouvable } from '../../../domain/errors'
+
 export type SireneIndisponible = {
   readonly _tag: 'SireneIndisponible'
 }
@@ -12,14 +14,6 @@ export type IdentiteInexploitable = {
 
 export const IdentiteInexploitable = (): IdentiteInexploitable => ({
   _tag: 'IdentiteInexploitable',
-})
-
-export type UtilisateurIntrouvable = {
-  readonly _tag: 'UtilisateurIntrouvable'
-}
-
-export const UtilisateurIntrouvable = (): UtilisateurIntrouvable => ({
-  _tag: 'UtilisateurIntrouvable',
 })
 
 export type EchecDeRattacherAUneEmployeuse =

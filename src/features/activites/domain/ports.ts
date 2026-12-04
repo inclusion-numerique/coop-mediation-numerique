@@ -9,20 +9,16 @@ import type { LieuActiviteId } from './identifiants/lieu-activite-id'
 import type { MediateurId } from './identifiants/mediateur-id'
 import type { RdvId } from './identifiants/rdv-id'
 import type { TagId } from './identifiants/tag-id'
+import type { UtilisateurId } from './identifiants/utilisateur-id'
 import type { ActiviteDeMediation } from './mediation/activite-de-mediation'
+import type { SituationFigee } from './mediation/situation-figee'
 import type { TypeDActivite } from './mediation/type-d-activite'
+import type { ActiviteRecalee } from './recalage/activite-recalee'
 
 export type ActiviteDeMediationPrecedente = {
   readonly lieuActiviteId: LieuActiviteId | null
   readonly suivis: readonly BeneficiaireId[]
   readonly anonymesOrphelins: readonly BeneficiaireId[]
-}
-
-// Ce que la saisie a figé : l'employeuse du médiateur et son statut de
-// conseiller numérique à la date de l'activité.
-export type SituationFigee = {
-  readonly employeuse: EmployeuseId | null
-  readonly conseillerNumerique: boolean
 }
 
 export type ActiviteDeMediationExistante = {
@@ -123,3 +119,8 @@ export type SaisieDeMediationPorts = EnregistrementDeMediationPorts &
   SituationDeLaSaisiePorts & {
     readonly tagsUtilisables: TagsUtilisables
   }
+
+export type RecalerLesActivites = (recalage: {
+  readonly utilisateurId: UtilisateurId
+  readonly recalees: readonly ActiviteRecalee[]
+}) => Promise<void>

@@ -1,7 +1,7 @@
 import { prismaClient } from '@/configuration/prisma'
 import type { UtilisateurId } from '../../../../domain'
+import { activiteARecalerToDomain } from '../../../../implementations/prisma/activite-a-recaler.transfer'
 import type { ActivitesARecaler } from '../../domain/ports'
-import { activiteARecalerToDomain } from './activite-a-recaler.transfer'
 
 export const activitesARecaler: ActivitesARecaler = async (
   utilisateurId: UtilisateurId,

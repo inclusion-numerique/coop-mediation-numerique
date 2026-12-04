@@ -62,6 +62,7 @@ const options = nextAuthOptions({
       : rattacher({
           userId: utilisateur,
           source: { _tag: 'ProConnect', siret: Siret.safe(siret ?? '') },
+          maintenant: new Date(),
         })
   },
   synchroniserLaPersonne: synchroniserPersonne,

@@ -1,10 +1,7 @@
 import type { DateDActivite } from '../date-d-activite'
-import type {
-  SituationDeLaSaisiePorts,
-  SituationDuJour,
-  SituationFigee,
-} from '../ports'
+import type { SituationDeLaSaisiePorts, SituationDuJour } from '../ports'
 import type { EnregistrementDeMediation } from './enregistrement-de-mediation'
+import type { SituationFigee } from './situation-figee'
 
 const situationConservee =
   ({

@@ -1,4 +1,8 @@
 import { prismaClient } from '@/configuration/prisma'
+import {
+  contratsDeLaPersonne,
+  contratsDeLaPersonneSelect,
+} from '../../../../implementations/prisma/situation-apres-rupture.transfer'
 import type { LireLeStatutDeConseillerNumerique } from '../../domain/ports'
 
 export const statutDeConseillerNumerique: LireLeStatutDeConseillerNumerique =
@@ -8,6 +12,7 @@ export const statutDeConseillerNumerique: LireLeStatutDeConseillerNumerique =
       select: {
         personneMain: {
           select: {
+            ...contratsDeLaPersonneSelect,
             conseillerNumeriqueEnPoste: { select: { personneId: true } },
           },
         },
@@ -18,5 +23,5 @@ export const statutDeConseillerNumerique: LireLeStatutDeConseillerNumerique =
 
     return user.personneMain?.conseillerNumeriqueEnPoste == null
       ? { _tag: 'HorsPoste' }
-      : { _tag: 'EnPoste' }
+      : { _tag: 'EnPoste', contrats: contratsDeLaPersonne(user.personneMain) }
   }

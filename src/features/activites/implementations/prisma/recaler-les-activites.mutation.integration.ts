@@ -7,7 +7,7 @@ import {
   DateDActivite,
   EmployeuseId,
   UtilisateurId,
-} from '../../../../domain'
+} from '../../domain'
 import { recalerLesActivites } from './recaler-les-activites.mutation'
 
 const etat = {

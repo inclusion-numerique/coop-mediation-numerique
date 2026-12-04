@@ -1,9 +1,10 @@
-import type {
-  ActiviteId,
-  Commune,
-  DateDActivite,
-  EmployeuseALaDate,
-  SituationFigee,
+import {
+  type ActiviteARecaler,
+  type ActiviteRecalee,
+  aChange,
+  communeInchangee,
+  type DateDActivite,
+  type EmployeuseALaDate,
 } from '../../../domain'
 
 export type ContratDuJour =
@@ -11,42 +12,6 @@ export type ContratDuJour =
   | { readonly _tag: 'SousContrat'; readonly employeuse: EmployeuseALaDate }
 
 export type CalendrierDesContrats = (date: DateDActivite) => ContratDuJour
-
-export type ActiviteARecaler =
-  | {
-      readonly _tag: 'ImportV1'
-      readonly id: ActiviteId
-      readonly situation: SituationFigee
-    }
-  | {
-      readonly _tag: 'Saisie'
-      readonly id: ActiviteId
-      readonly date: DateDActivite
-      readonly aDistance: boolean
-      readonly situation: SituationFigee
-    }
-
-type CommuneADistance =
-  | { readonly _tag: 'Inchangee' }
-  | { readonly _tag: 'Rattachee'; readonly commune: Commune | null }
-
-export type ActiviteRecalee =
-  | {
-      readonly _tag: 'ImportV1'
-      readonly id: ActiviteId
-      readonly avant: SituationFigee
-      readonly apres: SituationFigee
-    }
-  | {
-      readonly _tag: 'Saisie'
-      readonly id: ActiviteId
-      readonly date: DateDActivite
-      readonly avant: SituationFigee
-      readonly apres: SituationFigee
-      readonly communeADistance: CommuneADistance
-    }
-
-const communeInchangee: CommuneADistance = { _tag: 'Inchangee' }
 
 const recaleeV1 = (
   activite: Extract<ActiviteARecaler, { _tag: 'ImportV1' }>,
@@ -88,10 +53,6 @@ const recaleeSaisie = (
         : communeInchangee,
   }
 }
-
-const aChange = ({ avant, apres }: ActiviteRecalee): boolean =>
-  avant.employeuse !== apres.employeuse ||
-  avant.conseillerNumerique !== apres.conseillerNumerique
 
 export const recalageDuMediateur = (
   activites: readonly ActiviteARecaler[],

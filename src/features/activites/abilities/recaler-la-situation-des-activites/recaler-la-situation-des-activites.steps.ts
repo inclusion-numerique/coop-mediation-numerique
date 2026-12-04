@@ -6,12 +6,12 @@ import type { ContratDuJour } from '@/features/activites/abilities/recaler-la-si
 import type { RecalageEffectue } from '@/features/activites/abilities/recaler-la-situation-des-activites/domain/recaler-la-situation-des-activites'
 import { recalerLaSituationDesActivites } from '@/features/activites/abilities/recaler-la-situation-des-activites/domain/recaler-la-situation-des-activites'
 import { activitesARecaler } from '@/features/activites/abilities/recaler-la-situation-des-activites/implementations/prisma/activites-a-recaler.query'
-import { recalerLesActivites } from '@/features/activites/abilities/recaler-la-situation-des-activites/implementations/prisma/recaler-les-activites.mutation'
 import {
   type DateDActivite,
   EmployeuseId,
   UtilisateurId,
 } from '@/features/activites/domain'
+import { recalerLesActivites } from '@/features/activites/implementations/prisma/recaler-les-activites.mutation'
 
 type Contrat = {
   readonly employeuseId: number

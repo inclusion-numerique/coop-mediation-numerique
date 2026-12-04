@@ -1,10 +1,10 @@
+import type { ActiviteARecaler, ActiviteRecalee } from '../../domain'
 import {
   ActiviteId,
   DateDActivite,
   EmployeuseId,
   type SituationFigee,
-} from '../../../../domain'
-import type { ActiviteARecaler, ActiviteRecalee } from '../../domain/recalage'
+} from '../../domain'
 
 export type ActiviteARecalerRow = {
   readonly id: string

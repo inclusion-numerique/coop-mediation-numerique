@@ -1,7 +1,6 @@
 import { prismaClient } from '@/configuration/prisma'
 import { Prisma } from '@/generated/prisma/client'
-import type { UtilisateurId } from '../../../../domain'
-import type { RecalerLesActivites } from '../../domain/ports'
+import type { RecalerLesActivites, UtilisateurId } from '../../domain'
 import {
   type RecalageRow,
   recalageFromDomain,
