@@ -115,6 +115,19 @@ Given(
   },
 )
 
+Given(
+  'un médiateur ayant saisi ce mois-ci une activité comptée pour le dispositif conseiller numérique et une autre hors dispositif',
+  async () => {
+    await semer({
+      mediateur: { derniereActivite: null, dernierBeneficiaire: null },
+      activites: [
+        { date: new Date(), supprimeeLe: null, conseillerNumerique: true },
+        { date: new Date(), supprimeeLe: null, conseillerNumerique: false },
+      ],
+    })
+  },
+)
+
 When('les utilisateurs actifs par mois sont mesurés de nouveau', async () => {
   mesureParMois.apres = await utilisateursActifsParMois()
 })
@@ -145,6 +158,18 @@ Then(
     assert.strictEqual(
       (mediateursActifsParMois(mesureParMois.apres).at(-1) ?? 0) -
         (mediateursActifsParMois(mesureParMois.avant).at(-1) ?? 0),
+      attendu,
+    )
+  },
+)
+
+Then(
+  'les conseillers numériques actifs du mois en cours ont augmenté de {int}',
+  (attendu: number) => {
+    assert.ok(mesureParMois.avant && mesureParMois.apres)
+    assert.strictEqual(
+      (mesureParMois.apres.at(-1)?.conseillersActifs ?? 0) -
+        (mesureParMois.avant.at(-1)?.conseillersActifs ?? 0),
       attendu,
     )
   },

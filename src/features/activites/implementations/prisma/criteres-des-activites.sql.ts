@@ -4,7 +4,6 @@ import type {
   THEMATIQUES_RECHERCHEES,
   TYPES_D_ACTIVITE,
 } from '../../domain'
-import { enPosteSql } from './statistiques/conseiller-numerique-en-poste.sql'
 
 const TYPE_EN_BASE: Readonly<
   Record<(typeof TYPES_D_ACTIVITE)[number], string>
@@ -111,7 +110,9 @@ export const conditionsCommunes = (
     (mediateurs) => Prisma.sql`act.mediateur_id = ANY(${mediateurs}::uuid[])`,
   ),
   ...siDefini(criteres.dispositif, (dispositif) =>
-    enPosteSql('u.id', dispositif === 'ConseillersNumeriques'),
+    dispositif === 'ConseillersNumeriques'
+      ? Prisma.sql`act.conseiller_numerique`
+      : Prisma.sql`NOT act.conseiller_numerique`,
   ),
   ...siDefini(criteres.demarche, (demarche) =>
     demarche === 'Avec'

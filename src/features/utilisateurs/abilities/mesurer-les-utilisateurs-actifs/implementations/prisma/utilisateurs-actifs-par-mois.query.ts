@@ -57,11 +57,17 @@ export const utilisateursActifsParMois = async (): Promise<
         '1 month'
       ) AS month
     ),
+    -- Un médiateur compte comme conseiller numérique un mois donné s'il a
+    -- enregistré ce mois-là au moins une activité figée dans le dispositif.
     activites_de_la_periode AS (
-      SELECT DISTINCT date_trunc('month', date) AS month, mediateur_id
+      SELECT
+        date_trunc('month', date) AS month,
+        mediateur_id,
+        bool_or(conseiller_numerique) AS conseiller_numerique
       FROM activites
       WHERE suppression IS NULL
         AND date >= date_trunc('month', CURRENT_DATE - INTERVAL '11 months')
+      GROUP BY 1, 2
     ),
     mediateurs_actifs AS (
       SELECT
@@ -71,12 +77,7 @@ export const utilisateursActifsParMois = async (): Promise<
       FROM users u
       JOIN mediateurs m ON u.id = m.user_id
       JOIN activites_de_la_periode a ON a.mediateur_id = m.id
-      WHERE NOT EXISTS (
-          SELECT 1
-          FROM main.conseiller_numerique_en_poste cn
-          JOIN main.personne p ON p.id = cn.personne_id
-          WHERE p.coop_id = u.id
-        )
+      WHERE NOT a.conseiller_numerique
         AND NOT EXISTS (SELECT 1 FROM coordinateurs c WHERE c.user_id = u.id)
         AND u.deleted IS NULL
         AND u.inscription_validee IS NOT NULL
@@ -90,12 +91,7 @@ export const utilisateursActifsParMois = async (): Promise<
       FROM users u
       JOIN mediateurs m ON u.id = m.user_id
       JOIN activites_de_la_periode a ON a.mediateur_id = m.id
-      WHERE EXISTS (
-          SELECT 1
-          FROM main.conseiller_numerique_en_poste cn
-          JOIN main.personne p ON p.id = cn.personne_id
-          WHERE p.coop_id = u.id
-        )
+      WHERE a.conseiller_numerique
         AND NOT EXISTS (SELECT 1 FROM coordinateurs c WHERE c.user_id = u.id)
         AND u.deleted IS NULL
         AND u.inscription_validee IS NOT NULL

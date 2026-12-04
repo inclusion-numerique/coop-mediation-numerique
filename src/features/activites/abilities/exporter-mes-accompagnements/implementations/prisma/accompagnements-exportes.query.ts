@@ -1,7 +1,6 @@
 import { prismaClient } from '@/configuration/prisma'
 import { Prisma } from '@/generated/prisma/client'
 import { filtreDesActivites } from '../../../../implementations/prisma/criteres-des-activites.sql'
-import { enPosteSql } from '../../../../implementations/prisma/statistiques/conseiller-numerique-en-poste.sql'
 import { dansLaPeriodeDAppartenance } from '../../../../implementations/prisma/statistiques/periode-d-appartenance.sql'
 import type {
   AccompagnementsExportes,
@@ -39,11 +38,9 @@ const activitesRetenues = (
     SELECT act.id::text AS id,
            act.date::text AS jour,
            act.creation::text AS creation,
-           ${enPosteSql('u.id', true)} AS conseiller_numerique
+           act.conseiller_numerique
     FROM activites act
       LEFT JOIN lieu_inclusion str ON str.id = act.structure_id
-      LEFT JOIN mediateurs med ON med.id = act.mediateur_id
-      LEFT JOIN users u ON u.id = med.user_id
     WHERE act.mediateur_id = ANY(${[...perimetre]}::uuid[])
       AND act.suppression IS NULL
       AND ${dansLaPeriodeDAppartenance(coordinateurId)}

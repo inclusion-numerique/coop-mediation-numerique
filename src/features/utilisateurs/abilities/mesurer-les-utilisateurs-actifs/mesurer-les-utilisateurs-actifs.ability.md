@@ -57,3 +57,13 @@
 * Et un médiateur coordinateur qui a saisi une activité ce mois-ci
 * Quand les utilisateurs actifs par mois sont mesurés de nouveau
 * Alors les médiateurs actifs du mois en cours ont augmenté de 0
+
+## Règle: Un médiateur compte parmi les conseillers numériques d'un mois s'il y a saisi au moins une activité figée dans le dispositif
+
+### Scénario: Une seule activité du dispositif dans le mois suffit
+
+* Étant donné les utilisateurs actifs par mois déjà mesurés
+* Et un médiateur ayant saisi ce mois-ci une activité comptée pour le dispositif conseiller numérique et une autre hors dispositif
+* Quand les utilisateurs actifs par mois sont mesurés de nouveau
+* Alors les conseillers numériques actifs du mois en cours ont augmenté de 1
+* Et les médiateurs actifs du mois en cours ont augmenté de 0

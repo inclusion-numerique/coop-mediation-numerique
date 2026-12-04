@@ -252,6 +252,7 @@ const semerUneActivite = async (
     residence,
     codePostal,
     codeInsee,
+    dispositif,
   } = ligne
   const nombreDAnonymes = nombre(anonymes, suivis ? 0 : 1)
   const nombreDeSuivis = nombre(suivis, 0)
@@ -282,6 +283,7 @@ const semerUneActivite = async (
       materiel: listeDe(Materiel)(materiel),
       suppression: supprimee === 'oui' ? new Date() : null,
       v1CraId: v1 === 'oui' ? v4() : null,
+      conseillerNumerique: dispositif === 'conseiller numérique',
       structureEmployeuseMainId: employeuse
         ? await employeuseNommee(employeuse)
         : null,

@@ -329,6 +329,7 @@ export type CompteDeListe = {
   readonly activites?: readonly {
     readonly date: Date
     readonly supprimeeLe: Date | null
+    readonly conseillerNumerique?: boolean
   }[]
   readonly fixture?: boolean
   readonly coordinateurDeclare?: boolean
@@ -534,14 +535,17 @@ export const semerUnCompteDeListe = async (
 
   if (compte.activites && mediateur)
     await prismaClient.activite.createMany({
-      data: compte.activites.map(({ date, supprimeeLe }) => ({
-        mediateurId: mediateur.id,
-        type: 'Individuel',
-        typeLieu: 'Autre',
-        date,
-        duree: 60,
-        suppression: supprimeeLe,
-      })),
+      data: compte.activites.map(
+        ({ date, supprimeeLe, conseillerNumerique = false }) => ({
+          mediateurId: mediateur.id,
+          type: 'Individuel',
+          typeLieu: 'Autre',
+          date,
+          duree: 60,
+          suppression: supprimeeLe,
+          conseillerNumerique,
+        }),
+      ),
     })
 
   if (compte.lieuId && mediateur)

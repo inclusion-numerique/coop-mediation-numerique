@@ -129,9 +129,11 @@ const accompagnementsSemes = new Set<{
 export const semerUnAccompagnementDansLaCommune = async ({
   codeInsee,
   date,
+  conseillerNumerique = false,
 }: {
   codeInsee: string
   date: Date
+  conseillerNumerique?: boolean
 }): Promise<void> => {
   const userId = v4()
 
@@ -154,6 +156,7 @@ export const semerUnAccompagnementDansLaCommune = async ({
       lieuCodeInsee: codeInsee,
       date,
       duree: 60,
+      conseillerNumerique,
       accompagnements: { create: { beneficiaireId: beneficiaire.id } },
     },
   })
