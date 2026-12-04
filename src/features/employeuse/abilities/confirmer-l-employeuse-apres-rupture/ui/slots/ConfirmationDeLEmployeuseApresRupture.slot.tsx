@@ -61,12 +61,7 @@ export const ConfirmationDeLEmployeuseApresRupture = ({
           <p className="fr-text--sm">
             Si oui, les activités que vous avez enregistrées depuis la fin de
             votre contrat lui seront rattachées. Sinon, vous serez déconnecté de
-            la Coop et conduit vers ProConnect, qui pourra vous demander de vous
-            reconnecter avant de choisir votre organisation.
-          </p>
-          <p className="fr-text--sm">
-            Si vous vous connectez avec le compte de votre administration, c’est
-            auprès d’elle qu’il faut faire modifier votre organisation.
+            la Coop et conduit vers ProConnect.
           </p>
           <ButtonsGroup
             inlineLayoutWhen="md and up"
@@ -89,12 +84,8 @@ export const ConfirmationDeLEmployeuseApresRupture = ({
         <>
           <p>
             Aucune structure n’est rattachée à votre compte ProConnect.
-            Renseignez votre organisation dans ProConnect, qui pourra vous
-            demander de vous reconnecter, puis reconnectez-vous à la Coop.
-          </p>
-          <p className="fr-text--sm">
-            Si vous vous connectez avec le compte de votre administration, c’est
-            auprès d’elle qu’il faut faire renseigner votre organisation.
+            Renseignez votre organisation dans ProConnect, puis reconnectez-vous
+            à la Coop.
           </p>
           <Button disabled={enCours} onClick={changerDansProConnect}>
             Renseigner ma structure dans ProConnect
