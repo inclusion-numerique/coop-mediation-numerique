@@ -69,11 +69,12 @@ l'utilisateur jusqu'à sa personne, puis ses affectations emploi actives.
 * Quand je consulte l'employeuse courante de cet utilisateur
 * Alors la période d'emploi est inconnue
 
-## Règle: Un terme encore à venir ne termine pas l'emploi
+## Règle: Seule la rupture termine l'emploi
 
-Un contrat à durée déterminée porte sa date de fin dès sa signature. La constater
-ne suffit donc pas : il faut la comparer à aujourd'hui, sans quoi tout CDD est
-annoncé terminé alors que la personne est en poste pour des mois encore.
+Un contrat à durée déterminée porte sa date de fin dès sa signature, et il est
+souvent prolongé sans que cette date soit mise à jour. Elle n'est donc qu'une fin
+prévue, affichée tant qu'elle est devant : seule une rupture passée termine
+l'emploi.
 
 ### Scénario: Un contrat dont le terme est encore devant reste en cours
 
@@ -82,9 +83,16 @@ annoncé terminé alors que la personne est en poste pour des mois encore.
 * Quand je consulte l'employeuse courante de cet utilisateur
 * Alors la période d'emploi est en cours depuis le "2026-03-01" jusqu'au "2099-12-31"
 
-### Scénario: Un contrat dont le terme est passé est bien terminé
+### Scénario: Un contrat dont la fin prévue est passée, sans rupture, reste en cours
 
 * Étant donné un utilisateur affecté à "Association des tests" par la source "coop"
 * Et un contrat chez "Association des tests" courant du "2020-01-01" au "2020-12-31"
 * Quand je consulte l'employeuse courante de cet utilisateur
-* Alors la période d'emploi est terminée le "2020-12-31"
+* Alors la période d'emploi est en cours depuis le "2020-01-01"
+
+### Scénario: Un contrat rompu est terminé à sa rupture
+
+* Étant donné un utilisateur affecté à "Association des tests" par la source "coop"
+* Et un contrat chez "Association des tests" débuté le "2020-01-01" et rompu le "2020-06-30"
+* Quand je consulte l'employeuse courante de cet utilisateur
+* Alors la période d'emploi est terminée le "2020-06-30"

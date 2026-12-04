@@ -39,14 +39,14 @@ const enCoursAvecTerme = PeriodeEmploi({
 const terminee = PeriodeEmploi({
   debut,
   fin,
-  rupture: null,
+  rupture,
   maintenant: apresTousLesTermes,
 })
 
 const termineeSansDebut = PeriodeEmploi({
   debut: null,
-  fin,
-  rupture: null,
+  fin: null,
+  rupture,
   maintenant: apresTousLesTermes,
 })
 
@@ -67,23 +67,33 @@ describe('PeriodeEmploi', () => {
     })
   })
 
-  it('est terminée une fois le terme passé', () => {
-    expect(terminee).toEqual({ _tag: 'terminee', debut, fin })
+  it('est terminée à sa rupture, une fois celle-ci passée, quelle que soit la fin prévue', () => {
+    expect(terminee).toEqual({ _tag: 'terminee', debut, fin: rupture })
   })
 
-  it('retient la rupture comme terme à défaut de date de fin', () => {
+  it('reste en cours une fois la fin prévue passée sans rupture, car le contrat a été prolongé', () => {
     expect(
       PeriodeEmploi({
         debut,
-        fin: null,
-        rupture,
+        fin,
+        rupture: null,
         maintenant: apresTousLesTermes,
       }),
-    ).toEqual({ _tag: 'terminee', debut, fin: rupture })
+    ).toEqual({ _tag: 'enCours', debut, finPrevue: null })
   })
 
-  it('accepte une fin passée sans début, comme la base l’autorise', () => {
-    expect(termineeSansDebut).toEqual({ _tag: 'terminee', debut: null, fin })
+  it('annonce une rupture à venir comme fin prévue', () => {
+    expect(
+      PeriodeEmploi({ debut, fin, rupture, maintenant: avantLeTerme }),
+    ).toEqual({ _tag: 'enCours', debut, finPrevue: rupture })
+  })
+
+  it('accepte une rupture passée sans début, comme la base l’autorise', () => {
+    expect(termineeSansDebut).toEqual({
+      _tag: 'terminee',
+      debut: null,
+      fin: rupture,
+    })
   })
 
   it('est inconnue quand un terme à venir n’a pas de début, plutôt que d’inventer une période', () => {
@@ -111,8 +121,8 @@ describe('dates plates pour les affichages', () => {
     expect(estTerminee(enCoursAvecTerme)).toBe(false)
   })
 
-  it('rend le terme d’un emploi révolu', () => {
-    expect(finEmploi(terminee)).toEqual(fin)
+  it('rend la rupture d’un emploi révolu', () => {
+    expect(finEmploi(terminee)).toEqual(rupture)
   })
 
   it('dit révolu un emploi terminé', () => {
@@ -175,10 +185,10 @@ describe('couvre', () => {
       couverte: true,
     },
     { cas: 'couvre son début', date: debut, couverte: true },
-    { cas: 'couvre sa fin', date: fin, couverte: true },
+    { cas: 'couvre sa rupture', date: rupture, couverte: true },
     {
-      cas: 'ne couvre pas une date après sa fin',
-      date: apresLeTerme,
+      cas: 'ne couvre pas une date après sa rupture',
+      date: fin,
       couverte: false,
     },
   ])('une période terminée $cas', ({ date, couverte }) => {
@@ -189,7 +199,7 @@ describe('couvre', () => {
     expect(couvre(inconnue, avantLeTerme)).toBe(false)
   })
 
-  it('une période terminée sans début connu ne couvre pas même sa fin', () => {
-    expect(couvre(termineeSansDebut, fin)).toBe(false)
+  it('une période terminée sans début connu ne couvre pas même sa rupture', () => {
+    expect(couvre(termineeSansDebut, rupture)).toBe(false)
   })
 })

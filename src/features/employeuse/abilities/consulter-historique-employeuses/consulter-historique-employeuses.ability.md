@@ -32,10 +32,10 @@ rattachement est-il encore actif.
 
 ## Règle: Les dates d'emploi viennent du contrat, quand il en existe un
 
-### Scénario: Un contrat renseigne la période
+### Scénario: Un contrat rompu renseigne la période, jusqu'à sa rupture
 
 * Étant donné un compte rattaché à "Employeuse actuelle" par une affectation active
-* Et un contrat chez "Employeuse actuelle" du "2026-01-01" au "2026-06-30"
+* Et un contrat chez "Employeuse actuelle" du "2026-01-01" rompu le "2026-06-30"
 * Quand je consulte l'historique de ses employeuses
 * Alors la période de "Employeuse actuelle" va du "2026-01-01" au "2026-06-30"
 

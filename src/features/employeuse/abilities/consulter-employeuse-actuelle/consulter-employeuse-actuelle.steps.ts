@@ -107,6 +107,19 @@ Given(
   },
 )
 
+Given(
+  'un contrat chez {string} débuté le {string} et rompu le {string}',
+  async (nom: string, debut: string, rupture: string) => {
+    await seedContrat({
+      userId: contexte.utilisateurId,
+      employeuseId: await employeuseNommee(nom),
+      debut: new Date(debut),
+      fin: null,
+      rupture: new Date(rupture),
+    })
+  },
+)
+
 When("je consulte l'employeuse courante de cet utilisateur", async () => {
   const { data } = await consulterEmployeuseActuelle({ lireLEmploiActuel })({
     utilisateurId: UtilisateurId(contexte.utilisateurId),
