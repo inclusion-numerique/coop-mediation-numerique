@@ -54,3 +54,30 @@
 * Étant donné un médiateur ayant animé un atelier collectif
 * Quand le médiateur enregistre cet atelier comme un accompagnement individuel
 * Alors l'enregistrement de l'accompagnement individuel échoue avec "TypeDActiviteIncompatible"
+
+## Règle: L'accompagnement fige la situation du médiateur à sa date
+
+L'accompagnement est compté pour le dispositif conseiller numérique si le
+médiateur en faisait partie le jour de l'accompagnement. Cette situation dépend
+de la date de l'accompagnement, jamais du moment où il est saisi ou modifié.
+
+### Scénario: L'accompagnement d'un conseiller numérique est compté pour le dispositif
+
+* Étant donné un médiateur exerçant dans un lieu, avec un bénéficiaire suivi
+* Et ce médiateur est conseiller numérique à toute date
+* Quand le médiateur enregistre l'accompagnement de ce bénéficiaire à son lieu d'activité
+* Alors l'accompagnement est compté pour le dispositif conseiller numérique
+
+### Scénario: Modifier l'accompagnement sans changer sa date conserve sa situation
+
+* Étant donné un médiateur conseiller numérique ayant enregistré l'accompagnement de son bénéficiaire suivi
+* Et ce médiateur n'est plus conseiller numérique à aucune date
+* Quand le médiateur porte la durée de cet accompagnement à 45 minutes
+* Alors l'accompagnement est compté pour le dispositif conseiller numérique
+
+### Scénario: Changer la date de l'accompagnement fige la situation à la nouvelle date
+
+* Étant donné un médiateur conseiller numérique ayant enregistré l'accompagnement de son bénéficiaire suivi
+* Et ce médiateur n'est plus conseiller numérique à aucune date
+* Quand le médiateur déplace cet accompagnement au "2026-10-01"
+* Alors l'accompagnement n'est pas compté pour le dispositif conseiller numérique

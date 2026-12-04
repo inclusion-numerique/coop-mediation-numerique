@@ -123,7 +123,9 @@ const enregistrerPar = async (
     activiteDuMediateur: activiteDeMediationDuMediateur,
     nouvelIdentifiant: nouvelIdentifiantDActivite,
     nombreDeSuivisDuMediateur,
-    employeuseDeLaDate: () => Promise.resolve(null),
+    situationDeLaDate: () =>
+      Promise.resolve({ employeuse: null, conseillerNumerique: false }),
+    communeDeLEmployeuse: () => Promise.resolve(null),
     lieuUtilisable: () => Promise.resolve(true),
     tagsUtilisables: () => Promise.resolve([]),
     marquerLeRendezVousHonore: () => Promise.resolve(),

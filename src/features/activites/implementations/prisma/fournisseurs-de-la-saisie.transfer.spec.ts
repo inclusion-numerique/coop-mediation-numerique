@@ -7,8 +7,9 @@ import {
   TagId,
 } from '../../domain'
 import {
-  employeuseDeLaDateDepuis,
+  communeDeLEmployeuseDepuis,
   instantDuJour,
+  situationDeLaDateDepuis,
   tagsUtilisablesDepuis,
 } from './fournisseurs-de-la-saisie.transfer'
 
@@ -19,34 +20,60 @@ describe('fournisseurs de la saisie', () => {
     )
   })
 
-  it("traduit l'employeuse fournie et sa commune", async () => {
-    const employeuse = await employeuseDeLaDateDepuis(async () => ({
-      id: 42,
-      adresse: { commune: 'Lyon', codePostal: '69007', codeInsee: '69387' },
+  it('traduit la situation fournie, son employeuse et sa commune', async () => {
+    const situation = await situationDeLaDateDepuis(async () => ({
+      conseillerNumerique: true,
+      employeuse: {
+        id: 42,
+        adresse: { commune: 'Lyon', codePostal: '69007', codeInsee: '69387' },
+      },
     }))(DateDActivite('2026-03-05'))
-    expect(employeuse).toEqual({
-      id: EmployeuseId(42),
-      commune: Commune({
-        nom: 'Lyon',
-        codePostal: '69007',
-        codeInsee: '69387',
-      }),
+    expect(situation).toEqual({
+      conseillerNumerique: true,
+      employeuse: {
+        id: EmployeuseId(42),
+        commune: Commune({
+          nom: 'Lyon',
+          codePostal: '69007',
+          codeInsee: '69387',
+        }),
+      },
     })
   })
 
   it('garde une employeuse sans adresse, sans commune', async () => {
-    const employeuse = await employeuseDeLaDateDepuis(async () => ({
-      id: 42,
-      adresse: null,
+    const situation = await situationDeLaDateDepuis(async () => ({
+      conseillerNumerique: false,
+      employeuse: { id: 42, adresse: null },
     }))(DateDActivite('2026-03-05'))
-    expect(employeuse).toEqual({ id: EmployeuseId(42), commune: null })
+    expect(situation).toEqual({
+      conseillerNumerique: false,
+      employeuse: { id: EmployeuseId(42), commune: null },
+    })
   })
 
   it('ne rend aucune employeuse quand aucune n’est fournie à la date', async () => {
-    const employeuse = await employeuseDeLaDateDepuis(async () => null)(
-      DateDActivite('2026-03-05'),
-    )
-    expect(employeuse).toBeNull()
+    const situation = await situationDeLaDateDepuis(async () => ({
+      conseillerNumerique: false,
+      employeuse: null,
+    }))(DateDActivite('2026-03-05'))
+    expect(situation).toEqual({ conseillerNumerique: false, employeuse: null })
+  })
+
+  it("rend la commune de l'adresse fournie pour une employeuse", async () => {
+    expect(
+      await communeDeLEmployeuseDepuis(async () => ({
+        commune: 'Lyon',
+        codePostal: '69007',
+        codeInsee: '69387',
+      }))(EmployeuseId(42)),
+    ).toEqual(Commune({ nom: 'Lyon', codePostal: '69007', codeInsee: '69387' }))
+  })
+
+  it("n'a pas de commune pour une employeuse sans adresse", async () => {
+    expect(
+      await communeDeLEmployeuseDepuis(async () => null)(EmployeuseId(42)),
+    ).toBeNull()
   })
 
   it('rend les tags visibles fournis', async () => {

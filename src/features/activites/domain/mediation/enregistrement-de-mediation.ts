@@ -66,6 +66,8 @@ export const enregistrementDeMediation =
     return success({
       _tag: 'Modification',
       id,
+      date: existante.date,
+      situation: existante.situation,
       creation: existante.creation,
       identifiantV1: existante.identifiantV1,
       precedente: existante.precedente,

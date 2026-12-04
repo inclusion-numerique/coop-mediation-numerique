@@ -1616,6 +1616,12 @@ model Activite {
   structureEmployeuseMainId Int?                         @map("structure_employeuse_main_id")
   structureEmployeuseMain   StructureAdministrativeMain? @relation(fields: [structureEmployeuseMainId], references: [id], name: "activite_structure_employeuse_main")
 
+  // Le médiateur était-il conseiller numérique à la date de l'activité ? Figé à la saisie avec
+  // l'employeuse ; un job de recalage (à venir) le corrigera quand les contrats du dispositif
+  // changent dans main (ruptures notifiées avec retard). Les CRA v1 sont toujours conseillers
+  // numériques.
+  conseillerNumerique Boolean @default(false) @map("conseiller_numerique")
+
   // Structure est renseigné
   // - si typeLieu = LieuActivite
   structureId    String?        @map("structure_id") @db.Uuid

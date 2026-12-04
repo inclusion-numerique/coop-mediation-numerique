@@ -46,12 +46,13 @@ type Semis = {
 }
 
 const etat: {
+  conseillerNumerique: boolean
   semis?: Semis
   resultat?: Result<
     AccompagnementIndividuelEnregistre,
     EchecDEnregistrerUnAccompagnementIndividuel
   >
-} = {}
+} = { conseillerNumerique: false }
 
 const semerUnMediateur = async (): Promise<Mediateur> => {
   const userId = v4()
@@ -132,7 +133,11 @@ const enregistrerPar = async (
     activiteDuMediateur: activiteDeMediationDuMediateur,
     nouvelIdentifiant: nouvelIdentifiantDActivite,
     beneficiaireDuMediateur,
-    employeuseDeLaDate: async () => null,
+    situationDeLaDate: async () => ({
+      employeuse: null,
+      conseillerNumerique: etat.conseillerNumerique,
+    }),
+    communeDeLEmployeuse: async () => null,
     lieuUtilisable: async () => lieuOuvert,
     tagsUtilisables: async () => [],
     marquerLeRendezVousHonore: () => Promise.resolve(),
@@ -163,6 +168,24 @@ Given(
   "un médiateur ayant enregistré l'accompagnement de son bénéficiaire suivi",
   async () => {
     etat.semis = { ...(await semerLeContexte()), activiteId: null }
+    await enregistrerPar(semisCourant().auteur, saisie())
+    etat.semis = { ...semisCourant(), activiteId: activiteEnregistree() }
+  },
+)
+
+Given('ce médiateur est conseiller numérique à toute date', () => {
+  etat.conseillerNumerique = true
+})
+
+Given("ce médiateur n'est plus conseiller numérique à aucune date", () => {
+  etat.conseillerNumerique = false
+})
+
+Given(
+  "un médiateur conseiller numérique ayant enregistré l'accompagnement de son bénéficiaire suivi",
+  async () => {
+    etat.semis = { ...(await semerLeContexte()), activiteId: null }
+    etat.conseillerNumerique = true
     await enregistrerPar(semisCourant().auteur, saisie())
     etat.semis = { ...semisCourant(), activiteId: activiteEnregistree() }
   },
@@ -234,6 +257,16 @@ When(
         id: ActiviteId(activiteSemee()),
         duree: DureeEnMinutes(minutes),
       }),
+    )
+  },
+)
+
+When(
+  'le médiateur déplace cet accompagnement au {string}',
+  async (date: string) => {
+    await enregistrerPar(
+      semisCourant().auteur,
+      saisie({ id: ActiviteId(activiteSemee()), date: DateDActivite(date) }),
     )
   },
 )
@@ -359,7 +392,30 @@ Then("l'accompagnement dure {int} minutes", async (attendu: number) => {
   assert.strictEqual(activite.duree, attendu)
 })
 
+const compteePourLeDispositif = async (): Promise<boolean> =>
+  (
+    await prismaClient.activite.findUniqueOrThrow({
+      where: { id: activiteEnregistree() },
+      select: { conseillerNumerique: true },
+    })
+  ).conseillerNumerique
+
+Then(
+  "l'accompagnement est compté pour le dispositif conseiller numérique",
+  async () => {
+    assert.strictEqual(await compteePourLeDispositif(), true)
+  },
+)
+
+Then(
+  "l'accompagnement n'est pas compté pour le dispositif conseiller numérique",
+  async () => {
+    assert.strictEqual(await compteePourLeDispositif(), false)
+  },
+)
+
 After(async () => {
+  etat.conseillerNumerique = false
   const seme = etat.semis
   delete etat.semis
   delete etat.resultat

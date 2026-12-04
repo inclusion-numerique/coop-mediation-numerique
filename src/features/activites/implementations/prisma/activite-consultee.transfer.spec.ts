@@ -56,6 +56,7 @@ const ligne: ActiviteConsulteeRow = {
   rdvId: 4242,
   v1CraId: null,
   structureEmployeuseMainId: null,
+  conseillerNumerique: false,
   typeLieu: 'LieuActivite',
   structureId: 'd0000000-0000-4000-8000-000000000001',
   lieuCommune: null,
@@ -120,6 +121,7 @@ describe('activité consultée lue en base', () => {
         notes: null,
         origine: { _tag: 'RendezVous', rdvId: RdvId(4242) },
         employeuse: null,
+        conseillerNumerique: false,
         creation: instant,
         modification: instant,
         beneficiaire: {

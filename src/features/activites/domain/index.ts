@@ -155,6 +155,10 @@ export {
   origineDeLaSaisie,
 } from './mediation/saisie-de-mediation'
 export {
+  situationDeLaSaisie,
+  situationFigee,
+} from './mediation/situation-de-la-saisie'
+export {
   STRUCTURES_DE_REDIRECTION,
   StructureDeRedirection,
 } from './mediation/structure-de-redirection'
@@ -185,13 +189,16 @@ export { Notes, NotesSaisies, notesDe } from './notes'
 export type {
   ActiviteDeMediationDuMediateur,
   ActiviteDeMediationExistante,
+  CommuneDeLEmployeuse,
   CreerLActiviteDeMediation,
   EmployeuseALaDate,
-  EmployeuseDeLaDate,
   ModifierLActiviteDeMediation,
   RendezVousDejaSaisi,
   RendezVousDUnAutreMediateur,
   SaisieDeMediationPorts,
+  SituationDeLaDate,
+  SituationDuJour,
+  SituationFigee,
   TagsUtilisables,
 } from './ports'
 export { Precision } from './precision'

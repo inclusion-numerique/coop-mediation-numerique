@@ -18,7 +18,7 @@ import {
   MediateurId as MediateurIdDesActivites,
 } from '@/features/activites/domain'
 import { authenticateMediateurOrCoordinateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
-import { consulterEmployeuseAUneDate } from '@/features/employeuse/abilities/consulter-employeuse-a-une-date/domain/consulter-employeuse-a-une-date'
+import { consulterLaSituationAUneDate } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/domain/consulter-la-situation-a-une-date'
 import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
 import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/emploi-actuel.query'
 import { emploiEmployeuseAffichage } from '@/features/employeuse/ui/presenters/employeuse-emploi.presenter'
@@ -122,11 +122,10 @@ const Page = async ({ params }: Parametres) => {
   const { acteur, regard } = fiche
   const mediation = acteur.profil.mediation
   const [employeuse, lieux, consultationDuContrat] = await Promise.all([
-    consulterEmployeuseAUneDate({ lireLEmploiActuel })({
+    consulterLaSituationAUneDate({ lireLEmploiActuel })({
       utilisateurId: UtilisateurIdDeLEmployeuse(acteur.acteurId),
       date: maintenant,
-      maintenant,
-    }).then(({ data }) => data),
+    }).then(({ data }) => data.employeuse),
     mediation === null
       ? null
       : listerLesLieuxDuMediateur({

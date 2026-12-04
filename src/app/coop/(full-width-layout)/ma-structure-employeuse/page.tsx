@@ -4,8 +4,8 @@ import { rechercherUneStructureEmployeuseAction } from '@/app/_actions/employeus
 import { renseignerStructureEmployeuseAction } from '@/app/_actions/employeuse/renseigner-structure-employeuse.action'
 import { metadataTitle } from '@/configuration/projet'
 import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
-import { consulterEmployeuseAUneDate } from '@/features/employeuse/abilities/consulter-employeuse-a-une-date/domain/consulter-employeuse-a-une-date'
-import { MaStructureEmployeusePage } from '@/features/employeuse/abilities/consulter-employeuse-a-une-date/ui/pages/MaStructureEmployeusePage'
+import { consulterLaSituationAUneDate } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/domain/consulter-la-situation-a-une-date'
+import { MaStructureEmployeusePage } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/ui/pages/MaStructureEmployeusePage'
 import { RECHERCHER_UNE_STRUCTURE_EMPLOYEUSE_ACTION_KEY } from '@/features/employeuse/abilities/rattacher-a-une-employeuse/action/rechercher-une-structure-employeuse.key'
 import { RENSEIGNER_STRUCTURE_EMPLOYEUSE_ACTION_KEY } from '@/features/employeuse/abilities/rattacher-a-une-employeuse/action/renseigner-structure-employeuse.key'
 import RattacherEmployeuseForm from '@/features/employeuse/abilities/rattacher-a-une-employeuse/ui/slots/RattacherEmployeuseForm.slot'
@@ -27,12 +27,13 @@ const Page = async () => {
   }
 
   const maintenant = new Date()
-  const { data: employeuse } = await consulterEmployeuseAUneDate({
+  const {
+    data: { employeuse },
+  } = await consulterLaSituationAUneDate({
     lireLEmploiActuel,
   })({
     utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
     date: maintenant,
-    maintenant,
   })
 
   return (

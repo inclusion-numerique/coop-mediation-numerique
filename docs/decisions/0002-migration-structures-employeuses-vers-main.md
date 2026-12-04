@@ -350,7 +350,7 @@ jouées par les tests Cucumber de chaque feature, et elles font foi.
 
 - Feature employeuse :
   [consulter l'employeuse courante](../../src/features/employeuse/abilities/consulter-employeuse-actuelle/consulter-employeuse-actuelle.ability.md),
-  [consulter l'employeuse à une date](../../src/features/employeuse/abilities/consulter-employeuse-a-une-date/consulter-employeuse-a-une-date.ability.md),
+  [consulter la situation à une date](../../src/features/employeuse/abilities/consulter-la-situation-a-une-date/consulter-la-situation-a-une-date.ability.md),
   [consulter l'historique des employeuses](../../src/features/employeuse/abilities/consulter-historique-employeuses/consulter-historique-employeuses.ability.md),
   [rattacher à une employeuse](../../src/features/employeuse/abilities/rattacher-a-une-employeuse/rattacher-a-une-employeuse.ability.md),
   [consulter une employeuse](../../src/features/employeuse/abilities/consulter-employeuse/consulter-employeuse.ability.md),
