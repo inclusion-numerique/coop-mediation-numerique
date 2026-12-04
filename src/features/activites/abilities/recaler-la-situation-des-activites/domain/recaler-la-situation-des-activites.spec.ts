@@ -8,12 +8,9 @@ import {
   UtilisateurId,
 } from '../../../domain'
 import type { RecalerLaSituationDesActivitesPorts } from './ports'
-import type {
-  ActiviteARecaler,
-  ActiviteRecalee,
-  ContratDuJour,
-} from './recalage'
+import type { ActiviteARecaler, ContratDuJour } from './recalage'
 import {
+  type ActivitesRecalees,
   type PointDeDepart,
   type RecalageEffectue,
   recalerLaSituationDesActivites,
@@ -75,13 +72,10 @@ const v1Conum: ActiviteARecaler = {
   situation: { employeuse: ancienne, conseillerNumerique: true },
 }
 
-const rattacheeALaNouvelle: ActiviteRecalee = {
-  _tag: 'Saisie',
-  id,
-  date,
-  avant: { employeuse: ancienne, conseillerNumerique: false },
-  apres: { employeuse: nouvelle, conseillerNumerique: true },
-  communeADistance: { _tag: 'Rattachee', commune: lyon },
+const aucune: ActivitesRecalees = {
+  statuts: 0,
+  employeuses: 0,
+  communesRattachees: 0,
 }
 
 const portsPour = (
@@ -100,83 +94,49 @@ describe('recaler la situation des activités', () => {
     cas: string
     activite: ActiviteARecaler
     contrat: ContratDuJour
-    recalees: readonly ActiviteRecalee[]
+    recalees: ActivitesRecalees
   }>([
     {
       cas: 'compte un CRA v1 pour le dispositif et garde son employeuse',
       activite: v1HorsDispositif,
-      contrat: sansContrat,
-      recalees: [
-        {
-          _tag: 'ImportV1',
-          id,
-          avant: { employeuse: ancienne, conseillerNumerique: false },
-          apres: { employeuse: ancienne, conseillerNumerique: true },
-        },
-      ],
+      contrat: chezLaNouvelle,
+      recalees: { statuts: 1, employeuses: 0, communesRattachees: 0 },
     },
     {
       cas: 'ne réécrit pas un CRA v1 déjà compté pour le dispositif',
       activite: v1Conum,
       contrat: chezLaNouvelle,
-      recalees: [],
+      recalees: aucune,
     },
     {
       cas: 'retire le statut hors contrat, sans effacer l’employeuse',
       activite: saisieDistanteConum,
       contrat: sansContrat,
-      recalees: [
-        {
-          _tag: 'Saisie',
-          id,
-          date,
-          avant: { employeuse: ancienne, conseillerNumerique: true },
-          apres: { employeuse: ancienne, conseillerNumerique: false },
-          communeADistance: { _tag: 'Inchangee' },
-        },
-      ],
+      recalees: { statuts: 1, employeuses: 0, communesRattachees: 0 },
     },
     {
       cas: 'ne réécrit pas une activité déjà hors du dispositif',
       activite: saisieDistanteHorsDispositif,
       contrat: sansContrat,
-      recalees: [],
+      recalees: aucune,
     },
     {
       cas: 'donne le statut sous contrat chez la même employeuse, sans toucher la commune',
       activite: saisieDistanteHorsDispositif,
       contrat: chezLAncienne,
-      recalees: [
-        {
-          _tag: 'Saisie',
-          id,
-          date,
-          avant: { employeuse: ancienne, conseillerNumerique: false },
-          apres: { employeuse: ancienne, conseillerNumerique: true },
-          communeADistance: { _tag: 'Inchangee' },
-        },
-      ],
+      recalees: { statuts: 1, employeuses: 0, communesRattachees: 0 },
     },
     {
       cas: 'rattache une activité à distance à l’employeuse du contrat et à sa commune',
       activite: saisieDistanteHorsDispositif,
       contrat: chezLaNouvelle,
-      recalees: [rattacheeALaNouvelle],
+      recalees: { statuts: 1, employeuses: 1, communesRattachees: 1 },
     },
     {
       cas: 'rattache une activité sur place à l’employeuse du contrat sans toucher son lieu',
       activite: saisieSurPlaceConum,
       contrat: chezLaNouvelle,
-      recalees: [
-        {
-          _tag: 'Saisie',
-          id,
-          date,
-          avant: { employeuse: ancienne, conseillerNumerique: true },
-          apres: { employeuse: nouvelle, conseillerNumerique: true },
-          communeADistance: { _tag: 'Inchangee' },
-        },
-      ],
+      recalees: { statuts: 0, employeuses: 1, communesRattachees: 0 },
     },
   ])('$cas', async ({ activite, contrat, recalees }) => {
     expect(
@@ -196,7 +156,7 @@ describe('recaler la situation des activités', () => {
     const attendu: RecalageEffectue = {
       pointDeDepart: depuisHier,
       mediateursExamines: 2,
-      recalees: [rattacheeALaNouvelle, rattacheeALaNouvelle],
+      recalees: { statuts: 2, employeuses: 2, communesRattachees: 2 },
     }
     expect(
       await recalerLaSituationDesActivites(
