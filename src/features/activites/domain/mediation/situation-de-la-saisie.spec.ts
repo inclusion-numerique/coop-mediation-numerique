@@ -4,13 +4,10 @@ import { DateDActivite } from '../date-d-activite'
 import { ActiviteId } from '../identifiants/activite-id'
 import { EmployeuseId } from '../identifiants/employeuse-id'
 import { IdentifiantCraV1 } from '../identifiants/identifiant-cra-v1'
-import type {
-  SituationDeLaSaisiePorts,
-  SituationDuJour,
-  SituationFigee,
-} from '../ports'
+import type { SituationDeLaSaisiePorts, SituationDuJour } from '../ports'
 import type { EnregistrementDeMediation } from './enregistrement-de-mediation'
 import { situationDeLaSaisie, situationFigee } from './situation-de-la-saisie'
+import type { SituationFigee } from './situation-figee'
 
 const id = ActiviteId('a0000000-0000-4000-8000-000000000001')
 const lyon = Commune({ nom: 'Lyon', codePostal: '69001', codeInsee: '69123' })

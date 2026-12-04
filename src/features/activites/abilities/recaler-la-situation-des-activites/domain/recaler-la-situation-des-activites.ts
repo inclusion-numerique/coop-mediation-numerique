@@ -1,7 +1,7 @@
 import { type Result, success } from '@/libraries/result'
-import type { UtilisateurId } from '../../../domain'
+import type { ActiviteRecalee, UtilisateurId } from '../../../domain'
 import type { RecalerLaSituationDesActivitesPorts } from './ports'
-import { type ActiviteRecalee, recalageDuMediateur } from './recalage'
+import { recalageDuMediateur } from './recalage'
 
 // Les dates de modification de main n'ont pas de fuseau, et l'heure exacte
 // des écritures de l'Entrepôt est inconnue : on reprend un jour avant la

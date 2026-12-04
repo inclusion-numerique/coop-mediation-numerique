@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  ActiviteId,
-  Commune,
-  DateDActivite,
-  EmployeuseId,
-} from '../../../../domain'
+import { ActiviteId, Commune, DateDActivite, EmployeuseId } from '../../domain'
 import {
   activiteARecalerToDomain,
   recalageFromDomain,

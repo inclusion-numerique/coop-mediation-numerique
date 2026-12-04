@@ -263,6 +263,7 @@ model Mediateur {
 
   isVisible           Boolean   @default(false) @map("is_visible")
   visibiliteChoisieLe DateTime? @map("visibilite_choisie_le")
+  employeuseConfirmeeLe DateTime? @map("employeuse_confirmee_le")
 
   // pre computed counts to avoid joins and counts on big tables
   activitesCount       Int @default(0) @map("activites_count")
@@ -2213,6 +2214,7 @@ enum MutationName {
   RefuserInvitationMediateurCoordonne       @map("refuser_invitation_mediateur_coordonne")
   RenvoyerInvitationMediateurCoordonne      @map("renvoyer_invitation_mediateur_coordonne")
   SetMediateurVisibility                    @map("set_mediateur_visibility")
+  ConfirmerEmployeuseApresRupture           @map("confirmer_employeuse_apres_rupture")
   CreerActivite                             @map("creer_activite")
   ModifierActivite                          @map("modifier_activite")
   SupprimerActivite                         @map("supprimer_activite")

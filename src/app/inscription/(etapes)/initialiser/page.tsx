@@ -70,6 +70,7 @@ const InitialiserInscriptionPage = async () => {
       rattacher({
         userId: UtilisateurIdDeLEmployeuse(userId),
         source: { _tag: 'Siret', siret },
+        maintenant: new Date(),
       }),
     lireEtatPourEtapeSuivante,
   })({ userId: UtilisateurId(user.id) })

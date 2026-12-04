@@ -1,9 +1,9 @@
-import type { UtilisateurId } from '../../../domain'
 import type {
   ActiviteARecaler,
-  ActiviteRecalee,
-  CalendrierDesContrats,
-} from './recalage'
+  RecalerLesActivites,
+  UtilisateurId,
+} from '../../../domain'
+import type { CalendrierDesContrats } from './recalage'
 
 export type MediateursAyantDesActivites = () => Promise<
   readonly UtilisateurId[]
@@ -18,11 +18,6 @@ export type ActivitesARecaler = (
 type CalendrierDuMediateur = (
   utilisateurId: UtilisateurId,
 ) => Promise<CalendrierDesContrats>
-
-export type RecalerLesActivites = (recalage: {
-  readonly utilisateurId: UtilisateurId
-  readonly recalees: readonly ActiviteRecalee[]
-}) => Promise<void>
 
 export type RecalerLaSituationDesActivitesPorts = {
   readonly mediateursAyantDesActivites: MediateursAyantDesActivites

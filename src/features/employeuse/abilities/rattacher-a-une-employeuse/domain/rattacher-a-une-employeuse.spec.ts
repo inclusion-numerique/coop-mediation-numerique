@@ -4,6 +4,10 @@ import { failure, success } from '@/libraries/result'
 import { DenominationEmployeuse } from '../../../domain/denomination-employeuse'
 import { EmployeuseId } from '../../../domain/employeuse-id'
 import { IdentiteEmployeuse } from '../../../domain/identite-employeuse'
+import {
+  type ContratDeLaPersonne,
+  etatDuContrat,
+} from '../../../domain/rupture/rupture-sans-contrat'
 import { UtilisateurId } from '../../../domain/utilisateur-id'
 import type { EmployeuseDuSiret } from './employeuse-du-siret'
 import { SireneIndisponible } from './errors'
@@ -12,6 +16,13 @@ import type { RattacherAUneEmployeusePorts } from './ports'
 import { rattacherAUneEmployeuse } from './rattacher-a-une-employeuse'
 
 const userId = UtilisateurId('550e8400-e29b-41d4-a716-446655440000')
+
+const maintenant = new Date('2026-12-04T10:00:00.000Z')
+
+const rompu = (debut: string, rupture: string): ContratDeLaPersonne => ({
+  debut: new Date(debut),
+  etat: etatDuContrat(new Date(rupture)),
+})
 
 const siret = Siret('93429789600011')
 
@@ -62,6 +73,7 @@ describe('rattacher à une employeuse saisie', () => {
     expect(
       await rattacherAUneEmployeuse(ports)({
         userId,
+        maintenant,
         source: { _tag: 'Saisie', identite: identiteSaisie },
       }),
     ).toEqual(
@@ -116,6 +128,7 @@ describe('rattacher à une employeuse saisie', () => {
     expect(
       await rattacherAUneEmployeuse(homonymes(employeuses))({
         userId,
+        maintenant,
         source: { _tag: 'Saisie', identite: identiteSaisie },
       }),
     ).toEqual(
@@ -138,7 +151,11 @@ describe('rattacher à une employeuse saisie', () => {
             denominationSirene: DenominationEmployeuse('Fédération des tests'),
           },
         ]),
-      )({ userId, source: { _tag: 'Saisie', identite: identiteSaisie } }),
+      )({
+        userId,
+        maintenant,
+        source: { _tag: 'Saisie', identite: identiteSaisie },
+      }),
     ).toEqual(
       success({
         _tag: 'Rattachee',
@@ -172,6 +189,7 @@ describe('rattacher à une employeuse saisie', () => {
         ]),
       )({
         userId,
+        maintenant,
         source: { _tag: 'Saisie', identite: sansDenomination },
       }),
     ).toEqual(
@@ -188,6 +206,7 @@ describe('rattacher à une employeuse saisie', () => {
     expect(
       await rattacherAUneEmployeuse(ports)({
         userId,
+        maintenant,
         source: { _tag: 'Saisie', identite: null },
       }),
     ).toEqual(failure({ _tag: 'IdentiteInexploitable' }))
@@ -199,6 +218,7 @@ describe('rattacher à l’employeuse d’un SIRET', () => {
     expect(
       await rattacherAUneEmployeuse(ports)({
         userId,
+        maintenant,
         source: { _tag: 'Siret', siret },
       }),
     ).toEqual(
@@ -216,7 +236,7 @@ describe('rattacher à l’employeuse d’un SIRET', () => {
       await rattacherAUneEmployeuse({
         ...ports,
         lireLEtablissement: async () => failure(SireneIndisponible()),
-      })({ userId, source: { _tag: 'Siret', siret } }),
+      })({ userId, maintenant, source: { _tag: 'Siret', siret } }),
     ).toEqual(failure({ _tag: 'SireneIndisponible' }))
   })
 
@@ -225,7 +245,7 @@ describe('rattacher à l’employeuse d’un SIRET', () => {
       await rattacherAUneEmployeuse({
         ...ports,
         lireLEtablissement: async () => success({ _tag: 'Ferme' }),
-      })({ userId, source: { _tag: 'Siret', siret } }),
+      })({ userId, maintenant, source: { _tag: 'Siret', siret } }),
     ).toEqual(failure({ _tag: 'IdentiteInexploitable' }))
   })
 
@@ -235,7 +255,7 @@ describe('rattacher à l’employeuse d’un SIRET', () => {
         ...ports,
         lireLEtablissement: async () =>
           success({ _tag: 'Ouvert', identite: null }),
-      })({ userId, source: { _tag: 'Siret', siret } }),
+      })({ userId, maintenant, source: { _tag: 'Siret', siret } }),
     ).toEqual(failure({ _tag: 'IdentiteInexploitable' }))
   })
 })
@@ -245,6 +265,7 @@ describe('rattacher à l’employeuse déclarée par ProConnect', () => {
     expect(
       await rattacherAUneEmployeuse(ports)({
         userId,
+        maintenant,
         source: { _tag: 'ProConnect', siret },
       }),
     ).toEqual(
@@ -261,6 +282,7 @@ describe('rattacher à l’employeuse déclarée par ProConnect', () => {
     expect(
       await rattacherAUneEmployeuse(ports)({
         userId,
+        maintenant,
         source: { _tag: 'ProConnect', siret: null },
       }),
     ).toEqual(
@@ -271,16 +293,57 @@ describe('rattacher à l’employeuse déclarée par ProConnect', () => {
     )
   })
 
-  it('ne rattache pas un conseiller numérique en poste, dont le dispositif fixe l’employeuse', async () => {
+  it.each<{ cas: string; contrats: readonly ContratDeLaPersonne[] }>([
+    {
+      cas: 'sous contrat',
+      contrats: [{ debut: new Date('2025-01-01'), etat: etatDuContrat(null) }],
+    },
+    {
+      cas: 'dont la rupture est à venir',
+      contrats: [rompu('2025-01-01', '2027-01-31')],
+    },
+    {
+      cas: 'réembauché après une rupture',
+      contrats: [
+        rompu('2024-01-01', '2026-06-30'),
+        { debut: new Date('2026-09-01'), etat: etatDuContrat(null) },
+      ],
+    },
+  ])(
+    'ne rattache pas un conseiller numérique en poste $cas, dont le dispositif fixe l’employeuse',
+    async ({ contrats }) => {
+      expect(
+        await rattacherAUneEmployeuse({
+          ...ports,
+          lireLeStatutDeConseillerNumerique: async () => ({
+            _tag: 'EnPoste',
+            contrats,
+          }),
+        })({ userId, maintenant, source: { _tag: 'ProConnect', siret } }),
+      ).toEqual(
+        success({
+          _tag: 'SansRattachement',
+          motif: MotifSansRattachement('ConseillerNumeriqueEnPoste'),
+        }),
+      )
+    },
+  )
+
+  it('rattache un conseiller numérique encore compté en poste dont la rupture est passée, sans contrat actif', async () => {
     expect(
       await rattacherAUneEmployeuse({
         ...ports,
-        lireLeStatutDeConseillerNumerique: async () => ({ _tag: 'EnPoste' }),
-      })({ userId, source: { _tag: 'ProConnect', siret } }),
+        lireLeStatutDeConseillerNumerique: async () => ({
+          _tag: 'EnPoste',
+          contrats: [rompu('2025-01-01', '2026-11-30')],
+        }),
+      })({ userId, maintenant, source: { _tag: 'ProConnect', siret } }),
     ).toEqual(
       success({
-        _tag: 'SansRattachement',
-        motif: MotifSansRattachement('ConseillerNumeriqueEnPoste'),
+        _tag: 'Rattachee',
+        userId,
+        employeuseId: employeuseCreeeId,
+        employeuseCreee: identiteSirene,
       }),
     )
   })
@@ -292,7 +355,7 @@ describe('rattacher à l’employeuse déclarée par ProConnect', () => {
         lireLeStatutDeConseillerNumerique: async () => ({
           _tag: 'CompteInconnu',
         }),
-      })({ userId, source: { _tag: 'ProConnect', siret } }),
+      })({ userId, maintenant, source: { _tag: 'ProConnect', siret } }),
     ).toEqual(failure({ _tag: 'UtilisateurIntrouvable' }))
   })
 })

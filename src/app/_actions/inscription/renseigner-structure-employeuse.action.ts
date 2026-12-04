@@ -49,6 +49,7 @@ const renseigner = renseignerStructureEmployeuse({
     rattacherAUneEmployeuseSaisie({
       userId: UtilisateurIdDeLEmployeuse(userId),
       source: { _tag: 'Saisie', identite: employeuse },
+      maintenant: new Date(),
     }),
   projeterEtapeFranchie,
 })

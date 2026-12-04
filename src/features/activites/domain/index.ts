@@ -158,6 +158,7 @@ export {
   situationDeLaSaisie,
   situationFigee,
 } from './mediation/situation-de-la-saisie'
+export type { SituationFigee } from './mediation/situation-figee'
 export {
   STRUCTURES_DE_REDIRECTION,
   StructureDeRedirection,
@@ -193,15 +194,21 @@ export type {
   CreerLActiviteDeMediation,
   EmployeuseALaDate,
   ModifierLActiviteDeMediation,
+  RecalerLesActivites,
   RendezVousDejaSaisi,
   RendezVousDUnAutreMediateur,
   SaisieDeMediationPorts,
   SituationDeLaDate,
   SituationDuJour,
-  SituationFigee,
   TagsUtilisables,
 } from './ports'
 export { Precision } from './precision'
+export {
+  type ActiviteARecaler,
+  type ActiviteRecalee,
+  aChange,
+  communeInchangee,
+} from './recalage/activite-recalee'
 export { LienAgent } from './rendez-vous/lien-agent'
 export { NomDuMotif } from './rendez-vous/nom-du-motif'
 export {

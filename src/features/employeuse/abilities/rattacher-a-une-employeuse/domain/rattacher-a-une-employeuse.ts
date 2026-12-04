@@ -1,13 +1,14 @@
 import type { Siret } from '@/libraries/insee'
 import { failure, type Result, success } from '@/libraries/result'
+import { UtilisateurIntrouvable } from '../../../domain/errors'
 import type { IdentiteEmployeuse } from '../../../domain/identite-employeuse'
+import { ruptureSansContratActif } from '../../../domain/rupture/rupture-sans-contrat'
 import type { UtilisateurId } from '../../../domain/utilisateur-id'
 import { employeuseExistante } from './employeuse-du-siret'
 import {
   type EchecDeRattacherAUneEmployeuse,
   IdentiteInexploitable,
   type SireneIndisponible,
-  UtilisateurIntrouvable,
 } from './errors'
 import type { EtablissementSirene } from './etablissement-sirene'
 import { MotifSansRattachement } from './motif-sans-rattachement'
@@ -54,9 +55,11 @@ export const rattacherAUneEmployeuse =
   async ({
     userId,
     source,
+    maintenant,
   }: {
     readonly userId: UtilisateurId
     readonly source: SourceDuRattachement
+    readonly maintenant: Date
   }): Promise<Result<Rattachement, EchecDeRattacherAUneEmployeuse>> => {
     const rattacher = async (
       identite: IdentiteRetenue,
@@ -96,7 +99,11 @@ export const rattacherAUneEmployeuse =
     if (statut._tag === 'CompteInconnu')
       return failure(UtilisateurIntrouvable())
 
-    if (statut._tag === 'EnPoste')
+    if (
+      statut._tag === 'EnPoste' &&
+      ruptureSansContratActif({ contrats: statut.contrats, maintenant }) ===
+        null
+    )
       return success({
         _tag: 'SansRattachement',
         motif: MotifSansRattachement('ConseillerNumeriqueEnPoste'),

@@ -1,11 +1,20 @@
 import { redirect } from 'next/navigation'
 import { PropsWithChildren } from 'react'
+import { confirmerLEmployeuseApresRuptureAction } from '@/app/_actions/employeuse/confirmer-l-employeuse-apres-rupture.action'
 import { choisirLaVisibiliteApresRuptureAction } from '@/app/_actions/mediateurs/choisir-la-visibilite-apres-rupture.action'
+import { LierLaDeconnexion } from '@/features/authentification/abilities/se-deconnecter/ui/slots/LierLaDeconnexion.slot'
 import {
   aTermineSonInscription,
   pageDAccueil,
 } from '@/features/authentification/domain/page-d-accueil'
+import { gestionDesOrganisations } from '@/features/authentification/implementations/proconnect/gestion-des-organisations.transfer'
+import { proConnectHostname } from '@/features/authentification/implementations/proconnect/proconnect.client'
 import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
+import { CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/action/confirmer-l-employeuse-apres-rupture.key'
+import { ConfirmationDeLEmployeuseApresRupture } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/ui/slots/ConfirmationDeLEmployeuseApresRupture.slot'
+import { consulterLEmployeuseAConfirmer } from '@/features/employeuse/abilities/consulter-l-employeuse-a-confirmer/domain/consulter-l-employeuse-a-confirmer'
+import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
+import { lireLaSituationApresRupture } from '@/features/employeuse/implementations/prisma/situation-apres-rupture.query'
 import InscriptionStepsLayout from '@/features/inscription/ui/layouts/InscriptionStepsLayout'
 import { BanniereDeMaintenance } from '@/features/maintenance-mode/abilities/consulter-la-maintenance/ui/slots/BanniereDeMaintenance.slot'
 import { messageAffiche } from '@/features/maintenance-mode/domain'
@@ -85,6 +94,48 @@ const Layout = async ({ children }: PropsWithChildren) => {
             to={choisirLaVisibiliteApresRuptureAction}
           >
             <ChoixDeVisibiliteApresRupture />
+          </ClientBinder>
+        </InscriptionStepsLayout>
+      </CoopShellLayout>
+    )
+  }
+
+  const employeuseAConfirmer =
+    user.mediateur == null
+      ? null
+      : await consulterLEmployeuseAConfirmer({ lireLaSituationApresRupture })({
+          utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
+          maintenant: new Date(),
+        })
+
+  if (employeuseAConfirmer?.success) {
+    return (
+      <CoopShellLayout
+        cadre="etape"
+        entete={
+          <Header
+            user={user}
+            accueil={pageDAccueil(user)}
+            terminerUsurpation={<TerminerUsurpationHeaderUserMenuItem />}
+            fullWidth
+            variant="coop"
+          />
+        }
+        pied={<PublicFooter />}
+      >
+        <InscriptionStepsLayout>
+          <ClientBinder
+            bind={CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY}
+            to={confirmerLEmployeuseApresRuptureAction}
+          >
+            <LierLaDeconnexion>
+              <ConfirmationDeLEmployeuseApresRupture
+                aConfirmer={employeuseAConfirmer.data.employeuse}
+                gestionDesOrganisations={gestionDesOrganisations(
+                  proConnectHostname,
+                )}
+              />
+            </LierLaDeconnexion>
           </ClientBinder>
         </InscriptionStepsLayout>
       </CoopShellLayout>

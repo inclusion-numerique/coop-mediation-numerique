@@ -166,6 +166,7 @@
   "libraries/date": [
     "activites/domain",
     "clients-api/domain",
+    "employeuse/domain",
     "mediateurs/abilities/consulter-le-contrat/domain",
     "mediateurs/domain",
     "mon-reseau/abilities/consulter-un-acteur/domain",

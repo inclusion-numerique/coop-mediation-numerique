@@ -38,6 +38,7 @@ export const renseignerStructureEmployeuseAction = actionBuilder()
     const rattachement = await rattacher({
       userId: UtilisateurId(user.id),
       source: { _tag: 'Saisie', identite: identiteSaisie(structure) },
+      maintenant: new Date(),
     })
 
     return {
