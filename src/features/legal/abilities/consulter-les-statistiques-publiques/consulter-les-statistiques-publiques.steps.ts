@@ -66,6 +66,8 @@ const cumulAttendu = <Mois extends { readonly mois: string }>(
 
 const etats: Readonly<Record<string, EtatDeLActivite>> = {
   saisie: 'saisie',
+  'saisie pour le dispositif conseiller numérique':
+    'saisie pour le dispositif conseiller numérique',
   supprimée: 'supprimée',
   'importée de la v1': 'importée de la v1',
 }
@@ -84,7 +86,7 @@ Given('les statistiques publiques relevées', async () => {
 })
 
 Given(
-  /^une activité (saisie|supprimée|importée de la v1) qui accompagne (.+)$/,
+  /^une activité (saisie|saisie pour le dispositif conseiller numérique|supprimée|importée de la v1) qui accompagne (.+)$/,
   async (etat: string, accompagnes: string) => {
     const etatSeme = etats[etat]
     const accompagnesSemes = accompagnements[accompagnes]
@@ -131,6 +133,16 @@ Then('les bénéficiaires anonymes ont augmenté de {int}', (attendu: number) =>
     attendu,
   )
 })
+
+Then(
+  'les accompagnements par des conseillers numériques ont augmenté de {int}',
+  (attendu: number) => {
+    assert.strictEqual(
+      hausse(({ accompagnements }) => accompagnements.series, 'byConseillers'),
+      attendu,
+    )
+  },
+)
 
 Then(
   'les accompagnements par des médiateurs ont augmenté de {int}',

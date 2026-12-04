@@ -105,8 +105,6 @@ export const listerMesActivites = async ({
            act.accompagnements_count AS accompagnements
     FROM activites act
       LEFT JOIN lieu_inclusion str ON str.id = act.structure_id
-      LEFT JOIN mediateurs med ON med.id = act.mediateur_id
-      LEFT JOIN users u ON u.id = med.user_id
     WHERE ${lit(contenu, 'Activites')}
       AND act.mediateur_id = ${mediateurId}::uuid
       AND act.suppression IS NULL

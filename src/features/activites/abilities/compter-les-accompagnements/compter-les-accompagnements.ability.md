@@ -74,3 +74,18 @@
 * Quand je compte les accompagnements de "Ada Lovelace" avec :
   | rdv | 1 |
 * Alors les activités comptées sont 2 dont 2 individuelles et 0 collective
+
+### Scénario: Filtrer sur le dispositif figé à la date de chaque activité
+
+* Étant donné la médiatrice "Ada Lovelace"
+* Et les activités de "Ada Lovelace" :
+  | date       | type       | dispositif           |
+  | 2026-03-03 | individuel | conseiller numérique |
+  | 2026-03-05 | individuel | conseiller numérique |
+  | 2026-03-07 | individuel | hors dispositif      |
+* Quand je compte les accompagnements de "Ada Lovelace" avec :
+  | conseiller_numerique | 1 |
+* Alors les activités comptées sont 2 dont 2 individuelles et 0 collective
+* Quand je compte les accompagnements de "Ada Lovelace" avec :
+  | conseiller_numerique | 0 |
+* Alors les activités comptées sont 1 dont 1 individuelle et 0 collective

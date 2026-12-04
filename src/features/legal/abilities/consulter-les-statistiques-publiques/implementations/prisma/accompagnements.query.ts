@@ -30,33 +30,16 @@ type CombinedQueryResult = {
 export const lireLesAccompagnements = async () => {
   const result = await prismaClient.$queryRaw<[CombinedQueryResult]>`
     WITH 
-    -- Le dispositif conseiller numérique se DÉRIVE de main (affectation idposte active) : sous
-    -- forme d'ensemble, joint une fois, et non de prédicat évalué sur chacun des millions
-    -- d'accompagnements.
-    conseillers AS (
-      SELECT p.coop_id AS user_id
-      FROM main.conseiller_numerique_en_poste cn
-      JOIN main.personne p ON p.id = cn.personne_id
-      WHERE p.coop_id IS NOT NULL
-    ),
+    -- Le dispositif est celui figé sur chaque activité, à sa date.
     base_accompagnements AS (
-      SELECT 
-        act.date,
-        act.accompagnements,
-        CASE WHEN cn.user_id IS NOT NULL THEN 'conseiller' ELSE 'mediateur' END AS role
-      FROM (
-        SELECT
-          mediateur_id,
-          DATE_TRUNC('month', date) AS date,
-          SUM(accompagnements_count) AS accompagnements
-        FROM activites
-        WHERE suppression IS NULL
-          AND v1_cra_id IS NULL
-        GROUP BY mediateur_id, DATE_TRUNC('month', date)
-      ) act
-        LEFT JOIN mediateurs med ON act.mediateur_id = med.id
-        LEFT JOIN users u ON med.user_id = u.id
-        LEFT JOIN conseillers cn ON cn.user_id = u.id
+      SELECT
+        DATE_TRUNC('month', date) AS date,
+        SUM(accompagnements_count) AS accompagnements,
+        CASE WHEN conseiller_numerique THEN 'conseiller' ELSE 'mediateur' END AS role
+      FROM activites
+      WHERE suppression IS NULL
+        AND v1_cra_id IS NULL
+      GROUP BY DATE_TRUNC('month', date), conseiller_numerique
     ),
     
     totals AS (

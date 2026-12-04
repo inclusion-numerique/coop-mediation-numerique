@@ -269,6 +269,19 @@ Given(
 )
 
 Given(
+  'son accompagnement du 3 mars 2026 était compté pour le dispositif conseiller numérique',
+  async () => {
+    await prismaClient.activite.updateMany({
+      where: {
+        mediateurId: moi().mediateurId,
+        date: new Date(Date.UTC(2026, 2, 3)),
+      },
+      data: { conseillerNumerique: true },
+    })
+  },
+)
+
+Given(
   "un autre médiateur a accompagné un bénéficiaire le 7 mars 2026 pour l'employeuse {string}",
   async (employeuse: string) => {
     contexte.autre = await semerUnMediateur()
@@ -368,6 +381,19 @@ Then("l'export contient les activités du {string}", (attendues: string) => {
     attendues,
   )
 })
+
+Then(
+  "seule l'activité du {string} est exportée pour le dispositif conseiller numérique",
+  (attendue: string) => {
+    assert.strictEqual(
+      exporte()
+        .activites.filter(({ mediateur }) => mediateur.conseillerNumerique)
+        .map(({ date }) => jourEnFrancais(date))
+        .join(', '),
+      attendue,
+    )
+  },
+)
 
 Then("l'export ne contient aucune activité", () => {
   assert.deepStrictEqual(exporte().activites, [])

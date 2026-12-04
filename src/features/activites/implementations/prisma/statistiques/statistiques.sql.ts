@@ -16,18 +16,12 @@ export type DemandeDeStatistiques = {
 }
 
 export const jointuresDesStatistiques = (
-  { communes, departements, dispositif }: CriteresDesStatistiques,
+  { communes, departements }: CriteresDesStatistiques,
   { avecLeLieu }: { readonly avecLeLieu: boolean } = { avecLeLieu: false },
 ): Prisma.Sql =>
-  Prisma.sql`${
-    avecLeLieu || communes.length > 0 || departements.length > 0
-      ? Prisma.sql`LEFT JOIN lieu_inclusion str ON str.id = act.structure_id`
-      : Prisma.empty
-  } ${
-    dispositif === null
-      ? Prisma.empty
-      : Prisma.sql`LEFT JOIN mediateurs med ON act.mediateur_id = med.id LEFT JOIN users u ON med.user_id = u.id`
-  }`
+  avecLeLieu || communes.length > 0 || departements.length > 0
+    ? Prisma.sql`LEFT JOIN lieu_inclusion str ON str.id = act.structure_id`
+    : Prisma.empty
 
 export const activitesRetenues = ({
   perimetre,

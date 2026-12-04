@@ -46,6 +46,17 @@ Given(
   },
 )
 
+Given(
+  'un accompagnement compté pour le dispositif conseiller numérique à Ajaccio le 1er octobre 2026',
+  async () => {
+    await semerUnAccompagnementDansLaCommune({
+      codeInsee: AJACCIO,
+      date: new Date('2026-10-01'),
+      conseillerNumerique: true,
+    })
+  },
+)
+
 When("l'administration exporte les accompagnements", async () => {
   exportation.apres = await accompagnementsDeMediateursEnCorseDuSud(null)
 })

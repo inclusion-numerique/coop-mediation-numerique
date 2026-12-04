@@ -56,11 +56,8 @@ describe('filtre SQL des activités', () => {
     expect(filtre(criteres).sql).toBe(attendu)
   })
 
-  it('lit le dispositif dans la vue des conseillers numériques en poste de main', () => {
+  it('lit le dispositif figé sur l’activité à sa date', () => {
     const sql = filtre({ dispositif: FiltreDeDispositif('HorsDispositif') })
-    expect([sql.sql, sql.values]).toEqual([
-      'NOT EXISTS (SELECT 1 FROM main.conseiller_numerique_en_poste cn JOIN main.personne p ON p.id = cn.personne_id WHERE p.coop_id = u.id)',
-      [],
-    ])
+    expect([sql.sql, sql.values]).toEqual(['NOT act.conseiller_numerique', []])
   })
 })

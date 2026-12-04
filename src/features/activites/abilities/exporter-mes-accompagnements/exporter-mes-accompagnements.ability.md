@@ -50,6 +50,15 @@
 * Quand j'exporte mes accompagnements avec "lieux=x') OR 1=1 --"
 * Alors l'export contient les activités du "9 mars, 5 mars, 3 mars"
 
+## Règle: Chaque activité est exportée avec le dispositif figé à sa date
+
+### Scénario: Seule l'activité comptée pour le dispositif est exportée comme celle d'un conseiller numérique
+
+* Étant donné une médiatrice ayant accompagné des bénéficiaires les 3, 5 et 9 mars 2026
+* Et son accompagnement du 3 mars 2026 était compté pour le dispositif conseiller numérique
+* Quand j'exporte mes accompagnements
+* Alors seule l'activité du "3 mars" est exportée pour le dispositif conseiller numérique
+
 ## Règle: Le coordinateur exporte son équipe, un ancien membre seulement pour sa période d'appartenance
 
 ### Scénario: L'activité d'un ancien membre après son départ est écartée

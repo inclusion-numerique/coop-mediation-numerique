@@ -54,6 +54,17 @@
 * Et une activité importée de la v1 qui accompagne deux bénéficiaires anonymes
 * Quand les statistiques publiques sont relevées à nouveau
 * Alors les accompagnements par des médiateurs ont augmenté de 0
+* Et les accompagnements par des conseillers numériques ont augmenté de 0
+
+## Règle: Un accompagnement compte pour les conseillers numériques si son activité a été figée dans le dispositif
+
+### Scénario: Les accompagnements d'une activité saisie pour le dispositif comptent pour les conseillers numériques
+
+* Étant donné les statistiques publiques relevées
+* Et une activité saisie pour le dispositif conseiller numérique qui accompagne deux bénéficiaires anonymes
+* Quand les statistiques publiques sont relevées à nouveau
+* Alors les accompagnements par des conseillers numériques ont augmenté de 2
+* Et les accompagnements par des médiateurs ont augmenté de 0
 
 ## Règle: Le cumul mensuel ajoute chaque mois au cumul des mois précédents
 

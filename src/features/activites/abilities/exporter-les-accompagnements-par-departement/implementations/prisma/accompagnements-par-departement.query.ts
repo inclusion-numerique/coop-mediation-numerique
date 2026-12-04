@@ -2,7 +2,6 @@ import { prismaClient } from '@/configuration/prisma'
 import { Prisma } from '@/generated/prisma/client'
 import { departements, NomDepartement } from '@/libraries/departement'
 import { CodeDepartement } from '@/libraries/insee'
-import { enPosteSql } from '../../../../implementations/prisma/statistiques/conseiller-numerique-en-poste.sql'
 import {
   type AccompagnementsDuDepartement,
   type Jour,
@@ -31,10 +30,8 @@ export const accompagnementsParDepartement = async ({
       FROM activites act
                LEFT JOIN accompagnements acc ON acc.activite_id = act.id
                LEFT JOIN lieu_inclusion str ON str.id = act.structure_id
-               LEFT JOIN mediateurs med ON act.mediateur_id = med.id
-               LEFT JOIN users u ON med.user_id = u.id
       WHERE act.suppression IS NULL
-        AND ${enPosteSql('u.id', population === 'ConseillersNumeriques')}
+        AND act.conseiller_numerique = ${population === 'ConseillersNumeriques'}
           ${jusquAu === null ? Prisma.empty : Prisma.sql`AND DATE(act.date) <= ${jusquAu}::date`}
         AND ${codeDepartementSql} IS NOT NULL
       GROUP BY ${codeDepartementSql}
