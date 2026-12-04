@@ -22,7 +22,6 @@ export type UtilisateurDeLaSession = {
   updated: string | null
   hasSeenOnboarding: string | null
   inscriptionValidee: string | null
-  structureEmployeuseRenseignee: string | null
   lieuxActiviteRenseignes: string | null
   usurper: { id: string } | null
   emplois: {

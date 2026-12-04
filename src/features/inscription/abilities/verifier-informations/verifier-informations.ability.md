@@ -27,6 +27,12 @@
 * Quand il vérifie ses informations
 * Alors l'étape suivante est "/inscription/lieux-activite/structure-employeuse"
 
+### Scénario: Un conseiller numérique dont l'employeuse n'est pas connue la renseigne d'abord
+
+* Étant donné un inscrit au profil "conseiller numérique"
+* Quand il vérifie ses informations
+* Alors l'étape suivante est "/inscription/renseigner-structure-employeuse"
+
 ### Scénario: Un coordinateur passe directement au récapitulatif
 
 * Étant donné un inscrit au profil "coordinateur"

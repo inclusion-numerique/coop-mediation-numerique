@@ -17,7 +17,6 @@ const userId = UtilisateurId('550e8400-e29b-41d4-a716-446655440000')
 const id = '550e8400-e29b-41d4-a716-446655440000'
 const cgu = new Date('2026-04-01T09:00:00Z')
 const validee = new Date('2026-04-29T10:00:00Z')
-const structure = new Date('2026-04-10T08:00:00Z')
 const lieux = new Date('2026-04-20T08:00:00Z')
 
 const roundTrip = (etat: InscriptionEtat) =>
@@ -37,7 +36,6 @@ describe('inscription état transfer layer', () => {
       conseillerNumerique: false,
       acceptationCgu: cgu,
       progression: {
-        structureEmployeuse: Franchissement(null),
         lieuxActivite: Franchissement(null),
       },
     }
@@ -52,7 +50,6 @@ describe('inscription état transfer layer', () => {
       conseillerNumerique: false,
       acceptationCgu: cgu,
       progression: {
-        structureEmployeuse: Franchissement(structure),
         lieuxActivite: Franchissement(null),
       },
     }
@@ -67,7 +64,6 @@ describe('inscription état transfer layer', () => {
       conseillerNumerique: true,
       acceptationCgu: cgu,
       progression: {
-        structureEmployeuse: Franchissement(structure),
         lieuxActivite: Franchissement(lieux),
       },
     }
@@ -89,7 +85,6 @@ describe('inscription état transfer layer', () => {
         conseillerNumerique,
         acceptationCgu: cgu,
         progression: {
-          structureEmployeuse: Franchissement(structure),
           lieuxActivite: Franchissement(lieux),
         },
         inscriptionValidee: validee,
@@ -104,7 +99,6 @@ describe('inscription état transfer layer', () => {
         id,
         profilInscription: 'Mediateur',
         acceptationCgu: null,
-        structureEmployeuseRenseignee: null,
         lieuxActiviteRenseignes: null,
         inscriptionValidee: null,
       }),
@@ -115,7 +109,6 @@ describe('inscription état transfer layer', () => {
       conseillerNumerique: false,
       acceptationCgu: null,
       progression: {
-        structureEmployeuse: Franchissement(null),
         lieuxActivite: Franchissement(null),
       },
     })
@@ -127,7 +120,6 @@ describe('inscription état transfer layer', () => {
         id,
         profilInscription: null,
         acceptationCgu: new Date('2026-07-01T00:00:00.000Z'),
-        structureEmployeuseRenseignee: null,
         lieuxActiviteRenseignes: null,
         inscriptionValidee: null,
       }),

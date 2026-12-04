@@ -4,12 +4,12 @@ import { contentId } from '@/libraries/liens-d-evitement'
 import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
 import { IconInSquare } from '@/libraries/ui/components'
 
-const RattacherEmployeusePage = ({
+const StructureEmployeuseARenseignerPage = ({
   motif,
-  formulaire,
+  renseignement,
 }: {
   motif: string
-  formulaire: ReactNode
+  renseignement: ReactNode
 }) => (
   <div className="fr-container fr-container--800">
     <SkipLinksPortal />
@@ -23,16 +23,11 @@ const RattacherEmployeusePage = ({
       <Notice
         className="fr-mb-6v"
         title={`${motif} nécessite de savoir où vous exercez.`}
-        description="Nous n’avons plus de structure employeuse à votre nom — un contrat arrivé à son terme, par exemple. Indiquez-la pour continuer."
+        description="Votre structure employeuse est l’organisation de votre compte ProConnect."
       />
-      <p className="fr-text--sm fr-text-mention--grey fr-mb-6v">
-        Votre structure employeuse est l’organisation qui vous emploie en tant
-        que médiateur numérique. Recherchez-la par son nom, son SIRET ou son
-        adresse.
-      </p>
-      {formulaire}
+      {renseignement}
     </main>
   </div>
 )
 
-export default RattacherEmployeusePage
+export default StructureEmployeuseARenseignerPage

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { UtilisateurId } from '@/features/inscription/domain'
+import { ProfilInscription, UtilisateurId } from '@/features/inscription/domain'
 import {
   EchecTechnique,
   failure,
@@ -15,7 +15,8 @@ const maintenant = new Date('2026-07-16T10:00:00.000Z')
 
 const inscriptionValidable: FaitsInscription = {
   userId,
-  profilChoisi: true,
+  profil: ProfilInscription('Mediateur'),
+  aUneEmployeuse: true,
   compteDeRoleExiste: true,
   dejaValidee: false,
   cguDejaAcceptee: true,
@@ -103,8 +104,22 @@ describe('valider l’inscription', () => {
   it.each<{ cas: string; faits: FaitsInscription; erreur: string }>([
     {
       cas: 'refuse la validation sans profil choisi',
-      faits: { ...inscriptionValidable, profilChoisi: false },
+      faits: { ...inscriptionValidable, profil: null },
       erreur: 'ProfilNonChoisi',
+    },
+    {
+      cas: 'refuse la validation d’un médiateur sans structure employeuse',
+      faits: { ...inscriptionValidable, aUneEmployeuse: false },
+      erreur: 'EmployeuseInconnue',
+    },
+    {
+      cas: 'refuse la validation d’un conseiller numérique sans structure employeuse',
+      faits: {
+        ...inscriptionValidable,
+        profil: ProfilInscription('ConseillerNumerique'),
+        aUneEmployeuse: false,
+      },
+      erreur: 'EmployeuseInconnue',
     },
     {
       cas: 'refuse la validation d’une inscription déjà validée',
@@ -120,5 +135,21 @@ describe('valider l’inscription', () => {
     expect(await validerDepuis(faits, SANS_CONTACT, ACCEPTEES)).toEqual(
       failure({ _tag: erreur, userId }),
     )
+  })
+
+  it('valide un coordinateur sans structure employeuse', async () => {
+    expect(
+      (
+        await validerDepuis(
+          {
+            ...inscriptionValidable,
+            profil: ProfilInscription('Coordinateur'),
+            aUneEmployeuse: false,
+          },
+          SANS_CONTACT,
+          ACCEPTEES,
+        )
+      ).success,
+    ).toBe(true)
   })
 })

@@ -24,7 +24,6 @@ const enCours: InscriptionEtat = {
   conseillerNumerique: false,
   acceptationCgu,
   progression: {
-    structureEmployeuse: Franchissement(acceptationCgu),
     lieuxActivite: Franchissement(null),
   },
 }
@@ -36,7 +35,6 @@ const validee: InscriptionEtat = {
   conseillerNumerique: false,
   acceptationCgu,
   progression: {
-    structureEmployeuse: Franchissement(acceptationCgu),
     lieuxActivite: Franchissement(acceptationCgu),
   },
   inscriptionValidee: acceptationCgu,
@@ -69,7 +67,6 @@ describe('choisir son profil', () => {
             conseillerNumerique: false,
             acceptationCgu: maintenant,
             progression: {
-              structureEmployeuse: Franchissement(null),
               lieuxActivite: Franchissement(null),
             },
           },
@@ -98,7 +95,6 @@ describe('choisir son profil', () => {
             conseillerNumerique: false,
             acceptationCgu: maintenant,
             progression: {
-              structureEmployeuse: Franchissement(null),
               lieuxActivite: Franchissement(null),
             },
           },
@@ -117,7 +113,7 @@ describe('choisir son profil', () => {
     ).toEqual(
       success({
         role: Role('Mediateur'),
-        etapeSuivante: EtapeDInscription('lieux-activite'),
+        etapeSuivante: EtapeDInscription('verifier-informations'),
         aEnregistrer: {
           roles: { mediateur: true, coordinateur: false },
           etat: {
@@ -127,7 +123,6 @@ describe('choisir son profil', () => {
             conseillerNumerique: false,
             acceptationCgu: maintenant,
             progression: {
-              structureEmployeuse: Franchissement(acceptationCgu),
               lieuxActivite: Franchissement(null),
             },
           },

@@ -358,8 +358,7 @@ jouées par les tests Cucumber de chaque feature, et elles font foi.
   et
   [rechercher une employeuse](../../src/features/employeuse/abilities/rechercher-employeuse/rechercher-employeuse.ability.md).
 - Feature inscription :
-  [initialiser l'inscription](../../src/features/inscription/abilities/initialiser-inscription/initialiser-inscription.ability.md),
-  [renseigner sa structure employeuse](../../src/features/inscription/abilities/renseigner-structure-employeuse/renseigner-structure-employeuse.ability.md)
+  [initialiser l'inscription](../../src/features/inscription/abilities/initialiser-inscription/initialiser-inscription.ability.md)
   et
   [la structure employeuse comme lieu d'activité](../../src/features/inscription/abilities/ajouter-structure-employeuse-en-lieu/ajouter-structure-employeuse-en-lieu.ability.md).
 - Les [migrations](../../prisma/migrations/) retracent le passage du schéma,

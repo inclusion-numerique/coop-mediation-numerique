@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { ajouterStructureEmployeuseEnLieuAction } from '@/app/_actions/inscription/ajouter-structure-employeuse-en-lieu.action'
 import { metadataTitle } from '@/configuration/projet'
 import { aTermineSonInscription } from '@/features/authentification/domain/page-d-accueil'
+import { aUneStructureEmployeuse } from '@/features/authentification/domain/utilisateur-de-la-session'
 import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { consulterEmployeuseActuelle } from '@/features/employeuse/abilities/consulter-employeuse-actuelle/domain/consulter-employeuse-actuelle'
 import { employeuseActuelleAffichage } from '@/features/employeuse/abilities/consulter-employeuse-actuelle/ui/presenters/employeuse-actuelle.presenter'
@@ -10,6 +11,10 @@ import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/
 import StructureAdministrativeCard from '@/features/employeuse/ui/slots/StructureAdministrativeCard.slot'
 import { AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ACTION_KEY } from '@/features/inscription/abilities/ajouter-structure-employeuse-en-lieu/action/ajouter-structure-employeuse-en-lieu.key'
 import StructureEmployeuseLieuActivitePage from '@/features/inscription/abilities/ajouter-structure-employeuse-en-lieu/ui/pages/StructureEmployeuseLieuActivitePage'
+import {
+  doitRenseignerSonEmployeuse,
+  ProfilInscription,
+} from '@/features/inscription/domain'
 import { ClientBinder } from '@/libraries/nextjs/injection'
 
 export const dynamic = 'force-dynamic'
@@ -28,6 +33,18 @@ const StructureEmployeuseLieuxActivitePageRoute = async () => {
 
   if (!user.mediateur) {
     redirect('/inscription/initialiser')
+  }
+
+  if (
+    doitRenseignerSonEmployeuse({
+      profil:
+        user.profilInscription === null
+          ? null
+          : ProfilInscription(user.profilInscription),
+      aUneEmployeuse: aUneStructureEmployeuse(user),
+    })
+  ) {
+    redirect('/inscription/renseigner-structure-employeuse')
   }
 
   const { data: employeuseActuelle } = await consulterEmployeuseActuelle({

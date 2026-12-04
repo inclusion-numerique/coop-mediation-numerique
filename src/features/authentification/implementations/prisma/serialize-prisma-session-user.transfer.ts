@@ -54,8 +54,6 @@ export const serializePrismaSessionUser = (
   hasSeenOnboarding: prismaSessionUser.hasSeenOnboarding?.toISOString() ?? null,
   inscriptionValidee:
     prismaSessionUser.inscriptionValidee?.toISOString() ?? null,
-  structureEmployeuseRenseignee:
-    prismaSessionUser.structureEmployeuseRenseignee?.toISOString() ?? null,
   lieuxActiviteRenseignes:
     prismaSessionUser.lieuxActiviteRenseignes?.toISOString() ?? null,
   usurper: usurper ?? null,

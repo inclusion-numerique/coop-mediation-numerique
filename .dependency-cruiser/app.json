@@ -51,8 +51,7 @@
   },
   "server-actions": {
     "configuration/ban/index.ts": [
-      "app/_actions/employeuse/renseigner-structure-employeuse.action.ts",
-      "app/_actions/inscription/renseigner-structure-employeuse.action.ts"
+      "app/_actions/employeuse/renseigner-structure-employeuse.action.ts"
     ],
     "configuration/environnement/serveur.ts": [
       "app/_actions/utilisateurs/usurper-un-utilisateur.action.ts"

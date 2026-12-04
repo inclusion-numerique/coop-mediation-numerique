@@ -18,9 +18,6 @@ export type InscriptionFlowE2eExpectedStep =
   | {
       step: 'renseigner-structure-employeuse'
       check?: () => void
-      // Terme recherché puis nom exact de la structure à choisir dans la liste.
-      recherche: string
-      choix: string
     }
   | {
       step: 'lieux-activite'
@@ -100,15 +97,6 @@ const handleStep = (step: InscriptionFlowE2eExpectedStep) => {
     })
 
     step.check?.()
-
-    // La recherche interroge le serveur (structures enregistrées + annuaire des
-    // entreprises) : on attend qu'une option apparaisse avant de choisir.
-    cy.findByRole('combobox').type(step.recherche)
-    cy.contains(step.choix, { timeout: mutationAndNavigationTimeout }).click()
-
-    // Parcours réel : on clique le bouton. Soumettre le formulaire directement
-    // court-circuiterait la pose de la valeur dans le store TanStack.
-    cy.get('button').contains('Continuer').click()
 
     return
   }

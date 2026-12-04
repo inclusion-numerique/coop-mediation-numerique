@@ -35,7 +35,6 @@ const enCours: InscriptionEtat = {
   conseillerNumerique: false,
   acceptationCgu,
   progression: {
-    structureEmployeuse: Franchissement(acceptationCgu),
     lieuxActivite: Franchissement(null),
   },
 }
@@ -47,7 +46,6 @@ const etatFranchi: InscriptionEnCours = {
   conseillerNumerique: false,
   acceptationCgu,
   progression: {
-    structureEmployeuse: Franchissement(acceptationCgu),
     lieuxActivite: Franchissement(maintenant),
   },
 }
@@ -59,7 +57,6 @@ const validee: InscriptionEtat = {
   conseillerNumerique: false,
   acceptationCgu,
   progression: {
-    structureEmployeuse: Franchissement(acceptationCgu),
     lieuxActivite: Franchissement(acceptationCgu),
   },
   inscriptionValidee: acceptationCgu,
