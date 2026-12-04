@@ -11,6 +11,10 @@ export type PeriodeEmploi =
       readonly fin: Date
     }
 
+// Seule la rupture termine un emploi : la date de fin prévue n'est qu'une
+// indication, souvent dépassée parce que le contrat a été prolongé. Elle n'est
+// affichée que tant qu'elle est devant ; passée sans rupture, la fin redevient
+// inconnue.
 export const PeriodeEmploi = ({
   debut,
   fin,
@@ -22,14 +26,16 @@ export const PeriodeEmploi = ({
   rupture: Date | null
   maintenant: Date
 }): PeriodeEmploi => {
-  const terme = fin ?? rupture
-
-  if (terme && terme < maintenant) {
-    return { _tag: 'terminee', debut, fin: terme }
+  if (rupture && rupture < maintenant) {
+    return { _tag: 'terminee', debut, fin: rupture }
   }
 
   if (debut) {
-    return { _tag: 'enCours', debut, finPrevue: terme }
+    return {
+      _tag: 'enCours',
+      debut,
+      finPrevue: rupture ?? (fin && fin >= maintenant ? fin : null),
+    }
   }
 
   return { _tag: 'inconnue' }

@@ -80,13 +80,14 @@ Given('un compte sans aucun rattachement', async () => {
 })
 
 Given(
-  'un contrat chez {string} du {string} au {string}',
-  async (nom: string, debut: string, fin: string) => {
+  'un contrat chez {string} du {string} rompu le {string}',
+  async (nom: string, debut: string, rupture: string) => {
     await seedContrat({
       userId: contexte.compteId,
       employeuseId: await employeuseNommee(nom),
       debut: new Date(debut),
-      fin: new Date(fin),
+      fin: null,
+      rupture: new Date(rupture),
     })
   },
 )

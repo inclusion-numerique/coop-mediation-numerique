@@ -61,8 +61,8 @@ const contratOuvertChezStructure1: ContratLu = {
 const contratTermineChezStructure2: ContratLu = {
   employeuse: structure2,
   debut: new Date('2026-03-01'),
-  fin: new Date('2026-09-01'),
-  rupture: null,
+  fin: null,
+  rupture: new Date('2026-09-01'),
 }
 
 const contratOuvertChezStructure2: ContratLu = {
