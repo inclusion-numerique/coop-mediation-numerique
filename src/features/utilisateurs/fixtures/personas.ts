@@ -230,14 +230,6 @@ const equipeRdvServicePublic = [
     mediateurId: 'f575c0bc-39d0-413c-89b2-f151fc92bb76',
     emploiId: '7f1dc3a8-a8e5-49da-85e6-89d3376fdad7',
   },
-  {
-    email: 'marc.gavanier@beta.gouv.fr',
-    firstName: 'Marc',
-    lastName: 'Gavanier',
-    id: 'eecac657-f415-47e1-8087-c4508ea16191',
-    mediateurId: '7fb83a1d-684e-4575-b14f-06d941b47716',
-    emploiId: 'c30bb705-48ad-4e5c-8ad4-e836e4394388',
-  },
 ]
 
 export const utilisateursDeRecetteRdv = equipeRdvServicePublic.map(mediateur)
@@ -270,17 +262,17 @@ export const administrateursDeLEquipe = [
     role: 'Admin',
   }),
   utilisateur({
-    id: 'c059170d-cf32-452c-b3db-e05e2658ff49',
-    firstName: 'Adrien',
-    lastName: 'Turpin',
-    email: 'adrien.turpin@ext.anct.gouv.fr',
-    role: 'Admin',
-  }),
-  utilisateur({
     id: 'a1b2c3d4-1111-4000-8000-000000000003',
     firstName: 'David',
     lastName: 'Bourchanin',
     email: 'david.bourchanin@ext.anct.gouv.fr',
+    role: 'Admin',
+  }),
+  utilisateur({
+    id: 'eecac657-f415-47e1-8087-c4508ea16191',
+    firstName: 'Marc',
+    lastName: 'Gavanier',
+    email: 'marc.gavanier@beta.gouv.fr',
     role: 'Admin',
   }),
 ] satisfies Prisma.UserCreateInput[]
