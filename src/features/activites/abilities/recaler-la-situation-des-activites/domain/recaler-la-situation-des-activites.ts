@@ -13,11 +13,55 @@ export type PointDeDepart =
   | { readonly _tag: 'PremierPassage' }
   | { readonly _tag: 'Depuis'; readonly instant: Date }
 
+export type ActivitesRecalees = {
+  readonly statuts: number
+  readonly employeuses: number
+  readonly communesRattachees: number
+}
+
 export type RecalageEffectue = {
   readonly pointDeDepart: PointDeDepart
   readonly mediateursExamines: number
-  readonly recalees: readonly ActiviteRecalee[]
+  readonly recalees: ActivitesRecalees
 }
+
+const aucuneActiviteRecalee: ActivitesRecalees = {
+  statuts: 0,
+  employeuses: 0,
+  communesRattachees: 0,
+}
+
+const nombre = (
+  recalees: readonly ActiviteRecalee[],
+  critere: (recalee: ActiviteRecalee) => boolean,
+): number => recalees.filter(critere).length
+
+const ajouter = (
+  total: ActivitesRecalees,
+  recalees: readonly ActiviteRecalee[],
+): ActivitesRecalees => ({
+  statuts:
+    total.statuts +
+    nombre(
+      recalees,
+      ({ avant, apres }) =>
+        avant.conseillerNumerique !== apres.conseillerNumerique,
+    ),
+  employeuses:
+    total.employeuses +
+    nombre(
+      recalees,
+      ({ avant, apres }) => avant.employeuse !== apres.employeuse,
+    ),
+  communesRattachees:
+    total.communesRattachees +
+    nombre(
+      recalees,
+      (recalee) =>
+        recalee._tag === 'Saisie' &&
+        recalee.communeADistance._tag === 'Rattachee',
+    ),
+})
 
 export const recalerLaSituationDesActivites =
   ({
@@ -42,22 +86,26 @@ export const recalerLaSituationDesActivites =
             ),
           )
 
-    const parMediateur = await mediateurs.reduce<
-      Promise<readonly (readonly ActiviteRecalee[])[]>
-    >(async (precedents, utilisateurId) => {
-      const recaleesAvant = await precedents
-      const recalees = recalageDuMediateur(
-        await activitesARecaler(utilisateurId),
-        await calendrierDuMediateur(utilisateurId),
-      )
-      if (recalees.length === 0) return recaleesAvant
-      await recalerLesActivites({ utilisateurId, recalees })
-      return [...recaleesAvant, recalees]
-    }, Promise.resolve([]))
+    const recalees = await mediateurs.reduce<Promise<ActivitesRecalees>>(
+      async (precedent, utilisateurId) => {
+        const total = await precedent
+        const recaleesDuMediateur = recalageDuMediateur(
+          await activitesARecaler(utilisateurId),
+          await calendrierDuMediateur(utilisateurId),
+        )
+        if (recaleesDuMediateur.length === 0) return total
+        await recalerLesActivites({
+          utilisateurId,
+          recalees: recaleesDuMediateur,
+        })
+        return ajouter(total, recaleesDuMediateur)
+      },
+      Promise.resolve(aucuneActiviteRecalee),
+    )
 
     return success({
       pointDeDepart,
       mediateursExamines: mediateurs.length,
-      recalees: parMediateur.flat(),
+      recalees,
     })
   }

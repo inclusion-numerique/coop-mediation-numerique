@@ -42,16 +42,10 @@ export const executeRecalerLaSituationDesActivites: JobExecutor<
         : { _tag: 'Depuis', instant: derniere },
   })
 
-  const statutsRecales = data.recalees.filter(
-    ({ avant, apres }) =>
-      avant.conseillerNumerique !== apres.conseillerNumerique,
-  ).length
-  const employeusesRecalees = data.recalees.filter(
-    ({ avant, apres }) => avant.employeuse !== apres.employeuse,
-  ).length
+  const { statuts, employeuses, communesRattachees } = data.recalees
 
   output(
-    `${data.mediateursExamines} médiateurs examinés, ${statutsRecales} statuts et ${employeusesRecalees} employeuses recalés`,
+    `${data.mediateursExamines} médiateurs examinés, ${statuts} statuts et ${employeuses} employeuses recalés, ${communesRattachees} communes rattachées`,
   )
 
   return {
@@ -61,7 +55,8 @@ export const executeRecalerLaSituationDesActivites: JobExecutor<
         ? data.pointDeDepart.instant.toISOString()
         : 'premier passage',
     mediateursExamines: data.mediateursExamines,
-    statutsRecales,
-    employeusesRecalees,
+    statutsRecales: statuts,
+    employeusesRecalees: employeuses,
+    communesRattachees,
   }
 }
