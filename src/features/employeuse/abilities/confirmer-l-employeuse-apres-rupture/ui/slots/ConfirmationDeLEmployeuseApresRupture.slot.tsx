@@ -12,20 +12,21 @@ import StructureAdministrativeCard from '../../../../ui/slots/StructureAdministr
 import { CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY } from '../../action/confirmer-l-employeuse-apres-rupture.key'
 import { SE_DECONNECTER_KEY } from '../../action/se-deconnecter.key'
 
-const GESTION_DES_ORGANISATIONS_PROCONNECT =
-  '/redirection?url=https://identite.proconnect.gouv.fr/manage-organizations'
-
 export const ConfirmationDeLEmployeuseApresRupture = ({
   aConfirmer,
+  gestionDesOrganisations,
 }: {
   aConfirmer: EmployeuseAConfirmer
+  gestionDesOrganisations: string
 }) => {
   const router = useRouter()
   const [enCours, demarrer] = useTransition()
 
   const changerDansProConnect = () =>
     demarrer(async () => {
-      await inject(SE_DECONNECTER_KEY)(GESTION_DES_ORGANISATIONS_PROCONNECT)
+      await inject(SE_DECONNECTER_KEY)(
+        `/redirection?url=${gestionDesOrganisations}`,
+      )
     })
 
   const confirmer = (employeuseId: number) =>
@@ -59,8 +60,13 @@ export const ConfirmationDeLEmployeuseApresRupture = ({
           </p>
           <p className="fr-text--sm">
             Si oui, les activités que vous avez enregistrées depuis la fin de
-            votre contrat lui seront rattachées. Sinon, vous serez déconnecté
-            pour choisir votre organisation dans ProConnect.
+            votre contrat lui seront rattachées. Sinon, vous serez déconnecté de
+            la Coop et conduit vers ProConnect, qui pourra vous demander de vous
+            reconnecter avant de choisir votre organisation.
+          </p>
+          <p className="fr-text--sm">
+            Si vous vous connectez avec le compte de votre administration, c’est
+            auprès d’elle qu’il faut faire modifier votre organisation.
           </p>
           <ButtonsGroup
             inlineLayoutWhen="md and up"
@@ -83,8 +89,12 @@ export const ConfirmationDeLEmployeuseApresRupture = ({
         <>
           <p>
             Aucune structure n’est rattachée à votre compte ProConnect.
-            Renseignez votre organisation dans ProConnect, puis reconnectez-vous
-            à la Coop.
+            Renseignez votre organisation dans ProConnect, qui pourra vous
+            demander de vous reconnecter, puis reconnectez-vous à la Coop.
+          </p>
+          <p className="fr-text--sm">
+            Si vous vous connectez avec le compte de votre administration, c’est
+            auprès d’elle qu’il faut faire renseigner votre organisation.
           </p>
           <Button disabled={enCours} onClick={changerDansProConnect}>
             Renseigner ma structure dans ProConnect

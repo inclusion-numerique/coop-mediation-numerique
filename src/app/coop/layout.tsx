@@ -7,6 +7,8 @@ import {
   aTermineSonInscription,
   pageDAccueil,
 } from '@/features/authentification/domain/page-d-accueil'
+import { gestionDesOrganisations } from '@/features/authentification/implementations/proconnect/gestion-des-organisations.transfer'
+import { proConnectHostname } from '@/features/authentification/implementations/proconnect/proconnect.client'
 import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/action/confirmer-l-employeuse-apres-rupture.key'
 import { ConfirmationDeLEmployeuseApresRupture } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/ui/slots/ConfirmationDeLEmployeuseApresRupture.slot'
@@ -129,6 +131,9 @@ const Layout = async ({ children }: PropsWithChildren) => {
             <LierLaDeconnexion>
               <ConfirmationDeLEmployeuseApresRupture
                 aConfirmer={employeuseAConfirmer.data.employeuse}
+                gestionDesOrganisations={gestionDesOrganisations(
+                  proConnectHostname,
+                )}
               />
             </LierLaDeconnexion>
           </ClientBinder>
