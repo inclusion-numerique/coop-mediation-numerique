@@ -30,7 +30,7 @@ const employeuseCreeeId = EmployeuseId(7)
 
 const employeuseExistanteId = EmployeuseId(3)
 
-const identiteSaisie = IdentiteEmployeuse({
+const identiteDeLAntenne = IdentiteEmployeuse({
   siret: '93429789600011',
   denomination: 'Association des tests',
   adresse: {
@@ -61,34 +61,23 @@ const ports: RattacherAUneEmployeusePorts = {
   enregistrerLeRattachement: async () => undefined,
 }
 
+const antenneDuSiret: RattacherAUneEmployeusePorts = {
+  ...ports,
+  lireLEtablissement: async () =>
+    success({ _tag: 'Ouvert', identite: identiteDeLAntenne }),
+}
+
 const homonymes = (
   employeuses: readonly EmployeuseDuSiret[],
 ): RattacherAUneEmployeusePorts => ({
-  ...ports,
+  ...antenneDuSiret,
   lireLesEmployeusesDuSiret: async () => employeuses,
 })
 
-describe('rattacher à une employeuse saisie', () => {
-  it('crée l’employeuse que rien ne désigne encore puis y rattache l’utilisateur', async () => {
-    expect(
-      await rattacherAUneEmployeuse(ports)({
-        userId,
-        maintenant,
-        source: { _tag: 'Saisie', identite: identiteSaisie },
-      }),
-    ).toEqual(
-      success({
-        _tag: 'Rattachee',
-        userId,
-        employeuseId: employeuseCreeeId,
-        employeuseCreee: identiteSaisie,
-      }),
-    )
-  })
-
+describe('reprendre ou créer l’employeuse d’un SIRET', () => {
   it.each<{ cas: string; employeuses: readonly EmployeuseDuSiret[] }>([
     {
-      cas: 'reprend l’employeuse dont l’antenne porte la dénomination saisie',
+      cas: 'reprend l’employeuse dont l’antenne porte la dénomination de l’établissement',
       employeuses: [
         {
           id: employeuseExistanteId,
@@ -100,7 +89,7 @@ describe('rattacher à une employeuse saisie', () => {
       ],
     },
     {
-      cas: 'reprend l’employeuse dont seule la dénomination SIRENE porte le nom saisi',
+      cas: 'reprend l’employeuse dont seule la dénomination SIRENE porte le nom de l’établissement',
       employeuses: [
         {
           id: employeuseExistanteId,
@@ -129,7 +118,7 @@ describe('rattacher à une employeuse saisie', () => {
       await rattacherAUneEmployeuse(homonymes(employeuses))({
         userId,
         maintenant,
-        source: { _tag: 'Saisie', identite: identiteSaisie },
+        source: { _tag: 'Siret', siret },
       }),
     ).toEqual(
       success({
@@ -154,14 +143,14 @@ describe('rattacher à une employeuse saisie', () => {
       )({
         userId,
         maintenant,
-        source: { _tag: 'Saisie', identite: identiteSaisie },
+        source: { _tag: 'Siret', siret },
       }),
     ).toEqual(
       success({
         _tag: 'Rattachee',
         userId,
         employeuseId: employeuseCreeeId,
-        employeuseCreee: identiteSaisie,
+        employeuseCreee: identiteDeLAntenne,
       }),
     )
   })
@@ -179,18 +168,20 @@ describe('rattacher à une employeuse saisie', () => {
     })
 
     expect(
-      await rattacherAUneEmployeuse(
-        homonymes([
+      await rattacherAUneEmployeuse({
+        ...homonymes([
           {
             id: employeuseExistanteId,
             denominationAntenne: null,
             denominationSirene: null,
           },
         ]),
-      )({
+        lireLEtablissement: async () =>
+          success({ _tag: 'Ouvert', identite: sansDenomination }),
+      })({
         userId,
         maintenant,
-        source: { _tag: 'Saisie', identite: sansDenomination },
+        source: { _tag: 'Siret', siret },
       }),
     ).toEqual(
       success({
@@ -200,16 +191,6 @@ describe('rattacher à une employeuse saisie', () => {
         employeuseCreee: sansDenomination,
       }),
     )
-  })
-
-  it('refuse une saisie dont l’identité est inexploitable', async () => {
-    expect(
-      await rattacherAUneEmployeuse(ports)({
-        userId,
-        maintenant,
-        source: { _tag: 'Saisie', identite: null },
-      }),
-    ).toEqual(failure({ _tag: 'IdentiteInexploitable' }))
   })
 })
 

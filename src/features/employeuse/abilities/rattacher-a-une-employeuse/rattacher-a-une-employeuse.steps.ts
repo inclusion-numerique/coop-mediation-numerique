@@ -1,6 +1,5 @@
 import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
-import { SireneIndisponible } from '@/features/employeuse/abilities/rattacher-a-une-employeuse/domain/errors'
 import { rattacherAUneEmployeuse } from '@/features/employeuse/abilities/rattacher-a-une-employeuse/domain/rattacher-a-une-employeuse'
 import { statutDeConseillerNumerique } from '@/features/employeuse/abilities/rattacher-a-une-employeuse/implementations/prisma/conseiller-numerique-en-poste.query'
 import { creerLEmployeuse } from '@/features/employeuse/abilities/rattacher-a-une-employeuse/implementations/prisma/creer-l-employeuse.mutation'
@@ -14,7 +13,8 @@ import {
   seedEmployeuseMain,
   seedUtilisateur,
 } from '@/features/employeuse/employeuse.cucumber'
-import { failure } from '@/libraries/result'
+import { Siret } from '@/libraries/insee'
+import { success } from '@/libraries/result'
 
 const contexte: {
   inscritId: string
@@ -77,35 +77,37 @@ Given(
   },
 )
 
-const rattacher = rattacherAUneEmployeuse({
-  lireLEtablissement: async () => failure(SireneIndisponible()),
-  lireLeStatutDeConseillerNumerique: statutDeConseillerNumerique,
-  lireLesEmployeusesDuSiret,
-  creerLEmployeuse: creerLEmployeuse({ geocoder: async () => null }),
-  enregistrerLeRattachement: enregistrerLeRattachement({
-    garantirLaPersonne: ({ coopUserId, email }, transaction) =>
-      transaction.personneMain.upsert({
-        where: { coopId: coopUserId },
-        create: { coopId: coopUserId, contact: { coop: { email } } },
-        update: {},
-        select: { id: true },
-      }),
-    synchroniserLaPersonne: async () => undefined,
-  }),
-})
+const rattacherA = (nom: string) =>
+  rattacherAUneEmployeuse({
+    lireLEtablissement: async () =>
+      success({ _tag: 'Ouvert', identite: identitePour(nom) }),
+    lireLeStatutDeConseillerNumerique: statutDeConseillerNumerique,
+    lireLesEmployeusesDuSiret,
+    creerLEmployeuse: creerLEmployeuse({ geocoder: async () => null }),
+    enregistrerLeRattachement: enregistrerLeRattachement({
+      garantirLaPersonne: ({ coopUserId, email }, transaction) =>
+        transaction.personneMain.upsert({
+          where: { coopId: coopUserId },
+          create: { coopId: coopUserId, contact: { coop: { email } } },
+          update: {},
+          select: { id: true },
+        }),
+      synchroniserLaPersonne: async () => undefined,
+    }),
+  })
 
 When('je le rattache à {string}', async (nom: string) => {
-  await rattacher({
+  await rattacherA(nom)({
     userId: UtilisateurId(contexte.inscritId),
-    source: { _tag: 'Saisie', identite: identitePour(nom) },
+    source: { _tag: 'Siret', siret: Siret(identitePour(nom).siret) },
     maintenant: new Date(),
   })
 })
 
 When('je le rattache à nouveau à {string}', async (nom: string) => {
-  await rattacher({
+  await rattacherA(nom)({
     userId: UtilisateurId(contexte.inscritId),
-    source: { _tag: 'Saisie', identite: identitePour(nom) },
+    source: { _tag: 'Siret', siret: Siret(identitePour(nom).siret) },
     maintenant: new Date(),
   })
 })

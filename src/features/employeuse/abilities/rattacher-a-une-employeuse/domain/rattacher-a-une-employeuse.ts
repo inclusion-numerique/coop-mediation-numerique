@@ -82,9 +82,6 @@ export const rattacherAUneEmployeuse =
       })
     }
 
-    if (source._tag === 'Saisie')
-      return rattacher(identiteRetenue(source.identite))
-
     if (source._tag === 'Siret')
       return rattacher(await identiteDuSiret(lireLEtablissement, source.siret))
 
