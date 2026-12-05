@@ -1,4 +1,5 @@
-import '@codegouvfr/react-dsfr/assets/dsfr_plus_icons.css'
+import '@codegouvfr/react-dsfr/dsfr/dsfr.min.css'
+import '@codegouvfr/react-dsfr/dsfr/utility/icons/icons-user/icons-user.min.css'
 import '@codegouvfr/react-dsfr/dsfr/utility/colors/colors.min.css'
 import type { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
