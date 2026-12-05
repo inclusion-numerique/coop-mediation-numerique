@@ -5,10 +5,12 @@ import { CoopBreadcrumbs } from '@/libraries/ui/components'
 
 export const MaStructureEmployeusePage = ({
   structure,
-  rattachement,
+  modification,
+  renseignement,
 }: {
   structure: ReactNode | null
-  rattachement: ReactNode
+  modification: ReactNode | null
+  renseignement: ReactNode
 }) => (
   <>
     <SkipLinksPortal />
@@ -23,17 +25,21 @@ export const MaStructureEmployeusePage = ({
           <h1 className="fr-page-title fr-m-0">Ma structure employeuse</h1>
         </div>
 
-        {structure ?? (
+        {structure === null ? (
           <div className="fr-background-alt--blue-france fr-border-radius--8 fr-p-6w">
             <h2 className="fr-h6 fr-mb-1v">
               Vous n’avez pas de structure employeuse
             </h2>
             <p className="fr-text--sm fr-text-mention--grey fr-mb-6v">
-              Sans elle, vous ne pouvez pas enregistrer d’activité. Recherchez
-              votre structure par son nom, son SIRET ou son adresse.
+              Sans elle, vous ne pouvez pas enregistrer d’activité.
             </p>
-            {rattachement}
+            {renseignement}
           </div>
+        ) : (
+          <>
+            {structure}
+            {modification}
+          </>
         )}
       </main>
     </div>
