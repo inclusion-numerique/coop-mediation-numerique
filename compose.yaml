@@ -2,7 +2,7 @@ name: coop
 
 services:
   maildev:
-    image: maildev/maildev:3.0.0
+    image: maildev/maildev:3.0.0@sha256:6e09695961f4aef9016a390ad391314a078220216601b15a35d389a7df2a3855
     environment:
       MAILDEV_INCOMING_USER: mailuser
       MAILDEV_INCOMING_PASS: mailpassword
