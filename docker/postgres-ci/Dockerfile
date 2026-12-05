@@ -11,7 +11,7 @@
 # pg14. Base `pgvector/pgvector:pg17` + postgis-3 — identique à `docker/postgres/Dockerfile`.
 # `POSTGRES_HOST_AUTH_METHOD=trust` : base CI jetable, connexion sans mot de passe (comme l'usage
 # `postgresql://postgres@localhost` de la CI).
-FROM pgvector/pgvector:pg17
+FROM pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends postgresql-17-postgis-3 \
