@@ -3,6 +3,7 @@ import { validerAction } from '@/app/_actions/inscription/valider.action'
 import { rechercherUnLieuActiviteAction } from '@/app/_actions/lieux-activite/rechercher-un-lieu-activite.action'
 import { metadataTitle } from '@/configuration/projet'
 import { aTermineSonInscription } from '@/features/authentification/domain/page-d-accueil'
+import { aUneStructureEmployeuse } from '@/features/authentification/domain/utilisateur-de-la-session'
 import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { consulterEmployeuseActuelle } from '@/features/employeuse/abilities/consulter-employeuse-actuelle/domain/consulter-employeuse-actuelle'
 import { employeuseActuelleAffichage } from '@/features/employeuse/abilities/consulter-employeuse-actuelle/ui/presenters/employeuse-actuelle.presenter'
@@ -15,7 +16,11 @@ import { compterLesMediateursCoordonnes } from '@/features/inscription/abilities
 import { VALIDER_ACTION_KEY } from '@/features/inscription/abilities/valider/action/valider.key'
 import RecapitulatifPage from '@/features/inscription/abilities/valider/ui/pages/RecapitulatifPage'
 import { recapitulatifPresente } from '@/features/inscription/abilities/valider/ui/presenters/recapitulatif.presenter'
-import { UtilisateurId } from '@/features/inscription/domain'
+import {
+  doitRenseignerSonEmployeuse,
+  ProfilInscription,
+  UtilisateurId,
+} from '@/features/inscription/domain'
 import { employeuseAffichee } from '@/features/inscription/ui/presenters/employeuse-affichee.presenter'
 import { listerLesLieuxPourLInscription } from '@/features/lieux-activite/abilities/lister-les-lieux-pour-l-inscription/implementations/prisma/lister-les-lieux-pour-l-inscription.query'
 import { RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY } from '@/features/lieux-activite/abilities/rechercher-un-lieu-activite/action/rechercher-un-lieu-activite.key'
@@ -34,6 +39,18 @@ const RecapitulatifPageRoute = async () => {
 
   if (aTermineSonInscription(user)) {
     redirect('/coop')
+  }
+
+  if (
+    doitRenseignerSonEmployeuse({
+      profil:
+        user.profilInscription === null
+          ? null
+          : ProfilInscription(user.profilInscription),
+      aUneEmployeuse: aUneStructureEmployeuse(user),
+    })
+  ) {
+    redirect('/inscription/renseigner-structure-employeuse')
   }
 
   const { data: employeuseActuelle } = await consulterEmployeuseActuelle({

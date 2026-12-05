@@ -16,7 +16,17 @@ export const CompteDeRoleIntrouvable = (
   userId,
 })
 
+export type EmployeuseInconnue = {
+  readonly _tag: 'EmployeuseInconnue'
+  readonly userId: UtilisateurId
+}
+
+export const EmployeuseInconnue = (
+  userId: UtilisateurId,
+): EmployeuseInconnue => ({ _tag: 'EmployeuseInconnue', userId })
+
 export type EchecDeValider =
   | ProfilNonChoisi
   | InscriptionDejaValidee
   | CompteDeRoleIntrouvable
+  | EmployeuseInconnue

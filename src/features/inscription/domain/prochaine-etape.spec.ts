@@ -23,46 +23,27 @@ const avecDataspace = {
 
 const nonDemarree: InscriptionNonDemarree = { _tag: 'NonDemarree', userId }
 
-const mediateurSansStructure: InscriptionEnCours = {
+const mediateur: InscriptionEnCours = {
   _tag: 'EnCours',
   userId,
   role: Role('Mediateur'),
   conseillerNumerique: false,
   acceptationCgu: new Date('2026-01-01T10:00:00.000Z'),
-  progression: {
-    structureEmployeuse: Franchissement(null),
-    lieuxActivite: Franchissement(null),
-  },
+  progression: { lieuxActivite: Franchissement(null) },
 }
 
-const mediateurAvecStructure: InscriptionEnCours = {
-  ...mediateurSansStructure,
-  progression: {
-    structureEmployeuse: Franchissement(le),
-    lieuxActivite: Franchissement(null),
-  },
-}
-
-const mediateurAyantToutFranchi: InscriptionEnCours = {
-  ...mediateurSansStructure,
-  progression: {
-    structureEmployeuse: Franchissement(le),
-    lieuxActivite: Franchissement(le),
-  },
+const mediateurAyantRenseigneSesLieux: InscriptionEnCours = {
+  ...mediateur,
+  progression: { lieuxActivite: Franchissement(le) },
 }
 
 const coordinateur: InscriptionEnCours = {
-  ...mediateurSansStructure,
+  ...mediateur,
   role: Role('Coordinateur'),
 }
 
-const conseillerNumeriqueSansStructure: InscriptionEnCours = {
-  ...mediateurSansStructure,
-  conseillerNumerique: true,
-}
-
-const conseillerNumeriqueAvecStructure: InscriptionEnCours = {
-  ...mediateurAvecStructure,
+const conseillerNumerique: InscriptionEnCours = {
+  ...mediateur,
   conseillerNumerique: true,
 }
 
@@ -80,39 +61,27 @@ describe('prochaineEtape', () => {
     expect(prochaineEtape(coordinateur, sansDataspace)).toBe('recapitulatif')
   })
 
-  it('un médiateur sans structure reprend à la vérification des informations', () => {
-    expect(prochaineEtape(mediateurSansStructure, sansDataspace)).toBe(
+  it('un médiateur reprend à la vérification des informations, qui le conduit à sa structure employeuse', () => {
+    expect(prochaineEtape(mediateur, sansDataspace)).toBe(
       'verifier-informations',
     )
   })
 
-  it('un médiateur avec structure mais sans lieux reprend aux lieux d’activité', () => {
-    expect(prochaineEtape(mediateurAvecStructure, sansDataspace)).toBe(
-      'lieux-activite',
-    )
-  })
-
-  it('un médiateur ayant tout franchi est au récapitulatif', () => {
-    expect(prochaineEtape(mediateurAyantToutFranchi, sansDataspace)).toBe(
-      'recapitulatif',
+  it('un médiateur ayant renseigné ses lieux repasse par la vérification de sa structure employeuse', () => {
+    expect(prochaineEtape(mediateurAyantRenseigneSesLieux, sansDataspace)).toBe(
+      'verifier-informations',
     )
   })
 
   it('un conseiller numérique Dataspace sans lieu reprend à la vérification', () => {
-    expect(
-      prochaineEtape(conseillerNumeriqueSansStructure, avecDataspace),
-    ).toBe('verifier-informations')
-  })
-
-  it('un conseiller numérique Dataspace, structure franchie, est au récapitulatif, sa branche n’ayant pas de successeur', () => {
-    expect(
-      prochaineEtape(conseillerNumeriqueAvecStructure, avecDataspace),
-    ).toBe('recapitulatif')
+    expect(prochaineEtape(conseillerNumerique, avecDataspace)).toBe(
+      'verifier-informations',
+    )
   })
 
   it('un conseiller numérique Dataspace avec lieux connus est directement au récapitulatif', () => {
     expect(
-      prochaineEtape(conseillerNumeriqueSansStructure, {
+      prochaineEtape(conseillerNumerique, {
         ...avecDataspace,
         hasLieuxActivite: true,
       }),

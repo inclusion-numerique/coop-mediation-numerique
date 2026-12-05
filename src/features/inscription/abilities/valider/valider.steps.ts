@@ -10,6 +10,7 @@ import { enregistrerValidation } from '@/features/inscription/abilities/valider/
 import { lireFaitsInscription } from '@/features/inscription/abilities/valider/implementations/prisma/lire-faits-inscription.query'
 import { ProfilInscription } from '@/features/inscription/domain'
 import {
+  seedEmployeuseMain,
   seedProfilChoisi,
   utilisateurDeLInscriptionEnCours,
 } from '@/features/inscription/inscription.cucumber'
@@ -64,6 +65,21 @@ Given('un compte médiateur existe pour mon inscription', async () => {
 Given('un compte coordinateur existe pour mon inscription', async () => {
   await prismaClient.coordinateur.create({
     data: { id: v4(), userId: utilisateurDeLInscriptionEnCours() },
+  })
+})
+
+Given('ma structure employeuse est connue', async () => {
+  await prismaClient.personneMain.create({
+    data: {
+      coopId: utilisateurDeLInscriptionEnCours(),
+      affectationsEmploi: {
+        create: {
+          structureAdministrativeId: await seedEmployeuseMain(),
+          source: 'coop',
+          estActive: true,
+        },
+      },
+    },
   })
 })
 
@@ -139,3 +155,10 @@ Then('la validation est refusée car aucun compte de rôle n’existe', () => {
 Then('la validation est refusée car l’inscription est déjà validée', () => {
   assert.strictEqual(refusee()._tag, 'InscriptionDejaValidee')
 })
+
+Then(
+  'la validation est refusée car ma structure employeuse n’est pas connue',
+  () => {
+    assert.strictEqual(refusee()._tag, 'EmployeuseInconnue')
+  },
+)

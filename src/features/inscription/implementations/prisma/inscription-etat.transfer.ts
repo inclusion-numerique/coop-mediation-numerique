@@ -16,13 +16,11 @@ type InscriptionRow = Pick<
   | 'id'
   | 'profilInscription'
   | 'acceptationCgu'
-  | 'structureEmployeuseRenseignee'
   | 'lieuxActiviteRenseignes'
   | 'inscriptionValidee'
 >
 
 const toProgression = (row: InscriptionRow) => ({
-  structureEmployeuse: Franchissement(row.structureEmployeuseRenseignee),
   lieuxActivite: Franchissement(row.lieuxActiviteRenseignes),
 })
 
@@ -64,7 +62,6 @@ export const inscriptionEtatFromDomain = (
   PrismaUser,
   | 'profilInscription'
   | 'acceptationCgu'
-  | 'structureEmployeuseRenseignee'
   | 'lieuxActiviteRenseignes'
   | 'inscriptionValidee'
 > =>
@@ -72,7 +69,6 @@ export const inscriptionEtatFromDomain = (
     ? {
         profilInscription: null,
         acceptationCgu: null,
-        structureEmployeuseRenseignee: null,
         lieuxActiviteRenseignes: null,
         inscriptionValidee: null,
       }
@@ -82,9 +78,6 @@ export const inscriptionEtatFromDomain = (
           isCoordinateur: etat.role === 'Coordinateur',
         }),
         acceptationCgu: etat.acceptationCgu,
-        structureEmployeuseRenseignee: dateDeFranchissement(
-          etat.progression.structureEmployeuse,
-        ),
         lieuxActiviteRenseignes: dateDeFranchissement(
           etat.progression.lieuxActivite,
         ),

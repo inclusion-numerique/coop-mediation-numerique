@@ -8,7 +8,6 @@ import { Franchissement } from './franchissement'
 import type { Role } from './role'
 
 const progressionVierge: ProgressionEtapes = {
-  structureEmployeuse: Franchissement(null),
   lieuxActivite: Franchissement(null),
 }
 
@@ -24,14 +23,6 @@ export const poserRole = (
     etat._tag === 'EnCours' ? etat.conseillerNumerique : false,
   acceptationCgu: le,
   progression: etat._tag === 'EnCours' ? etat.progression : progressionVierge,
-})
-
-export const franchirStructureEmployeuse = (
-  etat: InscriptionEnCours,
-  le: Date,
-): InscriptionEnCours => ({
-  ...etat,
-  progression: { ...etat.progression, structureEmployeuse: Franchissement(le) },
 })
 
 export const franchirLieuxActivite = (

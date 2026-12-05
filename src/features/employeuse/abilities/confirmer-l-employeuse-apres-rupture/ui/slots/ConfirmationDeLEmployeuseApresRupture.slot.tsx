@@ -1,16 +1,17 @@
 'use client'
 
-import Button from '@codegouvfr/react-dsfr/Button'
 import ButtonsGroup from '@codegouvfr/react-dsfr/ButtonsGroup'
 import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
+import { SE_DECONNECTER_KEY } from '../../../../action/se-deconnecter.key'
 import type { EmployeuseAConfirmer } from '../../../../domain/rupture/confirmation-attendue'
 import { employeuseAffichage } from '../../../../ui/presenters/employeuse.presenter'
+import { versLaGestionDesOrganisations } from '../../../../ui/presenters/vers-la-gestion-des-organisations.presenter'
 import StructureAdministrativeCard from '../../../../ui/slots/StructureAdministrativeCard.slot'
+import { StructureARenseignerDansProConnect } from '../../../../ui/slots/StructureARenseignerDansProConnect.slot'
 import { CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY } from '../../action/confirmer-l-employeuse-apres-rupture.key'
-import { SE_DECONNECTER_KEY } from '../../action/se-deconnecter.key'
 
 export const ConfirmationDeLEmployeuseApresRupture = ({
   aConfirmer,
@@ -25,7 +26,7 @@ export const ConfirmationDeLEmployeuseApresRupture = ({
   const changerDansProConnect = () =>
     demarrer(async () => {
       await inject(SE_DECONNECTER_KEY)(
-        `/redirection?url=${gestionDesOrganisations}`,
+        versLaGestionDesOrganisations(gestionDesOrganisations),
       )
     })
 
@@ -81,16 +82,9 @@ export const ConfirmationDeLEmployeuseApresRupture = ({
           />
         </>
       ) : (
-        <>
-          <p>
-            Aucune structure n’est rattachée à votre compte ProConnect.
-            Renseignez votre organisation dans ProConnect, puis reconnectez-vous
-            à la Coop.
-          </p>
-          <Button disabled={enCours} onClick={changerDansProConnect}>
-            Renseigner ma structure dans ProConnect
-          </Button>
-        </>
+        <StructureARenseignerDansProConnect
+          gestionDesOrganisations={gestionDesOrganisations}
+        />
       )}
     </div>
   )

@@ -3,9 +3,9 @@ import InscriptionCard from '@/features/inscription/ui/components/InscriptionCar
 import { IconInSquare } from '@/libraries/ui/components'
 
 const RenseignerStructureEmployeusePage = ({
-  formulaire,
+  renseignement,
 }: {
-  formulaire: ReactNode
+  renseignement: ReactNode
 }) => (
   <InscriptionCard
     title="Renseignez votre structure employeuse"
@@ -22,9 +22,9 @@ const RenseignerStructureEmployeusePage = ({
     </div>
     <p className="fr-text--sm fr-text-mention--grey fr-mb-6v">
       Votre structure employeuse est l’organisation qui vous emploie en tant que
-      médiateur numérique. Recherchez-la par son nom, son SIRET ou son adresse.
+      médiateur numérique : c’est l’organisation de votre compte ProConnect.
     </p>
-    {formulaire}
+    {renseignement}
   </InscriptionCard>
 )
 

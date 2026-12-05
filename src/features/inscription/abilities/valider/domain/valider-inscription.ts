@@ -1,14 +1,21 @@
 import {
+  doitRenseignerSonEmployeuse,
   InscriptionDejaValidee,
+  type ProfilInscription,
   ProfilNonChoisi,
   type UtilisateurId,
 } from '@/features/inscription/domain'
 import { failure, type Result, success } from '@/libraries/result'
-import { CompteDeRoleIntrouvable, type EchecDeValider } from './errors'
+import {
+  CompteDeRoleIntrouvable,
+  type EchecDeValider,
+  EmployeuseInconnue,
+} from './errors'
 
 export type FaitsInscription = {
   readonly userId: UtilisateurId
-  readonly profilChoisi: boolean
+  readonly profil: ProfilInscription | null
+  readonly aUneEmployeuse: boolean
   readonly compteDeRoleExiste: boolean
   readonly dejaValidee: boolean
   readonly cguDejaAcceptee: boolean
@@ -43,7 +50,8 @@ export const acceptationDesInvitations = <Acceptation, Echec>(
 export const validerInscription = ({
   faits: {
     userId,
-    profilChoisi,
+    profil,
+    aUneEmployeuse,
     compteDeRoleExiste,
     dejaValidee,
     cguDejaAcceptee,
@@ -53,8 +61,10 @@ export const validerInscription = ({
   readonly faits: FaitsInscription
   readonly maintenant: Date
 }): Result<ValidationAEnregistrer, EchecDeValider> => {
-  if (!profilChoisi) return failure(ProfilNonChoisi(userId))
+  if (profil === null) return failure(ProfilNonChoisi(userId))
   if (dejaValidee) return failure(InscriptionDejaValidee(userId))
+  if (doitRenseignerSonEmployeuse({ profil, aUneEmployeuse }))
+    return failure(EmployeuseInconnue(userId))
   if (!compteDeRoleExiste) return failure(CompteDeRoleIntrouvable(userId))
 
   return success({

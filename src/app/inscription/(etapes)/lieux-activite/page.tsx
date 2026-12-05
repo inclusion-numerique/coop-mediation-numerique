@@ -5,8 +5,13 @@ import { rechercherDesLieuxAAjouterAction } from '@/app/_actions/lieux-activite/
 import { rechercherUnLieuActiviteAction } from '@/app/_actions/lieux-activite/rechercher-un-lieu-activite.action'
 import { estMain, metadataTitle } from '@/configuration/projet'
 import { aTermineSonInscription } from '@/features/authentification/domain/page-d-accueil'
+import { aUneStructureEmployeuse } from '@/features/authentification/domain/utilisateur-de-la-session'
 import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import LieuxActivitePage from '@/features/inscription/abilities/renseigner-lieux-activite/ui/pages/LieuxActivitePage'
+import {
+  doitRenseignerSonEmployeuse,
+  ProfilInscription,
+} from '@/features/inscription/domain'
 import { CREER_UN_LIEU_KEY } from '@/features/lieux-activite/abilities/ajouter-des-lieux-activite/action/creer-un-lieu.key'
 import { ENREGISTRER_LA_SELECTION_DE_LIEUX_KEY } from '@/features/lieux-activite/abilities/ajouter-des-lieux-activite/action/enregistrer-la-selection.key'
 import { RECHERCHER_DES_LIEUX_KEY } from '@/features/lieux-activite/abilities/ajouter-des-lieux-activite/action/rechercher-des-lieux.key'
@@ -33,6 +38,18 @@ const LieuxActivitePageRoute = async () => {
 
   if (!user.mediateur) {
     redirect('/inscription/initialiser')
+  }
+
+  if (
+    doitRenseignerSonEmployeuse({
+      profil:
+        user.profilInscription === null
+          ? null
+          : ProfilInscription(user.profilInscription),
+      aUneEmployeuse: aUneStructureEmployeuse(user),
+    })
+  ) {
+    redirect('/inscription/renseigner-structure-employeuse')
   }
 
   const lieuxActivite = await listerLesLieuxPourLInscription({

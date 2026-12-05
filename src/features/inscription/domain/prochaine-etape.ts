@@ -8,7 +8,6 @@ import {
   type ProgressionEtapes,
   profilDeLInscription,
 } from './etat-de-l-inscription'
-import { estFranchi } from './franchissement'
 import {
   etapeSuivante,
   type InscriptionContexte,
@@ -25,8 +24,6 @@ const porteFranchie: Partial<
   Record<ValeurDEtapeDInscription, (progression: ProgressionEtapes) => boolean>
 > = {
   'choisir-role': () => true,
-  'verifier-informations': (p) => estFranchi(p.structureEmployeuse),
-  'lieux-activite': (p) => estFranchi(p.lieuxActivite),
 }
 
 const etapeFranchie = (
@@ -43,11 +40,10 @@ const avancer = (
   etat: InscriptionEtat,
   contexte: InscriptionContexte,
 ): EtapeDInscription => {
-  if (!etapeFranchie(step, etat)) return step
-  const suivante = etapeSuivante(step, contexte)
-  return suivante === null
-    ? EtapeDInscription('recapitulatif')
-    : avancer(suivante, etat, contexte)
+  const suivante = etapeFranchie(step, etat)
+    ? etapeSuivante(step, contexte)
+    : null
+  return suivante === null ? step : avancer(suivante, etat, contexte)
 }
 
 export const prochaineEtape = (

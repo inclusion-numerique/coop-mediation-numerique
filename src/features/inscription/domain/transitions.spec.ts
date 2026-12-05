@@ -5,12 +5,7 @@ import type {
 } from './etat-de-l-inscription'
 import { Franchissement } from './franchissement'
 import { Role } from './role'
-import {
-  franchirLieuxActivite,
-  franchirStructureEmployeuse,
-  poserRole,
-  valider,
-} from './transitions'
+import { franchirLieuxActivite, poserRole, valider } from './transitions'
 import { UtilisateurId } from './utilisateur-id'
 
 const userId = UtilisateurId('00000000-0000-4000-8000-000000000001')
@@ -29,16 +24,14 @@ const inscriptionEnCours: InscriptionEnCours = {
   conseillerNumerique: false,
   acceptationCgu,
   progression: {
-    structureEmployeuse: Franchissement(null),
     lieuxActivite: Franchissement(null),
   },
 }
 
-const structureDejaFranchie: InscriptionEnCours = {
+const lieuxDejaFranchis: InscriptionEnCours = {
   ...inscriptionEnCours,
   progression: {
-    structureEmployeuse: Franchissement(acceptationCgu),
-    lieuxActivite: Franchissement(null),
+    lieuxActivite: Franchissement(acceptationCgu),
   },
 }
 
@@ -57,7 +50,6 @@ describe('poserRole', () => {
         conseillerNumerique: false,
         acceptationCgu: le,
         progression: {
-          structureEmployeuse: { _tag: 'aFranchir' },
           lieuxActivite: { _tag: 'aFranchir' },
         },
       },
@@ -65,15 +57,14 @@ describe('poserRole', () => {
   })
 
   it('remplace le rôle et la date de CGU lors d’un re-choix, en conservant les étapes déjà franchies', () => {
-    expect(poserRole(structureDejaFranchie, Role('Coordinateur'), le)).toEqual({
+    expect(poserRole(lieuxDejaFranchis, Role('Coordinateur'), le)).toEqual({
       _tag: 'EnCours',
       userId,
       role: 'Coordinateur',
       conseillerNumerique: false,
       acceptationCgu: le,
       progression: {
-        structureEmployeuse: { _tag: 'franchi', le: acceptationCgu },
-        lieuxActivite: { _tag: 'aFranchir' },
+        lieuxActivite: { _tag: 'franchi', le: acceptationCgu },
       },
     })
   })
@@ -88,23 +79,6 @@ describe('poserRole', () => {
       conseillerNumerique: true,
       acceptationCgu: le,
       progression: {
-        structureEmployeuse: { _tag: 'aFranchir' },
-        lieuxActivite: { _tag: 'aFranchir' },
-      },
-    })
-  })
-})
-
-describe('franchirStructureEmployeuse', () => {
-  it('marque l’étape franchie à la date fournie et laisse l’étape lieux d’activité intacte', () => {
-    expect(franchirStructureEmployeuse(inscriptionEnCours, le)).toEqual({
-      _tag: 'EnCours',
-      userId,
-      role: 'Mediateur',
-      conseillerNumerique: false,
-      acceptationCgu,
-      progression: {
-        structureEmployeuse: { _tag: 'franchi', le },
         lieuxActivite: { _tag: 'aFranchir' },
       },
     })
@@ -112,15 +86,14 @@ describe('franchirStructureEmployeuse', () => {
 })
 
 describe('franchirLieuxActivite', () => {
-  it('marque l’étape franchie à la date fournie et laisse l’étape structure employeuse intacte', () => {
-    expect(franchirLieuxActivite(structureDejaFranchie, le)).toEqual({
+  it('marque l’étape franchie à la date fournie', () => {
+    expect(franchirLieuxActivite(inscriptionEnCours, le)).toEqual({
       _tag: 'EnCours',
       userId,
       role: 'Mediateur',
       conseillerNumerique: false,
       acceptationCgu,
       progression: {
-        structureEmployeuse: { _tag: 'franchi', le: acceptationCgu },
         lieuxActivite: { _tag: 'franchi', le },
       },
     })
@@ -129,15 +102,14 @@ describe('franchirLieuxActivite', () => {
 
 describe('valider', () => {
   it('pose l’état terminal à la date fournie en conservant rôle, statut conseiller numérique, acceptation des CGU et progression', () => {
-    expect(valider(structureDejaFranchie, le)).toEqual({
+    expect(valider(lieuxDejaFranchis, le)).toEqual({
       _tag: 'Validee',
       userId,
       role: 'Mediateur',
       conseillerNumerique: false,
       acceptationCgu,
       progression: {
-        structureEmployeuse: { _tag: 'franchi', le: acceptationCgu },
-        lieuxActivite: { _tag: 'aFranchir' },
+        lieuxActivite: { _tag: 'franchi', le: acceptationCgu },
       },
       inscriptionValidee: le,
     })

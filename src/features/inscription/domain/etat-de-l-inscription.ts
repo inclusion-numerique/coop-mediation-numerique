@@ -7,7 +7,6 @@ import type { Role } from './role'
 import type { UtilisateurId } from './utilisateur-id'
 
 export type ProgressionEtapes = {
-  readonly structureEmployeuse: Franchissement
   readonly lieuxActivite: Franchissement
 }
 

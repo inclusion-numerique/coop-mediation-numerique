@@ -9,7 +9,6 @@ export const getInscriptionEtat: LireLEtatDeLInscription = async (userId) => {
       id: true,
       profilInscription: true,
       acceptationCgu: true,
-      structureEmployeuseRenseignee: true,
       lieuxActiviteRenseignes: true,
       inscriptionValidee: true,
     },

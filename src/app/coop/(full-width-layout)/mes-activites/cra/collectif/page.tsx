@@ -14,13 +14,15 @@ import { RECHERCHER_DES_TAGS_DU_CRA_KEY } from '@/features/activites/action/rech
 import { TAGS_PROPOSES_PAR_LE_CRA } from '@/features/activites/domain'
 import { dureesFrequentesDuMediateur } from '@/features/activites/implementations/prisma/durees-frequentes.query'
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
+import { gestionDesOrganisations } from '@/features/authentification/implementations/proconnect/gestion-des-organisations.transfer'
+import { proConnectHostname } from '@/features/authentification/implementations/proconnect/proconnect.client'
 import { authenticateMediateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { beneficiairesLesPlusSuivis } from '@/features/beneficiaire/abilities/rechercher-beneficiaires/implementations/prisma/beneficiaires-les-plus-suivis.query'
 import { consulterLaSituationAUneDate } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/domain/consulter-la-situation-a-une-date'
-import RattacherEmployeusePage from '@/features/employeuse/abilities/rattacher-a-une-employeuse/ui/pages/RattacherEmployeusePage'
-import RattacherEmployeuseForm from '@/features/employeuse/abilities/rattacher-a-une-employeuse/ui/slots/RattacherEmployeuseForm.slot'
 import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
 import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/emploi-actuel.query'
+import StructureEmployeuseARenseignerPage from '@/features/employeuse/ui/pages/StructureEmployeuseARenseignerPage'
+import { StructureARenseignerDansProConnect } from '@/features/employeuse/ui/slots/StructureARenseignerDansProConnect.slot'
 import { lieuxDuMediateur } from '@/features/lieux-activite/abilities/lister-les-options-de-lieux/implementations/prisma/options-de-lieux-du-mediateur.query'
 import { visibilitesProposees } from '@/features/tags/abilities/creer-un-tag/ui/presenters/visibilites.presenter'
 import { tagsInitiauxAvec } from '@/features/tags/abilities/rechercher-des-tags/implementations/prisma/tags-initiaux-par.query'
@@ -51,9 +53,15 @@ const CreateCraCollectifPage = async ({
 
   if (!employeuse) {
     return (
-      <RattacherEmployeusePage
+      <StructureEmployeuseARenseignerPage
         motif="Enregistrer une activité"
-        formulaire={<RattacherEmployeuseForm nextStepPath={null} />}
+        renseignement={
+          <StructureARenseignerDansProConnect
+            gestionDesOrganisations={gestionDesOrganisations(
+              proConnectHostname,
+            )}
+          />
+        }
       />
     )
   }

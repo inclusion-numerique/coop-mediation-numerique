@@ -21,7 +21,6 @@ const LIGNE: UtilisateurDeLaSessionRow = {
   profilInscription: 'Mediateur',
   acceptationCgu: null,
   hasSeenOnboarding: null,
-  structureEmployeuseRenseignee: null,
   lieuxActiviteRenseignes: null,
   inscriptionValidee: null,
   timezone: 'Europe/Paris',
@@ -73,7 +72,6 @@ describe('serializePrismaSessionUser', () => {
       updated: '2026-02-20T10:30:00.000Z',
       hasSeenOnboarding: null,
       inscriptionValidee: null,
-      structureEmployeuseRenseignee: null,
       lieuxActiviteRenseignes: null,
       usurper: null,
       rdvAccount: null,
@@ -99,14 +97,12 @@ describe('serializePrismaSessionUser', () => {
         emailVerified: CREATION,
         hasSeenOnboarding: CREATION,
         inscriptionValidee: MODIFICATION,
-        structureEmployeuseRenseignee: CREATION,
         lieuxActiviteRenseignes: MODIFICATION,
       }),
     ).toMatchObject({
       emailVerified: '2026-01-10T08:00:00.000Z',
       hasSeenOnboarding: '2026-01-10T08:00:00.000Z',
       inscriptionValidee: '2026-02-20T10:30:00.000Z',
-      structureEmployeuseRenseignee: '2026-01-10T08:00:00.000Z',
       lieuxActiviteRenseignes: '2026-02-20T10:30:00.000Z',
     })
   })

@@ -1,28 +1,20 @@
-import { shouldBeOnCoopHomepage } from '@e2e/support/helpers'
-import { profilInscriptionLabels } from '@/features/inscription/domain'
-import { structureEmployeuse } from '@/features/lieux-activite/fixtures/lieux-de-demonstration'
+import { appUrl } from '@e2e/support/helpers'
+import { cheminDeLEtape } from '@/features/inscription/ui/presenters/chemin-de-l-etape.presenter'
 import { mediateurSansEmployeuseInscription } from '@/features/utilisateurs/fixtures/mediateurs/mediateur-sans-employeuse-inscription'
 import { executeInscriptionFlow } from './support/execute-inscription-flow'
 
-/**
- * Seul parcours qui emprunte l'étape « renseigner votre structure employeuse » :
- * les autres médiateurs d'inscription portent un SIRET dont l'initialisation
- * déduit leur employeuse, ce qui saute l'étape.
- */
-describe("ETQ médiateur sans employeuse, je la renseigne pendant l'inscription", () => {
+describe("ETQ médiateur sans employeuse, je la renseigne dans ProConnect pendant l'inscription", () => {
   beforeEach(() => {
     cy.execute('preparerLesPersonas', {
       ids: [mediateurSansEmployeuseInscription.id],
     })
   })
 
-  it('ETQ Médiateur sans employeuse, je la choisis puis je poursuis mon inscription', () => {
+  it('ETQ Médiateur sans employeuse, je suis invité à la renseigner dans ProConnect et je ne peux pas poursuivre sans elle', () => {
     executeInscriptionFlow({
       signin: true,
       user: mediateurSansEmployeuseInscription,
-      expectSuccessToast: true,
-      expectOnboarding: 'mediateur',
-      skipOnboarding: true,
+      expectSuccessToast: false,
       expectedSteps: [
         {
           step: 'choisir-role',
@@ -33,7 +25,6 @@ describe("ETQ médiateur sans employeuse, je la renseigne pendant l'inscription"
           step: 'verifier-informations',
           accept: true,
           check: () => {
-            // Sans employeuse connue, la carte récapitulative n'a rien à montrer.
             cy.get('main')
               .contains('Ma structure employeuse')
               .should('not.exist')
@@ -41,55 +32,22 @@ describe("ETQ médiateur sans employeuse, je la renseigne pendant l'inscription"
         },
         {
           step: 'renseigner-structure-employeuse',
-          recherche: 'Exemple de structure',
-          choix: structureEmployeuse.nom,
           check: () => {
             cy.contains('Renseignez votre structure employeuse').should(
               'be.visible',
             )
             cy.contains('Étape 2 sur 3').should('be.visible')
             cy.contains(
-              'Rechercher par SIRET, nom ou adresse de votre structure',
+              'button',
+              'Renseigner ma structure dans ProConnect',
             ).should('be.visible')
-            // Le bouton n'est ouvert qu'une fois la structure choisie.
-            cy.get('button').contains('Continuer').should('be.disabled')
-          },
-        },
-        {
-          step: 'lieux-activite',
-          structureEmployeuseIsLieuActivite: true,
-          check: () => {
-            // L'employeuse choisie à l'étape précédente est bien celle qu'on
-            // propose comme lieu d'activité : la preuve que le rattachement a
-            // été enregistré.
-            cy.contains(
-              "Est-ce que votre structure employeuse est également un de vos lieux d'activité",
-            ).should('be.visible')
-            cy.contains(structureEmployeuse.nom).should('be.visible')
-          },
-        },
-        {
-          step: 'lieux-activite',
-          check: () => {
-            cy.contains("Renseignez vos lieux d'activité").should('be.visible')
-          },
-        },
-        {
-          step: 'recapitulatif',
-          conseillerNumeriqueRoleNotice: 'none',
-          check: () => {
-            cy.contains(profilInscriptionLabels.Mediateur).should('be.visible')
-            cy.get('main')
-              .contains('Ma structure employeuse')
-              .should('be.visible')
-            cy.get('main')
-              .contains(structureEmployeuse.nom)
-              .should('be.visible')
           },
         },
       ],
     })
 
-    shouldBeOnCoopHomepage()
+    cy.visit(appUrl(cheminDeLEtape('lieux-activite')))
+
+    cy.appUrlShouldBe(cheminDeLEtape('renseigner-structure-employeuse'))
   })
 })

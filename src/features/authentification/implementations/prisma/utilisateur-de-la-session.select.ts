@@ -16,7 +16,6 @@ export const utilisateurDeLaSessionSelect = {
   profilInscription: true,
   acceptationCgu: true,
   hasSeenOnboarding: true,
-  structureEmployeuseRenseignee: true,
   lieuxActiviteRenseignes: true,
   inscriptionValidee: true,
   timezone: true,

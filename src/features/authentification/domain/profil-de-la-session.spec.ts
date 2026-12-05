@@ -28,7 +28,6 @@ const utilisateurDeLaSession = {
   mediateur: null,
   profilInscription: null,
   acceptationCgu: null,
-  structureEmployeuseRenseignee: null,
   rdvAccount: null,
   timezone: 'Europe/Paris',
 } satisfies UtilisateurDeLaSession

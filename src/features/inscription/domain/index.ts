@@ -2,7 +2,7 @@ export {
   type DispositifPersonne,
   profilDepuisDispositif,
 } from './dispositif-personne'
-
+export { doitRenseignerSonEmployeuse } from './employeuse-exigee'
 export {
   InscriptionDejaValidee,
   InscriptionIntrouvable,
@@ -13,7 +13,6 @@ export {
   EtapeDInscription,
   type ValeurDEtapeDInscription,
 } from './etape-d-inscription'
-
 export type {
   InscriptionEnCours,
   InscriptionEtat,
@@ -40,7 +39,6 @@ export {
 export { Role } from './role'
 export {
   franchirLieuxActivite,
-  franchirStructureEmployeuse,
   poserRole,
 } from './transitions'
 export { TypeDeParcours } from './type-de-parcours'
