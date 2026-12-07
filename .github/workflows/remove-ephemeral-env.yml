@@ -64,7 +64,7 @@ jobs:
           scw-access-key: ${{ secrets.SCW_ACCESS_KEY }}
           scw-secret-key: ${{ secrets.SCW_SECRET_KEY }}
       - name: Create infrastructure variables file from environment variables
-        run: DATABASE_PASSWORD='placeholder_for_destroy' WEB_CONTAINER_IMAGE='placeholder_for_destroy' pnpm --silent cli infrastructure:vars-from-env
+        run: WEB_CONTAINER_IMAGE='placeholder_for_destroy' pnpm --silent cli infrastructure:vars-from-env
       - name: Infrastructure
         uses: ./.github/actions/infrastructure
         with:
@@ -84,10 +84,6 @@ jobs:
               ;;
           esac
           pnpm --silent with-env aws --endpoint-url https://s3.fr-par.scw.cloud s3 rm "s3://coop-mediation-numerique-terraform-state/coop-mediation-numerique-web-$ENVIRONNEMENT.tfstate"
-      - name: Delete database password secret
-        env:
-          ENVIRONNEMENT: ${{ steps.environnement.outputs.nom }}
-        run: pnpm --silent cli secrets:database:delete "$ENVIRONNEMENT"
       - name: Deactivate GitHub deployments
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

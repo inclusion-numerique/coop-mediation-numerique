@@ -8,9 +8,6 @@ import { locallyRestoreLatestMainBackup } from '@/cli/commands/infrastructure/lo
 import { deleteRegistryImage } from '@/cli/commands/infrastructure/registry/delete-registry-image'
 import { pruneRegistry } from '@/cli/commands/infrastructure/registry/prune-registry'
 import { createDotEnvFromSecrets } from '@/cli/commands/secrets/create-dot-env-from-secrets'
-import { deleteDatabaseSecret } from '@/cli/commands/secrets/delete-database-secret'
-import { getDatabasePasswordSecret } from '@/cli/commands/secrets/get-database-password-secret'
-import { setupDatabaseSecret } from '@/cli/commands/secrets/setup-database-secret'
 import { deleteSentryEnvironmentIssues } from '@/cli/commands/sentry/delete-sentry-environment-issues'
 import { outputError } from '@/libraries/console'
 import { messageDe } from '@/libraries/result'
@@ -18,9 +15,6 @@ import { messageDe } from '@/libraries/result'
 const main = async () => {
   const program = new Command()
 
-  program.addCommand(setupDatabaseSecret)
-  program.addCommand(deleteDatabaseSecret)
-  program.addCommand(getDatabasePasswordSecret)
   program.addCommand(createDotEnvFromInfrastructure)
   program.addCommand(createDotEnvFromSecrets)
   program.addCommand(addNextPublicVariablesToDotEnv)

@@ -27,11 +27,6 @@ output "database_url" {
   sensitive = true
 }
 
-output "database_password" {
-  value     = var.DATABASE_PASSWORD
-  sensitive = true
-}
-
 output "web_container_status" {
   value = scaleway_container.web_container.status
 }
