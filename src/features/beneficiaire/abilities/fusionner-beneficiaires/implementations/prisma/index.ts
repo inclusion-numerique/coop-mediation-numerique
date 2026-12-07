@@ -1,2 +1,5 @@
 export { lireLesBeneficiairesAFusionner } from './beneficiaires-a-fusionner.query'
-export { enregistrerLaFusion } from './enregistrer-la-fusion.mutation'
+export {
+  enregistrerLaFusion,
+  type RecalculerLesPremiersAccompagnements,
+} from './enregistrer-la-fusion.mutation'
