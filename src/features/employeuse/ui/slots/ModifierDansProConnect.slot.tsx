@@ -3,8 +3,8 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import { useTransition } from 'react'
 import { inject } from '@/libraries/nextjs/injection'
-import { SE_DECONNECTER_KEY } from '../../../../action/se-deconnecter.key'
-import { versLaGestionDesOrganisations } from '../../../../ui/presenters/vers-la-gestion-des-organisations.presenter'
+import { SE_DECONNECTER_KEY } from '../../action/se-deconnecter.key'
+import { versLaGestionDesOrganisations } from '../presenters/vers-la-gestion-des-organisations.presenter'
 
 export const ModifierDansProConnect = ({
   gestionDesOrganisations,

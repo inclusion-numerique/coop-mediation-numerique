@@ -88,3 +88,11 @@ Then("l'employeuse affichée est {string}", (nom: string) => {
 Then("aucune employeuse n'est affichée", () => {
   assert.strictEqual(donnees().structureEmployeuse, undefined)
 })
+
+Then('il peut modifier son employeuse dans ProConnect', () => {
+  assert.strictEqual(donnees().employeuseModifiable, true)
+})
+
+Then('il ne peut pas modifier son employeuse dans ProConnect', () => {
+  assert.strictEqual(donnees().employeuseModifiable, false)
+})

@@ -41,6 +41,7 @@ describe("ETQ Conseiller numérique, je peux m'inscrire en suivant le bon parcou
             cy.contains('Conseiller·ère numérique').should('be.visible')
             cy.contains(conseillerSansLieuInscription.name).should('be.visible')
             cy.contains('Ma structure employeuse').should('be.visible')
+            cy.contains('Modifier dans ProConnect').should('not.exist')
           },
         },
         {

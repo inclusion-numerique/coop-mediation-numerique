@@ -8,11 +8,11 @@ import { authenticateUser } from '@/features/authentification/middlewares/with-u
 import { consulterLaSituationAUneDate } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/domain/consulter-la-situation-a-une-date'
 import { MaStructureEmployeusePage } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/ui/pages/MaStructureEmployeusePage'
 import { modificationDansProConnectProposee } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/ui/presenters/modification-dans-proconnect.presenter'
-import { ModifierDansProConnect } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/ui/slots/ModifierDansProConnect.slot'
 import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
 import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/emploi-actuel.query'
 import { emploiEmployeuseAffichage } from '@/features/employeuse/ui/presenters/employeuse-emploi.presenter'
 import ActeurStructureEmployeuse from '@/features/employeuse/ui/slots/ActeurStructureEmployeuse.slot'
+import { ModifierDansProConnect } from '@/features/employeuse/ui/slots/ModifierDansProConnect.slot'
 import { StructureARenseignerDansProConnect } from '@/features/employeuse/ui/slots/StructureARenseignerDansProConnect.slot'
 
 export const metadata: Metadata = {

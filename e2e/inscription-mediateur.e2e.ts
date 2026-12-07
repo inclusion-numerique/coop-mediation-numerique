@@ -57,6 +57,9 @@ describe("ETQ médiateur, je peux m'inscrire en suivant le bon parcours", () => 
             cy.get('main')
               .contains('AGENCE NATIONALE DE LA COHESION DES TERRITOIRES')
               .should('be.visible')
+            cy.contains('button', 'Modifier dans ProConnect').should(
+              'be.visible',
+            )
             cy.contains('Étape suivante').should('be.visible')
             cy.contains("Renseignez vos lieux d'activité").should('be.visible')
           },
