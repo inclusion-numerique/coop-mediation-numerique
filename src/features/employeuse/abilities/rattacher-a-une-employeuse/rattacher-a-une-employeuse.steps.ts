@@ -10,6 +10,7 @@ import { UtilisateurId } from '@/features/employeuse/domain/utilisateur-id'
 import {
   affectationsDe,
   seedAffectation,
+  seedContrat,
   seedEmployeuseMain,
   seedUtilisateur,
 } from '@/features/employeuse/employeuse.cucumber'
@@ -73,6 +74,31 @@ Given(
       userId: contexte.inscritId,
       employeuseId: employeuseId(nom),
       source: 'idposte',
+    })
+  },
+)
+
+Given(
+  'ce utilisateur sous contrat avec {string} depuis le {string}',
+  async (nom: string, debut: string) => {
+    await seedContrat({
+      userId: contexte.inscritId,
+      employeuseId: employeuseId(nom),
+      debut: new Date(debut),
+      fin: null,
+    })
+  },
+)
+
+Given(
+  'ce utilisateur sous contrat avec {string} depuis le {string}, rompu le {string}',
+  async (nom: string, debut: string, rupture: string) => {
+    await seedContrat({
+      userId: contexte.inscritId,
+      employeuseId: employeuseId(nom),
+      debut: new Date(debut),
+      fin: null,
+      rupture: new Date(rupture),
     })
   },
 )

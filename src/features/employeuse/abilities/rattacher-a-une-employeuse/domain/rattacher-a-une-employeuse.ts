@@ -15,6 +15,7 @@ import { MotifSansRattachement } from './motif-sans-rattachement'
 import type { LireLEtablissement, RattacherAUneEmployeusePorts } from './ports'
 import type { Rattachement } from './rattachement'
 import type { SourceDuRattachement } from './source-du-rattachement'
+import type { StatutDeConseillerNumerique } from './statut-de-conseiller-numerique'
 
 type IdentiteRetenue = Result<
   IdentiteEmployeuse,
@@ -43,6 +44,13 @@ const identiteDuSiret = async (
     ? identiteDeLEtablissement(etablissement.data)
     : etablissement
 }
+
+const dispositifFixeLEmployeuse = (
+  statut: StatutDeConseillerNumerique,
+  maintenant: Date,
+): boolean =>
+  statut._tag === 'EnPoste' &&
+  ruptureSansContratActif({ contrats: statut.contrats, maintenant }) === null
 
 export const rattacherAUneEmployeuse =
   ({
@@ -82,9 +90,6 @@ export const rattacherAUneEmployeuse =
       })
     }
 
-    if (source._tag === 'Siret')
-      return rattacher(await identiteDuSiret(lireLEtablissement, source.siret))
-
     if (source.siret === null)
       return success({
         _tag: 'SansRattachement',
@@ -96,11 +101,7 @@ export const rattacherAUneEmployeuse =
     if (statut._tag === 'CompteInconnu')
       return failure(UtilisateurIntrouvable())
 
-    if (
-      statut._tag === 'EnPoste' &&
-      ruptureSansContratActif({ contrats: statut.contrats, maintenant }) ===
-        null
-    )
+    if (dispositifFixeLEmployeuse(statut, maintenant))
       return success({
         _tag: 'SansRattachement',
         motif: MotifSansRattachement('ConseillerNumeriqueEnPoste'),
