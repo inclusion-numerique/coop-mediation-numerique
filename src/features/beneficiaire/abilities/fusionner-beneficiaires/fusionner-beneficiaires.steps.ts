@@ -6,6 +6,7 @@ import { fusionnerBeneficiaires as fusionnerBeneficiairesAvec } from '@/features
 import {
   enregistrerLaFusion,
   lireLesBeneficiairesAFusionner,
+  type RecalculerLesPremiersAccompagnements,
 } from '@/features/beneficiaire/abilities/fusionner-beneficiaires/implementations/prisma/index'
 import {
   beneficiaireDUnAutreMediateur,
@@ -14,10 +15,23 @@ import {
 } from '@/features/beneficiaire/beneficiaire.cucumber'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 
-const fusionnerBeneficiaires = fusionnerBeneficiairesAvec({
-  lireLesBeneficiairesAFusionner,
-  enregistrerLaFusion,
-})
+const sansRecalcul: RecalculerLesPremiersAccompagnements = async () => undefined
+
+const recalculEnEchec: RecalculerLesPremiersAccompagnements = async () => {
+  throw new Error('Recalcul du premier accompagnement en échec')
+}
+
+const fusionnerAvec = (
+  recalculerLesPremiersAccompagnements: RecalculerLesPremiersAccompagnements,
+) =>
+  fusionnerBeneficiairesAvec({
+    lireLesBeneficiairesAFusionner,
+    enregistrerLaFusion: enregistrerLaFusion(
+      recalculerLesPremiersAccompagnements,
+    ),
+  })
+
+const fusionnerBeneficiaires = fusionnerAvec(sansRecalcul)
 
 type FusionResult = Awaited<ReturnType<typeof fusionnerBeneficiaires>>
 
@@ -26,6 +40,7 @@ const contexte: {
   sourceId?: string | undefined
   result?: FusionResult | undefined
   ecritureRefusee?: boolean
+  fusionInterrompue?: boolean
   rdvUserId?: number | undefined
 } = {}
 
@@ -76,6 +91,22 @@ When('je fusionne la source dans la destination', async () => {
   })
 })
 
+When(
+  'je fusionne la source dans la destination alors que le recalcul du premier accompagnement échoue',
+  async () => {
+    assert.ok(contexte.sourceId && contexte.destinationId)
+    contexte.fusionInterrompue = await fusionnerAvec(recalculEnEchec)({
+      sourceId: BeneficiaireId(contexte.sourceId),
+      destinationId: BeneficiaireId(contexte.destinationId),
+      mediateurId: testMediateurId,
+      maintenant: new Date(),
+    }).then(
+      () => false,
+      () => true,
+    )
+  },
+)
+
 When('je fusionne une source inexistante dans la destination', async () => {
   assert.ok(contexte.destinationId)
   contexte.result = await fusionnerBeneficiaires({
@@ -113,7 +144,7 @@ When(
   "l'écriture de la fusion verse le bénéficiaire de l'autre médiateur dans la destination",
   async () => {
     assert.ok(contexte.destinationId)
-    contexte.ecritureRefusee = await enregistrerLaFusion({
+    contexte.ecritureRefusee = await enregistrerLaFusion(sansRecalcul)({
       sourceId: BeneficiaireId(await beneficiaireDUnAutreMediateur()),
       destinationId: BeneficiaireId(contexte.destinationId),
       mediateurId: testMediateurId,
@@ -142,6 +173,19 @@ Then("la destination porte l'email {string}", async (email: string) => {
     select: { email: true },
   })
   assert.strictEqual(row.email, email)
+})
+
+Then('la fusion est interrompue', () => {
+  assert.strictEqual(contexte.fusionInterrompue, true)
+})
+
+Then("la source n'est pas fusionnée", async () => {
+  assert.ok(contexte.sourceId)
+  const row = await prismaClient.beneficiaire.findUniqueOrThrow({
+    where: { id: contexte.sourceId },
+    select: { suppression: true, fusionVersId: true },
+  })
+  assert.deepStrictEqual(row, { suppression: null, fusionVersId: null })
 })
 
 Then('la source est marquée fusionnée vers la destination', async () => {

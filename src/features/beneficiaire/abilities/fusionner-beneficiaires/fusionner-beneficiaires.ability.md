@@ -50,3 +50,17 @@
 * Quand l'écriture de la fusion verse le bénéficiaire de l'autre médiateur dans la destination
 * Alors l'écriture de la fusion est refusée
 * Et le bénéficiaire de l'autre médiateur garde son identité
+
+## Règle: La fusion recalcule le premier accompagnement de la destination dans sa transaction
+
+La règle du premier accompagnement appartient aux activités : le point
+d'entrée la fournit à l'écriture de la fusion, qui l'applique à la destination
+une fois les accompagnements de la source reportés, sans rien en décider.
+
+### Scénario: La fusion n'est pas enregistrée si le recalcul du premier accompagnement échoue
+
+* Étant donné un bénéficiaire destination sans email
+* Et un bénéficiaire source avec l'email "source@example.com"
+* Quand je fusionne la source dans la destination alors que le recalcul du premier accompagnement échoue
+* Alors la fusion est interrompue
+* Et la source n'est pas fusionnée

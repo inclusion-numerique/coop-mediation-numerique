@@ -1,6 +1,7 @@
 'use server'
 
 import { actionBuilder } from '@/configuration/nextjs'
+import { recalculerLesPremiersAccompagnements } from '@/features/activites/implementations/prisma/premier-accompagnement.mutation'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
 import { FUSIONNER_BENEFICIAIRES_ERRORS } from '@/features/beneficiaire/abilities/fusionner-beneficiaires/action/fusionner-beneficiaires.errors'
@@ -24,7 +25,9 @@ export const fusionnerBeneficiairesAction = actionBuilder()
     const maintenant = new Date()
     const fusionner = fusionnerBeneficiaires({
       lireLesBeneficiairesAFusionner,
-      enregistrerLaFusion,
+      enregistrerLaFusion: enregistrerLaFusion(
+        recalculerLesPremiersAccompagnements,
+      ),
     })
     const results = await Promise.all(
       fusions.map((fusion) =>
