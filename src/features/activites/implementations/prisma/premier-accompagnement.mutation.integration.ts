@@ -9,6 +9,8 @@ const SECONDE_DU_JOUR = 'ffffffff-ffff-4fff-bfff-ffffffff2165'
 const etat = {
   userId: '',
   mediateurId: '',
+  employeuseCoopId: '',
+  employeuseId: 0,
   departageParLaCreation: '',
   departageParLIdentifiant: '',
   creeeLaPremiere: '',
@@ -36,6 +38,7 @@ const accompagner = ({
       data: {
         id,
         mediateurId: etat.mediateurId,
+        structureEmployeuseMainId: etat.employeuseId,
         type: 'Individuel',
         typeLieu: 'ADistance',
         date: new Date(date),
@@ -78,6 +81,13 @@ describe('recalculer les premiers accompagnements', () => {
     etat.mediateurId = (
       await prismaClient.mediateur.create({
         data: { userId: etat.userId },
+        select: { id: true },
+      })
+    ).id
+    etat.employeuseCoopId = v4()
+    etat.employeuseId = (
+      await prismaClient.structureAdministrativeMain.create({
+        data: { structureCoopId: etat.employeuseCoopId },
         select: { id: true },
       })
     ).id
@@ -143,6 +153,9 @@ describe('recalculer les premiers accompagnements', () => {
     })
     await prismaClient.activite.deleteMany({
       where: { mediateurId: etat.mediateurId },
+    })
+    await prismaClient.structureAdministrativeMain.deleteMany({
+      where: { structureCoopId: etat.employeuseCoopId },
     })
     await prismaClient.beneficiaire.deleteMany({
       where: { mediateurId: etat.mediateurId },

@@ -256,6 +256,7 @@ Given(
     await prismaClient.activite.create({
       data: {
         mediateurId: semisCourant().auteur.mediateurId,
+        structureEmployeuseMainId: semisCourant().employeuseId,
         type: 'Individuel',
         typeLieu: 'ADistance',
         date: new Date(date),
