@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-11-17
+date: 2026-12-07
 decision-makers:
   - Marc Gavanier
 ---
@@ -131,16 +131,20 @@ qui désigne l'employeuse. Les affectations des autres sources appartiennent à
 l'Entrepôt : la coop ne les modifie pas. Le détail de la priorité et de la
 clôture vit dans les abilities de la feature employeuse.
 
-### 7. Cible : une clé étrangère des activités vers `main`, en `RESTRICT`
+### 7. Une clé étrangère des activités vers `main`, en `RESTRICT`
 
 Une activité garde l'employeuse de son médiateur au moment de l'intervention.
-La cible est une vraie clé étrangère de `coop.activites` vers
+Elle est portée par une vraie clé étrangère de `coop.activites` vers
 `main.structure_administrative` :
 
 - en `ON DELETE RESTRICT`, pour qu'une suppression physique d'employeuse côté
   Entrepôt soit bloquée par nos lignes au lieu de les débrancher sans bruit ;
-- sur une colonne `NOT NULL`, puisque toute activité a une employeuse ;
-- sous le nom canonique de la colonne, sans suffixe de transition.
+- sur une colonne `NOT NULL`, puisque toute activité a une employeuse.
+
+La colonne garde son nom de transition. La renommer sans casser le code
+encore en service pendant un déploiement demanderait une colonne doublée et
+synchronisée sur deux mises en production : un coût réel pour un gain
+seulement cosmétique.
 
 C'est aussi ce qu'attend la fusion d'employeuses de l'Entrepôt, qui repointe
 les références vers la structure conservée avant de supprimer l'autre :
@@ -160,12 +164,10 @@ Ce coût est assumé. Le Dataspace garde la décision sur ses propres choix, et
 une suppression bloquée par cette contrainte protège les données de la coop
 contre une perte silencieuse.
 
-État actuel : la clé étrangère existe mais reste en `SET NULL`, sur une
-colonne nullable portant encore son nom de transition. Cible à atteindre,
-ticket à ouvrir. Le passage à `NOT NULL` et le renommage se font en deux
-temps : d'abord le code adapté, sans migration destructive, puis, une fois ce
-code en production, la migration seule. Le code encore en service n'est ainsi
-jamais cassé par une migration appliquée avant son remplacement.
+Le passage à `NOT NULL` suppose qu'aucune écriture ne laisse l'employeuse
+vide : le refus d'enregistrer une activité sans employeuse est en production
+avant la contrainte, si bien que le code encore en service pendant le
+déploiement n'est jamais cassé par elle.
 
 ### 8. Cible : la coop ne modifie jamais le schéma `main`
 
@@ -387,3 +389,6 @@ jouées par les tests Cucumber de chaque feature, et elles font foi.
   avec l'Entrepôt (#1707).
 - 2026-11-17, Marc Gavanier : fusion des documents de l'ADR-002 en un seul ADR,
   aligné sur le code et les abilities.
+- 2026-12-07, Marc Gavanier : révision de la décision 7, la clé étrangère
+  est en `RESTRICT` sur une colonne `NOT NULL`, et le renommage de la colonne
+  est abandonné.
