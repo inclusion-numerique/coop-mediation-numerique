@@ -7,7 +7,6 @@ export type InfrastructureOutput = {
   container_domain_name: string
   database_name: string
   database_url: string
-  database_password: string
   database_user: string
   database_host: string
   database_port: number

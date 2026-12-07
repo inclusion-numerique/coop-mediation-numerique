@@ -20,16 +20,16 @@ La base de la production n'est pas sur cette instance : c'est le schéma `coop` 
 
 <h2 id="ressources">📦 Ressources d'un environnement</h2>
 
-| Fichier        | Ressources                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------ |
-| `database.tf`  | Utilisateur, base et privilèges sur l'instance partagée, sauf pour `main`, dont la base est l'Entrepôt |
-| `container.tf` | Conteneur serverless de l'application et ses variables d'environnement                                 |
-| `dns.tf`       | Enregistrement DNS et domaine du conteneur                                                             |
-| `jobs.tf`      | Tâches planifiées et leurs secrets                                                                     |
-| `locals.tf`    | Domaines, noms, URL de base de données et planning des tâches de chaque environnement                  |
-| `variables.tf` | Variables d'entrée, lues par `src/cli/commands/infrastructure/infrastructure-variables.ts`             |
-| `outputs.tf`   | Sorties lues par le CLI                                                                                |
-| `versions.tf`  | Versions d'OpenTofu et du fournisseur, et stockage de l'état                                           |
+| Fichier        | Ressources                                                                                                           |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `database.tf`  | Mot de passe, utilisateur, base et privilèges sur l'instance partagée, sauf pour `main`, dont la base est l'Entrepôt |
+| `container.tf` | Conteneur serverless de l'application et ses variables d'environnement                                               |
+| `dns.tf`       | Enregistrement DNS et domaine du conteneur                                                                           |
+| `jobs.tf`      | Tâches planifiées et leurs secrets                                                                                   |
+| `locals.tf`    | Domaines, noms, URL de base de données et planning des tâches de chaque environnement                                |
+| `variables.tf` | Variables d'entrée, lues par `src/cli/commands/infrastructure/infrastructure-variables.ts`                           |
+| `outputs.tf`   | Sorties lues par le CLI                                                                                              |
+| `versions.tf`  | Versions d'OpenTofu et des fournisseurs, et stockage de l'état                                                       |
 
 Le conteneur est dimensionné selon l'environnement :
 
@@ -40,7 +40,7 @@ Le conteneur est dimensionné selon l'environnement :
 | CPU       | 1120 mVCPU          | 560 mVCPU         |
 | Mémoire   | 2048 Mo             | 1024 Mo           |
 
-Le namespace d'un environnement vaut `main`, `dev`, ou, pour une preview, le début du nom de sa branche suivi de six lettres dérivées du nom complet (`src/cli/branch-namespace.ts`). Ce suffixe rend très improbable que deux branches partagent des ressources. Le namespace fait au plus 14 caractères, la place laissée au sous-domaine de la preview sous `coop-mediation-numerique.incubateur.anct.gouv.fr`, pour que le suffixe y survive. Il nomme aussi l'image du conteneur et le secret du mot de passe de la base.
+Le namespace d'un environnement vaut `main`, `dev`, ou, pour une preview, le début du nom de sa branche suivi de six lettres dérivées du nom complet (`src/cli/branch-namespace.ts`). Ce suffixe rend très improbable que deux branches partagent des ressources. Le namespace fait au plus 14 caractères, la place laissée au sous-domaine de la preview sous `coop-mediation-numerique.incubateur.anct.gouv.fr`, pour que le suffixe y survive. Il nomme aussi l'image du conteneur.
 
 <h2 id="taches-planifiees">⏱️ Tâches planifiées</h2>
 
@@ -65,6 +65,8 @@ Le rôle de chaque tâche est décrit dans le [guide de contribution](../CONTRIB
 
 L'état de chaque environnement est stocké dans le bucket `coop-mediation-numerique-terraform-state`, sous la clé `coop-mediation-numerique-web-<namespace>.tfstate`, passée à `tofu init` avec `-backend-config`.
 
+L'état conserve aussi le mot de passe de l'utilisateur de la base de `dev` et de chaque preview, généré par OpenTofu (`random_password`) dans un alphabet sûr pour une URL : il naît au premier déploiement de l'environnement et disparaît avec lui. Après `tofu init` sur l'état d'un environnement, `pnpm with-env tofu -chdir=infrastructure output -raw database_url` donne l'URL de sa base, mot de passe compris.
+
 <h2 id="deploiement">🚀 Déploiement</h2>
 
 Le déploiement passe par les workflows GitHub Actions de `.github/workflows/` :
@@ -75,7 +77,7 @@ Le déploiement passe par les workflows GitHub Actions de `.github/workflows/` :
   3. Déploie `dev`, puis la production si `dev` a réussi. En production, la migration du schéma `coop` sur l'Entrepôt passe, par le bastion, avant le déploiement du conteneur.
   4. Élague le registre d'images (`infrastructure:prune-registry`).
 - **Preview** : le label `preview` sur une PR déploie l'environnement de sa branche ; le retirer, fermer ou fusionner la PR le détruit.
-- **Remove ephemeral environment** : détruit l'infrastructure d'une preview (`tofu destroy`), supprime son image du registre, son secret de base de données, ses déploiements et son environnement GitHub, et nettoie ses erreurs dans Sentry.
+- **Remove ephemeral environment** : détruit l'infrastructure d'une preview (`tofu destroy`), supprime son image du registre, ses déploiements et son environnement GitHub, et nettoie ses erreurs dans Sentry.
 - **CI** : quand une branche modifie `infrastructure/`, les jobs `Infrastructure plan dev` et `Infrastructure plan main` publient le plan de chaque environnement dans le résumé du run.
 
 Les workflows réutilisables `infrastructure-plan.reusable.yml`, `build.reusable.yml` et `deploy.reusable.yml` planifient, construisent et appliquent ; un seul déploiement à la fois par environnement. Ils utilisent les secrets de dépôt `SCW_ACCESS_KEY` et `SCW_SECRET_KEY`, qui lisent les autres secrets dans le Secret Manager de Scaleway.
@@ -85,8 +87,7 @@ Les workflows réutilisables `infrastructure-plan.reusable.yml`, `build.reusable
 Avec les secrets dans le `.env` (`pnpm cli dotenv:from-secrets`) et OpenTofu installé :
 
 ```bash
-DATABASE_PASSWORD=$(pnpm --silent cli secrets:database-password <namespace>) \
-  WEB_CONTAINER_IMAGE=<image déployée> pnpm cli infrastructure:vars-from-env
+WEB_CONTAINER_IMAGE=<image déployée> pnpm cli infrastructure:vars-from-env
 pnpm with-env tofu -chdir=infrastructure init -backend-config="key=coop-mediation-numerique-web-<namespace>.tfstate"
 pnpm with-env tofu -chdir=infrastructure plan -var-file=.tfvars.json -var "branch=<branche>" -var "namespace=<namespace>"
 ```
@@ -100,9 +101,6 @@ pnpm with-env tofu -chdir=infrastructure plan -var-file=.tfvars.json -var "branc
 | `pnpm cli infrastructure:delete-registry-image <branche>`   | Supprime l'image d'une preview (jamais `main` ni `dev`)                                                                              |
 | `pnpm cli dotenv:from-secrets`                              | Ajoute au `.env` les secrets du Secret Manager                                                                                       |
 | `pnpm cli dotenv:from-infrastructure`                       | Ajoute au `.env` les sorties OpenTofu lues dans `infrastructure/outputs.json`                                                        |
-| `pnpm cli secrets:database-password <namespace>`            | Lit le mot de passe de la base d'un environnement                                                                                    |
-| `pnpm cli secrets:database:setup <namespace>`               | Crée le secret du mot de passe de la base d'une preview                                                                              |
-| `pnpm cli secrets:database:delete <namespace>`              | Supprime ce secret (jamais `main` ni `dev`)                                                                                          |
 | `pnpm cli sentry:delete-environment-issues <environnement>` | Supprime les erreurs Sentry d'un environnement et le masque (interdit pour `main`)                                                   |
 | `pnpm cli deployment:check-status <url>`                    | Vérifie l'état de santé d'un déploiement                                                                                             |
 

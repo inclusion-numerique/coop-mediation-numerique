@@ -2,12 +2,23 @@ data "scaleway_rdb_instance" "db_instance" {
   name = var.DATABASE_INSTANCE_NAME
 }
 
+resource "random_password" "database" {
+  count = local.is_main ? 0 : 1
+
+  length           = 52
+  override_special = "-_"
+  min_lower        = 1
+  min_upper        = 1
+  min_numeric      = 1
+  min_special      = 1
+}
+
 resource "scaleway_rdb_user" "database_user" {
   count = local.is_main ? 0 : 1
 
   instance_id = data.scaleway_rdb_instance.db_instance.instance_id
   name        = local.database_user
-  password    = var.DATABASE_PASSWORD
+  password    = random_password.database[0].result
 }
 
 resource "scaleway_rdb_database" "database" {

@@ -4,7 +4,6 @@ const schemaOutillage = z.object({
   CONTAINER_NAMESPACE_NAME: z.string().default(''),
   DATABASE_INSTANCE_ID: z.string().optional(),
   DATABASE_INSTANCE_NAME: z.string().default(''),
-  DATABASE_PASSWORD: z.string().optional(),
   DATABASE_URL: z.string().optional(),
   DATASPACE_BACKUP_DATABASE_NAME: z.string().optional(),
   DATASPACE_DATABASE_INSTANCE_ID: z.string().optional(),

@@ -53,12 +53,6 @@ jobs:
         with:
           scw-access-key: ${{ secrets.SCW_ACCESS_KEY }}
           scw-secret-key: ${{ secrets.SCW_SECRET_KEY }}
-      - name: Setup and export database password
-        run: |
-          pnpm --silent cli secrets:database:setup "$ENVIRONNEMENT"
-          DATABASE_PASSWORD=$(pnpm --silent cli secrets:database-password "$ENVIRONNEMENT")
-          echo "::add-mask::$DATABASE_PASSWORD"
-          echo "DATABASE_PASSWORD=$DATABASE_PASSWORD" >> "$GITHUB_ENV"
       - name: Create infrastructure variables file from environment variables
         run: pnpm --silent cli infrastructure:vars-from-env
       - name: Infrastructure

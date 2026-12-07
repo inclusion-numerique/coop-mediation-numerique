@@ -59,11 +59,6 @@ variable "BREVO_API_KEY" {
   sensitive = true
 }
 
-variable "DATABASE_PASSWORD" {
-  type      = string
-  sensitive = true
-}
-
 variable "PROCONNECT_PREVIEW_CLIENT_SECRET" {
   type      = string
   sensitive = true
