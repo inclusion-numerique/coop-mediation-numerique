@@ -69,6 +69,8 @@ pnpm fixtures:load
 
 `db:init` génère le client Prisma et applique les migrations ; c'est aussi la commande à relancer après avoir récupéré de nouvelles migrations. `fixtures:load` charge un jeu de données de test, et refuse de viser la base de production.
 
+À la création du volume, `docker/initdb` ne pose que les rôles et les schémas de l'Entrepôt : les tables de `main` viennent des migrations, comme en CI, ou d'un dump de la production restauré. Des migrations anciennes renvoient encore à `docker/initdb/01-dataspace-ddl.sql`, un instantané du DDL de l'Entrepôt supprimé depuis. Si `db:init` s'arrête sur « main.lieu_inclusion est perimee », la base porte une table `main.lieu_inclusion` antérieure au registre des lieux : repartez d'une base vide avec `pnpm docker:reset`, ou d'un dump récent.
+
 ### 5. Lancer l'application
 
 ```bash
