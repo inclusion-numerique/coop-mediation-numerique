@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - "docker/postgres-ci/**"
+      - "docker/postgres/**"
       - ".github/workflows/postgres-ci-image.yml"
   workflow_dispatch:
 
@@ -34,6 +34,6 @@ jobs:
             --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
             --tag ghcr.io/inclusion-numerique/coop-postgres-ci:pg17-vector-postgis \
             --tag "ghcr.io/inclusion-numerique/coop-postgres-ci:sha-${{ github.sha }}" \
-            docker/postgres-ci
+            docker/postgres
       - name: Push image
         run: docker push --all-tags ghcr.io/inclusion-numerique/coop-postgres-ci

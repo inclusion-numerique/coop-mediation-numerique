@@ -69,6 +69,8 @@ pnpm fixtures:load
 
 `db:init` génère le client Prisma et applique les migrations ; c'est aussi la commande à relancer après avoir récupéré de nouvelles migrations. `fixtures:load` charge un jeu de données de test, et refuse de viser la base de production.
 
+À la création du volume, `docker/initdb` ne pose que les rôles et les schémas de l'Entrepôt : les tables de `main` viennent des migrations, comme en CI, ou d'un dump de la production restauré. Des migrations anciennes renvoient encore à `docker/initdb/01-dataspace-ddl.sql`, un instantané du DDL de l'Entrepôt supprimé depuis. Si `db:init` s'arrête sur « main.lieu_inclusion est perimee », la base porte une table `main.lieu_inclusion` antérieure au registre des lieux : repartez d'une base vide avec `pnpm docker:reset`, ou d'un dump récent.
+
 ### 5. Lancer l'application
 
 ```bash
@@ -174,7 +176,7 @@ Les workflows GitHub Actions sont dans `.github/workflows/` :
 - **Preview** : poser le label `preview` sur une PR déploie l'environnement de sa branche, et chaque push le redéploie. Retirer le label, fermer ou fusionner la PR le détruit.
 - **Release** : à chaque fusion dans `main`, construit les images et déploie `dev` puis la production. Une seule release tourne à la fois : la suivante attend la fin de la précédente, et si plusieurs attendent, seule la plus récente part, puisqu'elle contient les autres.
 - **Remove ephemeral environment** : détruit l'environnement de preview d'une branche.
-- **Postgres CI image** : publie l'image PostgreSQL de la CI (`docker/postgres-ci`).
+- **Postgres CI image** : depuis `main`, publie pour la CI l'image PostgreSQL du poste local (`docker/postgres`). La CI règle par la configuration de ses services ce qui lui est propre : connexion sans mot de passe (`POSTGRES_HOST_AUTH_METHOD`) et 200 connexions (`POSTGRES_INITDB_ARGS`).
 - **security.txt** : chaque lundi, valide le `security.txt` de la production selon la RFC 9116 avec [sectxt](https://github.com/DigitalTrustCenter/sectxt), et échoue s'il expire dans moins de 30 jours. L'échec est notifié par e-mail à l'auteur du dernier changement de son planning.
 
 Le détail du déploiement et de l'approbation des changements d'infrastructure est dans [l'infrastructure](./infrastructure/README.md#deploiement).
