@@ -33,13 +33,13 @@ locals {
   })
 }
 
-data "scaleway_container_namespace" "containerNamespace" {
+data "scaleway_container_namespace" "container_namespace" {
   name = var.CONTAINER_NAMESPACE_NAME
 }
 
-resource "scaleway_container" "webContainer" {
+resource "scaleway_container" "web_container" {
   name               = local.container_name
-  namespace_id       = data.scaleway_container_namespace.containerNamespace.namespace_id
+  namespace_id       = data.scaleway_container_namespace.container_namespace.namespace_id
   image              = var.WEB_CONTAINER_IMAGE
   min_scale          = local.is_main ? 2 : 0
   max_scale          = local.is_main ? 3 : 1
@@ -48,4 +48,9 @@ resource "scaleway_container" "webContainer" {
 
   environment_variables        = local.environnement_web
   secret_environment_variables = local.secrets_web
+}
+
+moved {
+  from = scaleway_container.webContainer
+  to   = scaleway_container.web_container
 }

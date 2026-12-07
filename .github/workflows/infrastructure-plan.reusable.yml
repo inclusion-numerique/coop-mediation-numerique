@@ -52,7 +52,7 @@ jobs:
       - name: Plan against the deployed image
         id: plan
         run: |
-          IMAGE=$(pnpm --silent with-env tofu -chdir=infrastructure output -raw webContainerImage)
+          IMAGE=$(pnpm --silent with-env tofu -chdir=infrastructure output -json | jq -r '(.web_container_image // .webContainerImage).value')
           WEB_CONTAINER_IMAGE="$IMAGE" pnpm --silent cli infrastructure:vars-from-env
           pnpm --silent with-env tofu -chdir=infrastructure plan -input=false -var-file=.tfvars.json -var "branch=$ENVIRONNEMENT" -var "namespace=$ENVIRONNEMENT" -out=plan.tfplan
           pnpm --silent with-env tofu -chdir=infrastructure show -json plan.tfplan > plan.json

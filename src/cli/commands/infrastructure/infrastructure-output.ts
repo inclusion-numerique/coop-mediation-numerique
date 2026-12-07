@@ -3,17 +3,17 @@ import path from 'node:path'
 import { getDirname } from '@/libraries/chemins'
 
 export type InfrastructureOutput = {
-  webBaseUrl: string
-  containerDomainName: string
-  databaseName: string
-  databaseUrl: string
-  databasePassword: string
-  databaseUser: string
-  databaseHost: string
-  databasePort: number
-  webContainerId: string
-  webContainerImage: string
-  webContainerStatus: 'ready' | 'error'
+  web_base_url: string
+  container_domain_name: string
+  database_name: string
+  database_url: string
+  database_password: string
+  database_user: string
+  database_host: string
+  database_port: number
+  web_container_id: string
+  web_container_image: string
+  web_container_status: 'ready' | 'error'
 }
 
 type TofuOutput = Record<string, { value: unknown }>
