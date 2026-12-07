@@ -25,6 +25,14 @@
 * Et le bénéficiaire retiré compte 0 accompagnement
 * Et le médiateur compte 1 activité et 2 accompagnements
 
+### Scénario: Le bénéficiaire retiré reporte son premier accompagnement sur le suivant
+
+* Étant donné un médiateur ayant enregistré un atelier pour ses 2 bénéficiaires suivis et 3 anonymes
+* Et le bénéficiaire suivi qui sera retiré a été accompagné de nouveau le "2026-11-10"
+* Quand le médiateur ne garde dans cet atelier que son premier bénéficiaire suivi et 1 anonyme
+* Alors l'enregistrement de l'atelier collectif réussit
+* Et le premier accompagnement du bénéficiaire retiré date du "2026-11-10"
+
 ### Scénario: Un ancien bénéficiaire anonymisé perd l'atelier qu'on réécrit
 
 * Étant donné un médiateur dont un ancien bénéficiaire anonymisé participe à deux ateliers

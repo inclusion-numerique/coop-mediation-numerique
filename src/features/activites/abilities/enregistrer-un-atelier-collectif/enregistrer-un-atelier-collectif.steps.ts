@@ -256,6 +256,29 @@ Given(
   },
 )
 
+const beneficiaireRetire = (): string => {
+  const retire = semisCourant().suivis.at(1)
+  assert.ok(retire)
+  return retire
+}
+
+Given(
+  'le bénéficiaire suivi qui sera retiré a été accompagné de nouveau le {string}',
+  async (date: string) => {
+    await prismaClient.activite.create({
+      data: {
+        mediateurId: semisCourant().auteur.mediateurId,
+        type: 'Individuel',
+        typeLieu: 'ADistance',
+        date: new Date(date),
+        duree: 30,
+        thematiques: ['Email'],
+        accompagnements: { create: { beneficiaireId: beneficiaireRetire() } },
+      },
+    })
+  },
+)
+
 const activiteSemee = (): string => {
   const { activiteId } = semisCourant()
   assert.ok(activiteId)
@@ -417,13 +440,28 @@ Then(
 Then(
   'le bénéficiaire retiré compte {int} accompagnement',
   async (attendu: number) => {
-    const retire = semisCourant().suivis.at(1)
-    assert.ok(retire)
     const beneficiaire = await prismaClient.beneficiaire.findUniqueOrThrow({
-      where: { id: retire },
+      where: { id: beneficiaireRetire() },
       select: { accompagnementsCount: true },
     })
     assert.strictEqual(beneficiaire.accompagnementsCount, attendu)
+  },
+)
+
+Then(
+  'le premier accompagnement du bénéficiaire retiré date du {string}',
+  async (date: string) => {
+    const premiers = await prismaClient.accompagnement.findMany({
+      where: {
+        beneficiaireId: beneficiaireRetire(),
+        premierAccompagnement: true,
+      },
+      select: { activite: { select: { date: true } } },
+    })
+    assert.deepStrictEqual(
+      premiers.map(({ activite }) => activite.date.toISOString().slice(0, 10)),
+      [date],
+    )
   },
 )
 
