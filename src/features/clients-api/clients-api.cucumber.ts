@@ -89,6 +89,17 @@ Given('un client API {string}', async (nom: string) => {
 })
 
 Given(
+  'un client API {string} créé le {string}',
+  async (nom: string, date: string) => {
+    const { id } = await semerUnClientApi({ nom })
+    await prismaClient.apiClient.update({
+      where: { id },
+      data: { created: jour(date) },
+    })
+  },
+)
+
+Given(
   'un client API {string} avec les permissions {string}',
   async (nom: string, liste: string) => {
     await semerUnClientApi({ nom, liste })

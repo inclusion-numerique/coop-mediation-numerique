@@ -7,7 +7,7 @@
 
 ### Scénario: Le dernier client créé ouvre la liste
 
-* Étant donné un client API "Tableau de bord"
-* Et un client API "Observatoire"
+* Étant donné un client API "Tableau de bord" créé le "01/12/2026"
+* Et un client API "Observatoire" créé le "02/12/2026"
 * Quand l'administration liste les clients API
 * Alors "Observatoire" précède "Tableau de bord" dans la liste
