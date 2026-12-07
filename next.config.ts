@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: [
     '@etalab/decoupage-administratif',
+    'exceljs',
     'html-minifier-terser',
     'mjml',
     'mjml-core',
