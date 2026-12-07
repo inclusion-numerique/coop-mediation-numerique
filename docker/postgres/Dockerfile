@@ -9,7 +9,7 @@
 # « collation version mismatch » (et un risque de corruption d'index texte) sur le volume
 # existant. Ne PAS repartir de postgis/postgis:17 (bullseye, glibc 2.31) : ce serait une
 # régression de collation.
-FROM pgvector/pgvector:pg17
+FROM pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends postgresql-17-postgis-3 \
