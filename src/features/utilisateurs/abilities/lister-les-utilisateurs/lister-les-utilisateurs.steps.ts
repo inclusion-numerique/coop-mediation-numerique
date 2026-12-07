@@ -226,7 +226,7 @@ const coordinateurDe = async (prenom: string): Promise<string> =>
 
 const enregistrerUneActivite = async (
   prenom: string,
-  lieu: { structureId?: string; structureEmployeuseMainId?: number },
+  lieu: { structureId?: string; structureEmployeuseMainId: number },
 ) => {
   await prismaClient.activite.create({
     data: {
@@ -261,6 +261,7 @@ Given(
   async (prenom: string, nom: string) => {
     await enregistrerUneActivite(prenom, {
       structureId: await semerLeLieu(nom),
+      structureEmployeuseMainId: await semerLEmployeuse(`Employeuse de ${nom}`),
     })
   },
 )

@@ -77,7 +77,7 @@ const precedente = { lieuActiviteId, suivis: [], anonymesOrphelins: [] }
 const existante: ActiviteDeMediationExistante = {
   type: TypeDActivite('Individuel'),
   date: DateDActivite('2026-11-05'),
-  situation: { employeuse: null, conseillerNumerique: false },
+  situation: { employeuse: EmployeuseId(5), conseillerNumerique: false },
   creation: creationExistante,
   identifiantV1: null,
   precedente,
@@ -174,7 +174,7 @@ const accompagnement: AccompagnementIndividuel = {
 const accompagnementModifie: AccompagnementIndividuel = {
   ...accompagnement,
   id: activiteModifiee,
-  employeuse: null,
+  employeuse: EmployeuseId(5),
   creation: creationExistante,
 }
 
@@ -268,7 +268,7 @@ describe('enregistrer un accompagnement individuel', () => {
       attendu: failure(EmployeuseInconnue()),
     },
     {
-      cas: 'modifie sans changer sa date un accompagnement enregistré sans employeuse',
+      cas: 'modifie sans changer sa date un accompagnement dont le médiateur n’a plus d’employeuse',
       ports: sansEmployeuse,
       entree: { saisie: enModification, mediateurId },
       attendu: success({

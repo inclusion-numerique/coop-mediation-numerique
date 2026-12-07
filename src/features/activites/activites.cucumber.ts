@@ -8,6 +8,15 @@ type ComptesRendusSemes = {
   readonly userId: string
   readonly mediateurId: string
   readonly coordinateurId: string
+  readonly employeuseId: number
+}
+
+const semerUneEmployeuse = async (userId: string): Promise<number> => {
+  const { id } = await prismaClient.structureAdministrativeMain.create({
+    data: { denominationAntenne: `Employeuse de ${userId}` },
+    select: { id: true },
+  })
+  return id
 }
 
 const etat: {
@@ -35,10 +44,12 @@ export const semerComptesRendus = async (): Promise<ComptesRendusSemes> => {
     data: { userId },
     select: { id: true },
   })
+  const employeuseId = await semerUneEmployeuse(userId)
 
   await prismaClient.activite.createMany({
     data: [1, 2].map((rang) => ({
       mediateurId: mediateur.id,
+      structureEmployeuseMainId: employeuseId,
       type: 'Individuel' as const,
       typeLieu: 'Autre' as const,
       date: new Date(`2026-06-0${rang}`),
@@ -60,6 +71,7 @@ export const semerComptesRendus = async (): Promise<ComptesRendusSemes> => {
     userId,
     mediateurId: mediateur.id,
     coordinateurId: coordinateur.id,
+    employeuseId,
   }
 
   return etat.comptesRendus
@@ -72,6 +84,9 @@ After(async () => {
 
   await prismaClient.activite.deleteMany({
     where: { mediateurId: semé.mediateurId },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { id: semé.employeuseId },
   })
   await prismaClient.activiteCoordination.deleteMany({
     where: { coordinateurId: semé.coordinateurId },
@@ -124,6 +139,7 @@ After(async () => {
 const accompagnementsSemes = new Set<{
   readonly userId: string
   readonly mediateurId: string
+  readonly employeuseId: number
 }>()
 
 export const semerUnAccompagnementDansLaCommune = async ({
@@ -148,9 +164,11 @@ export const semerUnAccompagnementDansLaCommune = async ({
     data: { mediateurId: mediateur.id },
     select: { id: true },
   })
+  const employeuseId = await semerUneEmployeuse(userId)
   await prismaClient.activite.create({
     data: {
       mediateurId: mediateur.id,
+      structureEmployeuseMainId: employeuseId,
       type: 'Individuel',
       typeLieu: 'Domicile',
       lieuCodeInsee: codeInsee,
@@ -161,7 +179,7 @@ export const semerUnAccompagnementDansLaCommune = async ({
     },
   })
 
-  accompagnementsSemes.add({ userId, mediateurId: mediateur.id })
+  accompagnementsSemes.add({ userId, mediateurId: mediateur.id, employeuseId })
 }
 
 After(async () => {
@@ -176,6 +194,9 @@ After(async () => {
   })
   await prismaClient.activite.deleteMany({
     where: { mediateurId: { in: mediateurIds } },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { id: { in: semes.map(({ employeuseId }) => employeuseId) } },
   })
   await prismaClient.beneficiaire.deleteMany({
     where: { mediateurId: { in: mediateurIds } },

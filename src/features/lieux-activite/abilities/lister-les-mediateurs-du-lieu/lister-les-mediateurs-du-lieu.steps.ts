@@ -9,10 +9,11 @@ import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
 const etat: {
   lieuId?: string
   userIds: string[]
+  employeuseIds: number[]
   mediateurId?: string
   rattachementId?: string
   trouves?: readonly MediateurDuLieu[]
-} = { userIds: [] }
+} = { userIds: [], employeuseIds: [] }
 
 const semerUnCompte = async (): Promise<string> => {
   const userId = v4()
@@ -88,9 +89,15 @@ Given('l’inscription du médiateur n’est pas validée', async () => {
 Given(
   'le médiateur a eu une activité dans le lieu le {word}',
   async (date: string) => {
+    const employeuse = await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: 'Employeuse de l’activité dans le lieu' },
+      select: { id: true },
+    })
+    etat.employeuseIds.push(employeuse.id)
     await prismaClient.activite.create({
       data: {
         mediateurId: etat.mediateurId ?? '',
+        structureEmployeuseMainId: employeuse.id,
         ...(etat.lieuId === undefined ? {} : { structureId: etat.lieuId }),
         type: 'Individuel',
         typeLieu: 'LieuActivite',
@@ -180,11 +187,15 @@ Then(
 
 After(async () => {
   const userIds = etat.userIds.splice(0)
+  const employeuseIds = etat.employeuseIds.splice(0)
   if (etat.mediateurId !== undefined) {
     await prismaClient.activite.deleteMany({
       where: { mediateurId: etat.mediateurId },
     })
   }
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { id: { in: employeuseIds } },
+  })
   await prismaClient.mediateurCoordonne.deleteMany({
     where: { mediateur: { userId: { in: userIds } } },
   })

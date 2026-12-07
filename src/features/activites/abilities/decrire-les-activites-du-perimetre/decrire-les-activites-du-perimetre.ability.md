@@ -11,7 +11,7 @@
 * Et les activités de "Ada Lovelace" :
   | date       | type       | employeuse     |
   | 2026-03-03 | individuel | Mairie de Lyon |
-  | 2026-05-09 | individuel |                |
+  | 2026-05-09 | individuel | Mairie de Lyon |
 * Et la médiatrice "Grace Hopper"
 * Et les activités de "Grace Hopper" :
   | date       | type       | employeuse            |

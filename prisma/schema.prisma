@@ -1605,16 +1605,8 @@ model Activite {
   rdvId Int? @unique @map("rdv_id")
   rdv   Rdv? @relation(fields: [rdvId], references: [id])
 
-  // Structure employeuse
-  // - cette information aurait pu etre déduite des liens entre mediateur, emploi, et activité
-  // - elle est stockée directement ici pour des raisons de performance, et est mise à jour en cas de modification d'emploi
-  // - elle est également utile dans le cas des imports d'anciens cras v1 qui ont cette information en dur dans le cra v1
-  // Nullable (ADR-002 périmètre élargi) : l'employeuse d'une activité passe désormais par main
-  // (structureEmployeuseMain). Le nouveau code n'écrit plus le coop ; la colonne + FK coop restent
-  // (nullable) le temps de la transition, drop à l'échange final.
-  // Cible main de la bascule coop->main : remplie par le backfill + écrite par le nouveau code.
-  structureEmployeuseMainId Int?                         @map("structure_employeuse_main_id")
-  structureEmployeuseMain   StructureAdministrativeMain? @relation(fields: [structureEmployeuseMainId], references: [id], name: "activite_structure_employeuse_main")
+  structureEmployeuseMainId Int                         @map("structure_employeuse_main_id")
+  structureEmployeuseMain   StructureAdministrativeMain @relation(fields: [structureEmployeuseMainId], references: [id], onDelete: Restrict, name: "activite_structure_employeuse_main")
 
   // Le médiateur était-il conseiller numérique à la date de l'activité ? Figé à la saisie avec
   // l'employeuse ; un job de recalage (à venir) le corrigera quand les contrats du dispositif

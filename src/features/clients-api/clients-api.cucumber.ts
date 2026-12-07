@@ -97,6 +97,8 @@ Given(
 
 const domaineDesComptesSemes = `@clients-api-${execution}.cucumber.example`
 
+const employeuseDesActivitesSemees = `Employeuse clients API ${execution}`
+
 export const semerUneActiviteModifieeLe = async (
   modification: string,
 ): Promise<string> => {
@@ -111,6 +113,9 @@ export const semerUneActiviteModifieeLe = async (
         create: {
           user: { create: { email: `${v4()}${domaineDesComptesSemes}` } },
         },
+      },
+      structureEmployeuseMain: {
+        create: { denominationAntenne: employeuseDesActivitesSemees },
       },
     },
     select: { id: true },
@@ -261,6 +266,9 @@ After(async () => {
     where: {
       mediateur: { user: { email: { endsWith: domaineDesComptesSemes } } },
     },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { denominationAntenne: employeuseDesActivitesSemees },
   })
   await prismaClient.mediateur.deleteMany({
     where: { user: { email: { endsWith: domaineDesComptesSemes } } },

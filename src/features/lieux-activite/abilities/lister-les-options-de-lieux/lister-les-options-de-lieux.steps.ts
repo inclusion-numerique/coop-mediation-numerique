@@ -4,7 +4,10 @@ import { prismaClient } from '@/configuration/prisma'
 import { rechercherDesLieuxAChoisir } from '@/features/lieux-activite/abilities/lister-les-options-de-lieux/implementations/prisma/lieux-a-choisir.query'
 import { getLieuxDesActivitesOptions } from '@/features/lieux-activite/abilities/lister-les-options-de-lieux/implementations/prisma/options-de-lieux-des-activites.query'
 import { getMediateursLieuxActiviteOptions } from '@/features/lieux-activite/abilities/lister-les-options-de-lieux/implementations/prisma/options-de-lieux-du-mediateur.query'
-import { ficheSemee } from '@/features/lieux-activite/lieux-activite.cucumber'
+import {
+  EMPLOYEUSE_DES_ACTIVITES_DE_LA_FICHE,
+  ficheSemee,
+} from '@/features/lieux-activite/lieux-activite.cucumber'
 
 const proposees: { options?: readonly { readonly value: string }[] } = {}
 
@@ -13,10 +16,15 @@ const demander = async (mediateurIds: string[]) => {
 }
 
 Given('ce médiateur a des activités dans ce lieu', async () => {
+  const employeuse = await prismaClient.structureAdministrativeMain.create({
+    data: { denominationAntenne: EMPLOYEUSE_DES_ACTIVITES_DE_LA_FICHE },
+    select: { id: true },
+  })
   await prismaClient.activite.create({
     data: {
       mediateurId: ficheSemee().mediateurRattacheId,
       structureId: ficheSemee().lieuId,
+      structureEmployeuseMainId: employeuse.id,
       type: 'Individuel',
       typeLieu: 'LieuActivite',
       date: new Date('2026-02-01'),

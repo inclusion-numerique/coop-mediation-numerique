@@ -284,9 +284,9 @@ const semerUneActivite = async (
       suppression: supprimee === 'oui' ? new Date() : null,
       v1CraId: v1 === 'oui' ? v4() : null,
       conseillerNumerique: dispositif === 'conseiller numérique',
-      structureEmployeuseMainId: employeuse
-        ? await employeuseNommee(employeuse)
-        : null,
+      structureEmployeuseMainId: await employeuseNommee(
+        employeuse || 'Employeuse non précisée',
+      ),
       ...communeDuLieu(communeEtCodes),
       rdvId: rendezVous ? await semerUnRendezVous(userId, rendezVous) : null,
       accompagnements: {

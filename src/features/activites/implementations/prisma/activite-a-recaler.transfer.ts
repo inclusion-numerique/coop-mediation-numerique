@@ -10,7 +10,7 @@ export type ActiviteARecalerRow = {
   readonly id: string
   readonly date: Date
   readonly typeLieu: string
-  readonly structureEmployeuseMainId: number | null
+  readonly structureEmployeuseMainId: number
   readonly conseillerNumerique: boolean
   readonly v1CraId: string | null
 }
@@ -18,7 +18,7 @@ export type ActiviteARecalerRow = {
 export type RecalageRow = {
   readonly id: string
   readonly date: string | null
-  readonly employeuse: number | null
+  readonly employeuse: number
   readonly conseillerNumerique: boolean
   readonly rattacherLaCommune: boolean
   readonly commune: string | null
@@ -27,10 +27,7 @@ export type RecalageRow = {
 }
 
 const situationDe = (row: ActiviteARecalerRow): SituationFigee => ({
-  employeuse:
-    row.structureEmployeuseMainId === null
-      ? null
-      : EmployeuseId(row.structureEmployeuseMainId),
+  employeuse: EmployeuseId(row.structureEmployeuseMainId),
   conseillerNumerique: row.conseillerNumerique,
 })
 

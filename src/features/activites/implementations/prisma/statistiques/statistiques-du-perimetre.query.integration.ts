@@ -265,6 +265,9 @@ const effacerLeJeuDuTest = async () => {
       id: { in: [avecActivites.utilisateur, sansActivites.utilisateur] },
     },
   })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { structureCoopId: mediateque.id },
+  })
   await prismaClient.lieuInclusion.deleteMany({ where: { id: mediateque.id } })
 }
 
@@ -465,6 +468,12 @@ describe('statistiques du périmètre d’un médiateur', () => {
   beforeAll(async () => {
     await effacerLeJeuDuTest()
     await prismaClient.lieuInclusion.create({ data: mediateque })
+    await prismaClient.structureAdministrativeMain.create({
+      data: {
+        structureCoopId: mediateque.id,
+        denominationAntenne: 'Médiathèque',
+      },
+    })
     await prismaClient.user.createMany({
       data: [avecActivites, sansActivites].map(({ utilisateur }) => ({
         id: utilisateur,

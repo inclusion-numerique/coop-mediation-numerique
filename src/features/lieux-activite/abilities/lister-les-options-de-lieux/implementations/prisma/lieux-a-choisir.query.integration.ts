@@ -12,9 +12,22 @@ const ids = {
 
 const RECHERCHE = 'Compteurdeslieuxachoisir'
 
+const EMPLOYEUSE = 'Employeuse des lieux à choisir'
+
+const semerLEmployeuse = async () =>
+  (
+    await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: EMPLOYEUSE },
+      select: { id: true },
+    })
+  ).id
+
 const nettoyer = async () => {
   await prismaClient.activite.deleteMany({
     where: { mediateurId: ids.mediateur },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { denominationAntenne: EMPLOYEUSE },
   })
   await prismaClient.lieuInclusion.deleteMany({
     where: { id: { in: [ids.lieuAuNord, ids.lieuAuSud] } },
@@ -46,6 +59,7 @@ const preparer = async () => {
   await prismaClient.activite.create({
     data: {
       id: ids.activite,
+      structureEmployeuseMainId: await semerLEmployeuse(),
       mediateurId: ids.mediateur,
       type: 'Individuel',
       typeLieu: 'LieuActivite',

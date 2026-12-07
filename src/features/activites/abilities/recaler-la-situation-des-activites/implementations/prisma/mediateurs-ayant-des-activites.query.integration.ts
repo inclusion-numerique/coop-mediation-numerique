@@ -7,7 +7,8 @@ const etat: {
   avecActivite: string
   sansActivite: string
   mediateurIds: string[]
-} = { avecActivite: '', sansActivite: '', mediateurIds: [] }
+  employeuseId: number
+} = { avecActivite: '', sansActivite: '', mediateurIds: [], employeuseId: 0 }
 
 const semerUnMediateur = async () => {
   const userId = v4()
@@ -28,9 +29,15 @@ describe('les médiateurs ayant des activités', () => {
     const sans = await semerUnMediateur()
     etat.avecActivite = avec.userId
     etat.sansActivite = sans.userId
+    const employeuse = await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: 'Employeuse des médiateurs actifs' },
+      select: { id: true },
+    })
+    etat.employeuseId = employeuse.id
     await prismaClient.activite.create({
       data: {
         mediateurId: avec.mediateurId,
+        structureEmployeuseMainId: employeuse.id,
         type: 'Individuel',
         typeLieu: 'ADistance',
         date: new Date('2026-11-05'),
@@ -43,6 +50,9 @@ describe('les médiateurs ayant des activités', () => {
   afterAll(async () => {
     await prismaClient.activite.deleteMany({
       where: { mediateurId: { in: etat.mediateurIds } },
+    })
+    await prismaClient.structureAdministrativeMain.deleteMany({
+      where: { id: etat.employeuseId },
     })
     await prismaClient.mediateur.deleteMany({
       where: { id: { in: etat.mediateurIds } },

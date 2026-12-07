@@ -27,20 +27,20 @@ describe('le transfert du recalage', () => {
     })
   })
 
-  it('lit un CRA v1 sans employeuse', () => {
+  it('lit un CRA v1', () => {
     expect(
       activiteARecalerToDomain({
         id,
         date: new Date('2022-03-01T00:00:00.000Z'),
         typeLieu: 'LieuActivite',
-        structureEmployeuseMainId: null,
+        structureEmployeuseMainId: 3,
         conseillerNumerique: false,
         v1CraId: 'cra-v1',
       }),
     ).toEqual({
       _tag: 'ImportV1',
       id: ActiviteId(id),
-      situation: { employeuse: null, conseillerNumerique: false },
+      situation: { employeuse: EmployeuseId(3), conseillerNumerique: false },
     })
   })
 
@@ -78,13 +78,13 @@ describe('le transfert du recalage', () => {
       recalageFromDomain({
         _tag: 'ImportV1',
         id: ActiviteId(id),
-        avant: { employeuse: null, conseillerNumerique: false },
-        apres: { employeuse: null, conseillerNumerique: true },
+        avant: { employeuse: EmployeuseId(3), conseillerNumerique: false },
+        apres: { employeuse: EmployeuseId(3), conseillerNumerique: true },
       }),
     ).toEqual({
       id,
       date: null,
-      employeuse: null,
+      employeuse: 3,
       conseillerNumerique: true,
       rattacherLaCommune: false,
       commune: null,

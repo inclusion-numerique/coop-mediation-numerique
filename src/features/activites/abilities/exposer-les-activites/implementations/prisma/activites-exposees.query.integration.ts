@@ -12,6 +12,7 @@ const ids = {
     'a1f1c4e3-0000-4000-8000-000000000023',
   ],
   activite: 'a1f1c4e3-0000-4000-8000-000000000031',
+  employeuse: 'a1f1c4e3-0000-4000-8000-000000000041',
 } as const
 
 const [source, destination] = ids.beneficiaires
@@ -24,6 +25,9 @@ const nettoyer = async () => {
   })
   await prismaClient.activite.deleteMany({
     where: { mediateurId: ids.mediateur },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { structureCoopId: ids.employeuse },
   })
   await prismaClient.beneficiaire.deleteMany({
     where: { mediateurId: ids.mediateur },
@@ -48,10 +52,15 @@ const preparer = async (beneficiaires: readonly string[]) => {
       nom: 'Exposee',
     })),
   })
+  const employeuse = await prismaClient.structureAdministrativeMain.create({
+    data: { structureCoopId: ids.employeuse },
+    select: { id: true },
+  })
   await prismaClient.activite.create({
     data: {
       id: ids.activite,
       mediateurId: ids.mediateur,
+      structureEmployeuseMainId: employeuse.id,
       type: 'Collectif',
       typeLieu: 'ADistance',
       date: new Date('2026-11-02'),

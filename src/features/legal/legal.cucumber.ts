@@ -57,6 +57,16 @@ const beneficiaires: Readonly<
   'importé de la v1': { anonyme: true, v1Imported: new Date('2024-01-01') },
 }
 
+const employeuseDesActivitesSemees = 'Employeuse legal cucumber'
+
+const semerUneEmployeuse = async (): Promise<number> =>
+  (
+    await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: employeuseDesActivitesSemees },
+      select: { id: true },
+    })
+  ).id
+
 const semerUnMediateur = async (): Promise<string> =>
   (
     await prismaClient.mediateur.create({
@@ -87,6 +97,7 @@ export const semerUneActiviteSurLesBeneficiairesDeCollegues = async (
   await prismaClient.activite.create({
     data: {
       mediateurId,
+      structureEmployeuseMainId: await semerUneEmployeuse(),
       type: 'Individuel',
       typeLieu: 'Autre',
       date: new Date(),
@@ -107,6 +118,7 @@ export const semerUneActivite = async ({
   await prismaClient.activite.create({
     data: {
       mediateurId,
+      structureEmployeuseMainId: await semerUneEmployeuse(),
       type: 'Individuel',
       typeLieu: 'Autre',
       date: new Date(),
@@ -145,6 +157,9 @@ After(async () => {
     where: { activite: semes },
   })
   await prismaClient.activite.deleteMany({ where: semes })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { denominationAntenne: employeuseDesActivitesSemees },
+  })
   await prismaClient.beneficiaire.deleteMany({ where: semes })
   await prismaClient.mediateur.deleteMany({
     where: { user: { email: { endsWith: domaineDesComptesSemes } } },

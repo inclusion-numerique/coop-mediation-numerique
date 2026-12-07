@@ -26,6 +26,7 @@ const semes = {
   tagIds: new Set<string>(),
   activiteIds: new Set<string>(),
   activiteCoordinationIds: new Set<string>(),
+  employeuseIds: new Set<number>(),
 }
 
 const semerUnUtilisateur = async (): Promise<string> => {
@@ -123,9 +124,15 @@ export const semerUneActiviteTaguee = async ({
   readonly tagIds: readonly string[]
   readonly accompagnements?: number
 }): Promise<string> => {
+  const employeuse = await prismaClient.structureAdministrativeMain.create({
+    data: { denominationAntenne: 'Employeuse des tags' },
+    select: { id: true },
+  })
+  semes.employeuseIds.add(employeuse.id)
   const { id } = await prismaClient.activite.create({
     data: {
       mediateurId,
+      structureEmployeuseMainId: employeuse.id,
       type: 'Individuel',
       typeLieu: 'Autre',
       date: new Date('2026-06-01'),
@@ -213,6 +220,7 @@ After(async () => {
   const tagIds = vider(semes.tagIds)
   const activiteIds = vider(semes.activiteIds)
   const activiteCoordinationIds = vider(semes.activiteCoordinationIds)
+  const employeuseIds = vider(semes.employeuseIds)
 
   if (userIds.length === 0 && tagIds.length === 0) return
 
@@ -245,6 +253,9 @@ After(async () => {
   })
   await prismaClient.activite.deleteMany({
     where: { mediateurId: { in: mediateurIds } },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { id: { in: employeuseIds } },
   })
   await prismaClient.activiteCoordination.deleteMany({
     where: { coordinateurId: { in: coordinateurIds } },

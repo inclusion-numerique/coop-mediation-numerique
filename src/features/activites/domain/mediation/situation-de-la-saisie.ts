@@ -1,7 +1,7 @@
 import { failure, type Result, success } from '@/libraries/result'
 import type { DateDActivite } from '../date-d-activite'
 import { EmployeuseInconnue } from '../errors'
-import type { SituationDeLaSaisiePorts, SituationDuJour } from '../ports'
+import type { SituationDeLaSaisiePorts, SituationRetenue } from '../ports'
 import type { EnregistrementDeMediation } from './enregistrement-de-mediation'
 import type { SituationFigee } from './situation-figee'
 
@@ -11,11 +11,11 @@ const situationRecalculee =
   }: Pick<SituationDeLaSaisiePorts, 'situationDeLaDate'>) =>
   async (
     date: DateDActivite,
-  ): Promise<Result<SituationDuJour, EmployeuseInconnue>> => {
-    const situation = await situationDeLaDate(date)
-    return situation.employeuse === null
+  ): Promise<Result<SituationRetenue, EmployeuseInconnue>> => {
+    const { employeuse, conseillerNumerique } = await situationDeLaDate(date)
+    return employeuse === null
       ? failure(EmployeuseInconnue())
-      : success(situation)
+      : success({ employeuse, conseillerNumerique })
   }
 
 const situationConservee =
@@ -25,13 +25,13 @@ const situationConservee =
   async ({
     employeuse,
     conseillerNumerique,
-  }: SituationFigee): Promise<Result<SituationDuJour, EmployeuseInconnue>> =>
+  }: SituationFigee): Promise<Result<SituationRetenue, EmployeuseInconnue>> =>
     success({
       conseillerNumerique,
-      employeuse:
-        employeuse === null
-          ? null
-          : { id: employeuse, commune: await communeDeLEmployeuse(employeuse) },
+      employeuse: {
+        id: employeuse,
+        commune: await communeDeLEmployeuse(employeuse),
+      },
     })
 
 // La situation d'une activité dépend de sa date, jamais du moment où on la
@@ -46,7 +46,7 @@ export const situationDeLaSaisie =
   }: {
     readonly enregistrement: EnregistrementDeMediation
     readonly date: DateDActivite
-  }): Promise<Result<SituationDuJour, EmployeuseInconnue>> => {
+  }): Promise<Result<SituationRetenue, EmployeuseInconnue>> => {
     if (enregistrement._tag === 'Creation') {
       return situationRecalculee({ situationDeLaDate })(date)
     }
@@ -61,7 +61,9 @@ export const situationDeLaSaisie =
       : situationRecalculee({ situationDeLaDate })(date)
   }
 
-export const situationFigee = (situation: SituationDuJour): SituationFigee => ({
-  employeuse: situation.employeuse?.id ?? null,
+export const situationFigee = (
+  situation: SituationRetenue,
+): SituationFigee => ({
+  employeuse: situation.employeuse.id,
   conseillerNumerique: situation.conseillerNumerique,
 })

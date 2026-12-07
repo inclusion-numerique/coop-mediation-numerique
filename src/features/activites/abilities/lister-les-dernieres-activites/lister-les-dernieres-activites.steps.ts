@@ -5,15 +5,21 @@ import { prismaClient } from '@/configuration/prisma'
 import { listerLesDernieresActivites } from '@/features/activites/abilities/lister-les-dernieres-activites/implementations/prisma/dernieres-activites.query'
 import { MediateurId } from '@/features/activites/domain/index'
 
+type Seme = {
+  readonly userId: string
+  readonly mediateurId: string
+  readonly employeuseId: number
+}
+
 const etat: {
-  mediateurs: readonly { userId: string; mediateurId: string }[]
+  mediateurs: readonly Seme[]
   notes: readonly string[]
 } = {
   mediateurs: [],
   notes: [],
 }
 
-const semerUnMediateur = async () => {
+const semerUnMediateur = async (): Promise<Seme> => {
   const userId = v4()
   await prismaClient.user.create({
     data: { id: userId, email: `dernieres-activites-${userId}@example.com` },
@@ -22,8 +28,14 @@ const semerUnMediateur = async () => {
     data: { userId },
     select: { id: true },
   })
-  etat.mediateurs = [...etat.mediateurs, { userId, mediateurId }]
-  return mediateurId
+  const { id: employeuseId } =
+    await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: `Employeuse de ${userId}` },
+      select: { id: true },
+    })
+  const seme = { userId, mediateurId, employeuseId }
+  etat.mediateurs = [...etat.mediateurs, seme]
+  return seme
 }
 
 const mediateurConsulte = () => {
@@ -32,10 +44,11 @@ const mediateurConsulte = () => {
   return premier.mediateurId
 }
 
-const semerUneActivite = (mediateurId: string, rang: number) =>
+const semerUneActivite = ({ mediateurId, employeuseId }: Seme, rang: number) =>
   prismaClient.activite.create({
     data: {
       mediateurId,
+      structureEmployeuseMainId: employeuseId,
       type: 'Individuel',
       typeLieu: 'ADistance',
       date: new Date(`2026-06-0${rang}`),
@@ -55,10 +68,10 @@ const semerUneActivite = (mediateurId: string, rang: number) =>
 Given(
   'un médiateur ayant enregistré {int} activités',
   async (nombre: number) => {
-    const mediateurId = await semerUnMediateur()
+    const seme = await semerUnMediateur()
     await Promise.all(
       Array.from({ length: nombre }, (_, index) =>
-        semerUneActivite(mediateurId, nombre - index),
+        semerUneActivite(seme, nombre - index),
       ),
     )
   },
@@ -104,6 +117,9 @@ After(async () => {
   })
   await prismaClient.activite.deleteMany({
     where: { mediateurId: { in: mediateurIds } },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { id: { in: semes.map(({ employeuseId }) => employeuseId) } },
   })
   await prismaClient.beneficiaire.deleteMany({
     where: { mediateurId: { in: mediateurIds } },

@@ -188,28 +188,17 @@ Given(
   },
 )
 
-const enregistrerSansEmployeuse = async (v1CraId: string | null) => {
-  etat.semis = { ...(await semerLeContexte()), activiteId: null }
-  await enregistrerPar(semisCourant().auteur, saisie())
-  const id = activiteEnregistree()
-  await prismaClient.activite.update({
-    where: { id },
-    data: { structureEmployeuseMainId: null, v1CraId },
-  })
-  etat.semis = { ...semisCourant(), activiteId: id }
-}
-
 Given(
-  "un médiateur ayant enregistré sans employeuse l'accompagnement de son bénéficiaire suivi",
+  "un médiateur ayant importé de la v1 l'accompagnement de son bénéficiaire suivi",
   async () => {
-    await enregistrerSansEmployeuse(null)
-  },
-)
-
-Given(
-  "un médiateur ayant importé de la v1 sans employeuse l'accompagnement de son bénéficiaire suivi",
-  async () => {
-    await enregistrerSansEmployeuse(`v1-${v4()}`)
+    etat.semis = { ...(await semerLeContexte()), activiteId: null }
+    await enregistrerPar(semisCourant().auteur, saisie())
+    const id = activiteEnregistree()
+    await prismaClient.activite.update({
+      where: { id },
+      data: { v1CraId: `v1-${v4()}` },
+    })
+    etat.semis = { ...semisCourant(), activiteId: id }
   },
 )
 
@@ -240,6 +229,7 @@ Given('un médiateur ayant animé un atelier collectif', async () => {
   const { id } = await prismaClient.activite.create({
     data: {
       mediateurId: contexte.auteur.mediateurId,
+      structureEmployeuseMainId: contexte.employeuseId,
       type: 'Collectif',
       typeLieu: 'ADistance',
       date: new Date('2026-11-03'),

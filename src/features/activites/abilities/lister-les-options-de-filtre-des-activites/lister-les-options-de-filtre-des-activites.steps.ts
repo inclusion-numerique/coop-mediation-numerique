@@ -116,6 +116,7 @@ const semerUneActiviteV1 = async (date: string, suppression: Date | null) =>
       typeLieu: 'ADistance',
       date: new Date(date),
       duree: 60,
+      structureEmployeuseMainId: await semerUneEmployeuse('Employeuse v1'),
       v1CraId: v4(),
       suppression,
     },

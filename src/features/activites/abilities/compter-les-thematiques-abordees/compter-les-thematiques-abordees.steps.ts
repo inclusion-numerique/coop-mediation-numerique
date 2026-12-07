@@ -11,6 +11,7 @@ type Semis = {
   readonly userIds: readonly string[]
   readonly mediateurIds: readonly string[]
   readonly beneficiaireId: string
+  readonly employeuseId: number
 }
 
 const etat: {
@@ -67,6 +68,7 @@ const semerUneActivite = ({
   prismaClient.activite.create({
     data: {
       mediateurId,
+      structureEmployeuseMainId: semisCourant().employeuseId,
       type: 'Individuel',
       typeLieu: 'ADistance',
       date: new Date('2026-03-03'),
@@ -84,10 +86,16 @@ const semerUnBeneficiaire = async () => {
     data: { mediateurId, prenom: 'Ada', nom: 'Lovelace' },
     select: { id: true },
   })
+  const { id: employeuseId } =
+    await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: 'Employeuse des thématiques abordées' },
+      select: { id: true },
+    })
   etat.semis = {
     userIds: [userId],
     mediateurIds: [mediateurId],
     beneficiaireId,
+    employeuseId,
   }
   return { mediateurId, beneficiaireId }
 }
@@ -183,6 +191,9 @@ After(async () => {
   })
   await prismaClient.activite.deleteMany({
     where: { mediateurId: { in: mediateurIds } },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { id: seme.employeuseId },
   })
   await prismaClient.beneficiaire.deleteMany({
     where: { mediateurId: { in: mediateurIds } },

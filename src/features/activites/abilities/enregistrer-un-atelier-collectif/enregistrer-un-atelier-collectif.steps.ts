@@ -178,20 +178,6 @@ Given(
   },
 )
 
-Given(
-  'un médiateur ayant enregistré sans employeuse un atelier pour ses 2 bénéficiaires suivis et 3 anonymes',
-  async () => {
-    etat.semis = await semerLeContexte()
-    await enregistrerPar(semisCourant().auteur, saisie())
-    const id = atelierEnregistre()
-    await prismaClient.activite.update({
-      where: { id },
-      data: { structureEmployeuseMainId: null },
-    })
-    etat.semis = { ...semisCourant(), activiteId: id }
-  },
-)
-
 Given("l'animateur de l'atelier n'a d'employeuse à aucune date", () => {
   etat.sansEmployeuse = true
 })
@@ -215,6 +201,7 @@ Given(
         .create({
           data: {
             mediateurId: contexte.auteur.mediateurId,
+            structureEmployeuseMainId: contexte.employeuseId,
             type: 'Collectif',
             typeLieu: 'ADistance',
             date: new Date(`2026-11-${jour}`),
@@ -243,6 +230,7 @@ Given(
     const { id } = await prismaClient.activite.create({
       data: {
         mediateurId: contexte.auteur.mediateurId,
+        structureEmployeuseMainId: contexte.employeuseId,
         type: 'Individuel',
         typeLieu: 'ADistance',
         date: new Date('2026-11-03'),

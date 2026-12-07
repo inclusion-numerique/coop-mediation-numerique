@@ -20,12 +20,25 @@ const [source, destination, troisieme] = ids.beneficiaires
 
 const mediateurs = [ids.mediateur, ids.autreMediateur]
 
+const EMPLOYEUSE = 'Employeuse de la fiche utilisateur'
+
+const semerLEmployeuse = async () =>
+  (
+    await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: EMPLOYEUSE },
+      select: { id: true },
+    })
+  ).id
+
 const nettoyer = async () => {
   await prismaClient.accompagnement.deleteMany({
     where: { activite: { mediateurId: { in: mediateurs } } },
   })
   await prismaClient.activite.deleteMany({
     where: { mediateurId: { in: mediateurs } },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { denominationAntenne: EMPLOYEUSE },
   })
   await prismaClient.beneficiaire.deleteMany({
     where: { mediateurId: { in: mediateurs } },
@@ -65,13 +78,14 @@ const semerDesBeneficiaires = (
     })),
   })
 
-const semerUneActivite = (
+const semerUneActivite = async (
   mediateurId: string,
   beneficiaires: readonly string[],
 ) =>
   prismaClient.activite.create({
     data: {
       id: ids.activite,
+      structureEmployeuseMainId: await semerLEmployeuse(),
       mediateurId,
       type: 'Collectif',
       typeLieu: 'ADistance',

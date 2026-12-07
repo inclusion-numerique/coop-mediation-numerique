@@ -20,7 +20,7 @@ import {
   type Origine,
   type ProfilAnonyme,
   type RdvId,
-  type SituationDuJour,
+  type SituationRetenue,
   situationFigee,
   type TagId,
   type Thematiques,
@@ -78,7 +78,7 @@ export const accompagnementDeLaSaisie = ({
   readonly id: ActiviteId
   readonly mediateurId: MediateurId
   readonly beneficiaire: BeneficiaireAccompagne
-  readonly situation: SituationDuJour
+  readonly situation: SituationRetenue
   readonly origine: Origine
   readonly creation: Date
   readonly maintenant: Date

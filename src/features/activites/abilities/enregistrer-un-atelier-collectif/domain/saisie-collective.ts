@@ -21,7 +21,7 @@ import {
   type ParticipantsAnonymes,
   participantsDeLAtelier,
   type RdvId,
-  type SituationDuJour,
+  type SituationRetenue,
   situationFigee,
   type TagId,
   type Thematiques,
@@ -61,7 +61,7 @@ export const atelierDeLaSaisie = ({
   readonly saisie: SaisieCollective
   readonly id: ActiviteId
   readonly mediateurId: MediateurId
-  readonly situation: SituationDuJour
+  readonly situation: SituationRetenue
   readonly origine: Origine
   readonly creation: Date
   readonly maintenant: Date
