@@ -1,45 +1,45 @@
-output "webBaseUrl" {
+output "web_base_url" {
   value = local.hostname
 }
 
-output "containerDomainName" {
+output "container_domain_name" {
   value = local.container_domain_name
 }
 
-output "databaseHost" {
-  value = data.scaleway_rdb_instance.dbInstance.endpoint_ip
+output "database_host" {
+  value = data.scaleway_rdb_instance.db_instance.endpoint_ip
 }
 
-output "databasePort" {
-  value = data.scaleway_rdb_instance.dbInstance.endpoint_port
+output "database_port" {
+  value = data.scaleway_rdb_instance.db_instance.endpoint_port
 }
 
-output "databaseUser" {
+output "database_user" {
   value = local.database_user
 }
 
-output "databaseName" {
+output "database_name" {
   value = local.database_name
 }
 
-output "databaseUrl" {
+output "database_url" {
   value     = local.database_url
   sensitive = true
 }
 
-output "databasePassword" {
+output "database_password" {
   value     = var.DATABASE_PASSWORD
   sensitive = true
 }
 
-output "webContainerStatus" {
-  value = scaleway_container.webContainer.status
+output "web_container_status" {
+  value = scaleway_container.web_container.status
 }
 
-output "webContainerId" {
-  value = scaleway_container.webContainer.id
+output "web_container_id" {
+  value = scaleway_container.web_container.id
 }
 
-output "webContainerImage" {
+output "web_container_image" {
   value = var.WEB_CONTAINER_IMAGE
 }

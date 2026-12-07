@@ -24,8 +24,8 @@ locals {
     "postgres://%s:%s@%s:%s/%s?sslmode=require&uselibpqcompat=true&options=-c%%20search_path%%3Dcoop,public",
     local.database_user,
     var.DATABASE_PASSWORD,
-    data.scaleway_rdb_instance.dbInstance.endpoint_ip,
-    data.scaleway_rdb_instance.dbInstance.endpoint_port,
+    data.scaleway_rdb_instance.db_instance.endpoint_ip,
+    data.scaleway_rdb_instance.db_instance.endpoint_port,
     local.database_name,
   )
 

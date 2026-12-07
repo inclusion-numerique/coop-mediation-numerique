@@ -7,7 +7,8 @@ export const createDotEnvFromInfrastructure = new Command()
   .command('dotenv:from-infrastructure')
   .description('Add the infrastructure outputs to the .env file')
   .action(async () => {
-    const { databaseUrl, webBaseUrl } = await readInfrastructureOutput()
+    const { database_url: databaseUrl, web_base_url: webBaseUrl } =
+      await readInfrastructureOutput()
 
     await appendEnvVariablesToDotEnvFile({
       comment: 'From infrastructure outputs',

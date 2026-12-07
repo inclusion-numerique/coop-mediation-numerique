@@ -5,9 +5,9 @@ describe('valuesOfTofuOutput', () => {
   it('keeps the value of each output of tofu output -json', () => {
     expect(
       valuesOfTofuOutput({
-        webBaseUrl: { value: 'dev.example.org' },
-        databasePort: { value: 5432 },
+        web_base_url: { value: 'dev.example.org' },
+        database_port: { value: 5432 },
       }),
-    ).toEqual({ webBaseUrl: 'dev.example.org', databasePort: 5432 })
+    ).toEqual({ web_base_url: 'dev.example.org', database_port: 5432 })
   })
 })
