@@ -94,6 +94,7 @@ export {
   BeneficiaireEnDouble,
   BeneficiaireIntrouvable,
   DateTropLointaine,
+  EmployeuseInconnue,
   LieuInutilisable,
   RendezVousIndisponible,
   TagInutilisable,

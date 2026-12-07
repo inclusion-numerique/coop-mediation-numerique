@@ -81,3 +81,39 @@ de la date de l'accompagnement, jamais du moment où il est saisi ou modifié.
 * Et ce médiateur n'est plus conseiller numérique à aucune date
 * Quand le médiateur déplace cet accompagnement au "2026-10-01"
 * Alors l'accompagnement n'est pas compté pour le dispositif conseiller numérique
+
+## Règle: L'accompagnement exige une employeuse à sa date
+
+ProConnect est la seule source de l'employeuse : sans employeuse à la date de
+l'accompagnement, le médiateur la renseigne d'abord. Un accompagnement déjà
+enregistré sans employeuse se modifie tant que sa date ne change pas, et un
+accompagnement importé de la v1 garde toujours sa situation.
+
+### Scénario: Un médiateur sans employeuse ne peut pas enregistrer d'accompagnement
+
+* Étant donné un médiateur exerçant dans un lieu, avec un bénéficiaire suivi
+* Et ce médiateur n'a d'employeuse à aucune date
+* Quand le médiateur enregistre l'accompagnement de ce bénéficiaire à son lieu d'activité
+* Alors l'enregistrement de l'accompagnement individuel échoue avec "EmployeuseInconnue"
+
+### Scénario: Déplacer l'accompagnement à une date sans employeuse est refusé
+
+* Étant donné un médiateur ayant enregistré l'accompagnement de son bénéficiaire suivi
+* Et ce médiateur n'a d'employeuse à aucune date
+* Quand le médiateur déplace cet accompagnement au "2026-10-01"
+* Alors l'enregistrement de l'accompagnement individuel échoue avec "EmployeuseInconnue"
+
+### Scénario: Un accompagnement enregistré sans employeuse se modifie sans changer de date
+
+* Étant donné un médiateur ayant enregistré sans employeuse l'accompagnement de son bénéficiaire suivi
+* Et ce médiateur n'a d'employeuse à aucune date
+* Quand le médiateur porte la durée de cet accompagnement à 45 minutes
+* Alors l'enregistrement de l'accompagnement individuel réussit
+* Et l'accompagnement dure 45 minutes
+
+### Scénario: Un accompagnement importé de la v1 sans employeuse se déplace
+
+* Étant donné un médiateur ayant importé de la v1 sans employeuse l'accompagnement de son bénéficiaire suivi
+* Et ce médiateur n'a d'employeuse à aucune date
+* Quand le médiateur déplace cet accompagnement au "2026-10-01"
+* Alors l'enregistrement de l'accompagnement individuel réussit

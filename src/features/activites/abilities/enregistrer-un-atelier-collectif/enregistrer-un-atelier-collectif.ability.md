@@ -51,3 +51,31 @@
 * Étant donné un médiateur ayant accompagné individuellement un bénéficiaire suivi
 * Quand le médiateur enregistre cet accompagnement comme un atelier
 * Alors l'enregistrement de l'atelier collectif échoue avec "TypeDActiviteIncompatible"
+
+## Règle: L'atelier exige une employeuse à sa date
+
+ProConnect est la seule source de l'employeuse : sans employeuse à la date de
+l'atelier, le médiateur la renseigne d'abord. Un atelier déjà enregistré sans
+employeuse se modifie tant que sa date ne change pas.
+
+### Scénario: Un médiateur sans employeuse ne peut pas enregistrer d'atelier
+
+* Étant donné un médiateur ayant 2 bénéficiaires suivis
+* Et l'animateur de l'atelier n'a d'employeuse à aucune date
+* Quand le médiateur enregistre un atelier pour ses 2 bénéficiaires suivis et 3 anonymes, dont 2 femmes et 1 déjà accompagné
+* Alors l'enregistrement de l'atelier collectif échoue avec "EmployeuseInconnue"
+
+### Scénario: Déplacer l'atelier à une date sans employeuse est refusé
+
+* Étant donné un médiateur ayant enregistré un atelier pour ses 2 bénéficiaires suivis et 3 anonymes
+* Et l'animateur de l'atelier n'a d'employeuse à aucune date
+* Quand le médiateur déplace cet atelier au "2026-10-01"
+* Alors l'enregistrement de l'atelier collectif échoue avec "EmployeuseInconnue"
+
+### Scénario: Un atelier enregistré sans employeuse se modifie sans changer de date
+
+* Étant donné un médiateur ayant enregistré sans employeuse un atelier pour ses 2 bénéficiaires suivis et 3 anonymes
+* Et l'animateur de l'atelier n'a d'employeuse à aucune date
+* Quand le médiateur ne garde dans cet atelier que son premier bénéficiaire suivi et 1 anonyme
+* Alors l'enregistrement de l'atelier collectif réussit
+* Et l'atelier compte 2 accompagnements, dont 1 anonymes et 0 femmes

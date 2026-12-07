@@ -106,6 +106,12 @@ export const enregistrerUnAccompagnementIndividuel =
     })
     if (!rendezVous.success) return rendezVous
 
+    const situation = await situationDeLaSaisie({
+      situationDeLaDate,
+      communeDeLEmployeuse,
+    })({ enregistrement: enregistrement.data, date: saisie.date })
+    if (!situation.success) return situation
+
     const { creation, identifiantV1 } = creationOuModification(
       enregistrement.data,
       maintenant,
@@ -115,10 +121,7 @@ export const enregistrerUnAccompagnementIndividuel =
       id: enregistrement.data.id,
       mediateurId,
       beneficiaire: beneficiaireAccompagneDe(saisie.beneficiaire, suivi.data),
-      situation: await situationDeLaSaisie({
-        situationDeLaDate,
-        communeDeLEmployeuse,
-      })({ enregistrement: enregistrement.data, date: saisie.date }),
+      situation: situation.data,
       origine: origineDeLaSaisie({ rdvId: saisie.rdvId, identifiantV1 }),
       creation,
       maintenant,

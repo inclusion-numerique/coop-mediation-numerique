@@ -142,3 +142,9 @@ export type DateTropLointaine = {
 export const DateTropLointaine = (
   auPlusTard: DateDActivite,
 ): DateTropLointaine => ({ _tag: 'DateTropLointaine', auPlusTard })
+
+export type EmployeuseInconnue = { readonly _tag: 'EmployeuseInconnue' }
+
+export const EmployeuseInconnue = (): EmployeuseInconnue => ({
+  _tag: 'EmployeuseInconnue',
+})
