@@ -83,3 +83,32 @@
 * Étant donné un inscrit au profil "médiateur"
 * Quand il vérifie ses informations
 * Alors aucune employeuse n'est affichée
+
+## Règle: Hors du dispositif, l'employeuse connue se modifie dans ProConnect
+
+### Scénario: Un médiateur peut modifier son employeuse dans ProConnect
+
+* Étant donné un inscrit au profil "médiateur"
+* Et employé par "Médiathèque de Villeurbanne"
+* Quand il vérifie ses informations
+* Alors il peut modifier son employeuse dans ProConnect
+
+### Scénario: Un coordinateur peut modifier son employeuse dans ProConnect
+
+* Étant donné un inscrit au profil "coordinateur"
+* Et employé par "Département du Rhône"
+* Quand il vérifie ses informations
+* Alors il peut modifier son employeuse dans ProConnect
+
+### Scénario: Un conseiller numérique ne modifie pas l'employeuse fixée par le dispositif
+
+* Étant donné un inscrit au profil "conseiller numérique"
+* Et employé par "Médiathèque de Villeurbanne"
+* Quand il vérifie ses informations
+* Alors il ne peut pas modifier son employeuse dans ProConnect
+
+### Scénario: Sans employeuse connue, il n'y a rien à modifier
+
+* Étant donné un inscrit au profil "médiateur"
+* Quand il vérifie ses informations
+* Alors il ne peut pas modifier son employeuse dans ProConnect

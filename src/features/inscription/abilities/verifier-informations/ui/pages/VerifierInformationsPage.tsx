@@ -7,9 +7,11 @@ import type { VerifierInformationsPageData } from '../presenters/verifier-inform
 const VerifierInformationsPage = ({
   data: { profilLabel, name, email, backHref, nextStepPath },
   carteEmployeuse,
+  modificationEmployeuse,
 }: {
   data: VerifierInformationsPageData
   carteEmployeuse: ReactNode
+  modificationEmployeuse: ReactNode
 }) => (
   <InscriptionCard
     title="Vérifiez vos informations"
@@ -50,6 +52,7 @@ const VerifierInformationsPage = ({
           </h2>
         </div>
         <div className="fr-mt-4v">{carteEmployeuse}</div>
+        {modificationEmployeuse}
       </>
     )}
     <hr className="fr-separator-12v" />

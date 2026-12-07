@@ -31,6 +31,7 @@ export type VerifierInformationsPageData = {
   readonly name: string | null
   readonly email: string
   readonly structureEmployeuse?: StructureEmployeuseAffichee
+  readonly employeuseModifiable: boolean
   readonly backHref: string
   readonly nextStepPath: string
 }
@@ -74,6 +75,8 @@ export const donneesDeVerifierInformations = (
     ...(employeuse
       ? { structureEmployeuse: { ...employeuse, nom: employeuse.nom ?? '' } }
       : {}),
+    employeuseModifiable:
+      employeuse !== undefined && !user.isConseillerNumerique,
     backHref: cheminDeLEtape('choisir-role'),
     nextStepPath,
   }
