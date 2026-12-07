@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clientDesCommunes } from './communes.query'
+import { clientDesCommunes, communesDeResidence } from './communes.query'
 
 describe('communes du découpage administratif', () => {
   it.each([
@@ -45,5 +45,31 @@ describe('communes du découpage administratif', () => {
     { cas: 'un code inconnu', code: '99999' },
   ])('ne trouve pas $cas', ({ code }) => {
     expect(clientDesCommunes().findCommuneByInsee(code)).toBeNull()
+  })
+})
+
+describe('communes de résidence du découpage administratif', () => {
+  it('comptent les communes actuelles, les arrondissements municipaux à la place de Paris, Lyon et Marseille', () => {
+    expect(communesDeResidence()).toHaveLength(35_011)
+  })
+
+  it('contiennent un arrondissement municipal', () => {
+    expect(communesDeResidence()).toContainEqual({
+      codeInsee: '69383',
+      nom: 'Lyon 3e Arrondissement',
+      codePostal: '69003',
+    })
+  })
+
+  it('ne contiennent pas une commune découpée en arrondissements', () => {
+    expect(
+      communesDeResidence().find(({ codeInsee }) => codeInsee === '69123'),
+    ).toBeUndefined()
+  })
+
+  it('ne contiennent pas une commune déléguée', () => {
+    expect(
+      communesDeResidence().find(({ codeInsee }) => codeInsee === '01330'),
+    ).toBeUndefined()
   })
 })

@@ -141,6 +141,9 @@
     "authentification/abilities/se-connecter/ui/forms"
   ],
   "jsonwebtoken": ["authentification/implementations/proconnect"],
+  "jszip": [
+    "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
+  ],
   "libraries/adresse": [
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/action",
     "lieux-activite/action"
@@ -277,7 +280,8 @@
     "lieux-activite/domain"
   ],
   "lodash-es": [
-    "beneficiaire/abilities/importer-beneficiaires/implementations/decoupage-administratif"
+    "beneficiaire/abilities/importer-beneficiaires/implementations/decoupage-administratif",
+    "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
   ],
   "next-auth": [
     "authentification/abilities/se-connecter/ui/components",
@@ -290,6 +294,9 @@
     "mediateurs/abilities/regler-le-partage-statistiques/implementations/prisma"
   ],
   "node:fs": [
+    "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
+  ],
+  "node:fs/promises": [
     "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
   ],
   "node:path": [

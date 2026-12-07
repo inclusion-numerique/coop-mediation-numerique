@@ -300,6 +300,9 @@ importers:
       jsonwebtoken:
         specifier: ^9.0.3
         version: 9.0.3
+      jszip:
+        specifier: ^3.10.2
+        version: 3.10.2
       libphonenumber-js:
         specifier: ^1.13.17
         version: 1.13.17

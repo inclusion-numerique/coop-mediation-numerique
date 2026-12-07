@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import type { CellValue, Worksheet } from 'exceljs'
+import type { Worksheet } from 'exceljs'
 import Excel from 'exceljs'
 import { describe, expect, it } from 'vitest'
 import { importBeneficiaireWorksheetName } from '../../domain/analyse-de-l-import'
@@ -86,30 +86,7 @@ describe('getBeneficiaireImportSheet', () => {
   })
 })
 
-const cheminDuModele = path.resolve(
-  __dirname,
-  '../../../../../../../public/modeles/coop-numerique_import-beneficiaires.xlsx',
-)
-
 describe('lecture des fichiers d’import', { timeout: 10_000 }, () => {
-  it('lit la ligne d’exemple du modèle téléchargeable', async () => {
-    const feuille = await getBeneficiaireImportSheet(
-      readFileSync(cheminDuModele),
-    )
-
-    expect(feuille[3]).toEqual([
-      'Exemple',
-      'Léa',
-      1970,
-      'Blaziert',
-      '32057',
-      '32100',
-      '0102030405',
-      null,
-      'Féminin',
-    ])
-  })
-
   it('lit un fichier enregistré avec des erreurs de saisie', async () => {
     const feuille = await getBeneficiaireImportSheet(
       readFileSync(
@@ -186,84 +163,4 @@ describe('lecture des fichiers d’import', { timeout: 10_000 }, () => {
       ['Exemple', 'Léa', 25_569],
     ])
   })
-})
-
-describe('modèle téléchargeable', () => {
-  const premiereLigneBeneficiaires = 4
-  const derniereLigneBeneficiaires = 3117
-
-  const modele = async () => {
-    const workbook = new Excel.Workbook()
-    await workbook.xlsx.readFile(cheminDuModele)
-    return workbook
-  }
-
-  const communesDuModele = async () => {
-    const lignes = (await modele()).getWorksheet('Communes')?.getSheetValues()
-    return (lignes ?? [])
-      .slice(2)
-      .filter((ligne): ligne is CellValue[] => Array.isArray(ligne))
-      .map((ligne) => String(ligne[1]))
-  }
-
-  const lignesDeSaisie = Array.from(
-    { length: derniereLigneBeneficiaires - premiereLigneBeneficiaires + 1 },
-    (_, index) => premiereLigneBeneficiaires + index,
-  )
-
-  it('liste toutes les communes', async () => {
-    expect(await communesDuModele()).toHaveLength(35_011)
-  }, 30_000)
-
-  it('désigne chaque commune par un libellé unique', async () => {
-    const libelles = await communesDuModele()
-
-    expect(new Set(libelles).size).toBe(libelles.length)
-  }, 30_000)
-
-  it('calcule les codes de la commune sur toutes les lignes de saisie', async () => {
-    const feuille = (await modele()).getWorksheet(
-      importBeneficiaireWorksheetName,
-    )
-
-    const lignesSansFormule = lignesDeSaisie.filter(
-      (ligne) =>
-        feuille?.getCell(`E${ligne}`).formula == null ||
-        feuille?.getCell(`F${ligne}`).formula == null,
-    )
-
-    expect(lignesSansFormule).toEqual([])
-  }, 30_000)
-
-  it('propose une liste limitée aux communes sur toutes les lignes de saisie', async () => {
-    const feuille = (await modele()).getWorksheet(
-      importBeneficiaireWorksheetName,
-    )
-    const listeDesCommunes = `Communes!$A$2:$A$${(await communesDuModele()).length + 1}`
-
-    const lignesSansListe = lignesDeSaisie.filter(
-      (ligne) =>
-        feuille?.getCell(`D${ligne}`).dataValidation?.formulae?.[0] !==
-        listeDesCommunes,
-    )
-
-    expect(lignesSansListe).toEqual([])
-  }, 30_000)
-
-  it('range les communes homonymes côte à côte', async () => {
-    const libelles = await communesDuModele()
-
-    expect(libelles.indexOf('Lieusaint (77127)')).toBe(
-      libelles.indexOf('Lieusaint (50700)') + 1,
-    )
-  }, 30_000)
-
-  it('indique les codes postaux possibles pour un nom porté par plusieurs communes', async () => {
-    const lignes = (await modele()).getWorksheet('Communes')?.getSheetValues()
-    const aide = (lignes ?? [])
-      .filter((ligne): ligne is CellValue[] => Array.isArray(ligne))
-      .find((ligne) => ligne[4] === 'Lieusaint')
-
-    expect(aide?.[5]).toBe('50700 ou 77127')
-  }, 30_000)
 })

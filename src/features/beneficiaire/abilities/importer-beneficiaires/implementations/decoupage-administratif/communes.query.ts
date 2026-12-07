@@ -30,7 +30,7 @@ const codesDesCommunesDecoupeesEnArrondissements = (): ReadonlySet<string> =>
       .flatMap(({ commune }) => commune ?? []),
   )
 
-const communesDeResidence = (): readonly CommuneDuDecoupage[] => {
+const residencesDuDecoupage = (): readonly CommuneDuDecoupage[] => {
   const decoupees = codesDesCommunesDecoupeesEnArrondissements()
   return decoupage.filter(
     (commune) =>
@@ -42,24 +42,29 @@ const communesDeResidence = (): readonly CommuneDuDecoupage[] => {
 const versCommune = (
   { code, nom }: CommuneDuDecoupage,
   codesPostaux: readonly string[] = [],
-): [string, Commune] => [
-  code,
-  { codeInsee: code, nom, codePostal: codesPostaux.join(', ') },
+): Commune => ({ codeInsee: code, nom, codePostal: codesPostaux.join(', ') })
+
+const avecSonCode = (commune: Commune): [string, Commune] => [
+  commune.codeInsee,
+  commune,
 ]
 
+export const communesDeResidence = (): readonly Commune[] =>
+  residencesDuDecoupage().map((commune) =>
+    versCommune(commune, commune.codesPostaux),
+  )
+
 const chargerLesCommunes = once((): ReadonlyMap<string, Commune> => {
-  const residences = communesDeResidence()
-  const parCode = new Map(residences.map((commune) => [commune.code, commune]))
+  const parCode = new Map(
+    residencesDuDecoupage().map((commune) => [commune.code, commune]),
+  )
   const anciennes = decoupage
     .filter(estDuType('commune-deleguee', 'commune-associee'))
     .filter(({ code }) => !parCode.has(code))
     .map((commune) =>
       versCommune(commune, parCode.get(commune.chefLieu ?? '')?.codesPostaux),
     )
-  return new Map([
-    ...anciennes,
-    ...residences.map((commune) => versCommune(commune, commune.codesPostaux)),
-  ])
+  return new Map([...anciennes, ...communesDeResidence()].map(avecSonCode))
 })
 
 export const clientDesCommunes = () => {
