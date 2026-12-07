@@ -156,9 +156,8 @@ model User {
   donneesCoordinateurConseillerNumeriqueV1Importees DateTime? @map("donnees_coordinateur_conseiller_numerique_v1_importees")
 
   // Autres étapes d'inscription
-  structureEmployeuseRenseignee DateTime? @map("structure_employeuse_renseignee")
-  lieuxActiviteRenseignes       DateTime? @map("lieux_activite_renseignes")
-  inscriptionValidee            DateTime? @map("inscription_validee")
+  lieuxActiviteRenseignes DateTime? @map("lieux_activite_renseignes")
+  inscriptionValidee      DateTime? @map("inscription_validee")
 
   mediateur    Mediateur?
   coordinateur Coordinateur?

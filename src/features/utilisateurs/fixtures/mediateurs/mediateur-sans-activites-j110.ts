@@ -19,7 +19,6 @@ export const mediateurSansActivitesJ110 = utilisateur({
   created: date,
   inscriptionValidee: date,
   lieuxActiviteRenseignes: date,
-  structureEmployeuseRenseignee: date,
   onboardingStatus: 'warning_j90_sent',
   mediateur: {
     connectOrCreate: {

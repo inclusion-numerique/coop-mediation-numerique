@@ -19,7 +19,6 @@ export const mediateurSansActivitesJ90 = utilisateur({
   created: date,
   inscriptionValidee: date,
   lieuxActiviteRenseignes: date,
-  structureEmployeuseRenseignee: date,
   mediateur: {
     connectOrCreate: {
       where: {

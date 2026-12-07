@@ -26,5 +26,4 @@ export const coordinateurInscrit = utilisateur({
   profilInscription: 'Coordinateur',
   acceptationCgu: new Date(),
   inscriptionValidee: new Date(),
-  structureEmployeuseRenseignee: new Date(),
 })

@@ -11,7 +11,6 @@ const mediateurInviteEnAttente = utilisateur({
   role: 'User',
   profilInscription: 'Mediateur',
   acceptationCgu: new Date(),
-  structureEmployeuseRenseignee: new Date(),
   lieuxActiviteRenseignes: new Date(),
   inscriptionValidee: new Date(),
   mediateur: {
@@ -37,7 +36,6 @@ const conseillerNumeriqueActif = utilisateur({
   isConseillerNumerique: true,
   profilInscription: 'ConseillerNumerique',
   acceptationCgu: new Date(),
-  structureEmployeuseRenseignee: new Date(),
   lieuxActiviteRenseignes: new Date(),
   inscriptionValidee: new Date(),
   mediateur: {
@@ -63,7 +61,6 @@ const mediateurActif = utilisateur({
   role: 'User',
   profilInscription: 'Mediateur',
   acceptationCgu: new Date(),
-  structureEmployeuseRenseignee: new Date(),
   lieuxActiviteRenseignes: new Date(),
   inscriptionValidee: new Date(),
   mediateur: {
@@ -96,7 +93,6 @@ const conseillerNumeriqueInactif = utilisateur({
   created: sixMonthsAgo,
   lastLogin: sixMonthsAgo,
   acceptationCgu: sixMonthsAgo,
-  structureEmployeuseRenseignee: sixMonthsAgo,
   lieuxActiviteRenseignes: sixMonthsAgo,
   inscriptionValidee: sixMonthsAgo,
   mediateur: {
@@ -125,7 +121,6 @@ const mediateurInactif = utilisateur({
   created: sixMonthsAgo,
   lastLogin: sixMonthsAgo,
   acceptationCgu: sixMonthsAgo,
-  structureEmployeuseRenseignee: sixMonthsAgo,
   lieuxActiviteRenseignes: sixMonthsAgo,
   inscriptionValidee: sixMonthsAgo,
   mediateur: {
@@ -152,7 +147,6 @@ const mediateurAQuitte = utilisateur({
   role: 'User',
   profilInscription: 'Mediateur',
   acceptationCgu: new Date(),
-  structureEmployeuseRenseignee: new Date(),
   lieuxActiviteRenseignes: new Date(),
   inscriptionValidee: new Date(),
   mediateur: {
@@ -178,7 +172,6 @@ const conseillerNumeriqueAQuitte = utilisateur({
   isConseillerNumerique: true,
   profilInscription: 'ConseillerNumerique',
   acceptationCgu: new Date(),
-  structureEmployeuseRenseignee: new Date(),
   lieuxActiviteRenseignes: new Date(),
   inscriptionValidee: new Date(),
   mediateur: {
@@ -205,7 +198,6 @@ const mediateurProfilSupprime = utilisateur({
   created: sixMonthsAgo,
   lastLogin: sixMonthsAgo,
   acceptationCgu: sixMonthsAgo,
-  structureEmployeuseRenseignee: sixMonthsAgo,
   lieuxActiviteRenseignes: sixMonthsAgo,
   inscriptionValidee: sixMonthsAgo,
   deleted: new Date(),
@@ -235,7 +227,6 @@ const conseillerNumeriqueProfilSupprime = utilisateur({
   created: sixMonthsAgo,
   lastLogin: sixMonthsAgo,
   acceptationCgu: sixMonthsAgo,
-  structureEmployeuseRenseignee: sixMonthsAgo,
   lieuxActiviteRenseignes: sixMonthsAgo,
   inscriptionValidee: sixMonthsAgo,
   deleted: new Date(),

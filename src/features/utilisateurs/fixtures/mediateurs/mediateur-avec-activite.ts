@@ -14,7 +14,6 @@ export const mediateurAvecActivite = utilisateur({
   role: 'User',
   inscriptionValidee: new Date(),
   lieuxActiviteRenseignes: new Date(),
-  structureEmployeuseRenseignee: new Date(),
   mediateur: {
     connectOrCreate: {
       where: {
