@@ -64,6 +64,19 @@ const importer = ({
     maintenant: new Date(),
   })
 
+const inscrire = ({
+  userId,
+  siret,
+}: {
+  readonly userId: string
+  readonly siret: Siret
+}) =>
+  rattacher({
+    userId: UtilisateurId(userId),
+    source: { _tag: 'Siret', siret },
+    maintenant: new Date(),
+  })
+
 const employeusesActivesDe = async (userId: string) =>
   (
     await prismaClient.personneAffectationEmploiMain.findMany({
@@ -219,6 +232,59 @@ describe('rattacher une employeuse depuis ProConnect', () => {
     })
 
     await importer({ userId: CONSEILLER, siret: Siret(PROCONNECT_SIRET) })
+
+    expect(await employeusesActivesDe(CONSEILLER)).toContain(
+      state.proconnectMainId,
+    )
+  })
+
+  test('conseiller numerique sous contrat : le SIRET saisi à l’inscription ne le rattache pas', async () => {
+    await prismaClient.personneMain.create({
+      data: {
+        coopId: CONSEILLER,
+        affectationsEmploi: {
+          create: {
+            structureAdministrativeId: state.otherMainId,
+            source: 'idposte',
+            estActive: true,
+          },
+        },
+        contrats: {
+          create: {
+            structureId: state.otherMainId,
+            dateDebut: new Date('2024-01-01'),
+          },
+        },
+      },
+    })
+
+    await inscrire({ userId: CONSEILLER, siret: Siret(PROCONNECT_SIRET) })
+
+    expect(await employeusesActivesDe(CONSEILLER)).toEqual([state.otherMainId])
+  })
+
+  test('conseiller numerique dont la rupture est passée, sans contrat actif : rattaché au SIRET saisi à l’inscription', async () => {
+    await prismaClient.personneMain.create({
+      data: {
+        coopId: CONSEILLER,
+        affectationsEmploi: {
+          create: {
+            structureAdministrativeId: state.otherMainId,
+            source: 'idposte',
+            estActive: true,
+          },
+        },
+        contrats: {
+          create: {
+            structureId: state.otherMainId,
+            dateDebut: new Date('2024-01-01'),
+            dateRupture: new Date('2026-06-30'),
+          },
+        },
+      },
+    })
+
+    await inscrire({ userId: CONSEILLER, siret: Siret(PROCONNECT_SIRET) })
 
     expect(await employeusesActivesDe(CONSEILLER)).toContain(
       state.proconnectMainId,

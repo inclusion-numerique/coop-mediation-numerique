@@ -42,5 +42,33 @@ l'employeur **courant**.
 * Et une employeuse "Association des tests" enregistrée avec le SIRET "12345678901234"
 * Et un utilisateur nouvellement inscrit
 * Et ce utilisateur affecté par le dispositif à "Employeuse du dispositif"
+* Et ce utilisateur sous contrat avec "Employeuse du dispositif" depuis le "2024-01-01", rompu le "2026-06-30"
 * Quand je le rattache à "Association des tests"
 * Alors son affectation du dispositif à "Employeuse du dispositif" est toujours active
+
+## Règle: Le dispositif fixe l'employeuse d'un conseiller numérique en poste
+
+Tant qu'un conseiller numérique a un contrat actif, ou que sa rupture est à
+venir, le dispositif reste la source de son employeuse : le SIRET saisi à
+l'inscription ne le rattache pas. Il n'est rattaché qu'une fois sa dernière
+rupture passée, sans contrat actif.
+
+### Scénario: Un conseiller numérique sous contrat n'est pas rattaché au SIRET saisi
+
+* Étant donné une employeuse "Employeuse du dispositif" enregistrée avec le SIRET "43210987654321"
+* Et une employeuse "Association des tests" enregistrée avec le SIRET "12345678901234"
+* Et un utilisateur nouvellement inscrit
+* Et ce utilisateur affecté par le dispositif à "Employeuse du dispositif"
+* Et ce utilisateur sous contrat avec "Employeuse du dispositif" depuis le "2024-01-01"
+* Quand je le rattache à "Association des tests"
+* Alors il a 0 rattachement déclaré par la coop
+
+### Scénario: Un conseiller numérique dont la rupture est passée est rattaché au SIRET saisi
+
+* Étant donné une employeuse "Employeuse du dispositif" enregistrée avec le SIRET "43210987654321"
+* Et une employeuse "Association des tests" enregistrée avec le SIRET "12345678901234"
+* Et un utilisateur nouvellement inscrit
+* Et ce utilisateur affecté par le dispositif à "Employeuse du dispositif"
+* Et ce utilisateur sous contrat avec "Employeuse du dispositif" depuis le "2024-01-01", rompu le "2026-06-30"
+* Quand je le rattache à "Association des tests"
+* Alors son rattachement à "Association des tests" est actif
