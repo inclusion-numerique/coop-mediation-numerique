@@ -93,7 +93,7 @@
       "enabled": false
     },
     {
-      "description": "Les images Postgres construites par le dépôt, pour la CI et pour le poste de développement, ne sont publiées sur aucun registre public : Renovate suit leur image de base dans leur Dockerfile.",
+      "description": "L'image Postgres construite par le dépôt, pour la CI et pour le poste de développement, n'est publiée sur aucun registre public : Renovate suit son image de base dans son Dockerfile.",
       "matchDatasources": ["docker"],
       "matchPackageNames": [
         "ghcr.io/inclusion-numerique/coop-postgres-ci",
