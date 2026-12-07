@@ -11,9 +11,9 @@ const contentSecurityPolicy = `
   script-src-attr 'none';
   style-src 'self' https: 'unsafe-inline';
   img-src 'self' data: *;
-  frame-src https://www.youtube-nocookie.com/;
+  frame-src 'none';
   object-src 'none';
-  connect-src 'self' https://${environnementClient().NEXT_PUBLIC_PROCONNECT_HOSTNAME} https://matomo.incubateur.anct.gouv.fr https://sentry.incubateur.anct.gouv.fr https://openmaptiles.geo.data.gouv.fr https://openmaptiles.github.io https://aides-territoires.beta.gouv.fr https://recherche-entreprises.api.gouv.fr https://data.geopf.fr https://dev.coop-mediation-numerique.incubateur.anct.gouv.fr https://coop-numerique.anct.gouv.fr;
+  connect-src 'self' https://${environnementClient().NEXT_PUBLIC_PROCONNECT_HOSTNAME} https://matomo.incubateur.anct.gouv.fr https://sentry.incubateur.anct.gouv.fr https://data.geopf.fr https://dev.coop-mediation-numerique.incubateur.anct.gouv.fr https://coop-numerique.anct.gouv.fr;
   worker-src 'self' blob:;
   font-src 'self' https: data:;
   frame-ancestors 'self' https://matomo.incubateur.anct.gouv.fr;
