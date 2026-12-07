@@ -15,6 +15,7 @@ import {
   Commune,
   DateDActivite,
   DureeEnMinutes,
+  EmployeuseId,
   Genre,
   LieuActiviteId,
   MediateurId,
@@ -42,17 +43,19 @@ type Semis = {
   readonly autre: Mediateur
   readonly lieuId: string
   readonly suiviId: string
+  readonly employeuseId: number
   readonly activiteId: string | null
 }
 
 const etat: {
   conseillerNumerique: boolean
+  sansEmployeuse: boolean
   semis?: Semis
   resultat?: Result<
     AccompagnementIndividuelEnregistre,
     EchecDEnregistrerUnAccompagnementIndividuel
   >
-} = { conseillerNumerique: false }
+} = { conseillerNumerique: false, sansEmployeuse: false }
 
 const semerUnMediateur = async (): Promise<Mediateur> => {
   const userId = v4()
@@ -71,7 +74,7 @@ const semerLeContexte = async () => {
     semerUnMediateur(),
     semerUnMediateur(),
   ])
-  const [lieu, suivi] = await Promise.all([
+  const [lieu, suivi, employeuse] = await Promise.all([
     prismaClient.lieuInclusion.create({
       data: {
         nom: `Médiathèque ${v4()}`,
@@ -85,8 +88,18 @@ const semerLeContexte = async () => {
       data: { mediateurId: auteur.mediateurId, prenom: 'Camille' },
       select: { id: true },
     }),
+    prismaClient.structureAdministrativeMain.create({
+      data: { denominationSirene: `Employeuse ${auteur.userId}` },
+      select: { id: true },
+    }),
   ])
-  return { auteur, autre, lieuId: lieu.id, suiviId: suivi.id }
+  return {
+    auteur,
+    autre,
+    lieuId: lieu.id,
+    suiviId: suivi.id,
+    employeuseId: employeuse.id,
+  }
 }
 
 const semisCourant = (): Semis => {
@@ -134,7 +147,9 @@ const enregistrerPar = async (
     nouvelIdentifiant: nouvelIdentifiantDActivite,
     beneficiaireDuMediateur,
     situationDeLaDate: async () => ({
-      employeuse: null,
+      employeuse: etat.sansEmployeuse
+        ? null
+        : { id: EmployeuseId(semisCourant().employeuseId), commune: null },
       conseillerNumerique: etat.conseillerNumerique,
     }),
     communeDeLEmployeuse: async () => null,
@@ -172,6 +187,35 @@ Given(
     etat.semis = { ...semisCourant(), activiteId: activiteEnregistree() }
   },
 )
+
+const enregistrerSansEmployeuse = async (v1CraId: string | null) => {
+  etat.semis = { ...(await semerLeContexte()), activiteId: null }
+  await enregistrerPar(semisCourant().auteur, saisie())
+  const id = activiteEnregistree()
+  await prismaClient.activite.update({
+    where: { id },
+    data: { structureEmployeuseMainId: null, v1CraId },
+  })
+  etat.semis = { ...semisCourant(), activiteId: id }
+}
+
+Given(
+  "un médiateur ayant enregistré sans employeuse l'accompagnement de son bénéficiaire suivi",
+  async () => {
+    await enregistrerSansEmployeuse(null)
+  },
+)
+
+Given(
+  "un médiateur ayant importé de la v1 sans employeuse l'accompagnement de son bénéficiaire suivi",
+  async () => {
+    await enregistrerSansEmployeuse(`v1-${v4()}`)
+  },
+)
+
+Given("ce médiateur n'a d'employeuse à aucune date", () => {
+  etat.sansEmployeuse = true
+})
 
 Given('ce médiateur est conseiller numérique à toute date', () => {
   etat.conseillerNumerique = true
@@ -416,6 +460,7 @@ Then(
 
 After(async () => {
   etat.conseillerNumerique = false
+  etat.sansEmployeuse = false
   const seme = etat.semis
   delete etat.semis
   delete etat.resultat
@@ -438,6 +483,9 @@ After(async () => {
     where: { structureCoopId: seme.lieuId },
   })
   await prismaClient.lieuInclusion.deleteMany({ where: { id: seme.lieuId } })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { id: seme.employeuseId },
+  })
   await prismaClient.mediateur.deleteMany({
     where: { id: { in: mediateurIds } },
   })

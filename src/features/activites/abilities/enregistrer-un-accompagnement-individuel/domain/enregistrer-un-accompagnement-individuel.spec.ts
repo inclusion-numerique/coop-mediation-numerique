@@ -13,6 +13,7 @@ import {
   DateTropLointaine,
   DureeEnMinutes,
   EmployeuseId,
+  EmployeuseInconnue,
   Genre,
   IdentifiantCraV1,
   LieuActiviteId,
@@ -91,13 +92,21 @@ const ports: EnregistrerUnAccompagnementIndividuelPorts = {
   rendezVousDUnAutreMediateur: async () => false,
   rendezVousDejaSaisi: async () => false,
   situationDeLaDate: async () => ({
-    employeuse: null,
+    employeuse: { id: EmployeuseId(17), commune: null },
     conseillerNumerique: false,
   }),
   communeDeLEmployeuse: async () => null,
   creer: async () => undefined,
   modifier: async () => undefined,
   marquerLeRendezVousHonore: async () => undefined,
+}
+
+const sansEmployeuse: EnregistrerUnAccompagnementIndividuelPorts = {
+  ...ports,
+  situationDeLaDate: async () => ({
+    employeuse: null,
+    conseillerNumerique: false,
+  }),
 }
 
 const profil: ProfilAnonyme = {
@@ -153,7 +162,7 @@ const accompagnement: AccompagnementIndividuel = {
   tags: [],
   notes: null,
   origine: { _tag: 'Saisie' },
-  employeuse: null,
+  employeuse: EmployeuseId(17),
   conseillerNumerique: false,
   creation: maintenant,
   modification: maintenant,
@@ -165,6 +174,7 @@ const accompagnement: AccompagnementIndividuel = {
 const accompagnementModifie: AccompagnementIndividuel = {
   ...accompagnement,
   id: activiteModifiee,
+  employeuse: null,
   creation: creationExistante,
 }
 
@@ -241,6 +251,34 @@ describe('enregistrer un accompagnement individuel', () => {
         mediateurId,
       },
       attendu: failure(DateTropLointaine(DateDActivite('2028-11-10'))),
+    },
+    {
+      cas: 'refuse un accompagnement sans employeuse à sa date',
+      ports: sansEmployeuse,
+      entree: { saisie, mediateurId },
+      attendu: failure(EmployeuseInconnue()),
+    },
+    {
+      cas: 'refuse de déplacer l’accompagnement à une date sans employeuse',
+      ports: sansEmployeuse,
+      entree: {
+        saisie: { ...enModification, date: DateDActivite('2026-10-01') },
+        mediateurId,
+      },
+      attendu: failure(EmployeuseInconnue()),
+    },
+    {
+      cas: 'modifie sans changer sa date un accompagnement enregistré sans employeuse',
+      ports: sansEmployeuse,
+      entree: { saisie: enModification, mediateurId },
+      attendu: success({
+        ecriture: {
+          _tag: 'Modification',
+          activite: accompagnementModifie,
+          precedente,
+        },
+        rendezVousHonore: null,
+      }),
     },
     {
       cas: 'crée l’accompagnement anonyme sous un nouvel identifiant',

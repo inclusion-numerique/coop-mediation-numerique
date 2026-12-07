@@ -3,6 +3,7 @@ import type {
   ActiviteIntrouvable,
   BeneficiaireIntrouvable,
   DateTropLointaine,
+  EmployeuseInconnue,
   LieuInutilisable,
   RendezVousIndisponible,
   TagInutilisable,
@@ -18,3 +19,4 @@ export type EchecDEnregistrerUnAccompagnementIndividuel =
   | TagInutilisable
   | RendezVousIndisponible
   | DateTropLointaine
+  | EmployeuseInconnue

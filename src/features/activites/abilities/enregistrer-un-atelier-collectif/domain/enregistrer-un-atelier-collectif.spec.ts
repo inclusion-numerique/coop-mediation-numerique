@@ -16,6 +16,7 @@ import {
   DureeEnMinutes,
   Effectif,
   EmployeuseId,
+  EmployeuseInconnue,
   LieuActiviteId,
   LieuInutilisable,
   MediateurId,
@@ -114,13 +115,21 @@ const ports: EnregistrerUnAtelierCollectifPorts = {
   rendezVousDUnAutreMediateur: async () => false,
   rendezVousDejaSaisi: async () => false,
   situationDeLaDate: async () => ({
-    employeuse: null,
+    employeuse: { id: EmployeuseId(17), commune: null },
     conseillerNumerique: false,
   }),
   communeDeLEmployeuse: async () => null,
   creer: async () => undefined,
   modifier: async () => undefined,
   marquerLeRendezVousHonore: async () => undefined,
+}
+
+const sansEmployeuse: EnregistrerUnAtelierCollectifPorts = {
+  ...ports,
+  situationDeLaDate: async () => ({
+    employeuse: null,
+    conseillerNumerique: false,
+  }),
 }
 
 const thematiques = {
@@ -148,6 +157,11 @@ const enModification: SaisieCollective = { ...saisie, id: activiteModifiee }
 
 const avecRendezVous: SaisieCollective = { ...saisie, rdvId: RdvId(4) }
 
+const enDeplacement: SaisieCollective = {
+  ...enModification,
+  date: DateDActivite('2026-10-01'),
+}
+
 const atelier: AtelierCollectif = {
   _tag: 'Collectif',
   id: nouvelId,
@@ -160,13 +174,20 @@ const atelier: AtelierCollectif = {
   tags: [],
   notes: null,
   origine: { _tag: 'Saisie' },
-  employeuse: null,
+  employeuse: EmployeuseId(17),
   conseillerNumerique: false,
   creation: maintenant,
   modification: maintenant,
   titre: null,
   niveau: null,
   participants: { suivis: [suivi], anonymes: sansAnonyme },
+}
+
+const atelierModifie: AtelierCollectif = {
+  ...atelier,
+  id: activiteModifiee,
+  employeuse: null,
+  creation: creationExistante,
 }
 
 describe('enregistrer un atelier collectif', () => {
@@ -247,6 +268,31 @@ describe('enregistrer un atelier collectif', () => {
       attendu: failure(DateTropLointaine(DateDActivite('2028-11-10'))),
     },
     {
+      cas: 'refuse un atelier sans employeuse à sa date',
+      ports: sansEmployeuse,
+      entree: { saisie, mediateurId },
+      attendu: failure(EmployeuseInconnue()),
+    },
+    {
+      cas: 'refuse de déplacer l’atelier à une date sans employeuse',
+      ports: sansEmployeuse,
+      entree: { saisie: enDeplacement, mediateurId },
+      attendu: failure(EmployeuseInconnue()),
+    },
+    {
+      cas: 'modifie sans changer sa date un atelier enregistré sans employeuse',
+      ports: sansEmployeuse,
+      entree: { saisie: enModification, mediateurId },
+      attendu: success({
+        ecriture: {
+          _tag: 'Modification',
+          activite: atelierModifie,
+          precedente,
+        },
+        rendezVousHonore: null,
+      }),
+    },
+    {
       cas: 'crée l’atelier avec ses participants sous un nouvel identifiant',
       ports,
       entree: { saisie, mediateurId },
@@ -262,11 +308,7 @@ describe('enregistrer un atelier collectif', () => {
       attendu: success({
         ecriture: {
           _tag: 'Modification',
-          activite: {
-            ...atelier,
-            id: activiteModifiee,
-            creation: creationExistante,
-          },
+          activite: atelierModifie,
           precedente,
         },
         rendezVousHonore: null,

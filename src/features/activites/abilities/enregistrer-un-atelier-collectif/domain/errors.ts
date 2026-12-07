@@ -5,6 +5,7 @@ import type {
   BeneficiaireEnDouble,
   BeneficiaireIntrouvable,
   DateTropLointaine,
+  EmployeuseInconnue,
   LieuInutilisable,
   RendezVousIndisponible,
   TagInutilisable,
@@ -22,3 +23,4 @@ export type EchecDEnregistrerUnAtelierCollectif =
   | TagInutilisable
   | RendezVousIndisponible
   | DateTropLointaine
+  | EmployeuseInconnue

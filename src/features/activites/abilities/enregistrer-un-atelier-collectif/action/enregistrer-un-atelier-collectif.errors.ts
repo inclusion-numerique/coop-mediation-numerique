@@ -11,4 +11,6 @@ export const ENREGISTRER_UN_ATELIER_COLLECTIF_ERRORS = {
   RendezVousIndisponible: 'Ce rendez-vous a déjà un compte rendu d’activité',
   DateTropLointaine:
     'La date de l’activité ne peut pas dépasser deux ans à partir d’aujourd’hui',
+  EmployeuseInconnue:
+    'Renseignez votre structure employeuse dans ProConnect avant d’enregistrer une activité',
 } as const
