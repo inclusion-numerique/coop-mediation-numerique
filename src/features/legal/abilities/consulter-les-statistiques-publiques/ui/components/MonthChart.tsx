@@ -39,6 +39,9 @@ export type DonneesDuGraphique =
 const valeurDe = (ligne: object, cle: PropertyKey): unknown =>
   Object.entries(ligne).find(([nom]) => nom === String(cle))?.[1]
 
+const remplissage = (couleur: { fill: string } | undefined) =>
+  couleur === undefined ? {} : { fill: couleur.fill }
+
 const StatisticsTooltip = <T extends object>({
   tooltipLabelDataKey,
   legends = [],
@@ -162,7 +165,7 @@ export const MonthChart = ({
                   key={dataKey.toString()}
                   stackId="stack-0"
                   dataKey={dataKey.toString()}
-                  fill={chartColors[index]?.fill}
+                  {...remplissage(chartColors[index])}
                 />
               ))}
             </AreaChart>
@@ -187,7 +190,7 @@ export const MonthChart = ({
                   stackId="stack-0"
                   barSize={35}
                   dataKey={dataKey.toString()}
-                  fill={chartColors[index]?.fill}
+                  {...remplissage(chartColors[index])}
                 />
               ))}
             </BarChart>
