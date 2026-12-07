@@ -15,7 +15,12 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   typedRoutes: true,
   poweredByHeader: false,
-  serverExternalPackages: ['html-minifier-terser', 'mjml', 'mjml-core'],
+  serverExternalPackages: [
+    '@etalab/decoupage-administratif',
+    'html-minifier-terser',
+    'mjml',
+    'mjml-core',
+  ],
   typescript: {
     ignoreBuildErrors: true,
   },

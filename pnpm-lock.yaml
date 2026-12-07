@@ -213,6 +213,9 @@ importers:
       '@date-fns/tz':
         specifier: 1.5.0
         version: 1.5.0
+      '@etalab/decoupage-administratif':
+        specifier: 6.0.0
+        version: 6.0.0
       '@faire/mjml-react':
         specifier: ^4.0.1
         version: 4.0.1(mjml@5.4.1(relateurl@0.2.7)(svgo@4.1.0)(terser@5.51.4)(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -297,6 +300,9 @@ importers:
       jsonwebtoken:
         specifier: ^9.0.3
         version: 9.0.3
+      jszip:
+        specifier: ^3.10.2
+        version: 3.10.2
       libphonenumber-js:
         specifier: ^1.13.17
         version: 1.13.17
@@ -2107,6 +2113,10 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@etalab/decoupage-administratif@6.0.0':
+    resolution: {integrity: sha512-XavYsFlbcM/prKr8hNHPKER94IHw/dsxNM4nxjWMYk6PLFACpEedvn/7wK8Baozm0dCYhWWcf+7bcWpA5pmCaQ==}
+    engines: {node: '>= 10'}
 
   '@expressive-code/core@0.44.4':
     resolution: {integrity: sha512-dkn3fyIZeHaqQCnpX5ESSR7eI9FMeLFiKDCzFliFy2SPog6sf9NFmiO9wzvEMfgmL8GMWK6P25l6JYLP2wRoLA==}
@@ -14642,6 +14652,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@etalab/decoupage-administratif@6.0.0': {}
 
   '@expressive-code/core@0.44.4':
     dependencies:

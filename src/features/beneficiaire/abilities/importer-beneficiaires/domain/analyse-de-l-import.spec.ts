@@ -33,6 +33,14 @@ const lieusaint: CommunesClient = {
   }),
 }
 
+const lajoux: CommunesClient = {
+  findCommuneByInsee: () => ({
+    codeInsee: '39274',
+    nom: 'Lajoux',
+    codePostal: '01410, 39310',
+  }),
+}
+
 const sansCommune: CommunesClient = { findCommuneByInsee: () => null }
 
 const analyser = (communesClient: CommunesClient, feuille: FeuilleImport) =>
@@ -381,6 +389,17 @@ describe('analyse des saisies de la feuille d’import', () => {
         },
       },
     ])
+  })
+
+  it('accepte les codes postaux d’une commune dans un autre ordre', () => {
+    expect(
+      analyser(
+        lajoux,
+        feuilleDepuisLignes([
+          ['Exemple', 'Léa', 1970, 'Lajoux', '39274', '39310, 01410'],
+        ]),
+      ).status,
+    ).toBe('ok')
   })
 
   it('lit une année de naissance saisie en texte', () => {

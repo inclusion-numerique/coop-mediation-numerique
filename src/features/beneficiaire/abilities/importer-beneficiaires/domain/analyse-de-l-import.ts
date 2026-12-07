@@ -143,6 +143,19 @@ const designeLaCommune = (
     (libelle) => libelle.toLocaleLowerCase() === saisie?.toLocaleLowerCase(),
   )
 
+const codesPostauxTries = (codesPostaux: string): string =>
+  codesPostaux
+    .split(',')
+    .map((codePostal) => codePostal.trim())
+    .toSorted()
+    .join(',')
+
+const memesCodesPostaux = (
+  saisie: string | null,
+  { codePostal }: Commune,
+): boolean =>
+  saisie != null && codesPostauxTries(saisie) === codesPostauxTries(codePostal)
+
 const parseBeneficiaireRow = (
   feuille: FeuilleImport,
   rowNumber: number,
@@ -168,7 +181,7 @@ const parseBeneficiaireRow = (
     ? {}
     : commune
       ? {
-          ...(commune.codePostal === communeCodePostal
+          ...(memesCodesPostaux(communeCodePostal, commune)
             ? {}
             : {
                 communeCodePostal:

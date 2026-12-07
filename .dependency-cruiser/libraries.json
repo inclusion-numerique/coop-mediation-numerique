@@ -9,6 +9,7 @@
     "ui"
   ],
   "@date-fns/tz": ["date"],
+  "@etalab/decoupage-administratif": ["departement"],
   "@faire/mjml-react": ["emails"],
   "@gouvfr-anct/lieux-de-mediation-numerique": ["telephone"],
   "@tanstack/react-form": ["etat-d-url", "formulaire"],

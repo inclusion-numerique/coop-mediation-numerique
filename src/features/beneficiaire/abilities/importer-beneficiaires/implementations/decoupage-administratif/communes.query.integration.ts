@@ -1,17 +1,17 @@
-import path from 'node:path'
+import { Readable } from 'node:stream'
 import type { CellValue } from 'exceljs'
 import Excel from 'exceljs'
 import { describe, expect, it } from 'vitest'
 import { analyserLaFeuille } from '../../domain/analyse-de-l-import'
-import { clientDesCommunes } from './communes.query'
+import { communesDuModele } from '../../domain/communes-du-modele'
+import { modeleDImport } from '../excel/modele-d-import.classeur'
+import { clientDesCommunes, communesDeResidence } from './communes.query'
 
-const communesDuModele = async () => {
-  const workbook = new Excel.Workbook()
-  await workbook.xlsx.readFile(
-    path.resolve(
-      __dirname,
-      '../../../../../../../public/modeles/coop-numerique_import-beneficiaires.xlsx',
-    ),
+const communesProposeesParLeModele = async () => {
+  const workbook = await new Excel.Workbook().xlsx.read(
+    Readable.from([
+      await modeleDImport(communesDuModele(communesDeResidence())),
+    ]),
   )
   const lignes = workbook.getWorksheet('Communes')?.getSheetValues()
   return (lignes ?? [])
@@ -26,7 +26,7 @@ const communesDuModele = async () => {
 
 describe('communes du référentiel', () => {
   it("acceptent chaque libellé proposé par le modèle d'import", async () => {
-    const communes = await communesDuModele()
+    const communes = await communesProposeesParLeModele()
     const feuille = [
       [],
       [],
@@ -43,7 +43,7 @@ describe('communes du référentiel', () => {
         ]),
     ]
 
-    const result = analyserLaFeuille(await clientDesCommunes())({
+    const result = analyserLaFeuille(clientDesCommunes())({
       feuille,
       maintenant: new Date(),
     })

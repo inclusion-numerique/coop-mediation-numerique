@@ -2,7 +2,6 @@
 !.next/standalone
 !.next/static
 !public
-!private-static
 !dist/run-job.cjs
 !docker/web/entrypoint.sh
 **/.env*
