@@ -74,7 +74,7 @@ const individuelMinimal: AccompagnementIndividuel = {
   tags: [],
   notes: null,
   origine: { _tag: 'Saisie' },
-  employeuse: null,
+  employeuse: EmployeuseId(1),
   conseillerNumerique: false,
   creation: instant,
   modification: instant,

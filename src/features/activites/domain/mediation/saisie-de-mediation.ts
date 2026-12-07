@@ -13,12 +13,12 @@ export type LieuSaisi =
 
 export const lieuDeLaSaisie = (
   lieu: LieuSaisi,
-  employeuse: EmployeuseALaDate | null,
+  employeuse: EmployeuseALaDate,
 ): Lieu =>
   lieu._tag === 'ADistance'
     ? {
         _tag: 'ADistance',
-        communeDeRattachement: employeuse?.commune ?? null,
+        communeDeRattachement: employeuse.commune,
       }
     : lieu
 

@@ -25,6 +25,7 @@ type Semis = {
   readonly autre: Mediateur
   readonly lieuId: string
   readonly tagId: string
+  readonly employeuseId: number
   readonly activites: Readonly<Record<string, string>>
   readonly suivis: readonly string[]
   readonly anonymes: readonly string[]
@@ -55,7 +56,7 @@ const semerLeContexte = async () => {
     semerUnMediateur(),
     semerUnMediateur(),
   ])
-  const [lieu, tag] = await Promise.all([
+  const [lieu, tag, employeuse] = await Promise.all([
     prismaClient.lieuInclusion.create({
       data: {
         nom: `Médiathèque ${v4()}`,
@@ -69,8 +70,18 @@ const semerLeContexte = async () => {
       data: { nom: `Tag ${v4()}`, mediateurId: auteur.mediateurId },
       select: { id: true },
     }),
+    prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: `Employeuse de ${auteur.userId}` },
+      select: { id: true },
+    }),
   ])
-  return { auteur, autre, lieuId: lieu.id, tagId: tag.id }
+  return {
+    auteur,
+    autre,
+    lieuId: lieu.id,
+    tagId: tag.id,
+    employeuseId: employeuse.id,
+  }
 }
 
 const semerDesSuivis = (mediateurId: string, nombre: number) =>
@@ -127,6 +138,7 @@ Given(
     const activite = await prismaClient.activite.create({
       data: {
         mediateurId: contexte.auteur.mediateurId,
+        structureEmployeuseMainId: contexte.employeuseId,
         type: 'Individuel',
         typeLieu: 'LieuActivite',
         structureId: contexte.lieuId,
@@ -163,6 +175,7 @@ Given(
     const activite = await prismaClient.activite.create({
       data: {
         mediateurId: contexte.auteur.mediateurId,
+        structureEmployeuseMainId: contexte.employeuseId,
         type: 'Collectif',
         typeLieu: 'Autre',
         lieuCommune: 'Lyon',
@@ -191,6 +204,7 @@ Given(
 
 const accompagnementSeme = ({
   mediateurId,
+  employeuseId,
   beneficiaireId,
   jour,
   premier,
@@ -198,6 +212,7 @@ const accompagnementSeme = ({
   id,
 }: {
   readonly mediateurId: string
+  readonly employeuseId: number
   readonly beneficiaireId: string
   readonly jour: string
   readonly premier: boolean
@@ -209,6 +224,7 @@ const accompagnementSeme = ({
       data: {
         ...(id === undefined ? {} : { id }),
         mediateurId,
+        structureEmployeuseMainId: employeuseId,
         type: 'Individuel',
         typeLieu: 'ADistance',
         date: new Date(`2026-03-${jour}`),
@@ -241,6 +257,7 @@ const semerUnSuiviAccompagne = async (
       await accompagnementSeme({
         ...accompagnement,
         mediateurId: contexte.auteur.mediateurId,
+        employeuseId: contexte.employeuseId,
         beneficiaireId: suivi,
       }),
     ]),
@@ -465,6 +482,9 @@ After(async () => {
     where: { activiteId: { in: activiteIds } },
   })
   await prismaClient.activite.deleteMany({ where: { id: { in: activiteIds } } })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { id: seme.employeuseId },
+  })
   await prismaClient.beneficiaire.deleteMany({
     where: { mediateurId: { in: mediateurIds } },
   })

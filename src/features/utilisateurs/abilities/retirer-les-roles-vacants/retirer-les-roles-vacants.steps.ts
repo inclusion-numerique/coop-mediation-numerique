@@ -2,7 +2,10 @@ import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
 import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
-import { semerUnCompteDeListe } from '@/features/utilisateurs/utilisateurs.cucumber'
+import {
+  semerUnCompteDeListe,
+  semerUneEmployeuse,
+} from '@/features/utilisateurs/utilisateurs.cucumber'
 import { rolesVacants } from './implementations/prisma/roles-vacants.query'
 
 const recherche: {
@@ -93,6 +96,9 @@ Given('son rôle médiateur a déjà servi', async () => {
   await prismaClient.activite.create({
     data: {
       mediateurId: mediateur.id,
+      structureEmployeuseMainId: await semerUneEmployeuse(
+        'Employeuse de l’activité du compte',
+      ),
       type: 'Individuel',
       date: new Date('2026-06-01'),
       duree: 60,

@@ -11,8 +11,7 @@ const employeusesDesActivites = async (
       SELECT DISTINCT act.structure_employeuse_main_id AS id
       FROM activites act
       WHERE act.mediateur_id = ${mediateurId}::uuid
-        AND act.suppression IS NULL
-        AND act.structure_employeuse_main_id IS NOT NULL`
+        AND act.suppression IS NULL`
   ).map(({ id }) => id)
 
 export const optionsDeFiltreDesActivites = async ({

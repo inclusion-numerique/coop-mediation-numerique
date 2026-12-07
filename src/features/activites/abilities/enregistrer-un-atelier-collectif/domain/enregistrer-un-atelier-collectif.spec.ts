@@ -100,7 +100,7 @@ const sansAnonyme: ParticipantsAnonymes = {
 const existante: ActiviteDeMediationExistante = {
   type: TypeDActivite('Collectif'),
   date: DateDActivite('2026-11-05'),
-  situation: { employeuse: null, conseillerNumerique: false },
+  situation: { employeuse: EmployeuseId(5), conseillerNumerique: false },
   creation: creationExistante,
   identifiantV1: null,
   precedente,
@@ -186,7 +186,7 @@ const atelier: AtelierCollectif = {
 const atelierModifie: AtelierCollectif = {
   ...atelier,
   id: activiteModifiee,
-  employeuse: null,
+  employeuse: EmployeuseId(5),
   creation: creationExistante,
 }
 
@@ -280,7 +280,7 @@ describe('enregistrer un atelier collectif', () => {
       attendu: failure(EmployeuseInconnue()),
     },
     {
-      cas: 'modifie sans changer sa date un atelier enregistré sans employeuse',
+      cas: 'modifie sans changer sa date un atelier dont l’animateur n’a plus d’employeuse',
       ports: sansEmployeuse,
       entree: { saisie: enModification, mediateurId },
       attendu: success({

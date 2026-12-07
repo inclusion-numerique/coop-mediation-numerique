@@ -118,6 +118,9 @@ type FicheSemee = {
 
 const semis: { fiche?: FicheSemee } = {}
 
+export const EMPLOYEUSE_DES_ACTIVITES_DE_LA_FICHE =
+  'Employeuse des activités de la fiche du lieu'
+
 export const ficheSemee = (): FicheSemee => {
   if (!semis.fiche) throw new Error('Aucune fiche semée')
   return semis.fiche
@@ -199,6 +202,9 @@ After(async () => {
   })
   await prismaClient.activite.deleteMany({
     where: { structureId: semé.lieuId },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { denominationAntenne: EMPLOYEUSE_DES_ACTIVITES_DE_LA_FICHE },
   })
   await effacerDuRegistre([semé.lieuId])
   await prismaClient.lieuInclusion.deleteMany({ where: { id: semé.lieuId } })

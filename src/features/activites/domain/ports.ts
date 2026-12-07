@@ -61,8 +61,13 @@ export type EmployeuseALaDate = {
   readonly commune: Commune | null
 }
 
-export type SituationDuJour = {
+type SituationDuJour = {
   readonly employeuse: EmployeuseALaDate | null
+  readonly conseillerNumerique: boolean
+}
+
+export type SituationRetenue = {
+  readonly employeuse: EmployeuseALaDate
   readonly conseillerNumerique: boolean
 }
 

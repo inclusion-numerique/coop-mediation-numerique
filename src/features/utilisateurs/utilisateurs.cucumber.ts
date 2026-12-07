@@ -15,6 +15,7 @@ export type CompteSeme = {
   readonly tagId: string
   readonly lieuId: string
   readonly employeuseId: number | null
+  readonly employeuseDeLActiviteId: number
 }
 
 const semes: { comptes: readonly CompteSeme[] } = { comptes: [] }
@@ -93,9 +94,16 @@ export const semerCompte = async ({
     select: { id: true },
   })
 
+  const employeuseDeLActivite =
+    await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: 'Employeuse de l’activité du compte' },
+      select: { id: true },
+    })
+
   const activite = await prismaClient.activite.create({
     data: {
       mediateurId: mediateur.id,
+      structureEmployeuseMainId: employeuseDeLActivite.id,
       type: 'Individuel',
       date: new Date('2026-06-01'),
       duree: 60,
@@ -146,6 +154,7 @@ export const semerCompte = async ({
     tagId: tag.id,
     lieuId: lieu.id,
     employeuseId,
+    employeuseDeLActiviteId: employeuseDeLActivite.id,
   }
 
   semes.comptes = [...semes.comptes, seme]
@@ -226,8 +235,10 @@ After(async () => {
   await prismaClient.structureAdministrativeMain.deleteMany({
     where: {
       id: {
-        in: aNettoyer.flatMap(({ employeuseId }) =>
-          employeuseId === null ? [] : [employeuseId],
+        in: aNettoyer.flatMap(({ employeuseId, employeuseDeLActiviteId }) =>
+          employeuseId === null
+            ? [employeuseDeLActiviteId]
+            : [employeuseId, employeuseDeLActiviteId],
         ),
       },
     },
@@ -525,6 +536,9 @@ export const semerUnCompteDeListe = async (
     await prismaClient.activite.create({
       data: {
         mediateurId: mediateur.id,
+        structureEmployeuseMainId: await semerUneEmployeuse(
+          `Employeuse de l’activité supprimée de ${compte.marqueur}`,
+        ),
         type: 'Individuel',
         typeLieu: 'Autre',
         date: new Date('2026-06-01'),
@@ -533,11 +547,19 @@ export const semerUnCompteDeListe = async (
       },
     })
 
-  if (compte.activites && mediateur)
+  const employeuseDesActivites =
+    compte.activites && mediateur
+      ? await semerUneEmployeuse(
+          `Employeuse des activités de ${compte.marqueur}`,
+        )
+      : null
+
+  if (compte.activites && mediateur && employeuseDesActivites !== null)
     await prismaClient.activite.createMany({
       data: compte.activites.map(
         ({ date, supprimeeLe, conseillerNumerique = false }) => ({
           mediateurId: mediateur.id,
+          structureEmployeuseMainId: employeuseDesActivites,
           type: 'Individuel',
           typeLieu: 'Autre',
           date,

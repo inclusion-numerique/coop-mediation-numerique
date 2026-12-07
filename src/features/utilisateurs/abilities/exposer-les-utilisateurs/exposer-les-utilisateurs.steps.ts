@@ -2,7 +2,10 @@ import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
 import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
-import { semerUnCompteDeListe } from '@/features/utilisateurs/utilisateurs.cucumber'
+import {
+  semerUnCompteDeListe,
+  semerUneEmployeuse,
+} from '@/features/utilisateurs/utilisateurs.cucumber'
 import { criteresDExposition } from './implementations/api/criteres-d-exposition.transfer'
 import { utilisateursExposes } from './implementations/prisma/utilisateurs-exposes.query'
 
@@ -60,6 +63,9 @@ Given('une inscription en cours avec une activité à exposer', async () => {
   await prismaClient.activite.create({
     data: {
       mediateurId,
+      structureEmployeuseMainId: await semerUneEmployeuse(
+        'Employeuse de l’activité du compte',
+      ),
       type: 'Individuel',
       date: new Date('2026-06-01'),
       duree: 60,

@@ -63,8 +63,8 @@
 ## Règle: L'atelier exige une employeuse à sa date
 
 ProConnect est la seule source de l'employeuse : sans employeuse à la date de
-l'atelier, le médiateur la renseigne d'abord. Un atelier déjà enregistré sans
-employeuse se modifie tant que sa date ne change pas.
+l'atelier, le médiateur la renseigne d'abord. Un atelier déjà enregistré garde
+l'employeuse figée à sa saisie et se modifie tant que sa date ne change pas.
 
 ### Scénario: Un médiateur sans employeuse ne peut pas enregistrer d'atelier
 
@@ -80,9 +80,9 @@ employeuse se modifie tant que sa date ne change pas.
 * Quand le médiateur déplace cet atelier au "2026-10-01"
 * Alors l'enregistrement de l'atelier collectif échoue avec "EmployeuseInconnue"
 
-### Scénario: Un atelier enregistré sans employeuse se modifie sans changer de date
+### Scénario: Un atelier enregistré se modifie sans changer de date quand l'animateur n'a plus d'employeuse
 
-* Étant donné un médiateur ayant enregistré sans employeuse un atelier pour ses 2 bénéficiaires suivis et 3 anonymes
+* Étant donné un médiateur ayant enregistré un atelier pour ses 2 bénéficiaires suivis et 3 anonymes
 * Et l'animateur de l'atelier n'a d'employeuse à aucune date
 * Quand le médiateur ne garde dans cet atelier que son premier bénéficiaire suivi et 1 anonyme
 * Alors l'enregistrement de l'atelier collectif réussit

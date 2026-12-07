@@ -36,10 +36,19 @@ export const enregistrerLesCras = async ({
     ).map(({ id, structureCoopId }) => [structureCoopId, id]),
   )
 
+  const employeuseDuCra = (employeuseCoopId: string): number => {
+    const id = employeusesMain.get(employeuseCoopId)
+    if (id === undefined)
+      throw new Error(
+        `Employeuse absente de main pour la structure coop ${employeuseCoopId}`,
+      )
+    return id
+  }
+
   await enSerie(allCras, ({ activite, employeuseCoopId }) => {
     const donnees = {
       ...activite,
-      structureEmployeuseMainId: employeusesMain.get(employeuseCoopId) ?? null,
+      structureEmployeuseMainId: employeuseDuCra(employeuseCoopId),
     }
     return transaction.activite.upsert({
       where: { id: activite.id },

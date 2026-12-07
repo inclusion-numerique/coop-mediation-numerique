@@ -16,7 +16,6 @@ export const employeusesDesActivites = ({
   FROM activites act
   WHERE act.mediateur_id = ANY(${[...mediateurs]}::uuid[])
     AND act.suppression IS NULL
-    AND act.structure_employeuse_main_id IS NOT NULL
     AND ${dansLaPeriodeDAppartenance(coordinateurId)}`
 
 export const colonnesDeLEmployeuse = {

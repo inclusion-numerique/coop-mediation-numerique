@@ -200,7 +200,7 @@ export type {
   RendezVousDUnAutreMediateur,
   SaisieDeMediationPorts,
   SituationDeLaDate,
-  SituationDuJour,
+  SituationRetenue,
   TagsUtilisables,
 } from './ports'
 export { Precision } from './precision'

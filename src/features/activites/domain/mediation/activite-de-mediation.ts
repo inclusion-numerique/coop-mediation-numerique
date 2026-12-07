@@ -139,7 +139,7 @@ type Commun = {
   readonly tags: readonly TagId[]
   readonly notes: Notes | null
   readonly origine: Origine
-  readonly employeuse: EmployeuseId | null
+  readonly employeuse: EmployeuseId
   readonly conseillerNumerique: boolean
   readonly creation: Date
   readonly modification: Date

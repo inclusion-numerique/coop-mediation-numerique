@@ -14,6 +14,7 @@ const etat = {
   userId: '',
   mediateurId: '',
   employeuseId: 0,
+  employeuseInitialeId: 0,
   aDistance: '',
   deplacee: '',
   modificationInitiale: new Date('2026-01-01T00:00:00Z'),
@@ -23,6 +24,7 @@ const creerUneActivite = (typeLieu: 'ADistance' | 'Domicile') =>
   prismaClient.activite.create({
     data: {
       mediateurId: etat.mediateurId,
+      structureEmployeuseMainId: etat.employeuseInitialeId,
       type: 'Individuel',
       typeLieu,
       date: new Date('2026-11-05'),
@@ -53,6 +55,12 @@ describe('recaler les activités', () => {
         select: { id: true },
       })
     ).id
+    etat.employeuseInitialeId = (
+      await prismaClient.structureAdministrativeMain.create({
+        data: { denominationSirene: `Employeuse initiale ${etat.userId}` },
+        select: { id: true },
+      })
+    ).id
     etat.aDistance = (await creerUneActivite('ADistance')).id
     etat.deplacee = (await creerUneActivite('Domicile')).id
     await prismaClient.$executeRaw`UPDATE activites SET modification = ${etat.modificationInitiale} WHERE mediateur_id = ${etat.mediateurId}::uuid`
@@ -64,7 +72,10 @@ describe('recaler les activités', () => {
           _tag: 'Saisie',
           id: ActiviteId(etat.aDistance),
           date: DateDActivite('2026-11-05'),
-          avant: { employeuse: null, conseillerNumerique: false },
+          avant: {
+            employeuse: EmployeuseId(etat.employeuseInitialeId),
+            conseillerNumerique: false,
+          },
           apres: {
             employeuse: EmployeuseId(etat.employeuseId),
             conseillerNumerique: true,
@@ -82,8 +93,14 @@ describe('recaler les activités', () => {
           _tag: 'Saisie',
           id: ActiviteId(etat.deplacee),
           date: DateDActivite('2026-10-01'),
-          avant: { employeuse: null, conseillerNumerique: false },
-          apres: { employeuse: null, conseillerNumerique: true },
+          avant: {
+            employeuse: EmployeuseId(etat.employeuseInitialeId),
+            conseillerNumerique: false,
+          },
+          apres: {
+            employeuse: EmployeuseId(etat.employeuseInitialeId),
+            conseillerNumerique: true,
+          },
           communeADistance: { _tag: 'Inchangee' },
         },
       ],
@@ -95,7 +112,7 @@ describe('recaler les activités', () => {
       where: { mediateurId: etat.mediateurId },
     })
     await prismaClient.structureAdministrativeMain.deleteMany({
-      where: { id: etat.employeuseId },
+      where: { id: { in: [etat.employeuseId, etat.employeuseInitialeId] } },
     })
     await prismaClient.mediateur.deleteMany({ where: { id: etat.mediateurId } })
     await prismaClient.user.deleteMany({ where: { id: etat.userId } })

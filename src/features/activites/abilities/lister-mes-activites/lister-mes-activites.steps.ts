@@ -11,7 +11,11 @@ import {
 } from '../../domain'
 import { listerMesActivites } from './implementations/prisma/chronologie.query'
 
-type Semis = { readonly userIds: string[]; readonly mediateurId: string }
+type Semis = {
+  readonly userIds: string[]
+  readonly mediateurId: string
+  readonly employeuseId: number
+}
 
 const etat: {
   semis?: Semis
@@ -33,6 +37,16 @@ const semerUnMediateur = async (): Promise<{
   return { userId, mediateurId: id }
 }
 
+const semerLeMediateurConsulte = async (): Promise<Semis> => {
+  const { userId, mediateurId } = await semerUnMediateur()
+  const { id: employeuseId } =
+    await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: `Employeuse de ${userId}` },
+      select: { id: true },
+    })
+  return { userIds: [userId], mediateurId, employeuseId }
+}
+
 const semerUneActivite = (
   mediateurId: string,
   date: Date,
@@ -41,6 +55,7 @@ const semerUneActivite = (
   prismaClient.activite.create({
     data: {
       mediateurId,
+      structureEmployeuseMainId: semisCourant().employeuseId,
       type,
       typeLieu: 'ADistance',
       date,
@@ -65,8 +80,8 @@ const MARS = { 3: 'Individuel', 5: 'Collectif', 9: 'Individuel' } as const
 Given(
   'un médiateur ayant enregistré des activités les 3, 5 et 9 mars 2026',
   async () => {
-    const { userId, mediateurId } = await semerUnMediateur()
-    etat.semis = { userIds: [userId], mediateurId }
+    etat.semis = await semerLeMediateurConsulte()
+    const { mediateurId } = etat.semis
     await Promise.all(
       Object.entries(MARS).map(([jour, type]) =>
         semerUneActivite(
@@ -108,8 +123,8 @@ Given(
 Given(
   'un médiateur ayant enregistré {int} activités en avril 2026',
   async (nombre: number) => {
-    const { userId, mediateurId } = await semerUnMediateur()
-    etat.semis = { userIds: [userId], mediateurId }
+    etat.semis = await semerLeMediateurConsulte()
+    const { mediateurId } = etat.semis
     await Promise.all(
       Array.from({ length: nombre }, (_, rang) =>
         semerUneActivite(
@@ -125,11 +140,12 @@ Given(
 Given(
   'un médiateur ayant accompagné le 3 mars 2026 un bénéficiaire de Nice, anonymisé depuis',
   async () => {
-    const { userId, mediateurId } = await semerUnMediateur()
-    etat.semis = { userIds: [userId], mediateurId }
+    etat.semis = await semerLeMediateurConsulte()
+    const { mediateurId } = etat.semis
     await prismaClient.activite.create({
       data: {
         mediateurId,
+        structureEmployeuseMainId: etat.semis.employeuseId,
         type: 'Individuel',
         typeLieu: 'ADistance',
         date: new Date(Date.UTC(2026, 2, 3)),
@@ -221,6 +237,9 @@ After(async () => {
   })
   await prismaClient.activite.deleteMany({
     where: { mediateurId: { in: mediateurIds } },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { id: seme.employeuseId },
   })
   await prismaClient.beneficiaire.deleteMany({
     where: { mediateurId: { in: mediateurIds } },

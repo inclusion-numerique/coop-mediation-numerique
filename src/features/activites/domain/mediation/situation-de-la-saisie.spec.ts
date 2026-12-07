@@ -6,7 +6,7 @@ import { EmployeuseInconnue } from '../errors'
 import { ActiviteId } from '../identifiants/activite-id'
 import { EmployeuseId } from '../identifiants/employeuse-id'
 import { IdentifiantCraV1 } from '../identifiants/identifiant-cra-v1'
-import type { SituationDeLaSaisiePorts, SituationDuJour } from '../ports'
+import type { SituationDeLaSaisiePorts, SituationRetenue } from '../ports'
 import type { EnregistrementDeMediation } from './enregistrement-de-mediation'
 import { situationDeLaSaisie, situationFigee } from './situation-de-la-saisie'
 import type { SituationFigee } from './situation-figee'
@@ -67,7 +67,7 @@ describe('la situation de la saisie', () => {
     ports: SituationDeLaSaisiePorts
     enregistrement: EnregistrementDeMediation
     date: DateDActivite
-    attendu: Result<SituationDuJour, EmployeuseInconnue>
+    attendu: Result<SituationRetenue, EmployeuseInconnue>
   }>([
     {
       cas: 'consulte la situation à la date d’une création',
@@ -94,16 +94,6 @@ describe('la situation de la saisie', () => {
       attendu: success(situationDuJour),
     },
     {
-      cas: 'conserve une situation figée sans employeuse',
-      ports: sansEmployeuse,
-      enregistrement: modification(
-        { employeuse: null, conseillerNumerique: false },
-        null,
-      ),
-      date,
-      attendu: success({ employeuse: null, conseillerNumerique: false }),
-    },
-    {
       cas: 'garde l’employeuse d’origine d’un CRA v1 et le compte conseiller numérique, même à une autre date',
       ports: sansEmployeuse,
       enregistrement: modification(
@@ -112,16 +102,6 @@ describe('la situation de la saisie', () => {
       ),
       date: autreDate,
       attendu: success(situationConservee),
-    },
-    {
-      cas: 'garde un CRA v1 sans employeuse, même à une autre date',
-      ports: sansEmployeuse,
-      enregistrement: modification(
-        { employeuse: null, conseillerNumerique: false },
-        IdentifiantCraV1('v1-43'),
-      ),
-      date: autreDate,
-      attendu: success({ employeuse: null, conseillerNumerique: true }),
     },
     {
       cas: 'refuse une création sans employeuse à sa date',
@@ -151,11 +131,5 @@ describe('la situation de la saisie', () => {
       employeuse: EmployeuseId(2),
       conseillerNumerique: false,
     })
-  })
-
-  it('fige l’absence d’employeuse', () => {
-    expect(
-      situationFigee({ employeuse: null, conseillerNumerique: true }),
-    ).toEqual({ employeuse: null, conseillerNumerique: true })
   })
 })

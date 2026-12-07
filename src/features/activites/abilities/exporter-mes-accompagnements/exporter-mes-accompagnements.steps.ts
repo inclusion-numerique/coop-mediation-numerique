@@ -18,7 +18,11 @@ import {
 import { employeusesNommees } from './implementations/prisma/employeuses-nommees.query'
 import { mediateursLus } from './implementations/prisma/mediateurs-lus.query'
 
-type Seme = { readonly userId: string; readonly mediateurId: string }
+type Seme = {
+  readonly userId: string
+  readonly mediateurId: string
+  readonly employeuseId: number
+}
 
 const contexte: {
   userIds: readonly string[]
@@ -107,17 +111,19 @@ const semerUnMediateur = async (identite: Identite = {}): Promise<Seme> => {
     data: { userId },
     select: { id: true },
   })
-  return { userId, mediateurId: id }
+  const employeuseId = await semerUneEmployeuse(`Employeuse de ${userId}`)
+  return { userId, mediateurId: id, employeuseId }
 }
 
 const semerUneActivite = (
-  mediateurId: string,
+  { mediateurId, employeuseId }: Seme,
   jour: number,
   participants: number,
 ) =>
   prismaClient.activite.create({
     data: {
       mediateurId,
+      structureEmployeuseMainId: employeuseId,
       type: participants === 1 ? 'Individuel' : 'Collectif',
       typeLieu: 'ADistance',
       date: new Date(Date.UTC(2026, 2, jour)),
@@ -143,7 +149,7 @@ const demandeurMediateur = (seme: Seme): Demandeur => ({
 const semerMesAccompagnementsDeMars = (seme: Seme) =>
   Promise.all(
     Object.entries(PARTICIPANTS_EN_MARS).map(([jour, participants]) =>
-      semerUneActivite(seme.mediateurId, Number(jour), participants),
+      semerUneActivite(seme, Number(jour), participants),
     ),
   )
 
@@ -188,7 +194,7 @@ Given(
   'un autre médiateur a accompagné un bénéficiaire le 7 mars 2026',
   async () => {
     contexte.autre = await semerUnMediateur()
-    await semerUneActivite(contexte.autre.mediateurId, 7, 1)
+    await semerUneActivite(contexte.autre, 7, 1)
   },
 )
 
@@ -210,8 +216,8 @@ Given(
       },
     })
     await Promise.all([
-      semerUneActivite(membre.mediateurId, 3, 1),
-      semerUneActivite(membre.mediateurId, 9, 1),
+      semerUneActivite(membre, 3, 1),
+      semerUneActivite(membre, 9, 1),
     ])
     contexte.demandeur = {
       mediateurId: null,
@@ -226,7 +232,7 @@ Given(
   async (nombre: number) => {
     contexte.moi = await semerUnMediateur()
     contexte.demandeur = demandeurMediateur(contexte.moi)
-    const { mediateurId } = contexte.moi
+    const { mediateurId, employeuseId } = contexte.moi
     const instant = new Date(Date.UTC(2026, 3, 1, 10))
     const activites = Array.from({ length: nombre }, () => ({
       activiteId: v4(),
@@ -243,6 +249,7 @@ Given(
       data: activites.map(({ activiteId }) => ({
         id: activiteId,
         mediateurId,
+        structureEmployeuseMainId: employeuseId,
         type: 'Individuel' as const,
         typeLieu: 'ADistance' as const,
         date: instant,
@@ -285,7 +292,7 @@ Given(
   "un autre médiateur a accompagné un bénéficiaire le 7 mars 2026 pour l'employeuse {string}",
   async (employeuse: string) => {
     contexte.autre = await semerUnMediateur()
-    await semerUneActivite(contexte.autre.mediateurId, 7, 1)
+    await semerUneActivite(contexte.autre, 7, 1)
     await rattacherALEmployeuse(contexte.autre.mediateurId, 7, employeuse)
   },
 )

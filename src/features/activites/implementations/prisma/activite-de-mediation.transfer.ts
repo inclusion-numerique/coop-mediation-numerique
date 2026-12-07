@@ -443,10 +443,7 @@ export const activiteDeMediationToDomain = (
     tags: row.tags.map(({ tagId }) => TagId(tagId)),
     notes: notesDe(row.notes),
     origine: origineDe(row),
-    employeuse:
-      row.structureEmployeuseMainId === null
-        ? null
-        : EmployeuseId(row.structureEmployeuseMainId),
+    employeuse: EmployeuseId(row.structureEmployeuseMainId),
     conseillerNumerique: row.conseillerNumerique,
     creation: row.creation,
     modification: row.modification,

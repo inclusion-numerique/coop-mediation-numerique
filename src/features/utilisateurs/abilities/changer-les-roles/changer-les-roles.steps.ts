@@ -7,7 +7,10 @@ import { appliquerLePlan } from '@/features/utilisateurs/implementations/prisma/
 import { compteAReaffecter } from '@/features/utilisateurs/implementations/prisma/compte-a-reaffecter.query'
 import { journaliserLeChangement } from '@/features/utilisateurs/implementations/prisma/journaliser-le-changement.mutation'
 import type { SynchroniserLaPersonne } from '@/features/utilisateurs/implementations/prisma/registre-des-personnes.mutation'
-import { semerUnCompteDeListe } from '@/features/utilisateurs/utilisateurs.cucumber'
+import {
+  semerUnCompteDeListe,
+  semerUneEmployeuse,
+} from '@/features/utilisateurs/utilisateurs.cucumber'
 import { changerLesRoles } from './domain/changer-les-roles'
 
 const changerLesRolesAvec = (synchroniserLaPersonne: SynchroniserLaPersonne) =>
@@ -110,6 +113,9 @@ Given('son rôle médiateur a une activité', async () => {
   await prismaClient.activite.create({
     data: {
       mediateurId: mediateur.id,
+      structureEmployeuseMainId: await semerUneEmployeuse(
+        'Employeuse de l’activité du compte',
+      ),
       type: 'Individuel',
       date: new Date('2026-06-01'),
       duree: 60,

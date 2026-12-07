@@ -21,6 +21,16 @@ const ids = {
 
 const [source, destination] = ids.beneficiaires
 
+const EMPLOYEUSE = 'Employeuse de la liste des tags'
+
+const semerLEmployeuse = async () =>
+  (
+    await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: EMPLOYEUSE },
+      select: { id: true },
+    })
+  ).id
+
 const nettoyer = async () => {
   await prismaClient.activitesTags.deleteMany({ where: { tagId: ids.tag } })
   await prismaClient.activitesCoordinationTags.deleteMany({
@@ -31,6 +41,9 @@ const nettoyer = async () => {
   })
   await prismaClient.activite.deleteMany({
     where: { mediateurId: ids.mediateur },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { denominationAntenne: EMPLOYEUSE },
   })
   await prismaClient.activiteCoordination.deleteMany({
     where: { coordinateurId: ids.coordinateur },
@@ -86,6 +99,7 @@ const semerUneActivite = async (beneficiaires: readonly string[]) => {
   await prismaClient.activite.create({
     data: {
       id: ids.activite,
+      structureEmployeuseMainId: await semerLEmployeuse(),
       mediateurId: ids.mediateur,
       type: 'Collectif',
       typeLieu: 'ADistance',

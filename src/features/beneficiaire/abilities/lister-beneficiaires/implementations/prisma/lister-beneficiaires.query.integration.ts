@@ -14,12 +14,25 @@ const ids = {
   activite: 'a1f1c4e2-0000-4000-8000-000000000031',
 } as const
 
+const EMPLOYEUSE = 'Employeuse des compteurs de bénéficiaires'
+
+const semerLEmployeuse = async () =>
+  (
+    await prismaClient.structureAdministrativeMain.create({
+      data: { denominationAntenne: EMPLOYEUSE },
+      select: { id: true },
+    })
+  ).id
+
 const nettoyer = async () => {
   await prismaClient.accompagnement.deleteMany({
     where: { activite: { mediateurId: ids.mediateur } },
   })
   await prismaClient.activite.deleteMany({
     where: { mediateurId: ids.mediateur },
+  })
+  await prismaClient.structureAdministrativeMain.deleteMany({
+    where: { denominationAntenne: EMPLOYEUSE },
   })
   await prismaClient.beneficiaire.deleteMany({
     where: { mediateurId: ids.mediateur },
@@ -47,6 +60,7 @@ const preparer = async () => {
   await prismaClient.activite.create({
     data: {
       id: ids.activite,
+      structureEmployeuseMainId: await semerLEmployeuse(),
       mediateurId: ids.mediateur,
       type: 'Collectif',
       typeLieu: 'ADistance',

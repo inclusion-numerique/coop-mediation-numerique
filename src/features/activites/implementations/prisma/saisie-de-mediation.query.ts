@@ -57,10 +57,7 @@ export const activiteDeMediationDuMediateur: ActiviteDeMediationDuMediateur =
       type: TypeDActivite(activite.type),
       date: DateDActivite(activite.date.toISOString().slice(0, 10)),
       situation: {
-        employeuse:
-          activite.structureEmployeuseMainId === null
-            ? null
-            : EmployeuseId(activite.structureEmployeuseMainId),
+        employeuse: EmployeuseId(activite.structureEmployeuseMainId),
         conseillerNumerique: activite.conseillerNumerique,
       },
       creation: activite.creation,
