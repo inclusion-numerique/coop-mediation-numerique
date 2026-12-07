@@ -9,13 +9,11 @@ import type {
 } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/analyse-de-l-import'
 import { analyserLaFeuille } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/analyse-de-l-import'
 import type { FeuilleImport } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/feuille-import'
+import { clientDesCommunes } from '@/features/beneficiaire/abilities/importer-beneficiaires/implementations/decoupage-administratif/communes.query'
 import { getBeneficiaireImportSheet } from '@/features/beneficiaire/abilities/importer-beneficiaires/implementations/excel/feuille-d-import.classeur'
-import { clientDesCommunes } from '@/features/beneficiaire/abilities/importer-beneficiaires/implementations/fichier/communes.query'
 
-const analyseImportBeneficiairesExcel = async (
-  feuille: FeuilleImport,
-): Promise<Analysis> =>
-  analyserLaFeuille(await clientDesCommunes())({
+const analyseImportBeneficiairesExcel = (feuille: FeuilleImport): Analysis =>
+  analyserLaFeuille(clientDesCommunes())({
     feuille,
     maintenant: new Date(),
   })
@@ -51,7 +49,7 @@ export const POST = async (request: NextRequest) => {
 
     const sheet = await getBeneficiaireImportSheet(Buffer.from(arrayBuffer))
 
-    const analysis = await analyseImportBeneficiairesExcel(sheet)
+    const analysis = analyseImportBeneficiairesExcel(sheet)
 
     if (
       analysis.rows.length === 0 ||

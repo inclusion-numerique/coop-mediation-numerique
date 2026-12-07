@@ -83,6 +83,7 @@
     "@codegouvfr/react-dsfr": "^1.36.1",
     "@commander-js/extra-typings": "^15.1.0",
     "@date-fns/tz": "1.5.0",
+    "@etalab/decoupage-administratif": "6.0.0",
     "@faire/mjml-react": "^4.0.1",
     "@gouvfr-anct/lieux-de-mediation-numerique": "^4.4.0",
     "@gouvfr-anct/timetable-to-osm-opening-hours": "^2.1.1",

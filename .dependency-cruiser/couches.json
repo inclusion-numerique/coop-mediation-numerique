@@ -4,6 +4,9 @@
     "equipe/abilities/exporter-les-membres/implementations/excel"
   ],
   "@auth/prisma-adapter": ["authentification/implementations/prisma"],
+  "@etalab/decoupage-administratif": [
+    "beneficiaire/abilities/importer-beneficiaires/implementations/decoupage-administratif"
+  ],
   "@gouvfr-anct/lieux-de-mediation-numerique": [
     "clients-api/abilities/lire-les-lieux-activite/implementations/api-v1",
     "inscription/abilities/ajouter-structure-employeuse-en-lieu/action",
@@ -151,9 +154,6 @@
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/forms",
     "lieux-activite/ui/forms"
   ],
-  "libraries/chemins": [
-    "beneficiaire/abilities/importer-beneficiaires/implementations/fichier"
-  ],
   "libraries/code-postal": [
     "activites/domain",
     "employeuse/domain",
@@ -277,7 +277,7 @@
     "lieux-activite/domain"
   ],
   "lodash-es": [
-    "beneficiaire/abilities/importer-beneficiaires/implementations/fichier"
+    "beneficiaire/abilities/importer-beneficiaires/implementations/decoupage-administratif"
   ],
   "next-auth": [
     "authentification/abilities/se-connecter/ui/components",

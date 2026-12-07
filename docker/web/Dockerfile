@@ -15,8 +15,6 @@ COPY --chown=node:node .next/standalone .
 
 COPY --chown=node:node public ./public
 
-COPY --chown=node:node private-static ./private-static
-
 COPY --chown=node:node .next/static ./.next/static
 
 COPY --chown=node:node dist/run-job.cjs ./run-job.cjs

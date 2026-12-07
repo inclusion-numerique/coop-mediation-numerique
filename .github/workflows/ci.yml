@@ -447,7 +447,6 @@ jobs:
         run: |
           mv .next/standalone ~/dist
           mv public ~/dist/public
-          mv private-static ~/dist/private-static
           mv .next/static ~/dist/.next/static
           set -a
           source .env

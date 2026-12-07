@@ -61,7 +61,7 @@ Chaque pull request peut aussi déployer son propre environnement de preview, vo
 - [.storybook](.storybook) : la configuration de Storybook
 - [infrastructure](infrastructure) : l'infrastructure de chaque environnement, en HCL pour [OpenTofu](https://opentofu.org)
 - [docker](docker) : les images de l'application et de PostgreSQL
-- [public](public) et [private-static](private-static) : les fichiers statiques servis aux navigateurs, et les données que le serveur lit sans les servir
+- [public](public) : les fichiers statiques servis aux navigateurs
 - [scripts](scripts) : les scripts de build et de génération appelés par le `package.json`
 - [docs](docs) : les décisions d'architecture et les procédures
 - [.github](.github) : l'intégration et le déploiement continus ; les montées de dépendances sont proposées par [Renovate](https://docs.renovatebot.com), configuré dans [renovate.json](renovate.json)

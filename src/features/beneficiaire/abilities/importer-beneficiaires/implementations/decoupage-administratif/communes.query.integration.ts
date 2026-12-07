@@ -43,7 +43,7 @@ describe('communes du référentiel', () => {
         ]),
     ]
 
-    const result = analyserLaFeuille(await clientDesCommunes())({
+    const result = analyserLaFeuille(clientDesCommunes())({
       feuille,
       maintenant: new Date(),
     })

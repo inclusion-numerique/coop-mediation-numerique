@@ -212,7 +212,7 @@ describe('modèle téléchargeable', () => {
   )
 
   it('liste toutes les communes', async () => {
-    expect(await communesDuModele()).toHaveLength(35_071)
+    expect(await communesDuModele()).toHaveLength(35_011)
   }, 30_000)
 
   it('désigne chaque commune par un libellé unique', async () => {
@@ -239,11 +239,12 @@ describe('modèle téléchargeable', () => {
     const feuille = (await modele()).getWorksheet(
       importBeneficiaireWorksheetName,
     )
+    const listeDesCommunes = `Communes!$A$2:$A$${(await communesDuModele()).length + 1}`
 
     const lignesSansListe = lignesDeSaisie.filter(
       (ligne) =>
         feuille?.getCell(`D${ligne}`).dataValidation?.formulae?.[0] !==
-        'Communes!$A$2:$A$35072',
+        listeDesCommunes,
     )
 
     expect(lignesSansListe).toEqual([])
