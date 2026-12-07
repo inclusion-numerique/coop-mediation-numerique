@@ -13,7 +13,6 @@ export const exConseillerApresRupture = utilisateur({
   profilInscription: 'ConseillerNumerique',
   inscriptionValidee: new Date(),
   lieuxActiviteRenseignes: new Date(),
-  structureEmployeuseRenseignee: new Date(),
   mediateur: {
     connectOrCreate: {
       where: {

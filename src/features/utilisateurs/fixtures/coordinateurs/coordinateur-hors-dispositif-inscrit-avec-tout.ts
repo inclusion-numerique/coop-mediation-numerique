@@ -38,5 +38,4 @@ export const coordinateurHorsDispositifInscritAvecTout = utilisateur({
   profilInscription: 'Coordinateur',
   acceptationCgu: new Date(),
   inscriptionValidee: new Date(),
-  structureEmployeuseRenseignee: new Date(),
 })

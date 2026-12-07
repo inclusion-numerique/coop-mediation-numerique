@@ -41,6 +41,5 @@ export const mediateurCoordinateurJ30 = utilisateur({
   profilInscription: 'Coordinateur',
   acceptationCgu: date,
   inscriptionValidee: date,
-  structureEmployeuseRenseignee: date,
   lieuxActiviteRenseignes: date,
 })

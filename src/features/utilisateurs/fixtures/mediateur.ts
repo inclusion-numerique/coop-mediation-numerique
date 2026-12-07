@@ -26,7 +26,6 @@ export const mediateur = ({
     role: 'User',
     inscriptionValidee: new Date('2025-04-29'),
     lieuxActiviteRenseignes: new Date('2025-04-29'),
-    structureEmployeuseRenseignee: new Date('2025-04-29'),
     mediateur: {
       connectOrCreate: {
         where: {

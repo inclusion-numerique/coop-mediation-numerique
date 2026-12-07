@@ -29,5 +29,4 @@ export const coordinateurInscritJ180 = utilisateur({
   profilInscription: 'Coordinateur',
   acceptationCgu: date,
   inscriptionValidee: date,
-  structureEmployeuseRenseignee: date,
 })

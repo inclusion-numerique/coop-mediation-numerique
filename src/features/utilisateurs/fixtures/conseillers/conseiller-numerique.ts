@@ -12,7 +12,6 @@ export const conseillerNumerique = utilisateur({
   role: 'User',
   profilInscription: 'ConseillerNumerique',
   acceptationCgu: new Date(),
-  structureEmployeuseRenseignee: new Date(),
   lieuxActiviteRenseignes: new Date(),
   inscriptionValidee: new Date(),
   mediateur: {
