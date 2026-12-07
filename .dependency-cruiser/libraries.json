@@ -21,7 +21,6 @@
   "date-fns": ["date", "ui"],
   "downshift": ["ui"],
   "exceljs": ["tableur"],
-  "framer-motion": ["proportions"],
   "html-minifier-terser": ["emails"],
   "html-to-text": ["texte"],
   "libphonenumber-js": ["telephone"],
@@ -49,6 +48,7 @@
   "libraries/ui": ["ban", "departement", "etat-d-url", "formulaire"],
   "lodash-es": ["formulaire", "json-api"],
   "mjml": ["emails"],
+  "motion": ["proportions"],
   "next": [
     "chemin-interne",
     "etat-d-url",

@@ -1,7 +1,7 @@
 'use client'
 
 import classNames from 'classnames'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { type CSSProperties, Fragment } from 'react'
 import { numberToPercentage } from '@/libraries/nombre'
 
