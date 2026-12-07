@@ -11,7 +11,7 @@ const contentSecurityPolicy = `
   script-src-attr 'none';
   style-src 'self' https: 'unsafe-inline';
   img-src 'self' data: *;
-  frame-src 'none';
+  frame-src https://matomo.incubateur.anct.gouv.fr;
   object-src 'none';
   connect-src 'self' https://${environnementClient().NEXT_PUBLIC_PROCONNECT_HOSTNAME} https://matomo.incubateur.anct.gouv.fr https://sentry.incubateur.anct.gouv.fr https://data.geopf.fr https://dev.coop-mediation-numerique.incubateur.anct.gouv.fr https://coop-numerique.anct.gouv.fr;
   worker-src 'self' blob:;
