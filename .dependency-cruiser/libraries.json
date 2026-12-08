@@ -86,6 +86,7 @@
   "slugify": ["texte"],
   "superjson": ["etat-encode"],
   "tsafe": ["ui"],
+  "uuid": ["fixtures"],
   "zod": [
     "adresse",
     "code-postal",
