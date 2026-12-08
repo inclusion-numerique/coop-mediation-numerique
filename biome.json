@@ -245,7 +245,7 @@
                   },
                   {
                     "group": ["@/app/*", "@/app/**"],
-                    "message": "Une feature ne dépend pas des points d'entrée : un composant client reçoit sa server action par inject(KEY), liée par la route avec ClientBinder."
+                    "message": "Une feature ne dépend pas des points d'entrée : un composant client reçoit sa server action par inject(KEY), liée par la route avec ActionBinder."
                   }
                 ]
               }
@@ -323,7 +323,7 @@
                 "patterns": [
                   {
                     "group": ["@/app/*", "@/app/**"],
-                    "message": "Une feature ne dépend pas des points d'entrée : un composant client reçoit sa server action par inject(KEY), liée par la route avec ClientBinder."
+                    "message": "Une feature ne dépend pas des points d'entrée : un composant client reçoit sa server action par inject(KEY), liée par la route avec ActionBinder."
                   }
                 ]
               }

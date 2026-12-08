@@ -105,7 +105,7 @@ Architecture decisions and their rationale are recorded in `docs/decisions/`; th
 
 ### Application Structure (src)
 
-- **app/**: Next.js entry points only (`page`, `layout`, `route`, `error`, `not-found`, metadata files). A route keeps what Next requires, authentication, data preparation through abilities, and composition: it renders one feature page or layout, with its injections (`ClientBinder`), children and slots coming from other abilities or features. No markup and no UI component in `app`, except `<html>` and `<body>` in the root layout and global error
+- **app/**: Next.js entry points only (`page`, `layout`, `route`, `error`, `not-found`, metadata files). A route keeps what Next requires, authentication, data preparation through abilities, and composition: it renders one feature page or layout, with its injections (`ActionBinder` for a server action, `ClientBinder` for any other value), children and slots coming from other abilities or features. No markup and no UI component in `app`, except `<html>` and `<body>` in the root layout and global error
   - `(public)/`: Unauthenticated pages
   - `coop/`: Main authenticated area
   - `administration/`: Admin pages
@@ -129,7 +129,9 @@ Architecture decisions and their rationale are recorded in `docs/decisions/`; th
 
 ### Server Actions
 
-Each ability exposes its contract in `features/<feature>/abilities/<ability>/action/` (`.validation.ts`, `.errors.ts`, `.key.ts`). An injection key only carries a server action and only lives in `action/`: the providing ability's, or the consumer's when it needs the action outside that ability (the feature root or another feature), declared with a structural input type that does not import the ability. The server action lives in `src/app/_actions/<feature>/<ability>.action.ts` and is built with `actionBuilder()` from `@/configuration/nextjs`, already wired to the error reporter (`withInput` and `fromResult` come from `@/libraries/nextjs`, `withAuth` from `@/features/authentification/middlewares/with-auth`, `withMaintenance` from `@/features/maintenance-mode/middlewares/with-maintenance`). Client components call it through `inject(KEY)`; the route binds it with `<ClientBinder bind={KEY} to={action}>`.
+Each ability exposes its contract in `features/<feature>/abilities/<ability>/action/` (`.validation.ts`, `.key.ts`). An injection key only carries a server action and only lives in `action/`: the providing ability's, or the consumer's when it needs the action outside that ability (the feature root or another feature), declared with a structural input type that does not import the ability, and with the closed list of failure codes the action may return. The server action lives in `src/app/_actions/<feature>/<ability>.action.ts` and is built with `actionBuilder()` from `@/configuration/nextjs`, already wired to the error reporter (`withInput` and `fromResult` come from `@/libraries/nextjs`, `withAuth` from `@/features/authentification/middlewares/with-auth`, `withMaintenance` from `@/features/maintenance-mode/middlewares/with-maintenance`). Client components call it through `inject(KEY)`; the route binds it with `<ActionBinder bind={KEY} to={action}>`, which turns an unreachable server into a failure code.
+
+A failed action returns only a code, never a text (ADR 0028): the domain error's `_tag`, or a cross-cutting code from `@/libraries/nextjs` (`NonConnecte`, `ActionInterdite`, `SaisieInvalide`, `Maintenance`, `ErreurTechnique`, `ServeurInjoignable`); an exception or its message never reaches the browser. The sentence lives in the UI that shows it, in `ui/labels/<action>-echecs.labels.ts` built with `messagesDEchec`, and the component shows `ECHECS[resultat.error.code]` instead of writing its own failure message.
 
 ### Telemetry
 
@@ -141,7 +143,7 @@ Each ability exposes its contract in `features/<feature>/abilities/<ability>/act
 
 - Page files (`page.tsx`) should be server components
 - Interactive components use `'use client'` directive
-- Client components receive server actions by injection (`inject(KEY)`), bound by the route with `ClientBinder`
+- Client components receive server actions by injection (`inject(KEY)`), bound by the route with `ActionBinder`
 
 ## Domain Modeling (new features in `features/[feature]/domain/`)
 
