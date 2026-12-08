@@ -1,7 +1,9 @@
 export type { PipeMiddleware } from './action-builder'
 export { actionBuilder } from './action-builder'
-
+export type { MessagesDEchec } from './echecs'
+export { ECHECS_TRANSVERSES, messagesDEchec } from './echecs'
 export { fromResult } from './from-result'
 export { withInput } from './middlewares'
+export { avecRepliReseau } from './repli-reseau'
 export type { ServerActionResult } from './result'
 export { ServerActionError, ServerActionSuccess } from './result'

@@ -1,10 +1,15 @@
 'use client'
 
 import { type ReactNode, useEffect, useRef } from 'react'
-import { provideLazy } from '@/libraries/nextjs/injection/client'
-import type { InjectionKey } from '@/libraries/nextjs/injection/types'
+import type { ServerActionResult } from '../action/result'
+import { provideLazy } from './client'
+import type { InjectionKey } from './types'
 
-export const ClientBinder = <TBind, TTo extends TBind>({
+type ServerAction = (
+  ...args: never[]
+) => Promise<ServerActionResult<unknown, string>>
+
+export const LiaisonClient = <TBind, TTo extends TBind>({
   bind,
   to,
   children,
@@ -26,3 +31,17 @@ export const ClientBinder = <TBind, TTo extends TBind>({
 
   return children
 }
+
+export const ClientBinder = <TBind, TTo extends TBind>({
+  bind,
+  to,
+  children,
+}: {
+  bind: InjectionKey<TBind> & (TBind extends ServerAction ? never : unknown)
+  to: TTo
+  children: ReactNode
+}) => (
+  <LiaisonClient bind={bind} to={to}>
+    {children}
+  </LiaisonClient>
+)
