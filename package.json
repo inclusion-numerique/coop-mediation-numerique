@@ -191,6 +191,8 @@
     "mermaid": "12.3.0",
     "prisma-erd-generator": "3.2.1",
     "sass": "1.108.2",
+    "starlight-links-validator": "0.27.0",
+    "starlight-openapi": "0.27.1",
     "storybook": "10.6.8",
     "tsx": "4.23.15",
     "typescript": "7.0.2",

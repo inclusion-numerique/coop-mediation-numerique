@@ -63,7 +63,7 @@ pnpm docs:dev               # Same collection, then the Starlight dev server
 pnpm docs:collect           # Only regenerate the site content (git-ignored) from the repository
 ```
 
-The site is published on GitHub Pages by the CI workflow on every push to `main`, once unit, integration and Cucumber tests passed; import graphs need Graphviz (`dot`).
+The site is published on GitHub Pages by the CI workflow on every push to `main`, once unit, integration and Cucumber tests passed; import graphs need Graphviz (`dot`). The collection also writes the infrastructure page when `tofu` and `terraform-docs` are installed, the bundles page when `pnpm with-env next analyze --output` has run, and copies Storybook when `pnpm build-storybook` has run; without them it skips these pages. Links are absolute, prefixed with `BASE` (the GitHub Pages base path, empty locally), so that `starlight-links-validator` checks them: a broken internal link fails the build.
 
 ### Coverage
 
