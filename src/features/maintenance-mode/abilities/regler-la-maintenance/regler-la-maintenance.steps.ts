@@ -128,15 +128,12 @@ Then("la dernière maintenance de l'historique est close", async () => {
   assert.notStrictEqual(derniere.endedAt, null)
 })
 
-Then(
-  'la modification est refusée avec le message {string}',
-  (message: string) => {
-    assert.deepStrictEqual(tentative.resultat, {
-      success: false,
-      error: message,
-    })
-  },
-)
+Then('la modification est refusée pour cause de maintenance', () => {
+  assert.deepStrictEqual(tentative.resultat, {
+    success: false,
+    error: { code: 'Maintenance' },
+  })
+})
 
 Then('la modification passe', () => {
   assert.strictEqual(tentative.resultat?.success, true)

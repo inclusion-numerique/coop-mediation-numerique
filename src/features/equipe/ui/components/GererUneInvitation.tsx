@@ -11,6 +11,7 @@ import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { ANNULER_UNE_INVITATION_ACTION_KEY } from '../../action/annuler-une-invitation.key'
 import { RELANCER_UNE_INVITATION_ACTION_KEY } from '../../action/relancer-une-invitation.key'
+import { GERER_UNE_INVITATION_ECHECS } from '../labels/gerer-une-invitation-echecs.labels'
 
 type EnCours = 'aucune' | 'annulation' | 'relance'
 
@@ -52,7 +53,10 @@ const GererUneInvitation = ({
     close()
 
     if (!resultat.success) {
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message: GERER_UNE_INVITATION_ECHECS[resultat.error.code],
+      })
       return
     }
 

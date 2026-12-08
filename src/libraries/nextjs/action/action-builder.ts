@@ -1,6 +1,6 @@
 import type { ErrorReporter } from '@arckit/telemetry/error-reporter'
 import { ZodError } from 'zod'
-import type { ServerActionResult } from './result'
+import { ServerActionError, type ServerActionResult } from './result'
 
 type Merge<A extends object, B extends object> = Omit<A, keyof B> & B
 
@@ -12,7 +12,7 @@ export type PipeMiddleware<
   TCtxIn extends object,
   TCtxOut extends object,
   TResult,
-  TError extends string = string,
+  TError extends string = never,
 > = (
   ctx: TCtxIn,
   rawInput: unknown,
@@ -25,7 +25,7 @@ export type InputPipeMiddleware<
   TCtxIn extends object,
   TCtxOut extends object,
   TInput,
-> = PipeMiddleware<TCtxIn, TCtxOut, unknown, string> & {
+> = PipeMiddleware<TCtxIn, TCtxOut, unknown, never> & {
   readonly [actionInput]?: TInput
 }
 
@@ -44,12 +44,12 @@ type ActionFunction<TInput, TResult, TError extends string> = [TInput] extends [
 
 interface ActionBuilder<TCtx extends object, TInput = void> {
   use<TCtxOut extends object, TIn = TInput>(
-    middleware: PipeMiddleware<TCtx, TCtxOut, unknown, string> & {
+    middleware: PipeMiddleware<TCtx, TCtxOut, unknown, never> & {
       readonly [actionInput]?: TIn
     },
   ): ActionBuilder<Merge<TCtx, TCtxOut>, TIn>
 
-  execute<TResult = undefined, TError extends string = string>(
+  execute<TResult = undefined, TError extends string = never>(
     handler: (
       ctx: TCtx,
     ) => Promise<ServerActionResult<TResult, TError> | TResult | undefined>,
@@ -96,24 +96,12 @@ const buildPipeline = <TResult, TError extends string>(
 
 type ActionBuilderOptions = {
   readonly errorReporter: ErrorReporter
-  readonly errorPrefix?: string
 }
 
-export const ACTION_INVALID_INPUT_ERROR = 'INVALID_INPUT'
-export const ACTION_TECHNICAL_ERROR = 'TECHNICAL_ERROR'
-
-const formatError =
-  <TError>(options?: ActionBuilderOptions) =>
-  (error: unknown): TError => {
-    const code =
-      error instanceof ZodError
-        ? ACTION_INVALID_INPUT_ERROR
-        : ACTION_TECHNICAL_ERROR
-
-    return (
-      options?.errorPrefix ? [options.errorPrefix, code].join('.') : code
-    ) as TError
-  }
+const echecDeLException = (
+  erreur: unknown,
+): 'SaisieInvalide' | 'ErreurTechnique' =>
+  erreur instanceof ZodError ? 'SaisieInvalide' : 'ErreurTechnique'
 
 const enErreur = (erreur: unknown): Error =>
   erreur instanceof Error ? erreur : new Error(String(erreur))
@@ -127,7 +115,7 @@ export const actionBuilder = (
     use: (middleware) =>
       createBuilder([...middlewares, middleware as AnyPipeMiddleware]),
 
-    execute: <TResult = undefined, TError extends string = string>(
+    execute: <TResult = undefined, TError extends string = never>(
       handler: (
         ctx: TCtx,
       ) => Promise<ServerActionResult<TResult, TError> | TResult | undefined>,
@@ -151,7 +139,7 @@ export const actionBuilder = (
           console.error('Server action failed', error)
           options.errorReporter.captureException({ error: enErreur(error) })
 
-          return { success: false, error: formatError<TError>(options)(error) }
+          return ServerActionError<TError>(echecDeLException(error))
         }
       }
 

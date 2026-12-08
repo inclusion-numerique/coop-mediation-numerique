@@ -44,7 +44,7 @@ import { METTRE_A_JOUR_STATUT_RDV_ACTION_KEY } from '@/features/rdvsp/abilities/
 import { RenseignerLeStatut } from '@/features/rdvsp/abilities/mettre-a-jour-statut-rdv/ui/slots/RenseignerLeStatut.slot'
 import SaisieDuStatutDuRdv from '@/features/rdvsp/abilities/mettre-a-jour-statut-rdv/ui/slots/SaisieDuStatutDuRdv.slot'
 import { RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY } from '@/features/rdvsp/action/rattraper-rdvs-sans-webhook.key'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Mes activités'),
@@ -104,35 +104,35 @@ const MesActivitesRoute = async ({
   })
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
       to={rechercherLesLieuxDeMesActivitesAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
         to={rechercherDesTagsAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
           to={supprimerUneActiviteDeMediationAction}
         >
-          <ClientBinder
+          <ActionBinder
             bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
             to={rechercherEmployeusesDesActivitesAction}
           >
-            <ClientBinder
+            <ActionBinder
               bind={AFFICHER_RDVS_DANS_ACTIVITES_ACTION_KEY}
               to={afficherRdvsDansActivitesAction}
             >
-              <ClientBinder
+              <ActionBinder
                 bind={RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY}
                 to={rattraperRdvsSansWebhookAction}
               >
-                <ClientBinder
+                <ActionBinder
                   bind={CREER_ACTIVITE_DEPUIS_RDV_ACTION_KEY}
                   to={creerActiviteDepuisRdvAction}
                 >
-                  <ClientBinder
+                  <ActionBinder
                     bind={METTRE_A_JOUR_STATUT_RDV_ACTION_KEY}
                     to={mettreAJourStatutRdvAction}
                   >
@@ -165,14 +165,14 @@ const MesActivitesRoute = async ({
                         )
                       }
                     />
-                  </ClientBinder>
-                </ClientBinder>
-              </ClientBinder>
-            </ClientBinder>
-          </ClientBinder>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+                  </ActionBinder>
+                </ActionBinder>
+              </ActionBinder>
+            </ActionBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

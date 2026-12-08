@@ -13,7 +13,6 @@ import { communeDeLEmployeuseDepuis } from '@/features/activites/implementations
 import { recalerLesActivites } from '@/features/activites/implementations/prisma/recaler-les-activites.mutation'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
-import { CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ERRORS } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/action/confirmer-l-employeuse-apres-rupture.errors'
 import { ConfirmerLEmployeuseApresRuptureValidation } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/action/confirmer-l-employeuse-apres-rupture.validation'
 import { confirmerLEmployeuseApresRupture } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/domain/confirmer-l-employeuse-apres-rupture'
 import { enregistrerLaConfirmation } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/implementations/prisma/enregistrer-la-confirmation.mutation'
@@ -35,34 +34,31 @@ export const confirmerLEmployeuseApresRuptureAction = actionBuilder()
   .use(withMediateur())
   .use(withInput(ConfirmerLEmployeuseApresRuptureValidation))
   .execute(
-    fromResult(
-      async ({ input, user }) => {
-        const confirmation = await confirmerLEmployeuseApresRupture({
-          lireLaSituationApresRupture,
-          enregistrer: enregistrerLaConfirmation,
-          reattribuerLesActivites: async ({
-            utilisateurId,
-            employeuseId,
-            du,
-            au,
-          }) => ({
-            reattribuees: (
-              await reattribuer({
-                utilisateurId: UtilisateurIdDesActivites(utilisateurId),
-                employeuseId: EmployeuseIdDesActivites(employeuseId),
-                du: DateDActivite(du),
-                au: DateDActivite(au),
-              })
-            ).data.reattribuees.length,
-          }),
-        })({
-          utilisateurId: UtilisateurId(user.id),
-          employeuseId: EmployeuseId(input.employeuseId),
-          maintenant: new Date(),
-        })
+    fromResult(async ({ input, user }) => {
+      const confirmation = await confirmerLEmployeuseApresRupture({
+        lireLaSituationApresRupture,
+        enregistrer: enregistrerLaConfirmation,
+        reattribuerLesActivites: async ({
+          utilisateurId,
+          employeuseId,
+          du,
+          au,
+        }) => ({
+          reattribuees: (
+            await reattribuer({
+              utilisateurId: UtilisateurIdDesActivites(utilisateurId),
+              employeuseId: EmployeuseIdDesActivites(employeuseId),
+              du: DateDActivite(du),
+              au: DateDActivite(au),
+            })
+          ).data.reattribuees.length,
+        }),
+      })({
+        utilisateurId: UtilisateurId(user.id),
+        employeuseId: EmployeuseId(input.employeuseId),
+        maintenant: new Date(),
+      })
 
-        return confirmation.success ? success(undefined) : confirmation
-      },
-      { onError: CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ERRORS },
-    ),
+      return confirmation.success ? success(undefined) : confirmation
+    }),
   )

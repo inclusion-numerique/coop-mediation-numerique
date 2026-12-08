@@ -21,7 +21,7 @@ import { default as BoutonQuitterLEquipe } from '@/features/equipe/abilities/qui
 import { CoordinateurId, MediateurId } from '@/features/equipe/domain'
 import { lireLeCoordinateur } from '@/features/equipe/implementations/prisma/coordinateur.query'
 import { gestionnaireDe } from '@/features/equipe/implementations/session'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Mon équipe'),
@@ -57,7 +57,7 @@ const Page = async (props: {
   if (!membres.success) redirect('/')
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={QUITTER_UNE_EQUIPE_ACTION_KEY}
       to={quitterUneEquipeAction}
     >
@@ -83,7 +83,7 @@ const Page = async (props: {
           />
         }
       />
-    </ClientBinder>
+    </ActionBinder>
   )
 }
 

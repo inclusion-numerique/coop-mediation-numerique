@@ -6,5 +6,14 @@ import type { FusionnerDesComptesValidation } from './fusionner-des-comptes.vali
 export const FUSIONNER_DES_COMPTES_ACTION_KEY = keyFor<
   (
     input: z.input<typeof FusionnerDesComptesValidation>,
-  ) => Promise<ServerActionResult<unknown, string>>
+  ) => Promise<
+    ServerActionResult<
+      unknown,
+      | 'CibleIntrouvable'
+      | 'CibleSupprimee'
+      | 'FusionSurLeMemeCompte'
+      | 'RoleProtege'
+      | 'SourceIntrouvable'
+    >
+  >
 >('fusionner-des-comptes.action')

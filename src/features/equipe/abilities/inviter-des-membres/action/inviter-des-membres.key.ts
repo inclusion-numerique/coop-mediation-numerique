@@ -7,5 +7,12 @@ import type { InviterDesMembresValidation } from './inviter-des-membres.validati
 export const INVITER_DES_MEMBRES_ACTION_KEY = keyFor<
   (
     input: z.input<typeof InviterDesMembresValidation>,
-  ) => Promise<ServerActionResult<InvitationsEnvoyees, string>>
+  ) => Promise<
+    ServerActionResult<
+      InvitationsEnvoyees,
+      | 'ActionNonAutorisee'
+      | 'AucuneInvitationAEnvoyer'
+      | 'CoordinateurIntrouvable'
+    >
+  >
 >('inviter-des-membres.action')

@@ -7,5 +7,13 @@ export const VALIDER_ACTION_KEY =
   keyFor<
     (
       input: z.input<typeof ValiderValidation>,
-    ) => Promise<ServerActionResult<unknown, string>>
+    ) => Promise<
+      ServerActionResult<
+        unknown,
+        | 'CompteDeRoleIntrouvable'
+        | 'EmployeuseInconnue'
+        | 'InscriptionDejaValidee'
+        | 'ProfilNonChoisi'
+      >
+    >
   >('valider.action')

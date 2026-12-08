@@ -26,7 +26,7 @@ import { CREER_ACTIVITE_DEPUIS_RDV_ACTION_KEY } from '@/features/rdvsp/abilities
 import { METTRE_A_JOUR_STATUT_RDV_ACTION_KEY } from '@/features/rdvsp/abilities/mettre-a-jour-statut-rdv/action/mettre-a-jour-statut-rdv.key'
 import { RenseignerLeStatut } from '@/features/rdvsp/abilities/mettre-a-jour-statut-rdv/ui/slots/RenseignerLeStatut.slot'
 import SaisieDuStatutDuRdv from '@/features/rdvsp/abilities/mettre-a-jour-statut-rdv/ui/slots/SaisieDuStatutDuRdv.slot'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 type Parametres = Record<string, string | string[] | undefined>
 
@@ -71,15 +71,15 @@ const BeneficiaireAccompagnementsPage = async (props: {
   })
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
       to={supprimerUneActiviteDeMediationAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={CREER_ACTIVITE_DEPUIS_RDV_ACTION_KEY}
         to={creerActiviteDepuisRdvAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={METTRE_A_JOUR_STATUT_RDV_ACTION_KEY}
           to={mettreAJourStatutRdvAction}
         >
@@ -105,9 +105,9 @@ const BeneficiaireAccompagnementsPage = async (props: {
               />
             }
           />
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

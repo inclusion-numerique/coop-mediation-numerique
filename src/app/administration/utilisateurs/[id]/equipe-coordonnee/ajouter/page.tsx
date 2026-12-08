@@ -7,7 +7,7 @@ import { AJOUTER_UN_MEMBRE_ACTION_KEY } from '@/features/equipe/abilities/ajoute
 import { RECHERCHER_DES_MEDIATEURS_A_AJOUTER_ACTION_KEY } from '@/features/equipe/abilities/ajouter-un-membre/action/rechercher-des-mediateurs-a-ajouter.key'
 import { equipeAComplementer } from '@/features/equipe/abilities/ajouter-un-membre/implementations/prisma/mediateurs-a-ajouter.query'
 import { AjouterUnMembrePage } from '@/features/equipe/abilities/ajouter-un-membre/ui/pages/AjouterUnMembrePage'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -23,17 +23,17 @@ const Page = async (props: { params: Promise<{ id: string }> }) => {
   if (equipe === null) notFound()
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={AJOUTER_UN_MEMBRE_ACTION_KEY}
       to={ajouterUnMembreAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_DES_MEDIATEURS_A_AJOUTER_ACTION_KEY}
         to={rechercherDesMediateursAAjouterAction}
       >
         <AjouterUnMembrePage equipe={equipe} />
-      </ClientBinder>
-    </ClientBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

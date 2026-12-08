@@ -81,7 +81,7 @@ import {
   sectionBeneficiaires,
   sectionGenerale,
 } from '@/features/statistiques/ui/slots/SectionsDesStatistiques.slot'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const statistiquesDesActivites = statistiquesAvec({
   totalCounts: source(
@@ -167,15 +167,15 @@ const Page = async ({ params, searchParams }: PageProps) => {
   })({ chemin: `/statistiques/${shareId}`, parametres }, lues)
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
       to={rechercherLesEmployeusesDuPartageAction.bind(null, shareId)}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
         to={rechercherLesLieuxDuPartageAction.bind(null, shareId)}
       >
-        <ClientBinder
+        <ActionBinder
           bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
           to={rechercherLesTagsDuPartageAction.bind(null, shareId)}
         >
@@ -324,9 +324,9 @@ const Page = async ({ params, searchParams }: PageProps) => {
               },
             )}
           />
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

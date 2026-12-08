@@ -18,7 +18,7 @@ import {
   identiteDuProfil,
   sectionsDuProfil,
 } from '@/features/utilisateurs/ui/presenters/mon-profil.presenter'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Mon profil'),
@@ -42,11 +42,11 @@ const MonProfil = async () => {
   const contrat = consultation?.success ? consultation.data : null
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={ACTIVER_LA_MEDIATION_NUMERIQUE_ACTION_KEY}
       to={activerLaMediationNumeriqueAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={SUPPRIMER_MON_COMPTE_ACTION_KEY}
         to={supprimerMonCompteAction}
       >
@@ -70,8 +70,8 @@ const MonProfil = async () => {
             }}
           />
         </LierLaDeconnexion>
-      </ClientBinder>
-    </ClientBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

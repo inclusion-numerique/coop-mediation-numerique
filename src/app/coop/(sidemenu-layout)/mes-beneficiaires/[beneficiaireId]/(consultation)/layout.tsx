@@ -17,7 +17,7 @@ import { PRENDRE_RENDEZ_VOUS_ACTION_KEY } from '@/features/rdvsp/abilities/prend
 import PrendreRendezVousAvecBeneficiaireButton from '@/features/rdvsp/abilities/prendre-rendez-vous/ui/slots/PrendreRendezVousAvecBeneficiaireButton.slot'
 import { RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY } from '@/features/rdvsp/action/rattraper-rdvs-sans-webhook.key'
 import RefreshRdvDataOnLoad from '@/features/rdvsp/ui/slots/RefreshRdvDataOnLoad.slot'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const BeneficiaireLayout = async (
   props: PropsWithChildren<{
@@ -73,7 +73,7 @@ const BeneficiaireLayout = async (
             size="small"
             label="Enregistrer un accompagnement individuel"
           />
-          <ClientBinder
+          <ActionBinder
             bind={PRENDRE_RENDEZ_VOUS_ACTION_KEY}
             to={prendreRendezVousAction}
           >
@@ -81,11 +81,11 @@ const BeneficiaireLayout = async (
               beneficiaire={beneficiaireCraData}
               user={user}
             />
-          </ClientBinder>
+          </ActionBinder>
         </>
       }
       deleteModal={
-        <ClientBinder
+        <ActionBinder
           bind={SUPPRIMER_BENEFICIAIRES_ACTION_KEY}
           to={supprimerBeneficiairesAction}
         >
@@ -93,18 +93,18 @@ const BeneficiaireLayout = async (
             beneficiaireId={beneficiaire.id}
             displayName={displayName}
           />
-        </ClientBinder>
+        </ActionBinder>
       }
       refreshRdvs={
         hasRdvIntegration &&
         user.rdvAccount &&
         user.rdvAccount.invalidWebhookOrganisationIds.length > 0 ? (
-          <ClientBinder
+          <ActionBinder
             bind={RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY}
             to={rattraperRdvsSansWebhookAction}
           >
             <RefreshRdvDataOnLoad synchroniserAuChargement />
-          </ClientBinder>
+          </ActionBinder>
         ) : undefined
       }
     >

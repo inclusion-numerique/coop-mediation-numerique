@@ -8,7 +8,7 @@ import { FusionnerUnLieuPage } from '@/features/lieux-activite/abilities/recherc
 import { nomDuLieuAFusionner } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/ui/presenters/lieu-a-fusionner.presenter'
 import { ChoisirLeLieuAFusionner } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/ui/slots/ChoisirLeLieuAFusionner.slot'
 import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata = {
   title: metadataTitle('Structures - Fusion'),
@@ -24,7 +24,7 @@ const Page = async (props: { params: Promise<{ structureId: string }> }) => {
   if (lieu === null) return notFound()
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_UN_LIEU_A_FUSIONNER_ACTION_KEY}
       to={rechercherUnLieuAFusionnerAction}
     >
@@ -33,7 +33,7 @@ const Page = async (props: { params: Promise<{ structureId: string }> }) => {
         nom={nomDuLieuAFusionner(lieu.nom)}
         choixDuLieu={<ChoisirLeLieuAFusionner structureId={structureId} />}
       />
-    </ClientBinder>
+    </ActionBinder>
   )
 }
 

@@ -9,7 +9,7 @@ import {
   useAppForm,
   useHydrated,
 } from '@/libraries/formulaire/hooks'
-import type { ServerActionResult } from '@/libraries/nextjs'
+import type { MessagesDEchec, ServerActionResult } from '@/libraries/nextjs'
 import { RedAsterisk } from '@/libraries/ui/form'
 import { createToast } from '@/libraries/ui/toast'
 import {
@@ -24,16 +24,18 @@ const optionsDesPortees = porteesApi.map((portee) => ({
   value: portee,
 }))
 
-export const ClientApiForm = ({
+export const ClientApiForm = <TCode extends string>({
   valeursInitiales,
   enregistrer,
+  echecs,
   libelleDuBouton,
   messageDeSucces,
 }: {
   valeursInitiales: ValeursDuClientApi
   enregistrer: (
     valeurs: ValeursDuClientApi,
-  ) => Promise<ServerActionResult<unknown, string>>
+  ) => Promise<ServerActionResult<unknown, TCode>>
+  echecs: MessagesDEchec<TCode>
   libelleDuBouton: string
   messageDeSucces: (nom: string) => string
 }) => {
@@ -46,7 +48,7 @@ export const ClientApiForm = ({
       const resultat = await enregistrer(value)
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({ priority: 'error', message: echecs[resultat.error.code] })
         return
       }
 

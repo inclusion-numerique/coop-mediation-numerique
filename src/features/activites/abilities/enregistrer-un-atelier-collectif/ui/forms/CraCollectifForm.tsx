@@ -33,6 +33,7 @@ import { adresseAvec } from '@/libraries/nextjs'
 import { inject } from '@/libraries/nextjs/injection'
 import type { SelectOption } from '@/libraries/ui'
 import { createToast } from '@/libraries/ui/toast'
+import { ENREGISTRER_UN_ATELIER_COLLECTIF_ECHECS } from '../labels/enregistrer-un-atelier-collectif-echecs.labels'
 
 const CraCollectifForm = ({
   defaultValues,
@@ -68,7 +69,10 @@ const CraCollectifForm = ({
         ENREGISTRER_UN_ATELIER_COLLECTIF_ACTION_KEY,
       )(saisieDeLAtelierCollectif(CraCollectifValidation.parse(value)))
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: ENREGISTRER_UN_ATELIER_COLLECTIF_ECHECS[resultat.error.code],
+        })
         return
       }
       createToast({

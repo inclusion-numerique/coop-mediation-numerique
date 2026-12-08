@@ -30,7 +30,7 @@ import { visibilitesProposees } from '@/features/tags/abilities/creer-un-tag/ui/
 import { tagsInitiauxAvec } from '@/features/tags/abilities/rechercher-des-tags/implementations/prisma/tags-initiaux-par.query'
 import { acteurDe } from '@/features/tags/implementations/session/acteur.transfer'
 import { tagAffiche } from '@/features/tags/ui/presenters/tag-affiche.presenter'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const UpdateCraCollectifPage = async ({
   params,
@@ -89,29 +89,29 @@ const UpdateCraCollectifPage = async ({
   if (saisie === null) return notFound()
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={ENREGISTRER_UN_ATELIER_COLLECTIF_ACTION_KEY}
       to={enregistrerUnAtelierCollectifAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
         to={rechercherDesTagsDuCraAction}
       >
-        <ClientBinder bind={CREER_UN_TAG_DU_CRA_KEY} to={creerUnTagAction}>
-          <ClientBinder
+        <ActionBinder bind={CREER_UN_TAG_DU_CRA_KEY} to={creerUnTagAction}>
+          <ActionBinder
             bind={RECHERCHER_DES_LIEUX_DU_CRA_KEY}
             to={rechercherUnLieuActiviteAction}
           >
-            <ClientBinder
+            <ActionBinder
               bind={RECHERCHER_DES_BENEFICIAIRES_DU_CRA_KEY}
               to={rechercherBeneficiairesAction}
             >
               <CraCollectifPage {...saisie} retour={retour} />
-            </ClientBinder>
-          </ClientBinder>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+            </ActionBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

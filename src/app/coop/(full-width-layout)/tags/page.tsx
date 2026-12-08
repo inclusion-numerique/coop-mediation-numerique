@@ -25,7 +25,7 @@ import { BoutonSupprimer } from '@/features/tags/abilities/supprimer-un-tag/ui/s
 import { ModaleDeSuppression } from '@/features/tags/abilities/supprimer-un-tag/ui/slots/ModaleDeSuppression.slot'
 import { acteurDe } from '@/features/tags/implementations/session/acteur.transfer'
 import { MenuDActionsDuTag } from '@/features/tags/ui/slots/MenuDActionsDuTag.slot'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const CHEMIN_DES_TAGS = '/coop/tags'
 
@@ -39,17 +39,17 @@ const Page = async (props: {
   const liste = await listerLesTags({ acteur, tri, ...pagination })
 
   return (
-    <ClientBinder bind={CREER_UN_TAG_ACTION_KEY} to={creerUnTagAction}>
-      <ClientBinder bind={MODIFIER_UN_TAG_ACTION_KEY} to={modifierUnTagAction}>
-        <ClientBinder
+    <ActionBinder bind={CREER_UN_TAG_ACTION_KEY} to={creerUnTagAction}>
+      <ActionBinder bind={MODIFIER_UN_TAG_ACTION_KEY} to={modifierUnTagAction}>
+        <ActionBinder
           bind={FUSIONNER_UN_TAG_ACTION_KEY}
           to={fusionnerUnTagAction}
         >
-          <ClientBinder
+          <ActionBinder
             bind={RECHERCHER_DES_DESTINATIONS_ACTION_KEY}
             to={rechercherDesDestinationsAction}
           >
-            <ClientBinder
+            <ActionBinder
               bind={SUPPRIMER_UN_TAG_ACTION_KEY}
               to={supprimerUnTagAction}
             >
@@ -83,11 +83,11 @@ const Page = async (props: {
                   </MenuDActionsDuTag>
                 )}
               />
-            </ClientBinder>
-          </ClientBinder>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+            </ActionBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

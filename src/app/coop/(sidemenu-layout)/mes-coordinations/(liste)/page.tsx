@@ -18,7 +18,7 @@ import {
 } from '@/features/activites/ui/filtres/coordinations.filtre'
 import { estMediateur } from '@/features/authentification/domain/profils-d-utilisateur'
 import { authenticateCoordinateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Mes activités de coordination'),
@@ -67,11 +67,11 @@ const MesCoordinationsRoute = async ({
   })
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={SUPPRIMER_LA_COORDINATION_KEY}
       to={supprimerUneActiviteDeCoordinationAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
         to={rechercherDesTagsAction}
       >
@@ -86,8 +86,8 @@ const MesCoordinationsRoute = async ({
             />
           }
         />
-      </ClientBinder>
-    </ClientBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

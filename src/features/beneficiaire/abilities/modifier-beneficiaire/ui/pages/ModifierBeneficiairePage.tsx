@@ -11,6 +11,8 @@ import {
   CoopBreadcrumbs,
   IconInSquare,
 } from '@/libraries/ui/components'
+import type { EchecDeModifierBeneficiaire } from '../../domain/errors'
+import { MODIFIER_BENEFICIAIRE_ECHECS } from '../labels/modifier-beneficiaire-echecs.labels'
 
 export const ModifierBeneficiairePage = ({
   view: { beneficiaireId, displayName, defaultValues },
@@ -18,7 +20,7 @@ export const ModifierBeneficiairePage = ({
   retour,
 }: {
   view: VueDeModificationDuBeneficiaire
-  save: EnregistrerBeneficiaire
+  save: EnregistrerBeneficiaire<EchecDeModifierBeneficiaire['_tag']>
   retour?: string | undefined
 }) => (
   <div className="fr-container fr-container--medium">
@@ -58,6 +60,7 @@ export const ModifierBeneficiairePage = ({
       <BeneficiaireForm
         defaultValues={defaultValues}
         save={save}
+        echecs={MODIFIER_BENEFICIAIRE_ECHECS}
         retour={retour}
         edit
       />

@@ -1,7 +1,14 @@
-export type { PipeMiddleware, ServerActionResult } from './action'
+export type {
+  MessagesDEchec,
+  PipeMiddleware,
+  ServerActionResult,
+} from './action'
 export {
   actionBuilder,
+  avecRepliReseau,
+  ECHECS_TRANSVERSES,
   fromResult,
+  messagesDEchec,
   ServerActionError,
   ServerActionSuccess,
   withInput,

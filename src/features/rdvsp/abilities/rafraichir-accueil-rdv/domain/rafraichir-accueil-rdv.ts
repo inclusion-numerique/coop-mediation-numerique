@@ -1,22 +1,28 @@
-import { type Result, success } from '@/libraries/result'
+import {
+  type Failure,
+  failure,
+  type Success,
+  success,
+} from '@/libraries/result'
 import type { AccueilRafraichi } from './accueil-rafraichi'
-import type { EchecDeRafraichirAccueilRdv } from './errors'
+import type { EchecDuRattrapage } from './errors'
 import type {
   DemandeurDuRafraichissement,
   RafraichirAccueilRdvPorts,
 } from './ports'
 
 export const rafraichirAccueilRdv =
-  <Widget>({ declencher, consulter }: RafraichirAccueilRdvPorts<Widget>) =>
+  <Widget, Echec extends EchecDuRattrapage>({
+    declencher,
+    consulter,
+  }: RafraichirAccueilRdvPorts<Widget, Echec>) =>
   async ({
     demandeur,
     maintenant,
   }: {
     readonly demandeur: DemandeurDuRafraichissement
     readonly maintenant: Date
-  }): Promise<
-    Result<AccueilRafraichi<Widget>, EchecDeRafraichirAccueilRdv>
-  > => {
+  }): Promise<Success<AccueilRafraichi<Widget>> | Failure<Echec>> => {
     const rattrapage = await declencher({
       demandeur,
       utilisateurId: demandeur.id,
@@ -24,7 +30,7 @@ export const rafraichirAccueilRdv =
       maintenant,
     })
 
-    if (!rattrapage.success) return rattrapage
+    if (!rattrapage.success) return failure(rattrapage.error)
 
     const { changements } = rattrapage.data
 

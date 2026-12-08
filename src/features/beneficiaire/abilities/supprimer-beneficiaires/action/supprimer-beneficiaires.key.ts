@@ -6,5 +6,7 @@ import type { SupprimerBeneficiairesValidation } from './supprimer-beneficiaires
 export const SUPPRIMER_BENEFICIAIRES_ACTION_KEY = keyFor<
   (
     input: z.input<typeof SupprimerBeneficiairesValidation>,
-  ) => Promise<ServerActionResult<{ readonly deleted: number }, string>>
+  ) => Promise<
+    ServerActionResult<{ readonly deleted: number }, 'AucunBeneficiaireValide'>
+  >
 >('supprimer-beneficiaires.action')

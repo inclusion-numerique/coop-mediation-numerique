@@ -7,6 +7,6 @@ export const withAuth =
   (): PipeMiddleware<object, { user: UtilisateurDeLaSession }, unknown> =>
   async (_ctx, _rawInput, next): Promise<ServerActionResult<unknown>> => {
     const user = await getSessionUser()
-    if (!user) return ServerActionError('auth.unauthenticated')
+    if (!user) return ServerActionError('NonConnecte')
     return next({ user })
   }

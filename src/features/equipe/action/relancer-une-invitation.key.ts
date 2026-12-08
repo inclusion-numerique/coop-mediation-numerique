@@ -5,5 +5,15 @@ export const RELANCER_UNE_INVITATION_ACTION_KEY = keyFor<
   (input: {
     email: string
     coordinateurId: string
-  }) => Promise<ServerActionResult<void, string>>
+  }) => Promise<
+    ServerActionResult<
+      void,
+      | 'ActionNonAutorisee'
+      | 'CoordinateurIntrouvable'
+      | 'EnvoiEchoue'
+      | 'InvitationDejaTraitee'
+      | 'InvitationIntrouvable'
+      | 'RelanceTropRecente'
+    >
+  >
 >('relancer-une-invitation.action')

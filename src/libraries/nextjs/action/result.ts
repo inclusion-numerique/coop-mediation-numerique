@@ -1,20 +1,21 @@
+import type { CodeDEchec, EchecDAction } from './echecs'
+
 export type ServerActionSuccess<T> = { success: true; data: T }
 
-export type ServerActionError<TError extends string = string> = {
+export type ServerActionError<TCode extends string = never> = {
   success: false
-  error: TError
+  error: EchecDAction<TCode>
 }
 
-export type ServerActionResult<
-  TSuccess = void,
-  TError extends string = string,
-> = ServerActionSuccess<TSuccess> | ServerActionError<TError>
+export type ServerActionResult<TSuccess = void, TCode extends string = never> =
+  | ServerActionSuccess<TSuccess>
+  | ServerActionError<TCode>
 
-export const ServerActionError = <T extends string>(
-  error: T,
-): ServerActionError<T> => ({
+export const ServerActionError = <TCode extends string = never>(
+  code: CodeDEchec<NoInfer<TCode>>,
+): ServerActionError<TCode> => ({
   success: false,
-  error,
+  error: { code },
 })
 
 export const ServerActionSuccess = <T = void>(

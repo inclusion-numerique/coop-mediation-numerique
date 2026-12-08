@@ -1,7 +1,6 @@
 'use server'
 
 import { actionBuilder } from '@/configuration/nextjs'
-import { ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ERRORS } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/action/enregistrer-une-activite-de-coordination.errors'
 import { activiteEnregistree } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/action/enregistrer-une-activite-de-coordination.transfer'
 import { EnregistrerUneActiviteDeCoordinationValidation } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/action/enregistrer-une-activite-de-coordination.validation'
 import { enregistrerUneActiviteDeCoordination } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/domain/enregistrer-une-activite-de-coordination'
@@ -26,28 +25,25 @@ export const enregistrerUneActiviteDeCoordinationAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(EnregistrerUneActiviteDeCoordinationValidation))
   .execute(
-    fromResult(
-      async ({ user, input }) => {
-        const enregistree = await enregistrerUneActiviteDeCoordination({
-          activiteDuCoordinateur: activiteDeCoordinationDuCoordinateur,
-          nouvelIdentifiant: nouvelIdentifiantDeCoordination,
-          tagsUtilisables: tagsUtilisablesDepuis(
-            tagsVisiblesPar(acteurDe(profilDeLaSession(user))),
-          ),
-          creer: creerLActiviteDeCoordination(UtilisateurId(user.id)),
-          modifier: modifierLActiviteDeCoordination(UtilisateurId(user.id)),
-        })({
-          saisie: input,
-          coordinateurId:
-            user.coordinateur == null
-              ? null
-              : CoordinateurId(user.coordinateur.id),
-          maintenant: new Date(),
-        })
-        return enregistree.success
-          ? success(activiteEnregistree(enregistree.data))
-          : enregistree
-      },
-      { onError: ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ERRORS },
-    ),
+    fromResult(async ({ user, input }) => {
+      const enregistree = await enregistrerUneActiviteDeCoordination({
+        activiteDuCoordinateur: activiteDeCoordinationDuCoordinateur,
+        nouvelIdentifiant: nouvelIdentifiantDeCoordination,
+        tagsUtilisables: tagsUtilisablesDepuis(
+          tagsVisiblesPar(acteurDe(profilDeLaSession(user))),
+        ),
+        creer: creerLActiviteDeCoordination(UtilisateurId(user.id)),
+        modifier: modifierLActiviteDeCoordination(UtilisateurId(user.id)),
+      })({
+        saisie: input,
+        coordinateurId:
+          user.coordinateur == null
+            ? null
+            : CoordinateurId(user.coordinateur.id),
+        maintenant: new Date(),
+      })
+      return enregistree.success
+        ? success(activiteEnregistree(enregistree.data))
+        : enregistree
+    }),
   )

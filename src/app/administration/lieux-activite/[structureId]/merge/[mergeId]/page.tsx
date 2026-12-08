@@ -10,7 +10,7 @@ import { FUSIONNER_DES_LIEUX_ACTION_KEY } from '@/features/lieux-activite/abilit
 import ValiderLaFusion from '@/features/lieux-activite/abilities/fusionner-des-lieux/ui/slots/ValiderLaFusion.slot'
 import { ChoisirLeLieuAFusionner } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/ui/slots/ChoisirLeLieuAFusionner.slot'
 import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata = {
   title: metadataTitle('Structures - Fusion'),
@@ -28,7 +28,7 @@ const Page = async (props: {
   if (!apercu.success) return notFound()
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={FUSIONNER_DES_LIEUX_ACTION_KEY}
       to={fusionnerDesLieuxAction}
     >
@@ -48,7 +48,7 @@ const Page = async (props: {
           />
         }
       />
-    </ClientBinder>
+    </ActionBinder>
   )
 }
 

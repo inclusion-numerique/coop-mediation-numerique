@@ -11,7 +11,7 @@ import { ModifierUnClientApi } from '@/features/clients-api/abilities/modifier-u
 import { RENOUVELER_LE_SECRET_ACTION_KEY } from '@/features/clients-api/abilities/renouveler-le-secret/action/renouveler-le-secret.key'
 import { RenouvelerLeSecret } from '@/features/clients-api/abilities/renouveler-le-secret/ui/slots/RenouvelerLeSecret.slot'
 import { ClientApiId } from '@/features/clients-api/domain'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata = {
   title: metadataTitle('Client API - Détails'),
@@ -30,11 +30,11 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const client = consultation.data
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RENOUVELER_LE_SECRET_ACTION_KEY}
       to={renouvelerLeSecretAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={MODIFIER_UN_CLIENT_API_ACTION_KEY}
         to={modifierUnClientApiAction}
       >
@@ -43,8 +43,8 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
           secret={<RenouvelerLeSecret clientApiId={client.id} />}
           modification={<ModifierUnClientApi client={client} />}
         />
-      </ClientBinder>
-    </ClientBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

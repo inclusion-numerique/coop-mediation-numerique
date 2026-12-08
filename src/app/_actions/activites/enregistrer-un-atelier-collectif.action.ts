@@ -2,7 +2,6 @@
 
 import { actionBuilder } from '@/configuration/nextjs'
 import { signaler } from '@/configuration/telemetry/serveur'
-import { ENREGISTRER_UN_ATELIER_COLLECTIF_ERRORS } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/action/enregistrer-un-atelier-collectif.errors'
 import { atelierEnregistre } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/action/enregistrer-un-atelier-collectif.transfer'
 import { EnregistrerUnAtelierCollectifValidation } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/action/enregistrer-un-atelier-collectif.validation'
 import { enregistrerUnAtelierCollectif } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/domain/enregistrer-un-atelier-collectif'
@@ -82,42 +81,38 @@ export const enregistrerUnAtelierCollectifAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(EnregistrerUnAtelierCollectifValidation))
   .execute(
-    fromResult(
-      async ({ user, input }) => {
-        const maintenant = new Date()
-        const enregistre = await enregistrerUnAtelierCollectif({
-          activiteDuMediateur: activiteDeMediationDuMediateur,
-          nouvelIdentifiant: nouvelIdentifiantDActivite,
-          nombreDeSuivisDuMediateur,
-          situationDeLaDate: situationDeLaDateDepuis((date) =>
-            consulterLaSituationAUneDate({ lireLEmploiActuel })({
-              utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
-              date,
-            }).then(({ data }) => data),
-          ),
-          communeDeLEmployeuse:
-            communeDeLEmployeuseDepuis(adresseDeLEmployeuse),
-          lieuUtilisable: lieuUtilisablePar(user.mediateur?.id ?? null),
-          tagsUtilisables: tagsUtilisablesDepuis(
-            tagsVisiblesPar(acteurDe(profilDeLaSession(user))),
-          ),
-          rendezVousDUnAutreMediateur,
-          rendezVousDejaSaisi,
-          creer: creerLActiviteDeMediation(UtilisateurId(user.id)),
-          modifier: modifierLActiviteDeMediation(UtilisateurId(user.id)),
-          marquerLeRendezVousHonore: marquerLeRendezVousHonore(
-            UtilisateurCoopId(user.id),
-          ),
-        })({
-          saisie: input,
-          mediateurId:
-            user.mediateur == null ? null : MediateurId(user.mediateur.id),
-          maintenant,
-        })
-        return enregistre.success
-          ? success(atelierEnregistre(enregistre.data))
-          : enregistre
-      },
-      { onError: ENREGISTRER_UN_ATELIER_COLLECTIF_ERRORS },
-    ),
+    fromResult(async ({ user, input }) => {
+      const maintenant = new Date()
+      const enregistre = await enregistrerUnAtelierCollectif({
+        activiteDuMediateur: activiteDeMediationDuMediateur,
+        nouvelIdentifiant: nouvelIdentifiantDActivite,
+        nombreDeSuivisDuMediateur,
+        situationDeLaDate: situationDeLaDateDepuis((date) =>
+          consulterLaSituationAUneDate({ lireLEmploiActuel })({
+            utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
+            date,
+          }).then(({ data }) => data),
+        ),
+        communeDeLEmployeuse: communeDeLEmployeuseDepuis(adresseDeLEmployeuse),
+        lieuUtilisable: lieuUtilisablePar(user.mediateur?.id ?? null),
+        tagsUtilisables: tagsUtilisablesDepuis(
+          tagsVisiblesPar(acteurDe(profilDeLaSession(user))),
+        ),
+        rendezVousDUnAutreMediateur,
+        rendezVousDejaSaisi,
+        creer: creerLActiviteDeMediation(UtilisateurId(user.id)),
+        modifier: modifierLActiviteDeMediation(UtilisateurId(user.id)),
+        marquerLeRendezVousHonore: marquerLeRendezVousHonore(
+          UtilisateurCoopId(user.id),
+        ),
+      })({
+        saisie: input,
+        mediateurId:
+          user.mediateur == null ? null : MediateurId(user.mediateur.id),
+        maintenant,
+      })
+      return enregistre.success
+        ? success(atelierEnregistre(enregistre.data))
+        : enregistre
+    }),
   )

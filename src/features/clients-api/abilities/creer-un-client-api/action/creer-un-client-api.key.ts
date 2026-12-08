@@ -5,5 +5,7 @@ import { keyFor } from '@/libraries/nextjs/injection'
 export const CREER_UN_CLIENT_API_ACTION_KEY = keyFor<
   (
     input: ValeursDuClientApi,
-  ) => Promise<ServerActionResult<{ readonly clientApiId: string }, string>>
+  ) => Promise<
+    ServerActionResult<{ readonly clientApiId: string }, 'NomDejaPris'>
+  >
 >('creer-un-client-api.action')

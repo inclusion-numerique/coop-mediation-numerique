@@ -3,8 +3,10 @@
 import ToggleSwitch from '@codegouvfr/react-dsfr/ToggleSwitch'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useState } from 'react'
+import { avecRepliReseau } from '@/libraries/nextjs'
 import { createToast } from '@/libraries/ui/toast'
 import type { EnregistrerUneSection } from '../hooks/use-enregistrement-de-section'
+import { MODIFIER_LA_FICHE_DU_LIEU_ECHECS } from '../labels/modifier-la-fiche-du-lieu-echecs.labels'
 
 export const BasculeVisibiliteCartographie = ({
   id,
@@ -25,7 +27,7 @@ export const BasculeVisibiliteCartographie = ({
     setVisible(nouvelEtat)
     setEnCours(true)
 
-    const resultat = await enregistrer({
+    const resultat = await avecRepliReseau(enregistrer)({
       id,
       modification: {
         section: 'VisibiliteCartographie',
@@ -37,7 +39,10 @@ export const BasculeVisibiliteCartographie = ({
 
     if (!resultat.success) {
       setVisible(!nouvelEtat)
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message: MODIFIER_LA_FICHE_DU_LIEU_ECHECS[resultat.error.code],
+      })
       return
     }
 

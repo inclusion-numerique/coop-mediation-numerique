@@ -18,7 +18,7 @@ import { hrefDuLieuEnListe } from '@/features/lieux-activite/ui/presenters/href-
 import { default as LieuActiviteCard } from '@/features/lieux-activite/ui/slots/LieuActiviteCard.slot'
 import { REGLER_MA_VISIBILITE_CARTO_ACTION_KEY } from '@/features/mediateurs/abilities/regler-la-visibilite-carto/action/regler-la-visibilite-carto.key'
 import { MaVisibiliteCarto } from '@/features/mediateurs/abilities/regler-la-visibilite-carto/ui/slots/MaVisibiliteCarto.slot'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Mes lieux d’activités'),
@@ -42,15 +42,15 @@ const LieuActiviteListPage = async ({
   })
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY}
       to={retirerUnMediateurDuLieuAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY}
         to={rechercherUnLieuActiviteAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={REGLER_MA_VISIBILITE_CARTO_ACTION_KEY}
           to={reglerMaVisibiliteCartoAction}
         >
@@ -77,9 +77,9 @@ const LieuActiviteListPage = async ({
             visibilite={<MaVisibiliteCarto visible={mediateur.isVisible} />}
             modaleDeRetrait={<ModaleDeRetrait />}
           />
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

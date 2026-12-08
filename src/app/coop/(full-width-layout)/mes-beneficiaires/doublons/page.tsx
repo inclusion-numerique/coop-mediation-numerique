@@ -7,7 +7,7 @@ import { FUSIONNER_DES_BENEFICIAIRES_KEY } from '@/features/beneficiaire/abiliti
 import { detecterDoublons } from '@/features/beneficiaire/abilities/detecter-doublons/implementations/prisma/index'
 import BeneficiairesDoublonsPage from '@/features/beneficiaire/abilities/detecter-doublons/ui/pages/BeneficiairesDoublonsPage'
 import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Mes bénéficiaires - Doublons'),
@@ -24,12 +24,12 @@ const Page = async () => {
     : { count: 0, duplicates: [] }
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={FUSIONNER_DES_BENEFICIAIRES_KEY}
       to={fusionnerBeneficiairesAction}
     >
       <BeneficiairesDoublonsPage data={data} />
-    </ClientBinder>
+    </ActionBinder>
   )
 }
 

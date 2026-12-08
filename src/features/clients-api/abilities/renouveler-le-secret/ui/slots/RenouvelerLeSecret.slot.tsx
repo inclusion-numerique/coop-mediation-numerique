@@ -7,6 +7,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { RENOUVELER_LE_SECRET_ACTION_KEY } from '../../action/renouveler-le-secret.key'
+import { RENOUVELER_LE_SECRET_ECHECS } from '../labels/renouveler-le-secret-echecs.labels'
 
 export const RenouvelerLeSecret = ({
   clientApiId,
@@ -24,7 +25,10 @@ export const RenouvelerLeSecret = ({
       })
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: RENOUVELER_LE_SECRET_ECHECS[resultat.error.code],
+        })
         return
       }
 

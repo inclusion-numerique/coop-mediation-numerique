@@ -21,6 +21,7 @@ import {
   ModifierUnTagValidation,
   type ValeursDeModificationDeTag,
 } from '../../action/modifier-un-tag.validation'
+import { MODIFIER_UN_TAG_ECHECS } from '../labels/modifier-un-tag-echecs.labels'
 
 export const ModificationDUnTag = createDynamicModal<TagAffiche | null>({
   id: 'edit-tag-modal',
@@ -68,7 +69,7 @@ const FormulaireDeModification = ({ tag }: { tag: TagAffiche }) => {
       if (!resultat.success) {
         createToast({
           priority: 'error',
-          message: 'Une erreur est survenue lors de la modification du tag.',
+          message: MODIFIER_UN_TAG_ECHECS[resultat.error.code],
         })
         return
       }

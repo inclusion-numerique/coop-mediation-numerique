@@ -16,6 +16,7 @@ import { RDVServicePublicLogo } from '@/libraries/pictograms/services'
 import { createDynamicModal, Stars } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY } from '../../action/supprimer-une-activite-de-mediation.key'
+import { SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ECHECS } from '../labels/supprimer-une-activite-de-mediation-echecs.labels'
 import type {
   DetailDActivite,
   Rubrique,
@@ -252,7 +253,11 @@ export const DetailDeLActiviteModale = () => {
     )({ activiteId: detail.id })
     setEnCours(false)
     if (!resultat.success) {
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message:
+          SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ECHECS[resultat.error.code],
+      })
       return
     }
     DetailDeLActiviteDynamicModal.close()

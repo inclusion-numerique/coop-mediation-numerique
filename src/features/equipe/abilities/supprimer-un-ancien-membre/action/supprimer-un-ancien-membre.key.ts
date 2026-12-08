@@ -6,5 +6,10 @@ import type { SupprimerUnAncienMembreValidation } from './supprimer-un-ancien-me
 export const SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY = keyFor<
   (
     input: z.input<typeof SupprimerUnAncienMembreValidation>,
-  ) => Promise<ServerActionResult<void, string>>
+  ) => Promise<
+    ServerActionResult<
+      void,
+      'ActionNonAutorisee' | 'PasAncienMembre' | 'ToujoursMembre'
+    >
+  >
 >('supprimer-un-ancien-membre.action')

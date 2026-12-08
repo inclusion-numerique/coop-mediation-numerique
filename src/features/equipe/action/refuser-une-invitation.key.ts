@@ -5,5 +5,7 @@ export const REFUSER_UNE_INVITATION_ACTION_KEY = keyFor<
   (input: {
     email: string
     coordinateurId: string
-  }) => Promise<ServerActionResult<void, string>>
+  }) => Promise<
+    ServerActionResult<void, 'InvitationDejaTraitee' | 'InvitationIntrouvable'>
+  >
 >('refuser-une-invitation.action')

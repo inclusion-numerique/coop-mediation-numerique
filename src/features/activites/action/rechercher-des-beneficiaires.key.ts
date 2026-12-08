@@ -8,7 +8,7 @@ export const RECHERCHER_DES_BENEFICIAIRES_DU_CRA_KEY = keyFor<
   }) => Promise<
     ServerActionResult<
       { readonly beneficiaires: readonly BeneficiaireTrouveParLeCra[] },
-      string
+      never
     >
   >
 >('activites.rechercher-des-beneficiaires')

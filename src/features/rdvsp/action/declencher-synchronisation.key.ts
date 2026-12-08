@@ -7,7 +7,7 @@ export const DECLENCHER_SYNCHRONISATION_ACTION_KEY = keyFor<
   }) => Promise<
     ServerActionResult<
       { readonly changements: number; readonly synchroniseeLe: Date | null },
-      string
+      'CompteRdvIntrouvable' | 'NonAutorise' | 'SynchronisationEchouee'
     >
   >
 >('declencher-synchronisation.action')

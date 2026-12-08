@@ -16,7 +16,6 @@ import { demandeSignalee } from '@/features/beneficiaire/abilities/creer-ou-fusi
 import type { DemandeDUsagersExternes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/rdv-service-public/usager-externe.transfer'
 import { signalerLesUsagersEcartes } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/telemetrie/usagers-ecartes.adapter'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
-import { CREER_ACTIVITE_DEPUIS_RDV_ERRORS } from '@/features/rdvsp/abilities/creer-activite-depuis-rdv/action/creer-activite-depuis-rdv.errors'
 import { CreerActiviteDepuisRdvValidation } from '@/features/rdvsp/abilities/creer-activite-depuis-rdv/action/creer-activite-depuis-rdv.validation'
 import { creerActiviteDepuisRdv } from '@/features/rdvsp/abilities/creer-activite-depuis-rdv/domain/creer-activite-depuis-rdv'
 import { compteDuRedacteur } from '@/features/rdvsp/abilities/creer-activite-depuis-rdv/implementations/prisma/compte-du-redacteur.query'
@@ -54,19 +53,16 @@ export const creerActiviteDepuisRdvAction = actionBuilder()
   .use(withMediateur())
   .use(withInput(CreerActiviteDepuisRdvValidation))
   .execute(
-    fromResult(
-      async ({ user, mediateur, input }) => {
-        const preparation = await creerUneActiviteDepuisUnRdv({
-          utilisateurId: UtilisateurCoopId(user.id),
-          mediateurId: MediateurId(mediateur.id),
-          rdvId: input.rdvId,
-          maintenant: new Date(),
-        })
+    fromResult(async ({ user, mediateur, input }) => {
+      const preparation = await creerUneActiviteDepuisUnRdv({
+        utilisateurId: UtilisateurCoopId(user.id),
+        mediateurId: MediateurId(mediateur.id),
+        rdvId: input.rdvId,
+        maintenant: new Date(),
+      })
 
-        return preparation.success
-          ? success({ urlCreationCra: preparation.data.urlCreationCra })
-          : preparation
-      },
-      { onError: CREER_ACTIVITE_DEPUIS_RDV_ERRORS },
-    ),
+      return preparation.success
+        ? success({ urlCreationCra: preparation.data.urlCreationCra })
+        : preparation
+    }),
   )

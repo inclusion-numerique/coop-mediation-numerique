@@ -13,6 +13,6 @@ export const withMediateur =
     unknown
   > =>
   async (ctx, _rawInput, next): Promise<ServerActionResult<unknown>> => {
-    if (!ctx.user.mediateur?.id) return ServerActionError('auth.not-mediateur')
+    if (!ctx.user.mediateur?.id) return ServerActionError('ActionInterdite')
     return next({ mediateur: { id: ctx.user.mediateur.id } })
   }

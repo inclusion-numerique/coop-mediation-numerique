@@ -7,6 +7,7 @@ import { useTransition } from 'react'
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { REGLER_MA_VISIBILITE_CARTO_ACTION_KEY } from '../../action/regler-la-visibilite-carto.key'
+import { REGLER_LA_VISIBILITE_CARTO_ECHECS } from '../labels/regler-la-visibilite-carto-echecs.labels'
 
 export const MaVisibiliteCarto = ({ visible }: { visible: boolean }) => {
   const router = useRouter()
@@ -21,8 +22,7 @@ export const MaVisibiliteCarto = ({ visible }: { visible: boolean }) => {
       if (!resultat.success) {
         createToast({
           priority: 'error',
-          message:
-            'Une erreur est survenue lors de la configuration de la visibilité de vos informations sur la cartographie',
+          message: REGLER_LA_VISIBILITE_CARTO_ECHECS[resultat.error.code],
         })
         return
       }

@@ -7,7 +7,9 @@ import { routeConstruite } from '@/libraries/nextjs'
 import { inject } from '@/libraries/nextjs/injection'
 import { RDVServicePublicLogo } from '@/libraries/pictograms/services'
 import { Spinner } from '@/libraries/ui/components'
+import { createToast } from '@/libraries/ui/toast'
 import { AFFICHER_RDVS_DANS_ACTIVITES_ACTION_KEY } from '../../action/afficher-rdvs-dans-activites.key'
+import { AFFICHER_RDVS_DANS_ACTIVITES_ECHECS } from '../labels/afficher-rdvs-dans-activites-echecs.labels'
 
 const AfficherLesRdvs = ({
   affiches,
@@ -44,11 +46,21 @@ const AfficherLesRdvs = ({
   }, [syncDataOnLoad, router])
 
   const onChange = async (option: ChangeEvent<HTMLInputElement>) => {
-    setValue(option.target.checked)
+    const afficher = option.target.checked
+    setValue(afficher)
 
-    await inject(AFFICHER_RDVS_DANS_ACTIVITES_ACTION_KEY)({
-      afficher: option.target.checked,
+    const resultat = await inject(AFFICHER_RDVS_DANS_ACTIVITES_ACTION_KEY)({
+      afficher,
     })
+
+    if (!resultat.success) {
+      setValue(!afficher)
+      createToast({
+        priority: 'error',
+        message: AFFICHER_RDVS_DANS_ACTIVITES_ECHECS[resultat.error.code],
+      })
+      return
+    }
 
     router.replace(routeConstruite(sansLesFiltresDesRendezVous), {
       scroll: false,
@@ -79,7 +91,7 @@ const AfficherLesRdvs = ({
             type="checkbox"
             id={id}
             name={id}
-            defaultChecked={value}
+            checked={value}
             onChange={onChange}
           />
           <label className="fr-label fr-whitespace-nowrap" htmlFor={id}>

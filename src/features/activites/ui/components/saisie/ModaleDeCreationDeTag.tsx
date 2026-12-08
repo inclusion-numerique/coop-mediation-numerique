@@ -20,6 +20,7 @@ import { createDynamicModal } from '@/libraries/ui/components'
 import { RedAsterisk } from '@/libraries/ui/form'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
+import { CREER_UN_TAG_ECHECS } from '../../labels/creer-un-tag-echecs.labels'
 
 export const CreationDeTagDuCra = createDynamicModal<{
   nom: string
@@ -114,7 +115,7 @@ export const ModaleDeCreationDeTag = ({
       if (!resultat.success) {
         createToast({
           priority: 'error',
-          message: 'Une erreur est survenue lors de la création du tag.',
+          message: CREER_UN_TAG_ECHECS[resultat.error.code],
         })
         return
       }

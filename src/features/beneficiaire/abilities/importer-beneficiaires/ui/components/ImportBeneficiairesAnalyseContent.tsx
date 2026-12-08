@@ -13,7 +13,11 @@ import {
 } from 'react'
 import type { AnalyseResponse } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/analyse-de-l-import'
 import { useAnalyseDeLImport } from '@/features/beneficiaire/abilities/importer-beneficiaires/ui/hooks/use-analyse-de-l-import'
-import type { ServerActionResult } from '@/libraries/nextjs'
+import {
+  avecRepliReseau,
+  ECHECS_TRANSVERSES,
+  type ServerActionResult,
+} from '@/libraries/nextjs'
 import { pluriel } from '@/libraries/pluriel'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
@@ -107,14 +111,13 @@ const ImportBeneficiairesAnalyseContent = ({
 
   const onConfirm = async () => {
     setPending(true)
-    const result = await importer(analysisResponse.analysis)
+    const result = await avecRepliReseau(importer)(analysisResponse.analysis)
 
     if (!result.success) {
       setPending(false)
       createToast({
         priority: 'error',
-        message:
-          'Une erreur est survenue lors de l’import des bénéficiaires, veuillez réessayer ultérieurement.',
+        message: ECHECS_TRANSVERSES[result.error.code],
       })
       return
     }

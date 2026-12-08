@@ -18,9 +18,6 @@
     "features/beneficiaire/abilities/exporter-beneficiaires/action/filtres-de-l-export.validation.ts": [
       "app/coop/(sidemenu-layout)/mes-beneficiaires/(liste)/export/route.ts"
     ],
-    "features/rdvsp/abilities/connecter-compte-rdv/action/connecter-compte-rdv.errors.ts": [
-      "app/api/rdv-service-public/auth/callback/route.ts"
-    ],
     "libraries/chemin-interne": [
       "app/(public)/(authentication)/deconnexion/start/route.ts"
     ],

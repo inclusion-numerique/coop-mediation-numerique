@@ -6,5 +6,14 @@ import type { StructureEmployeuseLieuValidation } from './ajouter-structure-empl
 export const AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ACTION_KEY = keyFor<
   (
     input: z.input<typeof StructureEmployeuseLieuValidation>,
-  ) => Promise<ServerActionResult<unknown, string>>
+  ) => Promise<
+    ServerActionResult<
+      unknown,
+      | 'AdresseNonReconnue'
+      | 'EmployeuseIntrouvable'
+      | 'EmployeuseSansDenomination'
+      | 'LieuIntrouvable'
+      | 'ServiceAdresseIndisponible'
+    >
+  >
 >('ajouter-structure-employeuse-en-lieu.action')

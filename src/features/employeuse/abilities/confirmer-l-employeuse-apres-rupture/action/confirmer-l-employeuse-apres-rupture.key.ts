@@ -6,5 +6,13 @@ import type { ConfirmerLEmployeuseApresRuptureValidation } from './confirmer-l-e
 export const CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY = keyFor<
   (
     input: z.input<typeof ConfirmerLEmployeuseApresRuptureValidation>,
-  ) => Promise<ServerActionResult<void, string>>
+  ) => Promise<
+    ServerActionResult<
+      void,
+      | 'AucuneConfirmationAttendue'
+      | 'EmployeuseChangee'
+      | 'SansEmployeuseAConfirmer'
+      | 'UtilisateurIntrouvable'
+    >
+  >
 >('confirmer-l-employeuse-apres-rupture.action')

@@ -21,7 +21,7 @@ import {
   LieuDuReseauPage,
 } from '@/features/mon-reseau/ui/pages/LieuDuReseauPage'
 import { departementDuCode } from '@/libraries/departement'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const LieuActiviteDetailPage = async (props: {
   params: Promise<{ id: string; departement: string }>
@@ -50,15 +50,15 @@ const LieuActiviteDetailPage = async (props: {
   const peutRetirerUnMediateur = user.coordinateur !== null
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={APPLIQUER_LES_DIFFERENCES_ACTION_KEY}
       to={appliquerLesDifferencesAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY}
         to={retirerUnMediateurDuLieuAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={RECHERCHER_UN_ETABLISSEMENT_KEY}
           to={rechercherUneStructureEmployeuseAction}
         >
@@ -96,9 +96,9 @@ const LieuActiviteDetailPage = async (props: {
               }
             />
           </LieuDuReseauPage>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

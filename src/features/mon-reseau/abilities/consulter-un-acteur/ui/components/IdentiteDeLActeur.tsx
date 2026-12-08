@@ -17,6 +17,10 @@ import {
   INVITER_L_ACTEUR_DANS_L_EQUIPE_KEY,
   RETIRER_L_ACTEUR_DE_L_EQUIPE_KEY,
 } from '../../action/actions-sur-l-acteur.key'
+import {
+  INVITER_L_ACTEUR_ECHECS,
+  RETIRER_L_ACTEUR_ECHECS,
+} from '../labels/actions-sur-l-acteur-echecs.labels'
 import type {
   ActionsDEquipe,
   StatutAffiche,
@@ -67,7 +71,7 @@ export const IdentiteDeLActeur = ({
       demarrerLeRetrait(false)
       createToast({
         priority: 'error',
-        message: `Une erreur est survenue lors de la suppression de ${nomAffiche} de votre équipe : ${resultat.error}`,
+        message: `Une erreur est survenue lors de la suppression de ${nomAffiche} de votre équipe : ${RETIRER_L_ACTEUR_ECHECS[resultat.error.code]}`,
       })
       return
     }
@@ -88,7 +92,7 @@ export const IdentiteDeLActeur = ({
       demarrerLInvitation(false)
       createToast({
         priority: 'error',
-        message: `Une erreur est survenue lors de l'invitation de ${nomAffiche} à votre équipe : ${resultat.error}`,
+        message: `Une erreur est survenue lors de l'invitation de ${nomAffiche} à votre équipe : ${INVITER_L_ACTEUR_ECHECS[resultat.error.code]}`,
       })
       return
     }

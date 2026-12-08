@@ -9,6 +9,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { FUSIONNER_DES_COMPTES_ACTION_KEY } from '../../action/fusionner-des-comptes.key'
+import { FUSIONNER_DES_COMPTES_ECHECS } from '../labels/fusionner-des-comptes-echecs.labels'
 
 type CompteAValider = {
   readonly id: string
@@ -41,7 +42,10 @@ export const BoutonValiderLaFusion = ({
       FusionModal.close()
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: FUSIONNER_DES_COMPTES_ECHECS[resultat.error.code],
+        })
         return
       }
 

@@ -3,7 +3,6 @@
 import { actionBuilder } from '@/configuration/nextjs'
 import { withActeurDeLaCoop } from '@/features/authentification/middlewares/with-acteur-de-la-coop'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { APPLIQUER_LES_DIFFERENCES_ERRORS } from '@/features/lieux-activite/abilities/appliquer-les-differences/action/appliquer-les-differences.errors'
 import { AppliquerLesDifferencesValidation } from '@/features/lieux-activite/abilities/appliquer-les-differences/action/appliquer-les-differences.validation'
 import { appliquerLesDifferences } from '@/features/lieux-activite/abilities/appliquer-les-differences/domain/appliquer-les-differences'
 import { consulterLaFicheDuLieu } from '@/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/implementations/prisma/consulter-la-fiche-du-lieu.query'
@@ -19,17 +18,15 @@ export const appliquerLesDifferencesAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(AppliquerLesDifferencesValidation))
   .execute(
-    fromResult(
-      async ({ user, input }) =>
-        appliquerLesDifferences({
-          consulter: consulterLaFicheDuLieu,
-          enregistrer: enregistrerLesSections,
-        })({
-          id: LieuId(input.id),
-          choix: input.choix,
-          par: UtilisateurId(user.id),
-          maintenant: new Date(),
-        }),
-      { onError: APPLIQUER_LES_DIFFERENCES_ERRORS },
+    fromResult(async ({ user, input }) =>
+      appliquerLesDifferences({
+        consulter: consulterLaFicheDuLieu,
+        enregistrer: enregistrerLesSections,
+      })({
+        id: LieuId(input.id),
+        choix: input.choix,
+        par: UtilisateurId(user.id),
+        maintenant: new Date(),
+      }),
     ),
   )

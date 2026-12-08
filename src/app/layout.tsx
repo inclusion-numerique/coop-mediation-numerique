@@ -11,7 +11,7 @@ import { estMain, projectTitle } from '@/configuration/projet'
 import { Matomo } from '@/configuration/telemetry'
 import { EnvInformation } from '@/features/navigation/ui/slots/EnvInformation.slot'
 import { TERMINER_L_USURPATION_ACTION_KEY } from '@/features/utilisateurs/abilities/terminer-l-usurpation/action/terminer-l-usurpation.key'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 import { Toaster } from '@/libraries/ui/toast'
 
 export const metadata: Metadata = {
@@ -38,12 +38,12 @@ const RootLayout = ({ children }: PropsWithChildren) => (
       <DsfrProvider lang="fr">
         <Matomo />
         <EnvInformation />
-        <ClientBinder
+        <ActionBinder
           bind={TERMINER_L_USURPATION_ACTION_KEY}
           to={terminerLUsurpationAction}
         >
           <NuqsAdapter>{children}</NuqsAdapter>
-        </ClientBinder>
+        </ActionBinder>
         <Toaster />
         <Display />
       </DsfrProvider>

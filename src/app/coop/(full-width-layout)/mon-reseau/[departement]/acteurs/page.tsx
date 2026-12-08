@@ -18,7 +18,7 @@ import type { ParametresDuReseau } from '@/features/mon-reseau/ui/filtres/reseau
 import { barreDuReseau } from '@/features/mon-reseau/ui/presenters/barre-du-reseau.presenter'
 import { hrefDesActeurs } from '@/features/mon-reseau/ui/presenters/liens.presenter'
 import { departementConnu } from '@/libraries/departement'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Annuaire des acteurs'),
@@ -44,7 +44,7 @@ const Page = async ({
   })
 
   return consultation.success ? (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_DES_COMMUNES_DU_RESEAU_KEY}
       to={rechercherDesCommunesDuReseauAction.bind(null, departement)}
     >
@@ -60,7 +60,7 @@ const Page = async ({
           consultation.data.acteurs,
         )}
       />
-    </ClientBinder>
+    </ActionBinder>
   ) : (
     notFound()
   )

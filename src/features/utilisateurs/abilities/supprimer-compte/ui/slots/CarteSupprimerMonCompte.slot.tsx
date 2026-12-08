@@ -8,6 +8,7 @@ import { Card } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { SE_DECONNECTER_KEY } from '../../action/se-deconnecter.key'
 import { SUPPRIMER_MON_COMPTE_ACTION_KEY } from '../../action/supprimer-compte.key'
+import { SUPPRIMER_COMPTE_ECHECS } from '../labels/supprimer-compte-echecs.labels'
 
 const SuppressionModal = createModal({
   id: 'delete-profile-modal',
@@ -27,7 +28,10 @@ export const CarteSupprimerMonCompte = () => {
 
       if (!resultat.success) {
         SuppressionModal.close()
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: SUPPRIMER_COMPTE_ECHECS[resultat.error.code],
+        })
         return
       }
 

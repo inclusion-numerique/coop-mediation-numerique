@@ -28,6 +28,7 @@ import { replaceRouteWithoutRerender } from '@/libraries/navigateur'
 import { inject } from '@/libraries/nextjs/injection'
 import { RedAsterisk } from '@/libraries/ui/form'
 import { createToast } from '@/libraries/ui/toast'
+import { ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ECHECS } from '../labels/enregistrer-une-activite-de-coordination-echecs.labels'
 
 type CraPartenariatFormProps = {
   defaultValues: DefaultValues<CraPartenariatData> & { coordinateurId: string }
@@ -64,7 +65,13 @@ const CraPartenariatForm = ({
         ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ACTION_KEY,
       )(saisieDuPartenariat(CraPartenariatValidation.parse(value)))
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message:
+            ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ECHECS[
+              resultat.error.code
+            ],
+        })
         return
       }
       createToast({

@@ -2,7 +2,6 @@
 
 import { actionBuilder } from '@/configuration/nextjs'
 import { signaler } from '@/configuration/telemetry/serveur'
-import { ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ERRORS } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/action/enregistrer-un-accompagnement-individuel.errors'
 import { accompagnementEnregistre } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/action/enregistrer-un-accompagnement-individuel.transfer'
 import { EnregistrerUnAccompagnementIndividuelValidation } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/action/enregistrer-un-accompagnement-individuel.validation'
 import { enregistrerUnAccompagnementIndividuel } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/domain/enregistrer-un-accompagnement-individuel'
@@ -82,42 +81,38 @@ export const enregistrerUnAccompagnementIndividuelAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(EnregistrerUnAccompagnementIndividuelValidation))
   .execute(
-    fromResult(
-      async ({ user, input }) => {
-        const maintenant = new Date()
-        const enregistre = await enregistrerUnAccompagnementIndividuel({
-          activiteDuMediateur: activiteDeMediationDuMediateur,
-          nouvelIdentifiant: nouvelIdentifiantDActivite,
-          beneficiaireDuMediateur,
-          situationDeLaDate: situationDeLaDateDepuis((date) =>
-            consulterLaSituationAUneDate({ lireLEmploiActuel })({
-              utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
-              date,
-            }).then(({ data }) => data),
-          ),
-          communeDeLEmployeuse:
-            communeDeLEmployeuseDepuis(adresseDeLEmployeuse),
-          lieuUtilisable: lieuUtilisablePar(user.mediateur?.id ?? null),
-          tagsUtilisables: tagsUtilisablesDepuis(
-            tagsVisiblesPar(acteurDe(profilDeLaSession(user))),
-          ),
-          rendezVousDUnAutreMediateur,
-          rendezVousDejaSaisi,
-          creer: creerLActiviteDeMediation(UtilisateurId(user.id)),
-          modifier: modifierLActiviteDeMediation(UtilisateurId(user.id)),
-          marquerLeRendezVousHonore: marquerLeRendezVousHonore(
-            UtilisateurCoopId(user.id),
-          ),
-        })({
-          saisie: input,
-          mediateurId:
-            user.mediateur == null ? null : MediateurId(user.mediateur.id),
-          maintenant,
-        })
-        return enregistre.success
-          ? success(accompagnementEnregistre(enregistre.data))
-          : enregistre
-      },
-      { onError: ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ERRORS },
-    ),
+    fromResult(async ({ user, input }) => {
+      const maintenant = new Date()
+      const enregistre = await enregistrerUnAccompagnementIndividuel({
+        activiteDuMediateur: activiteDeMediationDuMediateur,
+        nouvelIdentifiant: nouvelIdentifiantDActivite,
+        beneficiaireDuMediateur,
+        situationDeLaDate: situationDeLaDateDepuis((date) =>
+          consulterLaSituationAUneDate({ lireLEmploiActuel })({
+            utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
+            date,
+          }).then(({ data }) => data),
+        ),
+        communeDeLEmployeuse: communeDeLEmployeuseDepuis(adresseDeLEmployeuse),
+        lieuUtilisable: lieuUtilisablePar(user.mediateur?.id ?? null),
+        tagsUtilisables: tagsUtilisablesDepuis(
+          tagsVisiblesPar(acteurDe(profilDeLaSession(user))),
+        ),
+        rendezVousDUnAutreMediateur,
+        rendezVousDejaSaisi,
+        creer: creerLActiviteDeMediation(UtilisateurId(user.id)),
+        modifier: modifierLActiviteDeMediation(UtilisateurId(user.id)),
+        marquerLeRendezVousHonore: marquerLeRendezVousHonore(
+          UtilisateurCoopId(user.id),
+        ),
+      })({
+        saisie: input,
+        mediateurId:
+          user.mediateur == null ? null : MediateurId(user.mediateur.id),
+        maintenant,
+      })
+      return enregistre.success
+        ? success(accompagnementEnregistre(enregistre.data))
+        : enregistre
+    }),
   )

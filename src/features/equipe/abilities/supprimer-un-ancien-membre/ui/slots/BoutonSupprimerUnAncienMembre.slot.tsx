@@ -11,6 +11,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY } from '../../action/supprimer-un-ancien-membre.key'
+import { SUPPRIMER_UN_ANCIEN_MEMBRE_ECHECS } from '../labels/supprimer-un-ancien-membre-echecs.labels'
 
 const BoutonSupprimerUnAncienMembre = ({
   mediateurId,
@@ -50,7 +51,10 @@ const BoutonSupprimerUnAncienMembre = ({
     close()
 
     if (!resultat.success) {
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message: SUPPRIMER_UN_ANCIEN_MEMBRE_ECHECS[resultat.error.code],
+      })
       return
     }
 

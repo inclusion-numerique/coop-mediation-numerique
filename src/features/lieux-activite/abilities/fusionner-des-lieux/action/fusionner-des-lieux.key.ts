@@ -6,5 +6,5 @@ import type { FusionnerDesLieuxValidation } from './fusionner-des-lieux.validati
 export const FUSIONNER_DES_LIEUX_ACTION_KEY = keyFor<
   (
     input: z.input<typeof FusionnerDesLieuxValidation>,
-  ) => Promise<ServerActionResult<unknown, string>>
+  ) => Promise<ServerActionResult<unknown, 'LieuIntrouvable'>>
 >('fusionner-des-lieux.action')

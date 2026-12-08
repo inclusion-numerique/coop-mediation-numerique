@@ -3,7 +3,6 @@
 import { actionBuilder } from '@/configuration/nextjs'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
-import { DECONNECTER_COMPTE_RDV_ERRORS } from '@/features/rdvsp/abilities/deconnecter-compte-rdv/action/deconnecter-compte-rdv.errors'
 import { deconnecterCompteRdv } from '@/features/rdvsp/abilities/deconnecter-compte-rdv/domain/deconnecter-compte-rdv'
 import { compteRdvDeLUtilisateur } from '@/features/rdvsp/abilities/deconnecter-compte-rdv/implementations/prisma/compte-rdv-de-l-utilisateur.query'
 import { enregistrerLeCompteDeconnecte } from '@/features/rdvsp/abilities/deconnecter-compte-rdv/implementations/prisma/enregistrer-le-compte-deconnecte.mutation'
@@ -19,17 +18,14 @@ export const deconnecterCompteRdvAction = actionBuilder()
   .use(withAuth())
   .use(withMaintenance())
   .execute(
-    fromResult(
-      async ({ user }) => {
-        const resultat = await deconnecter({
-          utilisateurId: UtilisateurCoopId(user.id),
-          maintenant: new Date(),
-        })
+    fromResult(async ({ user }) => {
+      const resultat = await deconnecter({
+        utilisateurId: UtilisateurCoopId(user.id),
+        maintenant: new Date(),
+      })
 
-        return resultat.success
-          ? { success: true as const, data: undefined }
-          : resultat
-      },
-      { onError: DECONNECTER_COMPTE_RDV_ERRORS },
-    ),
+      return resultat.success
+        ? { success: true as const, data: undefined }
+        : resultat
+    }),
   )

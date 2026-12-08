@@ -7,6 +7,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { CHOISIR_LA_VISIBILITE_APRES_RUPTURE_ACTION_KEY } from '../../action/choisir-la-visibilite-apres-rupture.key'
 import type { reponsesApresRupture } from '../../domain/reponse-apres-rupture'
+import { CHOISIR_LA_VISIBILITE_APRES_RUPTURE_ECHECS } from '../labels/choisir-la-visibilite-apres-rupture-echecs.labels'
 
 export const ChoixDeVisibiliteApresRupture = () => {
   const router = useRouter()
@@ -23,7 +24,8 @@ export const ChoixDeVisibiliteApresRupture = () => {
       if (!resultat.success) {
         createToast({
           priority: 'error',
-          message: resultat.error,
+          message:
+            CHOISIR_LA_VISIBILITE_APRES_RUPTURE_ECHECS[resultat.error.code],
         })
       }
 

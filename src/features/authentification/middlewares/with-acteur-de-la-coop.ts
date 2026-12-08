@@ -12,4 +12,4 @@ export const withActeurDeLaCoop =
   async (ctx, _rawInput, next): Promise<ServerActionResult<unknown>> =>
     estActeurDeLaCoop(ctx.user)
       ? next({ user: ctx.user })
-      : ServerActionError('auth.not-acteur-de-la-coop')
+      : ServerActionError('ActionInterdite')

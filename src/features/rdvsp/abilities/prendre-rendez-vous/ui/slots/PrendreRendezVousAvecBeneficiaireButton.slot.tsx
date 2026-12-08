@@ -12,6 +12,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { PRENDRE_RENDEZ_VOUS_ACTION_KEY } from '../../action/prendre-rendez-vous.key'
+import { PRENDRE_RENDEZ_VOUS_ECHECS } from '../labels/prendre-rendez-vous-echecs.labels'
 import { avertissementDesRefus } from '../presenters/refus-de-mise-a-jour.presenter'
 
 const DELAI_DE_LECTURE_EN_MS = 5000
@@ -48,7 +49,7 @@ const PrendreRendezVousAvecBeneficiaireButton = ({
       setEnCours(false)
       createToast({
         priority: 'error',
-        message: 'Une erreur est survenue lors de la création du RDV',
+        message: PRENDRE_RENDEZ_VOUS_ECHECS[result.error.code],
       })
       return
     }

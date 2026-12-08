@@ -1,17 +1,12 @@
 import { createNoopReporter } from '@arckit/telemetry/error-reporter'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import {
-  ACTION_INVALID_INPUT_ERROR,
-  ACTION_TECHNICAL_ERROR,
-  actionBuilder as baseActionBuilder,
-} from './action-builder'
+import { actionBuilder as baseActionBuilder } from './action-builder'
 import { withInput } from './middlewares'
 
 const errorReporter = createNoopReporter()
 
-const actionBuilder = (options: { readonly errorPrefix?: string } = {}) =>
-  baseActionBuilder({ ...options, errorReporter })
+const actionBuilder = () => baseActionBuilder({ errorReporter })
 
 const InputValidation = z.object({ nom: z.string().min(1) })
 
@@ -44,39 +39,36 @@ describe('actionBuilder', () => {
     expect(await action()).toEqual({ success: true, data: 'ok' })
   })
 
-  it('convertit une entrée invalide en échec INVALID_INPUT', async () => {
+  it('convertit une entrée invalide en échec SaisieInvalide, sans le détail de la validation', async () => {
     const action = actionBuilder()
-      .use(withInput(InputValidation))
-      .execute(async ({ input }) => input.nom)
-
-    const result = await action({ nom: '' })
-
-    expect(result).toEqual({
-      success: false,
-      error: ACTION_INVALID_INPUT_ERROR,
-    })
-  })
-
-  it('convertit une exception du handler en échec TECHNICAL_ERROR', async () => {
-    const crash = new Error('infra down')
-    const action = actionBuilder().execute(async () => {
-      throw crash
-    })
-
-    expect(await action()).toEqual({
-      success: false,
-      error: ACTION_TECHNICAL_ERROR,
-    })
-  })
-
-  it('préfixe les codes techniques avec errorPrefix', async () => {
-    const action = actionBuilder({ errorPrefix: 'beneficiaire' })
       .use(withInput(InputValidation))
       .execute(async ({ input }) => input.nom)
 
     expect(await action({ nom: '' })).toEqual({
       success: false,
-      error: `beneficiaire.${ACTION_INVALID_INPUT_ERROR}`,
+      error: { code: 'SaisieInvalide' },
+    })
+  })
+
+  it('convertit une exception du handler en échec ErreurTechnique, sans son message', async () => {
+    const action = actionBuilder().execute(async () => {
+      throw new Error('mot de passe : s3cr3t')
+    })
+
+    expect(await action()).toEqual({
+      success: false,
+      error: { code: 'ErreurTechnique' },
+    })
+  })
+
+  it('ne transmet pas une chaîne levée par le handler', async () => {
+    const action = actionBuilder().execute(async () => {
+      throw 'jean.dupont@example.com'
+    })
+
+    expect(await action()).toEqual({
+      success: false,
+      error: { code: 'ErreurTechnique' },
     })
   })
 

@@ -27,7 +27,7 @@ import { lienDuSiteRdv } from '@/features/rdvsp/ui/presenters/liens.presenter'
 import RdvServicePublicAccessCard from '@/features/rdvsp/ui/slots/RdvServicePublicAccess.slot'
 import RdvServicePublicMigrationNotice from '@/features/rdvsp/ui/slots/RdvServicePublicMigrationNotice.slot'
 import { CodeInsee } from '@/libraries/insee'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -44,11 +44,11 @@ const fournisseurs: FournisseursDEmplacements = {
     return {
       avis: <RdvServicePublicMigrationNotice rdvAccount={user.rdvAccount} />,
       acces: (
-        <ClientBinder
+        <ActionBinder
           bind={DECLENCHER_SYNCHRONISATION_ACTION_KEY}
           to={declencherSynchronisationAction}
         >
-          <ClientBinder
+          <ActionBinder
             bind={DECONNECTER_COMPTE_RDV_ACTION_KEY}
             to={deconnecterCompteRdvAction}
           >
@@ -57,8 +57,8 @@ const fournisseurs: FournisseursDEmplacements = {
               lienDeConnexion={lienDeConnexionARdvServicePublic()}
               lienDuSiteRdv={lienDuSiteRdv(estMain())}
             />
-          </ClientBinder>
-        </ClientBinder>
+          </ActionBinder>
+        </ActionBinder>
       ),
     }
   },

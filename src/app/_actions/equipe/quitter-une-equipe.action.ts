@@ -4,7 +4,6 @@ import { actionBuilder } from '@/configuration/nextjs'
 import { signaler } from '@/configuration/telemetry/serveur'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
-import { QUITTER_UNE_EQUIPE_ERRORS } from '@/features/equipe/abilities/quitter-une-equipe/action/quitter-une-equipe.errors'
 import { QuitterUneEquipeValidation } from '@/features/equipe/abilities/quitter-une-equipe/action/quitter-une-equipe.validation'
 import { quitterUneEquipe } from '@/features/equipe/abilities/quitter-une-equipe/domain/quitter-une-equipe'
 import { prevenirDuDepart } from '@/features/equipe/abilities/quitter-une-equipe/implementations/email'
@@ -44,23 +43,20 @@ export const quitterUneEquipeAction = actionBuilder()
   .use(withMediateur())
   .use(withInput(QuitterUneEquipeValidation))
   .execute(
-    fromResult(
-      async ({ user, mediateur, input }) => {
-        const depart = await quitterUneEquipe({
-          lireLesAdhesionsDeLaPaire,
-          enregistrerLeDepart,
-          garderLesTagsDeLEquipe,
-          lireLeCoordinateur,
-          lireLePartant,
-          prevenirDuDepart,
-        })({
-          mediateurId: MediateurId(mediateur.id),
-          coordinateurId: CoordinateurId(input.coordinateurId),
-          auteurId: UtilisateurId(user.id),
-          maintenant: new Date(),
-        })
-        return depart.success ? success(undefined) : depart
-      },
-      { onError: QUITTER_UNE_EQUIPE_ERRORS },
-    ),
+    fromResult(async ({ user, mediateur, input }) => {
+      const depart = await quitterUneEquipe({
+        lireLesAdhesionsDeLaPaire,
+        enregistrerLeDepart,
+        garderLesTagsDeLEquipe,
+        lireLeCoordinateur,
+        lireLePartant,
+        prevenirDuDepart,
+      })({
+        mediateurId: MediateurId(mediateur.id),
+        coordinateurId: CoordinateurId(input.coordinateurId),
+        auteurId: UtilisateurId(user.id),
+        maintenant: new Date(),
+      })
+      return depart.success ? success(undefined) : depart
+    }),
   )

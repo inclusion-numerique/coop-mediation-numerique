@@ -9,13 +9,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ACTION_KEY } from '../../action/ajouter-structure-employeuse-en-lieu.key'
-
-const erreurEnregistrement = () =>
-  createToast({
-    priority: 'error',
-    message:
-      "Une erreur est survenue lors de l'enregistrement, veuillez réessayer ultérieurement.",
-  })
+import { AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ECHECS } from '../labels/ajouter-structure-employeuse-en-lieu-echecs.labels'
 
 const StructureEmployeuseLieuActivitePage = ({
   carteEmployeuse,
@@ -29,26 +23,22 @@ const StructureEmployeuseLieuActivitePage = ({
   >(null)
 
   const onSubmit = async (estLieuActivite: boolean) => {
-    try {
-      setSubmittedEstLieuActivite(estLieuActivite)
-      const result = await inject(
-        AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ACTION_KEY,
-      )({
-        estLieuActivite,
-      })
+    setSubmittedEstLieuActivite(estLieuActivite)
+    const result = await inject(
+      AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ACTION_KEY,
+    )({ estLieuActivite })
 
-      if (!result.success) {
-        setSubmittedEstLieuActivite(null)
-        erreurEnregistrement()
-        return
-      }
-
-      router.push('/inscription/lieux-activite')
-      router.refresh()
-    } catch {
+    if (!result.success) {
       setSubmittedEstLieuActivite(null)
-      erreurEnregistrement()
+      createToast({
+        priority: 'error',
+        message: AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ECHECS[result.error.code],
+      })
+      return
     }
+
+    router.push('/inscription/lieux-activite')
+    router.refresh()
   }
 
   const isNonLoading = submittedEstLieuActivite === false

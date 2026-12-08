@@ -7,9 +7,27 @@ import type { SupprimerCompteValidation } from './supprimer-compte.validation'
 export const SUPPRIMER_LE_COMPTE_ACTION_KEY = keyFor<
   (
     input: z.input<typeof SupprimerCompteValidation>,
-  ) => Promise<ServerActionResult<CompteSupprime, string>>
+  ) => Promise<
+    ServerActionResult<
+      CompteSupprime,
+      | 'AccesNonCoupe'
+      | 'CompteDejaSupprime'
+      | 'CompteIntrouvable'
+      | 'RoleProtege'
+      | 'SuppressionReserveeAuDispositif'
+    >
+  >
 >('supprimer-le-compte.action')
 
 export const SUPPRIMER_MON_COMPTE_ACTION_KEY = keyFor<
-  () => Promise<ServerActionResult<CompteSupprime, string>>
+  () => Promise<
+    ServerActionResult<
+      CompteSupprime,
+      | 'AccesNonCoupe'
+      | 'CompteDejaSupprime'
+      | 'CompteIntrouvable'
+      | 'RoleProtege'
+      | 'SuppressionReserveeAuDispositif'
+    >
+  >
 >('supprimer-mon-compte.action')

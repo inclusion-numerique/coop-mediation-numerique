@@ -8,6 +8,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { SUPPRIMER_BENEFICIAIRES_ACTION_KEY } from '../../action/supprimer-beneficiaires.key'
 import { DeleteBeneficiaireModal } from '../components/DeleteBeneficiaireModal'
+import { SUPPRIMER_BENEFICIAIRES_ECHECS } from '../labels/supprimer-beneficiaires-echecs.labels'
 
 const DeleteBeneficiaireModalContent = ({
   beneficiaireId,
@@ -31,8 +32,7 @@ const DeleteBeneficiaireModalContent = ({
     if (!result.success) {
       createToast({
         priority: 'error',
-        message:
-          'Une erreur est survenue lors de la suppression du bénéficiaire',
+        message: SUPPRIMER_BENEFICIAIRES_ECHECS[result.error.code],
       })
       return
     }

@@ -8,6 +8,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { USURPER_UN_UTILISATEUR_ACTION_KEY } from '../../action/usurper-un-utilisateur.key'
+import { USURPER_UN_UTILISATEUR_ECHECS } from '../labels/usurper-un-utilisateur-echecs.labels'
 
 export const BoutonDUsurpation = ({
   utilisateurId,
@@ -30,7 +31,10 @@ export const BoutonDUsurpation = ({
       })
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: USURPER_UN_UTILISATEUR_ECHECS[resultat.error.code],
+        })
         return
       }
 

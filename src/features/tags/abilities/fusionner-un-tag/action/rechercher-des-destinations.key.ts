@@ -6,7 +6,7 @@ export const RECHERCHER_DES_DESTINATIONS_ACTION_KEY = keyFor<
   (input: {
     readonly sourceId: string
     readonly recherche: string
-  }) => Promise<ServerActionResult<readonly DestinationAffichee[], string>>
+  }) => Promise<ServerActionResult<readonly DestinationAffichee[], never>>
 >('rechercher-des-destinations.action')
 
 export type DestinationAffichee = {

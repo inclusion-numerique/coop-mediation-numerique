@@ -92,7 +92,7 @@ import {
   sectionBeneficiaires,
   sectionGenerale,
 } from '@/features/statistiques/ui/slots/SectionsDesStatistiques.slot'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const optionsDesMembres = async (
   user: Parameters<typeof demandeurDuFiltre>[0],
@@ -185,23 +185,23 @@ const Page = async (props: {
   const jour = (date: Date | null) => date?.toISOString().slice(0, 10)
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
       to={rechercherEmployeusesDesActivitesAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
         to={rechercherLesLieuxDeMesStatistiquesAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
           to={rechercherDesTagsAction}
         >
-          <ClientBinder
+          <ActionBinder
             bind={RECHERCHER_DES_MEDIATEURS_DES_ACTIVITES_KEY}
             to={rechercherDesMembresAction}
           >
-            <ClientBinder
+            <ActionBinder
               bind={REGLER_LE_PARTAGE_STATISTIQUES_ACTION_KEY}
               to={reglerLePartageStatistiquesAction}
             >
@@ -363,11 +363,11 @@ const Page = async (props: {
                   ),
                 })}
               />
-            </ClientBinder>
-          </ClientBinder>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+            </ActionBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

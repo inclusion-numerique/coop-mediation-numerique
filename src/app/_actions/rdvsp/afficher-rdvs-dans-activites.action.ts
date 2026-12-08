@@ -3,7 +3,6 @@
 import { actionBuilder } from '@/configuration/nextjs'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
-import { AFFICHER_RDVS_DANS_ACTIVITES_ERRORS } from '@/features/rdvsp/abilities/afficher-rdvs-dans-activites/action/afficher-rdvs-dans-activites.errors'
 import { AfficherRdvsDansActivitesValidation } from '@/features/rdvsp/abilities/afficher-rdvs-dans-activites/action/afficher-rdvs-dans-activites.validation'
 import { afficherRdvsDansActivites } from '@/features/rdvsp/abilities/afficher-rdvs-dans-activites/domain/afficher-rdvs-dans-activites'
 import { compteRdvExiste } from '@/features/rdvsp/abilities/afficher-rdvs-dans-activites/implementations/prisma/compte-rdv-existe.query'
@@ -22,15 +21,12 @@ export const afficherRdvsDansActivitesAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(AfficherRdvsDansActivitesValidation))
   .execute(
-    fromResult(
-      async ({ user, input }) => {
-        const affichage = await afficher({
-          utilisateurId: UtilisateurCoopId(user.id),
-          afficher: input.afficher,
-        })
+    fromResult(async ({ user, input }) => {
+      const affichage = await afficher({
+        utilisateurId: UtilisateurCoopId(user.id),
+        afficher: input.afficher,
+      })
 
-        return affichage.success ? success(undefined) : affichage
-      },
-      { onError: AFFICHER_RDVS_DANS_ACTIVITES_ERRORS },
-    ),
+      return affichage.success ? success(undefined) : affichage
+    }),
   )

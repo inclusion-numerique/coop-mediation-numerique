@@ -6,5 +6,10 @@ import { keyFor } from '@/libraries/nextjs/injection'
 export const CREER_UN_LIEU_KEY = keyFor<
   (
     input: z.input<typeof CreerLieuActiviteValidation>,
-  ) => Promise<ServerActionResult<{ readonly id: string }, string>>
+  ) => Promise<
+    ServerActionResult<
+      { readonly id: string },
+      'LieuIntrouvable' | 'MediateurRequis'
+    >
+  >
 >('ajouter-des-lieux-activite.creer-un-lieu')

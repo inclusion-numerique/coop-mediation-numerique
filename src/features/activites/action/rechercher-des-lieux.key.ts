@@ -4,7 +4,7 @@ import { keyFor } from '@/libraries/nextjs/injection'
 export const RECHERCHER_DES_LIEUX_DU_CRA_KEY = keyFor<
   (input: {
     recherche: string
-  }) => Promise<ServerActionResult<readonly LieuTrouveParLeCra[], string>>
+  }) => Promise<ServerActionResult<readonly LieuTrouveParLeCra[], never>>
 >('activites.rechercher-des-lieux')
 
 export type LieuTrouveParLeCra = {

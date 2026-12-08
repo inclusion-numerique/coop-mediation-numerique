@@ -6,5 +6,10 @@ import type { ReglerLePartageStatistiquesValidation } from './regler-le-partage-
 export const REGLER_LE_PARTAGE_STATISTIQUES_ACTION_KEY = keyFor<
   (
     input: z.input<typeof ReglerLePartageStatistiquesValidation>,
-  ) => Promise<ServerActionResult<void, string>>
+  ) => Promise<
+    ServerActionResult<
+      void,
+      'AucuneStatistiqueAPartager' | 'PerimetreNonRattache'
+    >
+  >
 >('regler-le-partage-statistiques.action')

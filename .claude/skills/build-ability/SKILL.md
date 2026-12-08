@@ -81,7 +81,10 @@ Pas d'`index.ts` à la racine de l'ability (AB-6) ; nommage et catégories : ST-
 - **Mutation** : `src/app/_actions/<feature>/<ability>.action.ts`, construite avec
   `actionBuilder()`. Jamais de `'use server'` dans un composant.
 - **Composant client** : reçoit l'action par `inject(KEY)` ; la route la lie avec
-  `<ClientBinder bind={KEY} to={action}>`.
+  `<ActionBinder bind={KEY} to={action}>`. La clé déclare les codes d'échec de l'action.
+- **Échec** : l'action ne renvoie qu'un code ; la phrase de chaque code vit dans
+  `ui/labels/<action>-echecs.labels.ts` (`messagesDEchec`), à côté du composant qui l'affiche
+  (UI-8, ADR-028). Jamais de message d'échec écrit à la main dans le composant.
 - **Route** = hub mince (AR-5, ADR-007) : contrôle d'accès → entrées via value object → données via
   l'**ability** (jamais `prismaClient` dans `app/`) → rend **une** page de la feature, et lui injecte
   en slots ce qui vient d'autres abilities ou features. Aucun balisage dans la route (UI-1).

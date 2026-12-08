@@ -9,6 +9,7 @@ import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { type TagAffiche } from '../../../../ui/presenters/tag-affiche.presenter'
 import { SUPPRIMER_UN_TAG_ACTION_KEY } from '../../action/supprimer-un-tag.key'
+import { SUPPRIMER_UN_TAG_ECHECS } from '../labels/supprimer-un-tag-echecs.labels'
 import { texteDeSuppression } from '../presenters/suppression.presenter'
 
 export const SuppressionDuTag = createDynamicModal<TagAffiche | null>({
@@ -38,7 +39,7 @@ export const ModaleDeSuppression = () => {
     if (!resultat.success) {
       createToast({
         priority: 'error',
-        message: 'Une erreur est survenue lors de la suppression du tag.',
+        message: SUPPRIMER_UN_TAG_ECHECS[resultat.error.code],
       })
       return
     }

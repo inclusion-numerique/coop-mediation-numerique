@@ -15,7 +15,14 @@ export const PRENDRE_RENDEZ_VOUS_ACTION_KEY = keyFor<
           | 'ficheIllisible'
         )[]
       },
-      string
+      | 'AccesRefuse'
+      | 'AgentSupprime'
+      | 'ApiIndisponible'
+      | 'BeneficiaireIntrouvable'
+      | 'CompteNonLie'
+      | 'JetonRevoque'
+      | 'RdvIntrouvable'
+      | 'ReponseInattendue'
     >
   >
 >('prendre-rendez-vous.action')

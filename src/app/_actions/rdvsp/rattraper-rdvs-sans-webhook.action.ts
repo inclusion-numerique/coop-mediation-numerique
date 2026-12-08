@@ -18,7 +18,6 @@ import { usagerModifie } from '@/features/beneficiaire/abilities/mettre-a-jour-l
 import { signalerLEchecDeMiseAJour } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/telemetrie/echec-de-mise-a-jour.adapter'
 import { mettreAJourLaFicheLiee } from '@/features/beneficiaire/implementations/prisma/fiche-liee.mutation'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
-import { DECLENCHER_SYNCHRONISATION_ERRORS } from '@/features/rdvsp/abilities/declencher-synchronisation/action/declencher-synchronisation.errors'
 import { declencherSynchronisation } from '@/features/rdvsp/abilities/declencher-synchronisation/domain/declencher-synchronisation'
 import { compteACible } from '@/features/rdvsp/abilities/declencher-synchronisation/implementations/prisma/compte-a-cible.query'
 import { marquerEchecDeSynchronisation } from '@/features/rdvsp/abilities/declencher-synchronisation/implementations/prisma/marquer-echec.mutation'
@@ -127,14 +126,12 @@ export const rattraperRdvsSansWebhookAction = actionBuilder()
   .use(withAuth())
   .use(withMaintenance())
   .execute(
-    fromResult(
-      async ({ user }) =>
-        declencher({
-          demandeur: { id: UtilisateurCoopId(user.id), role: user.role },
-          utilisateurId: UtilisateurCoopId(user.id),
-          seulementSansWebhook: true,
-          maintenant: new Date(),
-        }),
-      { onError: DECLENCHER_SYNCHRONISATION_ERRORS },
+    fromResult(async ({ user }) =>
+      declencher({
+        demandeur: { id: UtilisateurCoopId(user.id), role: user.role },
+        utilisateurId: UtilisateurCoopId(user.id),
+        seulementSansWebhook: true,
+        maintenant: new Date(),
+      }),
     ),
   )

@@ -34,6 +34,9 @@ import {
   PanierValidation,
   type ValeursDuPanier,
 } from '../forms/panier.validation'
+import { AJOUTER_DES_LIEUX_ACTIVITE_ECHECS } from '../labels/ajouter-des-lieux-activite-echecs.labels'
+import { CREER_UN_LIEU_ECHECS } from '../labels/creer-un-lieu-echecs.labels'
+import { ENREGISTRER_LA_SELECTION_ECHECS } from '../labels/enregistrer-la-selection-echecs.labels'
 import { destination } from '../presenters/destination.presenter'
 
 export type IssueDeLaSelection =
@@ -41,11 +44,6 @@ export type IssueDeLaSelection =
   | { readonly _tag: 'Selection'; readonly suivantHref: string }
 
 const erreur = (message: string) => createToast({ priority: 'error', message })
-
-const erreurEnregistrement = () =>
-  erreur(
-    'Une erreur est survenue lors de l’enregistrement, veuillez réessayer ultérieurement.',
-  )
 
 const enregistrerLAjout = async (
   lieux: LieuAuPanier[],
@@ -56,7 +54,7 @@ const enregistrerLAjout = async (
   })
 
   if (!resultat.success) {
-    erreur(resultat.error)
+    erreur(AJOUTER_DES_LIEUX_ACTIVITE_ECHECS[resultat.error.code])
     return null
   }
 
@@ -80,7 +78,7 @@ const enregistrerLaSelection = async (
   })
 
   if (!resultat.success) {
-    erreurEnregistrement()
+    erreur(ENREGISTRER_LA_SELECTION_ECHECS[resultat.error.code])
     return null
   }
 
@@ -108,19 +106,15 @@ export const AjouterDesLieuxActivitePage = ({
     validators: { onSubmit: PanierValidation },
     defaultValues: valeursInitiales,
     onSubmit: async ({ value }) => {
-      try {
-        const suite =
-          issue._tag === 'Ajout'
-            ? await enregistrerLAjout(value.lieux, issue.retourHref)
-            : await enregistrerLaSelection(value.lieux, issue.suivantHref)
+      const suite =
+        issue._tag === 'Ajout'
+          ? await enregistrerLAjout(value.lieux, issue.retourHref)
+          : await enregistrerLaSelection(value.lieux, issue.suivantHref)
 
-        if (suite == null) return
+      if (suite == null) return
 
-        router.push(routeConstruite(suite))
-        router.refresh()
-      } catch {
-        erreurEnregistrement()
-      }
+      router.push(routeConstruite(suite))
+      router.refresh()
     },
   })
 
@@ -135,7 +129,7 @@ export const AjouterDesLieuxActivitePage = ({
     const resultat = await inject(CREER_UN_LIEU_KEY)({ ...donnees, adresseBan })
 
     if (!resultat.success) {
-      erreurEnregistrement()
+      erreur(CREER_UN_LIEU_ECHECS[resultat.error.code])
       return
     }
 

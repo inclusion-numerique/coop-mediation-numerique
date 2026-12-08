@@ -7,6 +7,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { DECONNECTER_UN_UTILISATEUR_ACTION_KEY } from '../../action/deconnecter-un-utilisateur.key'
+import { DECONNECTER_UN_UTILISATEUR_ECHECS } from '../labels/deconnecter-un-utilisateur-echecs.labels'
 
 export const BoutonDeconnecter = ({
   utilisateurId,
@@ -23,7 +24,10 @@ export const BoutonDeconnecter = ({
       })
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: DECONNECTER_UN_UTILISATEUR_ECHECS[resultat.error.code],
+        })
         return
       }
 

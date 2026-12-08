@@ -7,5 +7,20 @@ import type { EnregistrerUnAtelierCollectifValidation } from './enregistrer-un-a
 export const ENREGISTRER_UN_ATELIER_COLLECTIF_ACTION_KEY = keyFor<
   (
     input: z.input<typeof EnregistrerUnAtelierCollectifValidation>,
-  ) => Promise<ServerActionResult<AtelierEnregistre, string>>
+  ) => Promise<
+    ServerActionResult<
+      AtelierEnregistre,
+      | 'ActionNonAutorisee'
+      | 'ActiviteIntrouvable'
+      | 'AtelierSansParticipant'
+      | 'BeneficiaireEnDouble'
+      | 'BeneficiaireIntrouvable'
+      | 'DateTropLointaine'
+      | 'EmployeuseInconnue'
+      | 'LieuInutilisable'
+      | 'RendezVousIndisponible'
+      | 'TagInutilisable'
+      | 'TypeDActiviteIncompatible'
+    >
+  >
 >('enregistrer-un-atelier-collectif.action')

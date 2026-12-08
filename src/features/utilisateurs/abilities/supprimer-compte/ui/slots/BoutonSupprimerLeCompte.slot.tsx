@@ -8,6 +8,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { SUPPRIMER_LE_COMPTE_ACTION_KEY } from '../../action/supprimer-compte.key'
+import { SUPPRIMER_COMPTE_ECHECS } from '../labels/supprimer-compte-echecs.labels'
 
 const SuppressionModal = createModal({
   id: 'admin-delete-user-modal',
@@ -35,7 +36,10 @@ export const BoutonSupprimerLeCompte = ({
       })
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: SUPPRIMER_COMPTE_ECHECS[resultat.error.code],
+        })
         return
       }
 

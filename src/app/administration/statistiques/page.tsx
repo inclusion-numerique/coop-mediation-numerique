@@ -59,7 +59,7 @@ import {
   sectionGenerale,
 } from '@/features/statistiques/ui/slots/SectionsDesStatistiques.slot'
 import { lireLesTagsCollectifs } from '@/features/tags/abilities/lire-les-tags-visibles/implementations/prisma/lire-les-tags-visibles.query'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const statistiquesDesActivites = statistiquesAvec({
   totalCounts: source(
@@ -121,11 +121,11 @@ const Page = async (props: {
   })({ chemin: '/administration/statistiques', parametres }, valeurs)
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
       to={rechercherLesLieuxNationauxAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
         to={rechercherLesTagsCollectifsAction}
       >
@@ -184,8 +184,8 @@ const Page = async (props: {
             { wording: 'generique' },
           )}
         />
-      </ClientBinder>
-    </ClientBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

@@ -9,7 +9,7 @@ export const USURPER_UN_UTILISATEUR_ACTION_KEY = keyFor<
   ) => Promise<
     ServerActionResult<
       { readonly nom: string; readonly redirection: string },
-      string
+      'UsurpationHorsFixtures' | 'UtilisateurIntrouvable'
     >
   >
 >('usurper-un-utilisateur.action')

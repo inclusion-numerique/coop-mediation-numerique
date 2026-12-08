@@ -20,7 +20,6 @@ import {
   tientUnCompte,
 } from '@/features/rdvsp/implementations/prisma/compte-tenu-par.query'
 import { restituer } from '@/features/rdvsp/implementations/prisma/rattachement.mutation'
-import { REINITIALISER_UNE_FIXTURE_ERRORS } from '@/features/utilisateurs/abilities/reinitialiser-une-fixture/action/reinitialiser-une-fixture.errors'
 import { ReinitialiserUneFixtureValidation } from '@/features/utilisateurs/abilities/reinitialiser-une-fixture/action/reinitialiser-une-fixture.validation'
 import { reinitialiserUneFixture as reinitialiserLaFixture } from '@/features/utilisateurs/abilities/reinitialiser-une-fixture/domain/reinitialiser-une-fixture'
 import { lireLeMarquageFixture } from '@/features/utilisateurs/abilities/reinitialiser-une-fixture/implementations/prisma/marquage-fixture.query'
@@ -47,31 +46,29 @@ export const reinitialiserUneFixtureAction = actionBuilder()
   .use(withAdmin())
   .use(withInput(ReinitialiserUneFixtureValidation))
   .execute(
-    fromResult(
-      async ({ input }) => {
-        const resultat = await reinitialiserUneFixture({
-          utilisateurId: UtilisateurId.safe(input.utilisateurId),
-          demonstration: {
-            employeuse: { structureCoopId: structureEmployeuse.id },
-            semerLesActivitesDansLesLieux:
-              semerLesActivitesDuPersonaDansLesLieux(mediateursDesPersonas),
-            semerLesBeneficiaires: semerLesBeneficiairesDeDemonstration(
-              mediateursDesPersonas,
-            ),
-            semerLesCras: semerLesCrasDeDemonstration({
-              mediateurs: mediateursDesPersonas,
-              beneficiaires: referencesDesBeneficiaires,
-              lieux: { mediateque },
+    fromResult(async ({ input }) => {
+      const resultat = await reinitialiserUneFixture({
+        utilisateurId: UtilisateurId.safe(input.utilisateurId),
+        demonstration: {
+          employeuse: { structureCoopId: structureEmployeuse.id },
+          semerLesActivitesDansLesLieux: semerLesActivitesDuPersonaDansLesLieux(
+            mediateursDesPersonas,
+          ),
+          semerLesBeneficiaires: semerLesBeneficiairesDeDemonstration(
+            mediateursDesPersonas,
+          ),
+          semerLesCras: semerLesCrasDeDemonstration({
+            mediateurs: mediateursDesPersonas,
+            beneficiaires: referencesDesBeneficiaires,
+            lieux: { mediateque },
+          }),
+          semerLesCoordinations: semerLesCoordinationsDeDemonstration,
+          reinitialiserLeCompteRdv: (utilisateurId) =>
+            reinitialiserLeCompteRdvDeLaFixture({
+              utilisateurId: UtilisateurCoopId(utilisateurId),
             }),
-            semerLesCoordinations: semerLesCoordinationsDeDemonstration,
-            reinitialiserLeCompteRdv: (utilisateurId) =>
-              reinitialiserLeCompteRdvDeLaFixture({
-                utilisateurId: UtilisateurCoopId(utilisateurId),
-              }),
-          },
-        })
-        return resultat.success ? success({ nom: resultat.data.nom }) : resultat
-      },
-      { onError: REINITIALISER_UNE_FIXTURE_ERRORS },
-    ),
+        },
+      })
+      return resultat.success ? success({ nom: resultat.data.nom }) : resultat
+    }),
   )

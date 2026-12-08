@@ -2,6 +2,7 @@
 
 import Button from '@codegouvfr/react-dsfr/Button'
 import { useTransition } from 'react'
+import { ECHECS_TRANSVERSES } from '@/libraries/nextjs'
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
@@ -24,8 +25,7 @@ export const LancerLesRelancesDInscription = () => {
             }
           : {
               priority: 'error',
-              message:
-                'Échec de l’envoi des mails de relance aux utilisateurs en cours d’inscription',
+              message: ECHECS_TRANSVERSES[resultat.error.code],
             },
       )
     })

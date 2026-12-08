@@ -28,8 +28,12 @@ import { cheminInterne } from '@/libraries/chemin-interne'
 import { encodeSerializableState } from '@/libraries/etat-encode'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { handleSubmit, useAppForm } from '@/libraries/formulaire/hooks'
-import type { ServerActionResult } from '@/libraries/nextjs'
-import { adresseAvec, routeConstruite } from '@/libraries/nextjs'
+import type { MessagesDEchec, ServerActionResult } from '@/libraries/nextjs'
+import {
+  adresseAvec,
+  avecRepliReseau,
+  routeConstruite,
+} from '@/libraries/nextjs'
 import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 import { Options } from '@/libraries/ui/primitives'
 import { createToast } from '@/libraries/ui/toast'
@@ -48,9 +52,9 @@ const BeneficiaireFormValidation = BeneficiaireValidation.extend({
   mediateurId: z.string(),
 })
 
-export type EnregistrerBeneficiaire = (
+export type EnregistrerBeneficiaire<TCode extends string = never> = (
   beneficiaire: BeneficiaireData,
-) => Promise<ServerActionResult<{ id: string }>>
+) => Promise<ServerActionResult<{ id: string }, TCode>>
 
 type BeneficiaireCraData = {
   id: string
@@ -69,15 +73,17 @@ const craAvecBeneficiaire = (
 
 const anneeNaissanceMax = new Date().getFullYear()
 
-const BeneficiaireForm = ({
+const BeneficiaireForm = <TCode extends string = never>({
   defaultValues,
   save,
+  echecs,
   cra,
   retour,
   edit = false,
 }: {
   defaultValues: DefaultValues<BeneficiaireData> & { mediateurId: string }
-  save: EnregistrerBeneficiaire
+  save: EnregistrerBeneficiaire<TCode>
+  echecs: MessagesDEchec<TCode>
   cra?: SaisieEnCours | undefined
   retour?: string | undefined
   edit?: boolean | undefined
@@ -95,63 +101,55 @@ const BeneficiaireForm = ({
     </Link>
   )
 
-  const erreurEnregistrement = () =>
-    createToast({
-      priority: 'error',
-      message:
-        'Une erreur est survenue lors de l’enregistrement, veuillez réessayer ultérieurement.',
-    })
-
   const form = useAppForm({
     validators: { onSubmit: BeneficiaireFormValidation },
     defaultValues,
     onSubmit: async ({ value }) => {
       const saisie = BeneficiaireFormValidation.safeParse(value)
       if (!saisie.success) {
-        erreurEnregistrement()
+        createToast({ priority: 'error', message: echecs.SaisieInvalide })
         return
       }
       const data = saisie.data
-      try {
-        const result = await save(data)
+      const result = await avecRepliReseau(save)(data)
 
-        if (!result.success) {
-          erreurEnregistrement()
-          return
-        }
-
-        const beneficiaire = result.data
-
+      if (!result.success) {
         createToast({
-          priority: 'success',
-          message: edit
-            ? 'Le bénéficiaire a bien été mis à jour.'
-            : 'Le bénéficiaire a bien été créé.',
+          priority: 'error',
+          message: echecs[result.error.code],
         })
-
-        router.push(
-          routeConstruite(
-            adresseAvec(
-              cheminInterne(retour, hrefDuBeneficiaire(beneficiaire.id)),
-              {
-                v: cra
-                  ? encodeSerializableState(
-                      craAvecBeneficiaire(cra, {
-                        id: beneficiaire.id,
-                        prenom: data.prenom,
-                        nom: data.nom,
-                        communeResidence: data.communeResidence ?? null,
-                      }),
-                    )
-                  : null,
-              },
-            ),
-          ),
-        )
-        router.refresh()
-      } catch {
-        erreurEnregistrement()
+        return
       }
+
+      const beneficiaire = result.data
+
+      createToast({
+        priority: 'success',
+        message: edit
+          ? 'Le bénéficiaire a bien été mis à jour.'
+          : 'Le bénéficiaire a bien été créé.',
+      })
+
+      router.push(
+        routeConstruite(
+          adresseAvec(
+            cheminInterne(retour, hrefDuBeneficiaire(beneficiaire.id)),
+            {
+              v: cra
+                ? encodeSerializableState(
+                    craAvecBeneficiaire(cra, {
+                      id: beneficiaire.id,
+                      prenom: data.prenom,
+                      nom: data.nom,
+                      communeResidence: data.communeResidence ?? null,
+                    }),
+                  )
+                : null,
+            },
+          ),
+        ),
+      )
+      router.refresh()
     },
   })
 

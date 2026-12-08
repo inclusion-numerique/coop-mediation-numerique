@@ -25,6 +25,7 @@ import { type TagAffiche } from '../../../../ui/presenters/tag-affiche.presenter
 import { FUSIONNER_UN_TAG_ACTION_KEY } from '../../action/fusionner-un-tag.key'
 import type { DestinationAffichee } from '../../action/rechercher-des-destinations.key'
 import { RECHERCHER_DES_DESTINATIONS_ACTION_KEY } from '../../action/rechercher-des-destinations.key'
+import { FUSIONNER_UN_TAG_ECHECS } from '../labels/fusionner-un-tag-echecs.labels'
 
 export type TagAFusionner = {
   readonly tag: TagAffiche
@@ -99,7 +100,7 @@ const Fusion = ({ source }: { source: TagAFusionner }) => {
       if (!resultat.success) {
         createToast({
           priority: 'error',
-          message: 'Une erreur est survenue lors de la fusion du tag.',
+          message: FUSIONNER_UN_TAG_ECHECS[resultat.error.code],
         })
         return
       }

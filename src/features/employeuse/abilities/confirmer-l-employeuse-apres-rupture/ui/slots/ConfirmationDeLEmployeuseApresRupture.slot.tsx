@@ -12,6 +12,7 @@ import { versLaGestionDesOrganisations } from '../../../../ui/presenters/vers-la
 import StructureAdministrativeCard from '../../../../ui/slots/StructureAdministrativeCard.slot'
 import { StructureARenseignerDansProConnect } from '../../../../ui/slots/StructureARenseignerDansProConnect.slot'
 import { CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY } from '../../action/confirmer-l-employeuse-apres-rupture.key'
+import { CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ECHECS } from '../labels/confirmer-l-employeuse-apres-rupture-echecs.labels'
 
 export const ConfirmationDeLEmployeuseApresRupture = ({
   aConfirmer,
@@ -37,7 +38,11 @@ export const ConfirmationDeLEmployeuseApresRupture = ({
       )({ employeuseId })
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message:
+            CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ECHECS[resultat.error.code],
+        })
       }
 
       router.refresh()

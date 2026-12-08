@@ -7,5 +7,14 @@ import type { EnregistrerUneActiviteDeCoordinationValidation } from './enregistr
 export const ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ACTION_KEY = keyFor<
   (
     input: z.input<typeof EnregistrerUneActiviteDeCoordinationValidation>,
-  ) => Promise<ServerActionResult<ActiviteEnregistree, string>>
+  ) => Promise<
+    ServerActionResult<
+      ActiviteEnregistree,
+      | 'ActionNonAutorisee'
+      | 'ActiviteIntrouvable'
+      | 'DateTropLointaine'
+      | 'TagInutilisable'
+      | 'TypeDActiviteIncompatible'
+    >
+  >
 >('enregistrer-une-activite-de-coordination.action')

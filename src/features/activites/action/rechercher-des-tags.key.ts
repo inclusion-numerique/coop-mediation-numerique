@@ -5,7 +5,7 @@ export const RECHERCHER_DES_TAGS_DU_CRA_KEY = keyFor<
   (input: {
     recherche: string
     exclus?: string[]
-  }) => Promise<ServerActionResult<readonly TagDuCra[], string>>
+  }) => Promise<ServerActionResult<readonly TagDuCra[], never>>
 >('activites.rechercher-des-tags')
 
 export type BadgeDuTag = {

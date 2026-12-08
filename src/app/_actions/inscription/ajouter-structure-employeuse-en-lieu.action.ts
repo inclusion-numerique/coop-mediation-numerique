@@ -5,7 +5,6 @@ import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { consulterEmployeuseActuelle } from '@/features/employeuse/abilities/consulter-employeuse-actuelle/domain/consulter-employeuse-actuelle'
 import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
 import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/emploi-actuel.query'
-import { AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ERRORS } from '@/features/inscription/abilities/ajouter-structure-employeuse-en-lieu/action/ajouter-structure-employeuse-en-lieu.errors'
 import { StructureEmployeuseLieuValidation } from '@/features/inscription/abilities/ajouter-structure-employeuse-en-lieu/action/ajouter-structure-employeuse-en-lieu.validation'
 import { employeuseLue } from '@/features/inscription/abilities/ajouter-structure-employeuse-en-lieu/action/employeuse-lue.transfer'
 import { ajouterStructureEmployeuseEnLieu } from '@/features/inscription/abilities/ajouter-structure-employeuse-en-lieu/domain/ajouter-structure-employeuse-en-lieu'
@@ -29,34 +28,31 @@ export const ajouterStructureEmployeuseEnLieuAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(StructureEmployeuseLieuValidation))
   .execute(
-    fromResult(
-      async ({ user, input }) => {
-        const maintenant = new Date()
-        const resultat = await ajouterStructureEmployeuseEnLieu({
-          consulterEmployeuseActuelle: ({ userId }) =>
-            consulterEmployeuseActuelle({ lireLEmploiActuel })({
-              utilisateurId: UtilisateurIdDeLEmployeuse(userId),
-              maintenant,
-            }).then(({ data }) => employeuseLue(data)),
-          lireLAdresseDeLEmployeuse,
-          geocoderLAdresse,
-          destinationDuLieuDecrit: destinationDuLieuDecrit({
-            lieuxAuMemeEndroit,
-            nouvelIdentifiantDeLieu,
-          }),
-          rattacherAuLieuDecrit,
-          lieuCorreleAuLieuDecrit: lieuCorreleAuLieuDecrit({
-            lieuxAuMemeEndroit,
-          }),
-          detacherDuLieu,
-        })({
-          userId: UtilisateurId(user.id),
-          estLieuActivite: input.estLieuActivite,
-          maintenant,
-        })
+    fromResult(async ({ user, input }) => {
+      const maintenant = new Date()
+      const resultat = await ajouterStructureEmployeuseEnLieu({
+        consulterEmployeuseActuelle: ({ userId }) =>
+          consulterEmployeuseActuelle({ lireLEmploiActuel })({
+            utilisateurId: UtilisateurIdDeLEmployeuse(userId),
+            maintenant,
+          }).then(({ data }) => employeuseLue(data)),
+        lireLAdresseDeLEmployeuse,
+        geocoderLAdresse,
+        destinationDuLieuDecrit: destinationDuLieuDecrit({
+          lieuxAuMemeEndroit,
+          nouvelIdentifiantDeLieu,
+        }),
+        rattacherAuLieuDecrit,
+        lieuCorreleAuLieuDecrit: lieuCorreleAuLieuDecrit({
+          lieuxAuMemeEndroit,
+        }),
+        detacherDuLieu,
+      })({
+        userId: UtilisateurId(user.id),
+        estLieuActivite: input.estLieuActivite,
+        maintenant,
+      })
 
-        return resultat.success ? success(undefined) : resultat
-      },
-      { onError: AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ERRORS },
-    ),
+      return resultat.success ? success(undefined) : resultat
+    }),
   )

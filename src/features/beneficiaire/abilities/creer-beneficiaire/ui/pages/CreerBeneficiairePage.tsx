@@ -6,6 +6,7 @@ import BeneficiaireForm, {
 import type { EncodedState } from '@/libraries/etat-encode'
 import { contentId } from '@/libraries/liens-d-evitement'
 import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import { ECHECS_TRANSVERSES } from '@/libraries/nextjs'
 import {
   BackButton,
   CoopBreadcrumbs,
@@ -94,6 +95,7 @@ export const CreerBeneficiairePage = ({
           mediateurId,
         }}
         save={save}
+        echecs={ECHECS_TRANSVERSES}
         retour={retour}
         cra={cra}
       />

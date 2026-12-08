@@ -5,7 +5,7 @@ import { authenticateAdmin } from '@/features/authentification/middlewares/with-
 import { compteRdvDetaille } from '@/features/rdvsp/abilities/administrer-comptes-rdv/implementations/prisma/compte-rdv-detaille.query'
 import { AdministrationRdvspUserPage } from '@/features/rdvsp/abilities/administrer-comptes-rdv/ui/pages/AdministrationRdvspUserPage'
 import { DECLENCHER_SYNCHRONISATION_ACTION_KEY } from '@/features/rdvsp/action/declencher-synchronisation.key'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata = {
   title: metadataTitle('Rendez-vous Service Public - Utilisateur'),
@@ -27,12 +27,12 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   }
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={DECLENCHER_SYNCHRONISATION_ACTION_KEY}
       to={declencherSynchronisationAction}
     >
       <AdministrationRdvspUserPage data={data} />
-    </ClientBinder>
+    </ActionBinder>
   )
 }
 

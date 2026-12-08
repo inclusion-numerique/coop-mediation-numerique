@@ -7,6 +7,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { pluriel } from '@/libraries/pluriel'
 import { createToast } from '@/libraries/ui/toast'
 import { SUPPRIMER_DES_BENEFICIAIRES_KEY } from '../../action/supprimer-des-beneficiaires.key'
+import { SUPPRIMER_DES_BENEFICIAIRES_ECHECS } from '../labels/supprimer-des-beneficiaires-echecs.labels'
 import { DeleteBulkBeneficiairesModal } from './DeleteBulkBeneficiairesModal'
 
 const DeleteBulkBeneficiairesModalContent = ({
@@ -30,8 +31,7 @@ const DeleteBulkBeneficiairesModalContent = ({
     if (!result.success) {
       createToast({
         priority: 'error',
-        message:
-          'Une erreur est survenue lors de la suppression des bénéficiaires',
+        message: SUPPRIMER_DES_BENEFICIAIRES_ECHECS[result.error.code],
       })
       return
     }

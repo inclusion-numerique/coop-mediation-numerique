@@ -13,6 +13,7 @@ import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { AJOUTER_UN_MEMBRE_ACTION_KEY } from '../../action/ajouter-un-membre.key'
 import { RECHERCHER_DES_MEDIATEURS_A_AJOUTER_ACTION_KEY } from '../../action/rechercher-des-mediateurs-a-ajouter.key'
 import type { EquipeAComplementer, MediateurAAjouter } from '../../domain'
+import { AJOUTER_UN_MEMBRE_ECHECS } from '../labels/ajouter-un-membre-echecs.labels'
 
 const cleDe = ({ utilisateurId }: MediateurAAjouter): string => utilisateurId
 
@@ -66,7 +67,10 @@ export const AjouterUnMembre = ({
       })
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: AJOUTER_UN_MEMBRE_ECHECS[resultat.error.code],
+        })
         return
       }
 

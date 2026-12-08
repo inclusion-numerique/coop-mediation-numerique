@@ -8,6 +8,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { CHANGER_LES_ROLES_ACTION_KEY } from '../../action/changer-les-roles.key'
+import { CHANGER_LES_ROLES_ECHECS } from '../labels/changer-les-roles-echecs.labels'
 
 const RolesModal = createModal({
   id: 'change-roles-modal',
@@ -78,7 +79,10 @@ export const BoutonChangerLesRoles = ({
       })
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: CHANGER_LES_ROLES_ECHECS[resultat.error.code],
+        })
         return
       }
 
