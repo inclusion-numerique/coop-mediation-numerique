@@ -145,6 +145,7 @@ const pageDArchitecture = async (feature) => ({
   slug: `architecture/features/${feature}`,
   contenu: page({
     titre: feature,
+    frontmatter: 'tableOfContents: false',
     corps: [
       `Imports entre les couches de la feature, regroupés par couche de la feature et de chacune de ses abilities.${lienVersLesSpecifications(feature)}`,
       '',

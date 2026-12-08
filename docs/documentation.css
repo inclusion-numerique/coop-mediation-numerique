@@ -9,3 +9,7 @@
   max-width: none;
   height: auto;
 }
+
+:root[data-has-sidebar]:not([data-has-toc]) {
+  --sl-content-width: 100%;
+}
