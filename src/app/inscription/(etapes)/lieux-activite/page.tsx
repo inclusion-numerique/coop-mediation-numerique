@@ -20,7 +20,7 @@ import { listerLesLieuxPourLInscription } from '@/features/lieux-activite/abilit
 import { RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY } from '@/features/lieux-activite/abilities/rechercher-un-lieu-activite/action/rechercher-un-lieu-activite.key'
 import { MediateurId } from '@/features/lieux-activite/domain/identifiants/mediateur-id'
 import { lienDuSiteRdv } from '@/features/rdvsp/ui/presenters/liens.presenter'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -68,19 +68,19 @@ const LieuxActivitePageRoute = async () => {
   }))
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY}
       to={rechercherUnLieuActiviteAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={ENREGISTRER_LA_SELECTION_DE_LIEUX_KEY}
         to={renseignerLieuxActiviteAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={RECHERCHER_DES_LIEUX_KEY}
           to={rechercherDesLieuxAAjouterAction}
         >
-          <ClientBinder bind={CREER_UN_LIEU_KEY} to={creerUnLieuActiviteAction}>
+          <ActionBinder bind={CREER_UN_LIEU_KEY} to={creerUnLieuActiviteAction}>
             <LieuxActivitePage
               formulaire={
                 <AjouterDesLieuxActivitePage
@@ -93,10 +93,10 @@ const LieuxActivitePageRoute = async () => {
                 />
               }
             />
-          </ClientBinder>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

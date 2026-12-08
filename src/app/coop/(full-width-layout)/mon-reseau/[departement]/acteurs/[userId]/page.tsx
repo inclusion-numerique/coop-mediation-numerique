@@ -56,7 +56,7 @@ import { ActeurId } from '@/features/mon-reseau/domain'
 import { rendezVousAuxStatutsSql } from '@/features/rdvsp/abilities/lister-les-rdvs-des-activites/implementations/prisma/rdvs-des-activites.query'
 import { derniereActiviteDeLUtilisateur } from '@/features/utilisateurs/implementations/prisma/derniere-activite.query'
 import { departementDuCode } from '@/libraries/departement'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 type Parametres = { params: Promise<{ userId: string; departement: string }> }
 
@@ -146,19 +146,19 @@ const Page = async ({ params }: Parametres) => {
   const encart = encartDeLEmployeuse(acteur, regard)
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY}
       to={rechercherUnLieuActiviteAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RETIRER_L_ACTEUR_DE_L_EQUIPE_KEY}
         to={retirerUnMembreAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={INVITER_L_ACTEUR_DANS_L_EQUIPE_KEY}
           to={inviterDesMembresAction}
         >
-          <ClientBinder
+          <ActionBinder
             bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
             to={supprimerUnAncienMembreAction}
           >
@@ -208,10 +208,10 @@ const Page = async ({ params }: Parametres) => {
                 )
               }
             />
-          </ClientBinder>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

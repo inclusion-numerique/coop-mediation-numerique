@@ -9,7 +9,7 @@ import { FUSIONNER_DES_COMPTES_ACTION_KEY } from '@/features/utilisateurs/abilit
 import { RECHERCHER_DES_COMPTES_A_FUSIONNER_ACTION_KEY } from '@/features/utilisateurs/abilities/rechercher-des-comptes-a-fusionner/action/rechercher-des-comptes-a-fusionner.key'
 import { ChoixDuCompteAFusionner } from '@/features/utilisateurs/abilities/rechercher-des-comptes-a-fusionner/ui/slots/ChoixDuCompteAFusionner.slot'
 import { UtilisateurId } from '@/features/utilisateurs/domain'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata = {
   title: metadataTitle('Utilisateurs - Fusion'),
@@ -28,11 +28,11 @@ const Page = async (props: { params: Promise<{ id: string }> }) => {
   if (cible === null) notFound()
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_DES_COMPTES_A_FUSIONNER_ACTION_KEY}
       to={rechercherDesComptesAFusionnerAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={FUSIONNER_DES_COMPTES_ACTION_KEY}
         to={fusionnerDesComptesAction}
       >
@@ -44,8 +44,8 @@ const Page = async (props: { params: Promise<{ id: string }> }) => {
           }
           validation={null}
         />
-      </ClientBinder>
-    </ClientBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

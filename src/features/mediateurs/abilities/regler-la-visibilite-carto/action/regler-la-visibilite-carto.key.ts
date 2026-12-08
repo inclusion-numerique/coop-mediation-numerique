@@ -9,11 +9,11 @@ import type {
 export const REGLER_MA_VISIBILITE_CARTO_ACTION_KEY = keyFor<
   (
     input: z.input<typeof ReglerMaVisibiliteCartoValidation>,
-  ) => Promise<ServerActionResult<void, string>>
+  ) => Promise<ServerActionResult<void, 'MediateurIntrouvable'>>
 >('regler-ma-visibilite-carto.action')
 
 export const REGLER_LA_VISIBILITE_CARTO_ACTION_KEY = keyFor<
   (
     input: z.input<typeof ReglerLaVisibiliteCartoValidation>,
-  ) => Promise<ServerActionResult<void, string>>
+  ) => Promise<ServerActionResult<void, 'MediateurIntrouvable'>>
 >('regler-la-visibilite-carto.action')

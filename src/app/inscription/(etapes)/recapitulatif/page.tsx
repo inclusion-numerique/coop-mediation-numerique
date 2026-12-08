@@ -25,7 +25,7 @@ import { employeuseAffichee } from '@/features/inscription/ui/presenters/employe
 import { listerLesLieuxPourLInscription } from '@/features/lieux-activite/abilities/lister-les-lieux-pour-l-inscription/implementations/prisma/lister-les-lieux-pour-l-inscription.query'
 import { RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY } from '@/features/lieux-activite/abilities/rechercher-un-lieu-activite/action/rechercher-un-lieu-activite.key'
 import { CarteDuLieuSaisi } from '@/features/lieux-activite/ui/slots/CarteDuLieuSaisi.slot'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -75,11 +75,11 @@ const RecapitulatifPageRoute = async () => {
   })
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY}
       to={rechercherUnLieuActiviteAction}
     >
-      <ClientBinder bind={VALIDER_ACTION_KEY} to={validerAction}>
+      <ActionBinder bind={VALIDER_ACTION_KEY} to={validerAction}>
         <RecapitulatifPage
           data={data}
           cartesDesLieux={data.lieuxActivite.map((lieu) => (
@@ -93,8 +93,8 @@ const RecapitulatifPageRoute = async () => {
             )
           }
         />
-      </ClientBinder>
-    </ClientBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

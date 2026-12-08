@@ -30,7 +30,7 @@ import {
   rendezVousLies,
   rendezVousParIds,
 } from '@/features/rdvsp/abilities/lister-les-rdvs-des-activites/implementations/prisma/rdvs-des-activites.query'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 type Parametres = Record<string, string | string[] | undefined>
 
@@ -91,19 +91,19 @@ const MesActivitesTableauRoute = async ({
     : null
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
       to={rechercherLesLieuxDeMesActivitesAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
         to={rechercherDesTagsAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
           to={supprimerUneActiviteDeMediationAction}
         >
-          <ClientBinder
+          <ActionBinder
             bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
             to={rechercherEmployeusesDesActivitesAction}
           >
@@ -125,10 +125,10 @@ const MesActivitesTableauRoute = async ({
               }
               aussiCoordinateur={estCoordinateur(user) && estMediateur(user)}
             />
-          </ClientBinder>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

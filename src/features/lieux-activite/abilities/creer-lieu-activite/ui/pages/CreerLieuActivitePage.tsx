@@ -13,13 +13,7 @@ import { CoopBreadcrumbs } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { hrefDuLieu } from '../../../../ui/presenters/href-du-lieu.presenter'
 import { CREER_UN_LIEU_ACTIVITE_ACTION_KEY } from '../../action/creer-lieu-activite.key'
-
-const erreurEnregistrement = () =>
-  createToast({
-    priority: 'error',
-    message:
-      'Une erreur est survenue lors de l’enregistrement, veuillez réessayer ultérieurement.',
-  })
+import { CREER_LIEU_ACTIVITE_ECHECS } from '../labels/creer-lieu-activite-echecs.labels'
 
 const CreerLieuActivitePage = ({
   lienDePriseDeRendezVous,
@@ -38,7 +32,10 @@ const CreerLieuActivitePage = ({
     })
 
     if (!resultat.success) {
-      erreurEnregistrement()
+      createToast({
+        priority: 'error',
+        message: CREER_LIEU_ACTIVITE_ECHECS[resultat.error.code],
+      })
       return
     }
 

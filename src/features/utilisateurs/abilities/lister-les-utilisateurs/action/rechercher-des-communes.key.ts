@@ -9,5 +9,5 @@ type OptionTrouvee = {
 export const RECHERCHER_DES_COMMUNES_ACTION_KEY = keyFor<
   (input: {
     recherche: string
-  }) => Promise<ServerActionResult<readonly OptionTrouvee[], string>>
+  }) => Promise<ServerActionResult<readonly OptionTrouvee[], never>>
 >('rechercher-des-communes.action')

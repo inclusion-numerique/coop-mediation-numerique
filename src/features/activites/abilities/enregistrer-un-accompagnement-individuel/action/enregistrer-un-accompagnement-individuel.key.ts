@@ -7,5 +7,18 @@ import type { EnregistrerUnAccompagnementIndividuelValidation } from './enregist
 export const ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ACTION_KEY = keyFor<
   (
     input: z.input<typeof EnregistrerUnAccompagnementIndividuelValidation>,
-  ) => Promise<ServerActionResult<AccompagnementEnregistre, string>>
+  ) => Promise<
+    ServerActionResult<
+      AccompagnementEnregistre,
+      | 'ActionNonAutorisee'
+      | 'ActiviteIntrouvable'
+      | 'BeneficiaireIntrouvable'
+      | 'DateTropLointaine'
+      | 'EmployeuseInconnue'
+      | 'LieuInutilisable'
+      | 'RendezVousIndisponible'
+      | 'TagInutilisable'
+      | 'TypeDActiviteIncompatible'
+    >
+  >
 >('enregistrer-un-accompagnement-individuel.action')

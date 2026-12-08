@@ -13,6 +13,8 @@ import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { ACCEPTER_UNE_INVITATION_ACTION_KEY } from '../../action/accepter-une-invitation.key'
 import { REFUSER_UNE_INVITATION_ACTION_KEY } from '../../action/refuser-une-invitation.key'
+import { ACCEPTER_UNE_INVITATION_ECHECS } from '../labels/accepter-une-invitation-echecs.labels'
+import { REFUSER_UNE_INVITATION_ECHECS } from '../labels/refuser-une-invitation-echecs.labels'
 
 const ReponseAInvitation = ({
   email,
@@ -37,7 +39,10 @@ const ReponseAInvitation = ({
     setEnCours(false)
 
     if (!resultat.success) {
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message: ACCEPTER_UNE_INVITATION_ECHECS[resultat.error.code],
+      })
       return
     }
 
@@ -57,7 +62,10 @@ const ReponseAInvitation = ({
     setEnCours(false)
 
     if (!resultat.success) {
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message: REFUSER_UNE_INVITATION_ECHECS[resultat.error.code],
+      })
       return
     }
 

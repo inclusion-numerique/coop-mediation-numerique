@@ -21,7 +21,6 @@ import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-ma
 import { consulterRdvsAccueil } from '@/features/rdvsp/abilities/consulter-rdvs-accueil/domain/consulter-rdvs-accueil'
 import { compteDuMediateur } from '@/features/rdvsp/abilities/consulter-rdvs-accueil/implementations/prisma/compte-du-mediateur.query'
 import { lireDonneesAccueilRdv } from '@/features/rdvsp/abilities/consulter-rdvs-accueil/implementations/prisma/donnees-accueil-rdv.query'
-import { DECLENCHER_SYNCHRONISATION_ERRORS } from '@/features/rdvsp/abilities/declencher-synchronisation/action/declencher-synchronisation.errors'
 import { declencherSynchronisation } from '@/features/rdvsp/abilities/declencher-synchronisation/domain/declencher-synchronisation'
 import { compteACible } from '@/features/rdvsp/abilities/declencher-synchronisation/implementations/prisma/compte-a-cible.query'
 import { marquerEchecDeSynchronisation } from '@/features/rdvsp/abilities/declencher-synchronisation/implementations/prisma/marquer-echec.mutation'
@@ -139,12 +138,10 @@ export const rafraichirAccueilRdvAction = actionBuilder()
   .use(withAuth())
   .use(withMaintenance())
   .execute(
-    fromResult(
-      async ({ user }) =>
-        rafraichir({
-          demandeur: { id: UtilisateurCoopId(user.id), role: user.role },
-          maintenant: new Date(),
-        }),
-      { onError: DECLENCHER_SYNCHRONISATION_ERRORS },
+    fromResult(async ({ user }) =>
+      rafraichir({
+        demandeur: { id: UtilisateurCoopId(user.id), role: user.role },
+        maintenant: new Date(),
+      }),
     ),
   )

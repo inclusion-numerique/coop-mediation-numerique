@@ -33,7 +33,6 @@ import { appliquerLeRetraitDesTags } from '@/features/tags/abilities/retirer-les
 import { lireLesTagsDuCompte } from '@/features/tags/abilities/retirer-les-tags-d-un-compte/implementations/prisma/tags-du-compte.query'
 import { role } from '@/features/tags/domain'
 import { lireLesTagsDetenus } from '@/features/tags/implementations/prisma/tags-detenus.query'
-import { SUPPRIMER_COMPTE_ERRORS } from '@/features/utilisateurs/abilities/supprimer-compte/action/supprimer-compte.errors'
 import type {
   EffacementDatee,
   EffacementsDuCompte,
@@ -139,16 +138,14 @@ export const supprimerMonCompteAction = actionBuilder()
   .use(withAuth())
   .use(withMaintenance())
   .execute(
-    fromResult(
-      ({ user }) =>
-        supprimerCompteAvec(
-          supprimerComptePorts,
-          synchroniserPersonne,
-        )({
-          cible: UtilisateurId(user.id),
-          auteur: { _tag: 'titulaire' },
-          maintenant: new Date(),
-        }),
-      { onError: SUPPRIMER_COMPTE_ERRORS },
+    fromResult(({ user }) =>
+      supprimerCompteAvec(
+        supprimerComptePorts,
+        synchroniserPersonne,
+      )({
+        cible: UtilisateurId(user.id),
+        auteur: { _tag: 'titulaire' },
+        maintenant: new Date(),
+      }),
     ),
   )

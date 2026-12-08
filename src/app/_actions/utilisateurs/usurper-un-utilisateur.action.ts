@@ -64,7 +64,6 @@ import { enregistrerLesJetons } from '@/features/rdvsp/implementations/prisma/je
 import { jetonsCourants } from '@/features/rdvsp/implementations/prisma/jetons-du-compte.query'
 import { rattacher } from '@/features/rdvsp/implementations/prisma/rattachement.mutation'
 import { lireLesUsagersARapprocher } from '@/features/rdvsp/implementations/prisma/usagers-a-rapprocher.query'
-import { USURPER_UN_UTILISATEUR_ERRORS } from '@/features/utilisateurs/abilities/usurper-un-utilisateur/action/usurper-un-utilisateur.errors'
 import { UsurperUnUtilisateurValidation } from '@/features/utilisateurs/abilities/usurper-un-utilisateur/action/usurper-un-utilisateur.validation'
 import { PorteeUsurpation } from '@/features/utilisateurs/abilities/usurper-un-utilisateur/domain/index'
 import { usurperUnUtilisateur as usurper } from '@/features/utilisateurs/abilities/usurper-un-utilisateur/domain/usurper-un-utilisateur'
@@ -171,58 +170,54 @@ export const usurperUnUtilisateurAction = actionBuilder()
   .use(withAdmin())
   .use(withInput(UsurperUnUtilisateurValidation))
   .execute(
-    fromResult(
-      async ({ input, user }) => {
-        const resultat = await usurperUnUtilisateur({
-          utilisateurId: UtilisateurId.safe(input.utilisateurId),
-          usurpateurId: UtilisateurId(user.id),
-          jetonDeSession: await getAuthenticatedSessionToken(),
-          portee: PorteeUsurpation(
-            environnementServeur().SUDO_USURPATION
-              ? 'TousLesComptes'
-              : 'FixturesSeulement',
-          ),
-        })
+    fromResult(async ({ input, user }) => {
+      const resultat = await usurperUnUtilisateur({
+        utilisateurId: UtilisateurId.safe(input.utilisateurId),
+        usurpateurId: UtilisateurId(user.id),
+        jetonDeSession: await getAuthenticatedSessionToken(),
+        portee: PorteeUsurpation(
+          environnementServeur().SUDO_USURPATION
+            ? 'TousLesComptes'
+            : 'FixturesSeulement',
+        ),
+      })
 
-        if (!resultat.success) return resultat
+      if (!resultat.success) return resultat
 
-        const { cible } = resultat.data
+      const { cible } = resultat.data
 
-        await suivreLUsurpationDansRdv({
-          usurpateurId: UtilisateurCoopId(user.id),
-          cible: {
-            id: UtilisateurCoopId(cible.id),
-            compteDeTest: cible.origine === 'Fixture',
-          },
-          enProduction: estMain(),
-          maintenant: new Date(),
-        })
-          .then(
-            (suivi) =>
-              suivi.success ||
-              signaler(
-                new Error(
-                  `Compte RDV de démonstration non rattaché : ${suivi.error._tag}`,
-                ),
+      await suivreLUsurpationDansRdv({
+        usurpateurId: UtilisateurCoopId(user.id),
+        cible: {
+          id: UtilisateurCoopId(cible.id),
+          compteDeTest: cible.origine === 'Fixture',
+        },
+        enProduction: estMain(),
+        maintenant: new Date(),
+      })
+        .then(
+          (suivi) =>
+            suivi.success ||
+            signaler(
+              new Error(
+                `Compte RDV de démonstration non rattaché : ${suivi.error._tag}`,
               ),
-          )
-          .catch(signaler)
-
-        const { mediateurId, coordinateurId } = identifiantsDe(
-          cible.rattachements,
+            ),
         )
-        return success({
-          nom: cible.nom,
-          redirection: adresseDeRetourApresConnexion({
-            role: RoleDeLaSession(cible.role),
-            inscriptionValidee:
-              cible.inscription._tag === 'Le' ? cible.inscription.date : null,
-            mediateur: mediateurId === null ? null : { id: mediateurId },
-            coordinateur:
-              coordinateurId === null ? null : { id: coordinateurId },
-          }),
-        })
-      },
-      { onError: USURPER_UN_UTILISATEUR_ERRORS },
-    ),
+        .catch(signaler)
+
+      const { mediateurId, coordinateurId } = identifiantsDe(
+        cible.rattachements,
+      )
+      return success({
+        nom: cible.nom,
+        redirection: adresseDeRetourApresConnexion({
+          role: RoleDeLaSession(cible.role),
+          inscriptionValidee:
+            cible.inscription._tag === 'Le' ? cible.inscription.date : null,
+          mediateur: mediateurId === null ? null : { id: mediateurId },
+          coordinateur: coordinateurId === null ? null : { id: coordinateurId },
+        }),
+      })
+    }),
   )

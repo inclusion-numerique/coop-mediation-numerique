@@ -6,5 +6,7 @@ import type { ChoisirLaVisibiliteApresRuptureValidation } from './choisir-la-vis
 export const CHOISIR_LA_VISIBILITE_APRES_RUPTURE_ACTION_KEY = keyFor<
   (
     input: z.input<typeof ChoisirLaVisibiliteApresRuptureValidation>,
-  ) => Promise<ServerActionResult<void, string>>
+  ) => Promise<
+    ServerActionResult<void, 'AucuneRuptureEnAttente' | 'MediateurIntrouvable'>
+  >
 >('choisir-la-visibilite-apres-rupture.action')

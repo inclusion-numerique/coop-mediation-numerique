@@ -14,7 +14,7 @@ export const RECHERCHER_UN_LIEU_A_FUSIONNER_ACTION_KEY = keyFor<
         }[]
         readonly matchesCount: number
       },
-      string
+      never
     >
   >
 >('rechercher-un-lieu-a-fusionner.action')

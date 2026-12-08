@@ -6,5 +6,5 @@ import type { QuitterUneEquipeValidation } from './quitter-une-equipe.validation
 export const QUITTER_UNE_EQUIPE_ACTION_KEY = keyFor<
   (
     input: z.input<typeof QuitterUneEquipeValidation>,
-  ) => Promise<ServerActionResult<void, string>>
+  ) => Promise<ServerActionResult<void, 'PasMembre'>>
 >('quitter-une-equipe.action')

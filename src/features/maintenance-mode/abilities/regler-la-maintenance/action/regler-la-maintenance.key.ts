@@ -7,5 +7,5 @@ import type { ReglerLaMaintenanceValidation } from './regler-la-maintenance.vali
 export const REGLER_LA_MAINTENANCE_ACTION_KEY = keyFor<
   (
     input: z.input<typeof ReglerLaMaintenanceValidation>,
-  ) => Promise<ServerActionResult<EtatDeMaintenance, string>>
+  ) => Promise<ServerActionResult<EtatDeMaintenance, never>>
 >('regler-la-maintenance.action')

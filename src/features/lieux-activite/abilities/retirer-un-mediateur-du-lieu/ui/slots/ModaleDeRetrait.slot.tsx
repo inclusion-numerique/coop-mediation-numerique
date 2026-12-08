@@ -9,6 +9,7 @@ import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY } from '../../action/retirer-un-mediateur-du-lieu.key'
 import { ModaleDeRetraitDynamique } from '../components/ModaleDeRetraitDynamique'
+import { RETIRER_UN_MEDIATEUR_DU_LIEU_ECHECS } from '../labels/retirer-un-mediateur-du-lieu-echecs.labels'
 
 const ModaleDeRetrait = () => {
   const {
@@ -34,7 +35,10 @@ const ModaleDeRetrait = () => {
     setIsPending(false)
 
     if (!resultat.success) {
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message: RETIRER_UN_MEDIATEUR_DU_LIEU_ECHECS[resultat.error.code],
+      })
       return
     }
 

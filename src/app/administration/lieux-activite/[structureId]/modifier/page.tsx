@@ -17,7 +17,7 @@ import { RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY } from '@/features/lieux-activi
 import { default as ModaleDeRetrait } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/ui/slots/ModaleDeRetrait.slot'
 import { retraitsDesMediateurs } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/ui/slots/RetraitsDesMediateurs.slot'
 import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Modifier une structure'),
@@ -38,15 +38,15 @@ const Page = async (props: { params: Promise<{ structureId: string }> }) => {
   const mediateurs = await listerLesMediateursDuLieu(lieuId)
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={APPLIQUER_LES_DIFFERENCES_ACTION_KEY}
       to={appliquerLesDifferencesAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY}
         to={retirerUnMediateurDuLieuAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={RECHERCHER_UN_ETABLISSEMENT_KEY}
           to={rechercherUneStructureEmployeuseAction}
         >
@@ -68,9 +68,9 @@ const Page = async (props: { params: Promise<{ structureId: string }> }) => {
               </>
             }
           />
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

@@ -6,5 +6,5 @@ type OptionTrouvee = { readonly label: string; readonly value: string }
 export const RECHERCHER_DES_MEDIATEURS_DES_ACTIVITES_KEY = keyFor<
   (input: {
     recherche: string
-  }) => Promise<ServerActionResult<readonly OptionTrouvee[], string>>
+  }) => Promise<ServerActionResult<readonly OptionTrouvee[], never>>
 >('activites.rechercher-des-mediateurs')

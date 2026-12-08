@@ -9,6 +9,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { Card } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { ACTIVER_LA_MEDIATION_NUMERIQUE_ACTION_KEY } from '../../action/activer-la-mediation-numerique.key'
+import { ACTIVER_LA_MEDIATION_NUMERIQUE_ECHECS } from '../labels/activer-la-mediation-numerique-echecs.labels'
 
 const ActivationModal = createModal({
   id: 'activate-mediation-numerique-modal',
@@ -24,7 +25,10 @@ export const CarteMediationNumerique = ({ active }: { active: boolean }) => {
       const resultat = await inject(ACTIVER_LA_MEDIATION_NUMERIQUE_ACTION_KEY)()
       ActivationModal.close()
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: ACTIVER_LA_MEDIATION_NUMERIQUE_ECHECS[resultat.error.code],
+        })
         return
       }
       router.refresh()

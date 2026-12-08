@@ -6,6 +6,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { REINITIALISER_UNE_FIXTURE_ACTION_KEY } from '../../action/reinitialiser-une-fixture.key'
+import { REINITIALISER_UNE_FIXTURE_ECHECS } from '../labels/reinitialiser-une-fixture-echecs.labels'
 
 export const BoutonReinitialiser = ({
   utilisateurId,
@@ -26,7 +27,10 @@ export const BoutonReinitialiser = ({
               priority: 'success',
               message: `${resultat.data.nom} a bien été réinitialisé`,
             }
-          : { priority: 'error', message: resultat.error },
+          : {
+              priority: 'error',
+              message: REINITIALISER_UNE_FIXTURE_ECHECS[resultat.error.code],
+            },
       )
     })
 

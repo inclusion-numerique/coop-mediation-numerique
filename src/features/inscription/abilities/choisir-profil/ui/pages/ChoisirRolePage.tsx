@@ -18,15 +18,20 @@ import {
   useAppForm,
   useHydrated,
 } from '@/libraries/formulaire/hooks'
-import type { ServerActionResult } from '@/libraries/nextjs'
+import { avecRepliReseau, type ServerActionResult } from '@/libraries/nextjs'
 import { LogoCoop } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
+import type { EchecDeChoisirProfil } from '../../domain/errors'
+import { CHOISIR_PROFIL_ECHECS } from '../labels/choisir-profil-echecs.labels'
 
 type EnregistrerProfil = (data: ChoisirProfilFormData) => Promise<
-  ServerActionResult<{
-    role: Role
-    etapeSuivante: EtapeDInscription
-  }>
+  ServerActionResult<
+    {
+      role: Role
+      etapeSuivante: EtapeDInscription
+    },
+    EchecDeChoisirProfil['_tag']
+  >
 >
 
 const roleOptions = [
@@ -49,13 +54,6 @@ const roleOptions = [
   },
 ]
 
-const erreurEnregistrement = () =>
-  createToast({
-    priority: 'error',
-    message:
-      'Une erreur est survenue lors de l’enregistrement, veuillez réessayer ultérieurement.',
-  })
-
 const defaultValues: DefaultValues<ChoisirProfilFormData> = {
   cguAcceptee: false,
 }
@@ -67,18 +65,19 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
     validators: { onSubmit: choisirProfilFormShape },
     defaultValues,
     onSubmit: async ({ value }) => {
-      try {
-        const result = await save(choisirProfilFormShape.parse(value))
+      const result = await avecRepliReseau(save)(
+        choisirProfilFormShape.parse(value),
+      )
 
-        if (!result.success) {
-          erreurEnregistrement()
-          return
-        }
-
-        router.push(cheminDeLEtape(result.data.etapeSuivante))
-      } catch {
-        erreurEnregistrement()
+      if (!result.success) {
+        createToast({
+          priority: 'error',
+          message: CHOISIR_PROFIL_ECHECS[result.error.code],
+        })
+        return
       }
+
+      router.push(cheminDeLEtape(result.data.etapeSuivante))
     },
   })
 

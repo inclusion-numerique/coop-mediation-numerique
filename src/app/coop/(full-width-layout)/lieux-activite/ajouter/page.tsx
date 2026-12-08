@@ -9,7 +9,7 @@ import { CREER_UN_LIEU_KEY } from '@/features/lieux-activite/abilities/ajouter-d
 import { RECHERCHER_DES_LIEUX_KEY } from '@/features/lieux-activite/abilities/ajouter-des-lieux-activite/action/rechercher-des-lieux.key'
 import { AjouterDesLieuxPage } from '@/features/lieux-activite/abilities/ajouter-des-lieux-activite/ui/pages/AjouterDesLieuxPage'
 import { lienDuSiteRdv } from '@/features/rdvsp/ui/presenters/liens.presenter'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const AjouterLieuPage = async () => {
   const user = await authenticateUser()
@@ -19,12 +19,12 @@ const AjouterLieuPage = async () => {
   }
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={AJOUTER_DES_LIEUX_ACTIVITE_ACTION_KEY}
       to={ajouterDesLieuxActiviteAction}
     >
-      <ClientBinder bind={CREER_UN_LIEU_KEY} to={creerUnLieuActiviteAction}>
-        <ClientBinder
+      <ActionBinder bind={CREER_UN_LIEU_KEY} to={creerUnLieuActiviteAction}>
+        <ActionBinder
           bind={RECHERCHER_DES_LIEUX_KEY}
           to={rechercherDesLieuxAAjouterAction}
         >
@@ -32,9 +32,9 @@ const AjouterLieuPage = async () => {
             retourHref="/coop/lieux-activite"
             lienDePriseDeRendezVous={lienDuSiteRdv(estMain())}
           />
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

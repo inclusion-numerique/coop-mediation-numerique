@@ -7,6 +7,9 @@ export const AJOUTER_DES_LIEUX_ACTIVITE_ACTION_KEY = keyFor<
   (
     input: z.input<typeof LieuxAAjouterValidation>,
   ) => Promise<
-    ServerActionResult<{ readonly lieux: readonly string[] }, string>
+    ServerActionResult<
+      { readonly lieux: readonly string[] },
+      'AdresseNonValidee' | 'LieuIntrouvable' | 'MediateurRequis' | 'PanierVide'
+    >
   >
 >('ajouter-des-lieux-activite.action')

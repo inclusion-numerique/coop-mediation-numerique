@@ -5,7 +5,7 @@ export const RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY = keyFor<
   () => Promise<
     ServerActionResult<
       { readonly changements: number; readonly synchroniseeLe: Date | null },
-      string
+      'CompteRdvIntrouvable' | 'NonAutorise' | 'SynchronisationEchouee'
     >
   >
 >('rattraper-rdvs-sans-webhook.action')

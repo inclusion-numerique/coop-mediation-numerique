@@ -6,6 +6,7 @@ import { TERMINER_L_USURPATION_ACTION_KEY } from '@/features/utilisateurs/abilit
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
+import { TERMINER_L_USURPATION_ECHECS } from '../labels/terminer-l-usurpation-echecs.labels'
 
 const TerminerUsurpationHeaderUserMenuItem = () => {
   const router = useRouter()
@@ -16,7 +17,10 @@ const TerminerUsurpationHeaderUserMenuItem = () => {
       const resultat = await inject(TERMINER_L_USURPATION_ACTION_KEY)()
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: TERMINER_L_USURPATION_ECHECS[resultat.error.code],
+        })
         return
       }
 

@@ -6,5 +6,14 @@ import type { LieuxAAjouterValidation } from './ajouter-des-lieux-activite.valid
 export const ENREGISTRER_LA_SELECTION_DE_LIEUX_KEY = keyFor<
   (
     input: z.input<typeof LieuxAAjouterValidation>,
-  ) => Promise<ServerActionResult<unknown, string>>
+  ) => Promise<
+    ServerActionResult<
+      unknown,
+      | 'AdresseNonValidee'
+      | 'InscriptionDejaValidee'
+      | 'InscriptionIntrouvable'
+      | 'LieuIntrouvable'
+      | 'ProfilNonChoisi'
+    >
+  >
 >('ajouter-des-lieux-activite.enregistrer-la-selection')

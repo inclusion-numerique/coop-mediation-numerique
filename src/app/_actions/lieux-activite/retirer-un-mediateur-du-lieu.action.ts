@@ -2,7 +2,6 @@
 
 import { actionBuilder } from '@/configuration/nextjs'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { RETIRER_UN_MEDIATEUR_DU_LIEU_ERRORS } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/action/retirer-un-mediateur-du-lieu.errors'
 import { RetirerUnMediateurDuLieuValidation } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/action/retirer-un-mediateur-du-lieu.validation'
 import { retirerUnMediateurDuLieu } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/domain/retirer-un-mediateur-du-lieu'
 import { envoyerLeRetraitDuLieu } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/implementations/email/envoyer-le-retrait-du-lieu.mutation'
@@ -31,31 +30,28 @@ export const retirerUnMediateurDuLieuAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(RetirerUnMediateurDuLieuValidation))
   .execute(
-    fromResult(
-      async ({ user, input }) => {
-        const retrait = await retirerUnMediateurDuLieu({
-          trouverLeRattachementEnCours,
-          envoyerLeRetraitDuLieu,
-          terminerLeRattachement,
-        })({
-          mediateurId: MediateurId(input.mediateurId),
-          lieuId: LieuId(input.lieuId),
-          auteur: {
-            userId: UtilisateurId(user.id),
-            mediateurId:
-              user.mediateur == null ? null : MediateurId(user.mediateur.id),
-            estAdministrateur: user.role === 'Admin',
-            coordonneLeMediateurRetire:
-              user.coordinateur?.mediateursCoordonnes.some(
-                ({ mediateurId }) => mediateurId === input.mediateurId,
-              ) ?? false,
-            nomAffiche: nomAffiche(user),
-          },
-          maintenant: new Date(),
-        })
+    fromResult(async ({ user, input }) => {
+      const retrait = await retirerUnMediateurDuLieu({
+        trouverLeRattachementEnCours,
+        envoyerLeRetraitDuLieu,
+        terminerLeRattachement,
+      })({
+        mediateurId: MediateurId(input.mediateurId),
+        lieuId: LieuId(input.lieuId),
+        auteur: {
+          userId: UtilisateurId(user.id),
+          mediateurId:
+            user.mediateur == null ? null : MediateurId(user.mediateur.id),
+          estAdministrateur: user.role === 'Admin',
+          coordonneLeMediateurRetire:
+            user.coordinateur?.mediateursCoordonnes.some(
+              ({ mediateurId }) => mediateurId === input.mediateurId,
+            ) ?? false,
+          nomAffiche: nomAffiche(user),
+        },
+        maintenant: new Date(),
+      })
 
-        return retrait.success ? success(undefined) : retrait
-      },
-      { onError: RETIRER_UN_MEDIATEUR_DU_LIEU_ERRORS },
-    ),
+      return retrait.success ? success(undefined) : retrait
+    }),
   )

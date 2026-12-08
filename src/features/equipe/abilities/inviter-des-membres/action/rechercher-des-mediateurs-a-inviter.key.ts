@@ -7,5 +7,5 @@ import type { RechercherDesMediateursAInviterValidation } from './rechercher-des
 export const RECHERCHER_DES_MEDIATEURS_A_INVITER_ACTION_KEY = keyFor<
   (
     input: z.input<typeof RechercherDesMediateursAInviterValidation>,
-  ) => Promise<ServerActionResult<MediateursAInviter, string>>
+  ) => Promise<ServerActionResult<MediateursAInviter, never>>
 >('rechercher-des-mediateurs-a-inviter.action')

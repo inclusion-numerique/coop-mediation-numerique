@@ -6,5 +6,5 @@ import type { AfficherRdvsDansActivitesValidation } from './afficher-rdvs-dans-a
 export const AFFICHER_RDVS_DANS_ACTIVITES_ACTION_KEY = keyFor<
   (
     input: z.input<typeof AfficherRdvsDansActivitesValidation>,
-  ) => Promise<ServerActionResult<void, string>>
+  ) => Promise<ServerActionResult<void, 'CompteRdvIntrouvable'>>
 >('afficher-rdvs-dans-activites.action')

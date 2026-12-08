@@ -4,7 +4,6 @@ import { actionBuilder } from '@/configuration/nextjs'
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
-import { CREER_UN_TAG_ERRORS } from '@/features/tags/abilities/creer-un-tag/action/creer-un-tag.errors'
 import type { Visibilite } from '@/features/tags/abilities/creer-un-tag/action/creer-un-tag.validation'
 import { CreerUnTagValidation } from '@/features/tags/abilities/creer-un-tag/action/creer-un-tag.validation'
 import { creerUnTag } from '@/features/tags/abilities/creer-un-tag/domain/creer-un-tag'
@@ -33,18 +32,15 @@ export const creerUnTagAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(CreerUnTagValidation))
   .execute(
-    fromResult(
-      async ({ user, input }) => {
-        const acteur = acteurDe(profilDeLaSession(user))
-        const cree = await creerUnTag({ enregistrer: enregistrerUnTag })({
-          acteur,
-          nom: NomDuTag(input.nom),
-          description: DescriptionDuTag.safe(input.description ?? ''),
-          visibilite: visibiliteChoisie(input.visibilite),
-        })
+    fromResult(async ({ user, input }) => {
+      const acteur = acteurDe(profilDeLaSession(user))
+      const cree = await creerUnTag({ enregistrer: enregistrerUnTag })({
+        acteur,
+        nom: NomDuTag(input.nom),
+        description: DescriptionDuTag.safe(input.description ?? ''),
+        visibilite: visibiliteChoisie(input.visibilite),
+      })
 
-        return cree.success ? success(tagAffiche(acteur)(cree.data)) : cree
-      },
-      { onError: CREER_UN_TAG_ERRORS },
-    ),
+      return cree.success ? success(tagAffiche(acteur)(cree.data)) : cree
+    }),
   )

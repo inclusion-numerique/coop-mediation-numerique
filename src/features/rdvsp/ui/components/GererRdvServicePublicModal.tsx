@@ -18,6 +18,8 @@ import {
   type StatutIntegration,
   statutDuCompteDeLaSession,
 } from '../../domain/compte/sante-compte'
+import { DECLENCHER_SYNCHRONISATION_ECHECS } from '../labels/declencher-synchronisation-echecs.labels'
+import { DECONNECTER_COMPTE_RDV_ECHECS } from '../labels/deconnecter-compte-rdv-echecs.labels'
 import RdvServicePublicStatusTag from './RdvServicePublicStatusTag'
 
 export const GererRdvServicePublicModalInstance = createModal({
@@ -70,8 +72,7 @@ const GererRdvServicePublicModal = ({
       setDeconnexionEnCours(false)
       createToast({
         priority: 'error',
-        message:
-          'Une erreur est survenue lors de la déconnexion de votre compte RDV Service Public.',
+        message: DECONNECTER_COMPTE_RDV_ECHECS[result.error.code],
       })
       return
     }
@@ -93,9 +94,10 @@ const GererRdvServicePublicModal = ({
     setSynchronisationEnCours(false)
 
     if (!resultat.success) {
-      setError(resultat.error)
+      const message = DECLENCHER_SYNCHRONISATION_ECHECS[resultat.error.code]
+      setError(message)
       setStatus('enPanne')
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({ priority: 'error', message })
       return
     }
 

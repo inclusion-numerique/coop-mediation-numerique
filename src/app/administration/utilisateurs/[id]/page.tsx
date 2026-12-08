@@ -92,7 +92,7 @@ import {
   mediateurDe,
   UtilisateurId,
 } from '@/features/utilisateurs/domain'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata = {
   title: metadataTitle('Utilisateurs - Détails'),
@@ -266,39 +266,39 @@ const Page = async (props: {
   ])
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RELANCER_UNE_INVITATION_ACTION_KEY}
       to={relancerUneInvitationAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={ANNULER_UNE_INVITATION_ACTION_KEY}
         to={annulerUneInvitationAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={RETIRER_UN_MEMBRE_ACTION_KEY}
           to={retirerUnMembreAction}
         >
-          <ClientBinder
+          <ActionBinder
             bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
             to={supprimerUnAncienMembreAction}
           >
-            <ClientBinder
+            <ActionBinder
               bind={REGLER_LA_VISIBILITE_CARTO_ACTION_KEY}
               to={reglerLaVisibiliteCartoAction}
             >
-              <ClientBinder
+              <ActionBinder
                 bind={SUPPRIMER_LE_COMPTE_ACTION_KEY}
                 to={supprimerCompteAction}
               >
-                <ClientBinder
+                <ActionBinder
                   bind={DECONNECTER_UN_UTILISATEUR_ACTION_KEY}
                   to={deconnecterUnUtilisateurAction}
                 >
-                  <ClientBinder
+                  <ActionBinder
                     bind={CHANGER_LES_ROLES_ACTION_KEY}
                     to={changerLesRolesAction}
                   >
-                    <ClientBinder
+                    <ActionBinder
                       bind={USURPER_UN_UTILISATEUR_ACTION_KEY}
                       to={usurperUnUtilisateurAction}
                     >
@@ -351,15 +351,15 @@ const Page = async (props: {
                           statistiques,
                         }}
                       />
-                    </ClientBinder>
-                  </ClientBinder>
-                </ClientBinder>
-              </ClientBinder>
-            </ClientBinder>
-          </ClientBinder>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+                    </ActionBinder>
+                  </ActionBinder>
+                </ActionBinder>
+              </ActionBinder>
+            </ActionBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

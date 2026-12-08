@@ -33,7 +33,6 @@ import { appliquerLeRetraitDesTags } from '@/features/tags/abilities/retirer-les
 import { lireLesTagsDuCompte } from '@/features/tags/abilities/retirer-les-tags-d-un-compte/implementations/prisma/tags-du-compte.query'
 import { role } from '@/features/tags/domain'
 import { lireLesTagsDetenus } from '@/features/tags/implementations/prisma/tags-detenus.query'
-import { SUPPRIMER_COMPTE_ERRORS } from '@/features/utilisateurs/abilities/supprimer-compte/action/supprimer-compte.errors'
 import { SupprimerCompteValidation } from '@/features/utilisateurs/abilities/supprimer-compte/action/supprimer-compte.validation'
 import type {
   EffacementDatee,
@@ -141,19 +140,17 @@ export const supprimerCompteAction = actionBuilder()
   .use(withAdmin())
   .use(withInput(SupprimerCompteValidation))
   .execute(
-    fromResult(
-      ({ input, user }) =>
-        supprimerCompteAvec(
-          supprimerComptePorts,
-          synchroniserPersonne,
-        )({
-          cible: UtilisateurId.safe(input.utilisateurId),
-          auteur: {
-            _tag: 'administrateur',
-            administrateurId: AuteurId(user.id),
-          },
-          maintenant: new Date(),
-        }),
-      { onError: SUPPRIMER_COMPTE_ERRORS },
+    fromResult(({ input, user }) =>
+      supprimerCompteAvec(
+        supprimerComptePorts,
+        synchroniserPersonne,
+      )({
+        cible: UtilisateurId.safe(input.utilisateurId),
+        auteur: {
+          _tag: 'administrateur',
+          administrateurId: AuteurId(user.id),
+        },
+        maintenant: new Date(),
+      }),
     ),
   )

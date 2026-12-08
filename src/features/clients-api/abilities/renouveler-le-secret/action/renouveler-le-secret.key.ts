@@ -6,5 +6,7 @@ import type { RenouvelerLeSecretValidation } from './renouveler-le-secret.valida
 export const RENOUVELER_LE_SECRET_ACTION_KEY = keyFor<
   (
     input: z.input<typeof RenouvelerLeSecretValidation>,
-  ) => Promise<ServerActionResult<{ readonly secret: string }, string>>
+  ) => Promise<
+    ServerActionResult<{ readonly secret: string }, 'ClientApiIntrouvable'>
+  >
 >('renouveler-le-secret.action')

@@ -9,5 +9,5 @@ export const RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY = keyFor<
   (input: {
     genre: GenreDuLieuRecherche
     recherche: string
-  }) => Promise<ServerActionResult<readonly OptionTrouvee[], string>>
+  }) => Promise<ServerActionResult<readonly OptionTrouvee[], never>>
 >('activites.rechercher-les-lieux-des-activites')

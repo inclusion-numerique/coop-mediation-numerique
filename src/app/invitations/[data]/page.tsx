@@ -19,7 +19,7 @@ import { lireLeCoordinateur } from '@/features/equipe/implementations/prisma/coo
 import { lireUneInvitation } from '@/features/equipe/implementations/prisma/invitation.query'
 import { default as ReponseAInvitation } from '@/features/equipe/ui/slots/ReponseAInvitation.slot'
 import type { EncodedState } from '@/libraries/etat-encode'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const consulterUneInvitation = consulterUneInvitationAvec({
   lireUneInvitation,
@@ -48,11 +48,11 @@ const InvitationPage = async (props: {
   if (vue.type === 'DejaTraitee') return <InvitationPlusValide />
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={ACCEPTER_UNE_INVITATION_ACTION_KEY}
       to={accepterUneInvitationAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={REFUSER_UNE_INVITATION_ACTION_KEY}
         to={refuserUneInvitationAction}
       >
@@ -68,8 +68,8 @@ const InvitationPage = async (props: {
             />
           }
         />
-      </ClientBinder>
-    </ClientBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

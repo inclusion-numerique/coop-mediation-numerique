@@ -17,13 +17,7 @@ import {
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { VALIDER_ACTION_KEY } from '../../action/valider.key'
-
-const erreurValidation = () =>
-  createToast({
-    priority: 'error',
-    message:
-      'Une erreur est survenue lors de l’enregistrement, veuillez réessayer ultérieurement.',
-  })
+import { VALIDER_ECHECS } from '../labels/valider-echecs.labels'
 
 const ValiderInscriptionForm = ({
   mustAcceptCgu = false,
@@ -42,25 +36,24 @@ const ValiderInscriptionForm = ({
     validators: { onSubmit: ValiderValidation },
     defaultValues,
     onSubmit: async ({ value }) => {
-      try {
-        const result = await inject(VALIDER_ACTION_KEY)(
-          ValiderValidation.parse(value),
-        )
+      const result = await inject(VALIDER_ACTION_KEY)(
+        ValiderValidation.parse(value),
+      )
 
-        if (!result.success) {
-          erreurValidation()
-          return
-        }
-
-        router.push('/en-savoir-plus')
-        router.refresh()
+      if (!result.success) {
         createToast({
-          priority: 'success',
-          message: 'Votre inscription a bien été validée !',
+          priority: 'error',
+          message: VALIDER_ECHECS[result.error.code],
         })
-      } catch {
-        erreurValidation()
+        return
       }
+
+      router.push('/en-savoir-plus')
+      router.refresh()
+      createToast({
+        priority: 'success',
+        message: 'Votre inscription a bien été validée !',
+      })
     },
   })
 

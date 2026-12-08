@@ -6,5 +6,7 @@ import type { RetirerUnMediateurDuLieuValidation } from './retirer-un-mediateur-
 export const RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY = keyFor<
   (
     input: z.input<typeof RetirerUnMediateurDuLieuValidation>,
-  ) => Promise<ServerActionResult<unknown, string>>
+  ) => Promise<
+    ServerActionResult<unknown, 'PasEnActiviteSurCeLieu' | 'RetraitNonAutorise'>
+  >
 >('retirer-un-mediateur-du-lieu.action')

@@ -33,7 +33,7 @@ import RdvsAccueil from '@/features/rdvsp/abilities/consulter-rdvs-accueil/ui/sl
 import { rendezVousLies } from '@/features/rdvsp/abilities/lister-les-rdvs-des-activites/implementations/prisma/rdvs-des-activites.query'
 import { UtilisateurCoopId } from '@/features/rdvsp/domain/identifiants/utilisateur-coop-id'
 import { lienDeConnexionARdvServicePublic } from '@/features/rdvsp/implementations/oauth/rdvsp-oauth-callback.client'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Accueil'),
@@ -97,11 +97,11 @@ const Page = async () => {
   const rdv = consultationRdv.data
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RAFRAICHIR_ACCUEIL_RDV_ACTION_KEY}
       to={rafraichirAccueilRdvAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
         to={supprimerUneActiviteDeMediationAction}
       >
@@ -124,8 +124,8 @@ const Page = async () => {
             />
           }
         />
-      </ClientBinder>
-    </ClientBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

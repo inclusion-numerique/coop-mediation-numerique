@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { QUITTER_UNE_EQUIPE_ACTION_KEY } from '../../action/quitter-une-equipe.key'
+import { QUITTER_UNE_EQUIPE_ECHECS } from '../labels/quitter-une-equipe-echecs.labels'
 
 const modale = createModal({
   id: 'leave-team-modal',
@@ -26,7 +27,10 @@ const BoutonQuitterLEquipe = ({
 
     if (!resultat.success) {
       modale.close()
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message: QUITTER_UNE_EQUIPE_ECHECS[resultat.error.code],
+      })
       return
     }
 

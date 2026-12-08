@@ -6,5 +6,7 @@ import type { CreerUnTagValidation } from './creer-un-tag.validation'
 export const CREER_UN_TAG_ACTION_KEY = keyFor<
   (
     input: z.input<typeof CreerUnTagValidation>,
-  ) => Promise<ServerActionResult<{ readonly nom: string }, string>>
+  ) => Promise<
+    ServerActionResult<{ readonly nom: string }, 'VisibiliteNonAutorisee'>
+  >
 >('creer-un-tag.action')

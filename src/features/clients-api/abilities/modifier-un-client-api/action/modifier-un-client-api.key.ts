@@ -6,5 +6,10 @@ import type { ModifierUnClientApiValidation } from './modifier-un-client-api.val
 export const MODIFIER_UN_CLIENT_API_ACTION_KEY = keyFor<
   (
     input: z.input<typeof ModifierUnClientApiValidation>,
-  ) => Promise<ServerActionResult<{ readonly clientApiId: string }, string>>
+  ) => Promise<
+    ServerActionResult<
+      { readonly clientApiId: string },
+      'ClientApiIntrouvable' | 'NomDejaPris'
+    >
+  >
 >('modifier-un-client-api.action')

@@ -5,7 +5,7 @@ export const RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY = keyFor<
   (input: {
     recherche: string
     exclues: string[]
-  }) => Promise<ServerActionResult<readonly OptionDEmployeuse[], string>>
+  }) => Promise<ServerActionResult<readonly OptionDEmployeuse[], never>>
 >('activites.rechercher-les-employeuses-de-la-liste')
 
 export type OptionDEmployeuse = {

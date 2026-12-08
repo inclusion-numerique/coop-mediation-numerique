@@ -26,7 +26,7 @@ import {
   filtresUtilisateursDesFiltres,
 } from '@/features/utilisateurs/ui/filtres/utilisateurs.filtre'
 import { barreDesUtilisateurs } from '@/features/utilisateurs/ui/presenters/barre-des-utilisateurs.presenter'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 import { motsDe } from '@/libraries/texte'
 
 export const metadata = {
@@ -72,19 +72,19 @@ const Page = async (props: {
   })
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_DES_COMMUNES_ACTION_KEY}
       to={rechercherDesCommunesAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_DES_LIEUX_ACTION_KEY}
         to={rechercherDesLieuxAction}
       >
-        <ClientBinder
+        <ActionBinder
           bind={RECHERCHER_DES_EMPLOYEUSES_ACTION_KEY}
           to={rechercherDesEmployeusesAction}
         >
-          <ClientBinder
+          <ActionBinder
             bind={RECHERCHER_DES_COORDINATEURS_ACTION_KEY}
             to={rechercherDesCoordinateursAction}
           >
@@ -103,10 +103,10 @@ const Page = async (props: {
                 />
               }
             />
-          </ClientBinder>
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

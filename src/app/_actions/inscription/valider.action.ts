@@ -10,7 +10,6 @@ import {
   lireLesInvitationsDe,
 } from '@/features/equipe/abilities/accepter-les-invitations-en-attente/implementations/prisma/mediateur-invite.query'
 import { UtilisateurId as UtilisateurDeLEquipe } from '@/features/equipe/domain'
-import { VALIDER_ERRORS } from '@/features/inscription/abilities/valider/action/valider.errors'
 import { ValiderValidation } from '@/features/inscription/abilities/valider/action/valider.validation'
 import { valider } from '@/features/inscription/abilities/valider/domain/valider'
 import { enregistrerValidation } from '@/features/inscription/abilities/valider/implementations/prisma/enregistrer-validation.mutation'
@@ -53,15 +52,12 @@ export const validerAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(ValiderValidation))
   .execute(
-    fromResult(
-      async ({ user }) => {
-        const resultat = await validerLInscription({
-          userId: UtilisateurId(user.id),
-          maintenant: new Date(),
-        })
+    fromResult(async ({ user }) => {
+      const resultat = await validerLInscription({
+        userId: UtilisateurId(user.id),
+        maintenant: new Date(),
+      })
 
-        return resultat.success ? success(undefined) : resultat
-      },
-      { onError: VALIDER_ERRORS },
-    ),
+      return resultat.success ? success(undefined) : resultat
+    }),
   )

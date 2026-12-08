@@ -10,6 +10,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { RETIRER_UN_MEMBRE_ACTION_KEY } from '../../action/retirer-un-membre.key'
+import { RETIRER_UN_MEMBRE_ECHECS } from '../labels/retirer-un-membre-echecs.labels'
 
 const BoutonRetirerUnMembre = ({
   mediateurId,
@@ -45,7 +46,10 @@ const BoutonRetirerUnMembre = ({
     close()
 
     if (!resultat.success) {
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message: RETIRER_UN_MEMBRE_ECHECS[resultat.error.code],
+      })
       return
     }
 

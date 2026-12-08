@@ -14,7 +14,7 @@ import { LancerLesRelancesDInscription } from '@/features/utilisateurs/abilities
 import { RELANCER_LES_INSCRITS_INACTIFS_ACTION_KEY } from '@/features/utilisateurs/abilities/relancer-les-inscrits-inactifs/action/relancer-les-inscrits-inactifs.key'
 import { LancerLesRelancesDesInscrits } from '@/features/utilisateurs/abilities/relancer-les-inscrits-inactifs/ui/slots/LancerLesRelancesDesInscrits.slot'
 import { OutilsAdministrateurPage } from '@/features/utilisateurs/ui/pages/OutilsAdministrateurPage'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata = {
   title: metadataTitle('Outils administrateur'),
@@ -33,12 +33,12 @@ const Page = async () => {
   return (
     <OutilsAdministrateurPage
       maintenance={
-        <ClientBinder
+        <ActionBinder
           bind={REGLER_LA_MAINTENANCE_ACTION_KEY}
           to={reglerLaMaintenanceAction}
         >
           <ReglageDeLaMaintenance etat={maintenance} historique={historique} />
-        </ClientBinder>
+        </ActionBinder>
       }
       exportDesAccompagnements={
         <LierLeSignaleur>
@@ -47,18 +47,18 @@ const Page = async () => {
       }
       relances={
         <>
-          <ClientBinder
+          <ActionBinder
             bind={RELANCER_LES_INSCRIPTIONS_INACHEVEES_ACTION_KEY}
             to={relancerLesInscriptionsInacheveesAction}
           >
             <LancerLesRelancesDInscription />
-          </ClientBinder>
-          <ClientBinder
+          </ActionBinder>
+          <ActionBinder
             bind={RELANCER_LES_INSCRITS_INACTIFS_ACTION_KEY}
             to={relancerLesInscritsInactifsAction}
           >
             <LancerLesRelancesDesInscrits />
-          </ClientBinder>
+          </ActionBinder>
         </>
       }
     />

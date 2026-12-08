@@ -17,7 +17,7 @@ import { visibilitesProposees } from '@/features/tags/abilities/creer-un-tag/ui/
 import { tagsInitiauxAvec } from '@/features/tags/abilities/rechercher-des-tags/implementations/prisma/tags-initiaux-par.query'
 import { acteurDe } from '@/features/tags/implementations/session/acteur.transfer'
 import { tagAffiche } from '@/features/tags/ui/presenters/tag-affiche.presenter'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const CreateCraEvenementPage = async ({
   searchParams,
@@ -46,19 +46,19 @@ const CreateCraEvenementPage = async ({
   })
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ACTION_KEY}
       to={enregistrerUneActiviteDeCoordinationAction}
     >
-      <ClientBinder
+      <ActionBinder
         bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
         to={rechercherDesTagsDuCraAction}
       >
-        <ClientBinder bind={CREER_UN_TAG_DU_CRA_KEY} to={creerUnTagAction}>
+        <ActionBinder bind={CREER_UN_TAG_DU_CRA_KEY} to={creerUnTagAction}>
           <CraEvenementPage {...saisie} retour={retour} />
-        </ClientBinder>
-      </ClientBinder>
-    </ClientBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
   )
 }
 

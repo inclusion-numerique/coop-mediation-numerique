@@ -5,7 +5,6 @@ import { signaler } from '@/configuration/telemetry/serveur'
 import { withAdmin } from '@/features/authentification/middlewares/with-admin'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { synchroniserPersonne } from '@/features/registre-des-personnes/implementations/prisma/registre-personne.mutation'
-import { FUSIONNER_DES_COMPTES_ERRORS } from '@/features/utilisateurs/abilities/fusionner-des-comptes/action/fusionner-des-comptes.errors'
 import { FusionnerDesComptesValidation } from '@/features/utilisateurs/abilities/fusionner-des-comptes/action/fusionner-des-comptes.validation'
 import { fusionnerDesComptes } from '@/features/utilisateurs/abilities/fusionner-des-comptes/domain/fusionner-des-comptes'
 import { comptesAFusionner } from '@/features/utilisateurs/abilities/fusionner-des-comptes/implementations/prisma/comptes-a-fusionner.query'
@@ -36,19 +35,16 @@ export const fusionnerDesComptesAction = actionBuilder()
   .use(withAdmin())
   .use(withInput(FusionnerDesComptesValidation))
   .execute(
-    fromResult(
-      async ({ input }) => {
-        const resultat = await fusionnerDesComptesAvec(synchroniserPersonne)({
-          sourceId: UtilisateurId.safe(input.sourceId),
-          cibleId: UtilisateurId.safe(input.cibleId),
-          maintenant: new Date(),
-        })
-        if (!resultat.success) return resultat
-        const { retraitDeLaSource } = resultat.data
-        if (retraitDeLaSource._tag === 'NonRetire')
-          signaler(retraitDeLaSource.echec.cause)
-        return success(undefined)
-      },
-      { onError: FUSIONNER_DES_COMPTES_ERRORS },
-    ),
+    fromResult(async ({ input }) => {
+      const resultat = await fusionnerDesComptesAvec(synchroniserPersonne)({
+        sourceId: UtilisateurId.safe(input.sourceId),
+        cibleId: UtilisateurId.safe(input.cibleId),
+        maintenant: new Date(),
+      })
+      if (!resultat.success) return resultat
+      const { retraitDeLaSource } = resultat.data
+      if (retraitDeLaSource._tag === 'NonRetire')
+        signaler(retraitDeLaSource.echec.cause)
+      return success(undefined)
+    }),
   )

@@ -5,5 +5,5 @@ import { keyFor } from '@/libraries/nextjs/injection'
 export const RECHERCHER_DES_LIEUX_KEY = keyFor<
   (input: {
     recherche: string
-  }) => Promise<ServerActionResult<SuggestionsDeLieux, string>>
+  }) => Promise<ServerActionResult<SuggestionsDeLieux, never>>
 >('ajouter-des-lieux-activite.rechercher-des-lieux')

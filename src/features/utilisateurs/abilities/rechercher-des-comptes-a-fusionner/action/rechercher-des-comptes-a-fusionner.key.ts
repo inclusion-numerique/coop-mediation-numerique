@@ -7,5 +7,5 @@ import type { RechercherDesComptesAFusionnerValidation } from './rechercher-des-
 export const RECHERCHER_DES_COMPTES_A_FUSIONNER_ACTION_KEY = keyFor<
   (
     input: z.input<typeof RechercherDesComptesAFusionnerValidation>,
-  ) => Promise<ServerActionResult<readonly CompteTrouve[], string>>
+  ) => Promise<ServerActionResult<readonly CompteTrouve[], never>>
 >('rechercher-des-comptes-a-fusionner.action')

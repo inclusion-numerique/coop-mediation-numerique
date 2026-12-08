@@ -30,7 +30,7 @@ import { AccesReserveAuxUtilisateurs } from '@/features/navigation/ui/slots/Acce
 import Header from '@/features/navigation/ui/slots/Header.slot'
 import PublicFooter from '@/features/navigation/ui/slots/PublicFooter.slot'
 import TerminerUsurpationHeaderUserMenuItem from '@/features/utilisateurs/abilities/terminer-l-usurpation/ui/slots/TerminerUsurpationHeaderUserMenuItem.slot'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 const Layout = async ({ children }: PropsWithChildren) => {
   const user = await authenticateUser()
@@ -89,12 +89,12 @@ const Layout = async ({ children }: PropsWithChildren) => {
         pied={<PublicFooter />}
       >
         <InscriptionStepsLayout>
-          <ClientBinder
+          <ActionBinder
             bind={CHOISIR_LA_VISIBILITE_APRES_RUPTURE_ACTION_KEY}
             to={choisirLaVisibiliteApresRuptureAction}
           >
             <ChoixDeVisibiliteApresRupture />
-          </ClientBinder>
+          </ActionBinder>
         </InscriptionStepsLayout>
       </CoopShellLayout>
     )
@@ -124,7 +124,7 @@ const Layout = async ({ children }: PropsWithChildren) => {
         pied={<PublicFooter />}
       >
         <InscriptionStepsLayout>
-          <ClientBinder
+          <ActionBinder
             bind={CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY}
             to={confirmerLEmployeuseApresRuptureAction}
           >
@@ -136,7 +136,7 @@ const Layout = async ({ children }: PropsWithChildren) => {
                 )}
               />
             </LierLaDeconnexion>
-          </ClientBinder>
+          </ActionBinder>
         </InscriptionStepsLayout>
       </CoopShellLayout>
     )

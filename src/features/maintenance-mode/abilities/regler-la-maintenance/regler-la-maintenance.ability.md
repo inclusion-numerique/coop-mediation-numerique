@@ -42,7 +42,7 @@
 
 * Étant donné une maintenance en cours avec le message "Bascule de la base"
 * Quand un compte de rôle "User" tente une modification
-* Alors la modification est refusée avec le message "Bascule de la base"
+* Alors la modification est refusée pour cause de maintenance
 
 ### Scénario: Un administrateur modifie pendant la maintenance
 

@@ -5,24 +5,24 @@ import { metadataTitle } from '@/configuration/projet'
 import { INVITER_DES_MEMBRES_ACTION_KEY } from '@/features/equipe/abilities/inviter-des-membres/action/inviter-des-membres.key'
 import { RECHERCHER_DES_MEDIATEURS_A_INVITER_ACTION_KEY } from '@/features/equipe/abilities/inviter-des-membres/action/rechercher-des-mediateurs-a-inviter.key'
 import { InviterMembresPage } from '@/features/equipe/abilities/inviter-des-membres/ui/pages/InviterMembresPage'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Inviter des membres - Mon équipe'),
 }
 
 const Page = () => (
-  <ClientBinder
+  <ActionBinder
     bind={INVITER_DES_MEMBRES_ACTION_KEY}
     to={inviterDesMembresAction}
   >
-    <ClientBinder
+    <ActionBinder
       bind={RECHERCHER_DES_MEDIATEURS_A_INVITER_ACTION_KEY}
       to={rechercherDesMediateursAInviterAction}
     >
       <InviterMembresPage />
-    </ClientBinder>
-  </ClientBinder>
+    </ActionBinder>
+  </ActionBinder>
 )
 
 export default Page

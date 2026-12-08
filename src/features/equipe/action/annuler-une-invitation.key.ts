@@ -5,5 +5,10 @@ export const ANNULER_UNE_INVITATION_ACTION_KEY = keyFor<
   (input: {
     email: string
     coordinateurId: string
-  }) => Promise<ServerActionResult<void, string>>
+  }) => Promise<
+    ServerActionResult<
+      void,
+      'ActionNonAutorisee' | 'InvitationDejaTraitee' | 'InvitationIntrouvable'
+    >
+  >
 >('annuler-une-invitation.action')

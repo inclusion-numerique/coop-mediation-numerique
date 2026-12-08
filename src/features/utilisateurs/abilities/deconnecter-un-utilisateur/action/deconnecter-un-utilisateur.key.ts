@@ -6,5 +6,10 @@ import type { DeconnecterUnUtilisateurValidation } from './deconnecter-un-utilis
 export const DECONNECTER_UN_UTILISATEUR_ACTION_KEY = keyFor<
   (
     input: z.input<typeof DeconnecterUnUtilisateurValidation>,
-  ) => Promise<ServerActionResult<{ readonly sessionsFermees: number }, string>>
+  ) => Promise<
+    ServerActionResult<
+      { readonly sessionsFermees: number },
+      'UtilisateurIntrouvable'
+    >
+  >
 >('deconnecter-un-utilisateur.action')

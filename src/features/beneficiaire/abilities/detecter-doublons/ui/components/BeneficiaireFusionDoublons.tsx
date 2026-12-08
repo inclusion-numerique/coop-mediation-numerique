@@ -14,6 +14,7 @@ import { telephoneDisplayString } from '@/libraries/telephone'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { FUSIONNER_DES_BENEFICIAIRES_KEY } from '../../action/fusionner-des-beneficiaires.key'
+import { FUSIONNER_BENEFICIAIRES_ECHECS } from '../labels/fusionner-beneficiaires-echecs.labels'
 
 type BeneficiairesDoublonsPageData = Awaited<ReturnType<DetecterDoublons>>
 
@@ -139,7 +140,7 @@ const BeneficiaireFusionDoublons = ({
       setPending(false)
       createToast({
         priority: 'error',
-        message: 'Une erreur est survenue lors de la fusion des doublons',
+        message: FUSIONNER_BENEFICIAIRES_ECHECS[result.error.code],
       })
       return
     }

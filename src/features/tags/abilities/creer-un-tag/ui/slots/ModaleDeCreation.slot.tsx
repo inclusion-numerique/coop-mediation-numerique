@@ -19,6 +19,7 @@ import {
   CreerUnTagValidation,
   type ValeursDeCreationDeTag,
 } from '../../action/creer-un-tag.validation'
+import { CREER_UN_TAG_ECHECS } from '../labels/creer-un-tag-echecs.labels'
 import {
   cleDeLaVisibilite,
   type OptionDeVisibilite,
@@ -70,7 +71,7 @@ export const ModaleDeCreation = ({
       if (!resultat.success) {
         createToast({
           priority: 'error',
-          message: 'Une erreur est survenue lors de la création du tag.',
+          message: CREER_UN_TAG_ECHECS[resultat.error.code],
         })
         return
       }

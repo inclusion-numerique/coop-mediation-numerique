@@ -10,6 +10,8 @@ import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { CREER_ACTIVITE_DEPUIS_RDV_ACTION_KEY } from '../../action/creer-activite-depuis-rdv.key'
 import { METTRE_A_JOUR_STATUT_RDV_ACTION_KEY } from '../../action/mettre-a-jour-statut-rdv.key'
+import { CREER_ACTIVITE_DEPUIS_RDV_ECHECS } from '../labels/creer-activite-depuis-rdv-echecs.labels'
+import { METTRE_A_JOUR_STATUT_RDV_ECHECS } from '../labels/mettre-a-jour-statut-rdv-echecs.labels'
 
 export type RdvASaisir = {
   readonly id: number
@@ -50,7 +52,7 @@ const SaisieDuStatutDuRdv = ({
       setPreparationCraEnCours(false)
       createToast({
         priority: 'error',
-        message: 'Une erreur est survenue lors de la création du CRA',
+        message: CREER_ACTIVITE_DEPUIS_RDV_ECHECS[result.error.code],
       })
       return
     }
@@ -72,7 +74,7 @@ const SaisieDuStatutDuRdv = ({
       setMiseAJourEnCours(false)
       createToast({
         priority: 'error',
-        message: 'Une erreur est survenue lors de la mise à jour du statut',
+        message: METTRE_A_JOUR_STATUT_RDV_ECHECS[result.error.code],
       })
       return
     }

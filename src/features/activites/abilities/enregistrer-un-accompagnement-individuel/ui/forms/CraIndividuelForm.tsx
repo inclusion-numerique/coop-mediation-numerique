@@ -46,6 +46,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import type { SelectOption } from '@/libraries/ui'
 import { yesNoBooleanOptions } from '@/libraries/ui'
 import { createToast } from '@/libraries/ui/toast'
+import { ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ECHECS } from '../labels/enregistrer-un-accompagnement-individuel-echecs.labels'
 
 const CraIndividuelForm = ({
   defaultValues,
@@ -81,7 +82,13 @@ const CraIndividuelForm = ({
         ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ACTION_KEY,
       )(saisieDeLAccompagnementIndividuel(CraIndividuelValidation.parse(value)))
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message:
+            ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ECHECS[
+              resultat.error.code
+            ],
+        })
         return
       }
       createToast({

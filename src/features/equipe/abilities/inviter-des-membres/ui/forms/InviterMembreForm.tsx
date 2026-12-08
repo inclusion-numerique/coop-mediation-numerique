@@ -15,6 +15,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { INVITER_DES_MEMBRES_ACTION_KEY } from '../../action/inviter-des-membres.key'
 import { RechercheDePersonne } from '../components/RechercheDePersonne'
+import { INVITER_DES_MEMBRES_ECHECS } from '../labels/inviter-des-membres-echecs.labels'
 import { issueDeLInvitation } from '../presenters/mediateurs-a-inviter.presenter'
 import { personneAInviterComboBox } from './PersonneAInviterComboBox'
 import {
@@ -57,7 +58,10 @@ const InviterMembreForm = () => {
       })
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: INVITER_DES_MEMBRES_ECHECS[resultat.error.code],
+        })
         return
       }
 

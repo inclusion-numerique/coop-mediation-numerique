@@ -15,7 +15,7 @@ import {
   doitRenseignerSonEmployeuse,
   ProfilInscription,
 } from '@/features/inscription/domain'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -59,7 +59,7 @@ const StructureEmployeuseLieuxActivitePageRoute = async () => {
   }
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={AJOUTER_STRUCTURE_EMPLOYEUSE_EN_LIEU_ACTION_KEY}
       to={ajouterStructureEmployeuseEnLieuAction}
     >
@@ -70,7 +70,7 @@ const StructureEmployeuseLieuxActivitePageRoute = async () => {
           />
         }
       />
-    </ClientBinder>
+    </ActionBinder>
   )
 }
 

@@ -3,7 +3,6 @@
 import { actionBuilder } from '@/configuration/nextjs'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { lieuxSoumis } from '@/features/inscription/abilities/renseigner-lieux-activite/action/lieux-soumis.transfer'
-import { RENSEIGNER_LIEUX_ACTIVITE_ERRORS } from '@/features/inscription/abilities/renseigner-lieux-activite/action/renseigner-lieux-activite.errors'
 import { RenseignerLieuxActiviteValidation } from '@/features/inscription/abilities/renseigner-lieux-activite/action/renseigner-lieux-activite.validation'
 import type { EchecDeRenseignerLieuxActivite } from '@/features/inscription/abilities/renseigner-lieux-activite/domain'
 import { renseignerLieuxActivite } from '@/features/inscription/abilities/renseigner-lieux-activite/domain/renseigner-lieux-activite'
@@ -72,6 +71,5 @@ export const renseignerLieuxActiviteAction = actionBuilder()
 
         return resultat.success ? success(undefined) : resultat
       },
-      { onError: RENSEIGNER_LIEUX_ACTIVITE_ERRORS },
     ),
   )

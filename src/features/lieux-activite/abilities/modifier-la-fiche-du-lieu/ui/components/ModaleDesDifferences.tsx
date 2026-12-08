@@ -9,6 +9,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { APPLIQUER_LES_DIFFERENCES_ACTION_KEY } from '../../action/appliquer-les-differences.key'
 import type { OrigineDuChoix } from '../../domain'
+import { APPLIQUER_LES_DIFFERENCES_ECHECS } from '../labels/appliquer-les-differences-echecs.labels'
 import type { DifferenceAffichee } from '../presenters/reprise-externe.presenter'
 import type { ValeurAffichee } from '../presenters/valeur-affichee.presenter'
 import { HorairesDOuverture } from './vues/HorairesDOuverture'
@@ -135,8 +136,7 @@ export const ModaleDesDifferences = ({
       if (!resultat.success) {
         createToast({
           priority: 'error',
-          message:
-            'Une erreur est survenue lors de l’enregistrement. Veuillez réessayer.',
+          message: APPLIQUER_LES_DIFFERENCES_ECHECS[resultat.error.code],
         })
         return
       }

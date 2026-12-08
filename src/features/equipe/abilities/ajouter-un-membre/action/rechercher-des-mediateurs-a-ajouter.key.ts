@@ -7,5 +7,5 @@ import type { RechercherDesMediateursAAjouterValidation } from './rechercher-des
 export const RECHERCHER_DES_MEDIATEURS_A_AJOUTER_ACTION_KEY = keyFor<
   (
     input: z.input<typeof RechercherDesMediateursAAjouterValidation>,
-  ) => Promise<ServerActionResult<readonly MediateurAAjouter[], string>>
+  ) => Promise<ServerActionResult<readonly MediateurAAjouter[], never>>
 >('rechercher-des-mediateurs-a-ajouter.action')

@@ -7,6 +7,7 @@ import { hrefDeModificationDuLieu } from '@/features/lieux-activite/ui/presenter
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { FUSIONNER_DES_LIEUX_ACTION_KEY } from '../../action/fusionner-des-lieux.key'
+import { FUSIONNER_DES_LIEUX_ECHECS } from '../labels/fusionner-des-lieux-echecs.labels'
 
 const ValiderLaFusion = ({
   sourceStructure,
@@ -26,36 +27,28 @@ const ValiderLaFusion = ({
     isOpenedByDefault: false,
   })
 
-  const echec = () =>
+  const handleValiderFusion = async () => {
+    const resultat = await inject(FUSIONNER_DES_LIEUX_ACTION_KEY)({
+      sourceStructureId: sourceStructure.id,
+      targetStructureId: targetStructure.id,
+    })
+    closeValiderFusionModal()
+
+    if (!resultat.success) {
+      createToast({
+        priority: 'error',
+        message: FUSIONNER_DES_LIEUX_ECHECS[resultat.error.code],
+      })
+      return
+    }
+
     createToast({
-      priority: 'error',
-      message: 'Une erreur est survenue lors de la fusion. Veuillez réessayer.',
+      priority: 'success',
+      message: `Le lieu d’activité "${sourceStructure.nom}" a été fusionné avec "${targetStructure.nom}"`,
     })
 
-  const handleValiderFusion = async () => {
-    try {
-      const resultat = await inject(FUSIONNER_DES_LIEUX_ACTION_KEY)({
-        sourceStructureId: sourceStructure.id,
-        targetStructureId: targetStructure.id,
-      })
-
-      if (!resultat.success) {
-        echec()
-        return
-      }
-
-      createToast({
-        priority: 'success',
-        message: `Le lieu d’activité "${sourceStructure.nom}" a été fusionné avec "${targetStructure.nom}"`,
-      })
-
-      router.replace(hrefDeModificationDuLieu(targetStructure.id))
-      router.refresh()
-    } catch {
-      echec()
-    } finally {
-      closeValiderFusionModal()
-    }
+    router.replace(hrefDeModificationDuLieu(targetStructure.id))
+    router.refresh()
   }
 
   return (

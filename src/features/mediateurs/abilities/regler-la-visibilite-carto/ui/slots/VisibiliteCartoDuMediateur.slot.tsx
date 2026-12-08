@@ -6,6 +6,7 @@ import { useTransition } from 'react'
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { REGLER_LA_VISIBILITE_CARTO_ACTION_KEY } from '../../action/regler-la-visibilite-carto.key'
+import { REGLER_LA_VISIBILITE_CARTO_ECHECS } from '../labels/regler-la-visibilite-carto-echecs.labels'
 
 export const VisibiliteCartoDuMediateur = ({
   mediateurId,
@@ -25,7 +26,10 @@ export const VisibiliteCartoDuMediateur = ({
       })
 
       if (!resultat.success) {
-        createToast({ priority: 'error', message: resultat.error })
+        createToast({
+          priority: 'error',
+          message: REGLER_LA_VISIBILITE_CARTO_ECHECS[resultat.error.code],
+        })
         return
       }
 

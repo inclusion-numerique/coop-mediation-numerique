@@ -2,7 +2,6 @@
 
 import { actionBuilder } from '@/configuration/nextjs'
 import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { RELANCER_UNE_INVITATION_ERRORS } from '@/features/equipe/abilities/relancer-une-invitation/action/relancer-une-invitation.errors'
 import { RelancerUneInvitationValidation } from '@/features/equipe/abilities/relancer-une-invitation/action/relancer-une-invitation.validation'
 import { relancerUneInvitation } from '@/features/equipe/abilities/relancer-une-invitation/domain/relancer-une-invitation'
 import { enregistrerLaRelance } from '@/features/equipe/abilities/relancer-une-invitation/implementations/prisma/enregistrer-la-relance.mutation'
@@ -25,24 +24,21 @@ export const relancerUneInvitationAction = actionBuilder()
   .use(withMaintenance())
   .use(withInput(RelancerUneInvitationValidation))
   .execute(
-    fromResult(
-      async ({ user, input }) => {
-        const relance = await relancerUneInvitation({
-          lireUneInvitation,
-          lireLeCoordinateur,
-          envoyerUneInvitation,
-          enregistrerLaRelance,
-        })({
-          reference: ReferenceInvitation({
-            email: Courriel(input.email),
-            coordinateurId: CoordinateurId(input.coordinateurId),
-          }),
-          gestionnaire: gestionnaireDe(user),
-          auteurId: UtilisateurId(user.id),
-          maintenant: new Date(),
-        })
-        return relance.success ? success(undefined) : relance
-      },
-      { onError: RELANCER_UNE_INVITATION_ERRORS },
-    ),
+    fromResult(async ({ user, input }) => {
+      const relance = await relancerUneInvitation({
+        lireUneInvitation,
+        lireLeCoordinateur,
+        envoyerUneInvitation,
+        enregistrerLaRelance,
+      })({
+        reference: ReferenceInvitation({
+          email: Courriel(input.email),
+          coordinateurId: CoordinateurId(input.coordinateurId),
+        }),
+        gestionnaire: gestionnaireDe(user),
+        auteurId: UtilisateurId(user.id),
+        maintenant: new Date(),
+      })
+      return relance.success ? success(undefined) : relance
+    }),
   )

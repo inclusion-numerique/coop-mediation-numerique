@@ -9,6 +9,7 @@ import { createDynamicModal } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { SUPPRIMER_LA_COORDINATION_KEY } from '../../action/supprimer-la-coordination.key'
+import { SUPPRIMER_UNE_ACTIVITE_DE_COORDINATION_ECHECS } from '../labels/supprimer-une-activite-de-coordination-echecs.labels'
 import type { DetailDeCoordination } from '../presenters/liste-des-coordinations.presenter'
 
 export const DetailDeCoordinationDynamicModal = createDynamicModal<
@@ -67,7 +68,11 @@ export const DetailDeCoordinationModale = () => {
     setConfirmation(false)
 
     if (!resultat.success) {
-      createToast({ priority: 'error', message: resultat.error })
+      createToast({
+        priority: 'error',
+        message:
+          SUPPRIMER_UNE_ACTIVITE_DE_COORDINATION_ECHECS[resultat.error.code],
+      })
       return
     }
 

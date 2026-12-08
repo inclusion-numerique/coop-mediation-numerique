@@ -6,5 +6,13 @@ import type { AjouterUnMembreValidation } from './ajouter-un-membre.validation'
 export const AJOUTER_UN_MEMBRE_ACTION_KEY = keyFor<
   (
     input: z.input<typeof AjouterUnMembreValidation>,
-  ) => Promise<ServerActionResult<void, string>>
+  ) => Promise<
+    ServerActionResult<
+      void,
+      | 'CoordinateurIntrouvable'
+      | 'DejaMembre'
+      | 'UtilisateurIntrouvable'
+      | 'UtilisateurNonMediateur'
+    >
+  >
 >('ajouter-un-membre.action')

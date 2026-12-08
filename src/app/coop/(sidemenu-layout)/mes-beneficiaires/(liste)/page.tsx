@@ -11,7 +11,7 @@ import {
 import { MesBeneficiairesListePage } from '@/features/beneficiaire/abilities/lister-beneficiaires/ui/pages/MesBeneficiairesListePage'
 import { presentMesBeneficiaires } from '@/features/beneficiaire/abilities/lister-beneficiaires/ui/presenters/lister-beneficiaires.presenter'
 import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
-import { ClientBinder } from '@/libraries/nextjs/injection'
+import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
   title: metadataTitle('Mes bénéficiaires'),
@@ -32,7 +32,7 @@ const MesBeneficiairesPage = async (props: {
   const view = presentMesBeneficiaires(beneficiaires, query.search)
 
   return (
-    <ClientBinder
+    <ActionBinder
       bind={SUPPRIMER_DES_BENEFICIAIRES_KEY}
       to={supprimerBeneficiairesAction}
     >
@@ -40,7 +40,7 @@ const MesBeneficiairesPage = async (props: {
         view={view}
         liens={liensDeLaListe(searchParams, beneficiaires)}
       />
-    </ClientBinder>
+    </ActionBinder>
   )
 }
 

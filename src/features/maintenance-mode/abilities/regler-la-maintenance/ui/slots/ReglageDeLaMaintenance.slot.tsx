@@ -10,6 +10,7 @@ import {
   MESSAGE_DE_MAINTENANCE_PAR_DEFAUT,
   type PeriodeDeMaintenance,
 } from '@/features/maintenance-mode/domain'
+import { ECHECS_TRANSVERSES } from '@/libraries/nextjs'
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { REGLER_LA_MAINTENANCE_ACTION_KEY } from '../../action/regler-la-maintenance.key'
@@ -48,7 +49,7 @@ export const ReglageDeLaMaintenance = ({
       if (!resultat.success) {
         createToast({
           priority: 'error',
-          message: 'Échec de la mise à jour du mode maintenance',
+          message: ECHECS_TRANSVERSES[resultat.error.code],
         })
         return
       }

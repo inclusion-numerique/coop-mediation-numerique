@@ -12,6 +12,7 @@ import type {
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { REGLER_LE_PARTAGE_STATISTIQUES_ACTION_KEY } from '../../action/regler-le-partage-statistiques.key'
+import { REGLER_LE_PARTAGE_STATISTIQUES_ECHECS } from '../labels/regler-le-partage-statistiques-echecs.labels'
 
 const PartageStatistiquesModal = createModal({
   id: 'partage-statistiques',
@@ -45,8 +46,7 @@ const LigneDePartage = ({
       if (!resultat.success) {
         createToast({
           priority: 'error',
-          message:
-            'Erreur lors de la modification du partage des statistiques. Veuillez réessayer.',
+          message: REGLER_LE_PARTAGE_STATISTIQUES_ECHECS[resultat.error.code],
         })
         return
       }
