@@ -136,6 +136,33 @@ const enSvg = (dot) =>
     .map((ligne) => ligne.trimStart())
     .join('\n')
 
+const diagrammeDeLaBase = () => {
+  const { DISABLE_ERD, ...environnement } = process.env
+  spawnSync('node_modules/.bin/prisma', ['generate', '--generator', 'erd'], {
+    env: environnement,
+    stdio: 'ignore',
+  })
+  return lire('prisma/ERD.md')
+}
+
+const pageDeLaBase = () => ({
+  slug: 'architecture/base-de-donnees',
+  contenu: page({
+    titre: 'Base de données',
+    frontmatter: 'tableOfContents: false',
+    corps: [
+      'Tables et relations du schéma Prisma. La molette zoome à l’endroit du pointeur, un glisser déplace le diagramme.',
+      '',
+      '<div class="schema-de-la-base">',
+      '',
+      diagrammeDeLaBase(),
+      '',
+      '</div>',
+      '',
+    ].join('\n'),
+  }),
+})
+
 const lienVersLesSpecifications = (feature) =>
   specifications.some(({ slug }) => slug.split('/')[1] === feature)
     ? ` [Spécifications de la feature](${urlRelative(`architecture/features/${feature}`, premierePageDe(feature))}).`
@@ -255,6 +282,7 @@ const pageDeLArchitecture = () => ({
       '',
       `- [Imports admis](${urlRelative('architecture', 'architecture/imports-admis')}) : les tables d'exceptions, par cible.`,
       `- [Rapport de dependency-cruiser](${urlRelative('architecture', 'annexes/imports')}index.html) : les imports refusés au moment de la publication.`,
+      `- [Base de données](${urlRelative('architecture', 'architecture/base-de-donnees')}) : les tables et relations du schéma Prisma.`,
       '',
       '## Graphes par feature',
       '',
@@ -366,6 +394,7 @@ const pages = [
   pageDesSpecifications(),
   pageDeLArchitecture(),
   pageDesImportsAdmis(),
+  pageDeLaBase(),
   ...(await Promise.all(featuresAvecGraphe.map(pageDArchitecture))),
   pageDesRapports(),
 ]

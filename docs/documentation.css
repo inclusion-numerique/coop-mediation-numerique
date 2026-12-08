@@ -13,3 +13,23 @@
 :root[data-has-sidebar]:not([data-has-toc]) {
   --sl-content-width: 100%;
 }
+
+.schema-de-la-base {
+  overflow: auto;
+  height: 80vh;
+  border-radius: 0.5rem;
+}
+
+.schema-de-la-base.schema-navigable {
+  overflow: hidden;
+  cursor: grab;
+}
+
+.schema-de-la-base pre.mermaid {
+  width: max-content;
+}
+
+.schema-de-la-base pre.mermaid svg {
+  max-width: none;
+  flex-shrink: 0;
+}

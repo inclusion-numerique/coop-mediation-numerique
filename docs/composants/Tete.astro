@@ -1,0 +1,45 @@
+---
+import Defaut from '@astrojs/starlight/components/Head.astro'
+---
+
+<Defaut />
+
+<script>
+  import Panzoom from '@panzoom/panzoom'
+
+  const ZOOM_MAXIMAL = 4
+
+  const echelleDEnsemble = (cadre: HTMLElement, schema: HTMLElement) =>
+    Math.min(
+      1,
+      cadre.clientWidth / schema.offsetWidth,
+      cadre.clientHeight / schema.offsetHeight,
+    )
+
+  const rendreNavigable = (cadre: HTMLElement, schema: HTMLElement) => {
+    const echelle = echelleDEnsemble(cadre, schema)
+    const panzoom = Panzoom(schema, {
+      canvas: true,
+      minScale: echelle,
+      maxScale: ZOOM_MAXIMAL,
+      startScale: echelle,
+      startX: (cadre.clientWidth - schema.offsetWidth) / 2 / echelle,
+      startY: (schema.offsetHeight * (echelle - 1)) / 2 / echelle,
+    })
+    cadre.addEventListener('wheel', panzoom.zoomWithWheel)
+    cadre.classList.add('schema-navigable')
+  }
+
+  const surveiller = (cadre: HTMLElement) => {
+    const observateur = new MutationObserver(() => {
+      const schema = cadre.querySelector<HTMLElement>('pre.mermaid')
+      if (schema?.querySelector('svg')) {
+        observateur.disconnect()
+        rendreNavigable(cadre, schema)
+      }
+    })
+    observateur.observe(cadre, { childList: true, subtree: true })
+  }
+
+  document.querySelectorAll<HTMLElement>('.schema-de-la-base').forEach(surveiller)
+</script>

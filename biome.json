@@ -227,6 +227,16 @@
       }
     },
     {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/features/**"],
       "linter": {
         "rules": {
