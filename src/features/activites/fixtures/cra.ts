@@ -7,6 +7,13 @@ import {
 import type { Prisma, TypeLieu } from '@/generated/prisma/client'
 import { mergeUuids } from '@/libraries/fixtures'
 
+const lieuNonRenseigne = {
+  structureId: null,
+  lieuCommune: null,
+  lieuCodePostal: null,
+  lieuCodeInsee: null,
+}
+
 export const craIndividuel = <
   T extends Partial<Prisma.ActiviteUncheckedCreateInput> & {
     mediateurId: string
@@ -22,6 +29,10 @@ export const craIndividuel = <
     type: 'Individuel'
     date: string | Date
     typeLieu: TypeLieu
+    structureId: string | null
+    lieuCommune: string | null
+    lieuCodePostal: string | null
+    lieuCodeInsee: string | null
   }
   employeuseCoopId: string
   accompagnements: Prisma.AccompagnementUncheckedCreateInput[]
@@ -35,6 +46,7 @@ export const craIndividuel = <
   const givenId = id ?? v4()
 
   const activite = {
+    ...lieuNonRenseigne,
     ...rest,
     id: givenId,
     type: 'Individuel',
@@ -78,6 +90,10 @@ export const craDeDemarcheAdministrative = <
     duree: number
     date: string | Date
     typeLieu: TypeLieu
+    structureId: string | null
+    lieuCommune: string | null
+    lieuCodePostal: string | null
+    lieuCodeInsee: string | null
   }
   employeuseCoopId: string
   accompagnements: Prisma.AccompagnementUncheckedCreateInput[]
@@ -91,6 +107,7 @@ export const craDeDemarcheAdministrative = <
   const givenId = id ?? v4()
 
   const activite = {
+    ...lieuNonRenseigne,
     ...rest,
     id: givenId,
     type: 'Individuel',
@@ -137,6 +154,10 @@ export const craCollectif = <
     type: 'Collectif'
     duree: number
     typeLieu: TypeLieu
+    structureId: string | null
+    lieuCommune: string | null
+    lieuCodePostal: string | null
+    lieuCodeInsee: string | null
     date: string | Date
   }
   employeuseCoopId: string
@@ -176,6 +197,7 @@ export const craCollectif = <
   )
 
   const activite = {
+    ...lieuNonRenseigne,
     ...rest,
     id: givenId,
     type: 'Collectif',
