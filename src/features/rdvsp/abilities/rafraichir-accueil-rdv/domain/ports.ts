@@ -7,19 +7,23 @@ export type DemandeurDuRafraichissement = {
   readonly role: 'User' | 'Admin'
 }
 
-type RattraperLesRdvsSansWebhook = (rattrapage: {
-  readonly demandeur: DemandeurDuRafraichissement
-  readonly utilisateurId: UtilisateurCoopId
-  readonly seulementSansWebhook: true
-  readonly maintenant: Date
-}) => Promise<Result<{ readonly changements: number }, EchecDuRattrapage>>
+type RattraperLesRdvsSansWebhook<Echec extends EchecDuRattrapage> =
+  (rattrapage: {
+    readonly demandeur: DemandeurDuRafraichissement
+    readonly utilisateurId: UtilisateurCoopId
+    readonly seulementSansWebhook: true
+    readonly maintenant: Date
+  }) => Promise<Result<{ readonly changements: number }, Echec>>
 
 type ConsulterLAccueil<Widget> = (consultation: {
   readonly utilisateurId: UtilisateurCoopId
   readonly maintenant: Date
 }) => Promise<Result<{ readonly widget: Widget }, never>>
 
-export type RafraichirAccueilRdvPorts<Widget> = {
-  readonly declencher: RattraperLesRdvsSansWebhook
+export type RafraichirAccueilRdvPorts<
+  Widget,
+  Echec extends EchecDuRattrapage = EchecDuRattrapage,
+> = {
+  readonly declencher: RattraperLesRdvsSansWebhook<Echec>
   readonly consulter: ConsulterLAccueil<Widget>
 }
