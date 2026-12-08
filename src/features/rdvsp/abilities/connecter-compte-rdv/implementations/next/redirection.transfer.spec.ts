@@ -12,17 +12,12 @@ describe('redirection', () => {
     )
   })
 
-  it('porte le motif dans les paramètres de la requête', () => {
+  it('porte le seul code de l’échec dans les paramètres de la requête', () => {
     expect(
-      redirection('/coop/mes-outils', {
-        erreur: 'CodeAutorisationManquant',
-        detail: 'accès refusé',
-      }).headers.get('location'),
-    ).toBe(
-      adresseAbsolue(
-        '/coop/mes-outils?erreur=CodeAutorisationManquant&detail=acc%C3%A8s+refus%C3%A9',
+      redirection('/coop/mes-outils', 'CodeAutorisationManquant').headers.get(
+        'location',
       ),
-    )
+    ).toBe(adresseAbsolue('/coop/mes-outils?echec=CodeAutorisationManquant'))
   })
 
   it('répond par une redirection temporaire', () => {

@@ -18,10 +18,6 @@ import { lireLesFichesLiees } from '@/features/beneficiaire/abilities/mettre-a-j
 import { usagerModifie } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/rdv-service-public/usager-modifie.transfer'
 import { signalerLEchecDeMiseAJour } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/telemetrie/echec-de-mise-a-jour.adapter'
 import { mettreAJourLaFicheLiee } from '@/features/beneficiaire/implementations/prisma/fiche-liee.mutation'
-import {
-  CODE_AUTORISATION_MANQUANT,
-  CONNECTER_COMPTE_RDV_ERRORS,
-} from '@/features/rdvsp/abilities/connecter-compte-rdv/action/connecter-compte-rdv.errors'
 import { CodeAutorisation } from '@/features/rdvsp/abilities/connecter-compte-rdv/domain/code-autorisation'
 import { connecterCompteRdv } from '@/features/rdvsp/abilities/connecter-compte-rdv/domain/connecter-compte-rdv'
 import {
@@ -175,16 +171,13 @@ export const GET = async (request: NextRequest) => {
   const refus = searchParams.get('error')
 
   if (refus) {
-    return redirection(echec, {
-      error: refus,
-      error_description: searchParams.get('error_description') ?? '',
-    })
+    return redirection(echec, 'ConsentementRefuse')
   }
 
   const code = searchParams.get('code')
 
   if (!code) {
-    return redirection(echec, CODE_AUTORISATION_MANQUANT)
+    return redirection(echec, 'CodeAutorisationManquant')
   }
 
   const utilisateurId = UtilisateurCoopId(user.id)
@@ -229,7 +222,7 @@ export const GET = async (request: NextRequest) => {
       ),
     )
 
-    return redirection(echec, CONNECTER_COMPTE_RDV_ERRORS[connexion.error._tag])
+    return redirection(echec, connexion.error._tag)
   }
 
   declencher({

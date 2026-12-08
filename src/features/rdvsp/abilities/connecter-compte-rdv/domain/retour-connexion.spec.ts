@@ -24,15 +24,10 @@ describe('cheminDeRedirection', () => {
     expect(cheminDeRedirection('/coop/mes-outils')).toBe('/coop/mes-outils')
   })
 
-  it('ajoute le motif en paramètres d’URL', () => {
+  it('ajoute le seul code de l’échec en paramètre d’URL', () => {
     expect(
-      cheminDeRedirection('/coop/mes-outils', {
-        error: 'invalid_oauth_code',
-        error_description: 'Le code est manquant',
-      }),
-    ).toBe(
-      '/coop/mes-outils?error=invalid_oauth_code&error_description=Le+code+est+manquant',
-    )
+      cheminDeRedirection('/coop/mes-outils', 'CodeAutorisationManquant'),
+    ).toBe('/coop/mes-outils?echec=CodeAutorisationManquant')
   })
 })
 

@@ -24,10 +24,15 @@ export const motifDiagnostic = (erreur: EchecDeConnecterCompteRdv): string =>
     ? `${erreur._tag} (${erreur.detail})`
     : erreur._tag
 
+export type EchecDuRetour =
+  | EchecDeConnecterCompteRdv['_tag']
+  | 'ConsentementRefuse'
+  | 'CodeAutorisationManquant'
+
 export const cheminDeRedirection = (
   chemin: string,
-  motif?: Readonly<Record<string, string>>,
+  echec?: EchecDuRetour,
 ): string =>
-  motif === undefined
+  echec === undefined
     ? chemin
-    : `${chemin}?${new URLSearchParams({ ...motif }).toString()}`
+    : `${chemin}?${new URLSearchParams({ echec }).toString()}`
