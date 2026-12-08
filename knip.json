@@ -29,7 +29,7 @@
       "src/**/*.cy.tsx"
     ]
   },
-  "ignoreBinaries": ["scw", "tofu", "dot"],
+  "ignoreBinaries": ["scw", "tofu", "dot", "terraform-docs"],
   "ignoreDependencies": ["markdownlint-cli2"],
   "astro": {
     "config": ["docs/astro.config.mjs"],

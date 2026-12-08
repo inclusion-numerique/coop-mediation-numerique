@@ -1,6 +1,8 @@
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 import mermaid from 'astro-mermaid'
+import starlightLinksValidator from 'starlight-links-validator'
+import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi'
 
 export default defineConfig({
   integrations: [
@@ -15,6 +17,19 @@ export default defineConfig({
         'Décisions, spécifications exécutables, architecture et rapports de la Coop de la médiation numérique',
       customCss: ['../documentation.css'],
       components: { Head: '../composants/Tete.astro' },
+      plugins: [
+        starlightOpenAPI([
+          {
+            base: 'api',
+            label: 'API v1',
+            schema:
+              '../../src/features/clients-api/implementations/openapi/v1.openapi.json',
+          },
+        ]),
+        starlightLinksValidator({
+          exclude: ({ link }) => link.includes('/annexes/'),
+        }),
+      ],
       defaultLocale: 'root',
       locales: { root: { label: 'Français', lang: 'fr' } },
       social: [
@@ -40,6 +55,7 @@ export default defineConfig({
           label: 'Architecture',
           items: [{ autogenerate: { directory: 'architecture' } }],
         },
+        ...openAPISidebarGroups,
         { label: 'Rapports', slug: 'rapports' },
       ],
     }),

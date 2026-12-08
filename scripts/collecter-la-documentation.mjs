@@ -1,7 +1,10 @@
-import { execFile, spawnSync } from 'node:child_process'
+import { execFile, spawn, spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises'
-import { dirname, posix } from 'node:path'
+import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { dirname, join, posix } from 'node:path'
+import { createInterface } from 'node:readline'
+import { Readable } from 'node:stream'
 import { promisify } from 'node:util'
 
 const CONTENU = 'docs/site/src/content/docs'
@@ -9,6 +12,9 @@ const ANNEXES = 'docs/site/annexes'
 const DEPOT =
   'https://github.com/inclusion-numerique/coop-mediation-numerique/blob/main/'
 const FEATURES = 'src/features'
+const INFRASTRUCTURE = 'infrastructure'
+const ANALYSE_DES_BUNDLES = '.next/diagnostics/analyze'
+const BASE = process.env.BASE ?? ''
 
 const lire = (chemin) => readFileSync(chemin, 'utf8')
 
@@ -38,22 +44,28 @@ const page = ({ titre, frontmatter = null, corps }) =>
     .filter(Boolean)
     .join('\n')}\n---\n\n${corps.trimStart()}`
 
-const urlRelative = (depuis, vers) => {
-  const relatif = posix.relative(`/${depuis}`, `/${vers}`)
-  return relatif === '' ? './' : `${relatif}/`
-}
+const url = (vers) => `${BASE}/${vers}/`
 
 const LIEN = /\]\((?!https?:|mailto:|#)([^)\s]+)\)/g
 
-const reecrireLesLiens = ({ corps, source, slug, slugs }) =>
-  corps.replace(LIEN, (_, cible) => {
-    const [chemin, ancre] = cible.split('#')
-    const resolu = posix.normalize(posix.join(dirname(source), chemin))
-    const suffixe = ancre ? `#${ancre}` : ''
-    return slugs.has(resolu)
-      ? `](${urlRelative(slug, slugs.get(resolu))}${suffixe})`
-      : `](${DEPOT}${resolu}${suffixe})`
-  })
+const DEFINITION_DE_LIEN = /^(\[[^\]]+\]:[ \t]*)(?!https?:|mailto:|#)(\S+)/gm
+
+const resoudre = ({ cible, source, slugs }) => {
+  const [chemin, ancre] = cible.split('#')
+  const resolu = posix.normalize(posix.join(dirname(source), chemin))
+  const suffixe = ancre ? `#${ancre}` : ''
+  return slugs.has(resolu)
+    ? `${url(slugs.get(resolu))}${suffixe}`
+    : `${DEPOT}${resolu}${suffixe}`
+}
+
+const reecrireLesLiens = ({ corps, source, slugs }) =>
+  corps
+    .replace(LIEN, (_, cible) => `](${resoudre({ cible, source, slugs })})`)
+    .replace(
+      DEFINITION_DE_LIEN,
+      (_, debut, cible) => `${debut}${resoudre({ cible, source, slugs })}`,
+    )
 
 const sansPrefixeGherkin = (titre) =>
   titre.replace(/^Fonctionnalité\s*:\s*/, '')
@@ -101,7 +113,7 @@ const pageDuDepot = ({ source, slug, titreParDefaut }) => {
     contenu: page({
       titre: sansPrefixeGherkin(titre ?? titreParDefaut),
       frontmatter,
-      corps: reecrireLesLiens({ corps, source, slug, slugs }),
+      corps: reecrireLesLiens({ corps, source, slugs }),
     }),
   }
 }
@@ -165,7 +177,7 @@ const pageDeLaBase = () => ({
 
 const lienVersLesSpecifications = (feature) =>
   specifications.some(({ slug }) => slug.split('/')[1] === feature)
-    ? ` [Spécifications de la feature](${urlRelative(`architecture/features/${feature}`, premierePageDe(feature))}).`
+    ? ` [Spécifications de la feature](${url(premierePageDe(feature))}).`
     : ''
 
 const pageDArchitecture = async (feature) => ({
@@ -265,8 +277,7 @@ const pageDesSpecifications = () => ({
       'Chaque ability est décrite par un scénario Gherkin, joué par Cucumber : ces spécifications font foi.',
       '',
       ...[...new Set(specifications.map(({ slug }) => slug.split('/')[1]))].map(
-        (feature) =>
-          `- [${feature}](${urlRelative('specifications', premierePageDe(feature))})`,
+        (feature) => `- [${feature}](${url(premierePageDe(feature))})`,
       ),
       '',
     ].join('\n'),
@@ -280,20 +291,280 @@ const pageDeLArchitecture = () => ({
     corps: [
       'Les imports entre zones sont vérifiés par dependency-cruiser à chaque PR.',
       '',
-      `- [Imports admis](${urlRelative('architecture', 'architecture/imports-admis')}) : les tables d'exceptions, par cible.`,
-      `- [Rapport de dependency-cruiser](${urlRelative('architecture', 'annexes/imports')}index.html) : les imports refusés au moment de la publication.`,
-      `- [Base de données](${urlRelative('architecture', 'architecture/base-de-donnees')}) : les tables et relations du schéma Prisma.`,
+      `- [Imports admis](${url('architecture/imports-admis')}) : les tables d'exceptions, par cible.`,
+      `- [Rapport de dependency-cruiser](${url('annexes/imports')}index.html) : les imports refusés au moment de la publication.`,
+      `- [Base de données](${url('architecture/base-de-donnees')}) : les tables et relations du schéma Prisma.`,
+      `- [Licences des dépendances](${url('architecture/licences')}) : les licences des paquets de production.`,
+      ...pagesFacultatives.map(
+        ({ slug, titre, description }) =>
+          `- [${titre}](${url(slug)}) : ${description}.`,
+      ),
       '',
       '## Graphes par feature',
       '',
       ...featuresAvecGraphe.map(
         (feature) =>
-          `- [${feature}](${urlRelative('architecture', `architecture/features/${feature}`)})`,
+          `- [${feature}](${url(`architecture/features/${feature}`)})`,
       ),
       '',
     ].join('\n'),
   }),
 })
+
+const licencesDeProduction = () =>
+  JSON.parse(
+    spawnSync('pnpm', ['--silent', 'licenses', 'list', '--prod', '--json'], {
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    }).stdout,
+  )
+
+const pageDesLicences = () => ({
+  slug: 'architecture/licences',
+  contenu: page({
+    titre: 'Licences des dépendances',
+    frontmatter: 'tableOfContents: false',
+    corps: [
+      'Licences des paquets installés en production, déclarées par chacun dans son `package.json`, regroupées par licence.',
+      '',
+      tableau(
+        ['Licence', 'Paquets', 'Liste'],
+        Object.entries(licencesDeProduction())
+          .sort(([, a], [, b]) => b.length - a.length)
+          .map(([licence, paquets]) => [
+            cellule(licence),
+            String(paquets.length),
+            paquets
+              .map(({ name }) => name)
+              .sort()
+              .join(', '),
+          ]),
+      ),
+      '',
+    ].join('\n'),
+  }),
+})
+
+const sortieDe = (commande, arguments_, options = {}) => {
+  const { status, stdout, stderr } = spawnSync(commande, arguments_, {
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+    ...options,
+  })
+  if (status !== 0)
+    throw new Error(`${commande} ${arguments_.join(' ')} : ${stderr}`)
+  return stdout
+}
+
+const disponible = (commande) =>
+  spawnSync(commande, ['--version'], { stdio: 'ignore' }).status === 0
+
+const RESSOURCE = /^(data\.)?(scaleway|random)_/
+
+const grapheBrutDeLInfrastructure = async () => {
+  const copie = await mkdtemp(join(tmpdir(), 'infrastructure-'))
+  await Promise.all(
+    readdirSync(INFRASTRUCTURE)
+      .filter((fichier) => /\.tf$|^\.terraform\.lock\.hcl$/.test(fichier))
+      .map((fichier) =>
+        cp(join(INFRASTRUCTURE, fichier), join(copie, fichier)),
+      ),
+  )
+  await writeFile(
+    join(copie, 'backend_override.tf'),
+    'terraform {\n  backend "local" {}\n}\n',
+  )
+  sortieDe('tofu', ['init', '-input=false', '-no-color'], { cwd: copie })
+  const graphe = sortieDe('tofu', ['graph'], { cwd: copie })
+  await rm(copie, { recursive: true, force: true })
+  return graphe
+}
+
+const NOEUD = /^\s*"((?:[^"\\]|\\.)*)" \[label = "((?:[^"\\]|\\.)*)"/gm
+
+const ARETE = /^\s*"((?:[^"\\]|\\.)*)" -> "((?:[^"\\]|\\.)*)"/gm
+
+const ressourcesAtteintes = (successeurs, libelles, depart) => {
+  const parcourir = (aVisiter, vus, atteintes) => {
+    const [noeud, ...reste] = aVisiter
+    if (noeud === undefined) return atteintes
+    const suivants = (successeurs.get(noeud) ?? []).filter(
+      (suivant) => !vus.has(suivant) && !suivant.includes('provider['),
+    )
+    const nouveauxVus = new Set([...vus, ...suivants])
+    const ressources = suivants.filter((suivant) =>
+      RESSOURCE.test(libelles.get(suivant) ?? ''),
+    )
+    const intermediaires = suivants.filter(
+      (suivant) => !RESSOURCE.test(libelles.get(suivant) ?? ''),
+    )
+    return parcourir([...reste, ...intermediaires], nouveauxVus, [
+      ...atteintes,
+      ...ressources,
+    ])
+  }
+  return parcourir([depart], new Set([depart]), [])
+}
+
+const grapheDesRessources = (dot) => {
+  const libelles = new Map(
+    [...dot.matchAll(NOEUD)].map(([, noeud, libelle]) => [noeud, libelle]),
+  )
+  const successeurs = [...dot.matchAll(ARETE)].reduce(
+    (graphe, [, depuis, vers]) =>
+      new Map([...graphe, [depuis, [...(graphe.get(depuis) ?? []), vers]]]),
+    new Map(),
+  )
+  const ressources = [...libelles.keys()].filter((noeud) =>
+    RESSOURCE.test(libelles.get(noeud)),
+  )
+  return [
+    'digraph {',
+    '  node [shape=box, style="rounded,filled", fontname="sans-serif"]',
+    ...ressources.map(
+      (noeud) =>
+        `  "${libelles.get(noeud)}" [fillcolor="${libelles.get(noeud).startsWith('data.') ? '#cbd5e1' : '#e0e7ff'}"]`,
+    ),
+    ...ressources.flatMap((noeud) =>
+      ressourcesAtteintes(successeurs, libelles, noeud).map(
+        (atteinte) =>
+          `  "${libelles.get(noeud)}" -> "${libelles.get(atteinte)}"`,
+      ),
+    ),
+    '}',
+  ].join('\n')
+}
+
+const tablesDeLInfrastructure = () =>
+  sortieDe('terraform-docs', [
+    'markdown',
+    'table',
+    '--anchor=false',
+    INFRASTRUCTURE,
+  ])
+
+const pageDeLInfrastructure = async () => ({
+  slug: 'architecture/infrastructure',
+  titre: 'Infrastructure',
+  description: 'les ressources Scaleway déclarées en OpenTofu',
+  contenu: page({
+    titre: 'Infrastructure',
+    frontmatter: 'tableOfContents: false',
+    corps: [
+      'Ressources Scaleway déclarées en OpenTofu. Une flèche va d’une ressource à celle dont elle dépend ; en gris, les ressources existantes lues sans être gérées ici.',
+      '',
+      '<div class="graphe-de-l-infrastructure">',
+      enSvg(grapheDesRessources(await grapheBrutDeLInfrastructure())),
+      '</div>',
+      '',
+      tablesDeLInfrastructure(),
+    ].join('\n'),
+  }),
+})
+
+const PAQUET = /node_modules\/((?:@[^/]+\/)?[^/]+)\/(?!.*node_modules\/)/
+
+const DOSSIER_DE_SRC =
+  /^\[project\]\/src\/((?:features|libraries)\/[^/]+|[^/]+)/
+
+const contributeur = (source) =>
+  source.match(PAQUET)?.[1] ??
+  (source.match(DOSSIER_DE_SRC)?.[1]
+    ? `src/${source.match(DOSSIER_DE_SRC)[1]}`
+    : 'autre')
+
+const EST_UN_MORCEAU_CLIENT = /"type":"part".*\[client-fs\].*\.(js|css)"/
+
+const morceauxClients = async () => {
+  const analyse = spawn(
+    'pnpm',
+    ['--silent', 'with-env', 'next', 'analyze', 'export'],
+    { stdio: ['ignore', 'pipe', 'inherit'] },
+  )
+  const fin = new Promise((resolve) => analyse.on('close', resolve))
+  const morceaux = await Readable.from(
+    createInterface({ input: analyse.stdout }),
+  )
+    .filter((ligne) => EST_UN_MORCEAU_CLIENT.test(ligne))
+    .map((ligne) => JSON.parse(ligne))
+    .toArray()
+  if ((await fin) !== 0) throw new Error('next analyze export a échoué')
+  return [
+    ...new Map(
+      morceaux.map(({ route, filename, source_path, size }) => [
+        `${route}|${filename}|${source_path}`,
+        { route, contributeur: contributeur(source_path), taille: size },
+      ]),
+    ).values(),
+  ]
+}
+
+const CONTRIBUTEURS_AFFICHES = 3
+
+const contributeursParRoute = (morceaux) =>
+  Object.groupBy(morceaux, ({ route }) => route)
+
+const plusGrosContributeurs = (morceaux) =>
+  Object.entries(
+    Object.groupBy(morceaux ?? [], ({ contributeur }) => contributeur),
+  )
+    .map(([nom, parts]) => ({
+      nom,
+      taille: parts.reduce((total, { taille }) => total + taille, 0),
+    }))
+    .sort((a, b) => b.taille - a.taille)
+    .slice(0, CONTRIBUTEURS_AFFICHES)
+
+const enKo = (octets) =>
+  `${Math.round(octets / 1024).toLocaleString('fr-FR')} Ko`
+
+const pageDesBundles = async () => {
+  const resumes = JSON.parse(
+    lire(`${ANALYSE_DES_BUNDLES}/data/route-summaries.json`),
+  )
+    .filter(({ client }) => client.size > 0)
+    .sort((a, b) => b.client.compressed_size - a.client.compressed_size)
+  const parRoute = contributeursParRoute(await morceauxClients())
+  return {
+    slug: 'architecture/bundles',
+    titre: 'Bundles',
+    description: 'ce que chaque page envoie au navigateur',
+    contenu: page({
+      titre: 'Bundles',
+      frontmatter: 'tableOfContents: false',
+      corps: [
+        'Ce que chaque page envoie au navigateur, d’après `next analyze` au moment de la publication : poids total brut et compressé, et les trois plus gros contributeurs JavaScript et CSS (paquets npm, features et libraries de la Coop), en taille brute. L’interface complète, avec la chaîne d’imports de chaque module, s’ouvre en local avec `pnpm next analyze`.',
+        '',
+        tableau(
+          [
+            'Route',
+            'Client compressé',
+            'Client brut',
+            'Plus gros contributeurs',
+          ],
+          resumes.map(({ route, client }) => [
+            cellule(route),
+            enKo(client.compressed_size),
+            enKo(client.size),
+            plusGrosContributeurs(parRoute[route])
+              .map(({ nom, taille }) => `${cellule(nom)} (${enKo(taille)})`)
+              .join(', '),
+          ]),
+        ),
+        '',
+      ].join('\n'),
+    }),
+  }
+}
+
+const pagesFacultatives = [
+  ...(disponible('tofu') && disponible('terraform-docs')
+    ? [await pageDeLInfrastructure()]
+    : []),
+  ...(existsSync(`${ANALYSE_DES_BUNDLES}/data/route-summaries.json`)
+    ? [await pageDesBundles()]
+    : []),
+]
 
 const RAPPORTS = [
   {
@@ -308,6 +579,12 @@ const RAPPORTS = [
     description:
       'Couverture agrégée des tests unitaires, d’intégration et Cucumber, fichier par fichier',
     source: 'coverage-total/rapport',
+  },
+  {
+    nom: 'Storybook',
+    dossier: 'storybook',
+    description: 'Les composants de l’interface et leurs états',
+    source: 'storybook-static',
   },
 ]
 
@@ -324,7 +601,7 @@ const pageDesRapports = () => ({
       '',
       ...rapportsDisponibles.map(
         ({ nom, dossier, description }) =>
-          `- [${nom}](${urlRelative('rapports', `annexes/${dossier}`)}index.html) : ${description}.`,
+          `- [${nom}](${url(`annexes/${dossier}`)}index.html) : ${description}.`,
       ),
       '',
     ].join('\n'),
@@ -342,16 +619,16 @@ const pageDAccueil = () => ({
     '  tagline: "Décisions, spécifications exécutables, architecture et rapports, générés à chaque fusion sur main."',
     '  actions:',
     '    - text: "Décisions"',
-    '      link: "decisions/"',
+    `      link: "${url('decisions')}"`,
     '      icon: right-arrow',
     '    - text: "Spécifications"',
-    '      link: "specifications/"',
+    `      link: "${url('specifications')}"`,
     '      variant: minimal',
     '    - text: "Architecture"',
-    '      link: "architecture/"',
+    `      link: "${url('architecture')}"`,
     '      variant: minimal',
     '    - text: "Rapports"',
-    '      link: "rapports/"',
+    `      link: "${url('rapports')}"`,
     '      variant: minimal',
     '---',
     '',
@@ -395,6 +672,8 @@ const pages = [
   pageDeLArchitecture(),
   pageDesImportsAdmis(),
   pageDeLaBase(),
+  pageDesLicences(),
+  ...pagesFacultatives,
   ...(await Promise.all(featuresAvecGraphe.map(pageDArchitecture))),
   pageDesRapports(),
 ]

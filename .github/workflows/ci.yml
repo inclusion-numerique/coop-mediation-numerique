@@ -528,8 +528,27 @@ jobs:
         uses: ./.github/actions/setup
       - name: Install Graphviz
         run: sudo apt-get update && sudo apt-get install --yes graphviz
+      - name: Install OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.2
+          tofu_wrapper: false
+      - name: Install terraform-docs
+        env:
+          VERSION: 0.25.1
+          EMPREINTE: 246f1a3211c9dbbed4c4af82b856dbd40acda78816ac8cdb5203c2869b659c76
+        run: |
+          curl --fail --silent --show-error --location --output terraform-docs.tar.gz "https://github.com/terraform-docs/terraform-docs/releases/download/v${VERSION}/terraform-docs-v${VERSION}-linux-amd64.tar.gz"
+          echo "${EMPREINTE}  terraform-docs.tar.gz" | sha256sum --check --strict
+          tar --extract --gzip --file terraform-docs.tar.gz terraform-docs
+          sudo install terraform-docs /usr/local/bin/terraform-docs
+          rm terraform-docs terraform-docs.tar.gz
       - name: Create env file
         run: cp .env.example .env
+      - name: Build Storybook
+        run: pnpm --silent build-storybook
+      - name: Analyze bundles
+        run: pnpm --silent with-env next analyze --output
       - name: Download coverage report
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -539,6 +558,8 @@ jobs:
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Collect documentation
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}
         run: pnpm --silent docs:collect
       - name: Build documentation
         env:

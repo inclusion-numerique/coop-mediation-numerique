@@ -33,3 +33,8 @@
   max-width: none;
   flex-shrink: 0;
 }
+
+.graphe-de-l-infrastructure svg {
+  width: 100%;
+  height: auto;
+}
