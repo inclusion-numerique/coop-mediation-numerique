@@ -40,6 +40,8 @@ jobs:
     env:
       ENVIRONNEMENT: ${{ inputs.environnement-github }}
       WEB_CONTAINER_IMAGE: ${{ inputs.image }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

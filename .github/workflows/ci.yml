@@ -645,7 +645,7 @@ jobs:
       - name: Detect infrastructure changes
         id: changes
         run: |
-          if git diff --quiet origin/main...HEAD -- infrastructure/; then
+          if git diff --quiet origin/main...HEAD -- infrastructure/ .github/actions/infrastructure/ .github/workflows/infrastructure-plan.reusable.yml; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Aucun changement dans infrastructure/ : rien à planifier"
           else
