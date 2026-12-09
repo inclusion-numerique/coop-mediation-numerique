@@ -1,15 +1,12 @@
 import type { ReactNode } from 'react'
-import { CarteDActivite } from '../../../../ui/components/carte/CarteDActivite'
 import { DetailDeLActiviteModale } from '../../../../ui/components/DetailDeLActiviteModale'
 import { PaginationDesActivites } from '../../../../ui/components/PaginationDesActivites'
-import {
-  CarteDeRendezVous,
-  type RenseignerLeStatut,
-} from '../components/CarteDeRendezVous'
-import type { CarteDuJour } from '../presenters/mes-activites.presenter'
+import type { RenseignerLeStatut } from '../components/CarteDeRendezVous'
+import { CartesParJour } from '../components/CartesParJour'
+import type { JourDeLaListe } from '../presenters/mes-activites.presenter'
 
 export const HistoriqueDesAccompagnements = ({
-  cartes,
+  jours,
   total,
   lignesParPage,
   adresse,
@@ -17,7 +14,7 @@ export const HistoriqueDesAccompagnements = ({
   saisieDuStatutDesRendezVous,
   renseignerLeStatut,
 }: {
-  cartes: readonly CarteDuJour[]
+  jours: readonly JourDeLaListe[]
   total: number
   lignesParPage: number
   adresse: string
@@ -26,17 +23,7 @@ export const HistoriqueDesAccompagnements = ({
   renseignerLeStatut: RenseignerLeStatut
 }) => (
   <>
-    {cartes.map((carte) =>
-      carte._tag === 'RendezVous' ? (
-        <CarteDeRendezVous
-          key={carte.carte.id}
-          carte={carte.carte}
-          renseignerLeStatut={renseignerLeStatut}
-        />
-      ) : (
-        <CarteDActivite key={carte.carte.id} carte={carte.carte} />
-      ),
-    )}
+    <CartesParJour jours={jours} renseignerLeStatut={renseignerLeStatut} />
     <PaginationDesActivites
       className="fr-mt-12v"
       adresse={adresse}
