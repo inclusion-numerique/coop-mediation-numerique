@@ -3,7 +3,7 @@ import { supprimerUneActiviteDeMediationAction } from '@/app/_actions/activites/
 import { creerActiviteDepuisRdvAction } from '@/app/_actions/rdvsp/creer-activite-depuis-rdv.action'
 import { mettreAJourStatutRdvAction } from '@/app/_actions/rdvsp/mettre-a-jour-statut-rdv.action'
 import { listerLHistoriqueDUnBeneficiaire } from '@/features/activites/abilities/lister-mes-activites/implementations/prisma/historique-d-un-beneficiaire.query'
-import { cartesDeLaChronologie } from '@/features/activites/abilities/lister-mes-activites/ui/presenters/mes-activites.presenter'
+import { joursDeLaListe } from '@/features/activites/abilities/lister-mes-activites/ui/presenters/mes-activites.presenter'
 import { parametresDePagination } from '@/features/activites/abilities/lister-mes-activites/ui/presenters/navigation.presenter'
 import { HistoriqueDesAccompagnements } from '@/features/activites/abilities/lister-mes-activites/ui/slots/HistoriqueDesAccompagnements.slot'
 import { SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY } from '@/features/activites/action/supprimer-une-activite-de-mediation.key'
@@ -90,10 +90,7 @@ const BeneficiaireAccompagnementsPage = async (props: {
             }
             accompagnements={
               <HistoriqueDesAccompagnements
-                cartes={cartesDeLaChronologie(
-                  chronologie.elements,
-                  user.timezone,
-                )}
+                jours={joursDeLaListe(chronologie.elements, user.timezone)}
                 total={
                   chronologie.total.activites + chronologie.total.rendezVous
                 }

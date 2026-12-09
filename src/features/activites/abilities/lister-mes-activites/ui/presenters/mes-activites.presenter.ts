@@ -28,7 +28,7 @@ import {
   carteDeRendezVous,
 } from './carte-de-rendez-vous.presenter'
 
-export type CarteDuJour =
+type CarteDuJour =
   | { readonly _tag: 'Activite'; readonly carte: CarteDActivite }
   | { readonly _tag: 'RendezVous'; readonly carte: CarteDeRendezVous }
 
@@ -50,11 +50,6 @@ const carteDe = (element: ElementDeChronologie, fuseau: string): CarteDuJour =>
         _tag: 'RendezVous',
         carte: carteDeRendezVous(element.rendezVous, fuseau),
       }
-
-export const cartesDeLaChronologie = (
-  elements: readonly ElementDeChronologie[],
-  fuseau: string,
-): readonly CarteDuJour[] => elements.map((element) => carteDe(element, fuseau))
 
 export const joursDeLaListe = (
   elements: readonly ElementDeChronologie[],

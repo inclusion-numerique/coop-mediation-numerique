@@ -1,10 +1,10 @@
 import { type ReactNode, Suspense } from 'react'
 import { Spinner } from '@/libraries/ui/components'
-import { CarteDActivite } from '../../../../ui/components/carte/CarteDActivite'
 import { PaginationDesActivites } from '../../../../ui/components/PaginationDesActivites'
 import type { JourDeLaListe } from '../presenters/mes-activites.presenter'
 import { AucuneActivite } from './AucuneActivite'
-import { CarteDeRendezVous, type RenseignerLeStatut } from './CarteDeRendezVous'
+import type { RenseignerLeStatut } from './CarteDeRendezVous'
+import { CartesParJour } from './CartesParJour'
 
 export type ContenuDeLaListe = {
   readonly decompte: string
@@ -40,24 +40,10 @@ const Contenu = async ({
         <AucuneActivite />
       ) : (
         <>
-          {jours.map(({ cle, jour, cartes }) => (
-            <div key={cle}>
-              <h3 className="fr-text--xs fr-text-mention--grey fr-text--bold fr-text--uppercase fr-mt-6v fr-mb-4v">
-                {jour}
-              </h3>
-              {cartes.map((carte) =>
-                carte._tag === 'RendezVous' ? (
-                  <CarteDeRendezVous
-                    key={carte.carte.id}
-                    carte={carte.carte}
-                    renseignerLeStatut={renseignerLeStatut}
-                  />
-                ) : (
-                  <CarteDActivite key={carte.carte.id} carte={carte.carte} />
-                ),
-              )}
-            </div>
-          ))}
+          <CartesParJour
+            jours={jours}
+            renseignerLeStatut={renseignerLeStatut}
+          />
           <PaginationDesActivites
             className="fr-mt-12v"
             adresse="/coop/mes-activites"
