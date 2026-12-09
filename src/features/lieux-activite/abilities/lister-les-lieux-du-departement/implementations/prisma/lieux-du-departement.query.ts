@@ -9,6 +9,7 @@ import {
   projectionDuLieuEnListe,
 } from '../../../../implementations/prisma/lieu-en-liste.select'
 import {
+  CODE_INSEE_AFFICHE,
   DERNIERE_ECRITURE,
   JOINTURE_DE_L_INSCRIPTION,
   NOM_AFFICHE,
@@ -74,7 +75,7 @@ export const lieuxDuDepartement = async ({
 
   const communesCondition =
     communes.length > 0
-      ? Prisma.sql`s.code_insee = ANY(${[...communes]}::TEXT[])`
+      ? Prisma.sql`${CODE_INSEE_AFFICHE} = ANY(${[...communes]}::TEXT[])`
       : Prisma.sql`TRUE`
 
   const sortColumn = EXPRESSION_DE_TRI[tri.field]

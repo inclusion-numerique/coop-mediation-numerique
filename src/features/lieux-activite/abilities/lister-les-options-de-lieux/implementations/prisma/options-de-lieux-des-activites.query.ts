@@ -1,6 +1,13 @@
 import { prismaClient } from '@/configuration/prisma'
 import { Prisma } from '@/generated/prisma/client'
 import {
+  CODE_POSTAL_AFFICHE,
+  COMMUNE_AFFICHEE,
+  JOINTURE_DE_L_INSCRIPTION,
+  NOM_AFFICHE,
+  VOIE_AFFICHEE,
+} from '../../../../implementations/prisma/registre/lieu-affiche.sql'
+import {
   type LieuActiviteOption,
   optionDeLieu,
 } from './option-de-lieu.transfer'
@@ -47,15 +54,16 @@ export const getLieuxDesActivitesOptions = async ({
     )
     SELECT
       s.id,
-      s.nom,
-      s.adresse,
-      s.code_postal,
-      s.commune,
+      ${NOM_AFFICHE} AS nom,
+      ${VOIE_AFFICHEE} AS adresse,
+      ${CODE_POSTAL_AFFICHE} AS code_postal,
+      ${COMMUNE_AFFICHEE} AS commune,
       COALESCE(ac.count, 0) AS activites_count
     FROM lieux_ids l
     JOIN lieu_inclusion s ON s.id = l.id
+    ${JOINTURE_DE_L_INSCRIPTION}
     LEFT JOIN activites_count ac ON ac.structure_id = s.id
-    ORDER BY activites_count DESC, s.nom ASC
+    ORDER BY activites_count DESC, nom ASC
   `
 
   return results.map(

@@ -73,6 +73,13 @@
 * Quand on liste les lieux de ce département
 * Alors le lieu d’ailleurs n’est pas proposé
 
+### Scénario: Un lieu déplacé depuis MIN dans un autre département quitte l'annuaire
+
+* Étant donné trois lieux dans le même département
+* Et MIN a déplacé le lieu publié au registre, dans un autre département
+* Quand on liste les lieux de ce département
+* Alors le lieu publié n’est pas proposé
+
 ## Règle: L'annuaire se filtre par commune
 
 ### Scénario: Seuls les lieux de la commune choisie sont proposés
@@ -93,3 +100,10 @@
 * Étant donné trois lieux dans le même département
 * Quand on compte les lieux de ce département
 * Alors le nombre de lieux est celui de l’annuaire du département
+
+### Scénario: Un lieu déplacé depuis MIN dans une autre commune en suit le filtre
+
+* Étant donné trois lieux dans le même département
+* Et MIN a déplacé le lieu publié au registre, dans une autre commune du département
+* Quand on liste les lieux de ce département dans la commune des trois premiers
+* Alors le lieu publié n’est pas proposé

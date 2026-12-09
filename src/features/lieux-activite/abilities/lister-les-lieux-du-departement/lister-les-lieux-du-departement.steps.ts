@@ -6,6 +6,9 @@ import { prismaClient } from '@/configuration/prisma'
 import { lieuxDuDepartement } from '@/features/lieux-activite/abilities/lister-les-lieux-du-departement/implementations/prisma/lieux-du-departement.query'
 import { nombreDeLieuxDuDepartement } from '@/features/lieux-activite/abilities/lister-les-lieux-du-departement/implementations/prisma/nombre-de-lieux-du-departement.query'
 import {
+  ADRESSE_A_LA_ROCHELLE,
+  ADRESSE_DONNEE_PAR_MIN,
+  adresseDecideeParMIN,
   effacerDuRegistre,
   visibiliteDecideeParMIN,
 } from '@/features/lieux-activite/lieux-activite.cucumber'
@@ -102,6 +105,26 @@ Given("le lieu fréquenté n'a pas d'adresse reconnue par la BAN", async () => {
     data: { banId: null },
   })
 })
+
+Given(
+  'MIN a déplacé le lieu publié au registre, dans un autre département',
+  async () => {
+    await adresseDecideeParMIN({
+      lieuId: semis.publie ?? '',
+      adresse: ADRESSE_DONNEE_PAR_MIN,
+    })
+  },
+)
+
+Given(
+  'MIN a déplacé le lieu publié au registre, dans une autre commune du département',
+  async () => {
+    await adresseDecideeParMIN({
+      lieuId: semis.publie ?? '',
+      adresse: ADRESSE_A_LA_ROCHELLE,
+    })
+  },
+)
 
 Given('MIN a masqué le lieu publié au registre', async () => {
   await visibiliteDecideeParMIN({ lieuId: semis.publie ?? '', visible: false })

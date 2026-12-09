@@ -3,6 +3,8 @@ import { After, Given, Then, When } from '@cucumber/cucumber'
 import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import {
+  ADRESSE_DONNEE_PAR_MIN,
+  adresseDecideeParMIN,
   effacerDuRegistre,
   visibiliteDecideeParMIN,
 } from '@/features/lieux-activite/lieux-activite.cucumber'
@@ -12,6 +14,7 @@ import { visibiliteSurLaCartographie } from './implementations/prisma/visibilite
 
 const ROCHEFORT = '17299'
 const CHARENTE_MARITIME = '17'
+const MARNE = '51'
 
 const lieuxSemes = new Set<string>()
 const utilisateursSemes = new Set<string>()
@@ -91,6 +94,16 @@ Given('un nouveau lieu visible en Charente-Maritime', async () => {
   await semerUnLieu(true)
 })
 
+Given(
+  'MIN a déplacé le lieu de ce médiateur au registre, dans la Marne',
+  async () => {
+    await adresseDecideeParMIN({
+      lieuId: mesure.lieuId ?? '',
+      adresse: ADRESSE_DONNEE_PAR_MIN,
+    })
+  },
+)
+
 Given('MIN a masqué le lieu de ce médiateur au registre', async () => {
   await visibiliteDecideeParMIN({ lieuId: mesure.lieuId ?? '', visible: false })
 })
@@ -115,6 +128,10 @@ Then('{int} de ses lieux est visible', (attendu: number) => {
 
 Then('son département de référence est la Charente-Maritime', () => {
   assert.strictEqual(mesure.apres?.departement, CHARENTE_MARITIME)
+})
+
+Then('son département de référence est la Marne', () => {
+  assert.strictEqual(mesure.apres?.departement, MARNE)
 })
 
 Then('son département compte {int} lieu de plus', (attendu: number) => {

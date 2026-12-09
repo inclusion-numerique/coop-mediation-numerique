@@ -8,6 +8,12 @@ const lieuSelect = {
   nom: true,
   commune: true,
   codePostal: true,
+  inscriptionRegistre: {
+    select: {
+      nom: true,
+      adresse: { select: { codePostal: true, nomCommune: true } },
+    },
+  },
 } satisfies Prisma.LieuInclusionSelect
 
 const optionDuLieu = ({
@@ -15,12 +21,17 @@ const optionDuLieu = ({
   nom,
   commune,
   codePostal,
+  inscriptionRegistre,
 }: Prisma.LieuInclusionGetPayload<{
   select: typeof lieuSelect
-}>): OptionChoisie => ({
-  value: id,
-  label: `${nom} · ${codePostal} ${commune}`,
-})
+}>): OptionChoisie => {
+  const adresse = inscriptionRegistre?.adresse
+
+  return {
+    value: id,
+    label: `${inscriptionRegistre?.nom ?? nom} · ${adresse?.codePostal ?? codePostal} ${adresse?.nomCommune ?? commune}`,
+  }
+}
 
 const contient = (mot: string) =>
   ({ contains: mot, mode: 'insensitive' }) satisfies Prisma.StringFilter
@@ -44,6 +55,17 @@ export const rechercherDesLieuxAChoisir = async ({
               { nom: contient(mot) },
               { commune: contient(mot) },
               { codePostal: { startsWith: mot } },
+              { inscriptionRegistre: { is: { nom: contient(mot) } } },
+              {
+                inscriptionRegistre: {
+                  is: { adresse: { is: { nomCommune: contient(mot) } } },
+                },
+              },
+              {
+                inscriptionRegistre: {
+                  is: { adresse: { is: { codePostal: { startsWith: mot } } } },
+                },
+              },
             ],
           })),
       },

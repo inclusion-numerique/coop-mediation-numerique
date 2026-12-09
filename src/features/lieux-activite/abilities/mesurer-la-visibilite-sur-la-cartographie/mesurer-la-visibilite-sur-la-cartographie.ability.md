@@ -49,3 +49,12 @@
 * Et un nouveau lieu non visible en Charente-Maritime, publié depuis MIN au registre
 * Quand on mesure sa visibilité sur la cartographie
 * Alors son département compte 1 lieu de plus
+
+## Règle: Le département d'un lieu est celui de son adresse au registre
+
+### Scénario: Le lieu déplacé depuis MIN donne son département de référence
+
+* Étant donné un médiateur qui exerce dans un lieu visible de Charente-Maritime
+* Et MIN a déplacé le lieu de ce médiateur au registre, dans la Marne
+* Quand on mesure sa visibilité sur la cartographie
+* Alors son département de référence est la Marne

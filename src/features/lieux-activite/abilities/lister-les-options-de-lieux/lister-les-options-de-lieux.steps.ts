@@ -5,14 +5,20 @@ import { rechercherDesLieuxAChoisir } from '@/features/lieux-activite/abilities/
 import { getLieuxDesActivitesOptions } from '@/features/lieux-activite/abilities/lister-les-options-de-lieux/implementations/prisma/options-de-lieux-des-activites.query'
 import { getMediateursLieuxActiviteOptions } from '@/features/lieux-activite/abilities/lister-les-options-de-lieux/implementations/prisma/options-de-lieux-du-mediateur.query'
 import {
+  ADRESSE_DONNEE_PAR_MIN,
   EMPLOYEUSE_DES_ACTIVITES_DE_LA_FICHE,
   ficheSemee,
 } from '@/features/lieux-activite/lieux-activite.cucumber'
 
-const proposees: { options?: readonly { readonly value: string }[] } = {}
+const proposees: {
+  options?: readonly { readonly value: string }[]
+  adresses?: readonly string[]
+} = {}
 
 const demander = async (mediateurIds: string[]) => {
-  proposees.options = await getMediateursLieuxActiviteOptions({ mediateurIds })
+  const options = await getMediateursLieuxActiviteOptions({ mediateurIds })
+  proposees.options = options
+  proposees.adresses = options.map(({ extra }) => extra.adresse)
 }
 
 Given('ce médiateur a des activités dans ce lieu', async () => {
@@ -77,6 +83,24 @@ When("on demande les options de lieux d'un médiateur étranger", async () => {
 
 When('on demande les options de lieux de personne', async () => {
   await demander([])
+})
+
+When(
+  "on cherche un lieu à Épernay pour filtrer dans l'administration",
+  async () => {
+    proposees.options = await rechercherDesLieuxAChoisir({
+      recherche: ADRESSE_DONNEE_PAR_MIN.nomCommune,
+      limite: 1000,
+    })
+  },
+)
+
+Then("ce lieu est proposé à l'adresse donnée par MIN", () => {
+  const { numeroVoie, nomVoie, codePostal, nomCommune } = ADRESSE_DONNEE_PAR_MIN
+
+  assert.deepStrictEqual(proposees.adresses, [
+    `${numeroVoie} ${nomVoie}, ${codePostal} ${nomCommune}`,
+  ])
 })
 
 Then('ce lieu est proposé', () => {

@@ -1,6 +1,12 @@
 import { prismaClient } from '@/configuration/prisma'
 import { departementCodeFromInseeRegex } from '@/features/lieux-activite/implementations/prisma/departement-du-code-insee.sql'
 import type { OptionChoisie } from '../../../../domain/option-de-lieu'
+import {
+  CODE_INSEE_AFFICHE,
+  CODE_POSTAL_AFFICHE,
+  COMMUNE_AFFICHEE,
+  JOINTURE_DE_L_INSCRIPTION,
+} from '../../../../implementations/prisma/registre/lieu-affiche.sql'
 
 export const communesDesLieux = async ({
   departementCode,
@@ -15,18 +21,17 @@ export const communesDesLieux = async ({
     }[]
   >`
     SELECT
-      s.code_insee AS code,
-      MAX(s.commune) AS commune,
-      MAX(s.code_postal) AS code_postal
+      ${CODE_INSEE_AFFICHE} AS code,
+      MAX(${COMMUNE_AFFICHEE}) AS commune,
+      MAX(${CODE_POSTAL_AFFICHE}) AS code_postal
     FROM lieu_inclusion s
+    ${JOINTURE_DE_L_INSCRIPTION}
     WHERE s.suppression IS NULL
-      AND SUBSTRING(s.code_insee FROM ${departementCodeFromInseeRegex}) = ${departementCode}
-      AND s.code_insee IS NOT NULL
-      AND s.commune IS NOT NULL
-      AND TRIM(s.commune) <> ''
-      AND s.code_postal IS NOT NULL
-      AND TRIM(s.code_postal) <> ''
-    GROUP BY s.code_insee
+      AND SUBSTRING(${CODE_INSEE_AFFICHE} FROM ${departementCodeFromInseeRegex}) = ${departementCode}
+      AND ${CODE_INSEE_AFFICHE} IS NOT NULL
+      AND TRIM(COALESCE(${COMMUNE_AFFICHEE}, '')) <> ''
+      AND TRIM(COALESCE(${CODE_POSTAL_AFFICHE}, '')) <> ''
+    GROUP BY 1
     ORDER BY commune ASC
   `
 

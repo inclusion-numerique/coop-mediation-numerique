@@ -93,13 +93,24 @@ export type AdresseAuRegistre = {
 
 export const ADRESSE_DONNEE_PAR_MIN: AdresseAuRegistre = {
   numeroVoie: 8,
-  nomVoie: 'Boulevard de la Paix',
-  codePostal: '51100',
-  nomCommune: 'Reims',
-  codeInsee: '51454',
-  clefInterop: '51454_0410_00008',
-  latitude: 49.2601,
-  longitude: 4.0402,
+  nomVoie: 'Place des Arcades',
+  codePostal: '51200',
+  nomCommune: 'Épernay',
+  codeInsee: '51230',
+  clefInterop: '51230_0420_00008',
+  latitude: 49.0412,
+  longitude: 3.9581,
+}
+
+export const ADRESSE_A_LA_ROCHELLE: AdresseAuRegistre = {
+  numeroVoie: 1,
+  nomVoie: 'Rue du Palais',
+  codePostal: '17000',
+  nomCommune: 'La Rochelle',
+  codeInsee: '17300',
+  clefInterop: '17300_1530_00001',
+  latitude: 46.1603,
+  longitude: -1.1511,
 }
 
 const adressesSemees = new Set<number>()
