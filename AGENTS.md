@@ -32,7 +32,7 @@ pnpm fixtures:load          # Load test data
 
 ```bash
 pnpm lint:fix && pnpm tsc   # Lint fix + type check (preferred)
-pnpm lint                   # Everything the CI Lint check runs but tsc: Biome, OpenAPI spec up to date, API, structure, imports, ADRs, dead code (knip)
+pnpm lint                   # Everything the CI Lint check runs but tsc: Biome, OpenAPI spec up to date, API, structure, imports, ADRs, dead code (knip), migrations that would write to `main`
 pnpm lint:structure         # Structure of src and e2e (folders, file names, categories), checked by alint against .alint.yml
 pnpm lint:imports           # What each zone may import (cycles, app, features, libraries…), checked by dependency-cruiser against .dependency-cruiser.cjs (rules) and .dependency-cruiser/*.json (admitted imports, by target)
 pnpm lint:imports:tables    # Rebuild .dependency-cruiser/*.json from the imports still refused, dropping stale lines; fails on any refusal no table covers

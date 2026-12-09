@@ -11,6 +11,7 @@
   "configuration/prisma": ["commands", "fixtures"],
   "configuration/projet": ["commands", "github"],
   "generated/prisma": ["fixtures"],
+  "libpg-query": ["commands"],
   "libraries/chemins": ["commands", "dot-env-file.ts"],
   "libraries/fixtures": ["fixtures"],
   "libraries/result": ["index.ts"],

@@ -7,6 +7,7 @@ import { createTfVarsFileFromEnvironment } from '@/cli/commands/infrastructure/c
 import { locallyRestoreLatestMainBackup } from '@/cli/commands/infrastructure/locally-restore-latest-main-backup'
 import { deleteRegistryImage } from '@/cli/commands/infrastructure/registry/delete-registry-image'
 import { pruneRegistry } from '@/cli/commands/infrastructure/registry/prune-registry'
+import { verifierLesMigrations } from '@/cli/commands/migrations/verifier-les-migrations'
 import { createDotEnvFromSecrets } from '@/cli/commands/secrets/create-dot-env-from-secrets'
 import { deleteSentryEnvironmentIssues } from '@/cli/commands/sentry/delete-sentry-environment-issues'
 import { outputError } from '@/libraries/console'
@@ -25,6 +26,7 @@ const main = async () => {
   program.addCommand(deleteSentryEnvironmentIssues)
   program.addCommand(pruneRegistry)
   program.addCommand(deleteRegistryImage)
+  program.addCommand(verifierLesMigrations)
   await program.parseAsync()
 }
 
