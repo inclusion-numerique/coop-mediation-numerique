@@ -11,7 +11,12 @@
 #   DATABASE_URL); only the entrepôt-backed pages (e.g. /tmp) degrade until the tunnel is up.
 set -e
 
+if [ -n "${ENTREPOT_DATABASE_CA}" ]; then
+  printf '%s' "${ENTREPOT_DATABASE_CA}" | base64 -d >/tmp/entrepot-ca.pem
+fi
+
 if [ -n "${ENTREPOT_BASTION_HOST}" ]; then
+  printf '%s' "${ENTREPOT_BASTION_KNOWN_HOSTS}" | base64 -d >/tmp/known_hosts
   key_file="$(mktemp)"
   # ENTREPOT_BASTION_SSH_KEY holds the base64-encoded private key (single line — survives passing
   # through .env, tfvars JSON and the container env); decode it back to a real key file.
@@ -20,8 +25,9 @@ if [ -n "${ENTREPOT_BASTION_HOST}" ]; then
 
   echo "[entrypoint] opening entrepôt SSH tunnel via ${ENTREPOT_BASTION_USER}@${ENTREPOT_BASTION_HOST}"
   AUTOSSH_GATETIME=0 autossh -M 0 -f -N \
-    -o StrictHostKeyChecking=accept-new \
+    -o StrictHostKeyChecking=yes \
     -o UserKnownHostsFile=/tmp/known_hosts \
+    -o GlobalKnownHostsFile=/dev/null \
     -o ServerAliveInterval=30 \
     -o ServerAliveCountMax=3 \
     -o ExitOnForwardFailure=yes \

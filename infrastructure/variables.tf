@@ -150,6 +150,18 @@ variable "ENTREPOT_BASTION_SSH_KEY" {
   default   = ""
 }
 
+variable "ENTREPOT_BASTION_KNOWN_HOSTS" {
+  type      = string
+  sensitive = true
+  default   = ""
+}
+
+variable "ENTREPOT_DATABASE_CA" {
+  type      = string
+  sensitive = true
+  default   = ""
+}
+
 variable "ENTREPOT_DATABASE_URL" {
   type      = string
   sensitive = true

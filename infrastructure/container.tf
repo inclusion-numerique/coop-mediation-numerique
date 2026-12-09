@@ -29,6 +29,8 @@ locals {
     SMTP_PASSWORD                          = local.is_main ? var.SMTP_PASSWORD : var.SMTP_MAILDEV_PASSWORD
     SMTP_SERVER                            = local.is_main ? var.SMTP_SERVER : "maildev.coop-numerique.anct.gouv.fr"
     ENTREPOT_BASTION_SSH_KEY               = var.ENTREPOT_BASTION_SSH_KEY
+    ENTREPOT_BASTION_KNOWN_HOSTS           = var.ENTREPOT_BASTION_KNOWN_HOSTS
+    ENTREPOT_DATABASE_CA                   = var.ENTREPOT_DATABASE_CA
     ENTREPOT_DATABASE_URL                  = var.ENTREPOT_DATABASE_URL
   })
 }

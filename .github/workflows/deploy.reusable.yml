@@ -70,8 +70,15 @@ jobs:
           KEY_FILE="$(mktemp)"
           printf '%s' "$ENTREPOT_BASTION_SSH_KEY" | base64 -d > "$KEY_FILE"
           chmod 600 "$KEY_FILE"
+          KNOWN_HOSTS_FILE="$(mktemp)"
+          printf '%s' "$ENTREPOT_BASTION_KNOWN_HOSTS" | base64 -d > "$KNOWN_HOSTS_FILE"
+          printf '%s' "$ENTREPOT_DATABASE_CA" | base64 -d > /tmp/entrepot-ca.pem
+          ENTREPOT_DB_NAME="$(node -e 'console.log(new URL(process.env.ENTREPOT_MIGRATIONS_DATABASE_URL).hostname)')"
+          echo "127.0.0.1 $ENTREPOT_DB_NAME" | sudo tee -a /etc/hosts > /dev/null
           ssh -f -N \
-            -o StrictHostKeyChecking=accept-new \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" \
+            -o GlobalKnownHostsFile=/dev/null \
             -o ExitOnForwardFailure=yes \
             -o ServerAliveInterval=30 \
             -i "$KEY_FILE" \
@@ -79,8 +86,8 @@ jobs:
             -L 5433:172.16.20.14:5432 \
             "$ENTREPOT_BASTION_USER@$ENTREPOT_BASTION_HOST"
           for _ in $(seq 1 30); do (echo > /dev/tcp/127.0.0.1/5433) 2>/dev/null && break; sleep 1; done
-          DATABASE_URL="$ENTREPOT_DATABASE_URL" pnpm --silent db:baseline-main
-          DATABASE_URL="$ENTREPOT_DATABASE_URL" pnpm --silent prisma migrate deploy
+          DATABASE_URL="$ENTREPOT_MIGRATIONS_DATABASE_URL" pnpm --silent db:baseline-main
+          DATABASE_URL="$ENTREPOT_MIGRATIONS_DATABASE_URL" pnpm --silent prisma migrate deploy
       - name: Apply infrastructure
         run: |
           pnpm --silent with-env tofu -chdir=infrastructure apply -input=false -auto-approve -var-file=.tfvars.json -var "branch=$BRANCHE" -var "namespace=$ENVIRONNEMENT"
