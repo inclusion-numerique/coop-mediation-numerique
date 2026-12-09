@@ -39,7 +39,6 @@ describe('registre des personnes', () => {
     cnPgId?: number
     contact?: object
     isCoordinateur?: boolean
-    isVisible?: boolean
   }) => prismaClient.personneMain.create({ data, select: { id: true } })
 
   const relire = (id: number) =>
@@ -199,19 +198,16 @@ describe('registre des personnes', () => {
       })
     })
 
-    it('reporte le rôle du médiateur sans toucher à la visibilité du registre', async () => {
+    it('reporte le rôle du médiateur', async () => {
       const { id } = await compte()
       await prismaClient.mediateur.create({
         data: { userId: id, isVisible: true },
       })
-      await ligne({ coopId: id, isVisible: false })
+      await ligne({ coopId: id })
 
       await synchroniser(id)
 
-      expect(await lire(id)).toMatchObject({
-        isMediateur: true,
-        isVisible: false,
-      })
+      expect(await lire(id)).toMatchObject({ isMediateur: true })
     })
 
     it('n’écrit rien quand la ligne est déjà alignée', async () => {
