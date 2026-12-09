@@ -124,6 +124,35 @@ describe('différences entre la fiche de la coop et celle du registre', () => {
     expect(differences(publiee(fiche), publiee(memeAdresse))).toEqual([])
   })
 
+  it('ne signale pas une adresse absente des deux côtés', () => {
+    const sansAdresse = { ...fiche, adresse: null }
+
+    expect(
+      differences(publiee(sansAdresse), publiee({ ...sansAdresse })),
+    ).toEqual([])
+  })
+
+  it('signale une adresse apparue au registre', () => {
+    expect(
+      differences(publiee({ ...fiche, adresse: null }), publiee(fiche)),
+    ).toMatchObject([{ champ: 'adresse', aTrancher: false }])
+  })
+
+  it('signale la même voie dans une autre commune', () => {
+    const ailleurs = {
+      ...fiche,
+      adresse: Adresse({
+        voie: '12 rue de la Paix',
+        commune: 'Épernay',
+        code_postal: '51200',
+      }),
+    }
+
+    expect(differences(publiee(fiche), publiee(ailleurs))).toMatchObject([
+      { champ: 'adresse', aTrancher: false },
+    ])
+  })
+
   it('signale une visibilité changée par l’autre source, à trancher', () => {
     expect(
       differences(publiee(fiche), {
