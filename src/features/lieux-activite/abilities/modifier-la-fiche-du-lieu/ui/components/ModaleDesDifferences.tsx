@@ -97,6 +97,26 @@ const Ecart = ({
   </fieldset>
 )
 
+const EcartSignale = ({ difference }: { difference: DifferenceAffichee }) => (
+  <div className="fr-mb-4v">
+    <p className="fr-text--bold fr-mb-1v">{difference.libelle}</p>
+    <p className="fr-text--sm fr-mb-2v">
+      La cartographie nationale fait foi : cette valeur remplace la vôtre.
+    </p>
+    {(
+      [
+        { origine: 'registre', valeur: difference.registre, aide: 'Retenu' },
+        { origine: 'coop', valeur: difference.coop, aide: 'Votre saisie' },
+      ] as const
+    ).map(({ origine, valeur, aide }) => (
+      <div className="fr-mb-2v fr-text--sm" key={origine}>
+        <span className="fr-text-mention--grey">{aide} : </span>
+        <Valeur valeur={valeur} enColonnes={false} />
+      </div>
+    ))}
+  </div>
+)
+
 export const BoutonDesDifferences = () => (
   <Button
     size="small"
@@ -129,7 +149,9 @@ export const ModaleDesDifferences = ({
       const resultat = await inject(APPLIQUER_LES_DIFFERENCES_ACTION_KEY)({
         id: lieuId,
         choix: Object.fromEntries(
-          differences.map(({ champ }) => [champ, origineDe(champ)]),
+          differences
+            .filter(({ aTrancher }) => aTrancher)
+            .map(({ champ }) => [champ, origineDe(champ)]),
         ),
       })
 
@@ -177,16 +199,20 @@ export const ModaleDesDifferences = ({
       {differences.map((difference, rang) => (
         <Fragment key={difference.champ}>
           {rang > 0 && <hr className="fr-separator-1px fr-mb-4v" />}
-          <Ecart
-            difference={difference}
-            choisi={origineDe(difference.champ)}
-            choisir={(origine) =>
-              setChoix((precedents) => ({
-                ...precedents,
-                [difference.champ]: origine,
-              }))
-            }
-          />
+          {difference.aTrancher ? (
+            <Ecart
+              difference={difference}
+              choisi={origineDe(difference.champ)}
+              choisir={(origine) =>
+                setChoix((precedents) => ({
+                  ...precedents,
+                  [difference.champ]: origine,
+                }))
+              }
+            />
+          ) : (
+            <EcartSignale difference={difference} />
+          )}
         </Fragment>
       ))}
     </modale.Component>

@@ -43,6 +43,13 @@ When(
   },
 )
 
+Then('le lieu listé est publié sur la cartographie', () => {
+  assert.deepStrictEqual(
+    liste.lieux?.map(({ lieuInclusion }) => lieuInclusion.visibilite),
+    ['Publie'],
+  )
+})
+
 Then('la liste contient ce lieu', () => {
   assert.deepStrictEqual(
     liste.lieux?.map(({ lieuInclusion }) => lieuInclusion.id),

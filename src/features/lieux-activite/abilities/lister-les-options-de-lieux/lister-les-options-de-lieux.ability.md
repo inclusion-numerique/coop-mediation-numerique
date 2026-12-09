@@ -98,3 +98,19 @@
 * Et ce médiateur a quitté ce lieu
 * Quand on demande les options de lieux de ce médiateur
 * Alors aucun lieu n'est proposé
+
+## Règle: Un lieu est proposé sous son nom et à son adresse au registre
+
+### Scénario: Le lieu déplacé depuis MIN est proposé à sa nouvelle adresse
+
+* Étant donné un médiateur qui exerce dans un lieu
+* Et MIN a déplacé ce lieu au registre
+* Quand on demande les options de lieux de ce médiateur
+* Alors ce lieu est proposé à l'adresse donnée par MIN
+
+### Scénario: Le lieu déplacé depuis MIN se trouve par sa nouvelle commune dans l'administration
+
+* Étant donné un médiateur qui exerce dans un lieu
+* Et MIN a déplacé ce lieu au registre
+* Quand on cherche un lieu à Épernay pour filtrer dans l'administration
+* Alors ce lieu figure parmi les lieux proposés

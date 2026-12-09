@@ -219,6 +219,16 @@ description, services et accompagnement, modalités d'accès, publics accueillis
 * Alors le registre porte la description du lieu
 * Et le registre porte toujours le site web d'origine
 
+### Scénario: Une section muette sur l'adresse ne la touche pas
+
+> MIN peut avoir changé l'adresse au registre. Seules les informations
+> générales, où l'adresse se saisit, la réécrivent.
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et MIN a déplacé ce lieu au registre, à une adresse sans clef BAN
+* Quand le médiateur rattaché modifie la description du lieu
+* Alors le registre porte toujours l'adresse donnée par MIN
+
 ### Scénario: Une inscription venue d'ailleurs passe à la coop dès qu'elle en porte les valeurs
 
 > `source` dit d'où viennent les données qu'on lit dans l'inscription. Une fiche
@@ -241,3 +251,57 @@ description, services et accompagnement, modalités d'accès, publics accueillis
 * Et cette fiche est inscrite au registre, mais une autre source l'y a supprimée
 * Quand le médiateur rattaché modifie la description du lieu
 * Alors le registre ne dit plus cette inscription supprimée
+
+## Règle: Une modification faite dans MIN est signalée
+
+> MIN écrit au registre sans changer la source de l'inscription, qui reste
+> souvent « Coop numérique ». C'est sa date d'écriture qui dit que MIN est
+> passé après la coop.
+
+### Scénario: MIN modifie un lieu que la coop a inscrit
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et cette fiche est inscrite telle quelle au registre
+* Et MIN a publié ce lieu au registre
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche signale une modification par Mon Inclusion Numérique
+
+## Règle: La visibilité sur la cartographie est celle du registre
+
+> MIN peut masquer ou publier un lieu de la coop directement au registre. La
+> fiche montre ce que le registre décide, pas ce que la coop a enregistré avant.
+
+### Scénario: Un lieu publié depuis MIN se montre publié
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et MIN a publié ce lieu au registre
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche montre le lieu publié sur la cartographie
+
+## Règle: L'adresse, la position et la clef BAN d'un lieu sont celles du registre
+
+> MIN peut changer l'adresse d'un lieu de la coop au registre, qui fait foi. Le
+> registre ne porte pas toujours la clef BAN ni la position d'une adresse : pour
+> la même adresse que la coop, celles de la coop valent pour lui ; pour une autre
+> adresse, elle reste à préciser.
+
+### Scénario: Une adresse changée depuis MIN se montre avec sa position et sa clef BAN
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et MIN a déplacé ce lieu au registre
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche montre l'adresse, la position et la clef BAN données par MIN
+
+### Scénario: Une adresse changée depuis MIN sans clef BAN est à préciser
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et MIN a déplacé ce lieu au registre, à une adresse sans clef BAN
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche montre une adresse à préciser
+
+### Scénario: La même adresse sans clef BAN au registre garde la clef de la coop
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et le registre porte l'adresse de ce lieu sans clef BAN
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche porte la clef BAN de la coop

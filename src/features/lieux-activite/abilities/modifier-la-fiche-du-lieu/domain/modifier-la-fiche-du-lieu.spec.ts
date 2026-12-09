@@ -117,7 +117,7 @@ const fiche: FicheDuLieu = {
   lieu: sansAdresseChoisie,
   auteurDerniereModification: null,
   derniereModificationCoop: new Date('2026-06-01T00:00:00Z'),
-  ficheCoop: sansAdresseChoisie.fiche,
+  coop: sansAdresseChoisie,
   partage: {
     autresMediateurs: NombreDeMediateurs(0),
     activites: NombreDActivites(0),

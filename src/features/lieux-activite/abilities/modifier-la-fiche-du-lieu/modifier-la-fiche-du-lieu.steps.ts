@@ -19,6 +19,7 @@ import { UtilisateurId } from '@/features/lieux-activite/domain/identifiants/uti
 import { SERVICES_PAR_DEFAUT } from '@/features/lieux-activite/domain/registre/publication'
 import { enregistrerLesSections } from '@/features/lieux-activite/implementations/prisma/enregistrer-les-sections.mutation'
 import {
+  ADRESSE_DONNEE_PAR_MIN,
   ficheSemee,
   semerUneFicheDeLieu,
 } from '@/features/lieux-activite/lieux-activite.cucumber'
@@ -493,6 +494,19 @@ Given(
   },
 )
 
+Then("le registre porte toujours l'adresse donnée par MIN", async () => {
+  const inscription =
+    await prismaClient.lieuInclusionRegistreMain.findUniqueOrThrow({
+      where: { structureCoopId: ficheSemee().lieuId },
+      select: { adresse: { select: { numeroVoie: true, nomVoie: true } } },
+    })
+
+  assert.deepStrictEqual(inscription.adresse, {
+    numeroVoie: ADRESSE_DONNEE_PAR_MIN.numeroVoie,
+    nomVoie: ADRESSE_DONNEE_PAR_MIN.nomVoie,
+  })
+})
+
 Then('le registre ne dit plus cette inscription supprimée', async () => {
   const inscription = await inscriptionAuRegistre()
 
@@ -514,6 +528,52 @@ When('le médiateur rattaché consulte la fiche du lieu', async () => {
 
 When('un médiateur étranger au lieu consulte la fiche du lieu', async () => {
   await consulterEnTantQue(ficheSemee().mediateurEtrangerId)
+})
+
+Then(
+  "la fiche montre l'adresse, la position et la clef BAN données par MIN",
+  () => {
+    const lieu = consultation.fiche?.lieu
+
+    assert.deepStrictEqual(
+      {
+        voie: lieu?.fiche.adresse?.voie,
+        localisation: lieu?.fiche.localisation,
+        banId: lieu?.banId,
+      },
+      {
+        voie: `${ADRESSE_DONNEE_PAR_MIN.numeroVoie} ${ADRESSE_DONNEE_PAR_MIN.nomVoie}`,
+        localisation: {
+          latitude: ADRESSE_DONNEE_PAR_MIN.latitude,
+          longitude: ADRESSE_DONNEE_PAR_MIN.longitude,
+        },
+        banId: ADRESSE_DONNEE_PAR_MIN.clefInterop,
+      },
+    )
+  },
+)
+
+Then('la fiche signale une modification par Mon Inclusion Numérique', () => {
+  assert.deepStrictEqual(
+    consultation.fiche?.lieu.tracabilite.derniereModification,
+    {
+      _tag: 'ParSource',
+      date: consultation.fiche?.lieu.tracabilite.derniereModification.date,
+      source: 'Mon Inclusion Numérique',
+    },
+  )
+})
+
+Then('la fiche montre une adresse à préciser', () => {
+  assert.strictEqual(consultation.fiche?.lieu.banId, null)
+})
+
+Then('la fiche porte la clef BAN de la coop', () => {
+  assert.strictEqual(consultation.fiche?.lieu.banId, '51454_7160_00012')
+})
+
+Then('la fiche montre le lieu publié sur la cartographie', () => {
+  assert.strictEqual(consultation.fiche?.lieu.visibilite, 'Publie')
 })
 
 Then(

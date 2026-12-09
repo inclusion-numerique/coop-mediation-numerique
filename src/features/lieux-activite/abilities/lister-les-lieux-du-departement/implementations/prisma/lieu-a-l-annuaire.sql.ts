@@ -1,13 +1,17 @@
 import { departementCodeFromInseeRegex } from '@/features/lieux-activite/implementations/prisma/departement-du-code-insee.sql'
 import { Prisma } from '@/generated/prisma/client'
+import {
+  CODE_INSEE_AFFICHE,
+  visibleSurLaCarte,
+} from '../../../../implementations/prisma/registre/lieu-affiche.sql'
 
 export const lieuALAnnuaireDuDepartement = (
   departementCode: string,
 ) => Prisma.sql`(
   s.suppression IS NULL
-  AND SUBSTRING(s.code_insee FROM ${departementCodeFromInseeRegex}) = ${departementCode}
+  AND SUBSTRING(${CODE_INSEE_AFFICHE} FROM ${departementCodeFromInseeRegex}) = ${departementCode}
   AND (
-    s.visible_pour_cartographie_nationale = true
+    ${visibleSurLaCarte('s')} = true
     OR EXISTS (
       SELECT 1
       FROM mediateurs_en_activite mea2

@@ -39,6 +39,20 @@
 * Quand ce médiateur liste ses lieux d'activité
 * Alors ce lieu n'est pas signalé avec une adresse à préciser
 
+### Scénario: Un lieu déplacé depuis MIN à une adresse sans clef BAN est signalé à préciser
+
+* Étant donné un médiateur qui exerce dans un lieu
+* Et MIN a déplacé ce lieu au registre, à une adresse sans clef BAN
+* Quand ce médiateur liste ses lieux d'activité
+* Alors ce lieu est signalé avec une adresse à préciser
+
+### Scénario: Un lieu dont le registre porte la même adresse sans clef BAN n'est pas signalé
+
+* Étant donné un médiateur qui exerce dans un lieu
+* Et le registre porte l'adresse de ce lieu sans clef BAN
+* Quand ce médiateur liste ses lieux d'activité
+* Alors ce lieu n'est pas signalé avec une adresse à préciser
+
 ## Règle: Un tri inconnu retombe sur l'ordre alphabétique
 
 > L'ordre vient de l'URL : un lien périmé ne doit pas casser la page.
@@ -62,3 +76,12 @@
 * Et le registre donne à ce lieu un identifiant de cartographie
 * Quand ce médiateur liste ses lieux d'activité
 * Alors le lieu listé porte l'identifiant du registre
+
+## Règle: La visibilité d'un lieu listé est celle du registre
+
+### Scénario: Le lieu publié depuis MIN est listé publié
+
+* Étant donné un médiateur qui exerce dans un lieu
+* Et MIN a publié ce lieu au registre
+* Quand ce médiateur liste ses lieux d'activité
+* Alors le lieu listé est publié sur la cartographie

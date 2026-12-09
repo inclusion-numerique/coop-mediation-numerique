@@ -92,7 +92,7 @@ const afficher = (fiche: Lieu['fiche']) => {
     lieu: { ...lieu, fiche },
     auteurDerniereModification: null,
     derniereModificationCoop: DERNIERE_MODIFICATION_COOP,
-    ficheCoop: lieu.fiche,
+    coop: lieu,
     partage: personneDAutre,
   }
 
@@ -114,7 +114,7 @@ describe('mise en forme de la fiche pour l’écran', () => {
       },
       auteurDerniereModification: null,
       derniereModificationCoop: DERNIERE_MODIFICATION_COOP,
-      ficheCoop: lieu.fiche,
+      coop: lieu,
       partage: personneDAutre,
     })
 
@@ -135,7 +135,7 @@ describe('mise en forme de la fiche pour l’écran', () => {
       },
       auteurDerniereModification: null,
       derniereModificationCoop: DERNIERE_MODIFICATION_COOP,
-      ficheCoop: lieu.fiche,
+      coop: lieu,
       partage: personneDAutre,
     })
 
@@ -166,7 +166,7 @@ describe('mise en forme de la fiche pour l’écran', () => {
       },
       auteurDerniereModification: null,
       derniereModificationCoop: DERNIERE_MODIFICATION_COOP,
-      ficheCoop: lieu.fiche,
+      coop: lieu,
       partage: personneDAutre,
     })
 
@@ -174,14 +174,60 @@ describe('mise en forme de la fiche pour l’écran', () => {
       {
         champ: 'nom',
         libelle: 'Nom',
+        aTrancher: true,
         coop: { _tag: 'Texte', texte: 'Espace numérique' },
         registre: { _tag: 'Texte', texte: 'Autre' },
       },
       {
         champ: 'horaires',
         libelle: 'Horaires',
+        aTrancher: true,
         coop: { _tag: 'Absente' },
         registre: { _tag: 'Horaires', osm: 'Tu 14:00-18:00' },
+      },
+    ])
+  })
+
+  it('signale une adresse et une visibilité reprises, seule la visibilité à trancher', () => {
+    const { repriseExterne } = ficheAffichee({
+      lieu: {
+        ...lieu,
+        fiche: {
+          ...lieu.fiche,
+          adresse: Adresse({
+            voie: '3 avenue de la Gare',
+            commune: 'Reims',
+            code_postal: '51100',
+          }),
+        },
+        visibilite: VisibiliteCartographie('NonPublie'),
+        tracabilite: {
+          ...lieu.tracabilite,
+          derniereModification: ModifieParSource(
+            new Date('2026-09-01T00:00:00Z'),
+            SourceCartographie('dora'),
+          ),
+        },
+      },
+      auteurDerniereModification: null,
+      derniereModificationCoop: DERNIERE_MODIFICATION_COOP,
+      coop: { ...lieu, visibilite: VisibiliteCartographie('Publie') },
+      partage: personneDAutre,
+    })
+
+    expect(repriseExterne?.differences).toMatchObject([
+      {
+        champ: 'adresse',
+        aTrancher: false,
+        registre: { _tag: 'Texte', texte: '3 avenue de la Gare, 51100 Reims' },
+      },
+      {
+        champ: 'visibilite',
+        aTrancher: true,
+        registre: {
+          _tag: 'Texte',
+          texte: 'Masqué sur la cartographie nationale',
+        },
       },
     ])
   })
@@ -208,7 +254,7 @@ describe('mise en forme de la fiche pour l’écran', () => {
       },
       auteurDerniereModification: null,
       derniereModificationCoop: DERNIERE_MODIFICATION_COOP,
-      ficheCoop: lieu.fiche,
+      coop: lieu,
       partage: personneDAutre,
     })
 
@@ -238,7 +284,7 @@ describe('mise en forme de la fiche pour l’écran', () => {
       lieu,
       auteurDerniereModification: NomAffiche('Édith Piaf'),
       derniereModificationCoop: DERNIERE_MODIFICATION_COOP,
-      ficheCoop: lieu.fiche,
+      coop: lieu,
       partage: personneDAutre,
     })
 
@@ -329,7 +375,7 @@ describe('le partage du lieu à l’écran', () => {
     lieu,
     auteurDerniereModification: null,
     derniereModificationCoop: DERNIERE_MODIFICATION_COOP,
-    ficheCoop: lieu.fiche,
+    coop: lieu,
     partage,
   })
 

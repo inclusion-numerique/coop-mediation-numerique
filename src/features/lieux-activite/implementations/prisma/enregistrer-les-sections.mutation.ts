@@ -42,6 +42,7 @@ export const enregistrerLesSections = async ({
     await ecrireAuRegistre(transaction, {
       lieu,
       colonnes: (toutes) => colonnesDuRegistreDesSections(toutes, sections),
+      reecrireLAdresse: sections.includes('InformationsGenerales'),
       maintenant,
     })
   })

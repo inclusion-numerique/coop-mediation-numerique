@@ -33,6 +33,8 @@ const inscription = (
   updatedAtCoop: null,
   updatedAtMin: null,
   adresse: {
+    id: 1,
+    clefInterop: null,
     numeroVoie: 12,
     repetition: null,
     nomVoie: 'rue Foch',

@@ -32,6 +32,40 @@ et le médiateur choisit, champ par champ, la valeur à garder.
 * Quand le médiateur rattaché valide les différences sans rien choisir
 * Alors la coop porte le nom proposé par le registre
 
+## Règle: La visibilité se tranche comme les autres champs
+
+### Scénario: Reprendre la visibilité choisie dans la coop
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et cette fiche est inscrite telle quelle au registre
+* Et MIN a publié ce lieu au registre
+* Quand le médiateur rattaché reprend la visibilité choisie dans la coop
+* Alors le registre dit le lieu masqué sur la cartographie
+
+### Scénario: Garder la visibilité décidée dans MIN
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et cette fiche est inscrite telle quelle au registre
+* Et MIN a publié ce lieu au registre
+* Quand le médiateur rattaché valide les différences sans rien choisir
+* Alors la coop dit le lieu publié sur la cartographie
+
+## Règle: L'adresse du registre fait foi
+
+> L'adresse d'un lieu à SIRET vient de la base SIRENE, celle d'un lieu sans
+> SIRET est saisie puis reconnue par la Base Adresse Nationale. Une adresse
+> changée au registre n'est donc pas mise au choix : la fenêtre la signale, et
+> la coop la reprend.
+
+### Scénario: Une adresse changée depuis MIN remplace celle de la coop
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et cette fiche est inscrite telle quelle au registre
+* Et MIN a déplacé ce lieu au registre
+* Quand le médiateur rattaché valide les différences sans rien choisir
+* Alors la coop porte l'adresse donnée par MIN
+* Et le registre porte toujours l'adresse donnée par MIN
+
 ## Règle: Une fiche qui dit la même chose que le registre n'est pas réécrite
 
 ### Scénario: Aucune différence à trancher

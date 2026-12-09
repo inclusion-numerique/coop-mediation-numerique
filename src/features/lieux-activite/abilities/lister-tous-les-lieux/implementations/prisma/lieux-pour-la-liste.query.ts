@@ -1,7 +1,13 @@
 import { prismaClient } from '@/configuration/prisma'
 import type { Prisma } from '@/generated/prisma/client'
+import { BanId } from '../../../../domain/identifiants/ban-id'
+import { reperageDuLieu } from '../../../../domain/registre/reperage-du-lieu'
+import { adresseDesColonnes } from '../../../../implementations/prisma/adresse-des-colonnes.select'
 import { champsDAffichage } from '../../../../implementations/prisma/registre/champs-d-affichage.select'
-import { inscriptionPourLaFiche } from '../../../../implementations/prisma/registre/fiche-du-registre.select'
+import {
+  inscriptionPourLaFiche,
+  reperageDeLInscription,
+} from '../../../../implementations/prisma/registre/fiche-du-registre.select'
 import type { LigneDeLaListe } from '../../domain/ligne-de-la-liste'
 
 const searchStructureSelect = {
@@ -81,6 +87,17 @@ export const lieuxPourLaListe = async (page: {
   return structures.map(({ inscriptionRegistre, banId, ...coop }) => {
     const registre =
       inscriptionRegistre == null ? null : champsDAffichage(inscriptionRegistre)
+    const reperage = reperageDuLieu({
+      coop: {
+        adresse: adresseDesColonnes(coop),
+        localisation: null,
+        banId: BanId.safe(banId ?? ''),
+      },
+      registre:
+        inscriptionRegistre == null
+          ? null
+          : reperageDeLInscription(inscriptionRegistre, null),
+    })
 
     return {
       ...coop,
@@ -90,9 +107,12 @@ export const lieuxPourLaListe = async (page: {
       codePostal: registre?.codePostal ?? coop.codePostal,
       codeInsee: registre?.codeInsee ?? coop.codeInsee,
       typologies: registre?.typologies ?? coop.typologies,
+      visiblePourCartographieNationale:
+        inscriptionRegistre?.visiblePourCartographieNationale ??
+        coop.visiblePourCartographieNationale,
       structureCartographieNationaleId:
         registre?.structureCartographieNationaleId ?? null,
-      adresseAPreciser: banId == null,
+      adresseAPreciser: reperage.banId == null,
     }
   })
 }

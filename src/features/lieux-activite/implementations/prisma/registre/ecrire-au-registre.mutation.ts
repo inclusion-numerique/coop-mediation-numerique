@@ -9,20 +9,22 @@ import { identifiantCartoRevendique } from './identifiant-carto-revendique.query
 import { inscriptionVisee } from './inscription-visee.query'
 import { type ColonnesDuRegistre, lieuVersRegistre } from './lieu.transfer'
 
-const signatureDuLieu = async (
+type SignatureCoop = ReturnType<typeof signatureCoop>
+
+type AdresseDuLieu = { readonly adresseId: number | null }
+
+const adresseDuLieu = async (
   transaction: Prisma.TransactionClient,
   lieu: Lieu,
-  maintenant: Date,
-) => ({
+): Promise<AdresseDuLieu> => ({
   adresseId: await adresseDuRegistre(transaction, lieu),
-  ...signatureCoop(maintenant),
 })
 
-type SignatureDuLieu = Awaited<ReturnType<typeof signatureDuLieu>>
+type ColonnesSignees = Partial<ColonnesDuRegistre> &
+  SignatureCoop &
+  Partial<AdresseDuLieu>
 
-type ColonnesSignees = Partial<ColonnesDuRegistre> & SignatureDuLieu
-
-type LigneSignee = ColonnesDuRegistre & SignatureDuLieu
+type LigneSignee = ColonnesDuRegistre & SignatureCoop & AdresseDuLieu
 
 const mettreAJour = async (
   transaction: Prisma.TransactionClient,
@@ -80,25 +82,37 @@ export const ecrireAuRegistre = async (
   {
     lieu,
     colonnes,
+    reecrireLAdresse,
     maintenant,
   }: {
     readonly lieu: Lieu
     readonly colonnes: ColonnesAEcrire
+    readonly reecrireLAdresse: boolean
     readonly maintenant: Date
   },
 ): Promise<void> => {
   const toutes = lieuVersRegistre(lieu)
-  const signature = await signatureDuLieu(transaction, lieu, maintenant)
+  const signature = signatureCoop(maintenant)
   const choisies = { ...colonnes(toutes), ...signature }
   const visee = await inscriptionVisee(transaction, lieu)
 
   if (visee._tag === 'DejaInscrite')
-    return mettreAJour(transaction, visee.id, choisies)
+    return mettreAJour(transaction, visee.id, {
+      ...choisies,
+      ...(reecrireLAdresse ? await adresseDuLieu(transaction, lieu) : {}),
+    })
+
+  const adresse = await adresseDuLieu(transaction, lieu)
 
   if (visee._tag === 'AAdopter')
-    return adopter(transaction, visee.id, lieu, choisies)
+    return adopter(transaction, visee.id, lieu, { ...choisies, ...adresse })
 
-  return inscrire(transaction, lieu, { ...toutes, ...signature }, maintenant)
+  return inscrire(
+    transaction,
+    lieu,
+    { ...toutes, ...signature, ...adresse },
+    maintenant,
+  )
 }
 
 export const ecrireLeLieuAuRegistre = async (
@@ -116,5 +130,6 @@ export const ecrireLeLieuAuRegistre = async (
   ecrireAuRegistre(transaction, {
     lieu: lieuCoopToDomain(ligne),
     colonnes,
+    reecrireLAdresse: true,
     maintenant,
   })

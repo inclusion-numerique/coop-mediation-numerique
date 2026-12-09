@@ -25,6 +25,13 @@
 * Quand on mesure sa visibilité sur la cartographie
 * Alors 0 de ses lieux est visible
 
+### Scénario: Le lieu masqué depuis MIN ne compte pas
+
+* Étant donné un médiateur qui exerce dans un lieu visible de Charente-Maritime
+* Et MIN a masqué le lieu de ce médiateur au registre
+* Quand on mesure sa visibilité sur la cartographie
+* Alors 0 de ses lieux est visible
+
 ## Règle: Le département compte ses lieux visibles
 
 ### Scénario: Un nouveau lieu visible du département s'ajoute au décompte
@@ -34,3 +41,20 @@
 * Et un nouveau lieu visible en Charente-Maritime
 * Quand on mesure sa visibilité sur la cartographie
 * Alors son département compte 1 lieu de plus
+
+### Scénario: Un lieu du département publié depuis MIN s'ajoute au décompte
+
+* Étant donné un médiateur qui exerce dans un lieu non visible de Charente-Maritime
+* Et sa visibilité sur la cartographie mesurée
+* Et un nouveau lieu non visible en Charente-Maritime, publié depuis MIN au registre
+* Quand on mesure sa visibilité sur la cartographie
+* Alors son département compte 1 lieu de plus
+
+## Règle: Le département d'un lieu est celui de son adresse au registre
+
+### Scénario: Le lieu déplacé depuis MIN donne son département de référence
+
+* Étant donné un médiateur qui exerce dans un lieu visible de Charente-Maritime
+* Et MIN a déplacé le lieu de ce médiateur au registre, dans la Marne
+* Quand on mesure sa visibilité sur la cartographie
+* Alors son département de référence est la Marne

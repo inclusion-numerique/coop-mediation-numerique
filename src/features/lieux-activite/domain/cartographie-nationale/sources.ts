@@ -15,6 +15,7 @@ const cartographieNationaleSourcesLabels = {
   Vendée: 'Vendée',
   'Mednum BFC': 'Mednum BFC',
   'Coop numérique': 'Coop numérique',
+  'Mon Inclusion Numérique': 'Mon Inclusion Numérique',
   Hérault: 'Hérault',
   'Les Landes': 'Les Landes',
   'Res-in': 'Res-in',
@@ -27,6 +28,9 @@ export type CartographieNationaleKnownSource =
 
 export const coopCartographieNationaleSource: CartographieNationaleKnownSource =
   'Coop numérique'
+
+export const minCartographieNationaleSource: CartographieNationaleKnownSource =
+  'Mon Inclusion Numérique'
 
 const libellesDesSources: ReadonlyMap<string, string> = new Map(
   Object.entries(cartographieNationaleSourcesLabels),

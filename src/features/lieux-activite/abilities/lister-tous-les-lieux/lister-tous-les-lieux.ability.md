@@ -47,6 +47,13 @@
 * Alors deux lieux sont trouvés
 * Et seul le premier lieu est signalé avec une adresse à préciser
 
+### Scénario: Un lieu déplacé depuis MIN à une adresse sans clef BAN est signalé à préciser
+
+* Étant donné trois lieux à administrer, dont deux à la même adresse
+* Et MIN a déplacé le premier de ces lieux au registre, à une adresse sans clef BAN
+* Quand l’administration cherche « Cyberbase du Port »
+* Alors seul le premier lieu est signalé avec une adresse à préciser
+
 ## Règle: Le total ne dépend pas de la recherche
 
 > C'est le repère qui donne son sens au nombre de résultats : « 9 trouvés » ne
@@ -57,3 +64,12 @@
 * Étant donné trois lieux à administrer, dont deux à la même adresse
 * Quand l’administration cherche « Cyberbase du Port »
 * Alors le total annoncé dépasse le nombre de lieux trouvés
+
+## Règle: La visibilité d'un lieu administré est celle du registre
+
+### Scénario: Le lieu publié depuis MIN est administré publié
+
+* Étant donné trois lieux à administrer, dont deux à la même adresse
+* Et MIN a publié le premier de ces lieux au registre
+* Quand l’administration cherche « Cyberbase du Port »
+* Alors le lieu trouvé est publié sur la cartographie

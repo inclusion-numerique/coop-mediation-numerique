@@ -4,6 +4,12 @@ import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import { rechercherDesLieux } from '@/features/lieux-activite/abilities/lister-tous-les-lieux/implementations/prisma/rechercher-des-lieux.query'
 import { criteresDeLaListe } from '@/features/lieux-activite/abilities/lister-tous-les-lieux/ui/filtres/liste-des-lieux.filtre'
+import {
+  ADRESSE_DONNEE_PAR_MIN,
+  adresseDecideeParMIN,
+  effacerDuRegistre,
+  visibiliteDecideeParMIN,
+} from '@/features/lieux-activite/lieux-activite.cucumber'
 
 const semis: {
   ids: string[]
@@ -70,6 +76,20 @@ Given(
   },
 )
 
+Given(
+  'MIN a déplacé le premier de ces lieux au registre, à une adresse sans clef BAN',
+  async () => {
+    await adresseDecideeParMIN({
+      lieuId: semis.ids[0] ?? '',
+      adresse: { ...ADRESSE_DONNEE_PAR_MIN, clefInterop: null },
+    })
+  },
+)
+
+Given('MIN a publié le premier de ces lieux au registre', async () => {
+  await visibiliteDecideeParMIN({ lieuId: semis.ids[0] ?? '', visible: true })
+})
+
 const chercher = async (recherche: string) => {
   semis.trouves = await rechercherDesLieux(criteresDeLaListe({ recherche }))
 }
@@ -90,6 +110,18 @@ const semesTrouves = (): readonly string[] =>
   (semis.trouves?.items ?? [])
     .map(({ id }) => id)
     .filter((id) => semis.ids.includes(id))
+
+Then('le lieu trouvé est publié sur la cartographie', () => {
+  assert.deepStrictEqual(
+    (semis.trouves?.items ?? [])
+      .filter(({ id }) => semis.ids.includes(id))
+      .map(
+        ({ visiblePourCartographieNationale }) =>
+          visiblePourCartographieNationale,
+      ),
+    [true],
+  )
+})
 
 Then('un seul lieu est trouvé', () => {
   assert.strictEqual(semesTrouves().length, 1)
@@ -124,5 +156,6 @@ After(async () => {
   delete semis.trouves
   if (ids.length === 0) return
 
+  await effacerDuRegistre(ids)
   await prismaClient.lieuInclusion.deleteMany({ where: { id: { in: ids } } })
 })

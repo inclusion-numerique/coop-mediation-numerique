@@ -1,6 +1,13 @@
 import { prismaClient } from '@/configuration/prisma'
 import { lieuExploitableSql } from '../../../../implementations/prisma/lieu-exploitable.sql'
 import {
+  CODE_POSTAL_AFFICHE,
+  COMMUNE_AFFICHEE,
+  JOINTURE_DE_L_INSCRIPTION,
+  NOM_AFFICHE,
+  VOIE_AFFICHEE,
+} from '../../../../implementations/prisma/registre/lieu-affiche.sql'
+import {
   adresseComplete,
   type LieuActiviteOption,
   optionDeLieu,
@@ -31,13 +38,14 @@ const lieuxExploitesPar = async (
     WITH lieux AS (
       SELECT DISTINCT ON (s.id)
         s.id,
-        s.nom,
-        s.adresse,
-        s.code_postal,
-        s.commune,
+        ${NOM_AFFICHE} AS nom,
+        ${VOIE_AFFICHEE} AS adresse,
+        ${CODE_POSTAL_AFFICHE} AS code_postal,
+        ${COMMUNE_AFFICHEE} AS commune,
         COALESCE(activites_count.count, 0) AS activites_count
       FROM mediateurs_en_activite mea
       JOIN lieu_inclusion s ON s.id = mea.structure_id
+      ${JOINTURE_DE_L_INSCRIPTION}
       LEFT JOIN (
         SELECT structure_id, COUNT(*) as count
         FROM activites
