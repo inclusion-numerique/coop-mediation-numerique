@@ -553,6 +553,17 @@ Then(
   },
 )
 
+Then('la fiche signale une modification par Mon Inclusion Numérique', () => {
+  assert.deepStrictEqual(
+    consultation.fiche?.lieu.tracabilite.derniereModification,
+    {
+      _tag: 'ParSource',
+      date: consultation.fiche?.lieu.tracabilite.derniereModification.date,
+      source: 'Mon Inclusion Numérique',
+    },
+  )
+})
+
 Then('la fiche montre une adresse à préciser', () => {
   assert.strictEqual(consultation.fiche?.lieu.banId, null)
 })

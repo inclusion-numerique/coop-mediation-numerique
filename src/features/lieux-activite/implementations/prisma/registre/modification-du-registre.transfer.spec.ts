@@ -67,7 +67,7 @@ describe('la dernière main sur la fiche, quand elle n’est pas la nôtre', () 
     ).toBeNull()
   })
 
-  it('retient la plus récente des deux écritures tierces', () => {
+  it('nomme MIN quand MIN a écrit après la carto', () => {
     const plusRecente = new Date('2026-09-03T10:00:00Z')
 
     expect(
@@ -75,15 +75,98 @@ describe('la dernière main sur la fiche, quand elle n’est pas la nôtre', () 
         inscription({ updatedAtCarto: apres, updatedAtMin: plusRecente }),
         modificationCoop,
       ),
+    ).toEqual({
+      _tag: 'ParSource',
+      date: plusRecente,
+      source: 'Mon Inclusion Numérique',
+    })
+  })
+
+  it('nomme la carto quand elle a écrit après MIN', () => {
+    const plusRecente = new Date('2026-09-03T10:00:00Z')
+
+    expect(
+      derniereModificationExterne(
+        inscription({ updatedAtCarto: plusRecente, updatedAtMin: apres }),
+        modificationCoop,
+      ),
     ).toEqual({ _tag: 'ParSource', date: plusRecente, source: 'dora' })
   })
 
-  it('regarde MIN quand la carto n’a rien horodaté', () => {
+  it('nomme MIN quand la carto n’a rien horodaté', () => {
     expect(
       derniereModificationExterne(
         inscription({ updatedAtCarto: null, updatedAtMin: apres }),
         modificationCoop,
       ),
-    ).toEqual({ _tag: 'ParSource', date: apres, source: 'dora' })
+    ).toEqual({
+      _tag: 'ParSource',
+      date: apres,
+      source: 'Mon Inclusion Numérique',
+    })
+  })
+
+  it('nomme MIN sur une inscription de la coop, que MIN écrit sans changer la source', () => {
+    expect(
+      derniereModificationExterne(
+        inscription({
+          source: 'Coop numérique',
+          updatedAtCarto: null,
+          updatedAtMin: apres,
+        }),
+        modificationCoop,
+      ),
+    ).toEqual({
+      _tag: 'ParSource',
+      date: apres,
+      source: 'Mon Inclusion Numérique',
+    })
+  })
+
+  it('nomme MIN sur une inscription qui ne nomme aucune source', () => {
+    expect(
+      derniereModificationExterne(
+        inscription({
+          source: null,
+          updatedAtCarto: null,
+          updatedAtMin: apres,
+        }),
+        modificationCoop,
+      ),
+    ).toEqual({
+      _tag: 'ParSource',
+      date: apres,
+      source: 'Mon Inclusion Numérique',
+    })
+  })
+
+  it('nomme MIN même quand la coop a été moissonnée par la carto après lui', () => {
+    expect(
+      derniereModificationExterne(
+        inscription({
+          source: 'Coop numérique',
+          updatedAtCarto: new Date('2026-09-03T10:00:00Z'),
+          updatedAtMin: apres,
+        }),
+        modificationCoop,
+      ),
+    ).toEqual({
+      _tag: 'ParSource',
+      date: apres,
+      source: 'Mon Inclusion Numérique',
+    })
+  })
+
+  it('ne dit rien de MIN quand il a écrit avant nous', () => {
+    expect(
+      derniereModificationExterne(
+        inscription({
+          source: null,
+          updatedAtCarto: null,
+          updatedAtMin: avant,
+        }),
+        modificationCoop,
+      ),
+    ).toBeNull()
   })
 })

@@ -252,6 +252,20 @@ description, services et accompagnement, modalités d'accès, publics accueillis
 * Quand le médiateur rattaché modifie la description du lieu
 * Alors le registre ne dit plus cette inscription supprimée
 
+## Règle: Une modification faite dans MIN est signalée
+
+> MIN écrit au registre sans changer la source de l'inscription, qui reste
+> souvent « Coop numérique ». C'est sa date d'écriture qui dit que MIN est
+> passé après la coop.
+
+### Scénario: MIN modifie un lieu que la coop a inscrit
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et cette fiche est inscrite telle quelle au registre
+* Et MIN a publié ce lieu au registre
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche signale une modification par Mon Inclusion Numérique
+
 ## Règle: La visibilité sur la cartographie est celle du registre
 
 > MIN peut masquer ou publier un lieu de la coop directement au registre. La

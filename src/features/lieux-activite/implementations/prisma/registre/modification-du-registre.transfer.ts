@@ -1,10 +1,41 @@
-import { coopCartographieNationaleSource } from '@/features/lieux-activite/domain/cartographie-nationale/sources'
+import {
+  coopCartographieNationaleSource,
+  minCartographieNationaleSource,
+} from '@/features/lieux-activite/domain/cartographie-nationale/sources'
 import {
   type DerniereModification,
   ModifieParSource,
   SourceCartographie,
 } from '../../../domain/registre/tracabilite'
 import type { InscriptionPourLaFiche } from './fiche-du-registre.select'
+
+type EcritureTierce = {
+  readonly date: Date
+  readonly source: SourceCartographie
+}
+
+const ecritureDeLaCarto = (
+  source: string | null,
+  date: Date | null,
+): readonly EcritureTierce[] => {
+  const tierce = SourceCartographie.safe(source ?? '')
+
+  return date == null ||
+    tierce == null ||
+    tierce === coopCartographieNationaleSource
+    ? []
+    : [{ date, source: tierce }]
+}
+
+const ecritureDeMIN = (date: Date | null): readonly EcritureTierce[] =>
+  date == null
+    ? []
+    : [{ date, source: SourceCartographie(minCartographieNationaleSource) }]
+
+const plusRecente = (
+  une: EcritureTierce | null,
+  autre: EcritureTierce,
+): EcritureTierce => (une == null || autre.date > une.date ? autre : une)
 
 export const derniereModificationExterne = (
   inscription: Pick<
@@ -13,17 +44,12 @@ export const derniereModificationExterne = (
   >,
   modificationCoop: Date,
 ): DerniereModification | null => {
-  const source = SourceCartographie.safe(inscription.source ?? '')
+  const derniere = [
+    ...ecritureDeLaCarto(inscription.source, inscription.updatedAtCarto),
+    ...ecritureDeMIN(inscription.updatedAtMin),
+  ].reduce<EcritureTierce | null>(plusRecente, null)
 
-  if (source == null || source === coopCartographieNationaleSource) return null
-
-  const dates = [inscription.updatedAtCarto, inscription.updatedAtMin].filter(
-    (date): date is Date => date != null,
-  )
-
-  if (dates.length === 0) return null
-
-  const derniere = dates.reduce((plus, date) => (date > plus ? date : plus))
-
-  return derniere > modificationCoop ? ModifieParSource(derniere, source) : null
+  return derniere != null && derniere.date > modificationCoop
+    ? ModifieParSource(derniere.date, derniere.source)
+    : null
 }
