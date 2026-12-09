@@ -891,7 +891,6 @@ model PersonneMain {
   coopId                String?   @unique(map: "personne_coop_id_ukey") @map("coop_id") @db.Uuid
   isCoordinateur        Boolean?  @map("is_coordinateur")
   isMediateur           Boolean?  @map("is_mediateur")
-  isVisible             Boolean?  @map("is_visible")
   createdAt             DateTime? @default(now()) @map("created_at") @db.Timestamp(6)
   updatedAt             DateTime? @map("updated_at") @db.Timestamp(6)
   updatedAtCoop         DateTime? @map("updated_at_coop") @db.Timestamp(6)
