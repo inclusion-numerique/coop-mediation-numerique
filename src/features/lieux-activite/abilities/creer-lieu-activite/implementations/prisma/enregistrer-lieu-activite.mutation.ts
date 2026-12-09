@@ -60,6 +60,7 @@ const creerLaFiche =
     await ecrireAuRegistre(transaction, {
       lieu,
       colonnes: colonnesDeLEcriture[ecritureAuRegistre._tag],
+      reecrireLAdresse: true,
       maintenant: lieu.tracabilite.creation.date,
     })
 

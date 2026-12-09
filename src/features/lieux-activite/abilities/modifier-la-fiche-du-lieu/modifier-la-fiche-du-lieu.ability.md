@@ -219,6 +219,16 @@ description, services et accompagnement, modalités d'accès, publics accueillis
 * Alors le registre porte la description du lieu
 * Et le registre porte toujours le site web d'origine
 
+### Scénario: Une section muette sur l'adresse ne la touche pas
+
+> MIN peut avoir changé l'adresse au registre. Seules les informations
+> générales, où l'adresse se saisit, la réécrivent.
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et MIN a déplacé ce lieu au registre, à une adresse sans clef BAN
+* Quand le médiateur rattaché modifie la description du lieu
+* Alors le registre porte toujours l'adresse donnée par MIN
+
 ### Scénario: Une inscription venue d'ailleurs passe à la coop dès qu'elle en porte les valeurs
 
 > `source` dit d'où viennent les données qu'on lit dans l'inscription. Une fiche

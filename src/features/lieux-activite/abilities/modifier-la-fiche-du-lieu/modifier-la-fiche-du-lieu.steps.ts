@@ -494,6 +494,19 @@ Given(
   },
 )
 
+Then("le registre porte toujours l'adresse donnée par MIN", async () => {
+  const inscription =
+    await prismaClient.lieuInclusionRegistreMain.findUniqueOrThrow({
+      where: { structureCoopId: ficheSemee().lieuId },
+      select: { adresse: { select: { numeroVoie: true, nomVoie: true } } },
+    })
+
+  assert.deepStrictEqual(inscription.adresse, {
+    numeroVoie: ADRESSE_DONNEE_PAR_MIN.numeroVoie,
+    nomVoie: ADRESSE_DONNEE_PAR_MIN.nomVoie,
+  })
+})
+
 Then('le registre ne dit plus cette inscription supprimée', async () => {
   const inscription = await inscriptionAuRegistre()
 
