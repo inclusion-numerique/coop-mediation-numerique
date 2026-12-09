@@ -32,6 +32,10 @@ import { UtilisateurId } from '../../domain/identifiants/utilisateur-id'
 import { NomUsage } from '../../domain/identite-sirene'
 import type { Lieu } from '../../domain/lieu'
 import {
+  type Reperage,
+  reperageDuLieu,
+} from '../../domain/registre/reperage-du-lieu'
+import {
   Actif,
   type DerniereModification,
   ModificationInconnue,
@@ -47,7 +51,10 @@ import {
   labelsLibres,
 } from '../../domain/saisie/saisie'
 import type { LigneDuLieu, LigneDuLieuCoop } from './ligne-du-lieu.select'
-import { ficheDuRegistre } from './registre/fiche-du-registre.select'
+import {
+  ficheDuRegistre,
+  reperageDeLInscription,
+} from './registre/fiche-du-registre.select'
 import { derniereModificationExterne } from './registre/modification-du-registre.transfer'
 import * as vocabulaire from './vocabulaire.transfer'
 
@@ -213,25 +220,49 @@ const toFiche = (row: LigneDuLieuCoop): Fiche => ({
   priseRdv: Url.safe(row.priseRdv ?? ''),
 })
 
-const ficheDuLieu = (row: LigneDuLieu) => {
+const reperageCoop = (row: LigneDuLieuCoop): Reperage => ({
+  adresse: toAdresse(row),
+  localisation: toLocalisation(row),
+  banId: BanId.safe(row.banId ?? ''),
+})
+
+const reperageDeLaLigne = (row: LigneDuLieu): Reperage =>
+  reperageDuLieu({
+    coop: reperageCoop(row),
+    registre:
+      row.inscriptionRegistre == null
+        ? null
+        : reperageDeLInscription(
+            row.inscriptionRegistre,
+            row.inscriptionRegistre.position,
+          ),
+  })
+
+const ficheDuLieu = (row: LigneDuLieu, reperage: Reperage): Fiche => {
   const coop = toFiche(row)
 
   return row.inscriptionRegistre == null
     ? coop
     : ficheDuRegistre(row.inscriptionRegistre, {
         pivot: coop.pivot,
-        localisation: coop.localisation,
-        adresse: coop.adresse,
+        localisation: reperage.localisation,
+        adresse: reperage.adresse,
       })
 }
 
-const enveloppe = (row: LigneDuLieuCoop, visible: boolean) => ({
+const enveloppe = (
+  row: LigneDuLieuCoop,
+  {
+    visible,
+    banId,
+  }: { readonly visible: boolean; readonly banId: BanId | null },
+) => ({
   id: LieuId(row.id),
   visibilite: VisibiliteCartographie(visible ? 'Publie' : 'NonPublie'),
   idsCartographieNationale: IdsCartographieNationale.safe(
     row.inscriptionRegistre?.structureCartographieNationaleId ?? '',
   ),
-  banId: BanId.safe(row.banId ?? ''),
+  banId,
   identiteSirene: {
     nomUsage: NomUsage.safe(row.nomUsage ?? ''),
     synchronisation: row.synchronisationSiret,
@@ -243,10 +274,10 @@ const enveloppe = (row: LigneDuLieuCoop, visible: boolean) => ({
 })
 
 export const lieuCoopToDomain = (row: LigneDuLieuCoop): Lieu => {
-  const { creation, ...reste } = enveloppe(
-    row,
-    row.visiblePourCartographieNationale,
-  )
+  const { creation, ...reste } = enveloppe(row, {
+    visible: row.visiblePourCartographieNationale,
+    banId: reperageCoop(row).banId,
+  })
 
   return {
     ...reste,
@@ -260,15 +291,17 @@ export const lieuCoopToDomain = (row: LigneDuLieuCoop): Lieu => {
 }
 
 export const lieuToDomain = (row: LigneDuLieu): Lieu => {
-  const { creation, ...reste } = enveloppe(
-    row,
-    row.inscriptionRegistre?.visiblePourCartographieNationale ??
+  const reperage = reperageDeLaLigne(row)
+  const { creation, ...reste } = enveloppe(row, {
+    visible:
+      row.inscriptionRegistre?.visiblePourCartographieNationale ??
       row.visiblePourCartographieNationale,
-  )
+    banId: reperage.banId,
+  })
 
   return {
     ...reste,
-    fiche: ficheDuLieu(row),
+    fiche: ficheDuLieu(row, reperage),
     tracabilite: {
       creation,
       derniereModification: toDerniereModification(row),

@@ -5,6 +5,8 @@ import { prismaClient } from '@/configuration/prisma'
 import { rechercherDesLieux } from '@/features/lieux-activite/abilities/lister-tous-les-lieux/implementations/prisma/rechercher-des-lieux.query'
 import { criteresDeLaListe } from '@/features/lieux-activite/abilities/lister-tous-les-lieux/ui/filtres/liste-des-lieux.filtre'
 import {
+  ADRESSE_DONNEE_PAR_MIN,
+  adresseDecideeParMIN,
   effacerDuRegistre,
   visibiliteDecideeParMIN,
 } from '@/features/lieux-activite/lieux-activite.cucumber'
@@ -70,6 +72,16 @@ Given(
     await prismaClient.lieuInclusion.update({
       where: { id: semis.ids[0] ?? '' },
       data: { banId: null },
+    })
+  },
+)
+
+Given(
+  'MIN a déplacé le premier de ces lieux au registre, à une adresse sans clef BAN',
+  async () => {
+    await adresseDecideeParMIN({
+      lieuId: semis.ids[0] ?? '',
+      adresse: { ...ADRESSE_DONNEE_PAR_MIN, clefInterop: null },
     })
   },
 )

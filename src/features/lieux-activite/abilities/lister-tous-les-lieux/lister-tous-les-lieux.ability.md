@@ -47,6 +47,13 @@
 * Alors deux lieux sont trouvés
 * Et seul le premier lieu est signalé avec une adresse à préciser
 
+### Scénario: Un lieu déplacé depuis MIN à une adresse sans clef BAN est signalé à préciser
+
+* Étant donné trois lieux à administrer, dont deux à la même adresse
+* Et MIN a déplacé le premier de ces lieux au registre, à une adresse sans clef BAN
+* Quand l’administration cherche « Cyberbase du Port »
+* Alors seul le premier lieu est signalé avec une adresse à préciser
+
 ## Règle: Le total ne dépend pas de la recherche
 
 > C'est le repère qui donne son sens au nombre de résultats : « 9 trouvés » ne

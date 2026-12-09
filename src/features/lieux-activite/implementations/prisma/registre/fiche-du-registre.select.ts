@@ -4,6 +4,7 @@ import {
   FormationsLabels,
   FraisACharge,
   Itinerances,
+  type Localisation,
   ModalitesAcces,
   ModalitesAccompagnement,
   Nom,
@@ -14,6 +15,8 @@ import {
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import type { Prisma } from '@/generated/prisma/client'
 import type { Fiche } from '../../../domain/fiche'
+import { BanId } from '../../../domain/identifiants/ban-id'
+import type { Reperage } from '../../../domain/registre/reperage-du-lieu'
 import { voieDuRegistre } from '../../../domain/registre/voie-du-registre'
 import {
   complementAdresseSaisi,
@@ -57,6 +60,8 @@ export const inscriptionPourLaFiche = {
     updatedAtMin: true,
     adresse: {
       select: {
+        id: true,
+        clefInterop: true,
         codePostal: true,
         codeInsee: true,
         nomCommune: true,
@@ -72,6 +77,10 @@ export const inscriptionPourLaFiche = {
 export type InscriptionPourLaFiche = Prisma.LieuInclusionRegistreMainGetPayload<
   typeof inscriptionPourLaFiche
 >
+
+export type InscriptionLocalisee = InscriptionPourLaFiche & {
+  readonly position: Localisation | null
+}
 
 export const adresseDeLInscription = (
   inscription: InscriptionPourLaFiche,
@@ -92,14 +101,23 @@ export const adresseDeLInscription = (
   return Adresse.safe(candidate)
 }
 
+export const reperageDeLInscription = (
+  inscription: InscriptionPourLaFiche,
+  position: Localisation | null,
+): Reperage => ({
+  adresse: adresseDeLInscription(inscription),
+  localisation: position,
+  banId: BanId.safe(inscription.adresse?.clefInterop ?? ''),
+})
+
 export const ficheDuRegistre = (
   inscription: InscriptionPourLaFiche,
-  depuisLaCoop: Pick<Fiche, 'pivot' | 'localisation' | 'adresse'>,
+  horsDuRegistre: Pick<Fiche, 'pivot' | 'localisation' | 'adresse'>,
 ): Fiche => ({
   nom: Nom(inscription.nom),
-  pivot: depuisLaCoop.pivot,
-  adresse: adresseDeLInscription(inscription) ?? depuisLaCoop.adresse,
-  localisation: depuisLaCoop.localisation,
+  pivot: horsDuRegistre.pivot,
+  adresse: horsDuRegistre.adresse,
+  localisation: horsDuRegistre.localisation,
   typologies: Typologies(
     vocabulaire.traduites(
       inscription.typologies,

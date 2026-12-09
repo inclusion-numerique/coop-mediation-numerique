@@ -253,3 +253,31 @@ description, services et accompagnement, modalités d'accès, publics accueillis
 * Et MIN a publié ce lieu au registre
 * Quand le médiateur rattaché consulte la fiche du lieu
 * Alors la fiche montre le lieu publié sur la cartographie
+
+## Règle: L'adresse, la position et la clef BAN d'un lieu sont celles du registre
+
+> MIN peut changer l'adresse d'un lieu de la coop au registre, qui fait foi. Le
+> registre ne porte pas toujours la clef BAN ni la position d'une adresse : pour
+> la même adresse que la coop, celles de la coop valent pour lui ; pour une autre
+> adresse, elle reste à préciser.
+
+### Scénario: Une adresse changée depuis MIN se montre avec sa position et sa clef BAN
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et MIN a déplacé ce lieu au registre
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche montre l'adresse, la position et la clef BAN données par MIN
+
+### Scénario: Une adresse changée depuis MIN sans clef BAN est à préciser
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et MIN a déplacé ce lieu au registre, à une adresse sans clef BAN
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche montre une adresse à préciser
+
+### Scénario: La même adresse sans clef BAN au registre garde la clef de la coop
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et le registre porte l'adresse de ce lieu sans clef BAN
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche porte la clef BAN de la coop

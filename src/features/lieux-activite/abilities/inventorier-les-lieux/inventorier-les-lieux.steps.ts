@@ -9,6 +9,8 @@ import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import { inventaireDesLieux } from '@/features/lieux-activite/abilities/inventorier-les-lieux/implementations/prisma/inventaire-des-lieux.query'
 import {
+  ADRESSE_DONNEE_PAR_MIN,
+  adresseDecideeParMIN,
   effacerDuRegistre,
   visibiliteDecideeParMIN,
 } from '@/features/lieux-activite/lieux-activite.cucumber'
@@ -57,6 +59,13 @@ Given("ce lieu n'est pas partagé sur la cartographie nationale", async () => {
   await prismaClient.lieuInclusion.update({
     where: { id: semis.lieuId ?? '' },
     data: { visiblePourCartographieNationale: false },
+  })
+})
+
+Given('MIN a déplacé ce lieu inventorié au registre', async () => {
+  await adresseDecideeParMIN({
+    lieuId: semis.lieuId ?? '',
+    adresse: ADRESSE_DONNEE_PAR_MIN,
   })
 })
 
@@ -154,6 +163,28 @@ Then('sa date de modification est celle de la reprise', () => {
     'La date de modification devrait être celle de la reprise, pas celle de la coop',
   )
 })
+
+Then(
+  "ce lieu est inventorié à l'adresse et à la position données par MIN",
+  () => {
+    const lieu = semis.inventaire?.lieux.at(0)
+
+    assert.deepStrictEqual(
+      {
+        adresse: lieu?.adresse,
+        codeInsee: lieu?.codeInsee,
+        latitude: lieu?.latitude,
+        longitude: lieu?.longitude,
+      },
+      {
+        adresse: `${ADRESSE_DONNEE_PAR_MIN.numeroVoie} ${ADRESSE_DONNEE_PAR_MIN.nomVoie}`,
+        codeInsee: ADRESSE_DONNEE_PAR_MIN.codeInsee,
+        latitude: ADRESSE_DONNEE_PAR_MIN.latitude,
+        longitude: ADRESSE_DONNEE_PAR_MIN.longitude,
+      },
+    )
+  },
+)
 
 Then('ce lieu est inventorié masqué sur la cartographie', () => {
   assert.strictEqual(

@@ -7,6 +7,7 @@ import {
   lieuToDomain,
 } from '../../../../implementations/prisma/lieu.transfer'
 import { inscriptionPourLaFiche } from '../../../../implementations/prisma/registre/fiche-du-registre.select'
+import { avecLaPositionAuRegistre } from '../../../../implementations/prisma/registre/position-au-registre.query'
 import {
   type FicheDuLieu,
   NombreDActivites,
@@ -44,7 +45,11 @@ export const consulterLaFicheDuLieu = async (
 
   if (ligne == null) return null
 
-  const { derniereModificationPar, _count, ...lieu } = ligne
+  const [localisee] = await avecLaPositionAuRegistre([ligne])
+
+  if (localisee == null) return null
+
+  const { derniereModificationPar, _count, ...lieu } = localisee
 
   return {
     lieu: lieuToDomain(lieu),

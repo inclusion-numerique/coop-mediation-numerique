@@ -11,7 +11,7 @@ import type {
   Service,
   Typologie,
 } from '@/generated/prisma/client'
-import type { InscriptionPourLaFiche } from './registre/fiche-du-registre.select'
+import type { InscriptionLocalisee } from './registre/fiche-du-registre.select'
 import type {
   DispositifProgrammeNationalCoop,
   FormationLabelCoop,
@@ -43,7 +43,7 @@ type Divergences =
 
 export type LigneDuLieu = [Divergences] extends [never]
   ? LieuInclusion & {
-      readonly inscriptionRegistre: InscriptionPourLaFiche | null
+      readonly inscriptionRegistre: InscriptionLocalisee | null
     }
   : { readonly VOCABULAIRE_DESALIGNE_AVEC_LE_SCHEMA: Divergences }
 

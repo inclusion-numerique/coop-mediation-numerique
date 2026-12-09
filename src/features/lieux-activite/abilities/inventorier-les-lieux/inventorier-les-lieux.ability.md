@@ -31,6 +31,13 @@
 * Quand un client d'API demande l'inventaire de ce lieu
 * Alors ce lieu est inventorié masqué sur la cartographie
 
+### Scénario: Un lieu déplacé depuis MIN est inventorié à son adresse au registre
+
+* Étant donné un lieu à inventorier
+* Et MIN a déplacé ce lieu inventorié au registre
+* Quand un client d'API demande l'inventaire de ce lieu
+* Alors ce lieu est inventorié à l'adresse et à la position données par MIN
+
 ## Règle: On ne redemande que ce qui a changé
 
 ### Scénario: Le filtre de modification écarte ce qui n'a pas bougé

@@ -37,25 +37,21 @@ export const effacerDuRegistre = async (
   })
 }
 
-export const visibiliteDecideeParMIN = async ({
-  lieuId,
-  visible,
-  nom,
-}: {
-  readonly lieuId: string
-  readonly visible: boolean
+type DecisionDeMIN = {
+  readonly visiblePourCartographieNationale?: boolean
   readonly nom?: string
-}): Promise<void> => {
+  readonly adresseId?: number
+}
+
+const ecrireLaDecisionDeMIN = async (
+  lieuId: string,
+  decision: DecisionDeMIN,
+): Promise<void> => {
   const lieu = await prismaClient.lieuInclusion.findUniqueOrThrow({
     where: { id: lieuId },
     select: { nom: true },
   })
-  const decision = {
-    visiblePourCartographieNationale: visible,
-    editedBy: 'min',
-    updatedAtMin: new Date(),
-    ...(nom === undefined ? {} : { nom }),
-  }
+  const ecriture = { ...decision, editedBy: 'min', updatedAtMin: new Date() }
 
   await prismaClient.lieuInclusionRegistreMain.upsert({
     where: { structureCoopId: lieuId },
@@ -63,12 +59,87 @@ export const visibiliteDecideeParMIN = async ({
       nom: lieu.nom,
       structureCoopId: lieuId,
       source: 'min',
-      ...decision,
+      ...ecriture,
     },
-    update: decision,
+    update: ecriture,
     select: { id: true },
   })
 }
+
+export const visibiliteDecideeParMIN = ({
+  lieuId,
+  visible,
+  nom,
+}: {
+  readonly lieuId: string
+  readonly visible: boolean
+  readonly nom?: string
+}): Promise<void> =>
+  ecrireLaDecisionDeMIN(lieuId, {
+    visiblePourCartographieNationale: visible,
+    ...(nom === undefined ? {} : { nom }),
+  })
+
+export type AdresseAuRegistre = {
+  readonly numeroVoie: number
+  readonly nomVoie: string
+  readonly codePostal: string
+  readonly nomCommune: string
+  readonly codeInsee: string
+  readonly clefInterop: string | null
+  readonly latitude: number
+  readonly longitude: number
+}
+
+export const ADRESSE_DONNEE_PAR_MIN: AdresseAuRegistre = {
+  numeroVoie: 8,
+  nomVoie: 'Boulevard de la Paix',
+  codePostal: '51100',
+  nomCommune: 'Reims',
+  codeInsee: '51454',
+  clefInterop: '51454_0410_00008',
+  latitude: 49.2601,
+  longitude: 4.0402,
+}
+
+const adressesSemees = new Set<number>()
+
+export const adresseDecideeParMIN = async ({
+  lieuId,
+  adresse,
+}: {
+  readonly lieuId: string
+  readonly adresse: AdresseAuRegistre
+}): Promise<void> => {
+  const [inseree] = await prismaClient.$queryRaw<{ id: number }[]>`
+    INSERT INTO main.adresse (numero_voie, nom_voie, code_postal, nom_commune, code_insee, clef_interop, geom)
+    VALUES (
+      ${adresse.numeroVoie}::smallint,
+      ${adresse.nomVoie},
+      ${adresse.codePostal},
+      ${adresse.nomCommune},
+      ${adresse.codeInsee},
+      ${adresse.clefInterop},
+      ST_SetSRID(ST_MakePoint(${adresse.longitude}::float8, ${adresse.latitude}::float8), 4326)
+    )
+    RETURNING id`
+  assert.ok(inseree, 'L’adresse donnée par MIN aurait dû être créée')
+  adressesSemees.add(inseree.id)
+
+  await ecrireLaDecisionDeMIN(lieuId, { adresseId: inseree.id })
+}
+
+After(async () => {
+  const ids = [...adressesSemees]
+  adressesSemees.clear()
+  if (ids.length === 0) return
+
+  await prismaClient.lieuInclusionRegistreMain.updateMany({
+    where: { adresseId: { in: ids } },
+    data: { adresseId: null },
+  })
+  await prismaClient.adresseMain.deleteMany({ where: { id: { in: ids } } })
+})
 
 type LieuxSemes = {
   readonly userId: string
@@ -217,6 +288,39 @@ export const semerUneFicheDeLieu = async (): Promise<FicheSemee> => {
 
   return semis.fiche
 }
+
+Given('MIN a déplacé ce lieu au registre', async () => {
+  await adresseDecideeParMIN({
+    lieuId: ficheSemee().lieuId,
+    adresse: ADRESSE_DONNEE_PAR_MIN,
+  })
+})
+
+Given(
+  'MIN a déplacé ce lieu au registre, à une adresse sans clef BAN',
+  async () => {
+    await adresseDecideeParMIN({
+      lieuId: ficheSemee().lieuId,
+      adresse: { ...ADRESSE_DONNEE_PAR_MIN, clefInterop: null },
+    })
+  },
+)
+
+Given("le registre porte l'adresse de ce lieu sans clef BAN", async () => {
+  await adresseDecideeParMIN({
+    lieuId: ficheSemee().lieuId,
+    adresse: {
+      numeroVoie: 12,
+      nomVoie: 'RUE DE LA PAIX',
+      codePostal: '51100',
+      nomCommune: 'Reims',
+      codeInsee: '51454',
+      clefInterop: null,
+      latitude: 49.2583,
+      longitude: 4.0317,
+    },
+  })
+})
 
 Given('MIN a publié ce lieu au registre', async () => {
   await visibiliteDecideeParMIN({ lieuId: ficheSemee().lieuId, visible: true })

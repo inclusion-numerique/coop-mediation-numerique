@@ -6,13 +6,17 @@ import {
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { describe, expect, it } from 'vitest'
 import type { Fiche } from '../../../domain/fiche'
+import { BanId } from '../../../domain/identifiants/ban-id'
 import {
   adresseDeLInscription,
   ficheDuRegistre,
   type InscriptionPourLaFiche,
+  reperageDeLInscription,
 } from './fiche-du-registre.select'
 
 const adresseDuRegistre = {
+  id: 1,
+  clefInterop: '51454_3500_00012',
   numeroVoie: 12,
   repetition: null,
   nomVoie: 'rue Foch',
@@ -62,7 +66,7 @@ const adresseCoop = Adresse({
   code_postal: '51100',
 })
 
-const depuisLaCoop: Pick<Fiche, 'pivot' | 'localisation' | 'adresse'> = {
+const horsDuRegistre: Pick<Fiche, 'pivot' | 'localisation' | 'adresse'> = {
   pivot: null,
   localisation: Localisation({ latitude: 49.25, longitude: 4.03 }),
   adresse: adresseCoop,
@@ -95,30 +99,52 @@ describe('l’adresse que porte une inscription', () => {
   })
 })
 
-describe('la fiche que le registre décrit', () => {
-  it('prend le nom du registre', () => {
-    expect(ficheDuRegistre(inscription(), depuisLaCoop).nom).toBe(
-      Nom('Espace numérique'),
-    )
-  })
-
-  it('prend l’adresse du registre quand il en porte une', () => {
-    expect(ficheDuRegistre(inscription(), depuisLaCoop).adresse?.voie).toBe(
+describe('le repérage que porte une inscription', () => {
+  it('situe le lieu à l’adresse du registre', () => {
+    expect(reperageDeLInscription(inscription(), null).adresse?.voie).toBe(
       '12 rue Foch',
     )
   })
 
-  it('garde celle de la coop quand le registre n’en porte pas', () => {
-    expect(
-      ficheDuRegistre(inscription({ adresse: null }), depuisLaCoop).adresse,
-    ).toBe(adresseCoop)
+  it('prend la clef d’interopérabilité BAN de l’adresse', () => {
+    expect(reperageDeLInscription(inscription(), null).banId).toBe(
+      BanId('51454_3500_00012'),
+    )
   })
 
-  it('tient de la coop ce que le registre ne porte pas', () => {
-    const fiche = ficheDuRegistre(inscription(), depuisLaCoop)
+  it('ne porte aucune clef BAN quand l’adresse n’en a pas', () => {
+    expect(
+      reperageDeLInscription(
+        inscription({ adresse: { ...adresseDuRegistre, clefInterop: null } }),
+        null,
+      ).banId,
+    ).toBeNull()
+  })
 
-    expect(fiche.pivot).toBeNull()
-    expect(fiche.localisation).toEqual({ latitude: 49.25, longitude: 4.03 })
+  it('porte la position lue au registre', () => {
+    expect(
+      reperageDeLInscription(
+        inscription(),
+        Localisation({ latitude: 49.26, longitude: 4.04 }),
+      ).localisation,
+    ).toEqual({ latitude: 49.26, longitude: 4.04 })
+  })
+})
+
+describe('la fiche que le registre décrit', () => {
+  it('prend le nom du registre', () => {
+    expect(ficheDuRegistre(inscription(), horsDuRegistre).nom).toBe(
+      Nom('Espace numérique'),
+    )
+  })
+
+  it('tient d’ailleurs le SIRET, l’adresse et la position', () => {
+    const { pivot, adresse, localisation } = ficheDuRegistre(
+      inscription(),
+      horsDuRegistre,
+    )
+
+    expect({ pivot, adresse, localisation }).toEqual(horsDuRegistre)
   })
 
   it('assemble la présentation de ses deux colonnes', () => {
@@ -128,7 +154,7 @@ describe('la fiche que le registre décrit', () => {
           presentationResume: 'Un résumé',
           presentationDetail: 'Un détail',
         }),
-        depuisLaCoop,
+        horsDuRegistre,
       ).presentation,
     ).toEqual({ resume: 'Un résumé', detail: 'Un détail' })
   })
@@ -137,7 +163,7 @@ describe('la fiche que le registre décrit', () => {
     expect(
       ficheDuRegistre(
         inscription({ presentationResume: '  ', presentationDetail: null }),
-        depuisLaCoop,
+        horsDuRegistre,
       ).presentation,
     ).toBeNull()
   })
@@ -148,7 +174,7 @@ describe('la fiche que le registre décrit', () => {
         ficheAccesLibre: 'https://acceslibre.beta.gouv.fr/app/erp/le-lieu',
         priseRdv: 'appelez-nous',
       }),
-      depuisLaCoop,
+      horsDuRegistre,
     )
 
     expect(fiche.ficheAccesLibre).toBe(
@@ -161,21 +187,22 @@ describe('la fiche que le registre décrit', () => {
     expect(
       ficheDuRegistre(
         inscription({ ficheAccesLibre: 'https://acceslibre.fr/fiche' }),
-        depuisLaCoop,
+        horsDuRegistre,
       ).ficheAccesLibre,
     ).toBeNull()
   })
 
   it('ne retient pas des horaires qui ne disent rien', () => {
     expect(
-      ficheDuRegistre(inscription({ horaires: '   ' }), depuisLaCoop).horaires,
+      ficheDuRegistre(inscription({ horaires: '   ' }), horsDuRegistre)
+        .horaires,
     ).toBeNull()
   })
 
   it('traduit les nomenclatures du registre vers celles du standard', () => {
     const fiche = ficheDuRegistre(
       inscription({ services: ['AideAuxDemarchesAdministratives'] }),
-      depuisLaCoop,
+      horsDuRegistre,
     )
 
     expect(fiche.services).toEqual(['Aide aux démarches administratives'])

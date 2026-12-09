@@ -3,6 +3,7 @@ import type { Prisma } from '@/generated/prisma/client'
 import { nomAffiche } from '@/libraries/nom-affiche'
 import { IdentifiantCartographie } from '../../domain/cartographie-nationale/ids-cartographie-nationale'
 import { VisibiliteCartographie } from '../../domain/cartographie-nationale/visibilite-cartographie'
+import { BanId } from '../../domain/identifiants/ban-id'
 import { LieuId } from '../../domain/identifiants/lieu-id'
 import { NomUsage } from '../../domain/identite-sirene'
 import type {
@@ -10,11 +11,12 @@ import type {
   ModificationEnListe,
 } from '../../domain/lieu-en-liste'
 import { NombreDeMediateurs } from '../../domain/nombres'
+import { reperageDuLieu } from '../../domain/registre/reperage-du-lieu'
 import { SourceCartographie } from '../../domain/registre/tracabilite'
 import { adresseDesColonnes } from './adresse-des-colonnes.select'
 import {
-  adresseDeLInscription,
   inscriptionPourLaFiche,
+  reperageDeLInscription,
 } from './registre/fiche-du-registre.select'
 import { derniereModificationExterne } from './registre/modification-du-registre.transfer'
 
@@ -98,15 +100,22 @@ const derniereModification = (ligne: LigneEnListe): ModificationEnListe => {
 
 export const lieuEnListe = (ligne: LigneEnListe): LieuEnListe => {
   const inscription = ligne.inscriptionRegistre
+  const reperage = reperageDuLieu({
+    coop: {
+      adresse: adresseDesColonnes(ligne),
+      localisation: null,
+      banId: BanId.safe(ligne.banId ?? ''),
+    },
+    registre:
+      inscription == null ? null : reperageDeLInscription(inscription, null),
+  })
 
   return {
     id: LieuId(ligne.id),
     nom: Nom(inscription?.nom ?? ligne.nom),
     nomUsage: NomUsage.safe(inscription?.nomUsage ?? ligne.nomUsage ?? ''),
-    adresse:
-      (inscription == null ? null : adresseDeLInscription(inscription)) ??
-      adresseDesColonnes(ligne),
-    adresseAPreciser: ligne.banId == null,
+    adresse: reperage.adresse,
+    adresseAPreciser: reperage.banId == null,
     derniereModification: derniereModification(ligne),
     visibilite: VisibiliteCartographie(
       (inscription?.visiblePourCartographieNationale ??

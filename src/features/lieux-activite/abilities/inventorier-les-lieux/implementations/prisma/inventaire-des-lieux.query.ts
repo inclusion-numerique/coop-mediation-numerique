@@ -8,6 +8,7 @@ import {
 } from '../../../../implementations/prisma/registre/derniere-ecriture.transfer'
 import { inscriptionPourLaFiche } from '../../../../implementations/prisma/registre/fiche-du-registre.select'
 import { avecIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiants-carto.query'
+import { avecLaPositionAuRegistre } from '../../../../implementations/prisma/registre/position-au-registre.query'
 
 const champsDuStandard = (ligne: LigneDuLieu) => {
   const { fiche, visibilite, tracabilite } = lieuToDomain(ligne)
@@ -25,6 +26,8 @@ const champsDuStandard = (ligne: LigneDuLieu) => {
     codeInsee: fiche.adresse?.code_insee ?? ligne.codeInsee,
     complementAdresse:
       fiche.adresse?.complement_adresse ?? ligne.complementAdresse,
+    latitude: fiche.localisation?.latitude ?? null,
+    longitude: fiche.localisation?.longitude ?? null,
     horaires: fiche.horaires,
     presentationResume: fiche.presentation?.resume ?? null,
     presentationDetail: fiche.presentation?.detail ?? null,
@@ -106,7 +109,7 @@ export const inventaireDesLieux = async ({
   const totalCount = await prismaClient.lieuInclusion.count({ where })
 
   return {
-    lieux: lieux.map((lieu) =>
+    lieux: (await avecLaPositionAuRegistre(lieux)).map((lieu) =>
       avecIdentifiantCarto(auVocabulaireDuStandard(lieu)),
     ),
     totalCount,
