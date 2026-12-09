@@ -2,6 +2,10 @@ import { prismaClient } from '@/configuration/prisma'
 import { Prisma } from '@/generated/prisma/client'
 import { lieuExploitableSql } from '../../../../implementations/prisma/lieu-exploitable.sql'
 import {
+  inscriptionDuLieu,
+  visibleSurLaCarte,
+} from '../../../../implementations/prisma/registre/lieu-affiche.sql'
+import {
   type Aidant,
   type LieuPublie,
   LieuPublieSchema,
@@ -89,6 +93,7 @@ export const lieuxPublies = async ({
           '[]'::jsonb
         ) AS aidants
       FROM lieu_inclusion structures
+        ${inscriptionDuLieu('structures')}
         LEFT JOIN mediateurs_en_activite ON structures.id = mediateurs_en_activite.structure_id
           AND mediateurs_en_activite.suppression IS NULL
           AND mediateurs_en_activite.fin_activite IS NULL
@@ -104,7 +109,7 @@ export const lieuxPublies = async ({
           WHERE p.coop_id IS NOT NULL
         ) conseillers ON conseillers.user_id = users.id
     WHERE ${lieuExploitableSql('structures')}
-      AND structures.visible_pour_cartographie_nationale IS true
+      AND ${visibleSurLaCarte('structures')} IS true
       -- Un lieu qui n'annonce aucun service n'oriente personne : la carte le
       -- retient jusqu'à ce qu'il en déclare un. La garde se tient ici plutôt
       -- qu'à la saisie, où exiger un service avant de rendre le lieu visible

@@ -90,6 +90,9 @@ export const lieuxPourLaListe = async (page: {
       codePostal: registre?.codePostal ?? coop.codePostal,
       codeInsee: registre?.codeInsee ?? coop.codeInsee,
       typologies: registre?.typologies ?? coop.typologies,
+      visiblePourCartographieNationale:
+        inscriptionRegistre?.visiblePourCartographieNationale ??
+        coop.visiblePourCartographieNationale,
       structureCartographieNationaleId:
         registre?.structureCartographieNationaleId ?? null,
       adresseAPreciser: banId == null,

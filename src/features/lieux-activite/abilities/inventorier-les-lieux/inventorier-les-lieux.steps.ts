@@ -9,6 +9,10 @@ import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import { inventaireDesLieux } from '@/features/lieux-activite/abilities/inventorier-les-lieux/implementations/prisma/inventaire-des-lieux.query'
 import {
+  effacerDuRegistre,
+  visibiliteDecideeParMIN,
+} from '@/features/lieux-activite/lieux-activite.cucumber'
+import {
   FraisACharge as FraisAChargeStockee,
   ModaliteAcces as ModaliteAccesStockee,
   Service as ServiceStocke,
@@ -54,6 +58,10 @@ Given("ce lieu n'est pas partagé sur la cartographie nationale", async () => {
     where: { id: semis.lieuId ?? '' },
     data: { visiblePourCartographieNationale: false },
   })
+})
+
+Given('MIN a masqué ce lieu inventorié au registre', async () => {
+  await visibiliteDecideeParMIN({ lieuId: semis.lieuId ?? '', visible: false })
 })
 
 Given("la coop n'a pas touché à ce lieu depuis l'an dernier", async () => {
@@ -147,6 +155,13 @@ Then('sa date de modification est celle de la reprise', () => {
   )
 })
 
+Then('ce lieu est inventorié masqué sur la cartographie', () => {
+  assert.strictEqual(
+    semis.inventaire?.lieux.at(0)?.visiblePourCartographieNationale,
+    false,
+  )
+})
+
 Then('sa suppression est datée', () => {
   assert.ok(
     semis.inventaire?.lieux.at(0)?.suppression != null,
@@ -168,5 +183,6 @@ After(async () => {
 
   if (!id) return
 
+  await effacerDuRegistre([id])
   await prismaClient.lieuInclusion.deleteMany({ where: { id } })
 })

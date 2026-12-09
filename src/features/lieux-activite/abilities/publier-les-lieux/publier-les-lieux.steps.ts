@@ -3,6 +3,10 @@ import { After, Given, Then, When } from '@cucumber/cucumber'
 import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import { lieuxPublies } from '@/features/lieux-activite/abilities/publier-les-lieux/implementations/prisma/lieux-publies.query'
+import {
+  effacerDuRegistre,
+  visibiliteDecideeParMIN,
+} from '@/features/lieux-activite/lieux-activite.cucumber'
 
 const semis: {
   lieuId?: string
@@ -10,6 +14,8 @@ const semis: {
   userId?: string
   moisson?: Awaited<ReturnType<typeof lieuxPublies>>
 } = {}
+
+const NOM_DONNE_PAR_MIN = 'Lieu renommé dans MIN'
 
 const semerUnLieu = async (visiblePourCartographieNationale: boolean) => {
   const userId = v4()
@@ -143,6 +149,18 @@ When(
   },
 )
 
+Given('MIN a masqué ce lieu partagé au registre', async () => {
+  await visibiliteDecideeParMIN({ lieuId: semis.lieuId ?? '', visible: false })
+})
+
+Given('MIN a publié ce lieu au registre sous un autre nom', async () => {
+  await visibiliteDecideeParMIN({
+    lieuId: semis.lieuId ?? '',
+    visible: true,
+    nom: NOM_DONNE_PAR_MIN,
+  })
+})
+
 When('la cartographie nationale moissonne les lieux', async () => {
   semis.moisson = await lieuxPublies({ ids: [semis.lieuId ?? ''] })
 })
@@ -153,6 +171,15 @@ Then("ce lieu n'est pas publié", () => {
 
 Then('ce lieu est publié', () => {
   assert.strictEqual(semis.moisson?.length, 1)
+})
+
+Then('il porte le nom saisi dans la coop', async () => {
+  const lieu = await prismaClient.lieuInclusion.findUniqueOrThrow({
+    where: { id: semis.lieuId ?? '' },
+    select: { nom: true },
+  })
+
+  assert.strictEqual(semis.moisson?.at(0)?.nom, lieu.nom)
 })
 
 Then('il annonce un aidant', () => {
@@ -184,6 +211,7 @@ After(async () => {
   await prismaClient.mediateurEnActivite.deleteMany({
     where: { structureId: lieuId },
   })
+  await effacerDuRegistre([lieuId])
   await prismaClient.lieuInclusion.deleteMany({ where: { id: lieuId } })
   if (mediateurId)
     await prismaClient.mediateur.deleteMany({ where: { id: mediateurId } })

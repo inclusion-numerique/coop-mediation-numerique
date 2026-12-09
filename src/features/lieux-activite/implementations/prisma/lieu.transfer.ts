@@ -225,11 +225,9 @@ const ficheDuLieu = (row: LigneDuLieu) => {
       })
 }
 
-const enveloppe = (row: LigneDuLieuCoop) => ({
+const enveloppe = (row: LigneDuLieuCoop, visible: boolean) => ({
   id: LieuId(row.id),
-  visibilite: VisibiliteCartographie(
-    row.visiblePourCartographieNationale ? 'Publie' : 'NonPublie',
-  ),
+  visibilite: VisibiliteCartographie(visible ? 'Publie' : 'NonPublie'),
   idsCartographieNationale: IdsCartographieNationale.safe(
     row.inscriptionRegistre?.structureCartographieNationaleId ?? '',
   ),
@@ -245,7 +243,10 @@ const enveloppe = (row: LigneDuLieuCoop) => ({
 })
 
 export const lieuCoopToDomain = (row: LigneDuLieuCoop): Lieu => {
-  const { creation, ...reste } = enveloppe(row)
+  const { creation, ...reste } = enveloppe(
+    row,
+    row.visiblePourCartographieNationale,
+  )
 
   return {
     ...reste,
@@ -259,7 +260,11 @@ export const lieuCoopToDomain = (row: LigneDuLieuCoop): Lieu => {
 }
 
 export const lieuToDomain = (row: LigneDuLieu): Lieu => {
-  const { creation, ...reste } = enveloppe(row)
+  const { creation, ...reste } = enveloppe(
+    row,
+    row.inscriptionRegistre?.visiblePourCartographieNationale ??
+      row.visiblePourCartographieNationale,
+  )
 
   return {
     ...reste,

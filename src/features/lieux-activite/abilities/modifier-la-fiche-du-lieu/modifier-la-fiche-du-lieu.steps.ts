@@ -516,6 +516,10 @@ When('un médiateur étranger au lieu consulte la fiche du lieu', async () => {
   await consulterEnTantQue(ficheSemee().mediateurEtrangerId)
 })
 
+Then('la fiche montre le lieu publié sur la cartographie', () => {
+  assert.strictEqual(consultation.fiche?.lieu.visibilite, 'Publie')
+})
+
 Then(
   'la fiche compte {int} autre(s) médiateur(s) et {int} activité(s)',
   (autresMediateurs: number, activites: number) => {

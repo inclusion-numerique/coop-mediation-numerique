@@ -34,6 +34,20 @@
 * Quand on liste les lieux de ce département
 * Alors le lieu publié n’est pas proposé
 
+### Scénario: Un lieu masqué depuis MIN ne figure plus à l'annuaire
+
+* Étant donné trois lieux dans le même département
+* Et MIN a masqué le lieu publié au registre
+* Quand on liste les lieux de ce département
+* Alors le lieu publié n’est pas proposé
+
+### Scénario: Un lieu publié depuis MIN figure à l'annuaire
+
+* Étant donné trois lieux dans le même département
+* Et MIN a publié le lieu délaissé au registre
+* Quand on liste les lieux de ce département
+* Alors le lieu délaissé est proposé
+
 ## Règle: Un lieu sans adresse reconnue reste à l'annuaire, pour qu'on la lui donne
 
 > L'annuaire mène à la fiche, seul endroit où l'on corrige une adresse : le lieu

@@ -5,6 +5,10 @@ import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import { lieuxDuDepartement } from '@/features/lieux-activite/abilities/lister-les-lieux-du-departement/implementations/prisma/lieux-du-departement.query'
 import { nombreDeLieuxDuDepartement } from '@/features/lieux-activite/abilities/lister-les-lieux-du-departement/implementations/prisma/nombre-de-lieux-du-departement.query'
+import {
+  effacerDuRegistre,
+  visibiliteDecideeParMIN,
+} from '@/features/lieux-activite/lieux-activite.cucumber'
 
 const semis: {
   ids: string[]
@@ -99,6 +103,14 @@ Given("le lieu fréquenté n'a pas d'adresse reconnue par la BAN", async () => {
   })
 })
 
+Given('MIN a masqué le lieu publié au registre', async () => {
+  await visibiliteDecideeParMIN({ lieuId: semis.publie ?? '', visible: false })
+})
+
+Given('MIN a publié le lieu délaissé au registre', async () => {
+  await visibiliteDecideeParMIN({ lieuId: semis.delaisse ?? '', visible: true })
+})
+
 Given('le lieu publié est supprimé', async () => {
   await prismaClient.lieuInclusion.update({
     where: { id: semis.publie ?? '' },
@@ -161,6 +173,10 @@ Then('le lieu fréquenté est proposé', () => {
   assert.ok(proposes().includes(semis.frequente ?? ''))
 })
 
+Then('le lieu délaissé est proposé', () => {
+  assert.ok(proposes().includes(semis.delaisse ?? ''))
+})
+
 Then('le lieu délaissé n’est pas proposé', () => {
   assert.ok(!proposes().includes(semis.delaisse ?? ''))
 })
@@ -194,6 +210,7 @@ After(async () => {
     await prismaClient.user.deleteMany({ where: { id: semis.userId } })
   }
   if (semis.ids.length > 0) {
+    await effacerDuRegistre(semis.ids)
     await prismaClient.lieuInclusion.deleteMany({
       where: { id: { in: semis.ids } },
     })

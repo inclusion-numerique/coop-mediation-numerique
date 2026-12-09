@@ -1,4 +1,5 @@
 import { prismaClient } from '@/configuration/prisma'
+import { estPublie } from '../../../../domain/cartographie-nationale/visibilite-cartographie'
 import { lieuToDomain } from '../../../../implementations/prisma/lieu.transfer'
 import type { LigneDuLieu } from '../../../../implementations/prisma/ligne-du-lieu.select'
 import {
@@ -9,9 +10,10 @@ import { inscriptionPourLaFiche } from '../../../../implementations/prisma/regis
 import { avecIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiants-carto.query'
 
 const champsDuStandard = (ligne: LigneDuLieu) => {
-  const { fiche, tracabilite } = lieuToDomain(ligne)
+  const { fiche, visibilite, tracabilite } = lieuToDomain(ligne)
 
   return {
+    visiblePourCartographieNationale: estPublie(visibilite),
     modification: derniereEcriture(
       ligne.inscriptionRegistre,
       ligne.modification,

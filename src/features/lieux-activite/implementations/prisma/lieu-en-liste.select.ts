@@ -109,7 +109,10 @@ export const lieuEnListe = (ligne: LigneEnListe): LieuEnListe => {
     adresseAPreciser: ligne.banId == null,
     derniereModification: derniereModification(ligne),
     visibilite: VisibiliteCartographie(
-      ligne.visiblePourCartographieNationale ? 'Publie' : 'NonPublie',
+      (inscription?.visiblePourCartographieNationale ??
+        ligne.visiblePourCartographieNationale)
+        ? 'Publie'
+        : 'NonPublie',
     ),
     identifiantCartographie: IdentifiantCartographie.safe(
       inscription?.structureCartographieNationaleId ?? '',

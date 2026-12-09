@@ -62,3 +62,12 @@
 * Et le registre donne à ce lieu un identifiant de cartographie
 * Quand ce médiateur liste ses lieux d'activité
 * Alors le lieu listé porte l'identifiant du registre
+
+## Règle: La visibilité d'un lieu listé est celle du registre
+
+### Scénario: Le lieu publié depuis MIN est listé publié
+
+* Étant donné un médiateur qui exerce dans un lieu
+* Et MIN a publié ce lieu au registre
+* Quand ce médiateur liste ses lieux d'activité
+* Alors le lieu listé est publié sur la cartographie

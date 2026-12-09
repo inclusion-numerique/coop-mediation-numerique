@@ -4,6 +4,10 @@ import { Prisma } from '@/generated/prisma/client'
 import { type CodeDepartement, CodeInsee } from '@/libraries/insee'
 import type { MediateurId } from '../../../../domain/identifiants/mediateur-id'
 import {
+  inscriptionDuLieu,
+  visibleSurLaCarte,
+} from '../../../../implementations/prisma/registre/lieu-affiche.sql'
+import {
   departementDeReference,
   type LieuDuMediateur,
   lieuxVisibles,
@@ -25,17 +29,27 @@ const lieuxDuMediateur = async (
               select: {
                 codeInsee: true,
                 visiblePourCartographieNationale: true,
+                inscriptionRegistre: {
+                  select: { visiblePourCartographieNationale: true },
+                },
               },
             },
           },
         })
       ).map(
         ({
-          lieuInclusion: { codeInsee, visiblePourCartographieNationale },
+          lieuInclusion: {
+            codeInsee,
+            visiblePourCartographieNationale,
+            inscriptionRegistre,
+          },
         }) => ({
           codeInsee: CodeInsee.safe(codeInsee ?? ''),
           visibilite: VisibiliteDuLieu(
-            visiblePourCartographieNationale ? 'Visible' : 'Masque',
+            (inscriptionRegistre?.visiblePourCartographieNationale ??
+              visiblePourCartographieNationale)
+              ? 'Visible'
+              : 'Masque',
           ),
         }),
       )
@@ -46,11 +60,12 @@ const lieuxDuDepartement = async (
   const [resultat] = await prismaClient.$queryRaw<[{ nombre: number }]>`
     SELECT COUNT(*)::integer AS nombre
     FROM lieu_inclusion s
+    ${inscriptionDuLieu('s')}
     WHERE ${Prisma.sql`(
       s.suppression IS NULL
       AND SUBSTRING(s.code_insee FROM ${departementCodeFromInseeRegex}) = ${departement}
       AND (
-        s.visible_pour_cartographie_nationale = true
+        ${visibleSurLaCarte('s')} = true
         OR EXISTS (
           SELECT 1
           FROM mediateurs_en_activite mea2

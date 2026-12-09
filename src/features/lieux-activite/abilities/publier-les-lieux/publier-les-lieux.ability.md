@@ -12,6 +12,28 @@
 * Quand la cartographie nationale moissonne les lieux
 * Alors ce lieu n'est pas publié
 
+## Règle: La visibilité d'un lieu est celle du registre
+
+> MIN peut masquer ou publier un lieu de la coop directement au registre. La
+> moisson suit cette décision ; tout le reste de ce qu'elle publie vient de la
+> coop.
+
+### Scénario: Le lieu masqué depuis MIN n'est pas publié
+
+* Étant donné un lieu partagé où exerce un médiateur visible
+* Et MIN a masqué ce lieu partagé au registre
+* Quand la cartographie nationale moissonne les lieux
+* Alors ce lieu n'est pas publié
+
+### Scénario: Le lieu publié depuis MIN est publié avec les données de la coop
+
+* Étant donné un lieu où exerce un médiateur visible
+* Et ce lieu n'est pas partagé sur la cartographie
+* Et MIN a publié ce lieu au registre sous un autre nom
+* Quand la cartographie nationale moissonne les lieux
+* Alors ce lieu est publié
+* Et il porte le nom saisi dans la coop
+
 ## Règle: Un lieu sans adresse reconnue par la BAN n'est pas publié
 
 > La carte situe les lieux : un lieu que la Base Adresse Nationale ne reconnaît

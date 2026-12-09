@@ -37,6 +37,39 @@ export const effacerDuRegistre = async (
   })
 }
 
+export const visibiliteDecideeParMIN = async ({
+  lieuId,
+  visible,
+  nom,
+}: {
+  readonly lieuId: string
+  readonly visible: boolean
+  readonly nom?: string
+}): Promise<void> => {
+  const lieu = await prismaClient.lieuInclusion.findUniqueOrThrow({
+    where: { id: lieuId },
+    select: { nom: true },
+  })
+  const decision = {
+    visiblePourCartographieNationale: visible,
+    editedBy: 'min',
+    updatedAtMin: new Date(),
+    ...(nom === undefined ? {} : { nom }),
+  }
+
+  await prismaClient.lieuInclusionRegistreMain.upsert({
+    where: { structureCoopId: lieuId },
+    create: {
+      nom: lieu.nom,
+      structureCoopId: lieuId,
+      source: 'min',
+      ...decision,
+    },
+    update: decision,
+    select: { id: true },
+  })
+}
+
 type LieuxSemes = {
   readonly userId: string
   readonly mediateurId: string
@@ -184,6 +217,10 @@ export const semerUneFicheDeLieu = async (): Promise<FicheSemee> => {
 
   return semis.fiche
 }
+
+Given('MIN a publié ce lieu au registre', async () => {
+  await visibiliteDecideeParMIN({ lieuId: ficheSemee().lieuId, visible: true })
+})
 
 Given("ce lieu n'a pas d'adresse reconnue par la BAN", async () => {
   await prismaClient.lieuInclusion.update({

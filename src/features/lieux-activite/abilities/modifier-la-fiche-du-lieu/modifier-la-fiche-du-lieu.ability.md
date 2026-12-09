@@ -241,3 +241,15 @@ description, services et accompagnement, modalités d'accès, publics accueillis
 * Et cette fiche est inscrite au registre, mais une autre source l'y a supprimée
 * Quand le médiateur rattaché modifie la description du lieu
 * Alors le registre ne dit plus cette inscription supprimée
+
+## Règle: La visibilité sur la cartographie est celle du registre
+
+> MIN peut masquer ou publier un lieu de la coop directement au registre. La
+> fiche montre ce que le registre décide, pas ce que la coop a enregistré avant.
+
+### Scénario: Un lieu publié depuis MIN se montre publié
+
+* Étant donné une fiche de lieu avec un site web, un téléphone et un courriel
+* Et MIN a publié ce lieu au registre
+* Quand le médiateur rattaché consulte la fiche du lieu
+* Alors la fiche montre le lieu publié sur la cartographie

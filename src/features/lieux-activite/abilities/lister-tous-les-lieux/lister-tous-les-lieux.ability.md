@@ -57,3 +57,12 @@
 * Étant donné trois lieux à administrer, dont deux à la même adresse
 * Quand l’administration cherche « Cyberbase du Port »
 * Alors le total annoncé dépasse le nombre de lieux trouvés
+
+## Règle: La visibilité d'un lieu administré est celle du registre
+
+### Scénario: Le lieu publié depuis MIN est administré publié
+
+* Étant donné trois lieux à administrer, dont deux à la même adresse
+* Et MIN a publié le premier de ces lieux au registre
+* Quand l’administration cherche « Cyberbase du Port »
+* Alors le lieu trouvé est publié sur la cartographie

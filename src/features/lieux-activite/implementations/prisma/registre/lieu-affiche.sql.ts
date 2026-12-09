@@ -1,7 +1,13 @@
 import { Prisma } from '@/generated/prisma/client'
 
+export const inscriptionDuLieu = (lieu: string): Prisma.Sql =>
+  Prisma.sql`LEFT JOIN main.lieu_inclusion ri ON ri.structure_coop_id = ${Prisma.raw(lieu)}.id AND ri.deleted_at IS NULL`
+
+export const visibleSurLaCarte = (lieu: string): Prisma.Sql =>
+  Prisma.sql`COALESCE(ri.visible_pour_cartographie_nationale, ${Prisma.raw(lieu)}.visible_pour_cartographie_nationale)`
+
 export const JOINTURE_DE_L_INSCRIPTION = Prisma.sql`
-  LEFT JOIN main.lieu_inclusion ri ON ri.structure_coop_id = s.id AND ri.deleted_at IS NULL
+  ${inscriptionDuLieu('s')}
   LEFT JOIN main.adresse ra ON ra.id = ri.adresse_id`
 
 export const NOM_AFFICHE = Prisma.sql`COALESCE(ri.nom, s.nom)`
