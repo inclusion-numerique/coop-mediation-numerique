@@ -30,7 +30,7 @@ export const appliquerLesDifferences =
 
     if (fiche == null) return failure(FicheIntrouvable(id))
 
-    const ecarts = differences(fiche.ficheCoop, fiche.lieu.fiche)
+    const ecarts = differences(fiche.coop, fiche.lieu)
 
     if (ecarts.length === 0)
       return success({ _tag: 'SansEcart', lieu: fiche.lieu })
@@ -39,7 +39,7 @@ export const appliquerLesDifferences =
       _tag: 'Enregistree',
       lieu: resoudreLesDifferences({
         lieu: fiche.lieu,
-        ficheCoop: fiche.ficheCoop,
+        coop: fiche.coop,
         ecarts,
         choix,
         par,

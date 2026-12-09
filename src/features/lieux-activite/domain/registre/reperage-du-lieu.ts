@@ -1,21 +1,15 @@
-import {
-  type Adresse,
-  type Localisation,
-  memeCommune,
-  normaliserAdresse,
+import type {
+  Adresse,
+  Localisation,
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import type { BanId } from '../identifiants/ban-id'
+import { memeAdresse } from './meme-adresse'
 
 export type Reperage = {
   readonly adresse: Adresse | null
   readonly localisation: Localisation | null
   readonly banId: BanId | null
 }
-
-const memeAdresse = (une: Adresse, autre: Adresse | null): boolean =>
-  autre != null &&
-  memeCommune(une.code_insee, autre.code_insee) &&
-  normaliserAdresse(une.voie) === normaliserAdresse(autre.voie)
 
 export const reperageDuLieu = ({
   coop,

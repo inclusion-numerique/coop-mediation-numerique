@@ -1,10 +1,17 @@
 import type {
+  Adresse,
   Contact,
   Presentation,
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { telephoneDisplayString } from '@/libraries/telephone'
-import type { ChampCompare } from '../../../../domain/differences'
-import type { Fiche } from '../../../../domain/fiche'
+import {
+  estPublie,
+  type VisibiliteCartographie,
+} from '../../../../domain/cartographie-nationale/visibilite-cartographie'
+import type {
+  ChampCompare,
+  ValeurComparee,
+} from '../../../../domain/differences'
 
 export type ValeurAffichee =
   | { readonly _tag: 'Absente' }
@@ -49,12 +56,32 @@ const horaires = (valeur: unknown): ValeurAffichee =>
 const enListe = (valeurs: readonly unknown[]): ValeurAffichee =>
   liste(valeurs.map(String))
 
+const adresseLisible = (adresse: Adresse): ValeurAffichee =>
+  texte(
+    nonVide([
+      adresse.voie,
+      adresse.complement_adresse,
+      `${adresse.code_postal} ${adresse.commune}`,
+    ]).join(', '),
+  )
+
+const visibiliteLisible = (
+  visibilite: VisibiliteCartographie,
+): ValeurAffichee =>
+  texte(
+    estPublie(visibilite)
+      ? 'Visible sur la cartographie nationale'
+      : 'Masqué sur la cartographie nationale',
+  )
+
 const afficheurs: {
   readonly [C in ChampCompare]: (
-    valeur: NonNullable<Fiche[C]>,
+    valeur: NonNullable<ValeurComparee<C>>,
   ) => ValeurAffichee
 } = {
   nom: texte,
+  adresse: adresseLisible,
+  visibilite: visibiliteLisible,
   typologies: enListe,
   itinerance: enListe,
   contact: (contact) => liste(morceauxDuContact(contact)),
@@ -73,5 +100,5 @@ const afficheurs: {
 
 export const affichee = <C extends ChampCompare>(
   champ: C,
-  valeur: Fiche[C],
+  valeur: ValeurComparee<C>,
 ): ValeurAffichee => (valeur == null ? ABSENTE : afficheurs[champ](valeur))

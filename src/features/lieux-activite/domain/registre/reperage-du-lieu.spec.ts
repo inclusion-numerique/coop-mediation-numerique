@@ -82,6 +82,22 @@ describe('le repérage d’un lieu', () => {
     ).toBe(reperageCoop.localisation)
   })
 
+  it('reconnaît la même adresse sans code INSEE à son code postal et sa commune', () => {
+    expect(
+      reperageDuLieu({
+        coop: {
+          ...reperageCoop,
+          adresse: Adresse({
+            voie: "14 Rue de l'Est",
+            commune: 'Boulogne-Billancourt',
+            code_postal: '92100',
+          }),
+        },
+        registre: memeAdresseAuRegistre,
+      }).banId,
+    ).toBe(reperageCoop.banId)
+  })
+
   it('ne prête pas à une autre adresse la clef BAN de la coop', () => {
     expect(
       reperageDuLieu({ coop: reperageCoop, registre: autreAdresseAuRegistre })

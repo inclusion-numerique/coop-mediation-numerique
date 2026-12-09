@@ -53,7 +53,7 @@ export const consulterLaFicheDuLieu = async (
 
   return {
     lieu: lieuToDomain(lieu),
-    ficheCoop: lieuCoopToDomain(lieu).fiche,
+    coop: lieuCoopToDomain(lieu),
     derniereModificationCoop: lieu.modification,
     partage: {
       autresMediateurs: NombreDeMediateurs(_count.mediateursEnActivite),

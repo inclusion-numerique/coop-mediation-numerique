@@ -6,6 +6,7 @@ import { affichee, type ValeurAffichee } from './valeur-affichee.presenter'
 export type DifferenceAffichee = {
   readonly champ: ChampCompare
   readonly libelle: string
+  readonly aTrancher: boolean
   readonly coop: ValeurAffichee
   readonly registre: ValeurAffichee
 }
@@ -19,7 +20,7 @@ export type RepriseExterne = {
 
 export const repriseExterne = ({
   lieu,
-  ficheCoop,
+  coop,
   derniereModificationCoop,
 }: FicheDuLieu): RepriseExterne | null => {
   const { derniereModification } = lieu.tracabilite
@@ -30,11 +31,12 @@ export const repriseExterne = ({
     source: libelleDeLaSource(derniereModification.source),
     le: derniereModification.date,
     votreDerniereModificationLe: derniereModificationCoop,
-    differences: differences(ficheCoop, lieu.fiche).map(
-      ({ champ, libelle, coop, registre }) => ({
+    differences: differences(coop, lieu).map(
+      ({ champ, libelle, aTrancher, coop: saisie, registre }) => ({
         champ,
         libelle,
-        coop: affichee(champ, coop),
+        aTrancher,
+        coop: affichee(champ, saisie),
         registre: affichee(champ, registre),
       }),
     ),

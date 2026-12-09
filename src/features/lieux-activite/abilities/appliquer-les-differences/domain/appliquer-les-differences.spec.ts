@@ -94,7 +94,10 @@ const lieu: Lieu = {
   },
 }
 
-const fiche: FichesAComparer = { lieu, ficheCoop }
+const fiche: FichesAComparer = {
+  lieu,
+  coop: { fiche: ficheCoop, visibilite: lieu.visibilite },
+}
 
 const resolu: Lieu['tracabilite'] = {
   ...lieu.tracabilite,
@@ -121,7 +124,7 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
   }>([
     {
       cas: 'n’écrit rien quand les deux fiches disent pareil',
-      consultee: { ...fiche, ficheCoop: ficheDuRegistre },
+      consultee: { ...fiche, coop: { ...fiche.coop, fiche: ficheDuRegistre } },
       choix: { nom: 'coop' },
       attendu: { success: true, data: { _tag: 'SansEcart', lieu } },
     },
@@ -175,7 +178,10 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
       cas: 'n’enregistre que les sections où les fiches diffèrent',
       consultee: {
         ...fiche,
-        ficheCoop: { ...ficheDuRegistre, horaires: ficheCoop.horaires },
+        coop: {
+          ...fiche.coop,
+          fiche: { ...ficheDuRegistre, horaires: ficheCoop.horaires },
+        },
       },
       choix: { horaires: 'coop' },
       attendu: {
@@ -188,6 +194,55 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
             tracabilite: resolu,
           },
           sections: ['InformationsPratiques'],
+        },
+      },
+    },
+    {
+      cas: 'reprend la visibilité de la coop quand on la lui confie',
+      consultee: {
+        lieu,
+        coop: {
+          fiche: ficheDuRegistre,
+          visibilite: VisibiliteCartographie('NonPublie'),
+        },
+      },
+      choix: { visibilite: 'coop' },
+      attendu: {
+        success: true,
+        data: {
+          _tag: 'Enregistree',
+          lieu: {
+            ...lieu,
+            visibilite: VisibiliteCartographie('NonPublie'),
+            tracabilite: resolu,
+          },
+          sections: ['VisibiliteCartographie'],
+        },
+      },
+    },
+    {
+      cas: 'garde toujours l’adresse du registre, et réaligne la coop sur elle',
+      consultee: {
+        lieu,
+        coop: {
+          fiche: {
+            ...ficheDuRegistre,
+            adresse: Adresse({
+              voie: '3 avenue de la Gare',
+              commune: 'Reims',
+              code_postal: '51100',
+            }),
+          },
+          visibilite: lieu.visibilite,
+        },
+      },
+      choix: {},
+      attendu: {
+        success: true,
+        data: {
+          _tag: 'Enregistree',
+          lieu: { ...lieu, tracabilite: resolu },
+          sections: ['InformationsGenerales'],
         },
       },
     },

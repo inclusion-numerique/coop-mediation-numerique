@@ -7,7 +7,10 @@ import type { ChoixDesDifferences } from '@/features/lieux-activite/domain/diffe
 import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
 import { UtilisateurId } from '@/features/lieux-activite/domain/identifiants/utilisateur-id'
 import { enregistrerLesSections } from '@/features/lieux-activite/implementations/prisma/enregistrer-les-sections.mutation'
-import { ficheSemee } from '@/features/lieux-activite/lieux-activite.cucumber'
+import {
+  ADRESSE_DONNEE_PAR_MIN,
+  ficheSemee,
+} from '@/features/lieux-activite/lieux-activite.cucumber'
 import type { DifferencesAppliquees } from './domain/differences-appliquees'
 import type { EchecDAppliquerLesDifferences } from './domain/errors'
 
@@ -82,6 +85,13 @@ When('le médiateur rattaché garde le nom proposé par le registre', async () =
 })
 
 When(
+  'le médiateur rattaché reprend la visibilité choisie dans la coop',
+  async () => {
+    await trancher({ visibilite: 'coop' })
+  },
+)
+
+When(
   'le médiateur rattaché valide les différences sans rien choisir',
   async () => {
     await trancher({})
@@ -105,6 +115,46 @@ Then('la coop porte le nom proposé par le registre', async () => {
   })
 
   assert.strictEqual(lieu.nom, NOM_DU_REGISTRE)
+})
+
+Then('le registre dit le lieu masqué sur la cartographie', async () => {
+  const inscription =
+    await prismaClient.lieuInclusionRegistreMain.findUniqueOrThrow({
+      where: { structureCoopId: ficheSemee().lieuId },
+      select: { visiblePourCartographieNationale: true },
+    })
+
+  assert.strictEqual(inscription.visiblePourCartographieNationale, false)
+})
+
+Then('la coop dit le lieu publié sur la cartographie', async () => {
+  const lieu = await prismaClient.lieuInclusion.findUniqueOrThrow({
+    where: { id: ficheSemee().lieuId },
+    select: { visiblePourCartographieNationale: true },
+  })
+
+  assert.strictEqual(lieu.visiblePourCartographieNationale, true)
+})
+
+Then("la coop porte l'adresse donnée par MIN", async () => {
+  const lieu = await prismaClient.lieuInclusion.findUniqueOrThrow({
+    where: { id: ficheSemee().lieuId },
+    select: {
+      adresse: true,
+      codeInsee: true,
+      latitude: true,
+      longitude: true,
+      banId: true,
+    },
+  })
+
+  assert.deepStrictEqual(lieu, {
+    adresse: `${ADRESSE_DONNEE_PAR_MIN.numeroVoie} ${ADRESSE_DONNEE_PAR_MIN.nomVoie}`,
+    codeInsee: ADRESSE_DONNEE_PAR_MIN.codeInsee,
+    latitude: ADRESSE_DONNEE_PAR_MIN.latitude,
+    longitude: ADRESSE_DONNEE_PAR_MIN.longitude,
+    banId: ADRESSE_DONNEE_PAR_MIN.clefInterop,
+  })
 })
 
 Then("rien n'est réécrit", () => {
