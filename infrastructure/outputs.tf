@@ -27,6 +27,15 @@ output "database_url" {
   sensitive = true
 }
 
+output "migrations_database_url" {
+  value     = local.migrations_database_url
+  sensitive = true
+}
+
+output "database_certificate" {
+  value = data.scaleway_rdb_instance.db_instance.certificate
+}
+
 output "web_container_status" {
   value = scaleway_container.web_container.status
 }

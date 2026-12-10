@@ -20,13 +20,26 @@ locals {
   email_from_address = local.is_main ? "bot@${local.main_domain}" : "bot+${var.namespace}@${local.main_domain}"
   email_from_name    = local.is_main ? var.NEXT_PUBLIC_APP_NAME : "[${var.namespace}] ${var.NEXT_PUBLIC_APP_NAME}"
 
+  database_certificate_file = "/tmp/database-ca.pem"
+
   database_url = local.is_main ? var.ENTREPOT_DATABASE_URL : format(
-    "postgres://%s:%s@%s:%s/%s?sslmode=require&uselibpqcompat=true&options=-c%%20search_path%%3Dcoop,public",
+    "postgres://%s:%s@%s:%s/%s?sslmode=verify-ca&sslrootcert=%s&uselibpqcompat=true&options=-c%%20search_path%%3Dcoop,public",
     local.database_user,
     random_password.database[0].result,
     data.scaleway_rdb_instance.db_instance.endpoint_ip,
     data.scaleway_rdb_instance.db_instance.endpoint_port,
     local.database_name,
+    local.database_certificate_file,
+  )
+
+  migrations_database_url = local.is_main ? "" : format(
+    "postgres://%s:%s@%s:%s/%s?sslmode=require&sslcert=%s&sslaccept=strict&options=-c%%20search_path%%3Dcoop,public",
+    local.database_user,
+    random_password.database[0].result,
+    basename(data.scaleway_rdb_instance.db_instance.id),
+    data.scaleway_rdb_instance.db_instance.endpoint_port,
+    local.database_name,
+    local.database_certificate_file,
   )
 
   jobs = local.is_main ? {

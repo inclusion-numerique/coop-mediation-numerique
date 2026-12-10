@@ -102,6 +102,10 @@ jobs:
           set -a
           source .env
           set +a
+          jq -r .database_certificate.value infrastructure/outputs.json > /tmp/database-ca.pem
+          DATABASE_URL="$(jq -r .migrations_database_url.value infrastructure/outputs.json)"
+          INSTANCE_NAME="$(node -e 'console.log(new URL(process.env.DATABASE_URL).hostname)')"
+          echo "$(jq -r .database_host.value infrastructure/outputs.json) $INSTANCE_NAME" | sudo tee -a /etc/hosts > /dev/null
           pnpm --silent db:migrate-deploy
       - name: Load fixtures
         if: env.BRANCHE != 'main'
