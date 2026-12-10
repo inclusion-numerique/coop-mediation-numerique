@@ -65,7 +65,7 @@ Le rôle de chaque tâche est décrit dans le [guide de contribution](../CONTRIB
 
 L'état de chaque environnement est stocké dans le bucket `coop-mediation-numerique-terraform-state`, sous la clé `coop-mediation-numerique-web-<namespace>.tfstate`, passée à `tofu init` avec `-backend-config`.
 
-L'état conserve aussi le mot de passe de l'utilisateur de la base de `dev` et de chaque preview, généré par OpenTofu (`random_password`) dans un alphabet sûr pour une URL : il naît au premier déploiement de l'environnement et disparaît avec lui. Après `tofu init` sur l'état d'un environnement, `pnpm with-env tofu -chdir=infrastructure output -raw database_url` donne l'URL de sa base, mot de passe compris.
+L'état conserve aussi le mot de passe de l'utilisateur de la base de `dev` et de chaque preview, généré par OpenTofu (`random_password`) dans un alphabet sûr pour une URL : il naît au premier déploiement de l'environnement et disparaît avec lui. Après `tofu init` sur l'état d'un environnement, `pnpm with-env tofu -chdir=infrastructure output -raw database_url` donne l'URL de sa base, mot de passe compris. Cette URL vérifie le certificat de l'instance, attendu dans `/tmp/database-ca.pem` : `pnpm with-env tofu -chdir=infrastructure output -raw database_certificate > /tmp/database-ca.pem` l'y écrit.
 
 <h2 id="deploiement">🚀 Déploiement</h2>
 

@@ -11,6 +11,10 @@
 #   DATABASE_URL); only the entrepôt-backed pages (e.g. /tmp) degrade until the tunnel is up.
 set -e
 
+if [ -n "${DATABASE_CA}" ]; then
+  printf '%s' "${DATABASE_CA}" | base64 -d >/tmp/database-ca.pem
+fi
+
 if [ -n "${ENTREPOT_DATABASE_CA}" ]; then
   printf '%s' "${ENTREPOT_DATABASE_CA}" | base64 -d >/tmp/entrepot-ca.pem
 fi

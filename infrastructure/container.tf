@@ -1,5 +1,7 @@
 locals {
-  environnement_web = {
+  environnement_web = merge(local.is_main ? {} : {
+    DATABASE_CA = base64encode(data.scaleway_rdb_instance.db_instance.certificate)
+    }, {
     BREVO_USERS_LIST_ID     = var.BREVO_USERS_LIST_ID
     EMAIL_FROM_ADDRESS      = local.email_from_address
     EMAIL_FROM_NAME         = local.email_from_name
@@ -14,7 +16,7 @@ locals {
     ENTREPOT_TUNNEL_PORT    = "5433"
     NEXT_TELEMETRY_DISABLED = "1"
     TZ                      = "UTC"
-  }
+  })
 
   secrets_web = merge(local.is_main ? { BREVO_API_KEY = var.BREVO_API_KEY } : {}, {
     DATABASE_URL                           = local.database_url
