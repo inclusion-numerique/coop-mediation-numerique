@@ -2,6 +2,7 @@ import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
 import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
+import type { RapportDeRelance } from '@/features/utilisateurs/domain'
 import { noterLaRelance } from '@/features/utilisateurs/implementations/prisma/noter-la-relance.mutation'
 import { semerUnCompteDeListe } from '@/features/utilisateurs/utilisateurs.cucumber'
 import { OnboardingStatus } from '@/generated/prisma/client'
@@ -13,19 +14,21 @@ const UN_JOUR = 24 * 60 * 60 * 1000
 
 const relance: {
   utilisateurId?: string
-  evenements: readonly string[]
-} = { evenements: [] }
+  rapports: readonly RapportDeRelance[]
+} = { rapports: [] }
 
 const utilisateurId = (): string => {
   assert.ok(relance.utilisateurId, 'Aucun inscrit semé')
   return relance.utilisateurId
 }
 
-const consigner = (destinataire: string, evenement: string) => {
-  if (destinataire === relance.utilisateurId)
-    relance.evenements = [...relance.evenements, evenement]
-  return success(undefined)
-}
+const actionsEffectuees = (): readonly RapportDeRelance['action'][] =>
+  relance.rapports
+    .filter(
+      ({ utilisateurId: id, issue }) =>
+        id === relance.utilisateurId && issue._tag === 'Fait',
+    )
+    .map(({ action }) => action)
 
 Given(
   /^un inscrit depuis (\d+) jours, relance "([^"]+)"(, avec un bénéficiaire)?(, avec une activité supprimée)?$/,
@@ -35,7 +38,7 @@ Given(
     avecUnBeneficiaire: string | null,
     avecUneActiviteSupprimee: string | null,
   ) => {
-    relance.evenements = []
+    relance.rapports = []
     relance.utilisateurId = await semerUnCompteDeListe({
       prenom: 'Noe',
       marqueur: `Inscrit${v4().slice(0, 8)}`,
@@ -52,26 +55,22 @@ Given(
 )
 
 When('les inscrits inactifs sont relancés', async () => {
-  await relancerLesInscritsInactifs({
+  const resultat = await relancerLesInscritsInactifs({
     lireLesComptesARelancer: inscritsSansProduction,
     noterLaRelance: noterLaRelance('Nouveau'),
-    envoyerBienDemarrer: async ({ utilisateurId: id }, { palier }) =>
-      consigner(id, `relance J+${palier}`),
-    envoyerLaRelanceDuCompte: async ({ utilisateurId: id }, { palier }) =>
-      consigner(id, `relance J+${palier}`),
-    envoyerLAvertissement: async ({ utilisateurId: id }) =>
-      consigner(id, 'avertissement'),
-    envoyerLAvisDEffacement: async ({ utilisateurId: id }) =>
-      consigner(id, 'avis de suppression'),
-    supprimerLeCompte: async ({ utilisateurId: id }) => {
-      consigner(id, 'suppression')
-      return success({ id })
-    },
+    envoyerBienDemarrer: async () => success(undefined),
+    envoyerLaRelanceDuCompte: async () => success(undefined),
+    envoyerLAvertissement: async () => success(undefined),
+    envoyerLAvisDEffacement: async () => success(undefined),
+    supprimerLeCompte: async ({ utilisateurId: id }) => success({ id }),
   })({ maintenant: new Date() })
+  relance.rapports = resultat.data
 })
 
 Then(/^cet inscrit reçoit la relance de J\+(\d+)$/, (palier: string) => {
-  assert.ok(relance.evenements.includes(`relance J+${palier}`))
+  assert.deepStrictEqual(actionsEffectuees(), [
+    { _tag: 'Relancer', palier: Number(palier) },
+  ])
 })
 
 Then(
@@ -86,9 +85,14 @@ Then(
 )
 
 Then('cet inscrit est supprimé', () => {
-  assert.ok(relance.evenements.includes('suppression'))
+  assert.deepStrictEqual(actionsEffectuees(), [{ _tag: 'Effacer' }])
 })
 
 Then('cet inscrit ne reçoit rien', () => {
-  assert.deepStrictEqual(relance.evenements, [])
+  assert.deepStrictEqual(
+    relance.rapports.filter(
+      ({ utilisateurId: id }) => id === relance.utilisateurId,
+    ),
+    [],
+  )
 })
