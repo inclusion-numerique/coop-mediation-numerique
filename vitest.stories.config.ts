@@ -3,11 +3,10 @@ import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
+import { storiesEnPanne } from './.storybook/stories-en-panne.reporter'
 
 const depuisIci = (chemin: string) =>
   fileURLToPath(new URL(chemin, import.meta.url))
-
-const RAPPORT = { stories: 'rapport-stories', captures: 'rapport-captures' }
 
 export default defineConfig(({ mode }) => {
   const captures = mode === 'captures'
@@ -22,6 +21,7 @@ export default defineConfig(({ mode }) => {
     },
     test: {
       name: nom,
+      maxWorkers: '100%',
       setupFiles: captures ? [depuisIci('./.storybook/captures.setup.ts')] : [],
       onConsoleLog: (journal) => !journal.startsWith('dsfr :'),
       ...(captures ? { api: { allowWrite: true } } : {}),
@@ -63,8 +63,9 @@ export default defineConfig(({ mode }) => {
         'junit',
         [
           'html',
-          { outputDir: depuisIci(`./${RAPPORT[nom]}`), singleFile: true },
+          { outputDir: depuisIci('./rapport-stories'), singleFile: true },
         ],
+        storiesEnPanne(depuisIci('./junit/stories-en-panne.txt')),
       ],
       outputFile: { junit: depuisIci(`./junit/${nom}.xml`) },
     },

@@ -48,7 +48,5 @@ node_modules
 /docs/site/
 /captures/
 /rapport-stories/
-/rapport-captures/
-/rapport-captures.html
 /rapport-stories.html
 /.vitest/

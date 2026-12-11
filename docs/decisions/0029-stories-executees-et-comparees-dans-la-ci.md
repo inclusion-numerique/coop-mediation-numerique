@@ -58,6 +58,12 @@ Un écart est souvent voulu : il est signalé, avec l'image de référence, la
 nouvelle et leur différence, mais la relecture seule en juge. Une story sans
 référence est nouvelle, elle ne compte pas comme un écart.
 
+### Un seul passage
+
+Afficher une story et la photographier se font dans le même passage, car
+c'est l'affichage qui coûte : sur une branche il compare les captures, sur la
+branche principale il les refait.
+
 ### Les références vivent dans la CI, pas dans git
 
 Chaque fusion dans la branche principale produit les captures de référence et
@@ -68,9 +74,9 @@ reste identique.
 
 ### Publiés avec la documentation
 
-Sur la branche principale, le Storybook, le rapport d'exécution et le rapport
-des changements d'apparence rejoignent le site de documentation. Sur une
-branche de travail, ils se téléchargent depuis le run.
+Sur la branche principale, le Storybook et le rapport d'exécution rejoignent
+le site de documentation. Sur une branche de travail, ils se consultent depuis
+le run, et le rapport montre en plus les changements d'apparence.
 
 ### Consequences
 
