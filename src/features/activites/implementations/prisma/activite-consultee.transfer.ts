@@ -69,8 +69,10 @@ const adresseDu = (lieu: {
 const localiteDu = (lieu: {
   readonly codePostal: string | null
   readonly commune: string | null
-}): AdresseDuLieu | null =>
-  AdresseDuLieu.safe([lieu.codePostal, lieu.commune].filter(Boolean).join(' '))
+}): AdresseDuLieu | null => {
+  const localite = [lieu.codePostal, lieu.commune].filter(Boolean).join(' ')
+  return localite === '' ? null : AdresseDuLieu(localite)
+}
 
 const residenceDu = ({
   commune,
@@ -97,8 +99,8 @@ const suiviAffiche = (beneficiaire: {
   readonly accompagnementsCount: number
 }): BeneficiaireSuiviAffiche => ({
   id: BeneficiaireId(beneficiaire.id),
-  prenom: Prenom.safe(beneficiaire.prenom ?? ''),
-  nom: NomDeFamille.safe(beneficiaire.nom ?? ''),
+  prenom: beneficiaire.prenom === null ? null : Prenom(beneficiaire.prenom),
+  nom: beneficiaire.nom === null ? null : NomDeFamille(beneficiaire.nom),
   residence: residenceDu(beneficiaire),
   nombreDActivites: Effectif(beneficiaire.accompagnementsCount),
 })

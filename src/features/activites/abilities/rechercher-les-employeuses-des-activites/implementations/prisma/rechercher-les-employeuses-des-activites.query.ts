@@ -56,5 +56,5 @@ export const rechercherLesEmployeusesDesActivites = async ({
     take: 20,
   })
 
-  return lignes.flatMap(employeuseDesActivitesDe)
+  return lignes.map(employeuseDesActivitesDe)
 }

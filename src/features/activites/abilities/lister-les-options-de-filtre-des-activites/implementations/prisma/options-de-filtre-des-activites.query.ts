@@ -1,5 +1,9 @@
 import { prismaClient } from '@/configuration/prisma'
 import { type MediateurId, NomDeTag, TagId } from '../../../../domain'
+import {
+  colonnesDeLEmployeuse,
+  employeuseDesActivitesDe,
+} from '../../../../implementations/prisma/statistiques/employeuses-des-activites.sql'
 
 const TAGS_LES_PLUS_UTILISES = 10
 
@@ -52,12 +56,7 @@ export const optionsDeFiltreDesActivites = async ({
     ])
   const employeuses = await prismaClient.structureAdministrativeMain.findMany({
     where: { id: { in: [...idsDEmployeuses] } },
-    select: {
-      id: true,
-      denominationAntenne: true,
-      denominationSirene: true,
-      adresse: { select: { nomCommune: true } },
-    },
+    select: colonnesDeLEmployeuse,
     orderBy: { denominationAntenne: 'asc' },
   })
   return {
@@ -65,15 +64,8 @@ export const optionsDeFiltreDesActivites = async ({
       ...(bornes._min.date === null ? {} : { first: bornes._min.date }),
       ...(bornes._max.date === null ? {} : { last: bornes._max.date }),
     },
-    employeuses: employeuses.map((structure) => ({
-      id: String(structure.id),
-      nom: structure.denominationAntenne ?? structure.denominationSirene ?? '',
-      commune: structure.adresse?.nomCommune ?? null,
-    })),
-    tags: tags.flatMap((tag) => {
-      const nom = NomDeTag.safe(tag.nom)
-      return nom === null ? [] : [{ id: TagId(tag.id), nom }]
-    }),
+    employeuses: employeuses.map(employeuseDesActivitesDe),
+    tags: tags.map(({ id, nom }) => ({ id: TagId(id), nom: NomDeTag(nom) })),
     importsV1: importV1 !== null,
     aDesActivites: uneActivite !== null,
   }

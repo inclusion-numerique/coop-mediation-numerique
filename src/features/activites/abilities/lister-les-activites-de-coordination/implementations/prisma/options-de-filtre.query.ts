@@ -35,10 +35,7 @@ export const optionsDeFiltre = async ({
   ])
 
   return {
-    tags: tags.flatMap((tag) => {
-      const nom = NomDeTag.safe(tag.nom)
-      return nom === null ? [] : [{ id: TagId(tag.id), nom }]
-    }),
+    tags: tags.map(({ id, nom }) => ({ id: TagId(id), nom: NomDeTag(nom) })),
     periodeCouverte:
       bornes._min.date === null || bornes._max.date === null
         ? null

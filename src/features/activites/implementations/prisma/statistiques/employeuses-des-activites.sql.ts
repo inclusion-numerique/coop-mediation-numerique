@@ -29,19 +29,19 @@ type LigneDEmployeuse = Prisma.StructureAdministrativeMainGetPayload<{
   select: typeof colonnesDeLEmployeuse
 }>
 
+const nomDe = ({
+  denominationAntenne,
+  denominationSirene,
+}: LigneDEmployeuse): NomDeStructure | null => {
+  const nom = denominationAntenne ?? denominationSirene
+  return nom === null ? null : NomDeStructure(nom)
+}
+
 export const employeuseDesActivitesDe = (
   ligne: LigneDEmployeuse,
-): readonly EmployeuseDesActivites[] => {
-  const id = EmployeuseId.safe(ligne.id)
-  return id === null
-    ? []
-    : [
-        {
-          id,
-          nom: NomDeStructure.safe(
-            ligne.denominationAntenne ?? ligne.denominationSirene ?? '',
-          ),
-          commune: NomDeCommune.safe(ligne.adresse?.nomCommune ?? ''),
-        },
-      ]
-}
+): EmployeuseDesActivites => ({
+  id: EmployeuseId(ligne.id),
+  nom: nomDe(ligne),
+  commune:
+    ligne.adresse === null ? null : NomDeCommune(ligne.adresse.nomCommune),
+})

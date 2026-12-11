@@ -229,6 +229,24 @@ describe('activité consultée lue en base', () => {
     ).toBeNull()
   })
 
+  it('n’affiche aucune localité d’un lieu sans commune ni code postal', () => {
+    expect(
+      activiteConsulteeDe(
+        {
+          ...ligne,
+          lieuInclusion: {
+            id: 'd0000000-0000-4000-8000-000000000001',
+            nom: 'Médiathèque de Reims',
+            adresse: '',
+            codePostal: '',
+            commune: '',
+          },
+        },
+        [rendezVous],
+      ).affichage.lieu?.localite,
+    ).toBeNull()
+  })
+
   it('lit un suivi sans prénom, pour l’afficher par son seul nom', () => {
     expect(
       activiteConsulteeDe(
@@ -245,6 +263,24 @@ describe('activité consultée lue en base', () => {
 
   it.each<[string, ActiviteConsulteeRow]>([
     ['une activité illisible', { ...ligne, id: 'pas-un-identifiant' }],
+    [
+      'un suivi au prénom vide',
+      {
+        ...ligne,
+        accompagnements: [
+          { ...suivi, beneficiaire: { ...suivi.beneficiaire, prenom: ' ' } },
+        ],
+      },
+    ],
+    [
+      'un suivi au nom vide',
+      {
+        ...ligne,
+        accompagnements: [
+          { ...suivi, beneficiaire: { ...suivi.beneficiaire, nom: '' } },
+        ],
+      },
+    ],
   ])('rejette %s', (_, illisible) => {
     expect(() => activiteConsulteeDe(illisible, [])).toThrow()
   })

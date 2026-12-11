@@ -11,9 +11,9 @@ import {
   NomDeStructure,
   type PerimetreDesStatistiques,
 } from '../../../../domain'
-import { communeComptee } from '../../../../implementations/prisma/statistiques/commune-comptee.transfer'
 import { dansLePerimetre } from '../../../../implementations/prisma/statistiques/perimetre-des-statistiques.sql'
 import type { GenreDeLieu, LieuDesStatistiques } from '../../domain'
+import { communesDesLieux } from './commune-du-lieu.transfer'
 
 const LES_PLUS_UTILISES = 10
 const RESULTATS_D_UNE_RECHERCHE = 20
@@ -46,19 +46,17 @@ const lieuxDActivite = async (
       GROUP BY str.id, str.nom
       ORDER BY COUNT(*) DESC, str.nom ASC
       LIMIT ${limite(recherche)}`
-  ).flatMap(({ id, nom }) => {
-    const lieuId = LieuActiviteId.safe(id)
-    const nomDuLieu = NomDeStructure.safe(nom)
-    return lieuId === null || nomDuLieu === null
-      ? []
-      : [{ genre: 'LieuDActivite' as const, id: lieuId, nom: nomDuLieu }]
-  })
+  ).map(({ id, nom }) => ({
+    genre: 'LieuDActivite',
+    id: LieuActiviteId(id),
+    nom: NomDeStructure(nom),
+  }))
 
 const communes = async (
   perimetre: PerimetreDesStatistiques,
   recherche: string,
 ): Promise<readonly LieuDesStatistiques[]> =>
-  (
+  communesDesLieux(
     await prismaClient.$queryRaw<
       { code_insee: string; nom: string | null; code_postal: string | null }[]
     >`
@@ -73,17 +71,14 @@ const communes = async (
         AND ${contient(Prisma.sql`COALESCE(str.commune, act.lieu_commune)`, recherche)}
       GROUP BY ${codeDeLaCommune}
       ORDER BY COUNT(*) DESC, nom ASC NULLS LAST
-      LIMIT ${limite(recherche)}`
-  ).flatMap(({ code_insee, nom, code_postal }) => {
-    const commune = communeComptee({
-      nom,
-      codePostal: code_postal,
-      codeInsee: code_insee,
-    })
-    return commune.type === 'Renseignee'
-      ? [{ genre: 'Commune' as const, commune: commune.commune }]
-      : []
-  })
+      LIMIT ${limite(recherche)}`,
+  )
+
+const departementLu = (code: string): Departement => {
+  const departement = departementDuCode(code)
+  if (!departement.success) throw new Error(`Département inconnu : ${code}`)
+  return departement.data
+}
 
 const correspond =
   (recherche: string) =>
@@ -93,12 +88,10 @@ const correspond =
 const departementsDuReferentiel = (
   recherche: string,
 ): readonly LieuDesStatistiques[] =>
-  REFERENTIEL_DES_DEPARTEMENTS.flatMap(({ code }) => {
-    const departement = departementDuCode(code)
-    return departement.success
-      ? [{ genre: 'Departement' as const, departement: departement.data }]
-      : []
-  })
+  REFERENTIEL_DES_DEPARTEMENTS.map(({ code }) => ({
+    genre: 'Departement' as const,
+    departement: departementLu(code),
+  }))
     .filter(correspond(recherche))
     .slice(0, limite(recherche))
 
@@ -120,12 +113,10 @@ const departementsDesActivites = async (
       GROUP BY 1
       ORDER BY COUNT(*) DESC, 1 ASC`
   )
-    .flatMap(({ code }) => {
-      const departement = departementDuCode(code)
-      return departement.success
-        ? [{ genre: 'Departement' as const, departement: departement.data }]
-        : []
-    })
+    .map(({ code }) => ({
+      genre: 'Departement' as const,
+      departement: departementLu(code),
+    }))
     .filter(correspond(recherche))
     .slice(0, limite(recherche))
 
