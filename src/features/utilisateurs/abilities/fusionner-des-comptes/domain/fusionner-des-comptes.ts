@@ -5,8 +5,8 @@ import {
   type UtilisateurId,
 } from '@/features/utilisateurs/domain'
 import { failure, type Result, success } from '@/libraries/result'
-import { autoriserFusion, type FusionEffectuee } from './compte-a-fusionner'
 import type { EchecDeFusionnerDesComptes } from './errors'
+import { autoriserFusion, type FusionEffectuee } from './fusion-autorisee'
 import type { FusionnerDesComptesPorts } from './ports'
 
 export const fusionnerDesComptes =
