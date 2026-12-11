@@ -261,6 +261,28 @@ rules:
         to: "$1.tsx"
     require: no_dangling
 
+  - id: page-avec-story
+    kind: file_graph
+    level: error
+    message: "Une page a sa story à côté d'elle (TS-12)"
+    nodes: "src/features/**/ui/pages/*Page.tsx"
+    edges:
+      derive_target:
+        from: '^(.+)\.tsx$'
+        to: "$1.stories.tsx"
+    require: no_dangling
+
+  - id: composant-de-librairie-avec-story
+    kind: file_graph
+    level: error
+    message: "Un composant de librairie a sa story à côté de lui, hors gabarits d'e-mail (TS-12)"
+    nodes: "src/libraries/**/[A-Z]*.tsx"
+    edges:
+      derive_target:
+        from: '^(src/libraries/(?:[^e][^/]*|e[^m][^/]*)/(?:[^/]+/)*[A-Z][A-Za-z0-9]*)\.tsx$'
+        to: "$1.stories.tsx"
+    require: no_dangling
+
   - id: un-test-de-page-a-cote-de-sa-page
     kind: file_graph
     level: error
