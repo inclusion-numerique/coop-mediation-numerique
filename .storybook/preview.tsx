@@ -5,6 +5,7 @@ import { startReactDsfr } from '@codegouvfr/react-dsfr/spa'
 import { Preview } from '@storybook/react'
 import Link from 'next/link'
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing'
+import { toast } from 'react-hot-toast'
 import { DEFAULT_VIEWPORT, MINIMAL_VIEWPORTS } from 'storybook/viewport'
 
 startReactDsfr({
@@ -14,6 +15,7 @@ startReactDsfr({
 })
 
 const preview: Preview = {
+  beforeEach: () => toast.remove(),
   decorators: [
     (Story) => <NuqsTestingAdapter hasMemory>{Story()}</NuqsTestingAdapter>,
   ],

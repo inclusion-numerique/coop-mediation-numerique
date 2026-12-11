@@ -56,8 +56,13 @@ const ignorerUneNouvelleStory = (erreur: Error) => {
   if (!SANS_REFERENCE.test(erreur.message)) throw erreur
 }
 
-afterEach(async ({ task }) => {
-  if (task.result?.state === 'fail') return
+const porteUnScenario = (contexte: object): boolean =>
+  'story' in contexte &&
+  (contexte.story as { tags: readonly string[] }).tags.includes('interaction')
+
+afterEach(async (contexte) => {
+  if (contexte.task.result?.state === 'fail') return
+  if (porteUnScenario(contexte)) return
 
   await document.fonts.ready
   await userEvent.unhover(document.body)

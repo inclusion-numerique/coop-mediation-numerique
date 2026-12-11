@@ -17,6 +17,7 @@ node_modules
 
 **/coverage
 **/coverage-cucumber
+**/coverage-interactions
 **/coverage-total
 **/junit
 /e2e/screenshots

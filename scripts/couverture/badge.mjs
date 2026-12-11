@@ -86,7 +86,7 @@ const MESURES = [
 
 process.stdout.write(
   `${[
-    '## Couverture des tests unitaires, d’intégration et Cucumber',
+    '## Couverture des tests unitaires, d’intégration, Cucumber et d’interaction',
     '',
     '| Mesure | Taux | Couvertes | Total |',
     '| --- | --- | --- | --- |',

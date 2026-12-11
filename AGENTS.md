@@ -51,6 +51,7 @@ pnpm test:integration path/to/file.integration.ts  # Single integration test
 pnpm test:cucumber                               # BDD scenarios: same database caveat as integration tests
 pnpm test:stories                                # Renders every Storybook story in Chromium and runs its play function
 pnpm test:stories:captures                       # Same, and compares screenshots with captures/ (git-ignored; add --update to rewrite them)
+pnpm test:interactions                           # Plays only the stories tagged `interaction`, which test a page or a slot by using it; add --coverage to measure them
 pnpm test:e2e                                    # E2E tests with Cypress, interactive
 pnpm cy run                                      # E2E tests with Cypress, headless
 ```
@@ -76,7 +77,7 @@ pnpm coverage:merge <lcov…>   # Merge lcov files (lcov) and build the per-file
 pnpm coverage:badge           # Write the badge into the report and print the totals as Markdown
 ```
 
-Coverage is measured the same way by Vitest and Cucumber, so their line counts can be added; the CI merges the three lcov files and publishes the report and the README badge with the documentation.
+Coverage is measured the same way by Vitest and Cucumber, so their line counts can be added; the CI merges the four lcov files (unit, integration, Cucumber, interaction) and publishes the report and the README badge with the documentation.
 
 ### Database
 
