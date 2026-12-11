@@ -371,6 +371,22 @@ jobs:
           path: captures
           if-no-files-found: error
           retention-days: 90
+
+  interactions:
+    name: Interactions
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-interactions
+      cancel-in-progress: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Create env file
+        run: cp .env.example .env
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
       - name: Run interaction tests with coverage
         run: pnpm --silent test:interactions --coverage
       - name: Upload coverage
@@ -568,7 +584,7 @@ jobs:
       - test-web
       - integration-tests
       - cucumber
-      - stories
+      - interactions
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}-coverage

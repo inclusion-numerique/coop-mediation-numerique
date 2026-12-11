@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
       storybookTest({
         configDir: depuisIci('./.storybook'),
         ...(interactions ? { tags: { include: ['interaction'] } } : {}),
+        ...(captures ? { tags: { exclude: ['interaction'] } } : {}),
       }),
     ],
     server: { fs: { allow: [depuisIci('.')] } },

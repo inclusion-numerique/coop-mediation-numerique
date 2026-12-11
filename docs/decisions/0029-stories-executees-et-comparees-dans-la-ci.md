@@ -73,13 +73,13 @@ Un écart est souvent voulu : il est signalé, avec l'image de référence, la
 nouvelle et leur différence, mais la relecture seule en juge. Une story sans
 référence est nouvelle, elle ne compte pas comme un écart.
 
-### Un seul passage par besoin
+### Un seul passage
 
 Afficher une story et la photographier se font dans le même passage, car
 c'est l'affichage qui coûte : sur une branche il compare les captures, sur la
 branche principale il les refait. Les stories qui testent une interaction se
-jouent une seconde fois pour mesurer leur couverture ; elles n'ont pas de
-capture, car elles finissent sur un état passager.
+jouent à part, en parallèle, avec la mesure de leur couverture ; elles n'ont
+pas de capture, car elles finissent sur un état passager.
 
 ### Les références vivent dans la CI, pas dans git
 

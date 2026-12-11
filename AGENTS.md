@@ -50,7 +50,7 @@ pnpm test:integration                            # Integration tests: hit DATABA
 pnpm test:integration path/to/file.integration.ts  # Single integration test
 pnpm test:cucumber                               # BDD scenarios: same database caveat as integration tests
 pnpm test:stories                                # Renders every Storybook story in Chromium and runs its play function
-pnpm test:stories:captures                       # Same, and compares screenshots with captures/ (git-ignored; add --update to rewrite them)
+pnpm test:stories:captures                       # Same without the interaction stories, and compares screenshots with captures/ (git-ignored; add --update to rewrite them)
 pnpm test:interactions                           # Plays only the stories tagged `interaction`, which test a page or a slot by using it; add --coverage to measure them
 pnpm test:e2e                                    # E2E tests with Cypress, interactive
 pnpm cy run                                      # E2E tests with Cypress, headless
