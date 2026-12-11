@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-11
+date: 2026-12-12
 decision-makers:
   - Marc Gavanier
 ---
@@ -41,9 +41,11 @@ du dépôt.
 
 ### Une story par page et par composant partagé
 
-Chaque page d'une feature et chaque composant d'une librairie a sa story à
-côté de lui. Les gabarits d'e-mail en sont exclus : ils ne s'affichent pas
-dans un navigateur. La structure du dépôt est vérifiée par l'outil, qui refuse
+Chaque page d'une feature, chaque courriel et chaque composant d'une librairie
+a sa story à côté de lui. Un courriel s'y affiche tel qu'il sera reçu, compilé
+par la version navigateur de son outil de mise en forme ; les gabarits communs
+des courriels n'ont pas de story à eux, les courriels qui les emploient les
+montrent. La structure du dépôt est vérifiée par l'outil, qui refuse
 une page ou un composant sans story.
 
 ### Une story qui plante bloque la fusion
@@ -109,6 +111,8 @@ le run, et le rapport montre en plus les changements d'apparence.
   les tient ensemble.
 - Bad, because les gestes sont simulés dans la page, pas faits par le pilote du
   navigateur : les parcours complets gardent leurs tests de bout en bout.
+- Bad, because un courriel s'y voit comme dans un navigateur, pas comme dans
+  chaque messagerie, qui interprète le HTML à sa façon.
 - Bad, because le Storybook d'une branche ne se consulte plus par un lien : il
   faut le télécharger.
 - Bad, because il n'y a plus d'approbation écran par écran ni d'historique
@@ -155,3 +159,4 @@ Les commandes sont décrites dans [`AGENTS.md`](../../AGENTS.md).
 
 - 2026-12-11, Marc Gavanier : rédaction initiale de l'ADR.
 - 2026-12-11, Marc Gavanier : révision, tests d'interaction dans les stories.
+- 2026-12-12, Marc Gavanier : révision, stories des courriels.
