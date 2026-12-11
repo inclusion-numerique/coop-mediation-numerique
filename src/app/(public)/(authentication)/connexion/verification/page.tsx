@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { metadataTitle } from '@/configuration/projet'
 import { getServerUrl } from '@/configuration/projet/serveur'
@@ -18,7 +19,9 @@ const VerifyPage = async () => {
     redirect(getServerUrl('/'))
   }
 
-  return <VerificationPage />
+  const email = (await cookies()).get('email-signin')?.value
+
+  return <VerificationPage email={email} />
 }
 
 export default VerifyPage

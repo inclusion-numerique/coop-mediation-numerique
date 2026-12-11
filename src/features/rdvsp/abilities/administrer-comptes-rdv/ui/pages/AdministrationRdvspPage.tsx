@@ -14,7 +14,7 @@ import {
 } from '@/libraries/ui/components'
 import type { ComptesAdministres } from '../../domain/comptes-administres'
 
-const AdministrationRdvspPage = async ({
+const AdministrationRdvspPage = ({
   data: { users, rdvs },
   timezone = 'Europe/Paris',
 }: {

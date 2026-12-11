@@ -3,7 +3,7 @@ import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 import { Verify } from '../components/Verify'
 
-export const VerificationPage = () => (
+export const VerificationPage = ({ email }: { email: string | undefined }) => (
   <>
     <SkipLinksPortal />
     <Breadcrumbs
@@ -11,7 +11,7 @@ export const VerificationPage = () => (
       parents={[{ label: 'Connexion', linkProps: { href: '/connexion' } }]}
     />
     <main id={contentId}>
-      <Verify />
+      <Verify email={email} />
     </main>
   </>
 )
