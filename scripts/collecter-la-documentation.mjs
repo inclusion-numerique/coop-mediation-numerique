@@ -586,6 +586,20 @@ const RAPPORTS = [
     description: 'Les composants de l’interface et leurs états',
     source: 'storybook-static',
   },
+  {
+    nom: 'Stories',
+    dossier: 'stories',
+    description:
+      'Exécution de chaque story dans un navigateur : affichage, interactions et accessibilité',
+    source: 'rapport-stories',
+  },
+  {
+    nom: 'Captures',
+    dossier: 'captures',
+    description:
+      'Changements d’apparence des stories depuis la fusion précédente',
+    source: 'rapport-captures',
+  },
 ]
 
 const rapportsDisponibles = RAPPORTS.filter(

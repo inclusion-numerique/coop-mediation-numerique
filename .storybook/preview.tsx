@@ -3,6 +3,7 @@ import '@codegouvfr/react-dsfr/dsfr/utility/colors/colors.min.css'
 import '@/styles/index.css'
 import { startReactDsfr } from '@codegouvfr/react-dsfr/spa'
 import { Preview } from '@storybook/react'
+import { NuqsTestingAdapter } from 'nuqs/adapters/testing'
 import { DEFAULT_VIEWPORT, MINIMAL_VIEWPORTS } from 'storybook/viewport'
 
 startReactDsfr({
@@ -11,6 +12,9 @@ startReactDsfr({
 })
 
 const preview: Preview = {
+  decorators: [
+    (Story) => <NuqsTestingAdapter hasMemory>{Story()}</NuqsTestingAdapter>,
+  ],
   parameters: {
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {

@@ -1,6 +1,5 @@
 import {
   branche,
-  chromaticAppId,
   estDev,
   estPreview,
   mainLiveUrl,
@@ -17,8 +16,6 @@ export const EnvInformation = () => {
   const prLink = `${repositoryUrl()}/pulls?q=${encodeURIComponent(
     `is:pr head:${branche()}`,
   )}`
-
-  const storybookLink = `https://${branche().replaceAll('/', '-')}--${chromaticAppId}.chromatic.com`
 
   return (
     <div id="environment-information" className="fr-notice fr-notice--info">
@@ -38,17 +35,6 @@ export const EnvInformation = () => {
               <span className="fr-icon--sm fr-icon-github-fill" aria-hidden />{' '}
               PR &#34;
               {branche()}&#34; sur Github
-            </a>
-            <br className="fr-hidden-lg fr-mt-2v" />
-            <a
-              href={storybookLink}
-              className="fr-mr-2w"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <span className="fr-icon--sm  fr-icon-image-line" aria-hidden />{' '}
-              Composants &#34;
-              {branche()}&#34; sur Storybook
             </a>
             <br className="fr-hidden-lg fr-mt-2v" />
             <a href={mainLiveUrl()} target="_blank" rel="noreferrer">

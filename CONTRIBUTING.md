@@ -171,7 +171,7 @@ Le planning des tâches qui tournent seules est décrit dans [l'infrastructure](
 
 Les workflows GitHub Actions sont dans `.github/workflows/` :
 
-- **CI** : lint, tests unitaires, d'intégration, Cucumber, Cypress, Chromatic, contrôle du bundle des tâches, revue des dépendances et, quand `infrastructure/` change, plan d'infrastructure, sur les branches préfixées et sur `main`. Sur `main`, ils publient la documentation technique, avec la couverture agrégée des tests, et tiennent à jour les captures de référence de Chromatic.
+- **CI** : lint, tests unitaires, d'intégration, Cucumber, Cypress, stories Storybook, contrôle du bundle des tâches, revue des dépendances et, quand `infrastructure/` change, plan d'infrastructure, sur les branches préfixées et sur `main`. Sur `main`, ils publient la documentation technique, avec la couverture agrégée des tests, et tiennent à jour les captures de référence des stories. Le job Stories affiche chaque story dans Chromium ; il échoue si l'une d'elles plante, et signale sans bloquer celles dont l'apparence change. Ses rapports et le Storybook de la branche se téléchargent dans les artifacts du run.
 - **PR title** : vérifie que le titre d'une PR suit les Commits Conventionnels, puisqu'il devient le message du commit de fusion.
 - **Preview** : poser le label `preview` sur une PR déploie l'environnement de sa branche, et chaque push le redéploie. Retirer le label, fermer ou fusionner la PR le détruit.
 - **Release** : à chaque fusion dans `main`, construit les images et déploie `dev` puis la production. Une seule release tourne à la fois : la suivante attend la fin de la précédente, et si plusieurs attendent, seule la plus récente part, puisqu'elle contient les autres.
@@ -202,7 +202,7 @@ Tout incident de sécurité, ou toute vulnérabilité découverte, se signale et
 ### Outils
 
 - [pnpm](https://pnpm.io/), [Biome](https://biomejs.dev/), [Husky](https://typicode.github.io/husky/), [lint-staged](https://github.com/lint-staged/lint-staged), [commitlint](https://commitlint.js.org/) et [gitleaks](https://github.com/gitleaks/gitleaks)
-- [Vitest](https://vitest.dev/), [Cucumber](https://cucumber.io/), [Cypress](https://www.cypress.io/), [Storybook](https://storybook.js.org/) et [Chromatic](https://www.chromatic.com/)
+- [Vitest](https://vitest.dev/), [Cucumber](https://cucumber.io/), [Cypress](https://www.cypress.io/) et [Storybook](https://storybook.js.org/)
 - [Sentry](https://sentry.io/) pour le suivi des erreurs, [Matomo](https://matomo.org/) pour la mesure d'audience
 
 ### Infrastructure

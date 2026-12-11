@@ -46,3 +46,7 @@ node_modules
 !/.claude/skills
 !/.claude/workflows
 /docs/site/
+/captures/
+/rapport-stories/
+/rapport-captures/
+/.vitest/

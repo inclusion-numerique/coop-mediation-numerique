@@ -53,7 +53,7 @@ const renderDriftRow = ({
   )
 }
 
-export const AdministrationRdvspUserPage = async ({
+export const AdministrationRdvspUserPage = ({
   data: {
     user: { name, rdvAccount, id: userId, webhookStatus },
   },

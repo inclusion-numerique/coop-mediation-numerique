@@ -1,0 +1,41 @@
+import type { Meta, StoryObj } from '@storybook/react'
+import { Options } from './Options'
+
+const meta: Meta<typeof Options<string>> = {
+  title: 'Librairies/ui/Primitives/Options',
+  component: Options<string>,
+  args: {
+    isOpen: true,
+    items: ['Lyon', 'Marseille', 'Paris'],
+    selectedItem: null,
+    highlightedItem: null,
+    itemToKey: (commune) => commune,
+    renderItem: ({ item }) => item,
+  },
+  decorators: [
+    (Story) => (
+      <div className="fr-position-relative" style={{ minHeight: 240 }}>
+        {Story()}
+      </div>
+    ),
+  ],
+}
+
+export default meta
+
+type Story = StoryObj<typeof Options<string>>
+
+export const Ouverte: Story = {
+  name: 'Option choisie et option survolée',
+  args: { selectedItem: 'Paris', highlightedItem: 'Lyon' },
+}
+
+export const SansResultat: Story = {
+  name: 'Sans résultat',
+  args: { items: [], showEmpty: true, children: 'Aucune commune trouvée' },
+}
+
+export const AvecPied: Story = {
+  name: 'Avec une issue sous les résultats',
+  args: { footer: 'Ajouter une commune' },
+}

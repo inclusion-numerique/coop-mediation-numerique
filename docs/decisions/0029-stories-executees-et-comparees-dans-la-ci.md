@@ -1,0 +1,123 @@
+---
+status: "accepted"
+date: 2026-12-11
+decision-makers:
+  - Marc Gavanier
+---
+
+# Stories exécutées et comparées dans la CI
+
+## Context and Problem Statement
+
+Les stories montrent les composants et les pages dans leurs différents états.
+Un service externe recevait celles de chaque branche, en prenait des captures
+et les comparait à celles de la branche principale
+([ADR-015](./0015-ci-github-actions-et-opentofu.md)).
+
+Ses résultats n'étaient consultables que chez lui, et il ne bloquait rien :
+des stories plantaient à l'affichage sans que personne ne le sache. Une
+minorité de composants et de pages avaient une story, donc la comparaison ne
+portait que sur une petite partie de l'interface.
+
+## Decision Drivers
+
+- Rien qui dépende d'un service tiers : tout s'exécute dans la CI.
+- Des résultats conservés avec le run et publiés avec la documentation, comme
+  la couverture
+  ([ADR-022](./0022-couverture-agregee-et-publiee.md)).
+- Les outils officiels de Storybook et de Vitest, plutôt qu'un script maison.
+
+## Considered Options
+
+- Exécuter les stories comme des tests Vitest (option retenue)
+- Capturer les stories avec un outil de comparaison d'images dédié
+- Garder le service externe
+
+## Decision Outcome
+
+Option retenue : « Exécuter les stories comme des tests Vitest », parce que
+c'est la voie officielle de Storybook et qu'elle réutilise le lanceur de tests
+du dépôt.
+
+### Une story par page et par composant partagé
+
+Chaque page d'une feature et chaque composant d'une librairie a sa story à
+côté de lui. Les gabarits d'e-mail en sont exclus : ils ne s'affichent pas
+dans un navigateur. La structure du dépôt est vérifiée par l'outil, qui refuse
+une page ou un composant sans story.
+
+### Une story qui plante bloque la fusion
+
+Chaque story s'affiche dans un vrai navigateur et joue ses interactions. Une
+erreur fait échouer la CI.
+
+### Un changement d'apparence se signale sans bloquer
+
+Les captures d'une branche sont comparées à celles de la branche principale.
+Un écart est souvent voulu : il est signalé, avec l'image de référence, la
+nouvelle et leur différence, mais la relecture seule en juge. Une story sans
+référence est nouvelle, elle ne compte pas comme un écart.
+
+### Les références vivent dans la CI, pas dans git
+
+Chaque fusion dans la branche principale produit les captures de référence et
+les conserve avec son run. Elles viennent ainsi toujours de la même machine
+que les captures qu'on leur compare, et l'historique git ne porte pas d'image.
+L'heure est figée pendant les captures, pour qu'un affichage qui en dépend
+reste identique.
+
+### Publiés avec la documentation
+
+Sur la branche principale, le Storybook, le rapport d'exécution et le rapport
+des changements d'apparence rejoignent le site de documentation. Sur une
+branche de travail, ils se téléchargent depuis le run.
+
+### Consequences
+
+- Good, because une story cassée se voit avant la fusion.
+- Good, because les résultats ne dépendent plus d'un compte ni d'un quota.
+- Good, because Storybook, sans webpack, démarre avec l'outillage de Vitest.
+- Bad, because le Storybook d'une branche ne se consulte plus par un lien : il
+  faut le télécharger.
+- Bad, because il n'y a plus d'approbation écran par écran ni d'historique
+  visuel.
+- Bad, because les références expirent avec la rétention des runs : après une
+  longue période sans fusion, la première comparaison ne signale rien.
+- Bad, because une story en échec sur la branche principale empêche de
+  republier la documentation.
+
+### Confirmation
+
+La CI exécute toutes les stories à chaque push, et la vérification de
+structure refuse une page ou un composant de librairie sans story.
+
+## Pros and Cons of the Options
+
+### Capturer les stories avec un outil de comparaison d'images dédié
+
+Plusieurs outils photographient un Storybook et produisent un rapport de
+comparaison. Les plus connus ne sont plus maintenus ou ne suivent pas la
+version de Storybook du dépôt, et ils n'exécutent pas les interactions.
+
+### Garder le service externe
+
+Rien à maintenir et une approbation écran par écran, mais des résultats hors
+du dépôt, un quota de captures et un composant tiers dans la CI.
+
+## More Information
+
+### Où trouver le détail
+
+Les commandes sont décrites dans [`AGENTS.md`](../../AGENTS.md).
+
+### Références
+
+- [ADR-008 : Stratégie de tests](./0008-strategie-de-tests.md)
+- [ADR-015 : CI GitHub Actions et OpenTofu](./0015-ci-github-actions-et-opentofu.md)
+- [ADR-022 : Couverture agrégée et publiée](./0022-couverture-agregee-et-publiee.md)
+- [Storybook, addon Vitest](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon)
+- [Vitest, captures d'écran](https://vitest.dev/guide/browser/visual-regression-testing)
+
+### Historique
+
+- 2026-12-11, Marc Gavanier : rédaction initiale de l'ADR.

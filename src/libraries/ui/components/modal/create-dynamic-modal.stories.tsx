@@ -47,7 +47,6 @@ export const Default: Story = {
     canvas.getByRole('button').click()
   },
   parameters: {
-    chromatic: { delay: 150 },
     viewport: {
       defaultViewport: 'mobile1',
     },
