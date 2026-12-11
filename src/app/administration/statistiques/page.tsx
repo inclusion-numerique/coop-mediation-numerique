@@ -1,5 +1,6 @@
 import { rechercherLesLieuxNationauxAction } from '@/app/_actions/statistiques/rechercher-les-lieux-nationaux.action'
 import { rechercherLesTagsCollectifsAction } from '@/app/_actions/statistiques/rechercher-les-tags-collectifs.action'
+import { authenticateAdmin } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
 import { compterLesAccompagnements } from '@/features/activites/abilities/compter-les-accompagnements/domain'
 import {
@@ -50,7 +51,6 @@ import { criteresDesStatistiquesDesFiltres } from '@/features/activites/ui/filtr
 import { filtresDesStatistiques } from '@/features/activites/ui/filtres/statistiques.filtre'
 import { barreDesStatistiquesAvec } from '@/features/activites/ui/presenters/barre-des-statistiques.presenter'
 import { BarreDesStatistiques } from '@/features/activites/ui/slots/BarreDesStatistiques.slot'
-import { authenticateAdmin } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { rendezVousAuxStatutsSql } from '@/features/rdvsp/abilities/lister-les-rdvs-des-activites/implementations/prisma/rdvs-des-activites.query'
 import { StatistiquesNationalesPage } from '@/features/statistiques/ui/pages/StatistiquesNationalesPage'
 import {

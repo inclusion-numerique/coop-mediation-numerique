@@ -1,7 +1,7 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { AnnulerUneInvitationValidation } from '@/features/equipe/abilities/annuler-une-invitation/action/annuler-une-invitation.validation'
 import { annulerUneInvitation } from '@/features/equipe/abilities/annuler-une-invitation/domain/annuler-une-invitation'
 import { supprimerLInvitation } from '@/features/equipe/abilities/annuler-une-invitation/implementations/prisma/supprimer-l-invitation.mutation'

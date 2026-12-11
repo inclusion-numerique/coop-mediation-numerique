@@ -1,8 +1,7 @@
 'use server'
 
+import { withAdmin, withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAdmin } from '@/features/authentification/middlewares/with-admin'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { tagsRecherches } from '@/features/tags/abilities/lire-les-tags-visibles/domain'
 import { lireLesTagsCollectifs } from '@/features/tags/abilities/lire-les-tags-visibles/implementations/prisma/lire-les-tags-visibles.query'
 import { tagCollectifAffiche } from '@/features/tags/abilities/lire-les-tags-visibles/ui/presenters/tag-collectif.presenter'

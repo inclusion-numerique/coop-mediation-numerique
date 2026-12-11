@@ -1,7 +1,7 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { consulterEmployeuseActuelle } from '@/features/employeuse/abilities/consulter-employeuse-actuelle/domain/consulter-employeuse-actuelle'
 import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
 import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/emploi-actuel.query'

@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { PropsWithChildren } from 'react'
 import { confirmerLEmployeuseApresRuptureAction } from '@/app/_actions/employeuse/confirmer-l-employeuse-apres-rupture.action'
 import { choisirLaVisibiliteApresRuptureAction } from '@/app/_actions/mediateurs/choisir-la-visibilite-apres-rupture.action'
+import { authenticateUser } from '@/configuration/authentification/serveur'
 import { LierLaDeconnexion } from '@/features/authentification/abilities/se-deconnecter/ui/slots/LierLaDeconnexion.slot'
 import {
   aTermineSonInscription,
@@ -9,7 +10,6 @@ import {
 } from '@/features/authentification/domain/page-d-accueil'
 import { gestionDesOrganisations } from '@/features/authentification/implementations/proconnect/gestion-des-organisations.transfer'
 import { proConnectHostname } from '@/features/authentification/implementations/proconnect/proconnect.client'
-import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/action/confirmer-l-employeuse-apres-rupture.key'
 import { ConfirmationDeLEmployeuseApresRupture } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/ui/slots/ConfirmationDeLEmployeuseApresRupture.slot'
 import { consulterLEmployeuseAConfirmer } from '@/features/employeuse/abilities/consulter-l-employeuse-a-confirmer/domain/consulter-l-employeuse-a-confirmer'

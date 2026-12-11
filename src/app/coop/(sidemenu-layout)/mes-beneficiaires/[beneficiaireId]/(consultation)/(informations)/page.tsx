@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { authenticateMediateur } from '@/configuration/authentification/serveur'
 import { compterLesThematiquesAbordees } from '@/features/activites/abilities/compter-les-thematiques-abordees/implementations/prisma/thematiques-abordees.query'
 import { thematiquesAbordeesPresentees } from '@/features/activites/abilities/compter-les-thematiques-abordees/ui/presenters/thematiques-abordees.presenter'
 import { listerLHistoriqueDUnBeneficiaire } from '@/features/activites/abilities/lister-mes-activites/implementations/prisma/historique-d-un-beneficiaire.query'
@@ -7,7 +8,6 @@ import {
   BeneficiaireId as BeneficiaireDesActivites,
   MediateurId as MediateurDesActivites,
 } from '@/features/activites/domain/index'
-import { authenticateMediateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { consulterBeneficiaire } from '@/features/beneficiaire/abilities/consulter-beneficiaire/implementations/prisma/consulter-beneficiaire.query'
 import ViewBeneficiaireInformationsPage from '@/features/beneficiaire/abilities/consulter-beneficiaire/ui/pages/ViewBeneficiaireInformationsPage'
 import { trancheAgeAffichee } from '@/features/beneficiaire/abilities/consulter-beneficiaire/ui/presenters/tranche-age-affichee.presenter'

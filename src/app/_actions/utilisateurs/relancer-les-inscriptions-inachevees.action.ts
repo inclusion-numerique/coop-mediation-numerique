@@ -1,8 +1,7 @@
 'use server'
 
+import { withAdmin, withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAdmin } from '@/features/authentification/middlewares/with-admin'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { retirerDuRegistre } from '@/features/registre-des-personnes/implementations/prisma/registre-personne.mutation'
 import { relancerLesInscriptionsInachevees } from '@/features/utilisateurs/abilities/relancer-les-inscriptions-inachevees/domain/relancer-les-inscriptions-inachevees'
 import { envoyerLAvertissementDeSuppression as avertirDeLInscriptionInachevee } from '@/features/utilisateurs/abilities/relancer-les-inscriptions-inachevees/implementations/email/envoyer-l-avertissement-de-suppression.mutation'

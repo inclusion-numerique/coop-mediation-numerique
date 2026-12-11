@@ -1,7 +1,7 @@
 import type { RequestCookies } from 'next/dist/server/web/spec-extension/cookies'
 import { cookies } from 'next/headers'
 
-export class AuthenticationError extends Error {
+class AuthenticationError extends Error {
   constructor(message: string) {
     super(message)
     this.name = 'AuthenticationError'

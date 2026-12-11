@@ -1,8 +1,8 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
 import type { UtilisateurDeLaSession } from '@/features/authentification/domain/utilisateur-de-la-session'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { AccepterUneInvitationValidation } from '@/features/equipe/abilities/accepter-une-invitation/action/accepter-une-invitation.validation'
 import { accepterUneInvitation } from '@/features/equipe/abilities/accepter-une-invitation/domain/accepter-une-invitation'
 import { type Accepteur } from '@/features/equipe/abilities/accepter-une-invitation/domain/index'

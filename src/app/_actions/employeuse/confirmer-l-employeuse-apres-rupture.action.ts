@@ -1,5 +1,9 @@
 'use server'
 
+import {
+  withAuth,
+  withMediateur,
+} from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
 import { reattribuerLesActivitesALEmployeuse } from '@/features/activites/abilities/reattribuer-les-activites-a-l-employeuse/domain/reattribuer-les-activites-a-l-employeuse'
 import { activitesDeLaPeriode } from '@/features/activites/abilities/reattribuer-les-activites-a-l-employeuse/implementations/prisma/activites-de-la-periode.query'
@@ -11,8 +15,6 @@ import {
 import { adresseDeLEmployeuse } from '@/features/activites/implementations/prisma/adresse-de-l-employeuse.query'
 import { communeDeLEmployeuseDepuis } from '@/features/activites/implementations/prisma/fournisseurs-de-la-saisie.transfer'
 import { recalerLesActivites } from '@/features/activites/implementations/prisma/recaler-les-activites.mutation'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
 import { ConfirmerLEmployeuseApresRuptureValidation } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/action/confirmer-l-employeuse-apres-rupture.validation'
 import { confirmerLEmployeuseApresRupture } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/domain/confirmer-l-employeuse-apres-rupture'
 import { enregistrerLaConfirmation } from '@/features/employeuse/abilities/confirmer-l-employeuse-apres-rupture/implementations/prisma/enregistrer-la-confirmation.mutation'

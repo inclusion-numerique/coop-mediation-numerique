@@ -1,7 +1,7 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { RechercherUneStructureEmployeuseValidation } from '@/features/employeuse/abilities/rechercher-une-structure-employeuse/action/rechercher-une-structure-employeuse.validation'
 import { rechercherUneStructureEmployeuse } from '@/features/employeuse/abilities/rechercher-une-structure-employeuse/domain/rechercher-une-structure-employeuse'
 import { lireLAnnuaireDesEntreprises } from '@/features/employeuse/abilities/rechercher-une-structure-employeuse/implementations/recherche-entreprises/annuaire-des-entreprises.query'

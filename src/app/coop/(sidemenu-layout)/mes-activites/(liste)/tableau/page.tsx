@@ -2,6 +2,7 @@ import { rechercherEmployeusesDesActivitesAction } from '@/app/_actions/activite
 import { rechercherLesLieuxDeMesActivitesAction } from '@/app/_actions/activites/rechercher-les-lieux-de-mes-activites.action'
 import { supprimerUneActiviteDeMediationAction } from '@/app/_actions/activites/supprimer-une-activite-de-mediation.action'
 import { rechercherDesTagsAction } from '@/app/_actions/tags/rechercher-des-tags.action'
+import { authenticateMediateur } from '@/configuration/authentification/serveur'
 import { ExportDeMesAccompagnements } from '@/features/activites/abilities/exporter-mes-accompagnements/ui/slots/ExportDeMesAccompagnements.slot'
 import { optionsDesFiltres } from '@/features/activites/abilities/lister-les-options-de-filtre-des-activites/implementations/prisma/options-de-la-barre.query'
 import { tagsChoisis } from '@/features/activites/abilities/lister-les-options-de-filtre-des-activites/implementations/prisma/tags-choisis.query'
@@ -23,7 +24,6 @@ import {
   estCoordinateur,
   estMediateur,
 } from '@/features/authentification/domain/profils-d-utilisateur'
-import { authenticateMediateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { periodeDesRendezVous } from '@/features/rdvsp/abilities/lister-les-rdvs-des-activites/implementations/prisma/periode-des-rendez-vous.query'
 import {
   rendezVousAListerSql,

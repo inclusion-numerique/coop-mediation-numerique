@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { rechercherUnLieuAFusionnerAction } from '@/app/_actions/lieux-activite/rechercher-un-lieu-a-fusionner.action'
+import { authenticateAdmin } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
-import { authenticateAdmin } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { RECHERCHER_UN_LIEU_A_FUSIONNER_ACTION_KEY } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/action/rechercher-un-lieu-a-fusionner.key'
 import { lieuAFusionner } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/implementations/prisma/lieu-a-fusionner.query'
 import { FusionnerUnLieuPage } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/ui/pages/FusionnerUnLieuPage'

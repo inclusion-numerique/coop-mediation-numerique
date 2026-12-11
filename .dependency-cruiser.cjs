@@ -100,6 +100,7 @@ const IMPORTS_D_UNE_ROUTE = [
   '^src/configuration/projet/(?:index|serveur)[.]ts$',
   '^src/configuration/telemetry/serveur[.]ts$',
   '^src/configuration/environnement/serveur[.]ts$',
+  '^src/configuration/authentification/serveur[.]ts$',
   '^src/libraries/nextjs/',
   '^src/libraries/etat-encode/',
   PAQUET(['next', 'react', '@arckit/nextjs']),
@@ -117,6 +118,7 @@ const IMPORTS_D_UNE_SERVER_ACTION = [
   ...DANS_UNE_FEATURE('ui/presenters/'),
   '^src/configuration/nextjs/',
   '^src/configuration/telemetry/serveur[.]ts$',
+  '^src/configuration/authentification/serveur[.]ts$',
   '^src/libraries/(?:nextjs|result)/',
 ]
 
@@ -668,7 +670,15 @@ const sousDossiers = (dossier) =>
     .filter((entree) => entree.isDirectory())
     .map((entree) => entree.name)
 
-const zoneDeModules = ({ racine, nom, regles, entrees, interdits, table }) => {
+const zoneDeModules = ({
+  racine,
+  nom,
+  regles,
+  entrees,
+  interdits,
+  table,
+  metierAdmis = [],
+}) => {
   const admis = parModule(table)
   const admisDansLeModule = (module, supplementaires) => [
     `^src/${racine}/${module}/`,
@@ -680,7 +690,10 @@ const zoneDeModules = ({ racine, nom, regles, entrees, interdits, table }) => {
       name: regles.sansMetier,
       severity: 'error',
       comment: `${nom} n'importe ni ${interdits.join(', ni ')}`,
-      from: { path: `^src/${racine}/` },
+      from: {
+        path: `^src/${racine}/`,
+        pathNot: metierAdmis.map((module) => `^src/${racine}/${module}/`),
+      },
       to: {
         path: `^src/(?:${interdits.map((zone) => zone.replace(/\/$/, '')).join('|')})/`,
       },
@@ -739,6 +752,7 @@ const CONFIGURATION_REGLES = zoneDeModules({
   entrees: ['index[.]tsx?$', 'serveur[.]tsx?$', '[^/]+/index[.]tsx?$'],
   interdits: ['app', 'features', 'jobs', 'cli'],
   table: IMPORTS_ADMIS_DE_LA_CONFIGURATION,
+  metierAdmis: ['authentification'],
 })
 
 const emplacementDansLEntree = (racine, segment) =>

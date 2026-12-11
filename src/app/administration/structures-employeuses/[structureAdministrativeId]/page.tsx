@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { authenticateAdmin } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
-import { authenticateAdmin } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { consulterEmployeuse } from '@/features/employeuse/abilities/consulter-employeuse/domain/consulter-employeuse'
 import { lireLEmployeuse } from '@/features/employeuse/abilities/consulter-employeuse/implementations/prisma/employeuse-et-ses-affectations.query'
 import EmployeusePage from '@/features/employeuse/abilities/consulter-employeuse/ui/pages/EmployeusePage'

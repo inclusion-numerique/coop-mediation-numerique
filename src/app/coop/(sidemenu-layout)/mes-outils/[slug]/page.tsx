@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { declencherSynchronisationAction } from '@/app/_actions/rdvsp/declencher-synchronisation.action'
 import { deconnecterCompteRdvAction } from '@/app/_actions/rdvsp/deconnecter-compte-rdv.action'
-import { estMain, metadataTitle } from '@/configuration/projet'
 import {
-  getAuthenticatedSessionUser,
+  authenticateUser,
   getSessionUser,
-} from '@/features/authentification/middlewares/with-utilisateur-de-la-session'
+} from '@/configuration/authentification/serveur'
+import { estMain, metadataTitle } from '@/configuration/projet'
 import { visibiliteSurLaCartographie } from '@/features/lieux-activite/abilities/mesurer-la-visibilite-sur-la-cartographie/implementations/prisma/visibilite-sur-la-cartographie.query'
 import { AccesCartographieNationale } from '@/features/lieux-activite/abilities/mesurer-la-visibilite-sur-la-cartographie/ui/slots/AccesCartographieNationale.slot'
 import { MediateurId } from '@/features/lieux-activite/domain/identifiants/mediateur-id'
@@ -40,7 +40,7 @@ const sites: SitesDesOutils = { rdvServicePublic: lienDuSiteRdv(estMain()) }
 
 const fournisseurs: FournisseursDEmplacements = {
   'rdv-service-public': async () => {
-    const user = await getAuthenticatedSessionUser()
+    const user = await authenticateUser()
     return {
       avis: <RdvServicePublicMigrationNotice rdvAccount={user.rdvAccount} />,
       acces: (

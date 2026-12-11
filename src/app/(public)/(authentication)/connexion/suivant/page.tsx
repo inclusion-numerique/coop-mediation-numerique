@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
+import { getSessionUser } from '@/configuration/authentification/serveur'
 import { adresseDeRetourApresConnexion } from '@/features/authentification/domain/page-d-accueil'
-import { getSessionUser } from '@/features/authentification/middlewares/with-utilisateur-de-la-session'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0

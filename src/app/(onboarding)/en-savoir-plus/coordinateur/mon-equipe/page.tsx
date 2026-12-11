@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { redirect } from 'next/navigation'
+import { authenticateUser } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
-import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { OnboardingMonEquipeCoordinateurPage } from '@/features/utilisateurs/abilities/marquer-l-onboarding-comme-vu/ui/pages/OnboardingMonEquipeCoordinateurPage'
 
 export const dynamic = 'force-dynamic'

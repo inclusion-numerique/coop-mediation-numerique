@@ -1,9 +1,11 @@
 'use server'
 
+import {
+  withAuth,
+  withMediateur,
+} from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
 import { getServerUrl } from '@/configuration/projet/serveur'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
 import { champsAEnvoyerALUsagerExterne } from '@/features/beneficiaire/abilities/champs-a-envoyer-a-l-usager-externe/domain/champs-a-envoyer-a-l-usager-externe'
 import { lireLaFiche } from '@/features/beneficiaire/abilities/champs-a-envoyer-a-l-usager-externe/implementations/prisma/fiche.query'
 import { champsAEnvoyerBruts } from '@/features/beneficiaire/abilities/champs-a-envoyer-a-l-usager-externe/implementations/rdv-service-public/champs-a-envoyer.transfer'

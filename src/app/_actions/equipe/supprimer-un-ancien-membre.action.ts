@@ -1,7 +1,7 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { SupprimerUnAncienMembreValidation } from '@/features/equipe/abilities/supprimer-un-ancien-membre/action/supprimer-un-ancien-membre.validation'
 import { supprimerUnAncienMembre } from '@/features/equipe/abilities/supprimer-un-ancien-membre/domain/supprimer-un-ancien-membre'
 import { supprimerLesAdhesionsArchivees } from '@/features/equipe/abilities/supprimer-un-ancien-membre/implementations/prisma/supprimer-les-adhesions-archivees.mutation'

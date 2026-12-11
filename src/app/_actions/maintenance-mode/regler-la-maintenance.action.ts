@@ -1,8 +1,7 @@
 'use server'
 
+import { withAdmin, withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAdmin } from '@/features/authentification/middlewares/with-admin'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { ReglerLaMaintenanceValidation } from '@/features/maintenance-mode/abilities/regler-la-maintenance/action/regler-la-maintenance.validation'
 import { reglerLaMaintenance } from '@/features/maintenance-mode/abilities/regler-la-maintenance/domain/regler-la-maintenance'
 import { lireLaPeriodeEnCours } from '@/features/maintenance-mode/abilities/regler-la-maintenance/implementations/prisma/periode-en-cours.query'

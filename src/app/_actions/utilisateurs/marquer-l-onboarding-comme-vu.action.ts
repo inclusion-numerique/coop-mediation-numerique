@@ -1,7 +1,7 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
 import { marquerLOnboardingCommeVu } from '@/features/utilisateurs/abilities/marquer-l-onboarding-comme-vu/implementations/prisma/marquer-l-onboarding-comme-vu.mutation'
 

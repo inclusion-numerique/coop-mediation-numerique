@@ -1,11 +1,11 @@
 import { redirect } from 'next/navigation'
+import { authenticateUser } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
 import { LierLaDeconnexion } from '@/features/authentification/abilities/se-deconnecter/ui/slots/LierLaDeconnexion.slot'
 import { aTermineSonInscription } from '@/features/authentification/domain/page-d-accueil'
 import { aUneStructureEmployeuse } from '@/features/authentification/domain/utilisateur-de-la-session'
 import { gestionDesOrganisations } from '@/features/authentification/implementations/proconnect/gestion-des-organisations.transfer'
 import { proConnectHostname } from '@/features/authentification/implementations/proconnect/proconnect.client'
-import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { StructureARenseignerDansProConnect } from '@/features/employeuse/ui/slots/StructureARenseignerDansProConnect.slot'
 import RenseignerStructureEmployeusePage from '@/features/inscription/ui/pages/RenseignerStructureEmployeusePage'
 

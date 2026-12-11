@@ -1,5 +1,5 @@
+import { authenticateAdmin } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
-import { authenticateAdmin } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { listerEmployeuses } from '@/features/employeuse/abilities/lister-employeuses/implementations/prisma/lister-employeuses.query'
 import { listeDesEmployeuses } from '@/features/employeuse/abilities/lister-employeuses/ui/filtres/liste-des-employeuses.filtre'
 import EmployeusesListePage from '@/features/employeuse/abilities/lister-employeuses/ui/pages/EmployeusesListePage'

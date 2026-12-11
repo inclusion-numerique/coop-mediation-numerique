@@ -2,10 +2,10 @@ import { redirect } from 'next/navigation'
 import { renseignerLieuxActiviteAction } from '@/app/_actions/inscription/renseigner-lieux-activite.action'
 import { creerUnLieuActiviteAction } from '@/app/_actions/lieux-activite/creer-lieu-activite.action'
 import { rechercherDesLieuxAAjouterAction } from '@/app/_actions/lieux-activite/rechercher-des-lieux-a-ajouter.action'
+import { authenticateUser } from '@/configuration/authentification/serveur'
 import { estMain, metadataTitle } from '@/configuration/projet'
 import { aTermineSonInscription } from '@/features/authentification/domain/page-d-accueil'
 import { aUneStructureEmployeuse } from '@/features/authentification/domain/utilisateur-de-la-session'
-import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import LieuxActivitePage from '@/features/inscription/abilities/renseigner-lieux-activite/ui/pages/LieuxActivitePage'
 import {
   doitRenseignerSonEmployeuse,

@@ -1,5 +1,6 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
 import { signaler } from '@/configuration/telemetry/serveur'
 import { accompagnementEnregistre } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/action/enregistrer-un-accompagnement-individuel.transfer'
@@ -24,7 +25,6 @@ import {
   rendezVousDUnAutreMediateur,
 } from '@/features/activites/implementations/prisma/saisie-de-mediation.query'
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { consulterLaSituationAUneDate } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/domain/consulter-la-situation-a-une-date'
 import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
 import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/emploi-actuel.query'

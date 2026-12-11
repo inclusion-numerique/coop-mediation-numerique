@@ -1,8 +1,7 @@
 'use server'
 
+import { withAdmin, withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAdmin } from '@/features/authentification/middlewares/with-admin'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { AjouterUnMembreValidation } from '@/features/equipe/abilities/ajouter-un-membre/action/ajouter-un-membre.validation'
 import { ajouterUnMembre } from '@/features/equipe/abilities/ajouter-un-membre/domain/ajouter-un-membre'
 import { enregistrerLAdhesion } from '@/features/equipe/abilities/ajouter-un-membre/implementations/prisma/enregistrer-l-adhesion.mutation'

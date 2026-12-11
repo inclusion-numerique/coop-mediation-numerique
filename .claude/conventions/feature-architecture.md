@@ -43,7 +43,7 @@ features/<feature>/
 │   └── index.ts                 # seul barrel admis avec implementations/<technique>/index.ts
 ├── abilities/<ability>/         # 1 cas d'usage = 1 dossier (voir §4)
 ├── action/ · ui/ · implementations/ # dossiers d'ability remontés à la racine quand leur code sert à plusieurs abilities
-├── middlewares/                 # middlewares des server actions et des routes (with-*.ts)
+├── middlewares/                 # middlewares purs des server actions et des routes (with-*.ts), dépendances injectées, branchés par configuration
 ├── implementations/<technique>/ # un dossier par choix technique (prisma/, email/, session/, api/…), jamais de fichier à la racine
 ├── fixtures/                    # données de démonstration et de test de la feature
 └── <sujet>.cucumber.ts          # hooks et steps Cucumber partagés par les abilities, seulement à la racine
