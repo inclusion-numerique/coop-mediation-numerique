@@ -29,6 +29,38 @@
 * Alors la fusion des comptes aboutit
 * Et la cible n'a plus qu'une invitation de l'équipe, rattachée à son compte
 
+### Scénario: Une source membre de deux équipes ne garde pas en double celle de la cible
+
+* Étant donné un compte source et un compte cible à fusionner
+* Et la source et la cible ont accepté une invitation de la même équipe
+* Quand l'administration fusionne la source dans la cible
+* Alors la cible n'est rattachée qu'une fois à cette équipe
+
+## Règle: La cible garde un seul rattachement par lieu et par personne coordonnée
+
+### Scénario: Deux comptes rattachés au même lieu se fusionnent
+
+* Étant donné un compte source et un compte cible à fusionner
+* Et la source exerce dans le lieu de la cible
+* Quand l'administration fusionne la source dans la cible
+* Alors la cible exerce une seule fois dans ce lieu
+* Et la cible exerce aussi dans le lieu de la source
+
+### Scénario: Une source qui coordonne son propre compte garde son équipe
+
+* Étant donné un compte source qui coordonne son propre compte et un compte cible à fusionner
+* Quand l'administration fusionne la source dans la cible
+* Alors la fusion des comptes aboutit
+* Et la cible coordonne son propre compte
+
+### Scénario: Une source qui coordonnait la cible laisse la cible se coordonner
+
+* Étant donné un compte source qui coordonne son propre compte et un compte cible à fusionner
+* Et la source coordonne aussi la cible
+* Quand l'administration fusionne la source dans la cible
+* Alors la fusion des comptes aboutit
+* Et la cible coordonne son propre compte
+
 ## Règle: La personne se reconnecte sur le compte qu'on garde
 
 > Supprimer la liaison ProConnect de la source ferait recréer un troisième
@@ -47,6 +79,15 @@
 * Quand l'administration fusionne la source dans la cible
 * Alors le compte RDV Service Public appartient à la cible
 
+### Scénario: Le compte RDV Service Public de la source disparaît quand la cible a le sien
+
+* Étant donné un compte source et un compte cible à fusionner
+* Et la source est reliée à RDV Service Public
+* Et la cible est reliée à RDV Service Public
+* Quand l'administration fusionne la source dans la cible
+* Alors la fusion des comptes aboutit
+* Et la cible garde son propre compte RDV Service Public
+
 ## Règle: La personne connue de l'Entrepôt suit le compte qu'on garde
 
 ### Scénario: La personne de la source passe à une cible qui n'en a pas
@@ -64,6 +105,24 @@
 * Quand l'administration fusionne la source dans la cible
 * Alors le contrat de la source appartient à la cible
 * Et l'Entrepôt ne connaît plus qu'une personne pour la cible
+
+### Scénario: Une affectation connue des deux personnes n'est gardée qu'une fois
+
+* Étant donné un compte source et un compte cible à fusionner
+* Et la source est connue de l'Entrepôt avec un contrat
+* Et la cible est connue de l'Entrepôt
+* Et l'Entrepôt affecte la source et la cible à la même employeuse, et la source à une autre
+* Quand l'administration fusionne la source dans la cible
+* Alors la cible est affectée une fois à chacune de ces employeuses
+
+### Scénario: Un poste tenu par les deux personnes n'est gardé qu'une fois
+
+* Étant donné un compte source et un compte cible à fusionner
+* Et la source est connue de l'Entrepôt avec un contrat
+* Et la cible est connue de l'Entrepôt
+* Et l'Entrepôt donne le même poste à la source et à la cible, et un autre à la source
+* Quand l'administration fusionne la source dans la cible
+* Alors la cible tient une fois chacun de ces postes
 
 ## Règle: Les traces laissées par la source ne bloquent pas la fusion
 

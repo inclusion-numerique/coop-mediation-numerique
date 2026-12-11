@@ -36,6 +36,9 @@ const fusion: {
   resultat?: Awaited<ReturnType<ReturnType<typeof fusionnerDesComptesAvec>>>
   contratId?: number
   equipeId?: string
+  compteRdvDeLaCible?: number
+  employeuses?: readonly number[]
+  postes?: readonly number[]
 } = {}
 
 const source = (): CompteSeme => {
@@ -58,6 +61,12 @@ const equipe = (): string => {
   return fusion.equipeId
 }
 
+const coordinateurDeLaSource = (): string => {
+  const { coordinateurId } = source()
+  assert.ok(coordinateurId, 'La source ne coordonne pas')
+  return coordinateurId
+}
+
 const mediateurDeLaCible = async (): Promise<string> =>
   (
     await prismaClient.mediateur.findUniqueOrThrow({
@@ -71,6 +80,112 @@ Given('un compte source et un compte cible à fusionner', async () => {
   fusion.cible = await semerCompte()
   fusion.cibleId = fusion.cible.userId
 })
+
+Given(
+  'un compte source qui coordonne son propre compte et un compte cible à fusionner',
+  async () => {
+    fusion.source = await semerCompte({ avecCoordinateur: true })
+    fusion.cible = await semerCompte()
+    fusion.cibleId = fusion.cible.userId
+    await prismaClient.mediateurCoordonne.create({
+      data: {
+        mediateurId: source().mediateurId,
+        coordinateurId: coordinateurDeLaSource(),
+      },
+    })
+  },
+)
+
+Given('la source coordonne aussi la cible', async () => {
+  await prismaClient.mediateurCoordonne.create({
+    data: {
+      mediateurId: cible().mediateurId,
+      coordinateurId: coordinateurDeLaSource(),
+    },
+  })
+})
+
+Given('la source exerce dans le lieu de la cible', async () => {
+  await prismaClient.mediateurEnActivite.create({
+    data: {
+      mediateurId: source().mediateurId,
+      structureId: cible().lieuId,
+      debut: new Date('2026-01-01'),
+    },
+  })
+})
+
+Given('la cible est reliée à RDV Service Public', async () => {
+  const { id } = await prismaClient.rdvAccount.create({
+    data: {
+      id: Math.floor(Math.random() * 1_000_000_000),
+      userId: cible().userId,
+    },
+    select: { id: true },
+  })
+  fusion.compteRdvDeLaCible = id
+})
+
+const personneDe = async (userId: string): Promise<number> =>
+  (
+    await prismaClient.personneMain.findUniqueOrThrow({
+      where: { coopId: userId },
+      select: { id: true },
+    })
+  ).id
+
+const semerDesEmployeuses = async (): Promise<readonly [number, number]> => {
+  const [commune, autre] = await Promise.all(
+    ['Commune', 'Autre'].map((nom) =>
+      prismaClient.structureAdministrativeMain.create({
+        data: { denominationAntenne: `${nom} ${v4()}` },
+        select: { id: true },
+      }),
+    ),
+  )
+  assert.ok(commune && autre, 'Employeuses non semées')
+  return [commune.id, autre.id]
+}
+
+Given(
+  "l'Entrepôt affecte la source et la cible à la même employeuse, et la source à une autre",
+  async () => {
+    const [commune, autre] = await semerDesEmployeuses()
+    fusion.employeuses = [commune, autre]
+    const [deLaSource, deLaCible] = await Promise.all([
+      personneDe(source().userId),
+      personneDe(cible().userId),
+    ])
+    await prismaClient.personneAffectationEmploiMain.createMany({
+      data: [
+        { personneId: deLaSource, structureAdministrativeId: commune },
+        { personneId: deLaSource, structureAdministrativeId: autre },
+        { personneId: deLaCible, structureAdministrativeId: commune },
+      ].map((affectation) => ({ ...affectation, source: 'coop' })),
+    })
+  },
+)
+
+Given(
+  "l'Entrepôt donne le même poste à la source et à la cible, et un autre à la source",
+  async () => {
+    const [structureId] = await semerDesEmployeuses()
+    const commun = Math.floor(Math.random() * 1_000_000_000)
+    const autre = commun + 1
+    fusion.postes = [commun, autre]
+    const [deLaSource, deLaCible] = await Promise.all([
+      personneDe(source().userId),
+      personneDe(cible().userId),
+    ])
+    await prismaClient.posteMain.createMany({
+      data: [
+        { personneId: deLaSource, posteConumId: commun },
+        { personneId: deLaSource, posteConumId: autre },
+        { personneId: deLaCible, posteConumId: commun },
+      ].map((poste) => ({ ...poste, structureId })),
+    })
+  },
+)
 
 Given(
   'un compte source médiateur et une cible sans rôle à fusionner',
@@ -320,4 +435,84 @@ Then('le partage des statistiques de la cible est révoqué', async () => {
     select: { deleted: true },
   })
   assert.ok(partage.deleted, 'Le partage de la cible est toujours actif')
+})
+
+Then("la cible n'est rattachée qu'une fois à cette équipe", async () => {
+  assert.strictEqual(
+    await prismaClient.mediateurCoordonne.count({
+      where: {
+        mediateurId: await mediateurDeLaCible(),
+        coordinateurId: equipe(),
+      },
+    }),
+    1,
+  )
+})
+
+const presencesDeLaCibleAu = async (structureId: string) =>
+  prismaClient.mediateurEnActivite.count({
+    where: { mediateurId: cible().mediateurId, structureId },
+  })
+
+Then('la cible exerce une seule fois dans ce lieu', async () => {
+  assert.strictEqual(await presencesDeLaCibleAu(cible().lieuId), 1)
+})
+
+Then('la cible exerce aussi dans le lieu de la source', async () => {
+  assert.ok((await presencesDeLaCibleAu(source().lieuId)) > 0)
+})
+
+Then('la cible coordonne son propre compte', async () => {
+  assert.strictEqual(
+    await prismaClient.mediateurCoordonne.count({
+      where: {
+        mediateurId: cible().mediateurId,
+        coordinateur: { userId: cible().userId },
+      },
+    }),
+    1,
+  )
+})
+
+Then('la cible garde son propre compte RDV Service Public', async () => {
+  assert.deepStrictEqual(
+    await prismaClient.rdvAccount.findMany({
+      where: { userId: { in: [source().userId, cible().userId] } },
+      select: { id: true },
+    }),
+    [{ id: fusion.compteRdvDeLaCible }],
+  )
+})
+
+Then(
+  'la cible est affectée une fois à chacune de ces employeuses',
+  async () => {
+    const affectations =
+      await prismaClient.personneAffectationEmploiMain.findMany({
+        where: {
+          personne: { coopId: cible().userId },
+          structureAdministrativeId: { in: [...(fusion.employeuses ?? [])] },
+        },
+        select: { structureAdministrativeId: true },
+        orderBy: { structureAdministrativeId: 'asc' },
+      })
+    assert.deepStrictEqual(
+      affectations.map(
+        ({ structureAdministrativeId }) => structureAdministrativeId,
+      ),
+      [...(fusion.employeuses ?? [])].sort((une, autre) => une - autre),
+    )
+  },
+)
+
+Then('la cible tient une fois chacun de ces postes', async () => {
+  const postes = await prismaClient.posteMain.findMany({
+    where: { personne: { coopId: cible().userId } },
+    select: { posteConumId: true },
+    orderBy: { posteConumId: 'asc' },
+  })
+  assert.deepStrictEqual(
+    postes.map(({ posteConumId }) => posteConumId),
+    fusion.postes,
+  )
 })
