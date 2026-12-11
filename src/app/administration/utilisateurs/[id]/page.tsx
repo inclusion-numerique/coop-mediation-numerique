@@ -59,6 +59,7 @@ import { CoordinateurId } from '@/features/equipe/domain'
 import { lireLeCoordinateur } from '@/features/equipe/implementations/prisma/coordinateur.query'
 import { gestionnaireDe } from '@/features/equipe/implementations/session'
 import { default as ActionsDuMembre } from '@/features/equipe/ui/slots/ActionsDuMembre.slot'
+import { RoleDuCompte } from '@/features/inscription/domain/inscription-en-cours'
 import { AvertissementsEtatInscription } from '@/features/inscription/ui/slots/AvertissementsEtatInscription.slot'
 import { listerLesLieuxDuMediateur } from '@/features/lieux-activite/abilities/lister-les-lieux-du-mediateur/implementations/prisma/lister-les-lieux-du-mediateur.query'
 import { triDesLieuxDuMediateur } from '@/features/lieux-activite/abilities/lister-les-lieux-du-mediateur/ui/filtres/lieux-du-mediateur.filtre'
@@ -319,7 +320,10 @@ const Page = async (props: {
                           ),
                           avertissements: (
                             <AvertissementsEtatInscription
-                              user={etatDeLInscription(fiche)}
+                              user={{
+                                ...etatDeLInscription(fiche),
+                                role: RoleDuCompte(fiche.role),
+                              }}
                             />
                           ),
                           usurpation: environnementServeur().SUDO_USURPATION ? (

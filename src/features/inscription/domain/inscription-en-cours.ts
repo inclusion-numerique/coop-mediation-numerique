@@ -1,13 +1,18 @@
-export type RoleDuCompte = 'User' | 'Admin'
+import { z } from 'zod'
+import { defineModel, type Model } from '@/libraries/model'
 
-export const inscriptionEnCours = (user?: {
-  role: RoleDuCompte
-  inscriptionValidee: string | Date | null
-}) => {
-  if (!user) {
-    return false
-  }
-  const { role, inscriptionValidee } = user
+export const RoleDuCompte = defineModel(
+  z.enum(['User', 'Admin']).brand('RoleDuCompte'),
+)
 
-  return !inscriptionValidee && role !== 'Admin'
-}
+export type RoleDuCompte = Model.TypeOf<typeof RoleDuCompte>
+
+const ADMINISTRATEUR = RoleDuCompte('Admin')
+
+export const inscriptionEnCours = ({
+  role,
+  inscriptionValidee,
+}: {
+  readonly role: RoleDuCompte
+  readonly inscriptionValidee: string | Date | null
+}): boolean => !inscriptionValidee && role !== ADMINISTRATEUR

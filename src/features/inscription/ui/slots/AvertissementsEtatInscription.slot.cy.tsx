@@ -1,3 +1,4 @@
+import { RoleDuCompte } from '@/features/inscription/domain/inscription-en-cours'
 import {
   AvertissementsEtatInscription,
   type EtatInscriptionUtilisateur,
@@ -9,7 +10,7 @@ const VALIDEE_SANS_ROLE = 'Inscription validée sans compte de rôle'
 const utilisateur = (
   etat: Partial<EtatInscriptionUtilisateur>,
 ): EtatInscriptionUtilisateur => ({
-  role: 'User',
+  role: RoleDuCompte('User'),
   inscriptionValidee: null,
   mediateur: null,
   coordinateur: null,
@@ -61,7 +62,7 @@ describe('<AvertissementsEtatInscription />', () => {
   it('ne signale rien pour un administrateur, qui n’a pas de compte de rôle par nature', () => {
     monter(
       utilisateur({
-        role: 'Admin',
+        role: RoleDuCompte('Admin'),
         inscriptionValidee: new Date('2026-08-24'),
       }),
     )
