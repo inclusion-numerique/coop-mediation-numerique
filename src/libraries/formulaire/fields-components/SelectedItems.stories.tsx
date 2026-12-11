@@ -1,0 +1,42 @@
+import type { Meta, StoryObj } from '@storybook/react'
+import { useAppForm } from '@/libraries/formulaire/hooks'
+import { SelectedItems } from './SelectedItems'
+
+const Demonstration = ({
+  valeur,
+  enAttente = false,
+}: {
+  valeur: string[]
+  enAttente?: boolean
+}) => {
+  const form = useAppForm({ defaultValues: { champ: valeur } })
+
+  return (
+    <form.AppForm>
+      <form.AppField name="champ">
+        {(field) => (
+          <field.SelectedItems<string>
+            itemToKey={(item) => item}
+            itemToString={(item) => item}
+          />
+        )}
+      </form.AppField>
+    </form.AppForm>
+  )
+}
+
+const meta: Meta<typeof SelectedItems<string>> = {
+  title: 'Librairies/formulaire/SelectedItems',
+  component: SelectedItems<string>,
+}
+
+export default meta
+
+type Story = StoryObj<typeof SelectedItems<string>>
+
+export const Nominal: Story = {
+  name: 'Plusieurs éléments retirables',
+  render: () => (
+    <Demonstration valeur={['Aide aux démarches', 'Sécurité numérique']} />
+  ),
+}
