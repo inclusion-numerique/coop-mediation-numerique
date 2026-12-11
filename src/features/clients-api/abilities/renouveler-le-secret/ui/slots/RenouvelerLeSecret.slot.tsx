@@ -19,7 +19,6 @@ export const RenouvelerLeSecret = ({
 
   const renouveler = () =>
     demarrer(async () => {
-      setSecret(null)
       const resultat = await inject(RENOUVELER_LE_SECRET_ACTION_KEY)({
         clientApiId,
       })

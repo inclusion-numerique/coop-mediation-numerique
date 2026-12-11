@@ -3,10 +3,11 @@
 import Accordion from '@codegouvfr/react-dsfr/Accordion'
 import Badge from '@codegouvfr/react-dsfr/Badge'
 import Button from '@codegouvfr/react-dsfr/Button'
+import { useIsModalOpen } from '@codegouvfr/react-dsfr/Modal/useIsModalOpen'
 import classNames from 'classnames'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { Fragment, type ReactNode, useEffect, useState } from 'react'
+import { Fragment, type ReactNode, useState } from 'react'
 import {
   hrefDeLActivite,
   hrefDuBeneficiaire,
@@ -236,10 +237,9 @@ export const DetailDeLActiviteModale = () => {
   const [confirmation, setConfirmation] = useState(false)
   const [enCours, setEnCours] = useState(false)
 
-  const identifiant = detail?.id
-  useEffect(() => {
-    setConfirmation(identifiant === undefined)
-  }, [identifiant])
+  useIsModalOpen(DetailDeLActiviteDynamicModal, {
+    onConceal: () => setConfirmation(false),
+  })
 
   if (detail === undefined) return null
 

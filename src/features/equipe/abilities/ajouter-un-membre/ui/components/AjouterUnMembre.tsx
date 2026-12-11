@@ -1,8 +1,9 @@
 'use client'
 
 import Button from '@codegouvfr/react-dsfr/Button'
+import { useSelector } from '@tanstack/react-form'
 import { useRouter } from 'next/navigation'
-import { useRef, useState, useTransition } from 'react'
+import { useRef, useTransition } from 'react'
 import { hrefDeLEquipeDuCoordinateurEnAdministration } from '@/features/equipe/ui/presenters/liens.presenter'
 import type { ComboBoxData } from '@/libraries/formulaire/fields-components'
 import { useAppForm, useHydrated } from '@/libraries/formulaire/hooks'
@@ -54,9 +55,9 @@ export const AjouterUnMembre = ({
   const router = useRouter()
   const champRef = useRef<HTMLDivElement>(null)
   const enAttente = !useHydrated()
-  const [choisi, setChoisi] = useState<MediateurAAjouter | null>(null)
   const [enCours, demarrer] = useTransition()
   const form = useAppForm({ defaultValues: { mediateur: aucun() } })
+  const choisi = useSelector(form.store, ({ values }) => values.mediateur)
 
   const ajouter = () =>
     demarrer(async () => {
@@ -92,7 +93,6 @@ export const AjouterUnMembre = ({
           {(field) => (
             <field.ComboBox
               isPending={enAttente}
-              onSelect={setChoisi}
               {...mediateurComboBox(equipe.coordinateurId)}
             >
               {({

@@ -56,7 +56,7 @@ export const MaVisibiliteCarto = ({ visible }: { visible: boolean }) => {
       </div>
       <div className="fr-mb-4v">
         <ToggleSwitch
-          inputTitle="Visibilité du lieu d’activité sur la cartographie"
+          inputTitle="Visibilité du profil sur la cartographie"
           disabled={enCours}
           checked={visible}
           label={

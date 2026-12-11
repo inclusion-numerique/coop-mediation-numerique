@@ -106,6 +106,7 @@ export const BoutonChangerLesRoles = ({
           },
           {
             children: 'Valider',
+            doClosesModal: false,
             onClick: valider,
             ...buttonLoadingClassname(enCours),
           },

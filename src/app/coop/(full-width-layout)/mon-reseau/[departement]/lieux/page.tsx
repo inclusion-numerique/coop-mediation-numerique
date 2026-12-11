@@ -1,12 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { rechercherUnLieuActiviteAction } from '@/app/_actions/lieux-activite/rechercher-un-lieu-activite.action'
 import { rechercherDesCommunesDuReseauAction } from '@/app/_actions/mon-reseau/rechercher-des-communes-du-reseau.action'
 import { metadataTitle } from '@/configuration/projet'
 import { authenticateMediateurOrCoordinateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { communesDesLieux } from '@/features/lieux-activite/abilities/lister-les-lieux-du-departement/implementations/prisma/communes-des-lieux.query'
 import { lieuxDuDepartement } from '@/features/lieux-activite/abilities/lister-les-lieux-du-departement/implementations/prisma/lieux-du-departement.query'
-import { RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY } from '@/features/lieux-activite/abilities/rechercher-un-lieu-activite/action/rechercher-un-lieu-activite.key'
 import { hrefDuLieuEnListe } from '@/features/lieux-activite/ui/presenters/href-du-lieu.presenter'
 import { default as LieuActiviteCard } from '@/features/lieux-activite/ui/slots/LieuActiviteCard.slot'
 import { consulterLesLieuxDuDepartement } from '@/features/mon-reseau/abilities/consulter-les-lieux-du-departement/domain/consulter-les-lieux-du-departement'
@@ -49,33 +47,28 @@ const Page = async ({
 
   return consultation.success ? (
     <ActionBinder
-      bind={RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY}
-      to={rechercherUnLieuActiviteAction}
+      bind={RECHERCHER_DES_COMMUNES_DU_RESEAU_KEY}
+      to={rechercherDesCommunesDuReseauAction.bind(null, departement)}
     >
-      <ActionBinder
-        bind={RECHERCHER_DES_COMMUNES_DU_RESEAU_KEY}
-        to={rechercherDesCommunesDuReseauAction.bind(null, departement)}
-      >
-        <LieuxDuDepartementPage
-          {...consultation.data}
-          barre={barreDuReseau({
-            filtres: filtresDesLieuxDuReseau,
-            adresse: { chemin: hrefDesLieux(departement), parametres },
-            communes: consultation.data.communes,
-          })}
-          pages={pagesDesLieuxDuReseau(
-            { chemin: hrefDesLieux(departement), parametres },
-            consultation.data.lieux,
-          )}
-          listeDesLieux={consultation.data.lieux.items.map((lieu) => (
-            <LieuActiviteCard
-              key={lieu.id}
-              lieu={lieu}
-              href={hrefDuLieuEnListe(lieu)}
-            />
-          ))}
-        />
-      </ActionBinder>
+      <LieuxDuDepartementPage
+        {...consultation.data}
+        barre={barreDuReseau({
+          filtres: filtresDesLieuxDuReseau,
+          adresse: { chemin: hrefDesLieux(departement), parametres },
+          communes: consultation.data.communes,
+        })}
+        pages={pagesDesLieuxDuReseau(
+          { chemin: hrefDesLieux(departement), parametres },
+          consultation.data.lieux,
+        )}
+        listeDesLieux={consultation.data.lieux.items.map((lieu) => (
+          <LieuActiviteCard
+            key={lieu.id}
+            lieu={lieu}
+            href={hrefDuLieuEnListe(lieu)}
+          />
+        ))}
+      />
     </ActionBinder>
   ) : (
     notFound()

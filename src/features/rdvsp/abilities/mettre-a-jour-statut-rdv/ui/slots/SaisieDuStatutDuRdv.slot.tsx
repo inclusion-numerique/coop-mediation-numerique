@@ -47,9 +47,9 @@ const SaisieDuStatutDuRdv = ({
     const result = await inject(CREER_ACTIVITE_DEPUIS_RDV_ACTION_KEY)({
       rdvId: rdv.id,
     })
+    setPreparationCraEnCours(false)
 
     if (!result.success) {
-      setPreparationCraEnCours(false)
       createToast({
         priority: 'error',
         message: CREER_ACTIVITE_DEPUIS_RDV_ECHECS[result.error.code],
@@ -69,9 +69,9 @@ const SaisieDuStatutDuRdv = ({
       rdvId: rdv.id,
       statut,
     })
+    setMiseAJourEnCours(false)
 
     if (!result.success) {
-      setMiseAJourEnCours(false)
       createToast({
         priority: 'error',
         message: METTRE_A_JOUR_STATUT_RDV_ECHECS[result.error.code],

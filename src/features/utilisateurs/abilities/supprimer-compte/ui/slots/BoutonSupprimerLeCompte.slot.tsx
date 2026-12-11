@@ -66,6 +66,7 @@ export const BoutonSupprimerLeCompte = ({
           },
           {
             children: 'Supprimer',
+            doClosesModal: false,
             disabled: !estConfirme,
             onClick: supprimer,
             ...buttonLoadingClassname(enCours, 'fr-btn--danger'),

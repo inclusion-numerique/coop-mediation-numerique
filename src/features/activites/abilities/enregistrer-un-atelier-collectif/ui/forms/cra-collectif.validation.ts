@@ -16,7 +16,7 @@ export const CraCollectifValidation = CraValidation.extend({
     (data) => (data.typeLieu === 'LieuActivite' ? !!data.structure?.id : true),
     {
       message: 'Veuillez renseigner le lieu d’activité',
-      path: ['structureId'],
+      path: ['structure'],
     },
   )
   .refine(

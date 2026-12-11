@@ -37,7 +37,7 @@ const BeneficiairesDoublonsPage = ({
         <p className="fr-text-mention--grey">
           Retrouvez sur cette page vos doublons de bénéficiaires. En fusionnant
           2 bénéficiaires, leurs informations et leur historique
-          d’accompagnement seront fusionnés en une seul fiche.{' '}
+          d’accompagnement seront fusionnés en une seule fiche.{' '}
           <a
             href="https://docs.numerique.gouv.fr/docs/be9e9d70-17a4-42b4-a07e-7b3e95e2574e/"
             className="fr-link fr-link--sm"

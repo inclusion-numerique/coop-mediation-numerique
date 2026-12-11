@@ -168,7 +168,8 @@ export const InformationsGeneralesEditionFields = withForm({
             <form.AppField
               name="noSiret"
               listeners={{
-                onChange: () => form.reset(form.state.values),
+                onChange: () =>
+                  form.reset(form.state.values, { keepDefaultValues: true }),
               }}
             >
               {(field) => (

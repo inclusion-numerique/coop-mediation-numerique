@@ -1,13 +1,11 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
-import { rechercherUnLieuActiviteAction } from '@/app/_actions/lieux-activite/rechercher-un-lieu-activite.action'
 import { retirerUnMediateurDuLieuAction } from '@/app/_actions/lieux-activite/retirer-un-mediateur-du-lieu.action'
 import { reglerMaVisibiliteCartoAction } from '@/app/_actions/mediateurs/regler-ma-visibilite-carto.action'
 import { metadataTitle } from '@/configuration/projet'
 import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { listerLesLieuxDuMediateur } from '@/features/lieux-activite/abilities/lister-les-lieux-du-mediateur/implementations/prisma/lister-les-lieux-du-mediateur.query'
 import { MesLieuxActivitePage } from '@/features/lieux-activite/abilities/lister-les-lieux-du-mediateur/ui/pages/MesLieuxActivitePage'
-import { RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY } from '@/features/lieux-activite/abilities/rechercher-un-lieu-activite/action/rechercher-un-lieu-activite.key'
 import { RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/action/retirer-un-mediateur-du-lieu.key'
 import { default as BoutonDeRetrait } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/ui/slots/BoutonDeRetrait.slot'
 import { default as ModaleDeRetrait } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/ui/slots/ModaleDeRetrait.slot'
@@ -47,37 +45,32 @@ const LieuActiviteListPage = async ({
       to={retirerUnMediateurDuLieuAction}
     >
       <ActionBinder
-        bind={RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY}
-        to={rechercherUnLieuActiviteAction}
+        bind={REGLER_MA_VISIBILITE_CARTO_ACTION_KEY}
+        to={reglerMaVisibiliteCartoAction}
       >
-        <ActionBinder
-          bind={REGLER_MA_VISIBILITE_CARTO_ACTION_KEY}
-          to={reglerMaVisibiliteCartoAction}
-        >
-          <MesLieuxActivitePage
-            lieux={lieux}
-            carte={({ id, lieuInclusion }) => (
-              <LieuActiviteCard
-                key={id}
-                lieu={lieuInclusion}
-                href={hrefDuLieuEnListe(lieuInclusion)}
-                retrait={
-                  <BoutonDeRetrait
-                    mediateurId={MediateurId(mediateur.id)}
-                    structureId={LieuId(lieuInclusion.id)}
-                    variant="lieu"
-                    mediateurDisplayName=""
-                    structureNom={lieuInclusion.nom}
-                    derniereActiviteDate={null}
-                  />
-                }
-                showActionButtons
-              />
-            )}
-            visibilite={<MaVisibiliteCarto visible={mediateur.isVisible} />}
-            modaleDeRetrait={<ModaleDeRetrait />}
-          />
-        </ActionBinder>
+        <MesLieuxActivitePage
+          lieux={lieux}
+          carte={({ id, lieuInclusion }) => (
+            <LieuActiviteCard
+              key={id}
+              lieu={lieuInclusion}
+              href={hrefDuLieuEnListe(lieuInclusion)}
+              retrait={
+                <BoutonDeRetrait
+                  mediateurId={MediateurId(mediateur.id)}
+                  structureId={LieuId(lieuInclusion.id)}
+                  variant="lieu"
+                  mediateurDisplayName=""
+                  structureNom={lieuInclusion.nom}
+                  derniereActiviteDate={null}
+                />
+              }
+              showActionButtons
+            />
+          )}
+          visibilite={<MaVisibiliteCarto visible={mediateur.isVisible} />}
+          modaleDeRetrait={<ModaleDeRetrait />}
+        />
       </ActionBinder>
     </ActionBinder>
   )

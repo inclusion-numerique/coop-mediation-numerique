@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import { inviterDesMembresAction } from '@/app/_actions/equipe/inviter-des-membres.action'
 import { retirerUnMembreAction } from '@/app/_actions/equipe/retirer-un-membre.action'
 import { supprimerUnAncienMembreAction } from '@/app/_actions/equipe/supprimer-un-ancien-membre.action'
-import { rechercherUnLieuActiviteAction } from '@/app/_actions/lieux-activite/rechercher-un-lieu-activite.action'
 import { metadataTitle } from '@/configuration/projet'
 import { compterLesAccompagnements } from '@/features/activites/abilities/compter-les-accompagnements/domain'
 import {
@@ -27,7 +26,6 @@ import { SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY } from '@/features/equipe/abiliti
 import { default as BoutonSupprimerUnAncienMembre } from '@/features/equipe/abilities/supprimer-un-ancien-membre/ui/slots/BoutonSupprimerUnAncienMembre.slot'
 import { listerLesLieuxDuMediateur } from '@/features/lieux-activite/abilities/lister-les-lieux-du-mediateur/implementations/prisma/lister-les-lieux-du-mediateur.query'
 import { triDesLieuxDuMediateur } from '@/features/lieux-activite/abilities/lister-les-lieux-du-mediateur/ui/filtres/lieux-du-mediateur.filtre'
-import { RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY } from '@/features/lieux-activite/abilities/rechercher-un-lieu-activite/action/rechercher-un-lieu-activite.key'
 import { MediateurId as MediateurIdDesLieux } from '@/features/lieux-activite/domain/identifiants/mediateur-id'
 import { LieuxRepliables } from '@/features/lieux-activite/ui/slots/LieuxRepliables.slot'
 import { consulterLeContrat } from '@/features/mediateurs/abilities/consulter-le-contrat/domain/consulter-le-contrat'
@@ -147,68 +145,63 @@ const Page = async ({ params }: Parametres) => {
 
   return (
     <ActionBinder
-      bind={RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY}
-      to={rechercherUnLieuActiviteAction}
+      bind={RETIRER_L_ACTEUR_DE_L_EQUIPE_KEY}
+      to={retirerUnMembreAction}
     >
       <ActionBinder
-        bind={RETIRER_L_ACTEUR_DE_L_EQUIPE_KEY}
-        to={retirerUnMembreAction}
+        bind={INVITER_L_ACTEUR_DANS_L_EQUIPE_KEY}
+        to={inviterDesMembresAction}
       >
         <ActionBinder
-          bind={INVITER_L_ACTEUR_DANS_L_EQUIPE_KEY}
-          to={inviterDesMembresAction}
+          bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
+          to={supprimerUnAncienMembreAction}
         >
-          <ActionBinder
-            bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
-            to={supprimerUnAncienMembreAction}
-          >
-            <FicheActeurPage
-              fiche={fiche}
-              departement={departement.data}
-              contrat={
-                contrat === null ? undefined : (
-                  <CarteContrat contrat={contrat} coordinateur={false} />
-                )
-              }
-              employeuse={
-                employeuse === null ? undefined : (
-                  <ActeurStructureEmployeuse
-                    emploi={{
-                      structure: emploiEmployeuseAffichage(employeuse),
-                    }}
-                    showIsLieuActiviteNotice={false}
-                    showReferentStructure={encart.referentVisible}
-                    showReferentStructureConseillerNumeriqueSupportNotice={
-                      encart.avisAuxConseillersNumeriques
-                    }
-                    title={
-                      <TitreDeSection icone="ri-home-smile-2-line">
-                        Structure employeuse
-                      </TitreDeSection>
-                    }
-                  />
-                )
-              }
-              lieux={
-                lieux === null ? undefined : (
-                  <LieuxRepliables
-                    lieux={lieux.map(({ lieuInclusion }) => lieuInclusion)}
-                  />
-                )
-              }
-              suppressionDesArchives={
-                ancienMembre === null || mediation === null ? undefined : (
-                  <BoutonSupprimerUnAncienMembre
-                    mediateurId={mediation.mediateurId}
-                    coordinateurId={ancienMembre.coordinateurId}
-                    nomAffiche={acteur.nomAffiche}
-                    depuis={ancienMembre.depuis}
-                    jusquA={ancienMembre.fin}
-                  />
-                )
-              }
-            />
-          </ActionBinder>
+          <FicheActeurPage
+            fiche={fiche}
+            departement={departement.data}
+            contrat={
+              contrat === null ? undefined : (
+                <CarteContrat contrat={contrat} coordinateur={false} />
+              )
+            }
+            employeuse={
+              employeuse === null ? undefined : (
+                <ActeurStructureEmployeuse
+                  emploi={{
+                    structure: emploiEmployeuseAffichage(employeuse),
+                  }}
+                  showIsLieuActiviteNotice={false}
+                  showReferentStructure={encart.referentVisible}
+                  showReferentStructureConseillerNumeriqueSupportNotice={
+                    encart.avisAuxConseillersNumeriques
+                  }
+                  title={
+                    <TitreDeSection icone="ri-home-smile-2-line">
+                      Structure employeuse
+                    </TitreDeSection>
+                  }
+                />
+              )
+            }
+            lieux={
+              lieux === null ? undefined : (
+                <LieuxRepliables
+                  lieux={lieux.map(({ lieuInclusion }) => lieuInclusion)}
+                />
+              )
+            }
+            suppressionDesArchives={
+              ancienMembre === null || mediation === null ? undefined : (
+                <BoutonSupprimerUnAncienMembre
+                  mediateurId={mediation.mediateurId}
+                  coordinateurId={ancienMembre.coordinateurId}
+                  nomAffiche={acteur.nomAffiche}
+                  depuis={ancienMembre.depuis}
+                  jusquA={ancienMembre.fin}
+                />
+              )
+            }
+          />
         </ActionBinder>
       </ActionBinder>
     </ActionBinder>

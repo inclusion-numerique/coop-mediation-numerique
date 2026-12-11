@@ -90,6 +90,7 @@ const EditCardTanStack = ({
             buttons={[
               {
                 children: 'Annuler',
+                type: 'button',
                 priority: 'secondary',
                 onClick: () => {
                   form.reset()

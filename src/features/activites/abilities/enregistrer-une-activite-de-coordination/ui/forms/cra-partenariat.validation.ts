@@ -46,9 +46,11 @@ export const CraPartenariatValidation = z
     structuresPartenaires: z
       .array(
         z.object({
-          nom: z.string({
-            error: 'Veuillez renseigner le nom de la structure partenaire',
-          }),
+          nom: z
+            .string({
+              error: 'Veuillez renseigner le nom de la structure partenaire',
+            })
+            .min(1, 'Veuillez renseigner le nom de la structure partenaire'),
           type: z.enum(typeStructurePartenairesValues, {
             error: 'Veuillez renseigner le type de la structure partenaire',
           }),
@@ -66,8 +68,8 @@ export const CraPartenariatValidation = z
     ) {
       ctx.addIssue({
         code: 'custom',
-        path: ['natureAutre'],
-        message: 'Veuillez préciser la nature de l’événement',
+        path: ['naturePartenariatAutre'],
+        message: 'Veuillez préciser la nature du partenariat',
       })
     }
 
