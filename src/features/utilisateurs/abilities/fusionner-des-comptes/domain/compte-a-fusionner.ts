@@ -1,129 +1,82 @@
-import {
-  type AdresseCourriel,
-  estRoleProtege,
-  type RetraitDuContact,
-  RoleProtege,
-  type RoleUtilisateur,
-  type UtilisateurId,
+import type {
+  AdresseCourriel,
+  CoordinateurId,
+  MediateurId,
+  RoleUtilisateur,
+  UtilisateurId,
 } from '@/features/utilisateurs/domain'
-import {
-  type EchecTechnique,
-  failure,
-  type Result,
-  success,
-} from '@/libraries/result'
-import {
-  CibleSupprimee,
-  type EchecDeFusionnerDesComptes,
-  FusionSurLeMemeCompte,
-} from './errors'
-
-export type RoleDeFusion =
-  | { readonly _tag: 'Mediateur' }
-  | { readonly _tag: 'Coordinateur' }
-
-export const MEDIATEUR: RoleDeFusion = { _tag: 'Mediateur' }
-
-export const COORDINATEUR: RoleDeFusion = { _tag: 'Coordinateur' }
+import type { AffectationId } from './identifiants/affectation-id'
+import type { CompteRdvId } from './identifiants/compte-rdv-id'
+import type { CourrielInvite } from './identifiants/courriel-invite'
+import type { EmployeuseId } from './identifiants/employeuse-id'
+import type { LienDEquipeId } from './identifiants/lien-d-equipe-id'
+import type { LieuId } from './identifiants/lieu-id'
+import type { OccupationId } from './identifiants/occupation-id'
+import type { PersonneId } from './identifiants/personne-id'
+import type { PosteId } from './identifiants/poste-id'
+import type { PresenceId } from './identifiants/presence-id'
+import type { SourceDAffectation } from './identifiants/source-d-affectation'
 
 export type EtatDuPartage =
   | { readonly _tag: 'SansPartage' }
   | { readonly _tag: 'Partage' }
   | { readonly _tag: 'PartageRevoque' }
 
-type RoleDuCompte = { readonly partage: EtatDuPartage }
+export type Presence = {
+  readonly id: PresenceId
+  readonly lieuId: LieuId
+}
+
+export type MediateurAFusionner = {
+  readonly id: MediateurId
+  readonly partage: EtatDuPartage
+  readonly presences: readonly Presence[]
+}
+
+export type CoordinateurAFusionner = {
+  readonly id: CoordinateurId
+  readonly partage: EtatDuPartage
+}
+
+export type LienDEquipe = {
+  readonly id: LienDEquipeId
+  readonly mediateurId: MediateurId
+  readonly coordinateurId: CoordinateurId
+}
+
+export type Invitation = {
+  readonly courriel: CourrielInvite
+  readonly coordinateurId: CoordinateurId
+  readonly mediateurId: MediateurId | null
+}
+
+export type Affectation = {
+  readonly id: AffectationId
+  readonly employeuseId: EmployeuseId
+  readonly source: SourceDAffectation
+}
+
+export type Occupation = {
+  readonly id: OccupationId
+  readonly posteId: PosteId
+  readonly employeuseId: EmployeuseId | null
+}
+
+export type PersonneDeLEntrepot = {
+  readonly id: PersonneId
+  readonly affectations: readonly Affectation[]
+  readonly occupations: readonly Occupation[]
+}
 
 export type CompteAFusionner = {
   readonly id: UtilisateurId
   readonly courriel: AdresseCourriel
   readonly role: RoleUtilisateur
   readonly supprime: boolean
-  readonly mediateur: RoleDuCompte | null
-  readonly coordinateur: RoleDuCompte | null
-}
-
-export type PlanDeFusion = {
-  readonly rolesACreer: readonly RoleDeFusion[]
-  readonly rolesAFusionner: readonly RoleDeFusion[]
-  readonly partagesARevoquer: readonly RoleDeFusion[]
-  readonly revoqueLe: Date
-}
-
-export type FusionAutorisee = {
-  readonly source: CompteAFusionner
-  readonly cible: CompteAFusionner
-  readonly plan: PlanDeFusion
-}
-
-const ROLES: readonly {
-  readonly role: RoleDeFusion
-  readonly de: (compte: CompteAFusionner) => RoleDuCompte | null
-}[] = [
-  { role: MEDIATEUR, de: ({ mediateur }) => mediateur },
-  {
-    role: COORDINATEUR,
-    de: ({ coordinateur }) => coordinateur,
-  },
-]
-
-const rolesOu = (
-  condition: (
-    source: RoleDuCompte | null,
-    cible: RoleDuCompte | null,
-  ) => boolean,
-  source: CompteAFusionner,
-  cible: CompteAFusionner,
-): readonly RoleDeFusion[] =>
-  ROLES.filter(({ de }) => condition(de(source), de(cible))).map(
-    ({ role }) => role,
-  )
-
-const aCreer = (
-  source: RoleDuCompte | null,
-  cible: RoleDuCompte | null,
-): boolean => source !== null && cible === null
-
-const aFusionner = (source: RoleDuCompte | null): boolean => source !== null
-
-const partageARevoquer = (
-  source: RoleDuCompte | null,
-  cible: RoleDuCompte | null,
-): boolean =>
-  source?.partage._tag === 'PartageRevoque' && cible?.partage._tag === 'Partage'
-
-const planDeFusion = (
-  source: CompteAFusionner,
-  cible: CompteAFusionner,
-  maintenant: Date,
-): PlanDeFusion => ({
-  rolesACreer: rolesOu(aCreer, source, cible),
-  rolesAFusionner: rolesOu(aFusionner, source, cible),
-  partagesARevoquer: rolesOu(partageARevoquer, source, cible),
-  revoqueLe: maintenant,
-})
-
-export const autoriserFusion = (
-  source: CompteAFusionner,
-  cible: CompteAFusionner,
-  maintenant: Date,
-): Result<FusionAutorisee, EchecDeFusionnerDesComptes> => {
-  if (source.id === cible.id) return failure(FusionSurLeMemeCompte())
-  if (cible.supprime) return failure(CibleSupprimee())
-  if (estRoleProtege(source.role))
-    return failure(RoleProtege(source.id, source.role))
-  if (estRoleProtege(cible.role))
-    return failure(RoleProtege(cible.id, cible.role))
-  return success({
-    source,
-    cible,
-    plan: planDeFusion(source, cible, maintenant),
-  })
-}
-
-type RetraitDeLaSource =
-  | { readonly _tag: 'Retire'; readonly retrait: RetraitDuContact }
-  | { readonly _tag: 'NonRetire'; readonly echec: EchecTechnique }
-
-export type FusionEffectuee = FusionAutorisee & {
-  readonly retraitDeLaSource: RetraitDeLaSource
+  readonly mediateur: MediateurAFusionner | null
+  readonly coordinateur: CoordinateurAFusionner | null
+  readonly liensDEquipe: readonly LienDEquipe[]
+  readonly invitations: readonly Invitation[]
+  readonly personne: PersonneDeLEntrepot | null
+  readonly compteRdv: CompteRdvId | null
 }

@@ -2,7 +2,8 @@ import type {
   PortsDuRetraitDuContact,
   UtilisateurId,
 } from '@/features/utilisateurs/domain'
-import type { CompteAFusionner, FusionAutorisee } from './compte-a-fusionner'
+import type { CompteAFusionner } from './compte-a-fusionner'
+import type { FusionAutorisee } from './fusion-autorisee'
 
 type LireLesComptesAFusionner = (ids: {
   readonly sourceId: UtilisateurId
