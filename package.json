@@ -155,7 +155,7 @@
   "devDependencies": {
     "@arckit/cucumber": "1.0.1",
     "@asamarts/alint": "0.23.0",
-    "@astrojs/starlight": "0.43.1",
+    "@astrojs/starlight": "0.43.2",
     "@biomejs/biome": "2.6.8",
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
@@ -184,7 +184,7 @@
     "@vitest/istanbul-lib-report": "2.1.1",
     "@vitest/ui": "5.1.1",
     "ast-v8-to-istanbul": "1.0.8",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "astro-mermaid": "2.2.0",
     "badge-maker": "6.0.0",
     "commander": "15.1.0",
