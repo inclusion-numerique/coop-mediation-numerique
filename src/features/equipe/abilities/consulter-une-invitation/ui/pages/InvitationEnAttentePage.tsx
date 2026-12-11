@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { pluriel } from '@/libraries/pluriel'
 import { telephoneDisplayString } from '@/libraries/telephone'
 import { LogoCoop } from '@/libraries/ui/components'
 import type { CoordinateurDeLEquipe } from '../../../../domain'
@@ -92,7 +93,8 @@ const InvitationEnAttentePage = ({
               )}
             </div>
             <div className="fr-text--lg fr-mb-0 fr-text--bold fr-text-label--blue-france">
-              {tailleEquipe} membres dans l’équipe
+              {tailleEquipe} {pluriel(tailleEquipe, 'membre', 'membres')} dans
+              l’équipe
             </div>
           </div>
         </div>

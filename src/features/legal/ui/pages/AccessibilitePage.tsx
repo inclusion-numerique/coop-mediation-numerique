@@ -18,7 +18,7 @@ export const AccessibilitePage = () => (
         Établie le <span>15 novembre 2024</span>.
       </p>
       <p>
-        <span>Agence National de la Cohésion des Territoires</span> s’engage à
+        <span>Agence Nationale de la Cohésion des Territoires</span> s’engage à
         rendre son service accessible, conformément à l’article 47 de la loi n°
         2005-102 du 11 février 2005.
       </p>

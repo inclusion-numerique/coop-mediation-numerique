@@ -57,7 +57,13 @@ const etatDeLaBarre = ({ editor }: { editor: Editor }) => ({
   lienPossible: editor.isActive('link') || isSelectionOkForLink(editor),
 })
 
-const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
+const RichTextFormMenuBar = ({
+  editor,
+  disabled = false,
+}: {
+  editor: Editor
+  disabled?: boolean | undefined
+}) => {
   const [editLink, setEditLink] = useState<EditLinkOptions>({
     onSubmit: noop,
   })
@@ -75,6 +81,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleHeading({ level: 2 }).run()
           }}
+          disabled={disabled}
           active={etat.titre1}
         />
         <MenuButton
@@ -83,6 +90,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleHeading({ level: 3 }).run()
           }}
+          disabled={disabled}
           active={etat.titre2}
         />
         <MenuButton
@@ -91,6 +99,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleHeading({ level: 4 }).run()
           }}
+          disabled={disabled}
           active={etat.titre3}
         />
         <div className="texte-riche__separateur" />
@@ -100,6 +109,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleBold().run()
           }}
+          disabled={disabled}
           active={etat.gras}
         />
         <MenuButton
@@ -108,6 +118,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleItalic().run()
           }}
+          disabled={disabled}
           active={etat.italique}
         />
         <div className="texte-riche__separateur" />
@@ -117,6 +128,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleOrderedList().run()
           }}
+          disabled={disabled}
           active={etat.listeOrdonnee}
         />
         <MenuButton
@@ -125,6 +137,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             editor.chain().focus().toggleBulletList().run()
           }}
+          disabled={disabled}
           active={etat.listeNonOrdonnee}
         />
         <div className="texte-riche__separateur" />
@@ -134,7 +147,7 @@ const RichTextFormMenuBar = ({ editor }: { editor: Editor }) => {
           onClick={() => {
             onLinkClick()
           }}
-          disabled={!etat.lienPossible}
+          disabled={disabled || !etat.lienPossible}
           active={etat.lien}
         />
       </div>

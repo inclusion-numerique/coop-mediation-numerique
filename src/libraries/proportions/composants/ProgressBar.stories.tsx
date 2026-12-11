@@ -29,11 +29,10 @@ export const Empilee: Story = {
   },
 }
 
-export const AvecPourcentage: Story = {
-  name: 'Pourcentage affiché',
+export const Grande: Story = {
+  name: 'Grande taille',
   args: {
     progress: [{ label: 'Lieu d’activité', percentage: 60 }],
-    displayProgress: true,
     size: 'large',
   },
 }

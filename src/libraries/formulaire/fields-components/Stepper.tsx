@@ -1,6 +1,7 @@
 'use client'
 
 import Button from '@codegouvfr/react-dsfr/Button'
+import classNames from 'classnames'
 import { useFieldContext } from '@/libraries/formulaire/form-context'
 import { Input, type InputProps } from './Input'
 
@@ -23,6 +24,7 @@ export const Stepper = ({
   addTitle,
   removeTitle,
   classes,
+  nativeInputProps,
   ...props
 }: StepperProps) => {
   const field = useFieldContext<number | undefined>()
@@ -33,11 +35,14 @@ export const Stepper = ({
       size={size}
       classes={{
         ...classes,
-        nativeInputOrTextArea: `fr-input--plus-minus ${classes?.nativeInputOrTextArea}`,
+        nativeInputOrTextArea: classNames(
+          'fr-input--plus-minus',
+          classes?.nativeInputOrTextArea,
+        ),
       }}
       label={label}
       nativeInputProps={{
-        ...props.nativeInputProps,
+        ...nativeInputProps,
         type: 'number',
         min,
         step,
@@ -51,7 +56,7 @@ export const Stepper = ({
           iconId="fr-icon-subtract-line"
           title={removeTitle}
           nativeButtonProps={{ type: 'button', tabIndex: -1 }}
-          onClick={() => field.setValue(Math.max(valeur - 1, min))}
+          onClick={() => field.setValue(Math.max(valeur - step, min))}
         />
       }
       addonEnd={
@@ -64,8 +69,8 @@ export const Stepper = ({
           nativeButtonProps={{ type: 'button', tabIndex: -1 }}
           onClick={() =>
             max != null
-              ? field.setValue(Math.min(valeur + 1, max))
-              : field.setValue(valeur + 1)
+              ? field.setValue(Math.min(valeur + step, max))
+              : field.setValue(valeur + step)
           }
         />
       }

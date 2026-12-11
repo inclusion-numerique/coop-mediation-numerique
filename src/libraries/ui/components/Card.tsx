@@ -100,7 +100,7 @@ const Card = <T extends string>({
         )}
       </div>
     </div>
-    {header ?? <div className="fr-card__header">{header}</div>}
+    {header && <div className="fr-card__header">{header}</div>}
   </div>
 )
 

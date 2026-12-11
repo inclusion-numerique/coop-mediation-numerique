@@ -3,7 +3,7 @@ import ButtonsGroup from '@codegouvfr/react-dsfr/ButtonsGroup'
 export const Hero = () => (
   <div className="fr-container">
     <div className="fr-grid-row fr-grid-row--gutters fr-align-items-center">
-      <div className="fr-col-xl-6 col-12 fr-mx-auto">
+      <div className="fr-col-xl-6 fr-col-12 fr-mx-auto">
         <h1 className="fr-text-title--blue-france fr-mb-2w">
           La Coop de la médiation numérique
         </h1>

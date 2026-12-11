@@ -30,6 +30,12 @@
   appearance: textfield;
 }
 
+.fr-label--dans-le-champ {
+  top: 1.75rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
 .fr-input-control--plus-stacked {
   min-height: 1rem;
   padding-top: 0.145rem;

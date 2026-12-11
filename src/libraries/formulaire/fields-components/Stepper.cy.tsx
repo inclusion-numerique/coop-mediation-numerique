@@ -5,7 +5,7 @@ type Saisie = { readonly nombre: number | undefined }
 
 const saisieDeDepart: Saisie = { nombre: 3 }
 
-const SaisieAuStepper = ({ max }: { max?: number }) => {
+const SaisieAuStepper = ({ max, step }: { max?: number; step?: number }) => {
   const form = useAppForm({ defaultValues: saisieDeDepart })
   const nombre = useStore(form.store, (state) => state.values.nombre)
 
@@ -19,6 +19,7 @@ const SaisieAuStepper = ({ max }: { max?: number }) => {
             addTitle="Ajouter"
             removeTitle="Retirer"
             max={max}
+            step={step}
           />
         )}
       </form.AppField>
@@ -53,5 +54,13 @@ describe('<Stepper />', () => {
     cy.get('button[title="Retirer"]').click()
 
     cy.get('output').should('have.text', '0')
+  })
+
+  it('avance du pas demandé', () => {
+    cy.mount(<SaisieAuStepper step={5} />)
+
+    cy.get('button[title="Ajouter"]').click()
+
+    cy.get('output').should('have.text', '8')
   })
 })

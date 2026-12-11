@@ -13,12 +13,26 @@ type CalendarProps = Omit<CalendarBaseProps, 'id' | 'name'> & {
   isPending: boolean
 }
 
-export const Calendar = (props: CalendarProps) => {
+export const Calendar = ({ isPending, ...props }: CalendarProps) => {
   const { state, handleChange } = useFieldContext<Date | null>()
 
   const onDateChange = (value: Value) => {
     !value || Array.isArray(value) ? handleChange(null) : handleChange(value)
   }
 
-  return <CalendarBase value={state.value} onChange={onDateChange} {...props} />
+  const errors: Error[] = state.meta.errors
+
+  return (
+    <>
+      <CalendarBase
+        value={state.value}
+        onChange={onDateChange}
+        {...(isPending ? { tileDisabled: () => true } : {})}
+        {...props}
+      />
+      {errors.length > 0 && (
+        <p className="fr-error-text">{errors[0]?.message}</p>
+      )}
+    </>
+  )
 }

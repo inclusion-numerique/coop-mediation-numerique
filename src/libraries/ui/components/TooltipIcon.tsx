@@ -11,6 +11,7 @@ const TooltipIcon = ({
     <button
       type="button"
       className={classNames('bouton-d-infobulle', className)}
+      aria-label="Plus d’informations"
       aria-describedby={tooltipId}
     >
       <span className="ri-question-line" aria-hidden />

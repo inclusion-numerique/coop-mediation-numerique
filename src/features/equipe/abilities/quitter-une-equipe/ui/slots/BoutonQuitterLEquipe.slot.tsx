@@ -48,7 +48,7 @@ const BoutonQuitterLEquipe = ({
         ]}
       >
         <span className="fr-display-block fr-mb-6v">
-          Êtes-vous sur de vouloir quitter votre équipe&nbsp;?
+          Êtes-vous sûr de vouloir quitter votre équipe&nbsp;?
         </span>
         En quittant cette équipe, votre coordinateur n’aura plus accès à vos
         statistiques et vous ne serez plus référencé comme membre de l’équipe.

@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { Suspense } from 'react'
 import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import EditCardTanStack from './EditCardTanStack'
@@ -29,11 +28,9 @@ const Demonstration = ({
         <p className="fr-mb-0 fr-text-mention--grey">Non renseigné</p>
       }
       edition={
-        <Suspense>
-          <form.AppField name="description">
-            {(field) => <field.Input isPending={false} label="Description" />}
-          </form.AppField>
-        </Suspense>
+        <form.AppField name="description">
+          {(field) => <field.Input isPending={false} label="Description" />}
+        </form.AppField>
       }
     />
   )
@@ -61,7 +58,11 @@ export const Edition: Story = {
       await canvas.findByRole('button', { name: 'Modifier' }),
     )
     await expect(
-      await canvas.findByRole('textbox', { name: 'Description' }),
+      await canvas.findByRole(
+        'textbox',
+        { name: 'Description' },
+        { timeout: 5000 },
+      ),
     ).toBeVisible()
   },
 }

@@ -13,7 +13,7 @@ import { contentId } from '@/libraries/liens-d-evitement'
 import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
 import type { SelectOption } from '@/libraries/ui'
 import { BackButtonWithModal, CoopBreadcrumbs } from '@/libraries/ui/components'
-import { RequiredFieldsDisclamer } from '@/libraries/ui/form'
+import { RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 
 type CraCollectifPageData = {
   defaultValues: DefaultValues<CraCollectifData>
@@ -41,13 +41,14 @@ const CraCollectifPage = ({
     <CoopBreadcrumbs currentPage="Enregistrer un atelier collectif" />
     <BackButtonWithModal
       modalTitle="Quitter sans enregistrer"
-      modalContent="Êtes-vous sur de vouloir quitter votre compe-rendu d’activité sans enregistrer ?"
+      modalContent="Êtes-vous sûr de vouloir quitter votre compte-rendu d’activité sans enregistrer ?"
     />
     <main id={contentId}>
       <h1 className="fr-text-title--blue-france fr-mb-2v ">
         Atelier collectif
       </h1>
-      <RequiredFieldsDisclamer
+      <RequiredFieldsDisclaimer
+        as="p"
         className="fr-mb-12v"
         helpLink={{
           href: 'https://docs.numerique.gouv.fr/docs/c37dbaa4-f234-470c-8638-c91252784164/',

@@ -35,7 +35,10 @@ export const CardOutil = ({
         'fr-flex fr-align-items-center fr-align-items-xl-start fr-flex-gap-6v fr-height-full fr-direction-xl-column fr-p-8v',
       )}
     >
-      <div className="fr-flex fr-justify-content-space-between align-items-center fr-width-full">
+      <div
+        className="fr-flex fr-flex-gap-4v fr-justify-content-space-between fr-align-items-center"
+        style={{ alignSelf: 'stretch' }}
+      >
         <Pictogram
           className="fr-border-radius--16 fr-p-3v"
           style={{
