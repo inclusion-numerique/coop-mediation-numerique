@@ -134,3 +134,17 @@ export const ChoixAuClavier: Story = {
     )
   },
 }
+
+export const Remplacement: Story = {
+  name: 'Taper dans un champ rempli remplace sa valeur',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur={communes[0] ?? null} />,
+  play: async ({ canvas, userEvent }) => {
+    const champ = await canvas.findByRole('combobox')
+    await userEvent.click(champ)
+    await userEvent.keyboard('Mod')
+
+    await waitFor(() => expect(champ).toHaveValue('Mod'))
+    await expect(champ).toHaveFocus()
+  },
+}

@@ -2,6 +2,7 @@
 
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
+import { useIsModalOpen } from '@codegouvfr/react-dsfr/Modal/useIsModalOpen'
 import { useState, useTransition } from 'react'
 import { inject } from '@/libraries/nextjs/injection'
 import { Card } from '@/libraries/ui/components'
@@ -18,6 +19,8 @@ const SuppressionModal = createModal({
 export const CarteSupprimerMonCompte = () => {
   const [enCours, demarrer] = useTransition()
   const [confirmation, setConfirmation] = useState('')
+  useIsModalOpen(SuppressionModal, { onConceal: () => setConfirmation('') })
+
   const estConfirme = confirmation.trim().toLowerCase() === 'oui'
 
   const supprimer = () =>

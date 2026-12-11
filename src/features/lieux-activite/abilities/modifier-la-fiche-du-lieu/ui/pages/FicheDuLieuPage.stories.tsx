@@ -364,7 +364,7 @@ export const DescriptionModifiee: Story = {
 }
 
 export const EnregistrementRefuse: Story = {
-  name: 'Un enregistrement refusé s’explique',
+  name: 'Un enregistrement refusé s’explique et laisse la section ouverte',
   tags: ['interaction'],
   args: complete,
   decorators: [quiRepond(ServerActionError('FicheIntrouvable'))],
@@ -375,6 +375,9 @@ export const EnregistrementRefuse: Story = {
     await scenario.canvas.findByText(
       'Ce lieu d’activité n’existe pas ou a été supprimé',
     )
+    await expect(
+      scenario.canvas.getByRole('textbox', { name: /Résumé/ }),
+    ).toBeVisible()
   },
 }
 

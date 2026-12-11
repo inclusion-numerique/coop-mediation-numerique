@@ -154,3 +154,16 @@ export const Refus: Story = {
     await expect(donneesEnvoyees(scenario.canvas, DECONNEXIONS)).toEqual([])
   },
 }
+
+export const Reouverture: Story = {
+  name: 'Après une annulation, il faut réécrire oui',
+  play: async (scenario) => {
+    await ouvrirLaModale(scenario)
+    await ecrire(scenario, 'oui')
+    await annuler(scenario)
+    await modaleFermee(scenario)
+    await ouvrirLaModale(scenario)
+
+    await expect(boutonDeLaModale(scenario, 'Supprimer')).toBeDisabled()
+  },
+}

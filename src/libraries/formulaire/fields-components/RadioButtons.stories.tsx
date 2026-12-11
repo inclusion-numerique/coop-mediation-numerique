@@ -109,3 +109,30 @@ export const Deselection: Story = {
     await expect(choix).not.toBeChecked()
   },
 }
+
+export const DeselectionDeLaValeurDeDepart: Story = {
+  name: 'Un second clic retire aussi un choix déjà enregistré',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur="autonome" />,
+  play: async ({ canvas, userEvent }) => {
+    const choix = await canvas.findByRole('radio', { name: /Autonome/ })
+    await userEvent.click(choix)
+
+    await expect(choix).not.toBeChecked()
+  },
+}
+
+export const DeselectionDUnAutreChoix: Story = {
+  name: 'Retirer un nouveau choix ne rétablit pas l’ancien',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur="autonome" />,
+  play: async ({ canvas, userEvent }) => {
+    const autreChoix = await canvas.findByRole('radio', { name: /Accompagné/ })
+    await userEvent.click(autreChoix)
+    await userEvent.click(autreChoix)
+
+    await expect(
+      canvas.getByRole('radio', { name: /Autonome/ }),
+    ).not.toBeChecked()
+  },
+}

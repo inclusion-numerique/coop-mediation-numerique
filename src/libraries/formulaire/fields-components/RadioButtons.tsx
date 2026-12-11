@@ -78,8 +78,9 @@ export const RadioButtons = ({
   classes,
   ...props
 }: RadioButtonsProps) => {
-  const { name, state, handleBlur, handleChange, form } =
-    useFieldContext<string>()
+  const { name, state, handleBlur, handleChange } = useFieldContext<
+    string | undefined
+  >()
   const errors: Error[] = state.meta.errors
   const hasErrors = errors.length > 0 && state.meta.isTouched
   const message = hasErrors ? errors[0]?.message : undefined
@@ -127,7 +128,7 @@ export const RadioButtons = ({
           onBlur: handleBlur,
           onClick: (e) => {
             if ((e.target as HTMLInputElement).value !== state.value) return
-            form.resetField(name)
+            handleChange(undefined)
           },
           onChange: (e: ChangeEvent<HTMLInputElement>) =>
             handleChange(e.target.value),

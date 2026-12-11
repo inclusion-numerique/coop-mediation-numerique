@@ -7,9 +7,11 @@ import EditCardTanStack from './EditCardTanStack'
 const Demonstration = ({
   remplie = true,
   modifiable = true,
+  enregistree = true,
 }: {
   remplie?: boolean
   modifiable?: boolean
+  enregistree?: boolean
 }) => {
   const form = useAppForm({
     defaultValues: { description: remplie ? 'Un lieu ouvert à tous.' : '' },
@@ -23,6 +25,7 @@ const Demonstration = ({
       form={form}
       isPending={false}
       noRefresh
+      estEnregistree={() => enregistree}
       isEmpty={!remplie}
       canEdit={modifiable}
       view={<p className="fr-mb-0">{description}</p>}
@@ -147,6 +150,20 @@ export const EntreeAuClavier: Story = {
     await expect(
       scenario.canvas.getByText('Un lieu sur rendez-vous.'),
     ).toBeVisible()
+  },
+}
+
+export const Refus: Story = {
+  name: 'Un refus laisse l’édition ouverte avec la saisie',
+  tags: ['interaction'],
+  render: () => <Demonstration enregistree={false} />,
+  play: async (scenario) => {
+    await decrire(scenario, 'Un lieu sur rendez-vous.')
+    await cliquerSur(scenario, 'Enregistrer')
+
+    await expect(
+      scenario.canvas.getByRole('textbox', { name: 'Description' }),
+    ).toHaveValue('Un lieu sur rendez-vous.')
   },
 }
 

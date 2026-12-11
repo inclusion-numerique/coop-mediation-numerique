@@ -25,7 +25,10 @@ export const SectionModalitesAccesAuService = ({
   modalitesAccesAuService: ModalitesAccesAuServiceAffichees
   enregistrer: EnregistrerUneSection
 }) => {
-  const soumettre = useEnregistrementDeSection(id, enregistrer)
+  const { soumettre, estEnregistree } = useEnregistrementDeSection(
+    id,
+    enregistrer,
+  )
 
   const defaultValues: ValeursDeModalitesAccesAuService = {
     section: 'ModalitesAccesAuService',
@@ -59,6 +62,7 @@ export const SectionModalitesAccesAuService = ({
       title="Modalités d’accès au service"
       form={form}
       isPending={isPending}
+      estEnregistree={estEnregistree}
       isEmpty={modalitesAccesAuService.estVide}
       emptyState={
         <EtatVide titre="Indiquez comment les personnes peuvent accéder à ce lieu et à ses services." />

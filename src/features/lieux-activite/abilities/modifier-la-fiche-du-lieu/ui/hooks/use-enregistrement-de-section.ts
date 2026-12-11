@@ -1,5 +1,6 @@
 'use client'
 
+import { useRef } from 'react'
 import { avecRepliReseau, type ServerActionResult } from '@/libraries/nextjs'
 import { createToast } from '@/libraries/ui/toast'
 import type { ModifierLaFicheDuLieuSaisie } from '../../action/modifier-la-fiche-du-lieu.validation'
@@ -10,10 +11,17 @@ export type EnregistrerUneSection = (
   saisie: ModifierLaFicheDuLieuSaisie,
 ) => Promise<ServerActionResult<unknown, EchecDeModifierLaFicheDuLieu['_tag']>>
 
-export const useEnregistrementDeSection =
-  (id: string, enregistrer: EnregistrerUneSection) =>
-  async (modification: ModifierLaFicheDuLieuSaisie['modification']) => {
+export const useEnregistrementDeSection = (
+  id: string,
+  enregistrer: EnregistrerUneSection,
+) => {
+  const accepte = useRef(true)
+
+  const soumettre = async (
+    modification: ModifierLaFicheDuLieuSaisie['modification'],
+  ) => {
     const resultat = await avecRepliReseau(enregistrer)({ id, modification })
+    accepte.current = resultat.success
 
     createToast(
       resultat.success
@@ -27,3 +35,6 @@ export const useEnregistrementDeSection =
           },
     )
   }
+
+  return { soumettre, estEnregistree: () => accepte.current }
+}
