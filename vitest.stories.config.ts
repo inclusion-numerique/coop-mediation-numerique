@@ -31,7 +31,10 @@ export default defineConfig(({ mode }) => {
     test: {
       name: captures || interactions ? mode : 'stories',
       maxWorkers: '100%',
-      setupFiles: captures ? [depuisIci('./.storybook/captures.setup.ts')] : [],
+      setupFiles: [
+        depuisIci('./.storybook/horloge.setup.ts'),
+        ...(captures ? [depuisIci('./.storybook/captures.setup.ts')] : []),
+      ],
       onConsoleLog: (journal) => !journal.startsWith('dsfr :'),
       ...(captures ? { api: { allowWrite: true } } : {}),
       browser: {

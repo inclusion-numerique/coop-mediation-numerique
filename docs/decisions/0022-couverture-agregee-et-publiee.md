@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-11-25
+date: 2026-12-11
 decision-makers:
   - Marc Gavanier
 ---
@@ -56,18 +56,24 @@ ensuite avec la bibliothèque qu'utilise Vitest, sur le même périmètre de
 fichiers, partagé entre les deux. Les trois couvertures comptent alors les
 mêmes lignes, les mêmes branches et les mêmes fonctions, et s'additionnent.
 
+### Les tests d'interaction comptent, pas les affichages
+
+Les scénarios qui testent un écran dans un navigateur forment une quatrième
+suite, mesurée par Vitest comme les deux siennes. Une story qui ne fait
+qu'afficher un écran n'y entre pas : elle exécute du code sans rien en vérifier.
+
 ### Des outils standard pour le reste
 
-La fusion des trois couvertures et le rapport fichier par fichier passent
+La fusion des quatre couvertures et le rapport fichier par fichier passent
 par les outils de référence du format lcov. Le badge est une image générée
 au même moment, servie avec le rapport.
 
 ### Publiés avec la documentation
 
-La fusion a lieu dans la CI, après les trois suites. Sur la branche
+La fusion a lieu dans la CI, après les quatre suites. Sur la branche
 principale, le rapport et le badge rejoignent le site de documentation, qui
-se publie désormais depuis la CI : il n'est republié que lorsque les trois
-suites ont réussi. Sur une branche de travail, le total s'affiche dans le
+se publie désormais depuis la CI : il n'est republié que lorsque les
+quatre suites ont réussi. Sur une branche de travail, le total s'affiche dans le
 résumé du run et le rapport reste téléchargeable.
 
 Le service externe n'est plus utilisé.
@@ -124,3 +130,4 @@ Les commandes de mesure et de fusion sont décrites dans
 ### Historique
 
 - 2026-11-25, Marc Gavanier : rédaction initiale de l'ADR.
+- 2026-12-11, Marc Gavanier : révision, couverture des tests d'interaction.

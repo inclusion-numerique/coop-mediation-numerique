@@ -7,10 +7,12 @@ const DONNEES_ENVOYEES = 'Données envoyées'
 export const ActionTemoin = <TSaisie, TReponse>({
   bind,
   reponse,
+  libelle = DONNEES_ENVOYEES,
   children,
 }: {
   bind: InjectionKey<(saisie: TSaisie) => Promise<TReponse>>
   reponse: NoInfer<TReponse>
+  libelle?: string
   children: ReactNode
 }) => {
   const [saisies, setSaisies] = useState<readonly TSaisie[]>([])
@@ -23,16 +25,14 @@ export const ActionTemoin = <TSaisie, TReponse>({
   return (
     <>
       {children}
-      <output
-        aria-label={DONNEES_ENVOYEES}
-        className="fr-display-block fr-text--xs"
-      >
+      <output aria-label={libelle} className="fr-display-block fr-text--xs">
         {JSON.stringify(saisies)}
       </output>
     </>
   )
 }
 
-export const donneesEnvoyees = (page: {
-  getByLabelText: (libelle: string) => HTMLElement
-}): unknown => JSON.parse(page.getByLabelText(DONNEES_ENVOYEES).textContent)
+export const donneesEnvoyees = (
+  page: { getByLabelText: (libelle: string) => HTMLElement },
+  libelle: string = DONNEES_ENVOYEES,
+): unknown => JSON.parse(page.getByLabelText(libelle).textContent)

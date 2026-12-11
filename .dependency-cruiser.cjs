@@ -865,6 +865,20 @@ const ENVIRONNEMENTS = [
   },
 ]
 
+const INTERACTIONS = [
+  {
+    name: 'action-injectee-sans-test-d-interaction',
+    severity: 'error',
+    comment:
+      "Une action injectée est fournie par au moins une story, qui teste l'écran qui l'appelle (TS-13)",
+    from: { path: '[.]stories[.]tsx$' },
+    module: {
+      path: '^src/features/.+/action/.+[.]key[.]ts$',
+      numberOfDependentsLessThan: 1,
+    },
+  },
+]
+
 module.exports = {
   forbidden: [
     ...GLOBAL,
@@ -877,6 +891,7 @@ module.exports = {
     ...CLI_REGLES,
     ...CONFINEMENT_REGLES,
     ...ENVIRONNEMENTS,
+    ...INTERACTIONS,
   ],
   options: {
     doNotFollow: { path: ['node_modules', '^src/generated/'] },

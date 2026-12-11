@@ -1,15 +1,10 @@
 import { MotionGlobalConfig } from 'motion/react'
-import { afterEach, expect, vi } from 'vitest'
+import { afterEach, expect } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 
 const SANS_REFERENCE = /No existing reference screenshot found/
 const CALME_EN_MS = 100
 const ATTENTE_MAXIMALE_EN_MS = 3000
-
-vi.useFakeTimers({
-  toFake: ['Date'],
-  now: new Date('2026-06-15T10:00:00.000Z'),
-})
 
 MotionGlobalConfig.skipAnimations = true
 

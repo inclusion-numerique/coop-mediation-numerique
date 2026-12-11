@@ -51,6 +51,21 @@ une page ou un composant sans story.
 Chaque story s'affiche dans un vrai navigateur et joue ses interactions. Une
 erreur fait échouer la CI.
 
+### Une interaction se teste dans la story
+
+Afficher un écran ne dit pas qu'il fonctionne. Les stories qui testent un
+comportement jouent un scénario : saisir, envoyer, annuler, essuyer un refus.
+L'écran s'y exécute seul, sans serveur ni base ; les actions qu'on lui injecte
+sont remplacées par des doublures qui affichent ce qu'elles reçoivent, et le
+test lit l'écran plutôt que d'espionner un appel.
+
+Ces stories portent une étiquette. Elles seules entrent dans la couverture,
+pour que l'affichage d'un écran n'y passe pas pour un test. La vérification des
+imports refuse une action injectée qu'aucune story ne fournit.
+
+Les droits, le SQL et le branchement des actions restent hors de leur portée :
+ils se testent avec la vraie base.
+
 ### Un changement d'apparence se signale sans bloquer
 
 Les captures d'une branche sont comparées à celles de la branche principale.
@@ -58,11 +73,13 @@ Un écart est souvent voulu : il est signalé, avec l'image de référence, la
 nouvelle et leur différence, mais la relecture seule en juge. Une story sans
 référence est nouvelle, elle ne compte pas comme un écart.
 
-### Un seul passage
+### Un seul passage par besoin
 
 Afficher une story et la photographier se font dans le même passage, car
 c'est l'affichage qui coûte : sur une branche il compare les captures, sur la
-branche principale il les refait.
+branche principale il les refait. Les stories qui testent une interaction se
+jouent une seconde fois pour mesurer leur couverture ; elles n'ont pas de
+capture, car elles finissent sur un état passager.
 
 ### Les références vivent dans la CI, pas dans git
 
@@ -82,7 +99,13 @@ le run, et le rapport montre en plus les changements d'apparence.
 
 - Good, because une story cassée se voit avant la fusion.
 - Good, because les résultats ne dépendent plus d'un compte ni d'un quota.
+- Good, because un écran se teste dans un vrai navigateur, sans monter
+  d'environnement, et le scénario se rejoue pas à pas dans Storybook.
 - Good, because Storybook, sans webpack, démarre avec l'outillage de Vitest.
+- Bad, because une doublure d'action peut s'écarter de la vraie ; seul son type
+  les tient ensemble.
+- Bad, because les gestes sont simulés dans la page, pas faits par le pilote du
+  navigateur : les parcours complets gardent leurs tests de bout en bout.
 - Bad, because le Storybook d'une branche ne se consulte plus par un lien : il
   faut le télécharger.
 - Bad, because il n'y a plus d'approbation écran par écran ni d'historique
@@ -94,8 +117,9 @@ le run, et le rapport montre en plus les changements d'apparence.
 
 ### Confirmation
 
-La CI exécute toutes les stories à chaque push, et la vérification de
-structure refuse une page ou un composant de librairie sans story.
+La CI exécute toutes les stories à chaque push. La vérification de structure
+refuse une page ou un composant de librairie sans story, et celle des imports
+une action injectée qu'aucune story ne fournit.
 
 ## Pros and Cons of the Options
 
@@ -127,3 +151,4 @@ Les commandes sont décrites dans [`AGENTS.md`](../../AGENTS.md).
 ### Historique
 
 - 2026-12-11, Marc Gavanier : rédaction initiale de l'ADR.
+- 2026-12-11, Marc Gavanier : révision, tests d'interaction dans les stories.

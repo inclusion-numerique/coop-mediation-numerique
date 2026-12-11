@@ -200,6 +200,7 @@ Pas d'`index.ts` à la racine d'une ability ; pas de `commands/`, `queries/` ni 
 | TS-10 | **Couverture du domaine à 100 %** (lignes, branches, fonctions, instructions) de `src/features/**/domain/**` par les seuls tests unitaires, imposée par un seuil de Vitest sur ce motif. | BLOCKER | `pnpm exec vitest run --config vitest.domaine.config.ts --project unit --coverage` (seuil `100` et `perFile` sur `src/features/**/domain/**`), joué par l'étape unitaire de la CI |
 | TS-11 | **Ce qui part à un port de lecture n'entre pas dans la décision** : un critère de recherche, une date de consultation passés à une lecture ne sont pas vérifiés par le test unitaire (le double ne les regarde pas) ; le scénario Cucumber les vérifie contre la vraie base (TS-1). Ce qui part à un port d'écriture, au contraire, est dans la valeur de succès (AB-11) et se vérifie en unitaire. | WARN | test unitaire dont le double de lecture filtre sur son argument |
 | TS-12 | **Une story par page et par composant de librairie** (ADR-029) : chaque `*Page.tsx` d'une feature et chaque composant en PascalCase de `libraries/` (gabarits d'e-mail exclus) a sa `.stories.tsx` à côté de lui, une story par état qui change le rendu, dates fixes. | BLOCKER | `pnpm lint:structure`, `pnpm test:stories` |
+| TS-13 | **Un test d'interaction par comportement de l'écran** (ADR-029) : ce qu'une personne fait dans un écran (saisir, envoyer, confirmer, annuler, choisir) se teste dans la story de la page, du slot ou du composant de librairie qui le porte, étiquetée `tags: ['interaction']`, avec un scénario `play`. Une story teste **un** comportement et son `name` l'énonce en une phrase ; les gestes sont des fonctions nommées. Pour chaque action injectée : les données envoyées, le succès, un refus avec sa phrase et la saisie conservée, et l'annulation quand elle existe. La fausse action est `ActionTemoin` (`libraries/nextjs/temoin`), qui **affiche** ce qu'elle reçoit : le test lit l'écran, jamais un espion (`fn()`, routeur factice). Un slot sans comportement n'a pas de story. | BLOCKER | `pnpm lint:imports` (chaque clé d'action fournie par une story), `pnpm test:interactions` ; les comportements oubliés restent à la relecture |
 
 ---
 
@@ -255,6 +256,7 @@ Pas d'`index.ts` à la racine d'une ability ; pas de `commands/`, `queries/` ni 
 - Nommage : préfixes au **minimum** (instancier ≠ créer ; `beneficiaireListItem` pas `createABeneficiaire`) ; préfixe seulement s'il porte une info (`seed/to/from/with`) → (nommage).
 - BDD = intégration sur chaque ability ; unit seulement si logique pure → TS-1, TS-2.
 - Une seule forme d'orchestrateur : deux étages, ports nommés dans `ports.ts`, `maintenant` en entrée, ni défaut ni exception, un `Result` dont le succès porte la décision, erreurs dans `errors.ts` → AB-7…AB-13, DM-11, DM-12.
+- Interactions d'un écran testées dans sa story, sans espion → TS-13.
 - Domaine couvert à 100 % par des tests unitaires par le haut, sans logique ni double malin → TS-9, TS-10, TS-11.
 - Jamais `git add -A` ; gate avant commit ; présenter le plan puis attendre → PR-2, PR-4, PR-5.
 
