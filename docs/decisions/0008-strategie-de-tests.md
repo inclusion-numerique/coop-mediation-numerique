@@ -73,7 +73,7 @@ parcours de bout en bout, qui traversent l'application entière.
 
 ### Un test unitaire a les droits de son unité
 
-Un test unitaire, une story ou un test de composant isole son unité : il
+Un test unitaire ou une story isole son unité : il
 n'importe que cette unité, son outil de test, et ce que l'unité a elle-même
 le droit d'importer. Il n'utilise aucune fixture : il écrit ses valeurs avec
 les constructeurs du domaine, quitte à les répéter d'un test à l'autre. Une

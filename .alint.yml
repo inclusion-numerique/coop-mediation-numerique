@@ -185,28 +185,28 @@ rules:
     level: error
     message: "slots/ ne contient que des <Nom>.slot.tsx (UI-7)"
     select: "src/features/**/ui/slots"
-    allow: ["*.slot.tsx", "*.slot.{stories,cy}.tsx"]
+    allow: ["*.slot.tsx", "*.slot.stories.tsx"]
 
   - id: pages
     kind: dir_only_contains
     level: error
     message: "pages/ ne contient que des <Nom>Page.tsx (UI-7)"
     select: "src/features/**/ui/pages"
-    allow: ["*Page.tsx", "*Page.{stories,cy}.tsx"]
+    allow: ["*Page.tsx", "*Page.stories.tsx"]
 
   - id: layouts
     kind: dir_only_contains
     level: error
     message: "layouts/ ne contient que des <Nom>Layout.tsx (UI-7)"
     select: "src/features/**/ui/layouts"
-    allow: ["*Layout.tsx", "*Layout.{stories,cy}.tsx"]
+    allow: ["*Layout.tsx", "*Layout.stories.tsx"]
 
   - id: composants
     kind: dir_only_contains
     level: error
     message: "components/ ne contient que des composants <Nom>.tsx (UI-7)"
     select: "{src/features/**/ui/components,src/features/**/ui/components/*}"
-    allow: ["[A-Z]*.tsx", "[A-Z]*.{stories,cy}.tsx"]
+    allow: ["[A-Z]*.tsx", "[A-Z]*.stories.tsx"]
 
   - id: formulaires
     kind: dir_only_contains
@@ -218,7 +218,7 @@ rules:
       - "*Fields.tsx"
       - "*Field.tsx"
       - "*ComboBox.tsx"
-      - "*{Form,Fields,Field,ComboBox}.{stories,cy}.tsx"
+      - "*{Form,Fields,Field,ComboBox}.stories.tsx"
       - "*.{validation,form-options,form-data}.ts"
       - "*.{validation,form-options,form-data}.spec.ts"
 
@@ -254,10 +254,10 @@ rules:
     kind: file_graph
     level: error
     message: "Un test porte le nom du fichier qu'il exerce et vit à côté de lui (D1)"
-    nodes: "src/**/*.{spec,stories,cy}.tsx"
+    nodes: "src/**/*.{spec,stories}.tsx"
     edges:
       derive_target:
-        from: '^(.+)\.(spec|stories|cy)\.tsx$'
+        from: '^(.+)\.(spec|stories)\.tsx$'
         to: "$1.tsx"
     require: no_dangling
 
@@ -324,7 +324,7 @@ rules:
       - "src/**"
       - "!src/generated/**"
       - "!src/**/*.{spec,integration}.ts"
-      - "!src/**/*.{spec,stories,cy}.tsx"
+      - "!src/**/*.{spec,stories}.tsx"
     max_files: 32
 
   - id: nommage
@@ -488,10 +488,11 @@ rules:
   - id: tests-executes
     kind: file_absent
     level: error
-    message: "Un test se nomme .spec, .integration, .stories ou .cy (.tsx), ou page.test et route.test dans app : sinon personne ne l'exécute (D1, ST-7)"
+    message: "Un test se nomme .spec, .integration ou .stories (.tsx), ou page.test et route.test dans app : sinon personne ne l'exécute (D1, ST-7)"
     paths:
       - "src/**/*.test.{ts,tsx}"
-      - "src/**/*.{stories,cy}.ts"
+      - "src/**/*.stories.ts"
+      - "src/**/*.cy.{ts,tsx}"
       - "src/**/*.integration.tsx"
       - "!src/app/**/{page,route}.test.ts"
 
@@ -589,7 +590,7 @@ rules:
     paths:
       - "src/**/use-*.{ts,tsx}"
       - "src/**/hooks/*.{ts,tsx}"
-      - "!src/**/*.{spec,stories,cy}.{ts,tsx}"
+      - "!src/**/*.{spec,stories}.{ts,tsx}"
       - "!src/**/index.ts"
     prefix: "'use client'"
 

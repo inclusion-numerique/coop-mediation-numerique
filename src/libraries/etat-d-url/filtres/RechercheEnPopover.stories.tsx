@@ -1,8 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing'
-import { expect, screen } from 'storybook/test'
+import { expect, screen, waitFor } from 'storybook/test'
 import { z } from 'zod'
 import { filtreDeRecherche } from '../definition'
+import { AdresseTemoin, adressesEcrites } from '../temoin'
 import { RechercheEnPopover } from './RechercheEnPopover'
 
 const filtreDesLieux = filtreDeRecherche({
@@ -56,5 +57,44 @@ export const Ouvert: Story = {
     await expect(
       await screen.findByRole('button', { name: 'Valider' }),
     ).toBeVisible()
+  },
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const aLAdresse =
+  (adresse: string): Decorator =>
+  (Story) => <AdresseTemoin adresse={adresse}>{Story()}</AdresseTemoin>
+
+const adresseEcrite = async ({ canvas }: Scenario, adresse: string) =>
+  waitFor(() => expect(adressesEcrites(canvas)).toEqual([adresse]))
+
+export const SuggestionPuisRecherche: Story = {
+  name: 'On choisit une suggestion, puis un résultat de recherche',
+  tags: ['interaction'],
+  args: {
+    rechercher: async ({ recherche }) => ({
+      success: true,
+      data: [
+        { value: recherche.toLowerCase(), label: `Résultat pour ${recherche}` },
+      ],
+    }),
+  },
+  decorators: [aLAdresse('')],
+  play: async (scenario) => {
+    const { canvas, userEvent } = scenario
+    await userEvent.click(canvas.getByRole('button', { name: 'Lieu' }))
+    const champ = await screen.findByPlaceholderText('Nom du lieu')
+    await userEvent.click(champ)
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'Médiathèque des Exemples' }),
+    )
+    await userEvent.type(champ, 'Port')
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'Résultat pour Port' }),
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Valider' }))
+
+    await adresseEcrite(scenario, '?lieux=mediatheque,port')
   },
 }

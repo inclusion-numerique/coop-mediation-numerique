@@ -28,6 +28,12 @@ export const SignedOut: Story = {
   args: { accueil: '/' },
 }
 
+export const SurMobile: Story = {
+  name: 'Utilisateur non connecté, sur mobile',
+  args: { accueil: '/' },
+  globals: { viewport: { value: 'mobile1' } },
+}
+
 export const SignedIn: Story = {
   name: 'Utilisateur connecté',
   args: { user: utilisateur, accueil: '/coop' },

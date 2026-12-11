@@ -1,6 +1,7 @@
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import {
-  inscriptionEnCours,
+  type AnomalieDInscription,
+  anomalieDInscription,
   type RoleDuCompte,
 } from '@/features/inscription/domain/inscription-en-cours'
 
@@ -11,35 +12,29 @@ export type EtatInscriptionUtilisateur = {
   coordinateur: { id: string } | null
 }
 
+const AVERTISSEMENTS: Readonly<Record<AnomalieDInscription['_tag'], string>> = {
+  ResteeALaPremiereEtape: 'Inscription restée à la première étape',
+  ValideeSansCompteDeRole:
+    'Inscription validée sans compte de rôle — ce compte ne peut rien faire dans la coop et reboucle sur l’inscription',
+}
+
 export const AvertissementsEtatInscription = ({
-  user,
+  user: { role, inscriptionValidee, mediateur, coordinateur },
 }: {
   user: EtatInscriptionUtilisateur
 }) => {
-  const sansCompteDeRole = !user.mediateur && !user.coordinateur
-  const estUtilisateurStandard = user.role !== 'Admin'
-
-  const resteeALaPremiereEtape = inscriptionEnCours(user) && sansCompteDeRole
-
-  const valideeSansCompteDeRole =
-    estUtilisateurStandard &&
-    user.inscriptionValidee != null &&
-    sansCompteDeRole
+  const anomalie = anomalieDInscription({
+    role,
+    inscriptionValidee,
+    aUnCompteDeRole: mediateur !== null || coordinateur !== null,
+  })
 
   return (
-    <>
-      {resteeALaPremiereEtape && (
-        <Notice
-          className="fr-notice--warning fr-mb-8v"
-          title="Inscription restée à la première étape"
-        />
-      )}
-      {valideeSansCompteDeRole && (
-        <Notice
-          className="fr-notice--warning fr-mb-8v"
-          title="Inscription validée sans compte de rôle — ce compte ne peut rien faire dans la coop et reboucle sur l’inscription"
-        />
-      )}
-    </>
+    anomalie && (
+      <Notice
+        className="fr-notice--warning fr-mb-8v"
+        title={AVERTISSEMENTS[anomalie._tag]}
+      />
+    )
   )
 }

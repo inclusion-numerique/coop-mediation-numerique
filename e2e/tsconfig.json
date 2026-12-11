@@ -15,8 +15,7 @@
     "./**/*.ts",
     "./**/*.json",
     "../src/app/**/page.test.ts",
-    "../src/app/**/route.test.ts",
-    "../src/**/*.cy.tsx"
+    "../src/app/**/route.test.ts"
   ],
   "exclude": ["../node_modules"]
 }

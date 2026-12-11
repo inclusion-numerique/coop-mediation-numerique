@@ -63,6 +63,9 @@ Ces stories portent une étiquette. Elles seules entrent dans la couverture,
 pour que l'affichage d'un écran n'y passe pas pour un test. La vérification des
 imports refuse une action injectée qu'aucune story ne fournit.
 
+Un seul outil teste les composants : les stories. Les parcours complets, qui
+traversent l'application, gardent leurs tests de bout en bout.
+
 Les droits, le SQL et le branchement des actions restent hors de leur portée :
 ils se testent avec la vraie base.
 

@@ -407,11 +407,7 @@
       }
     },
     {
-      "includes": [
-        "src/app/**/page.test.ts",
-        "src/app/**/route.test.ts",
-        "src/**/*.cy.tsx"
-      ],
+      "includes": ["src/app/**/page.test.ts", "src/app/**/route.test.ts"],
       "javascript": {
         "globals": [
           "cy",

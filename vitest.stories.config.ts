@@ -4,10 +4,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 import { bilanDesStories } from './.storybook/bilan-des-stories.reporter'
-import {
-  FICHIERS_COUVERTS,
-  FICHIERS_EXCLUS,
-} from './scripts/couverture/perimetre.mjs'
+import { FICHIERS_EXCLUS } from './scripts/couverture/perimetre.mjs'
 
 const depuisIci = (chemin: string) =>
   fileURLToPath(new URL(chemin, import.meta.url))
@@ -32,6 +29,7 @@ export default defineConfig(({ mode }) => {
     test: {
       name: captures || interactions ? mode : 'stories',
       maxWorkers: '100%',
+      isolate: !interactions,
       setupFiles: [
         depuisIci('./.storybook/horloge.setup.ts'),
         ...(captures ? [depuisIci('./.storybook/captures.setup.ts')] : []),
@@ -73,8 +71,7 @@ export default defineConfig(({ mode }) => {
       },
       coverage: {
         provider: 'v8',
-        include: FICHIERS_COUVERTS,
-        exclude: FICHIERS_EXCLUS,
+        exclude: [...FICHIERS_EXCLUS, '.storybook/**', resolve('.')],
         excludeAfterRemap: true,
         reporter: ['lcov', 'text-summary'],
         reportsDirectory: depuisIci('./coverage-interactions'),

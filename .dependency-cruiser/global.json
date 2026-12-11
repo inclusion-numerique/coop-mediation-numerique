@@ -17,8 +17,7 @@
     ]
   },
   "hors-de-src-admis": {
-    "^src/app/.+/(?:page|route)[.]test[.]ts$": ["^e2e/support/helpers[.]ts$"],
-    "^src/.+[.]cy[.]tsx$": ["^e2e/support/monter-avec-l-url[.]tsx$"]
+    "^src/app/.+/(?:page|route)[.]test[.]ts$": ["^e2e/support/helpers[.]ts$"]
   },
   "racine-du-depot-admise": {
     "^cypress[.]config[.]ts$": ["^e2e/support/task-manager[.]ts$"],

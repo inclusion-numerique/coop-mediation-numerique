@@ -8,6 +8,5 @@ export const FICHIERS_EXCLUS = [
   'src/**/*.cucumber.ts',
   'src/app/**/page.test.ts',
   'src/app/**/route.test.ts',
-  'src/**/*.cy.tsx',
   'src/generated/**',
 ]

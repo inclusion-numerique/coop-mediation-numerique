@@ -1,7 +1,7 @@
 const FICHIER_DE_TEST =
-  '[.](?:spec|integration|stories|cy|steps|cucumber|test)[.]tsx?$|/fixtures/'
+  '[.](?:spec|integration|stories|steps|cucumber|test)[.]tsx?$|/fixtures/'
 
-const TEST_UNITAIRE = '[.](?:spec|stories|cy)[.]tsx?$'
+const TEST_UNITAIRE = '[.](?:spec|stories)[.]tsx?$'
 
 const TEST_DE_COMPOSITION = '[.](?:integration|steps|cucumber)[.]ts$|/fixtures/'
 
@@ -654,7 +654,7 @@ const COUCHES = [
       "Un slot est injecté par app/ : ni une page, ni un layout, ni un composant, ni un formulaire ne l'importe",
     from: {
       path: '^src/features/.+/ui/(?:pages|layouts|components|forms)/',
-      pathNot: '[.](?:stories|cy)[.]tsx$',
+      pathNot: '[.]stories[.]tsx$',
     },
     to: { path: '^src/features/.+/ui/slots/' },
   },

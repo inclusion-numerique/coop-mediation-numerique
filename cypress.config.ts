@@ -18,20 +18,6 @@ export default defineConfig({
   viewportWidth: 1024,
   viewportHeight: 768,
 
-  component: {
-    devServer: {
-      framework: 'next',
-      bundler: 'webpack',
-    },
-    specPattern: 'src/**/*.cy.tsx',
-    supportFile: 'e2e/support/component.ts',
-    indexHtmlFile: 'e2e/support/component-index.html',
-    setupNodeEvents(on, config) {
-      cypressSplit(on, config)
-      return { ...config, specPattern: cheminsLitteraux(config.specPattern) }
-    },
-  },
-
   e2e: {
     specPattern: [
       'e2e/*.e2e.ts',
