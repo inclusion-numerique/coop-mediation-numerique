@@ -30,10 +30,8 @@
   appearance: textfield;
 }
 
-.fr-label--dans-le-champ {
-  top: 1.75rem;
-  transform: translateY(-50%);
-  pointer-events: none;
+.fr-input-group--error > .fr-label--dans-le-champ {
+  transform: translateY(calc(-50% - 1.125rem));
 }
 
 .fr-input-control--plus-stacked {

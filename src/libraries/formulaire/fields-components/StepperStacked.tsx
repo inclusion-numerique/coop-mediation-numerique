@@ -39,7 +39,7 @@ export const StepperStacked = ({
           classes?.nativeInputOrTextArea,
         ),
         label: classNames(
-          'fr-position-absolute fr-text--sm fr-mb-0 fr-text--medium fr-index-1 fr-ml-6v fr-label--dans-le-champ',
+          'fr-position-absolute fr-text--sm fr-mb-0 fr-text--medium fr-index-1 fr-position-absolute--center-y fr-ml-6v fr-label--dans-le-champ',
           classes?.label,
         ),
       }}
