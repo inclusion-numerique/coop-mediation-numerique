@@ -16,19 +16,20 @@ const UN_JOUR = 24 * 60 * 60 * 1000
 const relance: {
   utilisateurId?: string
   rapports: readonly RapportDeRelance[]
-  evenements: readonly string[]
-} = { rapports: [], evenements: [] }
+} = { rapports: [] }
 
 const utilisateurId = (): string => {
   assert.ok(relance.utilisateurId, 'Aucune inscription semée')
   return relance.utilisateurId
 }
 
-const consigner = (destinataire: string, evenement: string) => {
-  if (destinataire === relance.utilisateurId)
-    relance.evenements = [...relance.evenements, evenement]
-  return success(undefined)
-}
+const actionsEffectuees = (): readonly RapportDeRelance['action'][] =>
+  relance.rapports
+    .filter(
+      ({ utilisateurId: id, issue }) =>
+        id === relance.utilisateurId && issue._tag === 'Fait',
+    )
+    .map(({ action }) => action)
 
 Given(
   /^une inscription commencée il y a (\d+) jours, relance "([^"]+)"(, avec un bénéficiaire)?(, avertie d'une suppression pour demain)?$/,
@@ -38,7 +39,7 @@ Given(
     avecUnBeneficiaire: string | null,
     suppressionDemain: string | null,
   ) => {
-    relance.evenements = []
+    relance.rapports = []
     relance.utilisateurId = await semerUnCompteDeListe({
       prenom: 'Ines',
       marqueur: `Inscription${v4().slice(0, 8)}`,
@@ -60,12 +61,9 @@ When('les inscriptions inachevées sont relancées', async () => {
   const resultat = await relancerLesInscriptionsInachevees({
     lireLesComptesARelancer: inscriptionsInachevees,
     noterLaRelance: noterLaRelance('Inscription'),
-    envoyerLaRelance: async ({ utilisateurId: id }, palier) =>
-      consigner(id, `relance J+${palier}`),
-    envoyerLAvertissement: async ({ utilisateurId: id }) =>
-      consigner(id, 'avertissement'),
-    envoyerLAvisDEffacement: async ({ utilisateurId: id }) =>
-      consigner(id, 'avis d’effacement'),
+    envoyerLaRelance: async () => success(undefined),
+    envoyerLAvertissement: async () => success(undefined),
+    envoyerLAvisDEffacement: async () => success(undefined),
     effacerLInscription: async (id) =>
       id === relance.utilisateurId
         ? effacerLInscription(async () => undefined)(id)
@@ -78,7 +76,9 @@ When('les inscriptions inachevées sont relancées', async () => {
 })
 
 Then(/^cette inscription reçoit la relance de J\+(\d+)$/, (palier: string) => {
-  assert.ok(relance.evenements.includes(`relance J+${palier}`))
+  assert.deepStrictEqual(actionsEffectuees(), [
+    { _tag: 'Relancer', palier: Number(palier) },
+  ])
 })
 
 Then('sa relance enregistrée est {string}', async (attendu: string) => {
@@ -104,11 +104,14 @@ Then("cette inscription n'est pas effacée", async () => {
 })
 
 Then("la personne est prévenue de l'effacement", () => {
-  assert.ok(relance.evenements.includes('avis d’effacement'))
+  assert.deepStrictEqual(actionsEffectuees(), [{ _tag: 'Effacer' }])
 })
 
 Then('cette inscription reçoit un avertissement', () => {
-  assert.ok(relance.evenements.includes('avertissement'))
+  assert.deepStrictEqual(
+    actionsEffectuees().map(({ _tag }) => _tag),
+    ['Avertir'],
+  )
 })
 
 Then(
