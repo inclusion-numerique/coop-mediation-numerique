@@ -1,7 +1,8 @@
 {
   "@arckit/resultset": [
     "beneficiaire/abilities/lister-beneficiaires/ui/pages",
-    "equipe/abilities/exporter-les-membres/implementations/excel"
+    "equipe/abilities/exporter-les-membres/implementations/excel",
+    "utilisateurs/abilities/lister-les-utilisateurs/ui/pages"
   ],
   "@auth/prisma-adapter": ["authentification/implementations/prisma"],
   "@etalab/decoupage-administratif": [
@@ -19,17 +20,20 @@
     "lieux-activite/abilities/ajouter-des-lieux-activite/ui/presenters",
     "lieux-activite/abilities/apercevoir-la-fusion/domain",
     "lieux-activite/abilities/apercevoir-la-fusion/implementations/prisma",
+    "lieux-activite/abilities/apercevoir-la-fusion/ui/pages",
     "lieux-activite/abilities/apercevoir-la-fusion/ui/presenters",
     "lieux-activite/abilities/appliquer-les-differences/domain",
     "lieux-activite/abilities/creer-lieu-activite/action",
     "lieux-activite/abilities/creer-lieu-activite/domain",
     "lieux-activite/abilities/fusionner-des-lieux/domain",
     "lieux-activite/abilities/fusionner-des-lieux/implementations/prisma",
+    "lieux-activite/abilities/lister-les-lieux-du-mediateur/ui/pages",
     "lieux-activite/abilities/lister-les-lieux-du-mediateur/ui/presenters",
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/action",
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/domain",
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/components",
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/forms",
+    "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/pages",
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/presenters",
     "lieux-activite/abilities/publier-les-lieux/domain",
     "lieux-activite/abilities/publier-les-lieux/implementations/api",
