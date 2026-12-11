@@ -72,7 +72,7 @@
     "pretest:stories:captures": "react-dsfr update-icons --silent",
     "test:stories:captures": "vitest run --config vitest.stories.config.ts --mode captures",
     "pretest:interactions": "react-dsfr update-icons --silent",
-    "test:interactions": "vitest run --config vitest.stories.config.ts --mode interactions",
+    "test:interactions": "vitest run --config vitest.stories.config.ts --mode interactions $(grep -rl \"'interaction'\" src --include='*.stories.tsx')",
     "cy": "dotenv -e .env -e e2e/cypress.env -- cypress",
     "analyze": "pnpm --silent with-env next analyze",
     "api:bruno": "bash ./scripts/api-bruno.sh",
