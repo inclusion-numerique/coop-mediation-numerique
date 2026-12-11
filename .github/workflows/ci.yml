@@ -339,9 +339,6 @@ jobs:
         if: ${{ !cancelled() && steps.reference.outcome == 'success' }}
         continue-on-error: true
         run: pnpm --silent test:stories:captures
-      - name: Report visual changes
-        if: ${{ !cancelled() && steps.captures.outcome == 'failure' }}
-        run: echo "::warning::Des stories ont changé d'apparence, voir le rapport rapport-captures"
       - name: Publish test summary
         if: ${{ !cancelled() }}
         uses: mikepenz/action-junit-report@a16be3a69023e9bd7e748ede768b3282ea7b30ce # v6.7.1
@@ -349,21 +346,35 @@ jobs:
           report_paths: "junit/*.xml"
           check_name: "Stories tests summary"
           annotate_only: true
+      - name: Name reports
+        if: ${{ !cancelled() }}
+        run: |
+          for nom in stories captures; do
+            [ ! -f "rapport-$nom/index.html" ] || cp "rapport-$nom/index.html" "rapport-$nom.html"
+          done
       - name: Upload stories report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: rapport-stories
-          path: rapport-stories
+          path: rapport-stories.html
+          archive: false
           retention-days: 30
       - name: Upload screenshots report
+        id: rapport-captures
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: rapport-captures
-          path: rapport-captures
+          path: rapport-captures.html
+          archive: false
           if-no-files-found: warn
           retention-days: 30
+      - name: Report visual changes
+        if: ${{ !cancelled() && steps.captures.outcome == 'failure' }}
+        env:
+          RAPPORT: ${{ steps.rapport-captures.outputs.artifact-url }}
+        run: |
+          echo "::warning::Des stories ont changé d'apparence : $RAPPORT"
+          echo "### [Voir les stories dont l'apparence change]($RAPPORT)" >> "$GITHUB_STEP_SUMMARY"
       - name: Build Storybook
         if: ${{ !cancelled() }}
         run: pnpm --silent build-storybook
@@ -620,13 +631,17 @@ jobs:
       - name: Download stories report
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: rapport-stories
+          name: rapport-stories.html
           path: rapport-stories
       - name: Download screenshots report
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: rapport-captures
+          name: rapport-captures.html
           path: rapport-captures
+      - name: Place reports
+        run: |
+          mv rapport-stories/rapport-stories.html rapport-stories/index.html
+          mv rapport-captures/rapport-captures.html rapport-captures/index.html
       - name: Analyze bundles
         run: pnpm --silent with-env next analyze --output
       - name: Download coverage report

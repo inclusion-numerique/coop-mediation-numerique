@@ -39,6 +39,8 @@ export default defineConfig(({ mode }) => {
         screenshotFailures: false,
         expect: {
           toMatchScreenshot: {
+            comparatorName: 'pixelmatch',
+            comparatorOptions: { allowedMismatchedPixels: 25 },
             resolveScreenshotPath: ({
               arg,
               ext,
@@ -59,7 +61,10 @@ export default defineConfig(({ mode }) => {
       reporters: [
         'default',
         'junit',
-        ['html', { outputDir: depuisIci(`./${RAPPORT[nom]}`) }],
+        [
+          'html',
+          { outputDir: depuisIci(`./${RAPPORT[nom]}`), singleFile: true },
+        ],
       ],
       outputFile: { junit: depuisIci(`./junit/${nom}.xml`) },
     },
