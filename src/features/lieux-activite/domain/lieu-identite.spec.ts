@@ -15,8 +15,8 @@ const lieu = (donnees: Partial<LieuAMaterialiser> = {}): LieuAMaterialiser => ({
   commune: 'Paris',
   codePostal: CodePostal('75001'),
   codeInsee: CodeInsee('75101'),
-  latitude: 48.869,
-  longitude: 2.331,
+  localisation: { latitude: 48.869, longitude: 2.331 },
+  typologies: null,
   ...donnees,
 })
 
@@ -27,9 +27,9 @@ const candidat = (donnees: Partial<LieuCandidat> = {}): LieuCandidat => ({
   commune: 'Paris',
   codePostal: CodePostal('75001'),
   codeInsee: CodeInsee('75101'),
-  latitude: 48.869,
-  longitude: 2.331,
+  localisation: { latitude: 48.869, longitude: 2.331 },
   suppression: null,
+  typologies: null,
   ...donnees,
 })
 
@@ -53,8 +53,7 @@ describe('correler', () => {
         codePostal: CodePostal('44000'),
         codeInsee: CodeInsee('44109'),
         adresse: '4 rue de la Distillerie',
-        latitude: 47.218,
-        longitude: -1.554,
+        localisation: { latitude: 47.218, longitude: -1.554 },
       })
 
       expect(correler([candidat()], antenneNantaise)).toBeNull()
@@ -80,8 +79,7 @@ describe('correler', () => {
       const villageVoisin = candidat({
         commune: 'Anthy-sur-Léman',
         codeInsee: CodeInsee('74012'),
-        latitude: 46.361,
-        longitude: 6.443,
+        localisation: { latitude: 46.361, longitude: 6.443 },
       })
 
       expect(correler([villageVoisin], lieu({ codeInsee: null }))).toBeNull()
@@ -92,8 +90,7 @@ describe('correler', () => {
     it('sépare deux homonymes à des adresses différentes', () => {
       const ailleurs = lieu({
         adresse: '99 avenue Ailleurs',
-        latitude: 48.9,
-        longitude: 2.4,
+        localisation: { latitude: 48.9, longitude: 2.4 },
       })
 
       expect(correler([candidat()], ailleurs)).toBeNull()
@@ -102,8 +99,7 @@ describe('correler', () => {
     it('rapproche deux libellés d’adresse différents à moins de 50 mètres', () => {
       const memeEndroitAutreLibelle = lieu({
         adresse: 'PL DU HUIT MAI 1945',
-        latitude: 48.8692,
-        longitude: 2.3312,
+        localisation: { latitude: 48.8692, longitude: 2.3312 },
       })
 
       expect(correler([candidat()], memeEndroitAutreLibelle)).toMatchObject({
@@ -114,30 +110,27 @@ describe('correler', () => {
     it('sépare deux adresses distinctes au-delà de 50 mètres', () => {
       const deuxCentsMetresPlusLoin = lieu({
         adresse: 'PL DU HUIT MAI 1945',
-        latitude: 48.871,
-        longitude: 2.3312,
+        localisation: { latitude: 48.871, longitude: 2.3312 },
       })
 
       expect(correler([candidat()], deuxCentsMetresPlusLoin)).toBeNull()
     })
 
     it('sans coordonnées, deux adresses franchement différentes ne rapprochent pas', () => {
-      const sansCoordonnees = candidat({ latitude: null, longitude: null })
+      const sansCoordonnees = candidat({ localisation: null })
       const ailleurs = lieu({
         adresse: '254 avenue du Général Leclerc',
-        latitude: null,
-        longitude: null,
+        localisation: null,
       })
 
       expect(correler([sansCoordonnees], ailleurs)).toBeNull()
     })
 
     it('sans coordonnées, deux écritures d’une même adresse rapprochent', () => {
-      const sansCoordonnees = candidat({ latitude: null, longitude: null })
+      const sansCoordonnees = candidat({ localisation: null })
       const memeVoieAutreEcriture = lieu({
         adresse: 'RUE DE LA PAIX',
-        latitude: null,
-        longitude: null,
+        localisation: null,
       })
 
       expect(correler([sansCoordonnees], memeVoieAutreEcriture)).toMatchObject({
@@ -175,7 +168,9 @@ describe('correler', () => {
 
     it('une adresse manquante ne rapproche pas deux points distants', () => {
       const nonDiffusible = candidat({ adresse: '[Non diffusible]' })
-      const troisCentsMetresPlusLoin = lieu({ latitude: 48.8717 })
+      const troisCentsMetresPlusLoin = lieu({
+        localisation: { latitude: 48.8717, longitude: 2.331 },
+      })
 
       expect(correler([nonDiffusible], troisCentsMetresPlusLoin)).toBeNull()
     })

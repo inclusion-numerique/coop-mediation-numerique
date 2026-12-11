@@ -64,8 +64,7 @@ const parCorrelationDAdresse = async (
       commune: adresse.commune,
       codePostal: adresse.code_postal,
       codeInsee: adresse.code_insee,
-      latitude: lieu.fiche.localisation?.latitude ?? null,
-      longitude: lieu.fiche.localisation?.longitude ?? null,
+      localisation: lieu.fiche.localisation,
       typologies: lieu.fiche.typologies,
     },
   )

@@ -61,7 +61,7 @@ When(
       id: LieuId(ficheSemee().lieuId),
       par: auteur(),
       modification: {
-        section: 'InformationsPratiques',
+        _tag: 'InformationsPratiques',
         sitesWeb: [Url('https://nouveau.exemple-reims.fr')],
         ficheAccesLibre: null,
         priseRdv: null,
@@ -78,7 +78,7 @@ When(
       id: LieuId(ficheSemee().lieuId),
       par: auteur(),
       modification: {
-        section: 'InformationsPratiques',
+        _tag: 'InformationsPratiques',
         sitesWeb: [],
         ficheAccesLibre: null,
         priseRdv: null,
@@ -95,7 +95,7 @@ When(
       id: LieuId(ficheSemee().lieuId),
       par: auteur(),
       modification: {
-        section: 'ModalitesAccesAuService',
+        _tag: 'ModalitesAccesAuService',
         modalitesAcces: ModalitesAcces([]),
         telephone: null,
         courriels: [],
@@ -110,7 +110,7 @@ When('un médiateur étranger au lieu enregistre la description', async () => {
     id: LieuId(ficheSemee().lieuId),
     par: UtilisateurId(ficheSemee().userIds[1] ?? ''),
     modification: {
-      section: 'Description',
+      _tag: 'Description',
       presentation: Presentation({ resume: 'Une présentation du lieu' }),
       formationsLabels: FormationsLabels([]),
     },

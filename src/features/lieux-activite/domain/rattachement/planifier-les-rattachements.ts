@@ -31,8 +31,7 @@ const lieuAReconnaitre = (
   commune: adresse.commune,
   codePostal: adresse.code_postal,
   codeInsee: adresse.code_insee ?? null,
-  latitude: localisation.latitude,
-  longitude: localisation.longitude,
+  localisation,
   typologies: lieuCarto?.fiche.typologies ?? null,
 })
 

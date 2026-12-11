@@ -59,13 +59,13 @@ const COLONNES_PAR_SECTION = {
     coop: ['publicsSpecifiquementAdresses', 'priseEnChargeSpecifique'],
     registre: ['publicsSpecifiquementAdresses', 'priseEnChargeSpecifique'],
   },
-} as const satisfies Record<SectionDeLaFiche, DecoupeDeLaSection>
+} as const satisfies Record<SectionDeLaFiche['_tag'], DecoupeDeLaSection>
 
 const clefsDesSections = (
   sections: readonly SectionDeLaFiche[],
   cote: keyof DecoupeDeLaSection,
 ): ReadonlySet<string> =>
-  new Set(sections.flatMap((section) => COLONNES_PAR_SECTION[section][cote]))
+  new Set(sections.flatMap(({ _tag }) => COLONNES_PAR_SECTION[_tag][cote]))
 
 export const colonnesDuLieuDesSections = (
   colonnes: ColonnesDuLieu,

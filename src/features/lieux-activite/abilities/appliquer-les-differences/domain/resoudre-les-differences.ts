@@ -8,7 +8,10 @@ import {
 import type { Fiche } from '../../../domain/fiche'
 import type { UtilisateurId } from '../../../domain/identifiants/utilisateur-id'
 import type { Lieu } from '../../../domain/lieu'
+import { OrigineDuChoix } from '../../../domain/origine-du-choix'
 import { ModifieParUtilisateur } from '../../../domain/registre/tracabilite'
+
+const COOP = OrigineDuChoix('coop')
 
 type ChampDeLaFiche = Exclude<ChampATrancher, 'visibilite'>
 
@@ -33,7 +36,7 @@ export const resoudreLesDifferences = ({
   const reprisDeLaCoop = ecarts
     .map(({ champ }) => champ)
     .filter(estATrancher)
-    .filter((champ) => choix[champ] === 'coop')
+    .filter((champ) => choix[champ] === COOP)
 
   return {
     ...lieu,

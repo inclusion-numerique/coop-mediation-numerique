@@ -30,9 +30,11 @@ export const lieuxAuMemeEndroit: LieuxAuMemeEndroit = async ({
         typologies: true,
       },
     })
-  ).map((candidat) => ({
+  ).map(({ latitude, longitude, ...candidat }) => ({
     ...candidat,
     id: LieuId(candidat.id),
+    localisation:
+      latitude === null || longitude === null ? null : { latitude, longitude },
     codePostal: CodePostal.safe(candidat.codePostal),
     codeInsee:
       candidat.codeInsee === null ? null : CodeInsee.safe(candidat.codeInsee),

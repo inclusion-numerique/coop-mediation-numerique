@@ -52,7 +52,9 @@ export const lieuAMaterialiserDuLieuDecrit = ({
   commune: adresse.commune,
   codePostal: adresse.codePostal,
   codeInsee: adresse.codeInsee,
-  ...(adresse._tag === 'AdresseGeocodee'
-    ? { latitude: adresse.latitude, longitude: adresse.longitude }
-    : {}),
+  localisation:
+    adresse._tag === 'AdresseGeocodee'
+      ? { latitude: adresse.latitude, longitude: adresse.longitude }
+      : null,
+  typologies: null,
 })

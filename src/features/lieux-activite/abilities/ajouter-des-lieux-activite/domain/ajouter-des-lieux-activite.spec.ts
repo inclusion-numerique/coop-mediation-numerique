@@ -116,9 +116,9 @@ const candidat = (suppression: Date | null): LieuCandidatCoop => ({
   commune: 'Reims',
   codePostal: CodePostal('51100'),
   codeInsee: CodeInsee('51454'),
-  latitude: 49.25,
-  longitude: 4.03,
+  localisation: { latitude: 49.25, longitude: 4.03 },
   suppression,
+  typologies: null,
 })
 
 const fiche: Fiche = {

@@ -8,7 +8,7 @@ import { Fragment, useState } from 'react'
 import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { APPLIQUER_LES_DIFFERENCES_ACTION_KEY } from '../../action/appliquer-les-differences.key'
-import type { OrigineDuChoix } from '../../domain'
+import { OrigineDuChoix } from '../../domain'
 import { APPLIQUER_LES_DIFFERENCES_ECHECS } from '../labels/appliquer-les-differences-echecs.labels'
 import type { DifferenceAffichee } from '../presenters/reprise-externe.presenter'
 import type { ValeurAffichee } from '../presenters/valeur-affichee.presenter'
@@ -18,6 +18,10 @@ const modale = createModal({
   id: 'differences-avec-la-cartographie',
   isOpenedByDefault: false,
 })
+
+const COOP = OrigineDuChoix('coop')
+
+const REGISTRE = OrigineDuChoix('registre')
 
 const CHAMP_EN_COLONNES = 'typologies'
 
@@ -67,8 +71,8 @@ const Ecart = ({
     <div className="fr-fieldset__content">
       {(
         [
-          { origine: 'registre', valeur: difference.registre, aide: 'Proposé' },
-          { origine: 'coop', valeur: difference.coop, aide: 'Votre saisie' },
+          { origine: REGISTRE, valeur: difference.registre, aide: 'Proposé' },
+          { origine: COOP, valeur: difference.coop, aide: 'Votre saisie' },
         ] as const
       ).map(({ origine, valeur, aide }) => (
         <div className="fr-radio-group" key={origine}>
@@ -105,8 +109,8 @@ const EcartSignale = ({ difference }: { difference: DifferenceAffichee }) => (
     </p>
     {(
       [
-        { origine: 'registre', valeur: difference.registre, aide: 'Retenu' },
-        { origine: 'coop', valeur: difference.coop, aide: 'Votre saisie' },
+        { origine: REGISTRE, valeur: difference.registre, aide: 'Retenu' },
+        { origine: COOP, valeur: difference.coop, aide: 'Votre saisie' },
       ] as const
     ).map(({ origine, valeur, aide }) => (
       <div className="fr-mb-2v fr-text--sm" key={origine}>
@@ -139,8 +143,7 @@ export const ModaleDesDifferences = ({
   const [choix, setChoix] = useState<Record<string, OrigineDuChoix>>({})
   const [enCours, setEnCours] = useState(false)
 
-  const origineDe = (champ: string): OrigineDuChoix =>
-    choix[champ] ?? 'registre'
+  const origineDe = (champ: string): OrigineDuChoix => choix[champ] ?? REGISTRE
 
   const appliquer = async () => {
     setEnCours(true)

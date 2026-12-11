@@ -29,8 +29,6 @@ export type InscriptionPourLaCorrelation =
     typeof inscriptionPourLaCorrelation
   >
 
-const coordonneesIllisibles = { latitude: null, longitude: null }
-
 export const candidatDuRegistre = (
   inscription: InscriptionPourLaCorrelation,
 ): LieuCandidat | null =>
@@ -46,7 +44,7 @@ export const candidatDuRegistre = (
           inscription.adresse.codeInsee === null
             ? null
             : CodeInsee.safe(inscription.adresse.codeInsee),
-        ...coordonneesIllisibles,
+        localisation: null,
         suppression: null,
         typologies: inscription.typologies,
       }

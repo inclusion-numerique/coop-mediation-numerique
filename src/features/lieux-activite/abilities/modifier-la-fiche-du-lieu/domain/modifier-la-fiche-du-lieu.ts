@@ -57,7 +57,7 @@ export const modifierLaFicheDuLieu =
     const enregistree: SectionsEnregistrees = {
       _tag: 'Enregistree',
       lieu: verifie.data,
-      sections: [modification.section],
+      sections: [{ _tag: modification._tag }],
     }
 
     await enregistrer({

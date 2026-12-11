@@ -35,9 +35,6 @@ describe('l’inscription du registre, présentée à la corrélation', () => {
   })
 
   it('ne présente jamais de coordonnées', () => {
-    const candidat = candidatDuRegistre(inscription())
-
-    expect(candidat?.latitude).toBeNull()
-    expect(candidat?.longitude).toBeNull()
+    expect(candidatDuRegistre(inscription())?.localisation).toBeNull()
   })
 })

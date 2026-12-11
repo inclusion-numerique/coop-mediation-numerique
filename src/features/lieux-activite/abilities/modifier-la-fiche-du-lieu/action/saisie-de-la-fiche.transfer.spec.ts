@@ -35,7 +35,7 @@ describe('la saisie devient un modèle du domaine', () => {
   describe('informations générales', () => {
     it('compose l’adresse et la localisation depuis la réponse BAN', () => {
       expect(depuisLaSaisie(informationsGenerales)).toMatchObject({
-        section: 'InformationsGenerales',
+        _tag: 'InformationsGenerales',
         adresse: {
           voie: '12 rue de la Paix',
           commune: 'Reims',
@@ -56,7 +56,7 @@ describe('la saisie devient un modèle du domaine', () => {
       ({ lieuItinerant, itinerance }) => {
         expect(
           depuisLaSaisie({ ...informationsGenerales, lieuItinerant }),
-        ).toMatchObject({ section: 'InformationsGenerales', itinerance })
+        ).toMatchObject({ _tag: 'InformationsGenerales', itinerance })
       },
     )
 
@@ -68,7 +68,7 @@ describe('la saisie devient un modèle du domaine', () => {
           nomUsage: 'UN NOM D’USAGE',
         }),
       ).toMatchObject({
-        section: 'InformationsGenerales',
+        _tag: 'InformationsGenerales',
         pivot: null,
         nomUsage: null,
       })
@@ -87,7 +87,7 @@ describe('la saisie devient un modèle du domaine', () => {
           horairesComment: null,
         }),
       ).toMatchObject({
-        section: 'InformationsPratiques',
+        _tag: 'InformationsPratiques',
         sitesWeb: ['https://un.example.fr', 'https://deux.example.fr'],
       })
     })
@@ -106,7 +106,7 @@ describe('la saisie devient un modèle du domaine', () => {
           fraisACharge: [],
         }),
       ).toMatchObject({
-        section: 'ModalitesAccesAuService',
+        _tag: 'ModalitesAccesAuService',
         modalitesAcces: [
           ModaliteAcces.ContacterParMail,
           ModaliteAcces.SePresenter,
@@ -127,7 +127,7 @@ describe('la saisie devient un modèle du domaine', () => {
           priseEnChargeSpecifique: [],
         }),
       ).toMatchObject({
-        section: 'TypesDePublicsAccueillis',
+        _tag: 'TypesDePublicsAccueillis',
         publicsSpecifiquementAdresses: [],
       })
     })

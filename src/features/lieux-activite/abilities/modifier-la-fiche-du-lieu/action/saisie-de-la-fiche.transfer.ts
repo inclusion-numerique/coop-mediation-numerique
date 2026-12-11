@@ -37,7 +37,7 @@ type Saisie<Section extends SaisieDeSection['section']> = Extract<
 
 type Modification<Section extends SaisieDeSection['section']> = Extract<
   ModificationLieu,
-  { section: Section }
+  { _tag: Section }
 >
 
 const informationsGenerales = (
@@ -46,7 +46,7 @@ const informationsGenerales = (
   const immatriculation = pivotSaisi(saisie.siret)
 
   return {
-    section: 'InformationsGenerales',
+    _tag: 'InformationsGenerales',
     nom: Nom(saisie.nom),
     adresse: adresseSaisie(saisie.adresseBan, saisie.complementAdresse),
     localisation: localisationSaisie(saisie.adresseBan),
@@ -62,7 +62,7 @@ const informationsGenerales = (
 const visibiliteCartographie = (
   saisie: Saisie<'VisibiliteCartographie'>,
 ): Modification<'VisibiliteCartographie'> => ({
-  section: 'VisibiliteCartographie',
+  _tag: 'VisibiliteCartographie',
   visibilite: VisibiliteCartographie(
     saisie.visiblePourCartographieNationale ? 'Publie' : 'NonPublie',
   ),
@@ -71,7 +71,7 @@ const visibiliteCartographie = (
 const informationsPratiques = (
   saisie: Saisie<'InformationsPratiques'>,
 ): Modification<'InformationsPratiques'> => ({
-  section: 'InformationsPratiques',
+  _tag: 'InformationsPratiques',
   sitesWeb: sitesWebSaisis(saisie.siteWeb),
   ficheAccesLibre: ficheAccesLibreSaisie(saisie.ficheAccesLibre),
   priseRdv: urlSaisie(saisie.priseRdv),
@@ -81,7 +81,7 @@ const informationsPratiques = (
 const description = (
   saisie: Saisie<'Description'>,
 ): Modification<'Description'> => ({
-  section: 'Description',
+  _tag: 'Description',
   presentation: presentationSaisie(
     saisie.presentationResume,
     saisie.presentationDetail,
@@ -92,7 +92,7 @@ const description = (
 const servicesEtAccompagnement = (
   saisie: Saisie<'ServicesEtAccompagnement'>,
 ): Modification<'ServicesEtAccompagnement'> => ({
-  section: 'ServicesEtAccompagnement',
+  _tag: 'ServicesEtAccompagnement',
   services: Services(saisie.services),
   modalitesAccompagnement: ModalitesAccompagnement(
     saisie.modalitesAccompagnement,
@@ -102,7 +102,7 @@ const servicesEtAccompagnement = (
 const modalitesAccesAuService = (
   saisie: Saisie<'ModalitesAccesAuService'>,
 ): Modification<'ModalitesAccesAuService'> => ({
-  section: 'ModalitesAccesAuService',
+  _tag: 'ModalitesAccesAuService',
   modalitesAcces: ModalitesAcces(modalitesAccesSaisies(saisie)),
   telephone: telephoneSaisi(saisie.parTelephone, saisie.numeroTelephone),
   courriels: courrielsSaisis(saisie.parMail, saisie.adresseMail),
@@ -112,7 +112,7 @@ const modalitesAccesAuService = (
 const typesDePublicsAccueillis = (
   saisie: Saisie<'TypesDePublicsAccueillis'>,
 ): Modification<'TypesDePublicsAccueillis'> => ({
-  section: 'TypesDePublicsAccueillis',
+  _tag: 'TypesDePublicsAccueillis',
   publicsSpecifiquementAdresses: PublicsSpecifiquementAdresses(
     saisie.toutPublic ? [] : saisie.publicsSpecifiquementAdresses,
   ),

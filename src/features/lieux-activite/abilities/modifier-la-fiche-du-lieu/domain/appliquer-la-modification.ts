@@ -108,7 +108,7 @@ const typesDePublicsAccueillis = (
 })
 
 const ficheParSection: {
-  [Section in SectionDeLaFiche]: (
+  [Section in SectionDeLaFiche['_tag']]: (
     fiche: Fiche,
     modification: Modification<Section>,
   ) => Fiche
@@ -122,10 +122,10 @@ const ficheParSection: {
   TypesDePublicsAccueillis: typesDePublicsAccueillis,
 }
 
-const ficheApres = <Section extends SectionDeLaFiche>(
+const ficheApres = <Section extends SectionDeLaFiche['_tag']>(
   fiche: Fiche,
   modification: Modification<Section>,
-): Fiche => ficheParSection[modification.section](fiche, modification)
+): Fiche => ficheParSection[modification._tag](fiche, modification)
 
 const identiteSireneApres = (
   lieu: Lieu,
@@ -139,15 +139,15 @@ const identiteSireneApres = (
 
 const enveloppeApres = (lieu: Lieu, modification: ModificationLieu) => ({
   visibilite:
-    modification.section === 'VisibiliteCartographie'
+    modification._tag === 'VisibiliteCartographie'
       ? modification.visibilite
       : lieu.visibilite,
   banId:
-    modification.section === 'InformationsGenerales'
+    modification._tag === 'InformationsGenerales'
       ? modification.banId
       : lieu.banId,
   identiteSirene:
-    modification.section === 'InformationsGenerales'
+    modification._tag === 'InformationsGenerales'
       ? identiteSireneApres(lieu, modification.pivot, modification.nomUsage)
       : lieu.identiteSirene,
 })

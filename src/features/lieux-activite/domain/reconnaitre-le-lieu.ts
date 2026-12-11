@@ -18,7 +18,7 @@ const endroitDe = ({
   codeInsee,
   codePostal,
 }: LieuAMaterialiser): Endroit | null =>
-  codeInsee ? Endroit({ codeInsee, codePostal }) : null
+  codeInsee === null ? null : Endroit({ codeInsee, codePostal })
 
 const auMemeEndroit =
   (endroit: Endroit) =>

@@ -125,29 +125,29 @@ const fiche: FicheDuLieu = {
 }
 
 const publication: ModificationLieu = {
-  section: 'VisibiliteCartographie',
+  _tag: 'VisibiliteCartographie',
   visibilite: VisibiliteCartographie('Publie'),
 }
 
 const retrait: ModificationLieu = {
-  section: 'VisibiliteCartographie',
+  _tag: 'VisibiliteCartographie',
   visibilite: VisibiliteCartographie('NonPublie'),
 }
 
 const description: ModificationLieu = {
-  section: 'Description',
+  _tag: 'Description',
   presentation: null,
   formationsLabels: FormationsLabels([]),
 }
 
 const servicesRetires: ModificationLieu = {
-  section: 'ServicesEtAccompagnement',
+  _tag: 'ServicesEtAccompagnement',
   services: Services([]),
   modalitesAccompagnement: ModalitesAccompagnement([]),
 }
 
 const servicesConserves: ModificationLieu = {
-  section: 'ServicesEtAccompagnement',
+  _tag: 'ServicesEtAccompagnement',
   services: Services([Service.AideAuxDemarchesAdministratives]),
   modalitesAccompagnement: ModalitesAccompagnement([]),
 }
@@ -188,7 +188,7 @@ describe('modifier la fiche d’un lieu', () => {
         data: {
           _tag: 'Enregistree',
           lieu: { ...publieAvecAdresse, tracabilite: modifiee },
-          sections: ['VisibiliteCartographie'],
+          sections: [{ _tag: 'VisibiliteCartographie' }],
         },
       },
     },
@@ -204,7 +204,7 @@ describe('modifier la fiche d’un lieu', () => {
         data: {
           _tag: 'Enregistree',
           lieu: { ...sansAdresseChoisie, tracabilite: modifiee },
-          sections: ['VisibiliteCartographie'],
+          sections: [{ _tag: 'VisibiliteCartographie' }],
         },
       },
     },
@@ -226,7 +226,7 @@ describe('modifier la fiche d’un lieu', () => {
         data: {
           _tag: 'Enregistree',
           lieu: { ...publieAvecAdresse, tracabilite: modifiee },
-          sections: ['ServicesEtAccompagnement'],
+          sections: [{ _tag: 'ServicesEtAccompagnement' }],
         },
       },
     },
@@ -243,7 +243,7 @@ describe('modifier la fiche d’un lieu', () => {
             fiche: { ...sansAdresseChoisie.fiche, services: Services([]) },
             tracabilite: modifiee,
           },
-          sections: ['ServicesEtAccompagnement'],
+          sections: [{ _tag: 'ServicesEtAccompagnement' }],
         },
       },
     },
@@ -256,7 +256,7 @@ describe('modifier la fiche d’un lieu', () => {
         data: {
           _tag: 'Enregistree',
           lieu: { ...publieSansAdresseNiService, tracabilite: modifiee },
-          sections: ['Description'],
+          sections: [{ _tag: 'Description' }],
         },
       },
     },
@@ -304,7 +304,7 @@ const informationsGenerales: Omit<
   Modification<'InformationsGenerales'>,
   'pivot'
 > = {
-  section: 'InformationsGenerales',
+  _tag: 'InformationsGenerales',
   nom: Nom('La Maison du Port'),
   adresse: renseigne.fiche.adresse,
   localisation: null,
@@ -356,7 +356,7 @@ describe('ce que la modification d’une section change au lieu', () => {
       cas: 'préserve téléphone et courriels quand on édite les informations pratiques',
       lieu: renseigne,
       modification: {
-        section: 'InformationsPratiques',
+        _tag: 'InformationsPratiques',
         sitesWeb: [Url('https://nouveau.example.fr')],
         ficheAccesLibre: null,
         priseRdv: null,
@@ -380,7 +380,7 @@ describe('ce que la modification d’une section change au lieu', () => {
       cas: 'laisse vider un site web, ce que la projection legacy ne permettait pas',
       lieu: renseigne,
       modification: {
-        section: 'InformationsPratiques',
+        _tag: 'InformationsPratiques',
         sitesWeb: [],
         ficheAccesLibre: null,
         priseRdv: null,
@@ -403,7 +403,7 @@ describe('ce que la modification d’une section change au lieu', () => {
       cas: 'préserve les sites web et les modalités venues d’ailleurs quand on édite les modalités d’accès',
       lieu: renseigne,
       modification: {
-        section: 'ModalitesAccesAuService',
+        _tag: 'ModalitesAccesAuService',
         modalitesAcces: ModalitesAcces([ModaliteAcces.Telephoner]),
         telephone: Telephone('+33180059881'),
         courriels: [],
@@ -430,7 +430,7 @@ describe('ce que la modification d’une section change au lieu', () => {
       cas: 'enregistre les courriels saisis et laisse retirer les modalités que le formulaire gouverne',
       lieu: renseigne,
       modification: {
-        section: 'ModalitesAccesAuService',
+        _tag: 'ModalitesAccesAuService',
         modalitesAcces: ModalitesAcces([]),
         telephone: null,
         courriels: [Courriel('accueil@example.fr')],
@@ -454,7 +454,7 @@ describe('ce que la modification d’une section change au lieu', () => {
       cas: 'enregistre la description sans toucher au reste',
       lieu: renseigne,
       modification: {
-        section: 'Description',
+        _tag: 'Description',
         presentation: Presentation({ resume: 'Un nouveau résumé' }),
         formationsLabels: FormationsLabels([
           FormationLabel.FabriquesDeTerritoire,
@@ -476,7 +476,7 @@ describe('ce que la modification d’une section change au lieu', () => {
       cas: 'enregistre les publics accueillis sans toucher au reste',
       lieu: renseigne,
       modification: {
-        section: 'TypesDePublicsAccueillis',
+        _tag: 'TypesDePublicsAccueillis',
         publicsSpecifiquementAdresses: PublicsSpecifiquementAdresses([
           PublicSpecifiquementAdresse.Jeunes,
         ]),
@@ -502,7 +502,7 @@ describe('ce que la modification d’une section change au lieu', () => {
       cas: 'ne déborde pas des services sur les autres sections',
       lieu: renseigne,
       modification: {
-        section: 'ServicesEtAccompagnement',
+        _tag: 'ServicesEtAccompagnement',
         services: Services([Service.LoisirsEtCreationsNumeriques]),
         modalitesAccompagnement: ModalitesAccompagnement([]),
       },
@@ -578,7 +578,7 @@ describe('ce que la modification d’une section change au lieu', () => {
       data: {
         _tag: 'Enregistree',
         lieu: attendu,
-        sections: [modification.section],
+        sections: [{ _tag: modification._tag }],
       },
     })
   })
