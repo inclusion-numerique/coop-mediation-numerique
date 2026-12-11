@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { utilisateursActifsPresentes } from '../presenters/utilisateurs-actifs.presenter'
 import StatistiquesPubliquesPage from './StatistiquesPubliquesPage'
 
@@ -102,5 +103,17 @@ export const Nominal: Story = {
         },
       ],
     }),
+  },
+}
+
+export const EnCumule: Story = {
+  name: 'Les accompagnements peuvent se lire en cumulé',
+  tags: ['interaction'],
+  args: Nominal.args ?? {},
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.queryByText(/^300\s000$/)).not.toBeInTheDocument()
+    await userEvent.click(canvas.getByRole('radio', { name: 'En cumulé' }))
+
+    await canvas.findByText(/^300\s000$/)
   },
 }

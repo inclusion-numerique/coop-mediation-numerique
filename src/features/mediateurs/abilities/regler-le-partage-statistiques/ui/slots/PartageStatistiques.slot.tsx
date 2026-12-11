@@ -115,7 +115,13 @@ const LigneDePartage = ({
         )}
         <ToggleSwitch
           disabled={enCours}
-          label={null}
+          label={
+            <span className="fr-sr-only">
+              {titre === null
+                ? 'Lien de partage public'
+                : `Lien de partage public : ${titre}`}
+            </span>
+          }
           checked={partage}
           labelPosition="left"
           showCheckedHint={false}

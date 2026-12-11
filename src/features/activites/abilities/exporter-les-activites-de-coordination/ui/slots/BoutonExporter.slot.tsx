@@ -61,7 +61,7 @@ export const BoutonExporter = ({
         ) : (
           <p className="fr-my-6v">
             Vous n’avez pas appliqué de filtre, toutes les activités seront
-            exportés.
+            exportées.
           </p>
         )}
         <p className="fr-text-label--blue-france fr-text--sm">

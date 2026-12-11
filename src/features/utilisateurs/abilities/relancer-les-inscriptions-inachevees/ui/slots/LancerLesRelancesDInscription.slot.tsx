@@ -21,7 +21,7 @@ export const LancerLesRelancesDInscription = () => {
           ? {
               priority: 'success',
               message:
-                'Envoie des mails de relance aux utilisateurs en cours d’inscription effectué',
+                'Envoi des mails de relance aux utilisateurs en cours d’inscription effectué',
             }
           : {
               priority: 'error',

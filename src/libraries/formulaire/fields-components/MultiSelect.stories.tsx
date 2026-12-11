@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import MultiSelect from './MultiSelect'
 
@@ -66,4 +67,24 @@ export const EnErreur: Story = {
 export const Desactive: Story = {
   name: 'Désactivé',
   render: () => <Demonstration valeur={[]} enAttente />,
+}
+
+export const ChoixSuccessifs: Story = {
+  name: 'Une option déjà choisie ne peut pas l’être deux fois',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur={['demarches']} />,
+  play: async ({ canvas, userEvent }) => {
+    const champ = await canvas.findByRole('combobox', {
+      name: /Services proposés/,
+    })
+    await userEvent.selectOptions(champ, 'securite')
+
+    await expect(
+      canvas.getByRole('option', { name: 'Aide aux démarches' }),
+    ).toBeDisabled()
+    await expect(
+      canvas.getByRole('option', { name: 'Sécurité numérique' }),
+    ).toBeDisabled()
+    await expect(champ).toHaveValue('')
+  },
 }

@@ -119,6 +119,10 @@ export const AjouterDesLieuxActivitePage = ({
   })
 
   const isSubmitting = useSelector(form.store, (state) => state.isSubmitting)
+  const panierError = useSelector(
+    form.store,
+    (state) => state.fieldMeta.lieux?.errors.at(0)?.message,
+  )
   const isHydrated = useHydrated()
   const isPending = isSubmitting || !isHydrated
 
@@ -195,8 +199,10 @@ export const AjouterDesLieuxActivitePage = ({
           )}
         </form.AppField>
 
-        {rechercheError && (
-          <p className="fr-text-default--error fr-text--sm">{rechercheError}</p>
+        {(panierError ?? rechercheError) && (
+          <p className="fr-text-default--error fr-text--sm">
+            {panierError ?? rechercheError}
+          </p>
         )}
 
         <div className="fr-mt-2v">

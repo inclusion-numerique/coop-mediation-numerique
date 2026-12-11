@@ -2,6 +2,7 @@
 
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
+import { useIsModalOpen } from '@codegouvfr/react-dsfr/Modal/useIsModalOpen'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { inject } from '@/libraries/nextjs/injection'
@@ -25,6 +26,8 @@ export const BoutonSupprimerLeCompte = ({
   const router = useRouter()
   const [enCours, demarrer] = useTransition()
   const [confirmation, setConfirmation] = useState('')
+  useIsModalOpen(SuppressionModal, { onConceal: () => setConfirmation('') })
+
   const estConfirme = confirmation.trim().toLowerCase() === 'oui'
 
   const supprimer = () =>
@@ -59,13 +62,11 @@ export const BoutonSupprimerLeCompte = ({
           {
             children: 'Annuler',
             priority: 'secondary',
-            onClick: () => {
-              setConfirmation('')
-              SuppressionModal.close()
-            },
+            onClick: SuppressionModal.close,
           },
           {
             children: 'Supprimer',
+            doClosesModal: false,
             disabled: !estConfirme,
             onClick: supprimer,
             ...buttonLoadingClassname(enCours, 'fr-btn--danger'),

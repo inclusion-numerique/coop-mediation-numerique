@@ -1,7 +1,7 @@
 const FICHIER_DE_TEST =
-  '[.](?:spec|integration|stories|cy|steps|cucumber|test)[.]tsx?$|/fixtures/'
+  '[.](?:spec|integration|stories|steps|cucumber|test)[.]tsx?$|/fixtures/'
 
-const TEST_UNITAIRE = '[.](?:spec|stories|cy)[.]tsx?$'
+const TEST_UNITAIRE = '[.](?:spec|stories)[.]tsx?$'
 
 const TEST_DE_COMPOSITION = '[.](?:integration|steps|cucumber)[.]ts$|/fixtures/'
 
@@ -654,7 +654,7 @@ const COUCHES = [
       "Un slot est injecté par app/ : ni une page, ni un layout, ni un composant, ni un formulaire ne l'importe",
     from: {
       path: '^src/features/.+/ui/(?:pages|layouts|components|forms)/',
-      pathNot: '[.](?:stories|cy)[.]tsx$',
+      pathNot: '[.]stories[.]tsx$',
     },
     to: { path: '^src/features/.+/ui/slots/' },
   },
@@ -865,6 +865,21 @@ const ENVIRONNEMENTS = [
   },
 ]
 
+const INTERACTIONS = [
+  {
+    name: 'action-injectee-sans-test-d-interaction',
+    severity: 'error',
+    comment:
+      "Une action injectée est fournie par au moins une story, qui teste l'écran qui l'appelle (TS-13)",
+    from: { path: '[.]stories[.]tsx$' },
+    module: {
+      path: '^src/features/.+/action/.+[.]key[.]ts$',
+      pathNot: '/se-deconnecter[.]key[.]ts$',
+      numberOfDependentsLessThan: 1,
+    },
+  },
+]
+
 module.exports = {
   forbidden: [
     ...GLOBAL,
@@ -877,6 +892,7 @@ module.exports = {
     ...CLI_REGLES,
     ...CONFINEMENT_REGLES,
     ...ENVIRONNEMENTS,
+    ...INTERACTIONS,
   ],
   options: {
     doNotFollow: { path: ['node_modules', '^src/generated/'] },

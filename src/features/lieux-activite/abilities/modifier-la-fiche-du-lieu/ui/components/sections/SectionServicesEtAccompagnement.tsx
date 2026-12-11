@@ -26,7 +26,10 @@ export const SectionServicesEtAccompagnement = ({
   servicesEtAccompagnement: ServicesEtAccompagnementAffiches
   enregistrer: EnregistrerUneSection
 }) => {
-  const soumettre = useEnregistrementDeSection(id, enregistrer)
+  const { soumettre, estEnregistree } = useEnregistrementDeSection(
+    id,
+    enregistrer,
+  )
 
   const defaultValues: ValeursDeServicesEtAccompagnement = {
     section: 'ServicesEtAccompagnement',
@@ -54,6 +57,7 @@ export const SectionServicesEtAccompagnement = ({
       description="Sélectionnez les services proposés dans ce lieu."
       form={form}
       isPending={isPending}
+      estEnregistree={estEnregistree}
       isEmpty={servicesEtAccompagnement.estVide}
       emptyState={
         <EtatVide titre="Renseignez les services proposés pour que ce lieu soit trouvé par les personnes qui en ont besoin." />

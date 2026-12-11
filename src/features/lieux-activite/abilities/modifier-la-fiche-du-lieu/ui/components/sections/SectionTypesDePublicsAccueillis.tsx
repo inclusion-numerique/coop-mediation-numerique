@@ -26,7 +26,10 @@ export const SectionTypesDePublicsAccueillis = ({
   typesDePublicsAccueillis: TypesDePublicsAccueillisAffiches
   enregistrer: EnregistrerUneSection
 }) => {
-  const soumettre = useEnregistrementDeSection(id, enregistrer)
+  const { soumettre, estEnregistree } = useEnregistrementDeSection(
+    id,
+    enregistrer,
+  )
 
   const defaultValues: ValeursDeTypesDePublicsAccueillis = {
     section: 'TypesDePublicsAccueillis',
@@ -57,6 +60,7 @@ export const SectionTypesDePublicsAccueillis = ({
       title="Types de publics accueillis"
       form={form}
       isPending={isPending}
+      estEnregistree={estEnregistree}
       isEmpty={typesDePublicsAccueillis.estVide}
       emptyState={
         <EtatVide titre="Précisez les publics accueillis si ce lieu s’adresse à certains d’entre eux en particulier." />

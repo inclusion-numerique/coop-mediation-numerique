@@ -143,7 +143,7 @@ const ImportBeneficiairesAnalyseContent = ({
   return (
     <>
       <p className="fr-text--lg fr-text--bold fr-mb-6v">
-        Nous avons détécté{' '}
+        Nous avons détecté{' '}
         <span className="fr-text-title--blue-france">
           {rows.length} {pluriel(rows.length, 'bénéficiaire', 'bénéficiaires')}
         </span>

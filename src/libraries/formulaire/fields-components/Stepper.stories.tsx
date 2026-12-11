@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { useStore } from '@tanstack/react-form'
+import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { Stepper } from './Stepper'
 
@@ -66,4 +68,86 @@ export const EnErreur: Story = {
   render: () => (
     <Demonstration valeur={undefined} erreur="Veuillez renseigner un nombre" />
   ),
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const depart: { nombre: number | undefined } = { nombre: 3 }
+
+const SaisieSuivie = (limites: { max?: number; step?: number }) => {
+  const form = useAppForm({ defaultValues: depart })
+  const nombre = useStore(form.store, (state) => state.values.nombre)
+
+  return (
+    <form.AppForm>
+      <form.AppField name="nombre">
+        {(field) => (
+          <field.Stepper
+            isPending={false}
+            label="Nombre"
+            addTitle="Ajouter"
+            removeTitle="Retirer"
+            {...limites}
+          />
+        )}
+      </form.AppField>
+      <output aria-label="Nombre saisi">{String(nombre)}</output>
+    </form.AppForm>
+  )
+}
+
+const viderLeChamp = async ({ canvas, userEvent }: Scenario) =>
+  userEvent.clear(await canvas.findByRole('spinbutton'))
+
+const cliquerSur = async ({ canvas, userEvent }: Scenario, bouton: string) =>
+  userEvent.click(await canvas.findByRole('button', { name: bouton }))
+
+const nombreSaisi = ({ canvas }: Scenario) =>
+  canvas.getByLabelText('Nombre saisi')
+
+export const AjoutApresVidage: Story = {
+  name: 'Ajouter dans un champ vidé repart de zéro',
+  tags: ['interaction'],
+  render: () => <SaisieSuivie />,
+  play: async (scenario) => {
+    await viderLeChamp(scenario)
+    await cliquerSur(scenario, 'Ajouter')
+
+    await expect(nombreSaisi(scenario)).toHaveTextContent('1')
+  },
+}
+
+export const AjoutApresVidageAvecMaximum: Story = {
+  name: 'Ajouter dans un champ vidé repart de zéro, même avec un maximum',
+  tags: ['interaction'],
+  render: () => <SaisieSuivie max={10} />,
+  play: async (scenario) => {
+    await viderLeChamp(scenario)
+    await cliquerSur(scenario, 'Ajouter')
+
+    await expect(nombreSaisi(scenario)).toHaveTextContent(/^1$/)
+  },
+}
+
+export const RetraitApresVidage: Story = {
+  name: 'Retirer dans un champ vidé reste au minimum',
+  tags: ['interaction'],
+  render: () => <SaisieSuivie />,
+  play: async (scenario) => {
+    await viderLeChamp(scenario)
+    await cliquerSur(scenario, 'Retirer')
+
+    await expect(nombreSaisi(scenario)).toHaveTextContent('0')
+  },
+}
+
+export const Pas: Story = {
+  name: 'Ajouter avance du pas demandé',
+  tags: ['interaction'],
+  render: () => <SaisieSuivie step={5} />,
+  play: async (scenario) => {
+    await cliquerSur(scenario, 'Ajouter')
+
+    await expect(nombreSaisi(scenario)).toHaveTextContent('8')
+  },
 }

@@ -24,6 +24,7 @@ const EditCardTanStack = ({
   isEmpty = false,
   form,
   isPending,
+  estEnregistree = () => true,
   noRefresh,
 }: {
   id?: string | undefined
@@ -40,6 +41,7 @@ const EditCardTanStack = ({
   emptyState?: ReactNode | undefined
   form: AnyFormApi
   isPending: boolean
+  estEnregistree?: (() => boolean) | undefined
   noRefresh?: boolean | undefined
 }) => {
   const router = useRouter()
@@ -75,7 +77,7 @@ const EditCardTanStack = ({
         <form
           onSubmit={async (e) => {
             await handleSubmit(form)(e)
-            if (form.state.isValid) {
+            if (form.state.isValid && estEnregistree()) {
               setEditMode(false)
               if (!noRefresh) {
                 router.refresh()
@@ -90,6 +92,7 @@ const EditCardTanStack = ({
             buttons={[
               {
                 children: 'Annuler',
+                type: 'button',
                 priority: 'secondary',
                 onClick: () => {
                   form.reset()

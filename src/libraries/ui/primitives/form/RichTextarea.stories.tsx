@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { expect } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
 import { RichTextarea } from './RichTextarea'
 
 const meta: Meta<typeof RichTextarea> = {
@@ -51,5 +51,96 @@ export const EnErreur: Story = {
     await expect(
       await canvas.findByRole('textbox', { name: /Notes/ }),
     ).toHaveAccessibleDescription('Veuillez renseigner une note')
+  },
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const lienExistant = 'https://coop-numerique.anct.gouv.fr'
+
+const avecUnLien = { value: `<p><a href="${lienExistant}">La Coop</a></p>` }
+
+const champDuLien = async () =>
+  within(await screen.findByRole('dialog')).findByRole('textbox')
+
+const ouvrirLaModaleDuLien = async ({ canvas, userEvent }: Scenario) => {
+  await userEvent.click(await canvas.findByText('La Coop'))
+  await waitFor(() => expect(canvas.getByTestId('Lien-button')).toBeEnabled())
+  await waitFor(() =>
+    expect(
+      document.getElementById('rich-input-form-link-config'),
+    ).toHaveAttribute('data-fr-js-modal'),
+  )
+  await userEvent.click(canvas.getByTestId('Lien-button'))
+  const modale = await screen.findByRole('dialog')
+  await waitFor(() => expect(modale).toHaveClass('fr-modal--opened'))
+  await waitFor(() =>
+    expect(modale.contains(document.activeElement)).toBe(true),
+  )
+}
+
+const remplacerLeLien = async ({ userEvent }: Scenario, lien: string) => {
+  await userEvent.clear(await champDuLien())
+  await userEvent.type(await champDuLien(), lien)
+}
+
+const cliquerSur = ({ userEvent }: Scenario, bouton: string) =>
+  userEvent.click(screen.getByRole('button', { name: bouton }))
+
+export const LienExistant: Story = {
+  name: 'Le lien existant est proposé à la modification',
+  tags: ['interaction'],
+  args: avecUnLien,
+  play: async (scenario) => {
+    await ouvrirLaModaleDuLien(scenario)
+
+    await expect(await champDuLien()).toHaveValue(lienExistant)
+  },
+}
+
+export const LienVide: Story = {
+  name: 'Un lien vidé est refusé',
+  tags: ['interaction'],
+  args: avecUnLien,
+  play: async (scenario) => {
+    await ouvrirLaModaleDuLien(scenario)
+    await scenario.userEvent.clear(await champDuLien())
+    await cliquerSur(scenario, 'Modifier')
+
+    await expect(
+      await screen.findByText('Veuillez renseigner un lien valide'),
+    ).toBeVisible()
+  },
+}
+
+export const LienRemplace: Story = {
+  name: 'Modifier remplace le lien',
+  tags: ['interaction'],
+  args: avecUnLien,
+  play: async (scenario) => {
+    await ouvrirLaModaleDuLien(scenario)
+    await remplacerLeLien(scenario, 'https://inclusion-numerique.anct.gouv.fr')
+    await cliquerSur(scenario, 'Modifier')
+
+    await waitFor(() =>
+      expect(scenario.canvas.getByText('La Coop')).toHaveAttribute(
+        'href',
+        'https://inclusion-numerique.anct.gouv.fr',
+      ),
+    )
+  },
+}
+
+export const LienRetire: Story = {
+  name: 'Supprimer le lien garde le texte',
+  tags: ['interaction'],
+  args: avecUnLien,
+  play: async (scenario) => {
+    await ouvrirLaModaleDuLien(scenario)
+    await cliquerSur(scenario, 'Supprimer le lien')
+
+    await waitFor(() =>
+      expect(scenario.canvas.getByText('La Coop')).not.toHaveAttribute('href'),
+    )
   },
 }

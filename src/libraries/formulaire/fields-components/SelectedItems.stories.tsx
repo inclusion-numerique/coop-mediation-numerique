@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { SelectedItems } from './SelectedItems'
 
@@ -39,4 +40,24 @@ export const Nominal: Story = {
   render: () => (
     <Demonstration valeur={['Aide aux démarches', 'Sécurité numérique']} />
   ),
+}
+
+export const Retrait: Story = {
+  name: 'Cliquer sur un élément le retire de la sélection',
+  tags: ['interaction'],
+  render: () => (
+    <Demonstration valeur={['Aide aux démarches', 'Sécurité numérique']} />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      await canvas.findByRole('button', { name: /Aide aux démarches/ }),
+    )
+
+    await expect(
+      canvas.queryByRole('button', { name: /Aide aux démarches/ }),
+    ).not.toBeInTheDocument()
+    await expect(
+      canvas.getByRole('button', { name: /Sécurité numérique/ }),
+    ).toBeVisible()
+  },
 }

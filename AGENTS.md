@@ -50,7 +50,8 @@ pnpm test:integration                            # Integration tests: hit DATABA
 pnpm test:integration path/to/file.integration.ts  # Single integration test
 pnpm test:cucumber                               # BDD scenarios: same database caveat as integration tests
 pnpm test:stories                                # Renders every Storybook story in Chromium and runs its play function
-pnpm test:stories:captures                       # Same, and compares screenshots with captures/ (git-ignored; add --update to rewrite them)
+pnpm test:stories:captures                       # Same without the interaction stories, and compares screenshots with captures/ (git-ignored; add --update to rewrite them)
+pnpm test:interactions                           # Plays only the stories tagged `interaction`, which test a page or a slot by using it; add --coverage to measure them
 pnpm test:e2e                                    # E2E tests with Cypress, interactive
 pnpm cy run                                      # E2E tests with Cypress, headless
 ```
@@ -76,7 +77,7 @@ pnpm coverage:merge <lcov…>   # Merge lcov files (lcov) and build the per-file
 pnpm coverage:badge           # Write the badge into the report and print the totals as Markdown
 ```
 
-Coverage is measured the same way by Vitest and Cucumber, so their line counts can be added; the CI merges the three lcov files and publishes the report and the README badge with the documentation.
+Coverage is measured the same way by Vitest and Cucumber, so their line counts can be added; the CI merges the four lcov files (unit, integration, Cucumber, interaction) and publishes the report and the README badge with the documentation.
 
 ### Database
 
@@ -99,7 +100,7 @@ Architecture decisions and their rationale are recorded in `docs/decisions/`; th
 
 - **src**: the Next.js full-stack application (App Router, React Server Components), imported through the `@/` alias
 - **prisma**: Prisma schemas and migrations
-- **e2e**: Cypress tooling (support files, tasks, fixtures, simulated ProConnect, timings); `cypress.config.ts` sits at the root. Journeys across several pages live in `e2e/*.e2e.ts`, tests of a single page or route next to it in `src/app` as `page.test.ts` or `route.test.ts`, component tests next to their component as `*.cy.tsx`
+- **e2e**: Cypress tooling (support files, tasks, fixtures, simulated ProConnect, timings); `cypress.config.ts` sits at the root. Journeys across several pages live in `e2e/*.e2e.ts`, tests of a single page or route next to it in `src/app` as `page.test.ts` or `route.test.ts`; components are tested in their stories
 - **.storybook**: Storybook configuration; stories live next to their components in `src`
 - **infrastructure**: Infrastructure as code (HCL / OpenTofu for Scaleway)
 - **docker**: images of the application and of PostgreSQL

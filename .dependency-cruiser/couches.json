@@ -17,6 +17,7 @@
     "lieux-activite/abilities/ajouter-des-lieux-activite/action",
     "lieux-activite/abilities/ajouter-des-lieux-activite/domain",
     "lieux-activite/abilities/ajouter-des-lieux-activite/implementations/entrepot",
+    "lieux-activite/abilities/ajouter-des-lieux-activite/ui/pages",
     "lieux-activite/abilities/ajouter-des-lieux-activite/ui/presenters",
     "lieux-activite/abilities/apercevoir-la-fusion/domain",
     "lieux-activite/abilities/apercevoir-la-fusion/implementations/prisma",
@@ -48,7 +49,8 @@
     "lieux-activite/implementations/prisma",
     "lieux-activite/ui/forms",
     "lieux-activite/ui/labels",
-    "lieux-activite/ui/presenters"
+    "lieux-activite/ui/presenters",
+    "lieux-activite/ui/slots"
   ],
   "@gouvfr-anct/timetable-to-osm-opening-hours": [
     "lieux-activite/abilities/creer-lieu-activite/action",
@@ -158,7 +160,9 @@
     "employeuse/abilities/rattacher-a-une-employeuse/implementations/prisma",
     "lieux-activite/abilities/ajouter-des-lieux-activite/ui/forms",
     "lieux-activite/abilities/ajouter-des-lieux-activite/ui/pages",
+    "lieux-activite/abilities/creer-lieu-activite/ui/pages",
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/forms",
+    "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/pages",
     "lieux-activite/ui/forms"
   ],
   "libraries/code-postal": [

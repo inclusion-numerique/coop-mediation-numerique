@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { SittingAtATableIcon, TeacherIcon } from '@/libraries/pictograms/user'
 import { RadioButtons } from './RadioButtons'
@@ -93,4 +94,45 @@ export const Simples: Story = {
 export const EnErreur: Story = {
   name: 'En erreur',
   render: () => <Demonstration valeur="" erreur="Veuillez choisir un niveau" />,
+}
+
+export const Deselection: Story = {
+  name: 'Un second clic sur le choix le retire',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur="" />,
+  play: async ({ canvas, userEvent }) => {
+    const choix = await canvas.findByRole('radio', { name: /Autonome/ })
+    await userEvent.click(choix)
+    await expect(choix).toBeChecked()
+    await userEvent.click(choix)
+
+    await expect(choix).not.toBeChecked()
+  },
+}
+
+export const DeselectionDeLaValeurDeDepart: Story = {
+  name: 'Un second clic retire aussi un choix déjà enregistré',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur="autonome" />,
+  play: async ({ canvas, userEvent }) => {
+    const choix = await canvas.findByRole('radio', { name: /Autonome/ })
+    await userEvent.click(choix)
+
+    await expect(choix).not.toBeChecked()
+  },
+}
+
+export const DeselectionDUnAutreChoix: Story = {
+  name: 'Retirer un nouveau choix ne rétablit pas l’ancien',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur="autonome" />,
+  play: async ({ canvas, userEvent }) => {
+    const autreChoix = await canvas.findByRole('radio', { name: /Accompagné/ })
+    await userEvent.click(autreChoix)
+    await userEvent.click(autreChoix)
+
+    await expect(
+      canvas.getByRole('radio', { name: /Autonome/ }),
+    ).not.toBeChecked()
+  },
 }

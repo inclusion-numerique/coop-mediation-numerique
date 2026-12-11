@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { within } from 'storybook/test'
 import { provide } from '@/libraries/nextjs/injection'
 import { SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY } from '../../../../action/supprimer-une-activite-de-mediation.key'
 import {
@@ -195,4 +196,19 @@ export const AucunResultat: Story = {
 export const AucuneActivite: Story = {
   name: 'Aucune activité',
   args: { tableau: null },
+}
+
+export const Detail: Story = {
+  name: 'Le détail d’une activité s’ouvre depuis sa ligne',
+  tags: ['interaction'],
+  args: AvecActivites.args ?? {},
+  play: async ({ canvas, userEvent }) => {
+    const [, deuxieme] = await canvas.findAllByRole('button', {
+      name: 'Voir le détail',
+    })
+    await userEvent.click(deuxieme as HTMLElement)
+
+    const modale = within(await canvas.findByRole('dialog'))
+    await modale.findByText(/Médiathèque fictive/)
+  },
 }

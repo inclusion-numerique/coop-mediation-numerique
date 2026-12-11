@@ -57,7 +57,6 @@
     "nextjs",
     "ui"
   ],
-  "node:e2e/support/monter-avec-l-url.tsx": ["etat-d-url"],
   "node:fs": ["chemins", "emails"],
   "node:path": ["chemins", "emails"],
   "node:url": ["chemins"],

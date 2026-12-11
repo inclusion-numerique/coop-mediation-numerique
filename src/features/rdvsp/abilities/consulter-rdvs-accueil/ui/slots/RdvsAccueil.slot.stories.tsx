@@ -1,13 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
 import { RdvId } from '@/features/rdvsp/domain/identifiants/rdv-id'
 import { StatutPresence } from '@/features/rdvsp/domain/rdv/statut-presence'
+import {
+  ServerActionError,
+  type ServerActionResult,
+  ServerActionSuccess,
+} from '@/libraries/nextjs'
 import { provide } from '@/libraries/nextjs/injection'
+import { ActionTemoin, donneesEnvoyees } from '@/libraries/nextjs/temoin'
 import { success } from '@/libraries/result'
 import { RAFRAICHIR_ACCUEIL_RDV_ACTION_KEY } from '../../action/rafraichir-accueil-rdv.key'
 import type {
   DonneesAccueilRdv,
   RdvEnUneLigne,
 } from '../../domain/donnees-accueil-rdv'
+import type { RafraichissementAccueil } from '../../domain/rafraichissement-accueil'
 import type { WidgetRdvAccueil } from '../../domain/widget-rdv'
 import { RdvIntegrationErreurAlerte } from './RdvIntegrationErreurAlerte.slot'
 import RdvsAccueil from './RdvsAccueil.slot'
@@ -145,5 +153,63 @@ export const Masque: Story = {
     alerte,
     liens,
     widget: { _tag: 'masque' },
+  },
+}
+
+const quiRafraichit =
+  (
+    reponse: ServerActionResult<
+      RafraichissementAccueil,
+      'SynchronisationEchouee'
+    >,
+  ): Decorator =>
+  (Story) => (
+    <ActionTemoin bind={RAFRAICHIR_ACCUEIL_RDV_ACTION_KEY} reponse={reponse}>
+      {Story()}
+    </ActionTemoin>
+  )
+
+const aSynchroniser: Story['args'] = {
+  user,
+  synchroniserAuChargement: true,
+  alerte,
+  liens,
+  widget: avecDonnees({}),
+}
+
+export const RafraichiALArrivee: Story = {
+  name: 'Les rendez-vous rafraîchis à l’arrivée remplacent ceux affichés',
+  tags: ['interaction'],
+  args: aSynchroniser,
+  decorators: [
+    quiRafraichit(
+      ServerActionSuccess({
+        _tag: 'rafraichi',
+        changements: 1,
+        widget: avecDonnees({ passes: 4, honores: 3 }),
+      }),
+    ),
+  ],
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByText('7')).toBeVisible()
+    await expect(donneesEnvoyees(canvas)).toHaveLength(1)
+  },
+}
+
+export const RafraichissementEnEchec: Story = {
+  name: 'Un rafraîchissement en échec garde les rendez-vous affichés',
+  tags: ['interaction'],
+  args: aSynchroniser,
+  decorators: [quiRafraichit(ServerActionError('SynchronisationEchouee'))],
+  play: async ({ canvas }) => {
+    await waitFor(() => expect(donneesEnvoyees(canvas)).toHaveLength(1))
+    await waitFor(() =>
+      expect(
+        canvas.queryByText('Synchronisation des rendez-vous'),
+      ).not.toBeInTheDocument(),
+    )
+    await expect(
+      canvas.getByText('Vous n’avez pas de rendez-vous à venir'),
+    ).toBeVisible()
   },
 }

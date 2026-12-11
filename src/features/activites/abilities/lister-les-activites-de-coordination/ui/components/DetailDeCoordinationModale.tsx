@@ -1,6 +1,7 @@
 'use client'
 
 import Button from '@codegouvfr/react-dsfr/Button'
+import { useIsModalOpen } from '@codegouvfr/react-dsfr/Modal/useIsModalOpen'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { type ReactNode, useState } from 'react'
 import { hrefDeLActivite } from '@/features/activites/ui/presenters/liens.presenter'
@@ -53,6 +54,10 @@ export const DetailDeCoordinationModale = () => {
   const recherche = useSearchParams().toString()
   const [confirmation, setConfirmation] = useState(false)
   const [enCours, setEnCours] = useState(false)
+
+  useIsModalOpen(DetailDeCoordinationDynamicModal, {
+    onConceal: () => setConfirmation(false),
+  })
 
   if (detail == null) return null
 

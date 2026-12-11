@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation'
 import { validerAction } from '@/app/_actions/inscription/valider.action'
-import { rechercherUnLieuActiviteAction } from '@/app/_actions/lieux-activite/rechercher-un-lieu-activite.action'
 import { metadataTitle } from '@/configuration/projet'
 import { aTermineSonInscription } from '@/features/authentification/domain/page-d-accueil'
 import { aUneStructureEmployeuse } from '@/features/authentification/domain/utilisateur-de-la-session'
@@ -23,7 +22,6 @@ import {
 } from '@/features/inscription/domain'
 import { employeuseAffichee } from '@/features/inscription/ui/presenters/employeuse-affichee.presenter'
 import { listerLesLieuxPourLInscription } from '@/features/lieux-activite/abilities/lister-les-lieux-pour-l-inscription/implementations/prisma/lister-les-lieux-pour-l-inscription.query'
-import { RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY } from '@/features/lieux-activite/abilities/rechercher-un-lieu-activite/action/rechercher-un-lieu-activite.key'
 import { CarteDuLieuSaisi } from '@/features/lieux-activite/ui/slots/CarteDuLieuSaisi.slot'
 import { ActionBinder } from '@/libraries/nextjs/injection'
 
@@ -75,25 +73,18 @@ const RecapitulatifPageRoute = async () => {
   })
 
   return (
-    <ActionBinder
-      bind={RECHERCHER_UN_LIEU_ACTIVITE_ACTION_KEY}
-      to={rechercherUnLieuActiviteAction}
-    >
-      <ActionBinder bind={VALIDER_ACTION_KEY} to={validerAction}>
-        <RecapitulatifPage
-          data={data}
-          cartesDesLieux={data.lieuxActivite.map((lieu) => (
-            <CarteDuLieuSaisi key={lieu.id} lieu={lieu} />
-          ))}
-          carteEmployeuse={
-            data.structureEmployeuse && (
-              <StructureAdministrativeCard
-                structure={data.structureEmployeuse}
-              />
-            )
-          }
-        />
-      </ActionBinder>
+    <ActionBinder bind={VALIDER_ACTION_KEY} to={validerAction}>
+      <RecapitulatifPage
+        data={data}
+        cartesDesLieux={data.lieuxActivite.map((lieu) => (
+          <CarteDuLieuSaisi key={lieu.id} lieu={lieu} />
+        ))}
+        carteEmployeuse={
+          data.structureEmployeuse && (
+            <StructureAdministrativeCard structure={data.structureEmployeuse} />
+          )
+        }
+      />
     </ActionBinder>
   )
 }

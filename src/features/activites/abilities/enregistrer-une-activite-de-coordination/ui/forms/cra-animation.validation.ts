@@ -37,9 +37,11 @@ export const CraAnimationValidation = z
     }),
     typeAnimationAutre: z.string().nullish(),
     initiative: z.enum(initiativeValues).nullish(),
-    thematiquesAnimation: z.array(z.enum(thematiqueAnimationValues), {
-      error: 'Veuillez renseigner au moins une thématique d’animation',
-    }),
+    thematiquesAnimation: z
+      .array(z.enum(thematiqueAnimationValues), {
+        error: 'Veuillez renseigner au moins une thématique d’animation',
+      })
+      .min(1, 'Veuillez renseigner au moins une thématique d’animation'),
     thematiqueAnimationAutre: z.string().nullish(),
     tags: z.array(z.object({ id: z.guid() })).default([]),
     notes: z.string().nullish(),

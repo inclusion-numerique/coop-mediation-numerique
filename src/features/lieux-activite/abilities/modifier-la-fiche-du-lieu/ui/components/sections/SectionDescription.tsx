@@ -23,7 +23,10 @@ export const SectionDescription = ({
   description: DescriptionAffichee
   enregistrer: EnregistrerUneSection
 }) => {
-  const soumettre = useEnregistrementDeSection(id, enregistrer)
+  const { soumettre, estEnregistree } = useEnregistrementDeSection(
+    id,
+    enregistrer,
+  )
 
   const defaultValues: ValeursDeDescription = {
     section: 'Description',
@@ -49,6 +52,7 @@ export const SectionDescription = ({
       description="Décrivez ici le lieu et les activités qu’il propose."
       form={form}
       isPending={isPending}
+      estEnregistree={estEnregistree}
       isEmpty={description.estVide}
       emptyState={
         <EtatVide titre="Compléter ces informations pour donner du contexte aux aidants qui découvrent ce lieu." />

@@ -36,7 +36,10 @@ export const SectionInformationsGenerales = ({
   partage: PartageAffiche | null
   creerUnLieuHref?: Route | undefined
 }) => {
-  const soumettre = useEnregistrementDeSection(id, enregistrer)
+  const { soumettre, estEnregistree } = useEnregistrementDeSection(
+    id,
+    enregistrer,
+  )
 
   const defaultValues: InformationsGeneralesFormData = {
     id,
@@ -97,6 +100,7 @@ export const SectionInformationsGenerales = ({
       titleAs="h2"
       form={form}
       isPending={isPending}
+      estEnregistree={estEnregistree}
       edition={
         <form.AppForm>
           <InformationsGeneralesEditionFields

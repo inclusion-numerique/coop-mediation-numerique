@@ -24,7 +24,10 @@ export const SectionInformationsPratiques = ({
   informationsPratiques: InformationsPratiquesAffichees
   enregistrer: EnregistrerUneSection
 }) => {
-  const soumettre = useEnregistrementDeSection(id, enregistrer)
+  const { soumettre, estEnregistree } = useEnregistrementDeSection(
+    id,
+    enregistrer,
+  )
 
   const defaultValues: InformationsPratiquesFormData = {
     section: 'InformationsPratiques',
@@ -53,6 +56,7 @@ export const SectionInformationsPratiques = ({
       title="Informations pratiques"
       form={form}
       isPending={isPending}
+      estEnregistree={estEnregistree}
       isEmpty={informationsPratiques.estVide}
       emptyState={
         <EtatVide titre="Ajoutez les informations pratiques pour aider les personnes à se rendre dans ce lieu." />

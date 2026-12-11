@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor, within } from 'storybook/test'
 import { RECHERCHER_LES_LIEUX_DES_STATISTIQUES_ACTION_KEY } from '@/features/statistiques/action/rechercher-les-lieux-des-statistiques.key'
 import {
   impressionDesStatistiques,
@@ -87,5 +88,85 @@ export const Statistiques: Story = {
       profil: emplacement('Profil des bénéficiaires'),
       communes: emplacement('Communes de résidence'),
     }),
+  },
+}
+
+const statistiques = Statistiques.args ?? {}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const basculerVers = async (
+  { canvas, userEvent }: Scenario,
+  bascule: string,
+  choix: RegExp,
+) => {
+  const groupe = within(await canvas.findByRole('group', { name: bascule }))
+  await userEvent.click(groupe.getByRole('radio', { name: choix }))
+}
+
+const sectionAffichee = async (
+  { canvas }: Scenario,
+  { affichee, masquee }: { affichee: string; masquee: string },
+) => {
+  const page = within(canvas.getByRole('main'))
+  await expect(await page.findByText(affichee)).toBeVisible()
+  await expect(page.queryByText(masquee)).not.toBeInTheDocument()
+}
+
+export const ParTag: Story = {
+  name: 'Les thématiques laissent place aux tags',
+  tags: ['interaction'],
+  args: statistiques,
+  play: async (scenario) => {
+    await basculerVers(
+      scenario,
+      'Bascule entre les thématiques',
+      /Tags spécifiques/,
+    )
+
+    await sectionAffichee(scenario, {
+      affichee: 'Tags',
+      masquee: 'Thématiques',
+    })
+  },
+}
+
+export const ParCommune: Story = {
+  name: 'Les lieux laissent place aux communes',
+  tags: ['interaction'],
+  args: statistiques,
+  play: async (scenario) => {
+    await basculerVers(
+      scenario,
+      'Bascule entre lieux et communes',
+      /Par communes/,
+    )
+
+    await sectionAffichee(scenario, { affichee: 'Communes', masquee: 'Lieux' })
+  },
+}
+
+export const Export: Story = {
+  name: 'Avant d’exporter, la modale rappelle les filtres',
+  tags: ['interaction'],
+  args: {
+    ...statistiques,
+    filtres: { libelles: ['Accompagnement individuel'], requete: '' },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await waitFor(() =>
+      expect(document.querySelector('#export-statistiques')).toHaveAttribute(
+        'data-fr-js-modal',
+      ),
+    )
+    await userEvent.click(canvas.getByRole('button', { name: 'Exporter' }))
+
+    const modale = within(
+      await canvas.findByRole('dialog', {
+        name: 'Exports des accompagnements',
+      }),
+    )
+    await expect(modale.getByText('Accompagnement individuel')).toBeVisible()
+    await expect(modale.getByText('420')).toBeVisible()
   },
 }

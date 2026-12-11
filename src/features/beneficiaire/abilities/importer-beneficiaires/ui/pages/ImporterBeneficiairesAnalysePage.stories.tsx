@@ -1,9 +1,19 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
+import {
+  ServerActionError,
+  type ServerActionResult,
+  ServerActionSuccess,
+} from '@/libraries/nextjs'
+import { inject, keyFor } from '@/libraries/nextjs/injection'
+import { ActionTemoin, donneesEnvoyees } from '@/libraries/nextjs/temoin'
+import { Toaster } from '@/libraries/ui/toast'
 import {
   type Analysis,
   analyserLaFeuille,
 } from '../../domain/analyse-de-l-import'
 import type { FeuilleImport } from '../../domain/feuille-import'
+import type { ImporterBeneficiaires } from '../components/ImportBeneficiairesAnalyseContent'
 import { ImporterBeneficiairesAnalysePage } from './ImporterBeneficiairesAnalysePage'
 
 const enTetes: FeuilleImport = [
@@ -78,4 +88,68 @@ export const AvecErreurs: Story = {
     ...lignesValides,
     ...lignesInvalides,
   ]),
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const IMPORTER = keyFor<ImporterBeneficiaires>(
+  'importer-beneficiaires.story.importer',
+)
+
+const quiRepond =
+  (reponse: ServerActionResult<{ importes: number }>): Decorator =>
+  (Story) => (
+    <ActionTemoin bind={IMPORTER} reponse={reponse}>
+      <Toaster />
+      {Story()}
+    </ActionTemoin>
+  )
+
+const validerLImport = ({ canvas, userEvent }: Scenario) =>
+  userEvent.click(canvas.getByRole('button', { name: 'Valider l’import' }))
+
+export const ImportConfirme: Story = {
+  name: 'Valider importe les lignes analysées et le confirme',
+  tags: ['interaction'],
+  args: {
+    analysisId: 'import-confirme',
+    importer: (analyseValidee) => inject(IMPORTER)(analyseValidee),
+  },
+  beforeEach: analyseEnregistree('import-confirme', lignesValides),
+  decorators: [quiRepond(ServerActionSuccess({ importes: 2 }))],
+  play: async (scenario) => {
+    await validerLImport(scenario)
+
+    await scenario.canvas.findByText('2 bénéficiaires importés')
+    await expect(donneesEnvoyees(scenario.canvas)).toMatchObject([
+      {
+        rows: [
+          { values: { prenom: 'Camille', nom: 'Exemple' } },
+          { values: { prenom: 'Dominique', nom: 'Fictif' } },
+        ],
+      },
+    ])
+  },
+}
+
+export const Refus: Story = {
+  name: 'Un refus s’explique et permet de réessayer',
+  tags: ['interaction'],
+  args: {
+    analysisId: 'import-refuse',
+    importer: (analyseValidee) => inject(IMPORTER)(analyseValidee),
+  },
+  beforeEach: analyseEnregistree('import-refuse', lignesValides),
+  decorators: [quiRepond(ServerActionError('NonConnecte'))],
+  play: async (scenario) => {
+    await validerLImport(scenario)
+    await scenario.canvas.findByText(
+      'Votre session a expiré, reconnectez-vous.',
+    )
+    await validerLImport(scenario)
+
+    await waitFor(() =>
+      expect(donneesEnvoyees(scenario.canvas)).toHaveLength(2),
+    )
+  },
 }

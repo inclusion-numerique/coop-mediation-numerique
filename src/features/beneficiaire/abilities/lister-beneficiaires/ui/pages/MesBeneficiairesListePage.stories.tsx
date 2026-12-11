@@ -1,6 +1,6 @@
 import { Page, PageSize, type Paginated } from '@arckit/resultset'
-import type { Meta, StoryObj } from '@storybook/react'
-import { expect, within } from 'storybook/test'
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor, within } from 'storybook/test'
 import { SUPPRIMER_DES_BENEFICIAIRES_KEY } from '@/features/beneficiaire/abilities/lister-beneficiaires/action/supprimer-des-beneficiaires.key'
 import type { BeneficiaireListItem } from '@/features/beneficiaire/abilities/lister-beneficiaires/domain/liste-des-beneficiaires'
 import { presentMesBeneficiaires } from '@/features/beneficiaire/abilities/lister-beneficiaires/ui/presenters/lister-beneficiaires.presenter'
@@ -12,7 +12,14 @@ import { Nom } from '@/features/beneficiaire/domain/nom'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
 import { StatutSocial } from '@/features/beneficiaire/domain/statut-social'
 import { TrancheAge } from '@/features/beneficiaire/domain/tranche-age'
+import {
+  ServerActionError,
+  type ServerActionResult,
+  ServerActionSuccess,
+} from '@/libraries/nextjs'
 import { provide } from '@/libraries/nextjs/injection'
+import { ActionTemoin, donneesEnvoyees } from '@/libraries/nextjs/temoin'
+import { Toaster } from '@/libraries/ui/toast'
 import { liensDeLaListe } from '../filtres/liste-des-beneficiaires.filtre'
 import { MesBeneficiairesListePage } from './MesBeneficiairesListePage'
 
@@ -131,5 +138,139 @@ export const Vide: Story = {
   args: {
     view: presentMesBeneficiaires(paginated([], 0)),
     liens: liensDeLaListe({}, paginated([], 0)),
+  },
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const troisBeneficiaires = AvecBeneficiaires.args ?? {}
+
+const quiRepond =
+  (
+    reponse: ServerActionResult<unknown, 'AucunBeneficiaireValide'>,
+  ): Decorator =>
+  (Story) => (
+    <ActionTemoin bind={SUPPRIMER_DES_BENEFICIAIRES_KEY} reponse={reponse}>
+      <Toaster />
+      {Story()}
+    </ActionTemoin>
+  )
+
+const suppressionReussie = quiRepond(ServerActionSuccess(undefined))
+
+const choisir = ({ canvas, userEvent }: Scenario, nom: string) =>
+  userEvent.click(canvas.getByRole('checkbox', { name: nom }))
+
+const modalePrete = () =>
+  waitFor(() =>
+    expect(
+      document.querySelector('#delete-bulk-beneficiaires'),
+    ).toHaveAttribute('data-fr-js-modal'),
+  )
+
+const ouvrirLaSuppression = async ({ canvas, userEvent }: Scenario) => {
+  await modalePrete()
+  await userEvent.click(canvas.getByRole('button', { name: 'Supprimer' }))
+  return canvas.findByRole('dialog')
+}
+
+const confirmer = async ({ canvas, userEvent }: Scenario) =>
+  userEvent.click(
+    within(canvas.getByRole('dialog')).getByRole('button', {
+      name: 'Supprimer',
+    }),
+  )
+
+export const ToutSelectionner: Story = {
+  name: 'Tout sélectionner, puis en retirer un, laisse une sélection partielle',
+  tags: ['interaction'],
+  args: troisBeneficiaires,
+  play: async (scenario) => {
+    await choisir(scenario, 'Tout sélectionner')
+    await scenario.canvas.findByText(/3 bénéficiaires sélectionnés$/)
+    await choisir(scenario, 'Sélectionner Alan Turing')
+
+    await scenario.canvas.findByText(/2 bénéficiaires sélectionnés$/)
+    await expect(
+      scenario.canvas.getByRole('checkbox', { name: 'Tout sélectionner' }),
+    ).toBePartiallyChecked()
+  },
+}
+
+export const SuppressionGroupee: Story = {
+  name: 'Confirmer supprime les bénéficiaires choisis et vide la sélection',
+  tags: ['interaction'],
+  args: troisBeneficiaires,
+  decorators: [suppressionReussie],
+  play: async (scenario) => {
+    await choisir(scenario, 'Sélectionner Ada Lovelace')
+    await choisir(scenario, 'Sélectionner Grace Hopper')
+    await ouvrirLaSuppression(scenario)
+    await confirmer(scenario)
+
+    await scenario.canvas.findByText('2 bénéficiaires supprimés')
+    await expect(donneesEnvoyees(scenario.canvas)).toEqual([
+      { ids: [`${baseId}01`, `${baseId}03`] },
+    ])
+    await expect(
+      scenario.canvas.getByRole('checkbox', {
+        name: 'Sélectionner Ada Lovelace',
+      }),
+    ).not.toBeChecked()
+  },
+}
+
+export const SuppressionAnnulee: Story = {
+  name: 'Annuler ne supprime rien et garde la sélection',
+  tags: ['interaction'],
+  args: troisBeneficiaires,
+  decorators: [suppressionReussie],
+  play: async (scenario) => {
+    await choisir(scenario, 'Sélectionner Ada Lovelace')
+    await ouvrirLaSuppression(scenario)
+    await scenario.userEvent.click(
+      scenario.canvas.getByRole('button', { name: 'Annuler' }),
+    )
+
+    await waitFor(() =>
+      expect(scenario.canvas.queryByRole('dialog')).not.toBeInTheDocument(),
+    )
+    await expect(donneesEnvoyees(scenario.canvas)).toEqual([])
+    await expect(
+      scenario.canvas.getByText(/1 bénéficiaire sélectionné$/),
+    ).toBeVisible()
+  },
+}
+
+export const SuppressionRefusee: Story = {
+  name: 'Un refus s’explique et laisse la modale ouverte',
+  tags: ['interaction'],
+  args: troisBeneficiaires,
+  decorators: [quiRepond(ServerActionError('AucunBeneficiaireValide'))],
+  play: async (scenario) => {
+    await choisir(scenario, 'Sélectionner Ada Lovelace')
+    await ouvrirLaSuppression(scenario)
+    await confirmer(scenario)
+
+    await scenario.canvas.findByText('Aucun bénéficiaire valide')
+    await expect(scenario.canvas.getByRole('dialog')).toBeVisible()
+  },
+}
+
+export const MenuDOptions: Story = {
+  name: 'Cliquer en dehors referme le menu d’options',
+  tags: ['interaction'],
+  args: troisBeneficiaires,
+  play: async ({ canvas, userEvent }) => {
+    const bouton = canvas.getByRole('button', { name: 'Plus d’options' })
+    await waitFor(async () => {
+      await userEvent.click(bouton)
+      await expect(bouton).toHaveAttribute('aria-expanded', 'true')
+    })
+    await userEvent.click(canvas.getByText('42 bénéficiaires'))
+
+    await waitFor(() =>
+      expect(bouton).toHaveAttribute('aria-expanded', 'false'),
+    )
   },
 }

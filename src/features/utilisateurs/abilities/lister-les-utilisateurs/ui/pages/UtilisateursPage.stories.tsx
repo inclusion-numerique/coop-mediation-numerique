@@ -1,5 +1,6 @@
 import { Page, PageSize } from '@arckit/resultset'
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
 import {
   AdresseCourriel,
   type CoordinateurDeLaLigne,
@@ -14,6 +15,8 @@ import {
   rattachements,
   UtilisateurId,
 } from '@/features/utilisateurs/domain'
+import { rechercheLibre } from '@/libraries/etat-d-url'
+import { useFiltre } from '@/libraries/etat-d-url/filtres'
 import { CodeInsee } from '@/libraries/insee'
 import type { UtilisateursTrouves } from '../../domain'
 import { liensDeLaListe } from '../presenters/liste-des-utilisateurs.presenter'
@@ -125,5 +128,50 @@ export const AucunResultat: Story = {
   args: {
     trouves: trouves([]),
     liens: liensDeLaListe({ recherche: 'zzz' }, trouves([])),
+  },
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const RechercheRetenue = () => {
+  const [{ recherche }] = useFiltre(rechercheLibre.parametres)
+
+  return <output aria-label="Recherche retenue">{recherche}</output>
+}
+
+const rechercher = async (
+  { canvas, userEvent }: Scenario,
+  recherche: string,
+) => {
+  await userEvent.type(
+    await canvas.findByRole('searchbox', { name: 'Rechercher un utilisateur' }),
+    recherche,
+  )
+  await userEvent.click(canvas.getByRole('button', { name: 'Rechercher' }))
+}
+
+export const Recherche: Story = {
+  name: 'La recherche validée filtre la liste, sans les espaces de trop',
+  tags: ['interaction'],
+  args: {
+    trouves: trouves(utilisateurs),
+    liens: liensDeLaListe({}, trouves(utilisateurs)),
+  },
+  decorators: [
+    (Story) => (
+      <>
+        {Story()}
+        <RechercheRetenue />
+      </>
+    ),
+  ],
+  play: async (scenario) => {
+    await rechercher(scenario, ' camille ')
+
+    await waitFor(() =>
+      expect(
+        scenario.canvas.getByLabelText('Recherche retenue').textContent,
+      ).toBe('camille'),
+    )
   },
 }

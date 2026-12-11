@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { inscriptionEnCours, RoleDuCompte } from './inscription-en-cours'
+import {
+  type AnomalieDInscription,
+  anomalieDInscription,
+  inscriptionEnCours,
+  RoleDuCompte,
+} from './inscription-en-cours'
 
 describe('inscriptionEnCours', () => {
   it.each<{
@@ -38,5 +43,52 @@ describe('inscriptionEnCours', () => {
     },
   ])('$cas', ({ utilisateur, attendu }) => {
     expect(inscriptionEnCours(utilisateur)).toBe(attendu)
+  })
+})
+
+describe('anomalieDInscription', () => {
+  it.each<{
+    cas: string
+    utilisateur: Parameters<typeof anomalieDInscription>[0]
+    attendu: AnomalieDInscription | null
+  }>([
+    {
+      cas: 'une inscription ni validée ni dotée d’un compte de rôle est restée à la première étape',
+      utilisateur: {
+        role: RoleDuCompte('User'),
+        inscriptionValidee: null,
+        aUnCompteDeRole: false,
+      },
+      attendu: { _tag: 'ResteeALaPremiereEtape' },
+    },
+    {
+      cas: 'une inscription validée sans compte de rôle est une anomalie',
+      utilisateur: {
+        role: RoleDuCompte('User'),
+        inscriptionValidee: new Date('2026-08-24'),
+        aUnCompteDeRole: false,
+      },
+      attendu: { _tag: 'ValideeSansCompteDeRole' },
+    },
+    {
+      cas: 'une inscription validée avec un compte de rôle est normale',
+      utilisateur: {
+        role: RoleDuCompte('User'),
+        inscriptionValidee: new Date('2026-08-24'),
+        aUnCompteDeRole: true,
+      },
+      attendu: null,
+    },
+    {
+      cas: 'un administrateur n’a pas de compte de rôle par nature',
+      utilisateur: {
+        role: RoleDuCompte('Admin'),
+        inscriptionValidee: new Date('2026-08-24'),
+        aUnCompteDeRole: false,
+      },
+      attendu: null,
+    },
+  ])('$cas', ({ utilisateur, attendu }) => {
+    expect(anomalieDInscription(utilisateur)).toEqual(attendu)
   })
 })

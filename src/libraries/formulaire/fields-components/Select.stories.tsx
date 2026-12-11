@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { Select } from './Select'
 
@@ -68,4 +69,16 @@ export const EnErreur: Story = {
 export const Desactive: Story = {
   name: 'Désactivé',
   render: () => <Demonstration valeur="mediateur" enAttente />,
+}
+
+export const Choix: Story = {
+  name: 'L’option choisie devient la valeur du champ',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur="" />,
+  play: async ({ canvas, userEvent }) => {
+    const champ = await canvas.findByRole('combobox', { name: 'Votre rôle' })
+    await userEvent.selectOptions(champ, 'Coordinateur')
+
+    await expect(champ).toHaveDisplayValue('Coordinateur')
+  },
 }

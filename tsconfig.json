@@ -32,8 +32,7 @@
   "exclude": [
     "node_modules",
     "src/app/**/page.test.ts",
-    "src/app/**/route.test.ts",
-    "src/**/*.cy.tsx"
+    "src/app/**/route.test.ts"
   ],
   "include": [
     "next-env.d.ts",

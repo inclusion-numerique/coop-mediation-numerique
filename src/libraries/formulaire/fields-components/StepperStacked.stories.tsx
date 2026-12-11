@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { useStore } from '@tanstack/react-form'
+import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { StepperStacked } from './StepperStacked'
 
@@ -66,4 +68,64 @@ export const EnErreur: Story = {
   render: () => (
     <Demonstration valeur={undefined} erreur="Veuillez renseigner un nombre" />
   ),
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const depart: { nombre: number | undefined } = { nombre: 3 }
+
+const SaisieSuivie = () => {
+  const form = useAppForm({ defaultValues: depart })
+  const nombre = useStore(form.store, (state) => state.values.nombre)
+
+  return (
+    <form.AppForm>
+      <form.AppField name="nombre">
+        {(field) => (
+          <field.StepperStacked
+            isPending={false}
+            label="Nombre"
+            addTitle="Ajouter"
+            removeTitle="Retirer"
+            max={10}
+          />
+        )}
+      </form.AppField>
+      <output aria-label="Nombre saisi">{String(nombre)}</output>
+    </form.AppForm>
+  )
+}
+
+const viderLeChamp = async ({ canvas, userEvent }: Scenario) =>
+  userEvent.clear(await canvas.findByRole('spinbutton'))
+
+const cliquerSur = async ({ canvas, userEvent }: Scenario, bouton: string) =>
+  userEvent.click(await canvas.findByRole('button', { name: bouton }))
+
+const nombreSaisi = ({ canvas }: Scenario) =>
+  canvas.getByLabelText('Nombre saisi')
+
+export const AjoutApresVidage: Story = {
+  name: 'Ajouter dans un champ vidé repart de zéro',
+  tags: ['interaction'],
+  render: () => <SaisieSuivie />,
+  play: async (scenario) => {
+    await viderLeChamp(scenario)
+    await cliquerSur(scenario, 'Ajouter')
+
+    await expect(nombreSaisi(scenario)).toHaveTextContent(/^1$/)
+  },
+}
+
+export const RetraitApresVidage: Story = {
+  name: 'On ne peut pas retirer d’un champ vidé',
+  tags: ['interaction'],
+  render: () => <SaisieSuivie />,
+  play: async (scenario) => {
+    await viderLeChamp(scenario)
+
+    await expect(
+      scenario.canvas.getByRole('button', { name: 'Retirer' }),
+    ).toBeDisabled()
+  },
 }

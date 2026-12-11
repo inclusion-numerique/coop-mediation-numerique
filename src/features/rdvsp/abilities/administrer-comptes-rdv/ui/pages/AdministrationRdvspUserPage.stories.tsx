@@ -1,6 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { DECLENCHER_SYNCHRONISATION_ACTION_KEY } from '@/features/rdvsp/action/declencher-synchronisation.key'
+import {
+  ServerActionError,
+  type ServerActionResult,
+  ServerActionSuccess,
+} from '@/libraries/nextjs'
 import { provide } from '@/libraries/nextjs/injection'
+import { ActionTemoin, donneesEnvoyees } from '@/libraries/nextjs/temoin'
+import { Toaster } from '@/libraries/ui/toast'
 import type { CompteAdministre } from '../../domain/comptes-administres'
 import { AdministrationRdvspUserPage } from './AdministrationRdvspUserPage'
 
@@ -160,5 +168,60 @@ export const JamaisSynchronise: Story = {
         },
       },
     },
+  },
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const quiRepond =
+  (
+    reponse: ServerActionResult<
+      { readonly changements: number; readonly synchroniseeLe: Date | null },
+      'NonAutorise'
+    >,
+  ): Decorator =>
+  (Story) => (
+    <ActionTemoin
+      bind={DECLENCHER_SYNCHRONISATION_ACTION_KEY}
+      reponse={reponse}
+    >
+      <Toaster />
+      {Story()}
+    </ActionTemoin>
+  )
+
+const synchroniser = ({ canvas, userEvent }: Scenario) =>
+  userEvent.click(canvas.getByRole('button', { name: 'Synchroniser' }))
+
+export const Synchronisation: Story = {
+  name: 'Synchroniser le compte est confirmé',
+  tags: ['interaction'],
+  args: { data: { user: utilisateur } },
+  decorators: [
+    quiRepond(ServerActionSuccess({ changements: 2, synchroniseeLe: null })),
+  ],
+  play: async (scenario) => {
+    await synchroniser(scenario)
+
+    await scenario.canvas.findByText(
+      'Les informations ont été synchronisées avec succès.',
+    )
+    await expect(donneesEnvoyees(scenario.canvas)).toEqual([
+      { utilisateurId: utilisateur.id },
+    ])
+  },
+}
+
+export const SynchronisationRefusee: Story = {
+  name: 'Une synchronisation refusée s’explique',
+  tags: ['interaction'],
+  args: { data: { user: utilisateur } },
+  decorators: [quiRepond(ServerActionError('NonAutorise'))],
+  play: async (scenario) => {
+    await synchroniser(scenario)
+
+    await scenario.canvas.findByText(
+      'Vous n’avez pas le droit de synchroniser ce compte RDV Service Public',
+    )
   },
 }

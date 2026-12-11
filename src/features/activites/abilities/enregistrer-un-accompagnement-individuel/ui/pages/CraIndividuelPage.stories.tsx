@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
+import { expect, screen, waitFor } from 'storybook/test'
 import { CREER_UN_TAG_DU_CRA_KEY } from '@/features/activites/action/creer-un-tag.key'
 import {
   type BeneficiaireTrouveParLeCra,
@@ -15,7 +16,14 @@ import {
 import { lieuDuCra } from '@/features/activites/ui/presenters/saisie/lieu-du-cra.presenter'
 import { optionsDeDuree } from '@/features/activites/ui/presenters/saisie/options-de-duree.presenter'
 import { tagDuFormulaire } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
+import {
+  ServerActionError,
+  type ServerActionResult,
+  ServerActionSuccess,
+} from '@/libraries/nextjs'
 import { provide } from '@/libraries/nextjs/injection'
+import { ActionTemoin, donneesEnvoyees } from '@/libraries/nextjs/temoin'
+import { Toaster } from '@/libraries/ui/toast'
 import {
   ActiviteId,
   Autonomie,
@@ -183,5 +191,311 @@ export const Modification: Story = {
       },
       { lieu: null, suivis: [], tags: [], rendezVous: null },
     ),
+  },
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const quiRepond =
+  (
+    reponse: ServerActionResult<
+      { id: ActiviteId; type: 'Individuel' },
+      'LieuInutilisable'
+    >,
+  ): Decorator =>
+  (Story) => (
+    <ActionTemoin
+      bind={ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ACTION_KEY}
+      reponse={reponse}
+    >
+      <Toaster />
+      {Story()}
+    </ActionTemoin>
+  )
+
+const enregistrementReussi = quiRepond(
+  ServerActionSuccess({
+    id: ActiviteId('b0000000-0000-4000-8000-000000000001'),
+    type: 'Individuel' as const,
+  }),
+)
+
+const nouvelleSaisie = NouvelleSaisie.args ?? {}
+
+const choisirLaDuree = async ({ canvas, userEvent }: Scenario, duree: string) =>
+  userEvent.selectOptions(
+    await canvas.findByRole('combobox', { name: /Durée/ }),
+    duree,
+  )
+
+const cocher = ({ canvas, userEvent }: Scenario, nom: RegExp) =>
+  userEvent.click(canvas.getByRole('checkbox', { name: nom }))
+
+const choisir = ({ canvas, userEvent }: Scenario, nom: RegExp) =>
+  userEvent.click(canvas.getByRole('radio', { name: nom }))
+
+const remplirLObligatoire = async (scenario: Scenario) => {
+  await choisirLaDuree(scenario, '45')
+  await choisir(scenario, /À distance/)
+  await cocher(scenario, /Bureautique/)
+}
+
+const lierLeBeneficiaire = async ({ canvas, userEvent }: Scenario) => {
+  await userEvent.click(
+    await canvas.findByRole('button', { name: /Lier.à.un.bénéficiaire/ }),
+  )
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Voir la liste des bénéficiaires' }),
+  )
+  await userEvent.click(
+    await screen.findByRole('option', { name: /Camille Exemple/ }),
+  )
+}
+
+const enregistrer = async ({ canvas, userEvent }: Scenario) =>
+  userEvent.click(
+    await canvas.findByRole('button', { name: 'Enregistrer l’activité' }),
+  )
+
+const premierEnvoi = async ({ canvas }: Scenario): Promise<unknown> => {
+  await waitFor(() => expect(donneesEnvoyees(canvas)).toHaveLength(1))
+  const [saisie] = donneesEnvoyees(canvas) as unknown[]
+  return saisie
+}
+
+const messageDErreur = ({ canvas }: Scenario, message: string) =>
+  waitFor(() => expect(canvas.getByText(message)).toBeVisible())
+
+export const SaisieIncomplete: Story = {
+  name: 'Sans les champs obligatoires, rien n’est envoyé',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await enregistrer(scenario)
+
+    await messageDErreur(scenario, 'Veuillez renseigner une durée')
+    await messageDErreur(
+      scenario,
+      'Veuillez renseigner un lieu d’accompagnement',
+    )
+    await messageDErreur(
+      scenario,
+      'Veuillez renseigner au moins une thématique',
+    )
+    await expect(donneesEnvoyees(scenario.canvas)).toEqual([])
+  },
+}
+
+export const SaisieMinimale: Story = {
+  name: 'Le minimum obligatoire suffit à enregistrer',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await enregistrer(scenario)
+
+    await expect(await premierEnvoi(scenario)).toMatchObject({
+      date: '2026-06-15',
+      duree: 45,
+      typeLieu: 'ADistance',
+      thematiques: ['Bureautique'],
+    })
+  },
+}
+
+export const Confirmation: Story = {
+  name: 'Un enregistrement réussi est confirmé',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await enregistrer(scenario)
+
+    await expect(
+      await scenario.canvas.findByText(
+        'L’accompagnement individuel a bien été enregistré.',
+      ),
+    ).toBeInTheDocument()
+  },
+}
+
+export const Refus: Story = {
+  name: 'Un refus s’explique et garde la saisie',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [quiRepond(ServerActionError('LieuInutilisable'))],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await enregistrer(scenario)
+
+    await scenario.canvas.findByText('Ce lieu d’activité n’est plus disponible')
+    await expect(
+      scenario.canvas.getByRole('checkbox', { name: /Bureautique/ }),
+    ).toBeChecked()
+  },
+}
+
+export const DureePersonnalisee: Story = {
+  name: 'Une durée personnalisée est convertie en minutes',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await choisirLaDuree(scenario, 'personnaliser')
+    const [heures, minutes] = await scenario.canvas.findAllByRole('spinbutton')
+    await scenario.userEvent.type(heures as HTMLElement, '2')
+    await scenario.userEvent.type(minutes as HTMLElement, '15')
+    await enregistrer(scenario)
+
+    await expect(await premierEnvoi(scenario)).toMatchObject({ duree: 135 })
+  },
+}
+
+export const BeneficiaireADomicile: Story = {
+  name: 'À domicile, la commune du bénéficiaire est reprise',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await lierLeBeneficiaire(scenario)
+    await choisir(scenario, /domicile/i)
+    await enregistrer(scenario)
+
+    await expect(await premierEnvoi(scenario)).toMatchObject({
+      typeLieu: 'Domicile',
+      lieuCommune: { nom: 'Bourges', codePostal: '18000', codeInsee: '18033' },
+      beneficiaire: { id: beneficiaire.id },
+    })
+  },
+}
+
+export const BeneficiaireDelie: Story = {
+  name: 'Délier le bénéficiaire rend l’accompagnement anonyme',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  play: async (scenario) => {
+    await lierLeBeneficiaire(scenario)
+    const bloc = await scenario.canvas.findByText(
+      'BÉNÉFICIAIRE DE L’ACCOMPAGNEMENT',
+    )
+    await expect(
+      scenario.canvas.queryByText(
+        'Informations optionnelles sur le bénéficiaire',
+      ),
+    ).not.toBeInTheDocument()
+    await scenario.userEvent.click(
+      scenario.canvas.getByRole('button', { name: 'Annuler' }),
+    )
+
+    await expect(bloc).not.toBeInTheDocument()
+    await expect(
+      scenario.canvas.getByText(
+        'Informations optionnelles sur le bénéficiaire',
+      ),
+    ).toBeVisible()
+  },
+}
+
+export const DemarcheAdministrative: Story = {
+  name: 'L’aide aux démarches demande la démarche concernée',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await cocher(scenario, /Aide aux démarches administratives/)
+    await cocher(scenario, /Logement/)
+    await enregistrer(scenario)
+
+    await expect(await premierEnvoi(scenario)).toMatchObject({
+      thematiques: [
+        'Bureautique',
+        'AideAuxDemarchesAdministratives',
+        'Logement',
+      ],
+    })
+  },
+}
+
+export const Orientation: Story = {
+  name: 'Orienter le bénéficiaire fait choisir une structure',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await choisir(scenario, /^Oui/)
+    await scenario.userEvent.selectOptions(
+      await scenario.canvas.findByDisplayValue('Structure de redirection'),
+      'Administration',
+    )
+    await enregistrer(scenario)
+
+    await expect(await premierEnvoi(scenario)).toMatchObject({
+      orienteVersStructure: true,
+      structureDeRedirection: 'Administration',
+    })
+  },
+}
+
+const aucunTagTrouve: Decorator = (Story) => {
+  provide(RECHERCHER_DES_TAGS_DU_CRA_KEY, async () => ServerActionSuccess([]))
+  return Story()
+}
+
+export const TagCreeAuPassage: Story = {
+  name: 'Un tag créé depuis le formulaire est ajouté à la saisie',
+  tags: ['interaction'],
+  args: { ...nouvelleSaisie, initialTagsOptions: [] },
+  decorators: [enregistrementReussi, aucunTagTrouve],
+  play: async (scenario) => {
+    const { canvas, userEvent } = scenario
+    await remplirLObligatoire(scenario)
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Voir la liste des tags' }),
+    )
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Créer un nouveau tag' }),
+    )
+    await userEvent.type(await canvas.findByLabelText(/Nom du tag/), 'Réseau')
+    await userEvent.click(canvas.getByRole('button', { name: 'Créer' }))
+    await canvas.findByText('Le tag Réseau a bien été créé.')
+    await enregistrer(scenario)
+
+    await expect(await premierEnvoi(scenario)).toMatchObject({
+      tags: [tagDuCra.id],
+    })
+  },
+}
+
+export const ModificationSansChangement: Story = {
+  name: 'Enregistrer sans rien changer renvoie l’activité à l’identique',
+  tags: ['interaction'],
+  args: Modification.args ?? {},
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await enregistrer(scenario)
+
+    await expect(await premierEnvoi(scenario)).toMatchObject({
+      id: 'b0000000-0000-4000-8000-000000000001',
+      date: '2026-06-10',
+      duree: 45,
+      typeLieu: 'Domicile',
+      materiel: ['Telephone'],
+      precisionsDemarche: 'Demande de logement',
+      autonomie: 'PartiellementAutonome',
+      orienteVersStructure: true,
+      structureDeRedirection: 'Administration',
+      beneficiaire: {
+        genre: 'Feminin',
+        trancheAge: 'SoixanteDixPlus',
+        statutSocial: 'Retraite',
+      },
+    })
   },
 }

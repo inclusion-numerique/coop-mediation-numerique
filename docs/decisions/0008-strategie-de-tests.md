@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-11-25
+date: 2026-12-11
 decision-makers:
   - Marc Gavanier
 ---
@@ -64,9 +64,16 @@ sans logique n'a que son scénario.
 Les tests d'intégration restent pour ce qui traverse plusieurs abilities ou
 l'infrastructure.
 
+### Des tests d'interaction pour les écrans
+
+Ce qu'une personne fait dans un écran (saisir, envoyer, annuler) se teste en
+affichant cet écran seul dans un navigateur, avec des actions de substitution.
+Ces tests ne remplacent ni les scénarios, qui jouent contre la base, ni les
+parcours de bout en bout, qui traversent l'application entière.
+
 ### Un test unitaire a les droits de son unité
 
-Un test unitaire, une story ou un test de composant isole son unité : il
+Un test unitaire ou une story isole son unité : il
 n'importe que cette unité, son outil de test, et ce que l'unité a elle-même
 le droit d'importer. Il n'utilise aucune fixture : il écrit ses valeurs avec
 les constructeurs du domaine, quitte à les répéter d'un test à l'autre. Une
@@ -172,3 +179,4 @@ normatives sur les tests sont dans la section 7 des
 - 2026-11-25, Marc Gavanier : révision, droits d'un test unitaire réduits à
   ceux de son unité, sans fixture, et tests de composition limités à leur
   feature.
+- 2026-12-11, Marc Gavanier : révision, tests d'interaction des écrans.

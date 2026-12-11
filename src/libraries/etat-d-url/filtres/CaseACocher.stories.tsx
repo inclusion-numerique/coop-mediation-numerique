@@ -1,6 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing'
+import { expect, waitFor } from 'storybook/test'
 import { filtreDeChoixUnique } from '../definition'
+import { AdresseTemoin, adressesEcrites } from '../temoin'
 import { CaseACocher } from './CaseACocher'
 
 const filtreDeLHistorique = filtreDeChoixUnique({
@@ -35,4 +37,38 @@ export const Cochee: Story = {
       </NuqsTestingAdapter>
     ),
   ],
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const aLAdresse =
+  (adresse: string): Decorator =>
+  (Story) => <AdresseTemoin adresse={adresse}>{Story()}</AdresseTemoin>
+
+const adresseEcrite = async ({ canvas }: Scenario, adresse: string) =>
+  waitFor(() => expect(adressesEcrites(canvas)).toEqual([adresse]))
+
+const cliquer = ({ canvas, userEvent }: Scenario) =>
+  userEvent.click(canvas.getByRole('checkbox', { name: 'Avec les anciens' }))
+
+export const Cocher: Story = {
+  name: 'Cocher filtre la liste et revient à la première page',
+  tags: ['interaction'],
+  decorators: [aLAdresse('?page=2')],
+  play: async (scenario) => {
+    await cliquer(scenario)
+
+    await adresseEcrite(scenario, '?historique=1')
+  },
+}
+
+export const Decocher: Story = {
+  name: 'Décocher retire le filtre',
+  tags: ['interaction'],
+  decorators: [aLAdresse('?historique=1')],
+  play: async (scenario) => {
+    await cliquer(scenario)
+
+    await adresseEcrite(scenario, '')
+  },
 }

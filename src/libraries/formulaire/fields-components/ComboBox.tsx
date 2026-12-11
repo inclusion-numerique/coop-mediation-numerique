@@ -1,5 +1,5 @@
 import { isEqual } from 'lodash-es'
-import { KeyboardEvent } from 'react'
+import { KeyboardEvent, MouseEvent, useState } from 'react'
 import {
   ComboBox as ComboBoxBase,
   type ComboBoxData as ComboBoxBaseData,
@@ -23,6 +23,8 @@ export type ComboBoxProps<TItem, TPayload extends object> = ComboBoxBaseProps<
   resetValue?: Partial<TItem> | TItem[] | null
   onSelect?: ((item: TItem) => void) | undefined
 }
+
+const SANS_VALEUR = 'sans-valeur'
 
 const getMultipleSelection = <TItem,>(state: {
   value: TItem | TItem[]
@@ -51,13 +53,27 @@ export const ComboBox = <TItem, TPayload extends object>(
       .map(comboBoxProps.itemToKey)
       .includes(comboBoxProps.itemToKey(defaultItem))
 
-  const currentValueKey = state.value
-    ? comboBoxProps.itemToKey(state.value)
-    : 'empty'
+  const valeur =
+    (state.value ? comboBoxProps.itemToKey(state.value) : null) ?? SANS_VALEUR
+
+  const [suivi, setSuivi] = useState({
+    valeur,
+    version: 0,
+    saisieEnCours: false,
+  })
+
+  if (valeur !== suivi.valeur) {
+    const effaceeParLaSaisie = suivi.saisieEnCours && valeur === SANS_VALEUR
+    setSuivi({
+      valeur,
+      version: effaceeParLaSaisie ? suivi.version : suivi.version + 1,
+      saisieEnCours: false,
+    })
+  }
 
   return (
     <ComboBoxBase
-      key={currentValueKey}
+      key={suivi.version}
       {...comboBoxProps}
       onSelect={undefined}
       clearOnSelect={isMultipleSelection}
@@ -83,6 +99,10 @@ export const ComboBox = <TItem, TPayload extends object>(
           getToggleButtonProps,
           getMenuProps,
           getInputProps: <TOptions,>(options: TOptions) => {
+            const aUneValeur =
+              !isMultipleSelection &&
+              comboBoxProps.itemToString(state.value) !== ''
+
             const resetItemsToDefault = () => {
               if (isMultipleSelection) {
                 setItems(
@@ -92,7 +112,7 @@ export const ComboBox = <TItem, TPayload extends object>(
                 )
                 return
               }
-              if (comboBoxProps.itemToString(state.value) !== '') {
+              if (aUneValeur) {
                 setItems(comboBoxProps.defaultItems ?? [])
                 return
               }
@@ -102,9 +122,13 @@ export const ComboBox = <TItem, TPayload extends object>(
             return getInputProps({
               disabled: comboBoxProps.isPending,
               onFocusCapture: resetItemsToDefault,
-              onClick: resetItemsToDefault,
+              onClick: (e: MouseEvent<HTMLInputElement>) => {
+                resetItemsToDefault()
+                if (aUneValeur) e.currentTarget.select()
+              },
               onInput: () => {
                 if (isMultipleSelection) return
+                setSuivi({ ...suivi, saisieEnCours: true })
                 setValue((comboBoxProps.resetValue ?? null) as TItem)
               },
               onBlur: () => {
