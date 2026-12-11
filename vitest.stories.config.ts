@@ -3,14 +3,13 @@ import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
-import { storiesEnPanne } from './.storybook/stories-en-panne.reporter'
+import { bilanDesStories } from './.storybook/bilan-des-stories.reporter'
 
 const depuisIci = (chemin: string) =>
   fileURLToPath(new URL(chemin, import.meta.url))
 
 export default defineConfig(({ mode }) => {
   const captures = mode === 'captures'
-  const nom = captures ? 'captures' : 'stories'
 
   return {
     plugins: [storybookTest({ configDir: depuisIci('./.storybook') })],
@@ -20,7 +19,7 @@ export default defineConfig(({ mode }) => {
       include: ['@codegouvfr/react-dsfr/dsfr/dsfr.module'],
     },
     test: {
-      name: nom,
+      name: captures ? 'captures' : 'stories',
       maxWorkers: '100%',
       setupFiles: captures ? [depuisIci('./.storybook/captures.setup.ts')] : [],
       onConsoleLog: (journal) => !journal.startsWith('dsfr :'),
@@ -60,14 +59,12 @@ export default defineConfig(({ mode }) => {
       },
       reporters: [
         'default',
-        'junit',
         [
           'html',
           { outputDir: depuisIci('./rapport-stories'), singleFile: true },
         ],
-        storiesEnPanne(depuisIci('./junit/stories-en-panne.txt')),
+        bilanDesStories(depuisIci('./bilan-stories')),
       ],
-      outputFile: { junit: depuisIci(`./junit/${nom}.xml`) },
     },
   }
 })

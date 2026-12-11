@@ -47,6 +47,7 @@ node_modules
 !/.claude/workflows
 /docs/site/
 /captures/
+/bilan-stories/
 /rapport-stories/
 /rapport-stories.html
 /.vitest/

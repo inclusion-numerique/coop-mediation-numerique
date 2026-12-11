@@ -332,20 +332,14 @@ jobs:
           fi
           gh run download "$run" --name captures-de-reference --dir captures
       - name: Run stories
-        id: stories
-        continue-on-error: true
-        run: pnpm --silent test:stories:captures ${{ github.ref == 'refs/heads/main' && '--update' || '' }}
+        run: pnpm --silent test:stories:captures ${{ github.ref == 'refs/heads/main' && '--update' || '' }} || true
       - name: Check that every story works
         run: |
-          cat junit/stories-en-panne.txt
-          test ! -s junit/stories-en-panne.txt
-      - name: Publish test summary
-        if: ${{ !cancelled() }}
-        uses: mikepenz/action-junit-report@a16be3a69023e9bd7e748ede768b3282ea7b30ce # v6.7.1
-        with:
-          report_paths: "junit/*.xml"
-          check_name: "Stories tests summary"
-          annotate_only: true
+          if [ ! -f bilan-stories/pannes.txt ] || [ -s bilan-stories/pannes.txt ]; then
+            cat bilan-stories/pannes.txt || true
+            echo "::error::Des stories ne fonctionnent pas, voir le journal de cette étape"
+            exit 1
+          fi
       - name: Name report
         if: ${{ !cancelled() }}
         run: cp rapport-stories/index.html rapport-stories.html
@@ -358,12 +352,17 @@ jobs:
           archive: false
           retention-days: 30
       - name: Report visual changes
-        if: ${{ !cancelled() && steps.stories.outcome == 'failure' }}
+        if: ${{ !cancelled() }}
         env:
           RAPPORT: ${{ steps.rapport.outputs.artifact-url }}
         run: |
-          echo "::warning::Des stories ont changé d'apparence ou échoué : $RAPPORT"
-          echo "### [Voir les stories dont l'apparence change]($RAPPORT)" >> "$GITHUB_STEP_SUMMARY"
+          [ -s bilan-stories/ecarts.md ] || exit 0
+          echo "::notice::Des stories changent d'apparence par rapport à main, à relire : $RAPPORT"
+          {
+            echo "### [Stories dont l'apparence change]($RAPPORT)"
+            echo
+            cat bilan-stories/ecarts.md
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload reference screenshots
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
