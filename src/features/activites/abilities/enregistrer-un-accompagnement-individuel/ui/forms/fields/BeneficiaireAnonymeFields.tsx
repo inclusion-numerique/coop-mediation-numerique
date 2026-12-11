@@ -103,7 +103,7 @@ export const BeneficiaireAnonymeFields = withForm({
                   <field.Input
                     addonEnd={
                       <Button
-                        title="Voir la liste des bénéficiaires"
+                        title="Voir la liste des communes"
                         className="fr-border-left-0 fr-py-7v fr-pl-4v"
                         style={{ width: 56, maxWidth: 56, minWidth: 56 }}
                         iconId="fr-icon-search-line"
