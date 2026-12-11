@@ -1,5 +1,5 @@
 import { creerBeneficiaireAction } from '@/app/_actions/beneficiaire/creer-beneficiaire.action'
-import { authenticateMediateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
+import { authenticateMediateur } from '@/configuration/authentification/serveur'
 import {
   CreerBeneficiairePage,
   type SaisieDuCraEncodee,

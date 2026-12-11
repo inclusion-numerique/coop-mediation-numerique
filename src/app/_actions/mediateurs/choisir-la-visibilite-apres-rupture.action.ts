@@ -1,8 +1,10 @@
 'use server'
 
+import {
+  withAuth,
+  withMediateur,
+} from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
 import { ChoisirLaVisibiliteApresRuptureValidation } from '@/features/mediateurs/abilities/choisir-la-visibilite-apres-rupture/action/choisir-la-visibilite-apres-rupture.validation'
 import { ReponseApresRupture } from '@/features/mediateurs/abilities/choisir-la-visibilite-apres-rupture/domain'

@@ -1,7 +1,7 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { ChoisirProfilValidation } from '@/features/inscription/abilities/choisir-profil/action/choisir-profil.validation'
 import { choisirProfil } from '@/features/inscription/abilities/choisir-profil/domain/choisir-profil'
 import { enregistrerProfilChoisi } from '@/features/inscription/abilities/choisir-profil/implementations/prisma/enregistrer-profil-choisi.mutation'

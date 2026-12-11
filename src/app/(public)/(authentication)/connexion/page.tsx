@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Route } from 'next'
 import { redirect } from 'next/navigation'
+import { getSessionUser } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
 import {
   connexionParProConnect,
@@ -9,7 +10,6 @@ import {
 import { ConnexionPage } from '@/features/authentification/abilities/se-connecter/ui/pages/ConnexionPage'
 import { moyenDeConnexionParCourriel } from '@/features/authentification/implementations/email/moyen-de-connexion-par-courriel.client'
 import { moyenDeConnexionProConnect } from '@/features/authentification/implementations/proconnect/moyen-de-connexion-proconnect.client'
-import { getSessionUser } from '@/features/authentification/middlewares/with-utilisateur-de-la-session'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0

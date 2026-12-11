@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { fusionnerDesLieuxAction } from '@/app/_actions/lieux-activite/fusionner-des-lieux.action'
+import { authenticateAdmin } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
-import { authenticateAdmin } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { apercevoirLaFusion } from '@/features/lieux-activite/abilities/apercevoir-la-fusion/domain'
 import { lieuxAApercevoir } from '@/features/lieux-activite/abilities/apercevoir-la-fusion/implementations/prisma/lieux-a-apercevoir.query'
 import { ApercuDeLaFusionPage } from '@/features/lieux-activite/abilities/apercevoir-la-fusion/ui/pages/ApercuDeLaFusionPage'

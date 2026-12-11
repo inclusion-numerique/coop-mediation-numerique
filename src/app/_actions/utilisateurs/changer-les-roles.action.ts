@@ -1,8 +1,7 @@
 'use server'
 
+import { withAdmin, withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAdmin } from '@/features/authentification/middlewares/with-admin'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { synchroniserPersonne } from '@/features/registre-des-personnes/implementations/prisma/registre-personne.mutation'
 import { ChangerLesRolesValidation } from '@/features/utilisateurs/abilities/changer-les-roles/action/changer-les-roles.validation'
 import { changerLesRoles } from '@/features/utilisateurs/abilities/changer-les-roles/domain/changer-les-roles'

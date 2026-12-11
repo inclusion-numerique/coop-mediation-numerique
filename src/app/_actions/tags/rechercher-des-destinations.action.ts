@@ -1,8 +1,8 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { RechercherDesDestinationsValidation } from '@/features/tags/abilities/rechercher-des-destinations/action/rechercher-des-destinations.validation'
 import { rechercherDesDestinations } from '@/features/tags/abilities/rechercher-des-destinations/domain/rechercher-des-destinations'
 import { lireLesCandidatesALaFusion } from '@/features/tags/abilities/rechercher-des-destinations/implementations/prisma/destinations-de-fusion.query'

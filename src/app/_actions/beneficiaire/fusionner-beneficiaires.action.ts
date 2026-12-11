@@ -1,9 +1,11 @@
 'use server'
 
+import {
+  withAuth,
+  withMediateur,
+} from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
 import { recalculerLesPremiersAccompagnements } from '@/features/activites/implementations/prisma/premier-accompagnement.mutation'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
 import { FusionnerBeneficiairesValidation } from '@/features/beneficiaire/abilities/fusionner-beneficiaires/action/fusionner-beneficiaires.validation'
 import { fusionnerBeneficiaires } from '@/features/beneficiaire/abilities/fusionner-beneficiaires/domain/fusionner-beneficiaires'
 import {

@@ -1,8 +1,7 @@
 'use server'
 
+import { withAdmin, withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAdmin } from '@/features/authentification/middlewares/with-admin'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { RechercherUnLieuAFusionnerValidation } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/action/rechercher-un-lieu-a-fusionner.validation'
 import { lieuxAFusionner } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/implementations/prisma/lieux-a-fusionner.query'
 import { lieuxAFusionnerAffiches } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/ui/presenters/lieu-a-fusionner.presenter'

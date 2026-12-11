@@ -9,6 +9,10 @@ import { changerLesRolesAction } from '@/app/_actions/utilisateurs/changer-les-r
 import { deconnecterUnUtilisateurAction } from '@/app/_actions/utilisateurs/deconnecter-un-utilisateur.action'
 import { supprimerCompteAction } from '@/app/_actions/utilisateurs/supprimer-compte.action'
 import { usurperUnUtilisateurAction } from '@/app/_actions/utilisateurs/usurper-un-utilisateur.action'
+import {
+  authenticateAdmin,
+  authenticateUser,
+} from '@/configuration/authentification/serveur'
 import { environnementServeur } from '@/configuration/environnement/serveur'
 import { metadataTitle } from '@/configuration/projet'
 import { compterLesAccompagnements } from '@/features/activites/abilities/compter-les-accompagnements/domain'
@@ -32,10 +36,6 @@ import { repartitionPresentee } from '@/features/activites/abilities/repartir-le
 import { criteresSurLaPeriode, Jour } from '@/features/activites/domain'
 import { perimetreDeLUtilisateur } from '@/features/activites/implementations/session/perimetre.query'
 import { utilisateurDeLaSessionParId } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import {
-  authenticateAdmin,
-  authenticateUser,
-} from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { consulterHistoriqueEmployeuses } from '@/features/employeuse/abilities/consulter-historique-employeuses/domain/consulter-historique-employeuses'
 import { lireLHistoriqueDEmploi } from '@/features/employeuse/abilities/consulter-historique-employeuses/implementations/prisma/historique-d-emploi.query'
 import { historiqueEmployeusesAffichage } from '@/features/employeuse/abilities/consulter-historique-employeuses/ui/presenters/historique-employeuses.presenter'

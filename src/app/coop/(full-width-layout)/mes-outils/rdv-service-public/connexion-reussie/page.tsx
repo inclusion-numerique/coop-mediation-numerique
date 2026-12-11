@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
+import { getSessionUser } from '@/configuration/authentification/serveur'
 import { estMain, metadataTitle } from '@/configuration/projet'
-import { getSessionUser } from '@/features/authentification/middlewares/with-utilisateur-de-la-session'
 import ConnexionReussiePage from '@/features/rdvsp/abilities/connecter-compte-rdv/ui/pages/ConnexionReussiePage'
 import { lienDuSiteRdv } from '@/features/rdvsp/ui/presenters/liens.presenter'
 

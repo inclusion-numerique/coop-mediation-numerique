@@ -1,7 +1,7 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { RelancerUneInvitationValidation } from '@/features/equipe/abilities/relancer-une-invitation/action/relancer-une-invitation.validation'
 import { relancerUneInvitation } from '@/features/equipe/abilities/relancer-une-invitation/domain/relancer-une-invitation'
 import { enregistrerLaRelance } from '@/features/equipe/abilities/relancer-une-invitation/implementations/prisma/enregistrer-la-relance.mutation'

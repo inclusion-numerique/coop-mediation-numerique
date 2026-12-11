@@ -1,9 +1,9 @@
 import { notFound, redirect } from 'next/navigation'
+import { authenticateUser } from '@/configuration/authentification/serveur'
 import {
   estCoordinateur,
   estMediateur,
 } from '@/features/authentification/domain/profils-d-utilisateur'
-import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { retrouverUnLieuDuRegistre } from '@/features/lieux-activite/abilities/retrouver-un-lieu-du-registre/implementations/prisma/retrouver-un-lieu-du-registre.query'
 import { IdentifiantAuRegistre } from '@/features/lieux-activite/domain/identifiants/identifiant-au-registre'
 import { hrefDuLieu } from '@/features/lieux-activite/ui/presenters/href-du-lieu.presenter'

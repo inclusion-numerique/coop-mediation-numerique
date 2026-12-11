@@ -1,8 +1,10 @@
 'use server'
 
+import {
+  withActeurDeLaCoop,
+  withAuth,
+} from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withActeurDeLaCoop } from '@/features/authentification/middlewares/with-acteur-de-la-coop'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { ModifierLaFicheDuLieuValidation } from '@/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/action/modifier-la-fiche-du-lieu.validation'
 import { depuisLaSaisie } from '@/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/action/saisie-de-la-fiche.transfer'
 import { modifierLaFicheDuLieu } from '@/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/domain/modifier-la-fiche-du-lieu'

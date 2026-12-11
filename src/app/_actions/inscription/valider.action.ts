@@ -1,8 +1,8 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
 import { signaler } from '@/configuration/telemetry/serveur'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { accepterLesInvitationsEnAttente } from '@/features/equipe/abilities/accepter-les-invitations-en-attente/domain/accepter-les-invitations-en-attente'
 import { enregistrerLesAcceptations } from '@/features/equipe/abilities/accepter-les-invitations-en-attente/implementations/prisma/enregistrer-les-acceptations.mutation'
 import {

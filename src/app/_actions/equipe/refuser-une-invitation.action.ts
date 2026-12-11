@@ -1,7 +1,7 @@
 'use server'
 
+import { getSessionUser } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { getSessionUser } from '@/features/authentification/middlewares/with-utilisateur-de-la-session'
 import { RefuserUneInvitationValidation } from '@/features/equipe/abilities/refuser-une-invitation/action/refuser-une-invitation.validation'
 import { refuserUneInvitation } from '@/features/equipe/abilities/refuser-une-invitation/domain/refuser-une-invitation'
 import { enregistrerLeRefus } from '@/features/equipe/abilities/refuser-une-invitation/implementations/prisma/enregistrer-le-refus.mutation'

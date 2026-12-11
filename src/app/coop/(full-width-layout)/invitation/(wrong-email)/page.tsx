@@ -1,4 +1,4 @@
-import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
+import { authenticateUser } from '@/configuration/authentification/serveur'
 import { MauvaiseAdresseDeCourrielPage } from '@/features/equipe/abilities/consulter-une-invitation/ui/pages/MauvaiseAdresseDeCourrielPage'
 
 const Page = async () => {

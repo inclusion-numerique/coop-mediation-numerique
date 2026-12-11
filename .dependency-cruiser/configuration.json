@@ -14,6 +14,10 @@
   ],
   "configuration/projet": ["brevo", "recherche-entreprises", "telemetry"],
   "configuration/telemetry": ["ban", "nextjs", "prisma"],
+  "features/authentification/domain": ["authentification"],
+  "features/authentification/implementations/prisma": ["authentification"],
+  "features/authentification/implementations/session": ["authentification"],
+  "features/authentification/middlewares": ["authentification"],
   "generated/entrepot": ["prisma"],
   "generated/prisma": ["prisma"],
   "libraries/ban": ["ban"],
@@ -21,9 +25,10 @@
   "libraries/navigateur": ["projet"],
   "libraries/nextjs": ["nextjs", "telemetry"],
   "libraries/recherche-entreprises": ["recherche-entreprises"],
-  "next": ["dsfr", "projet", "telemetry"],
+  "next": ["authentification", "dsfr", "projet", "telemetry"],
   "nodemailer": ["smtp"],
   "postgres-array": ["prisma"],
-  "react": ["telemetry"],
+  "react": ["authentification", "telemetry"],
+  "server-only": ["authentification"],
   "zod": ["environnement"]
 }

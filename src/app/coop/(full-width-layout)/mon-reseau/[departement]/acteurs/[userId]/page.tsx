@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { inviterDesMembresAction } from '@/app/_actions/equipe/inviter-des-membres.action'
 import { retirerUnMembreAction } from '@/app/_actions/equipe/retirer-un-membre.action'
 import { supprimerUnAncienMembreAction } from '@/app/_actions/equipe/supprimer-un-ancien-membre.action'
+import { authenticateMediateurOrCoordinateur } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
 import { compterLesAccompagnements } from '@/features/activites/abilities/compter-les-accompagnements/domain'
 import {
@@ -16,7 +17,6 @@ import {
   jourDe,
   MediateurId as MediateurIdDesActivites,
 } from '@/features/activites/domain'
-import { authenticateMediateurOrCoordinateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { consulterLaSituationAUneDate } from '@/features/employeuse/abilities/consulter-la-situation-a-une-date/domain/consulter-la-situation-a-une-date'
 import { UtilisateurId as UtilisateurIdDeLEmployeuse } from '@/features/employeuse/domain'
 import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/emploi-actuel.query'

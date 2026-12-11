@@ -1,8 +1,7 @@
 'use server'
 
+import { withAdmin, withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAdmin } from '@/features/authentification/middlewares/with-admin'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { RenouvelerLeSecretValidation } from '@/features/clients-api/abilities/renouveler-le-secret/action/renouveler-le-secret.validation'
 import { renouvelerLeSecret } from '@/features/clients-api/abilities/renouveler-le-secret/domain/renouveler-le-secret'
 import { enregistrerLeSecret } from '@/features/clients-api/abilities/renouveler-le-secret/implementations/prisma/enregistrer-le-secret.mutation'

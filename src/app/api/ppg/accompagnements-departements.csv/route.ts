@@ -3,6 +3,7 @@ import {
   routeBuilder,
   withSearchParams,
 } from '@arckit/nextjs/route'
+import { withAdminRoute } from '@/configuration/authentification/serveur'
 import {
   lignesDExport,
   ParametresDeLExport,
@@ -13,7 +14,6 @@ import {
   nomDuFichierDExport,
 } from '@/features/activites/abilities/exporter-les-accompagnements-par-departement/implementations/csv/export-des-accompagnements.classeur'
 import { accompagnementsParDepartement } from '@/features/activites/abilities/exporter-les-accompagnements-par-departement/implementations/prisma/accompagnements-par-departement.query'
-import { withAdminRoute } from '@/features/authentification/middlewares/with-admin-route'
 
 export const GET = routeBuilder()
   .use(withAdminRoute)

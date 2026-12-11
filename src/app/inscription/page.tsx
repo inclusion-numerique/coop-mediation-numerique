@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
+import { authenticateUser } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
 import { aTermineSonInscription } from '@/features/authentification/domain/page-d-accueil'
-import { authenticateUser } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0

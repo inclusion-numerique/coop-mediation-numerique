@@ -1,7 +1,7 @@
 'use server'
 
+import { withAuth } from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
 import { RechercherDesLieuxAAjouterValidation } from '@/features/lieux-activite/abilities/rechercher-des-lieux-a-ajouter/action/rechercher-des-lieux-a-ajouter.validation'
 import { RechercheDeLieu } from '@/features/lieux-activite/abilities/rechercher-des-lieux-a-ajouter/domain/recherche-de-lieu'
 import {

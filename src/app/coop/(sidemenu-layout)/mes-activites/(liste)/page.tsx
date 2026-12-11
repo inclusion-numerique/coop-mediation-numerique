@@ -7,6 +7,7 @@ import { creerActiviteDepuisRdvAction } from '@/app/_actions/rdvsp/creer-activit
 import { mettreAJourStatutRdvAction } from '@/app/_actions/rdvsp/mettre-a-jour-statut-rdv.action'
 import { rattraperRdvsSansWebhookAction } from '@/app/_actions/rdvsp/rattraper-rdvs-sans-webhook.action'
 import { rechercherDesTagsAction } from '@/app/_actions/tags/rechercher-des-tags.action'
+import { authenticateMediateur } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
 import { ExportDeMesAccompagnements } from '@/features/activites/abilities/exporter-mes-accompagnements/ui/slots/ExportDeMesAccompagnements.slot'
 import { optionsDesFiltres } from '@/features/activites/abilities/lister-les-options-de-filtre-des-activites/implementations/prisma/options-de-la-barre.query'
@@ -30,7 +31,6 @@ import {
   estCoordinateur,
   estMediateur,
 } from '@/features/authentification/domain/profils-d-utilisateur'
-import { authenticateMediateur } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
 import { AFFICHER_RDVS_DANS_ACTIVITES_ACTION_KEY } from '@/features/rdvsp/abilities/afficher-rdvs-dans-activites/action/afficher-rdvs-dans-activites.key'
 import AfficherLesRdvs from '@/features/rdvsp/abilities/afficher-rdvs-dans-activites/ui/slots/AfficherLesRdvs.slot'
 import { periodeDesRendezVous } from '@/features/rdvsp/abilities/lister-les-rdvs-des-activites/implementations/prisma/periode-des-rendez-vous.query'

@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
+import { getSessionUser } from '@/configuration/authentification/serveur'
 import { estMain } from '@/configuration/projet'
 import { pageDAccueil } from '@/features/authentification/domain/page-d-accueil'
-import { getSessionUser } from '@/features/authentification/middlewares/with-utilisateur-de-la-session'
 import {
   inscriptionEnCours,
   RoleDuCompte,

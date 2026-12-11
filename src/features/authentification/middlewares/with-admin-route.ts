@@ -1,16 +1,16 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import type { RoleDeLaSession } from '@/features/authentification/domain/role-de-la-session'
 
-export const withAdminRoute = async (
-  _ctx: object,
-  request: NextRequest,
-): Promise<{ ctx: object } | NextResponse> => {
-  const user = await utilisateurDuJetonDeSession(
-    jetonDeSessionDesCookies(request.cookies),
-  )
-
-  return user?.role === 'Admin'
-    ? { ctx: {} }
-    : new NextResponse('Unauthorized', { status: 401 })
-}
+export const creerWithAdminRoute =
+  (
+    lireLUtilisateurDeLaRequete: (
+      request: NextRequest,
+    ) => Promise<{ readonly role: RoleDeLaSession } | null>,
+  ) =>
+  async (
+    _ctx: object,
+    request: NextRequest,
+  ): Promise<{ ctx: object } | NextResponse> =>
+    (await lireLUtilisateurDeLaRequete(request))?.role === 'Admin'
+      ? { ctx: {} }
+      : new NextResponse('Unauthorized', { status: 401 })

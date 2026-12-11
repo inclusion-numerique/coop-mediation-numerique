@@ -1,9 +1,11 @@
 'use server'
 
+import {
+  withAuth,
+  withMediateur,
+} from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
 import { signaler } from '@/configuration/telemetry/serveur'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
 import { QuitterUneEquipeValidation } from '@/features/equipe/abilities/quitter-une-equipe/action/quitter-une-equipe.validation'
 import { quitterUneEquipe } from '@/features/equipe/abilities/quitter-une-equipe/domain/quitter-une-equipe'
 import { prevenirDuDepart } from '@/features/equipe/abilities/quitter-une-equipe/implementations/email'

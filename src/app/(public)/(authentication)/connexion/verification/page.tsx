@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { getSessionUser } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'
 import { getServerUrl } from '@/configuration/projet/serveur'
 import { VerificationPage } from '@/features/authentification/abilities/se-connecter/ui/pages/VerificationPage'
-import { getSessionUser } from '@/features/authentification/middlewares/with-utilisateur-de-la-session'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0

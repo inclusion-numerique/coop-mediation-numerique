@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
+import { authenticateUser } from '@/configuration/authentification/serveur'
 import { estMain, metadataTitle } from '@/configuration/projet'
 import {
   estConseillerNumerique,
   estCoordinateur,
 } from '@/features/authentification/domain/profils-d-utilisateur'
-import { getAuthenticatedSessionUser } from '@/features/authentification/middlewares/with-utilisateur-de-la-session'
 import {
   Coordination,
   Dispositif,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 }
 
 const Page = async () => {
-  const user = await getAuthenticatedSessionUser()
+  const user = await authenticateUser()
   const statutRdv = statutDuCompteDeLaSession(user.rdvAccount)
 
   return (

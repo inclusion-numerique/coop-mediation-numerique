@@ -1,8 +1,10 @@
 'use server'
 
+import {
+  withAuth,
+  withMediateur,
+} from '@/configuration/authentification/serveur'
 import { actionBuilder } from '@/configuration/nextjs'
-import { withAuth } from '@/features/authentification/middlewares/with-auth'
-import { withMediateur } from '@/features/authentification/middlewares/with-mediateur'
 import { SupprimerBeneficiairesValidation } from '@/features/beneficiaire/abilities/supprimer-beneficiaires/action/supprimer-beneficiaires.validation'
 import { supprimerBeneficiaires } from '@/features/beneficiaire/abilities/supprimer-beneficiaires/domain/supprimer-beneficiaires'
 import { anonymiserLesBeneficiaires } from '@/features/beneficiaire/abilities/supprimer-beneficiaires/implementations/prisma/anonymiser-les-beneficiaires.mutation'

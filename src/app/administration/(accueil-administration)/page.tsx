@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import { authenticateAdmin } from '@/features/authentification/middlewares/with-utilisateur-authentifie'
+import { authenticateAdmin } from '@/configuration/authentification/serveur'
 
 const Page = async () => {
   await authenticateAdmin()
