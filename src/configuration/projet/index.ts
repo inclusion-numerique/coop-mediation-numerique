@@ -1,6 +1,5 @@
 export {
   centreAideUrl,
-  chromaticAppId,
   contactEmail,
   cypressProjectId,
   mainLiveUrl,

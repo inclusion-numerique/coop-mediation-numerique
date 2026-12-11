@@ -8,7 +8,6 @@ export const repositoryUrl = () =>
   `https://github.com/inclusion-numerique/${projectSlug()}`
 
 export const cypressProjectId = 'n4w1es'
-export const chromaticAppId = '661549fb7cb5474a3bf7d8d7'
 
 export const contactEmail = () =>
   environnementClient().NEXT_PUBLIC_CONTACT_EMAIL

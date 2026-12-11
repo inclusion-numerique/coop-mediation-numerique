@@ -40,6 +40,7 @@
     "next.config.ts",
     "vitest.config.ts",
     "vitest.domaine.config.ts",
+    "vitest.stories.config.ts",
     "prisma.config.ts",
     "prisma/entrepot/prisma.config.ts",
     "src/**/*.ts",
