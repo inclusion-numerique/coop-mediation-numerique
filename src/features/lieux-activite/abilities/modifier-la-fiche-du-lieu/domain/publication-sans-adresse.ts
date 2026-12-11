@@ -4,8 +4,8 @@ import type { ModificationLieu } from './modification-lieu'
 
 export const laisseUnePublicationSansAdresse = (
   lieu: Lieu,
-  { section }: ModificationLieu,
+  { _tag }: ModificationLieu,
 ): boolean =>
-  section === 'VisibiliteCartographie' &&
+  _tag === 'VisibiliteCartographie' &&
   estPublie(lieu.visibilite) &&
   lieu.banId == null

@@ -1,6 +1,7 @@
 import type { VisibiliteCartographie } from './cartographie-nationale/visibilite-cartographie'
 import type { Fiche } from './fiche'
 import type { Lieu } from './lieu'
+import type { OrigineDuChoix } from './origine-du-choix'
 import { memeAdresse } from './registre/meme-adresse'
 import type { SectionDeLaFiche } from './section-de-la-fiche'
 
@@ -16,70 +17,86 @@ const valeursDe = ({ fiche, visibilite }: LieuCompare): ValeursComparees => ({
 })
 
 const CHAMPS = [
-  { champ: 'nom', libelle: 'Nom', section: 'InformationsGenerales' },
-  { champ: 'adresse', libelle: 'Adresse', section: 'InformationsGenerales' },
+  { champ: 'nom', libelle: 'Nom', section: { _tag: 'InformationsGenerales' } },
+  {
+    champ: 'adresse',
+    libelle: 'Adresse',
+    section: { _tag: 'InformationsGenerales' },
+  },
   {
     champ: 'typologies',
     libelle: 'Typologies',
-    section: 'InformationsGenerales',
+    section: { _tag: 'InformationsGenerales' },
   },
   {
     champ: 'itinerance',
     libelle: 'Itinérance',
-    section: 'InformationsGenerales',
+    section: { _tag: 'InformationsGenerales' },
   },
   {
     champ: 'visibilite',
     libelle: 'Visibilité sur la cartographie nationale',
-    section: 'VisibiliteCartographie',
+    section: { _tag: 'VisibiliteCartographie' },
   },
-  { champ: 'contact', libelle: 'Contact', section: 'InformationsPratiques' },
-  { champ: 'horaires', libelle: 'Horaires', section: 'InformationsPratiques' },
+  {
+    champ: 'contact',
+    libelle: 'Contact',
+    section: { _tag: 'InformationsPratiques' },
+  },
+  {
+    champ: 'horaires',
+    libelle: 'Horaires',
+    section: { _tag: 'InformationsPratiques' },
+  },
   {
     champ: 'ficheAccesLibre',
     libelle: 'Fiche accès libre',
-    section: 'InformationsPratiques',
+    section: { _tag: 'InformationsPratiques' },
   },
   {
     champ: 'priseRdv',
     libelle: 'Prise de rendez-vous',
-    section: 'InformationsPratiques',
+    section: { _tag: 'InformationsPratiques' },
   },
-  { champ: 'presentation', libelle: 'Présentation', section: 'Description' },
+  {
+    champ: 'presentation',
+    libelle: 'Présentation',
+    section: { _tag: 'Description' },
+  },
   {
     champ: 'formationsLabels',
     libelle: 'Formations et labels',
-    section: 'Description',
+    section: { _tag: 'Description' },
   },
   {
     champ: 'services',
     libelle: 'Services',
-    section: 'ServicesEtAccompagnement',
+    section: { _tag: 'ServicesEtAccompagnement' },
   },
   {
     champ: 'modalitesAccompagnement',
     libelle: 'Modalités d’accompagnement',
-    section: 'ServicesEtAccompagnement',
+    section: { _tag: 'ServicesEtAccompagnement' },
   },
   {
     champ: 'modalitesAcces',
     libelle: 'Modalités d’accès',
-    section: 'ModalitesAccesAuService',
+    section: { _tag: 'ModalitesAccesAuService' },
   },
   {
     champ: 'fraisACharge',
     libelle: 'Frais à charge',
-    section: 'ModalitesAccesAuService',
+    section: { _tag: 'ModalitesAccesAuService' },
   },
   {
     champ: 'publicsSpecifiquementAdresses',
     libelle: 'Publics spécifiquement adressés',
-    section: 'TypesDePublicsAccueillis',
+    section: { _tag: 'TypesDePublicsAccueillis' },
   },
   {
     champ: 'priseEnChargeSpecifique',
     libelle: 'Prise en charge spécifique',
-    section: 'TypesDePublicsAccueillis',
+    section: { _tag: 'TypesDePublicsAccueillis' },
   },
 ] as const satisfies readonly {
   champ: keyof ValeursComparees
@@ -100,8 +117,6 @@ export const estATrancher = (champ: ChampCompare): champ is ChampATrancher =>
 
 export type ValeurComparee<C extends ChampCompare = ChampCompare> =
   ValeursComparees[C]
-
-export type OrigineDuChoix = 'coop' | 'registre'
 
 export type ChoixDesDifferences = Readonly<
   Partial<Record<ChampATrancher, OrigineDuChoix>>
@@ -181,6 +196,10 @@ export const differences = (
 
 export const sectionsConcernees = (
   ecarts: readonly Difference[],
-): readonly SectionDeLaFiche[] => [
-  ...new Set(ecarts.map(({ section }) => section)),
-]
+): readonly SectionDeLaFiche[] =>
+  ecarts
+    .map(({ section }) => section)
+    .filter(
+      ({ _tag }, rang, sections) =>
+        sections.findIndex((section) => section._tag === _tag) === rang,
+    )

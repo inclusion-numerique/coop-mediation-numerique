@@ -5,7 +5,7 @@ import type { ModificationLieu } from './modification-lieu'
 
 export const laisseUnePublicationSansService = (
   lieu: Lieu,
-  { section }: ModificationLieu,
+  { _tag }: ModificationLieu,
 ): boolean =>
-  section === 'ServicesEtAccompagnement' &&
+  _tag === 'ServicesEtAccompagnement' &&
   publicationSansService(estPublie(lieu.visibilite), lieu.fiche.services)

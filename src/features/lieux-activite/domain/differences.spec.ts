@@ -181,7 +181,7 @@ describe('différences entre la fiche de la coop et celle du registre', () => {
       {
         champ: 'horaires',
         libelle: 'Horaires',
-        section: 'InformationsPratiques',
+        section: { _tag: 'InformationsPratiques' },
         aTrancher: true,
         coop: 'Mo 09:00-12:00',
         registre: 'Tu 14:00-18:00',
@@ -201,6 +201,9 @@ describe('sections concernées par les différences', () => {
 
     expect(
       sectionsConcernees(differences(publiee(fiche), publiee(repris))),
-    ).toEqual(['InformationsGenerales', 'InformationsPratiques'])
+    ).toEqual([
+      { _tag: 'InformationsGenerales' },
+      { _tag: 'InformationsPratiques' },
+    ])
   })
 })

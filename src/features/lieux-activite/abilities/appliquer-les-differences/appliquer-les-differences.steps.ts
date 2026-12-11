@@ -6,6 +6,7 @@ import { consulterLaFicheDuLieu } from '@/features/lieux-activite/abilities/modi
 import type { ChoixDesDifferences } from '@/features/lieux-activite/domain/differences'
 import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
 import { UtilisateurId } from '@/features/lieux-activite/domain/identifiants/utilisateur-id'
+import { OrigineDuChoix } from '@/features/lieux-activite/domain/origine-du-choix'
 import { enregistrerLesSections } from '@/features/lieux-activite/implementations/prisma/enregistrer-les-sections.mutation'
 import {
   ADRESSE_DONNEE_PAR_MIN,
@@ -13,6 +14,9 @@ import {
 } from '@/features/lieux-activite/lieux-activite.cucumber'
 import type { DifferencesAppliquees } from './domain/differences-appliquees'
 import type { EchecDAppliquerLesDifferences } from './domain/errors'
+
+const COOP = OrigineDuChoix('coop')
+const REGISTRE = OrigineDuChoix('registre')
 
 const NOM_DE_LA_COOP = 'Maison France Services de Reims'
 const NOM_DU_REGISTRE = 'Espace France Services de Reims'
@@ -28,12 +32,12 @@ const inscrireTelleQuelle = async () => {
   await enregistrerLesSections({
     lieu: fiche.lieu,
     sections: [
-      'InformationsGenerales',
-      'InformationsPratiques',
-      'Description',
-      'ServicesEtAccompagnement',
-      'ModalitesAccesAuService',
-      'TypesDePublicsAccueillis',
+      { _tag: 'InformationsGenerales' },
+      { _tag: 'InformationsPratiques' },
+      { _tag: 'Description' },
+      { _tag: 'ServicesEtAccompagnement' },
+      { _tag: 'ModalitesAccesAuService' },
+      { _tag: 'TypesDePublicsAccueillis' },
     ],
     maintenant: new Date(),
   })
@@ -77,17 +81,17 @@ Given('une autre source a renommé ce lieu au registre', async () => {
 })
 
 When('le médiateur rattaché reprend le nom saisi dans la coop', async () => {
-  await trancher({ nom: 'coop' })
+  await trancher({ nom: COOP })
 })
 
 When('le médiateur rattaché garde le nom proposé par le registre', async () => {
-  await trancher({ nom: 'registre' })
+  await trancher({ nom: REGISTRE })
 })
 
 When(
   'le médiateur rattaché reprend la visibilité choisie dans la coop',
   async () => {
-    await trancher({ visibilite: 'coop' })
+    await trancher({ visibilite: COOP })
   },
 )
 

@@ -29,6 +29,7 @@ import type { Fiche } from '../../../domain/fiche'
 import { LieuId } from '../../../domain/identifiants/lieu-id'
 import { UtilisateurId } from '../../../domain/identifiants/utilisateur-id'
 import type { Lieu } from '../../../domain/lieu'
+import { OrigineDuChoix } from '../../../domain/origine-du-choix'
 import {
   ModificationInconnue,
   ModifieParUtilisateur,
@@ -37,6 +38,9 @@ import { appliquerLesDifferences } from './appliquer-les-differences'
 import type { DifferencesAppliquees } from './differences-appliquees'
 import type { EchecDAppliquerLesDifferences } from './errors'
 import type { FichesAComparer } from './ports'
+
+const COOP = OrigineDuChoix('coop')
+const REGISTRE = OrigineDuChoix('registre')
 
 const id = LieuId('550e8400-e29b-41d4-a716-446655440000')
 const maintenant = new Date('2026-09-11T11:00:00Z')
@@ -125,39 +129,45 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
     {
       cas: 'n’écrit rien quand les deux fiches disent pareil',
       consultee: { ...fiche, coop: { ...fiche.coop, fiche: ficheDuRegistre } },
-      choix: { nom: 'coop' },
+      choix: { nom: COOP },
       attendu: { success: true, data: { _tag: 'SansEcart', lieu } },
     },
     {
       cas: 'reprend la valeur de la coop pour le champ qu’on lui confie',
       consultee: fiche,
-      choix: { nom: 'coop', horaires: 'coop' },
+      choix: { nom: COOP, horaires: COOP },
       attendu: {
         success: true,
         data: {
           _tag: 'Enregistree',
           lieu: { ...lieu, fiche: ficheCoop, tracabilite: resolu },
-          sections: ['InformationsGenerales', 'InformationsPratiques'],
+          sections: [
+            { _tag: 'InformationsGenerales' },
+            { _tag: 'InformationsPratiques' },
+          ],
         },
       },
     },
     {
       cas: 'garde la valeur du registre pour le champ qu’on lui laisse',
       consultee: fiche,
-      choix: { nom: 'registre', horaires: 'registre' },
+      choix: { nom: REGISTRE, horaires: REGISTRE },
       attendu: {
         success: true,
         data: {
           _tag: 'Enregistree',
           lieu: { ...lieu, tracabilite: resolu },
-          sections: ['InformationsGenerales', 'InformationsPratiques'],
+          sections: [
+            { _tag: 'InformationsGenerales' },
+            { _tag: 'InformationsPratiques' },
+          ],
         },
       },
     },
     {
       cas: 'garde la valeur du registre pour le champ dont personne n’a tranché',
       consultee: fiche,
-      choix: { nom: 'coop' },
+      choix: { nom: COOP },
       attendu: {
         success: true,
         data: {
@@ -170,7 +180,10 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
             },
             tracabilite: resolu,
           },
-          sections: ['InformationsGenerales', 'InformationsPratiques'],
+          sections: [
+            { _tag: 'InformationsGenerales' },
+            { _tag: 'InformationsPratiques' },
+          ],
         },
       },
     },
@@ -183,7 +196,7 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
           fiche: { ...ficheDuRegistre, horaires: ficheCoop.horaires },
         },
       },
-      choix: { horaires: 'coop' },
+      choix: { horaires: COOP },
       attendu: {
         success: true,
         data: {
@@ -193,7 +206,7 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
             fiche: { ...ficheDuRegistre, horaires: ficheCoop.horaires },
             tracabilite: resolu,
           },
-          sections: ['InformationsPratiques'],
+          sections: [{ _tag: 'InformationsPratiques' }],
         },
       },
     },
@@ -206,7 +219,7 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
           visibilite: VisibiliteCartographie('NonPublie'),
         },
       },
-      choix: { visibilite: 'coop' },
+      choix: { visibilite: COOP },
       attendu: {
         success: true,
         data: {
@@ -216,7 +229,7 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
             visibilite: VisibiliteCartographie('NonPublie'),
             tracabilite: resolu,
           },
-          sections: ['VisibiliteCartographie'],
+          sections: [{ _tag: 'VisibiliteCartographie' }],
         },
       },
     },
@@ -242,7 +255,7 @@ describe('appliquer les différences entre la fiche coop et celle du registre', 
         data: {
           _tag: 'Enregistree',
           lieu: { ...lieu, tracabilite: resolu },
-          sections: ['InformationsGenerales'],
+          sections: [{ _tag: 'InformationsGenerales' }],
         },
       },
     },
