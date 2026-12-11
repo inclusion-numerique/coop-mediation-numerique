@@ -34,7 +34,7 @@ const employeuses = async (perimetre: PerimetreDesActivites) => {
     select: colonnesDeLEmployeuse,
     orderBy: { denominationAntenne: 'asc' },
   })
-  return lignes.flatMap(employeuseDesActivitesDe)
+  return lignes.map(employeuseDesActivitesDe)
 }
 
 const bornes = async ({ mediateurs }: PerimetreDesActivites) => {

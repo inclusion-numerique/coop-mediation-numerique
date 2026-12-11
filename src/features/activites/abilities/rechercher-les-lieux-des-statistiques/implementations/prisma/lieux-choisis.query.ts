@@ -5,9 +5,9 @@ import {
   NomDeStructure,
   type PerimetreDesStatistiques,
 } from '../../../../domain'
-import { communeComptee } from '../../../../implementations/prisma/statistiques/commune-comptee.transfer'
 import { dansLePerimetre } from '../../../../implementations/prisma/statistiques/perimetre-des-statistiques.sql'
 import type { LieuDesStatistiques, LieuxChoisis } from '../../domain'
+import { communesDesLieux } from './commune-du-lieu.transfer'
 
 const lieuxDActivite = async (
   ids: LieuxChoisis['lieux'],
@@ -27,20 +27,18 @@ const lieuxDActivite = async (
                 AND ${dansLePerimetre(perimetre)}
             )
           ORDER BY str.nom ASC`
-      ).flatMap(({ id, nom }) => {
-        const lieuId = LieuActiviteId.safe(id)
-        const nomDuLieu = NomDeStructure.safe(nom)
-        return lieuId === null || nomDuLieu === null
-          ? []
-          : [{ genre: 'LieuDActivite' as const, id: lieuId, nom: nomDuLieu }]
-      })
+      ).map(({ id, nom }) => ({
+        genre: 'LieuDActivite',
+        id: LieuActiviteId(id),
+        nom: NomDeStructure(nom),
+      }))
 
 const communes = async (
   codes: LieuxChoisis['communes'],
 ): Promise<readonly LieuDesStatistiques[]> =>
   codes.length === 0
     ? []
-    : (
+    : communesDesLieux(
         await prismaClient.$queryRaw<
           {
             code_insee: string
@@ -61,17 +59,8 @@ const communes = async (
             WHERE act.lieu_code_insee = ANY(${[...codes]}::text[])
           ) communes
           GROUP BY code_insee
-          ORDER BY nom ASC`
-      ).flatMap(({ code_insee, nom, code_postal }) => {
-        const commune = communeComptee({
-          nom,
-          codePostal: code_postal,
-          codeInsee: code_insee,
-        })
-        return commune.type === 'Renseignee'
-          ? [{ genre: 'Commune' as const, commune: commune.commune }]
-          : []
-      })
+          ORDER BY nom ASC`,
+      )
 
 const departements = (
   codes: LieuxChoisis['departements'],

@@ -22,5 +22,5 @@ export const employeusesNommees: EmployeusesNommees = async ({
     orderBy: { denominationAntenne: 'asc' },
   })
 
-  return lignes.flatMap(employeuseDesActivitesDe)
+  return lignes.map(employeuseDesActivitesDe)
 }

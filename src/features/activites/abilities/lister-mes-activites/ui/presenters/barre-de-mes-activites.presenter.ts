@@ -20,8 +20,8 @@ type OptionsDeLaBarre = {
   readonly periodeCouverte: { readonly first?: Date; readonly last?: Date }
   readonly importsV1: boolean
   readonly employeuses: readonly {
-    readonly id: string
-    readonly nom: string
+    readonly id: number
+    readonly nom: string | null
     readonly commune: string | null
   }[]
   readonly tags: readonly { readonly id: string; readonly nom: string }[]
@@ -51,8 +51,8 @@ export const barreDeMesActivites = ({
   tagsChoisis: readonly Nomme[]
 }) => {
   const employeuses = options.employeuses.map(({ id, nom, commune }) => ({
-    value: id,
-    label: commune === null ? nom : `${nom} · ${commune}`,
+    value: String(id),
+    label: [nom ?? '', ...(commune === null ? [] : [commune])].join(' · '),
   }))
   const choisies = new Set(valeurs.structuresEmployeuses.map(String))
   const tags = {
