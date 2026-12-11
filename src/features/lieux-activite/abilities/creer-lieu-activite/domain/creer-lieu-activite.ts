@@ -23,8 +23,7 @@ const aReconnaitre = ({ fiche }: Lieu): LieuAMaterialiser | null =>
         commune: fiche.adresse.commune,
         codePostal: fiche.adresse.code_postal,
         codeInsee: fiche.adresse.code_insee ?? null,
-        latitude: fiche.localisation?.latitude ?? null,
-        longitude: fiche.localisation?.longitude ?? null,
+        localisation: fiche.localisation,
         typologies: fiche.typologies,
       }
 

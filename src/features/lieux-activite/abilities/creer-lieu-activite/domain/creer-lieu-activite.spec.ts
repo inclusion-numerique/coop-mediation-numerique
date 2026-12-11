@@ -118,9 +118,9 @@ const candidat = (suppression: Date | null): LieuCandidatCoop => ({
   commune: 'Rochefort',
   codePostal: CodePostal('17300'),
   codeInsee: CodeInsee('17299'),
-  latitude: 45.94,
-  longitude: -0.96,
+  localisation: { latitude: 45.94, longitude: -0.96 },
   suppression,
+  typologies: null,
 })
 
 describe('créer un lieu d’activité', () => {

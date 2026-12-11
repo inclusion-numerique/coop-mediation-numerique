@@ -8,28 +8,31 @@ import {
   Typologie,
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 
+type LocalisationDuLieu = {
+  readonly latitude: number
+  readonly longitude: number
+}
+
 export type LieuAMaterialiser = {
   readonly nom: string
   readonly adresse: string | null
   readonly commune: string
   readonly codePostal: CodePostal
-  readonly codeInsee?: CodeInsee | null
-  readonly latitude?: number | null
-  readonly longitude?: number | null
-  readonly typologies?: readonly string[] | null
+  readonly codeInsee: CodeInsee | null
+  readonly localisation: LocalisationDuLieu | null
+  readonly typologies: readonly string[] | null
 }
 
 export type LieuCandidat = {
   readonly id: string
   readonly nom: string
   readonly adresse: string
-  readonly latitude: number | null
-  readonly longitude: number | null
+  readonly localisation: LocalisationDuLieu | null
   readonly commune: string
   readonly codePostal: CodePostal | null
   readonly codeInsee: CodeInsee | null
   readonly suppression: Date | null
-  readonly typologies?: readonly string[] | null
+  readonly typologies: readonly string[] | null
 }
 
 const SCORE_MINIMAL = 80
@@ -50,12 +53,10 @@ const auStandard = (lieu: LieuAMaterialiser | LieuCandidat): LieuPrepare =>
   preparer({
     nom: lieu.nom,
     adresse: lieu.adresse ?? '',
-    codeInsee: lieu.codeInsee ?? null,
-    localisation:
-      lieu.latitude == null || lieu.longitude == null
-        ? null
-        : { latitude: lieu.latitude, longitude: lieu.longitude },
-    typologies: lieu.typologies == null ? null : auVocabulaire(lieu.typologies),
+    codeInsee: lieu.codeInsee,
+    localisation: lieu.localisation,
+    typologies:
+      lieu.typologies === null ? null : auVocabulaire(lieu.typologies),
     source: null,
   })
 

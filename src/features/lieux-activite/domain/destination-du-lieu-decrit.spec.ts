@@ -58,9 +58,9 @@ const candidat = (suppression: Date | null): LieuCandidatCoop => ({
   commune: 'Lyon',
   codePostal: CodePostal('69001'),
   codeInsee: CodeInsee('69381'),
-  latitude: 45.767,
-  longitude: 4.834,
+  localisation: { latitude: 45.767, longitude: 4.834 },
   suppression,
+  typologies: null,
 })
 
 describe('la destination d’un lieu décrit', () => {
