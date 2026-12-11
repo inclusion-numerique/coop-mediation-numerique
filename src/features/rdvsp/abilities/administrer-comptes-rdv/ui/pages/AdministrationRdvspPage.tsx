@@ -137,7 +137,7 @@ const AdministrationRdvspPage = ({
                   )}
                   {users.length === 0 && (
                     <tr>
-                      <td colSpan={4}>Aucun utilisateur n’utilise RDVSP</td>
+                      <td colSpan={5}>Aucun utilisateur n’utilise RDVSP</td>
                     </tr>
                   )}
                 </tbody>

@@ -7,7 +7,6 @@ import { numberToPercentage } from '@/libraries/nombre'
 
 const ProgressBar = ({
   progress = [],
-  displayProgress = false,
   min = 0,
   max = 100,
   size = 'medium',
@@ -17,7 +16,6 @@ const ProgressBar = ({
   style,
 }: {
   progress?: { percentage: number; count?: number; label: string }[] | undefined
-  displayProgress?: boolean | undefined
   min?: number | undefined
   max?: number | undefined
   size?: 'medium' | 'small' | 'large' | undefined
@@ -80,7 +78,7 @@ const ProgressBar = ({
           }
         >
           <motion.span
-            className={`fr-progress__bar ${colors[index % colors.length]}`}
+            className="fr-progress__bar"
             style={{
               backgroundColor:
                 colors.length > 0
@@ -95,9 +93,7 @@ const ProgressBar = ({
                   }
                 : {}
             }
-          >
-            {displayProgress && `${percentage ?? 0}%`}
-          </motion.span>
+          />
         </motion.span>
       </Fragment>
     ))}

@@ -1,5 +1,5 @@
 const AdditionDiff = ({ diff }: { diff: number }) =>
-  diff === 0 ? null : (
+  diff <= 0 ? null : (
     <span className="fr-text--bold fr-text-label--green-bourgeon fr-mb-0">
       &nbsp;
       <span className="ri-add-line" aria-hidden />

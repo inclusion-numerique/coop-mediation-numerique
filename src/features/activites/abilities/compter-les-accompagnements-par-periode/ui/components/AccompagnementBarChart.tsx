@@ -33,11 +33,11 @@ const CustomTooltip = ({ active, payload, label }: TooltipContentProps) =>
 export const AccompagnementBarChart = ({
   data,
   height = '100%',
-  isAnimationActive = true,
+  isAnimationActive = 'auto',
 }: {
   data: { label: string; count: number }[]
   height?: number | `${number}%`
-  isAnimationActive?: boolean
+  isAnimationActive?: boolean | 'auto'
 }) => {
   const isEmpty = data.length === 0 || data.every((item) => item.count === 0)
   const emptyData = data.map((item) => ({ ...item, count: 1 }))

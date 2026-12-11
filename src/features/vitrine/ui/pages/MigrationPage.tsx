@@ -10,7 +10,7 @@ export const MigrationPage = () => (
     <main id={contentId} className="fr-container fr-my-8w">
       <div className="fr-background-alt--brown-caramel fr-p-xl-24v fr-p-md-12v fr-p-8v fr-border-radius--32">
         <div className="fr-grid-row fr-grid-row--gutters fr-align-items-center">
-          <div className="fr-col-lg-7 col-12">
+          <div className="fr-col-lg-7 fr-col-12">
             <h1 className="fr-text-title--blue-france fr-mb-2w">
               Migration vers la nouvelle version de la plateforme&nbsp;!
             </h1>
@@ -32,7 +32,7 @@ export const MigrationPage = () => (
             </div>
             <p className="fr-text--xl fr-mb-10v">
               Nous vous invitons à créer votre compte sur la nouvelle version de
-              la plateforme où vous pourrez retrouvez toutes vos données de
+              la plateforme où vous pourrez retrouver toutes vos données de
               l’ancienne version et découvrir de nouvelles fonctionnalités
               adaptées à la pratique de la médiation numérique.
             </p>

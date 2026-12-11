@@ -11,3 +11,11 @@ export default meta
 type Story = StoryObj<typeof RequiredFieldsDisclaimer>
 
 export const Nominal: Story = { name: 'Mention des champs obligatoires' }
+
+export const AvecAide: Story = {
+  name: 'Avec un lien d’aide',
+  args: {
+    as: 'p',
+    helpLink: { href: '/', text: 'En savoir plus' },
+  },
+}

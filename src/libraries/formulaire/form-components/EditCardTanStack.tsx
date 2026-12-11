@@ -5,7 +5,7 @@ import ButtonsGroup from '@codegouvfr/react-dsfr/ButtonsGroup'
 import type { AnyFormApi } from '@tanstack/react-form'
 import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Card } from '../../ui/components'
 import { handleSubmit } from '../hooks/handle-submit'
 
@@ -83,7 +83,7 @@ const EditCardTanStack = ({
             }
           }}
         >
-          {edition}
+          <Suspense>{edition}</Suspense>
           <ButtonsGroup
             inlineLayoutWhen="always"
             alignment="right"

@@ -41,7 +41,7 @@ const CustomTooltip = ({
 export const AccompagnementPieChart = ({
   data,
   size,
-  isAnimationActive = true,
+  isAnimationActive = 'auto',
   width = 24,
   colors = [],
   className,
@@ -49,7 +49,7 @@ export const AccompagnementPieChart = ({
 }: {
   data: { label: string; count: number; proportion: number }[]
   size: number
-  isAnimationActive?: boolean
+  isAnimationActive?: boolean | 'auto'
   width?: number
   colors?: string[]
   className?: string

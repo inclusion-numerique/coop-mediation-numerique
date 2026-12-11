@@ -2,7 +2,7 @@
 
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
-import { ReactNode, useState } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import {
   RichTextFormLinkTooltip,
   RichTextFormMenuBar,
@@ -15,11 +15,34 @@ const editorExtensions = [
   StarterKit.configure({ link: { openOnClick: false } }),
 ]
 
+const attributsDeSaisie = ({
+  libelle,
+  descriptions,
+  enErreur,
+  desactive,
+}: {
+  libelle: string | undefined
+  descriptions: readonly (string | undefined)[]
+  enErreur: boolean
+  desactive: boolean
+}): Record<string, string> => {
+  const decritPar = descriptions.filter((id) => id !== undefined).join(' ')
+
+  return {
+    role: 'textbox',
+    'aria-multiline': 'true',
+    'aria-disabled': String(desactive),
+    'aria-invalid': String(enErreur),
+    ...(libelle === undefined ? {} : { 'aria-labelledby': libelle }),
+    ...(decritPar === '' ? {} : { 'aria-describedby': decritPar }),
+  }
+}
+
 export type RichTextareaProps = {
   id: string
   name: string
   label?: ReactNode | undefined
-  placeholder?: string | undefined
+  erreur?: string | undefined
   hint?: ReactNode | undefined
   value?: string | undefined
   ariaDescribedBy?: string | undefined
@@ -34,18 +57,33 @@ export const RichTextarea = ({
   id,
   name,
   label,
-  placeholder,
+  erreur,
   hint,
   value,
-  disabled,
+  disabled = false,
   ariaDescribedBy,
   'data-testid': dataTestId,
   className,
   onChange,
   onBlur,
 }: RichTextareaProps) => {
+  const libelleId = `${id}-libelle`
+  const erreurId = `${id}-erreur`
+
   const editor = useEditor({
     extensions: editorExtensions,
+    editable: !disabled,
+    editorProps: {
+      attributes: attributsDeSaisie({
+        libelle: label === undefined ? undefined : libelleId,
+        descriptions: [
+          ariaDescribedBy,
+          erreur === undefined ? undefined : erreurId,
+        ],
+        enErreur: erreur !== undefined,
+        desactive: disabled,
+      }),
+    },
     ...(value === undefined ? {} : { content: value }),
     immediatelyRender: false,
     onUpdate: (event) => {
@@ -60,28 +98,30 @@ export const RichTextarea = ({
     },
   })
 
+  useEffect(() => {
+    editor?.setEditable(!disabled, false)
+  }, [editor, disabled])
+
   const [hoveredLinkElement, setHoveredLinkElement] =
     useState<HTMLAnchorElement | null>(null)
 
   return (
     <div className={className}>
       {label && (
-        <label
+        <div
+          id={libelleId}
           className="fr-label fr-mb-1v fr-text--medium fr-mb-3v"
-          htmlFor={id}
         >
           {label}
           {hint && <span className="fr-mt-1v fr-hint-text">{hint}</span>}
-        </label>
+        </div>
       )}
       {editor ? (
         <div className="fr-position-relative">
-          <RichTextFormMenuBar editor={editor} />
+          <RichTextFormMenuBar editor={editor} disabled={disabled} />
           <EditorContent
             editor={editor}
             className="texte-riche__saisie"
-            aria-describedby={ariaDescribedBy}
-            disabled={disabled}
             name={name}
             id={id}
             onMouseOver={(event) => {
@@ -94,12 +134,16 @@ export const RichTextarea = ({
                 setHoveredLinkElement(null)
               }
             }}
-            placeholder={placeholder}
             data-testid={dataTestId}
           />
           <RichTextFormLinkTooltip element={hoveredLinkElement} />
         </div>
       ) : null}
+      {erreur !== undefined && (
+        <p id={erreurId} className="fr-error-text">
+          {erreur}
+        </p>
+      )}
     </div>
   )
 }

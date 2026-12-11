@@ -36,7 +36,7 @@ export const ChiffresCles = ({
           a renseigné au moins un compte-rendu d’activité sur les 30 derniers
           jours.
           <br />
-          Un coordinateur est considéré actif lorsqu’il c’est connecté au moins
+          Un coordinateur est considéré actif lorsqu’il s’est connecté au moins
           1 fois sur les 30 derniers jours.
         </span>
         <span className="fr-flex-grow-1" />

@@ -13,7 +13,7 @@ export const UtilisateursActifs = ({
     <ChartCard
       title="Utilisateurs actifs"
       chartTitle="Évolution du nombre d’utilisateurs actifs"
-      legend="Un médiateur et/ou conseiller numérique est considéré actif lorsqu’il a renseigné au moins un compte-rendu d’activité sur les 30 derniers jours. Un coordinateur est considéré actif lorsqu’il c’est connecté au moins 1 fois sur les 30 derniers jours."
+      legend="Un médiateur et/ou conseiller numérique est considéré actif lorsqu’il a renseigné au moins un compte-rendu d’activité sur les 30 derniers jours. Un coordinateur est considéré actif lorsqu’il s’est connecté au moins 1 fois sur les 30 derniers jours."
       color="brown-caramel"
       icon="ri-account-circle-line"
       {...utilisateursActifs}

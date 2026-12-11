@@ -6,12 +6,21 @@ import {
   RichTextareaProps as RichTextareaBaseProps,
 } from '@/libraries/ui/primitives'
 
-type RichTextareaProps = Omit<RichTextareaBaseProps, 'id' | 'name'> & {
+type RichTextareaProps = Omit<
+  RichTextareaBaseProps,
+  'id' | 'name' | 'erreur'
+> & {
   isPending: boolean
 }
 
-export const RichTextarea = (props: RichTextareaProps) => {
+export const RichTextarea = ({
+  isPending,
+  disabled,
+  ...props
+}: RichTextareaProps) => {
   const { name, state, handleBlur, handleChange } = useFieldContext<string>()
+
+  const errors: Error[] = state.meta.errors
 
   return (
     <RichTextareaBase
@@ -20,6 +29,8 @@ export const RichTextarea = (props: RichTextareaProps) => {
       value={state.value}
       onBlur={handleBlur}
       onChange={(content: string) => handleChange(content)}
+      erreur={errors[0]?.message}
+      disabled={isPending || disabled}
       {...props}
     />
   )

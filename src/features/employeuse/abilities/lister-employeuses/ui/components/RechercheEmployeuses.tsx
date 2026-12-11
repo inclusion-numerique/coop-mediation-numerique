@@ -22,13 +22,16 @@ const RechercheEmployeuses = () => {
         className={classNames('fr-search-bar fr-search-bar--lg')}
         role="search"
       >
+        <label className="fr-sr-only" htmlFor="recherche">
+          Rechercher une structure employeuse
+        </label>
         <input
           key={recherche}
           defaultValue={recherche}
           className="fr-input fr-input--white"
           autoFocus
           id="recherche"
-          type="recherche"
+          type="search"
           name="recherche"
           placeholder="Rechercher une structure employeuse par nom, SIRET ou adresse"
         />

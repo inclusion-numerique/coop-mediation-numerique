@@ -9,7 +9,7 @@ import type { DefaultValues } from '@/libraries/formulaire'
 import { contentId } from '@/libraries/liens-d-evitement'
 import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
 import { BackButtonWithModal, CoopBreadcrumbs } from '@/libraries/ui/components'
-import { RequiredFieldsDisclamer } from '@/libraries/ui/form'
+import { RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 
 type CraPartenariatPageProps = {
   defaultValues: DefaultValues<CraPartenariatData>
@@ -34,7 +34,7 @@ const CraPartenariatPage = ({
     />
     <BackButtonWithModal
       modalTitle="Quitter sans enregistrer"
-      modalContent="Êtes-vous sur de vouloir quitter votre compe-rendu d’activité sans enregistrer ?"
+      modalContent="Êtes-vous sûr de vouloir quitter votre compte-rendu d’activité sans enregistrer ?"
     />
     <main id={contentId}>
       <h1 className="fr-h2 fr-text-title--blue-france fr-mb-2v fr-mt-4v">
@@ -44,7 +44,8 @@ const CraPartenariatPage = ({
         Partenariats mis en place avec les acteurs du territoire pour développer
         des collaborations et renforcer le maillage et les synergies locales.
       </p>
-      <RequiredFieldsDisclamer
+      <RequiredFieldsDisclaimer
+        as="p"
         className="fr-mb-12v"
         helpLink={{
           href: 'https://docs.numerique.gouv.fr/docs/94c9fa9c-32db-499f-bfed-3645ca8b4246/',

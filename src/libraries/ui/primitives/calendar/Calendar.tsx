@@ -3,10 +3,8 @@ import type { CalendarProps as ReactCalendarProps } from 'react-calendar'
 import ReactCalendar from 'react-calendar'
 import { dateAsIsoDay, dateFormatter } from '@/libraries/date'
 
-const today = dateAsIsoDay(new Date())
-
 const tileClassName: ReactCalendarProps['tileClassName'] = ({ date }) => {
-  if (dateAsIsoDay(date) === today) {
+  if (dateAsIsoDay(date) === dateAsIsoDay(new Date())) {
     return 'calendrier__aujourd-hui'
   }
   return ''

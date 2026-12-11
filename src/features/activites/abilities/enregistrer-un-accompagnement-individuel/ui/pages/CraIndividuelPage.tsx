@@ -13,7 +13,7 @@ import { contentId } from '@/libraries/liens-d-evitement'
 import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
 import type { SelectOption } from '@/libraries/ui'
 import { BackButtonWithModal, CoopBreadcrumbs } from '@/libraries/ui/components'
-import { RequiredFieldsDisclamer } from '@/libraries/ui/form'
+import { RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 
 type CraIndividuelPageData = {
   defaultValues: DefaultValues<CraIndividuelData>
@@ -41,13 +41,14 @@ const CraIndividuelPage = ({
     <CoopBreadcrumbs currentPage="Enregistrer un accompagnement individuel" />
     <BackButtonWithModal
       modalTitle="Quitter sans enregistrer"
-      modalContent="Êtes-vous sur de vouloir quitter votre compe-rendu d’activité sans enregistrer ?"
+      modalContent="Êtes-vous sûr de vouloir quitter votre compte-rendu d’activité sans enregistrer ?"
     />
     <main id={contentId}>
       <h1 className="fr-text-title--blue-france fr-mb-2v ">
         Accompagnement individuel
       </h1>
-      <RequiredFieldsDisclamer
+      <RequiredFieldsDisclaimer
+        as="p"
         className="fr-mb-12v"
         helpLink={{
           href: 'https://docs.numerique.gouv.fr/docs/71878018-757b-4d89-a918-f29c8cf21bfb/',

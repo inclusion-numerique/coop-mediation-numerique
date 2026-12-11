@@ -3,12 +3,15 @@
 import { format } from 'date-fns/format'
 import { fr } from 'date-fns/locale/fr'
 import { startOfMonth } from 'date-fns/startOfMonth'
+import { subMonths } from 'date-fns/subMonths'
 import { type DateRange, DayPicker, useDayPicker } from 'react-day-picker'
 
 export type { DateRange }
 
 const formatWeekdayName = (date: Date) =>
   format(date, 'EEEEE', { locale: fr }).toUpperCase()
+
+const premierMoisAffichant = (fin: Date) => subMonths(startOfMonth(fin), 1)
 
 type CustomNavProps = {
   selected?: DateRange | undefined
@@ -32,9 +35,7 @@ const CustomNav = ({ selected, minDate, maxDate }: CustomNavProps) => {
 
   const goToSelectionEnd = () => {
     if (!targetEnd) return
-    const endMonth = startOfMonth(targetEnd)
-    endMonth.setMonth(endMonth.getMonth() - 1)
-    goToMonth(endMonth)
+    goToMonth(premierMoisAffichant(targetEnd))
   }
 
   const canGoToStart =
@@ -55,6 +56,7 @@ const CustomNav = ({ selected, minDate, maxDate }: CustomNavProps) => {
       <div style={{ pointerEvents: 'auto' }}>
         <button
           type="button"
+          className="fr-px-1v"
           onClick={goToSelectionStart}
           disabled={!canGoToStart}
           aria-label="Aller au début de la sélection"
@@ -63,6 +65,7 @@ const CustomNav = ({ selected, minDate, maxDate }: CustomNavProps) => {
         </button>
         <button
           type="button"
+          className="fr-px-1v"
           onClick={() => previousMonth && goToMonth(previousMonth)}
           disabled={!previousMonth}
           aria-label="Mois précédent"
@@ -73,6 +76,7 @@ const CustomNav = ({ selected, minDate, maxDate }: CustomNavProps) => {
       <div style={{ pointerEvents: 'auto' }}>
         <button
           type="button"
+          className="fr-px-1v"
           onClick={() => nextMonth && goToMonth(nextMonth)}
           disabled={!nextMonth}
           aria-label="Mois suivant"
@@ -81,6 +85,7 @@ const CustomNav = ({ selected, minDate, maxDate }: CustomNavProps) => {
         </button>
         <button
           type="button"
+          className="fr-px-1v"
           onClick={goToSelectionEnd}
           disabled={!canGoToEnd}
           aria-label="Aller à la fin de la sélection"
@@ -112,7 +117,9 @@ export const DateRangePicker = ({
     {...(onChange === undefined ? {} : { onSelect: onChange })}
     numberOfMonths={2}
     locale={fr}
-    {...(value?.to === undefined ? {} : { defaultMonth: value.to })}
+    {...(value?.to === undefined
+      ? {}
+      : { defaultMonth: premierMoisAffichant(value.to) })}
     captionLayout="dropdown"
     {...(minDate === undefined ? {} : { startMonth: minDate })}
     {...(maxDate === undefined ? {} : { endMonth: maxDate })}
