@@ -59,3 +59,19 @@ export const Ouvert: Story = {
     ).toBeVisible()
   },
 }
+
+export const FermetureAuClavier: Story = {
+  name: 'Fermer avec Échap applique les choix',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Type' }))
+    await userEvent.click(
+      await screen.findByRole('checkbox', { name: 'Collectif' }),
+    )
+    await userEvent.keyboard('{Escape}')
+
+    await expect(
+      await canvas.findByRole('button', { name: 'Type · 1' }),
+    ).toBeVisible()
+  },
+}

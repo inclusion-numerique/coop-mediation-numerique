@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { SittingAtATableIcon, TeacherIcon } from '@/libraries/pictograms/user'
 import { RadioButtons } from './RadioButtons'
@@ -93,4 +94,18 @@ export const Simples: Story = {
 export const EnErreur: Story = {
   name: 'En erreur',
   render: () => <Demonstration valeur="" erreur="Veuillez choisir un niveau" />,
+}
+
+export const Deselection: Story = {
+  name: 'Un second clic sur le choix le retire',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur="" />,
+  play: async ({ canvas, userEvent }) => {
+    const choix = await canvas.findByRole('radio', { name: /Autonome/ })
+    await userEvent.click(choix)
+    await expect(choix).toBeChecked()
+    await userEvent.click(choix)
+
+    await expect(choix).not.toBeChecked()
+  },
 }

@@ -43,3 +43,43 @@ export const Ouvert: Story = {
     ).toBeVisible()
   },
 }
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const cliquerSur = async ({ userEvent }: Scenario, bouton: string | RegExp) =>
+  userEvent.click(await screen.findByRole('button', { name: bouton }))
+
+export const Choix: Story = {
+  name: 'La période choisie s’applique en validant',
+  tags: ['interaction'],
+  args: {
+    debut: new Date('2026-05-01T12:00:00.000Z'),
+    fin: new Date('2026-07-31T12:00:00.000Z'),
+  },
+  play: async (scenario) => {
+    await cliquerSur(scenario, 'Période')
+    await cliquerSur(scenario, /mercredi 10 juin 2026/)
+    await cliquerSur(scenario, /vendredi 3 juillet 2026/)
+    await cliquerSur(scenario, 'Valider')
+
+    await expect(
+      await scenario.canvas.findByRole('button', {
+        name: '10/06/2026 - 03/07/2026',
+      }),
+    ).toBeVisible()
+  },
+}
+
+export const Effacement: Story = {
+  name: 'Effacer retire la période',
+  tags: ['interaction'],
+  decorators: Actif.decorators ?? [],
+  play: async (scenario) => {
+    await cliquerSur(scenario, '12/01/2026 - 06/02/2026')
+    await cliquerSur(scenario, /Effacer/)
+
+    await expect(
+      await scenario.canvas.findByRole('button', { name: 'Période' }),
+    ).toBeVisible()
+  },
+}

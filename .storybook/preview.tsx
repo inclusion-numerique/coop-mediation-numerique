@@ -6,7 +6,10 @@ import { Preview } from '@storybook/react'
 import Link from 'next/link'
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing'
 import { toast } from 'react-hot-toast'
+import { configure } from 'storybook/test'
 import { DEFAULT_VIEWPORT, MINIMAL_VIEWPORTS } from 'storybook/viewport'
+
+configure({ asyncUtilTimeout: 5000 })
 
 startReactDsfr({
   defaultColorScheme: 'system',

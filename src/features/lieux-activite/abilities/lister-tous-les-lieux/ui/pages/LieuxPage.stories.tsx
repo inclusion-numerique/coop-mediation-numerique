@@ -1,4 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
+import { rechercheLibre } from '@/libraries/etat-d-url'
+import { useFiltre } from '@/libraries/etat-d-url/filtres'
 import type {
   LigneDeLaListe,
   PageDeLieux,
@@ -78,5 +81,77 @@ export const AucunResultat: Story = {
   args: {
     lieux: page([], 0),
     liens: liensDeLaListe({ recherche: 'zzz' }, page([], 0)),
+  },
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const RechercheAppliquee = () => {
+  const [{ recherche }] = useFiltre(rechercheLibre.parametres)
+
+  return <output aria-label="Recherche appliquée">{recherche}</output>
+}
+
+const avecRechercheAppliquee: Decorator = (Story) => (
+  <>
+    {Story()}
+    <RechercheAppliquee />
+  </>
+)
+
+const saisir = async ({ canvas, userEvent }: Scenario, texte: string) =>
+  userEvent.type(
+    await canvas.findByRole(
+      'searchbox',
+      { name: 'Rechercher un lieu d’activité' },
+      { timeout: 5000 },
+    ),
+    texte,
+  )
+
+export const RechercheValidee: Story = {
+  name: 'Une recherche validée s’applique à la liste',
+  tags: ['interaction'],
+  args: AvecLieux.args ?? {},
+  decorators: [avecRechercheAppliquee],
+  play: async (scenario) => {
+    const { canvas, userEvent } = scenario
+    await saisir(scenario, '  médiathèque ')
+    await expect(
+      canvas.getByLabelText('Recherche appliquée'),
+    ).toBeEmptyDOMElement()
+    await userEvent.click(canvas.getByRole('button', { name: 'Rechercher' }))
+
+    await waitFor(() =>
+      expect(canvas.getByLabelText('Recherche appliquée')).toHaveTextContent(
+        /^médiathèque$/,
+      ),
+    )
+  },
+}
+
+export const RechercheEffacee: Story = {
+  name: 'Effacer la recherche rend toute la liste',
+  tags: ['interaction'],
+  args: AvecLieux.args ?? {},
+  decorators: [avecRechercheAppliquee],
+  play: async (scenario) => {
+    const { canvas, userEvent } = scenario
+    await saisir(scenario, 'médiathèque{Enter}')
+    await waitFor(() =>
+      expect(canvas.getByLabelText('Recherche appliquée')).toHaveTextContent(
+        'médiathèque',
+      ),
+    )
+    await userEvent.clear(
+      canvas.getByRole('searchbox', { name: 'Rechercher un lieu d’activité' }),
+    )
+    await userEvent.click(canvas.getByRole('button', { name: 'Rechercher' }))
+
+    await waitFor(() =>
+      expect(
+        canvas.getByLabelText('Recherche appliquée'),
+      ).toBeEmptyDOMElement(),
+    )
   },
 }

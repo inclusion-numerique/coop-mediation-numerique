@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { Options } from '@/libraries/ui/primitives'
 import { ComboBox } from './ComboBox'
@@ -100,5 +100,37 @@ export const Ouverte: Story = {
     await expect(
       await canvas.findByRole('option', { name: 'Exempleville' }),
     ).toBeVisible()
+  },
+}
+
+export const Choix: Story = {
+  name: 'L’option choisie remplit le champ et referme la liste',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur={null} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole('combobox'))
+    await userEvent.click(
+      await canvas.findByRole('option', { name: 'Modèle-sur-Mer' }),
+    )
+
+    await expect(await canvas.findByRole('combobox')).toHaveValue(
+      'Modèle-sur-Mer',
+    )
+    await expect(canvas.queryByRole('option')).not.toBeInTheDocument()
+  },
+}
+
+export const ChoixAuClavier: Story = {
+  name: 'L’option se choisit au clavier',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur={null} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole('combobox'))
+    await canvas.findByRole('option', { name: 'Exempleville' })
+    await userEvent.keyboard('{ArrowDown}{Enter}')
+
+    await waitFor(() =>
+      expect(canvas.getByRole('combobox')).toHaveValue('Exempleville'),
+    )
   },
 }

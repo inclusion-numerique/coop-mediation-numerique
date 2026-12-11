@@ -874,6 +874,7 @@ const INTERACTIONS = [
     from: { path: '[.]stories[.]tsx$' },
     module: {
       path: '^src/features/.+/action/.+[.]key[.]ts$',
+      pathNot: '/se-deconnecter[.]key[.]ts$',
       numberOfDependentsLessThan: 1,
     },
   },

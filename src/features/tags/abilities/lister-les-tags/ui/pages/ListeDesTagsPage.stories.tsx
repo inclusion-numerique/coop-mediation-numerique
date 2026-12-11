@@ -1,5 +1,6 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
 import { CodeDepartement } from '@/libraries/insee'
 import {
   type Acteur,
@@ -140,4 +141,20 @@ export const Coordinateur: Story = {
 export const Vide: Story = {
   name: 'Aucun tag',
   args: { ...etatDeLaPage(acteur, [], 0), estCoordinateur: false },
+}
+
+export const TriParVisibilite: Story = {
+  name: 'Le tri choisi reste sélectionné',
+  tags: ['interaction'],
+  args: Mediateur.args ?? {},
+  play: async ({ canvas, userEvent }) => {
+    const tri = canvas.getByRole('combobox', { name: /Trier par/ })
+    await userEvent.selectOptions(tri, 'Visibilité')
+
+    await waitFor(() =>
+      expect(
+        canvas.getByRole('option', { name: 'Visibilité', selected: true }),
+      ).toBeInTheDocument(),
+    )
+  },
 }

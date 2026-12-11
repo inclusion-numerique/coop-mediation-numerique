@@ -72,6 +72,7 @@ export const Ouverte: Story = {
 
 export const Recherche: Story = {
   name: 'Suggestions pendant la saisie',
+  tags: ['interaction'],
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('combobox'), 'mar')
     await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(1))

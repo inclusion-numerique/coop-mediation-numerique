@@ -1,10 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Decorator, Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import { Email } from '@/features/beneficiaire/domain/email'
 import { Nom } from '@/features/beneficiaire/domain/nom'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
+import {
+  ServerActionError,
+  type ServerActionResult,
+  ServerActionSuccess,
+} from '@/libraries/nextjs'
 import { provide } from '@/libraries/nextjs/injection'
+import { ActionTemoin, donneesEnvoyees } from '@/libraries/nextjs/temoin'
 import { Telephone } from '@/libraries/telephone'
+import { Toaster } from '@/libraries/ui/toast'
 import { FUSIONNER_DES_BENEFICIAIRES_KEY } from '../../action/fusionner-des-beneficiaires.key'
 import {
   type BeneficiaireDoublon,
@@ -79,4 +87,125 @@ export const AvecDoublons: Story = {
 export const SansDoublon: Story = {
   name: 'Sans doublon',
   args: { data: { count: 0, duplicates: [] } },
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const deuxDoublons = { data: { count: doublons.length, duplicates: doublons } }
+
+const quiRepond =
+  (
+    reponse: ServerActionResult<unknown, 'BeneficiaireSourceIntrouvable'>,
+  ): Decorator =>
+  (Story) => (
+    <ActionTemoin bind={FUSIONNER_DES_BENEFICIAIRES_KEY} reponse={reponse}>
+      <Toaster />
+      {Story()}
+    </ActionTemoin>
+  )
+
+const fusionReussie = quiRepond(ServerActionSuccess(undefined))
+
+const choisirLeDoublon = async (
+  { canvas, userEvent }: Scenario,
+  rang: number,
+) => {
+  const cases = canvas.getAllByRole('checkbox', {
+    name: 'Sélectionner ce doublon',
+  })
+  await userEvent.click(cases[rang] as HTMLElement)
+}
+
+const toutSelectionner = ({ canvas, userEvent }: Scenario) =>
+  userEvent.click(
+    canvas.getByRole('checkbox', { name: 'Tout sélectionner (2)' }),
+  )
+
+const garder = ({ canvas, userEvent }: Scenario, nom: RegExp) =>
+  userEvent.click(canvas.getByRole('radio', { name: nom }))
+
+const fusionner = ({ canvas, userEvent }: Scenario) =>
+  userEvent.click(canvas.getByRole('button', { name: /^Fusionner \d/ }))
+
+export const FusionImpossibleSansSelection: Story = {
+  name: 'Sans doublon sélectionné, on ne peut pas fusionner',
+  tags: ['interaction'],
+  args: deuxDoublons,
+  decorators: [fusionReussie],
+  play: async (scenario) => {
+    await choisirLeDoublon(scenario, 0)
+    await choisirLeDoublon(scenario, 0)
+
+    await expect(
+      scenario.canvas.getByRole('button', { name: 'Fusionner' }),
+    ).toBeDisabled()
+  },
+}
+
+export const FicheGardee: Story = {
+  name: 'La fiche choisie est gardée, l’autre lui est fusionnée',
+  tags: ['interaction'],
+  args: deuxDoublons,
+  decorators: [fusionReussie],
+  play: async (scenario) => {
+    await choisirLeDoublon(scenario, 1)
+    await garder(scenario, /Dominique Fictive/)
+    await fusionner(scenario)
+
+    await waitFor(() =>
+      expect(donneesEnvoyees(scenario.canvas)).toEqual([
+        {
+          fusions: [
+            {
+              destinationId: '00000000-0000-4000-8000-000000000004',
+              sourceId: '00000000-0000-4000-8000-000000000003',
+            },
+          ],
+        },
+      ]),
+    )
+  },
+}
+
+export const ToutFusionner: Story = {
+  name: 'Tout sélectionner fusionne chaque doublon vers sa première fiche',
+  tags: ['interaction'],
+  args: deuxDoublons,
+  decorators: [fusionReussie],
+  play: async (scenario) => {
+    await toutSelectionner(scenario)
+    await fusionner(scenario)
+
+    await scenario.canvas.findByText('2 doublons fusionnés')
+    await expect(donneesEnvoyees(scenario.canvas)).toEqual([
+      {
+        fusions: [
+          {
+            destinationId: '00000000-0000-4000-8000-000000000001',
+            sourceId: '00000000-0000-4000-8000-000000000002',
+          },
+          {
+            destinationId: '00000000-0000-4000-8000-000000000003',
+            sourceId: '00000000-0000-4000-8000-000000000004',
+          },
+        ],
+      },
+    ])
+  },
+}
+
+export const Refus: Story = {
+  name: 'Un refus s’explique et garde la sélection',
+  tags: ['interaction'],
+  args: deuxDoublons,
+  decorators: [quiRepond(ServerActionError('BeneficiaireSourceIntrouvable'))],
+  play: async (scenario) => {
+    await toutSelectionner(scenario)
+    await fusionner(scenario)
+
+    await scenario.canvas.findByText('Bénéficiaire source introuvable')
+    await expect(
+      scenario.canvas.getByRole('button', { name: 'Fusionner 2 doublons' }),
+    ).toBeEnabled()
+  },
 }

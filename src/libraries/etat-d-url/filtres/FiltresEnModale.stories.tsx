@@ -49,3 +49,52 @@ export const Ouverte: Story = {
     })
   },
 }
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const ouvrirLaModale = async (
+  { canvas, userEvent }: Scenario,
+  bouton: RegExp,
+) =>
+  waitFor(async () => {
+    await userEvent.click(canvas.getByRole('button', { name: bouton }))
+    await expect(canvas.getByRole('dialog')).toBeVisible()
+  })
+
+const cliquerSur = ({ canvas, userEvent }: Scenario, bouton: string) =>
+  userEvent.click(canvas.getByRole('button', { name: bouton }))
+
+const modaleFermee = ({ canvas }: Scenario) =>
+  waitFor(() => expect(canvas.queryByRole('dialog')).not.toBeInTheDocument())
+
+export const Effacement: Story = {
+  name: 'Effacer tout retire les filtres actifs',
+  tags: ['interaction'],
+  decorators: Active.decorators ?? [],
+  play: async (scenario) => {
+    await ouvrirLaModale(scenario, /Plus de filtres · 2/)
+    await cliquerSur(scenario, 'Effacer tout')
+
+    await expect(
+      await scenario.canvas.findByRole('button', { name: 'Plus de filtres' }),
+    ).toBeVisible()
+  },
+}
+
+export const Abandon: Story = {
+  name: 'Fermer sans valider abandonne les choix',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await ouvrirLaModale(scenario, /Plus de filtres/)
+    await scenario.userEvent.click(
+      scenario.canvas.getByRole('checkbox', { name: 'Individuel' }),
+    )
+    await cliquerSur(scenario, 'Fermer')
+    await modaleFermee(scenario)
+    await ouvrirLaModale(scenario, /^Plus de filtres$/)
+
+    await expect(
+      scenario.canvas.getByRole('checkbox', { name: 'Individuel' }),
+    ).not.toBeChecked()
+  },
+}

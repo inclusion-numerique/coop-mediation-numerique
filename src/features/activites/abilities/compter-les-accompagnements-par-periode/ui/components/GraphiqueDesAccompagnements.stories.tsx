@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
 import { GraphiquesImprimes } from '../slots/GraphiquesImprimes.slot'
 import { GraphiqueDesAccompagnements } from './GraphiqueDesAccompagnements'
 
@@ -53,10 +54,12 @@ type Story = StoryObj
 export const Ecran: Story = {
   name: 'Écran',
   render: () => (
-    <GraphiqueDesAccompagnements
-      accompagnementsParJour={accompagnementsParJour}
-      accompagnementsParMois={accompagnementsParMois}
-    />
+    <div className="fr-flex" style={{ height: 400 }}>
+      <GraphiqueDesAccompagnements
+        accompagnementsParJour={accompagnementsParJour}
+        accompagnementsParMois={accompagnementsParMois}
+      />
+    </div>
   ),
 }
 
@@ -68,4 +71,26 @@ export const Imprime: Story = {
       accompagnementsParMois={accompagnementsParMois}
     />
   ),
+}
+
+export const ParJour: Story = {
+  name: 'Le graphique bascule des mois aux jours',
+  tags: ['interaction'],
+  render: () => (
+    <div className="fr-flex" style={{ height: 400 }}>
+      <GraphiqueDesAccompagnements
+        accompagnementsParJour={accompagnementsParJour}
+        accompagnementsParMois={accompagnementsParMois}
+      />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByText('Juil.')
+    await userEvent.click(canvas.getByRole('radio', { name: 'Par jour' }))
+
+    await canvas.findByText('01/08')
+    await waitFor(() =>
+      expect(canvas.queryByText('Juil.')).not.toBeInTheDocument(),
+    )
+  },
 }

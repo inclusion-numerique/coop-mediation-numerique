@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
 import { Siret } from '@/libraries/insee'
 import { AdresseEmployeuse } from '../../../../domain/adresse-employeuse'
 import { ContactReferent } from '../../../../domain/contact-referent'
@@ -81,5 +82,24 @@ export const AucunResultat: Story = {
     employeuses: [],
     trouvees: 0,
     barre: barreDesEmployeuses({ recherche: 'zzz' }, page([], 0)),
+  },
+}
+
+export const Recherche: Story = {
+  name: 'La recherche envoyée reste affichée, sans ses espaces superflus',
+  tags: ['interaction'],
+  args: AvecEmployeuses.args ?? {},
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(
+      canvas.getByRole('searchbox', {
+        name: 'Rechercher une structure employeuse',
+      }),
+      '  association  ',
+    )
+    await userEvent.click(canvas.getByRole('button', { name: 'Rechercher' }))
+
+    await waitFor(() =>
+      expect(canvas.getByRole('searchbox')).toHaveValue('association'),
+    )
   },
 }

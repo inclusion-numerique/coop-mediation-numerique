@@ -49,6 +49,7 @@ export const Modification: Story = {
 
 export const LienInvalide: Story = {
   name: 'Lien invalide',
+  tags: ['interaction'],
   args: { url: 'exemple' },
   play: async ({ canvas, userEvent }) => {
     await ouvrirLaModale(canvas.getByRole('button'), userEvent.click)

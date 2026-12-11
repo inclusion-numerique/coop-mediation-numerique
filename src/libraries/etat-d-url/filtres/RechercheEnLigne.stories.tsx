@@ -52,6 +52,7 @@ export const Ouverte: Story = {
 
 export const SansResultat: Story = {
   name: 'Aucun résultat',
+  tags: ['interaction'],
   args: {
     suggestions: [],
     rechercher: async () => ({ success: true, data: [] }),
@@ -62,6 +63,23 @@ export const SansResultat: Story = {
       await screen.findByText('Aucun résultat', {
         selector: '.fr-text-mention--grey',
       }),
+    ).toBeVisible()
+  },
+}
+
+export const SelectionRetiree: Story = {
+  name: 'Retirer un choix le propose de nouveau',
+  tags: ['interaction'],
+  args: { choisies: lieux },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      await canvas.findByRole('button', { name: /Médiathèque des Exemples/ }),
+    )
+    await expect(await canvas.findByText(/^1.lieu$/)).toBeVisible()
+    await userEvent.click(canvas.getByRole('combobox'))
+
+    await expect(
+      await screen.findByRole('option', { name: 'Médiathèque des Exemples' }),
     ).toBeVisible()
   },
 }

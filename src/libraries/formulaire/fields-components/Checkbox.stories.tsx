@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { InternetIcon, MailSendIcon } from '@/libraries/pictograms/digital'
 import { Checkbox } from './Checkbox'
@@ -22,11 +23,13 @@ const Demonstration = ({
   erreur,
   enAttente = false,
   presentation = 'tuiles',
+  exclusives = [],
 }: {
   valeur: string[]
   erreur?: string
   enAttente?: boolean
   presentation?: 'tuiles' | 'simples'
+  exclusives?: readonly string[]
 }) => {
   const form = useAppForm({ defaultValues: { champ: valeur } })
 
@@ -46,6 +49,7 @@ const Demonstration = ({
             isTiled={presentation === 'tuiles'}
             legend="Thématiques abordées"
             options={options}
+            exclusives={exclusives}
           />
         )}
       </form.AppField>
@@ -85,4 +89,48 @@ export const EnErreur: Story = {
 export const Desactivees: Story = {
   name: 'Désactivées',
   render: () => <Demonstration valeur={['courriels']} enAttente />,
+}
+
+type Scenario = Parameters<NonNullable<Story['play']>>[0]
+
+const caseACocher = ({ canvas }: Scenario, nom: RegExp) =>
+  canvas.findByRole('checkbox', { name: nom })
+
+const basculer = async (scenario: Scenario, nom: RegExp) =>
+  scenario.userEvent.click(await caseACocher(scenario, nom))
+
+export const ChoixMultiple: Story = {
+  name: 'Décocher une case garde les autres cochées',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur={['courriels']} />,
+  play: async (scenario) => {
+    await basculer(scenario, /Naviguer sur internet/)
+    await basculer(scenario, /Gérer ses courriels/)
+
+    await expect(
+      await caseACocher(scenario, /Naviguer sur internet/),
+    ).toBeChecked()
+    await expect(
+      await caseACocher(scenario, /Gérer ses courriels/),
+    ).not.toBeChecked()
+  },
+}
+
+export const ValeurExclusive: Story = {
+  name: 'Une valeur exclusive décoche les autres, et inversement',
+  tags: ['interaction'],
+  render: () => (
+    <Demonstration valeur={['courriels']} exclusives={['internet']} />
+  ),
+  play: async (scenario) => {
+    await basculer(scenario, /Naviguer sur internet/)
+    await expect(
+      await caseACocher(scenario, /Gérer ses courriels/),
+    ).not.toBeChecked()
+    await basculer(scenario, /Gérer ses courriels/)
+
+    await expect(
+      await caseACocher(scenario, /Naviguer sur internet/),
+    ).not.toBeChecked()
+  },
 }
