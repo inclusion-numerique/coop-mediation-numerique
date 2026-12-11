@@ -8,5 +8,8 @@ export const FICHIERS_EXCLUS = [
   'src/**/*.cucumber.ts',
   'src/app/**/page.test.ts',
   'src/app/**/route.test.ts',
+  'src/**/*.{email,email-fragment}.tsx',
+  'src/libraries/emails/components/**',
+  'src/libraries/emails/apercu/**',
   'src/generated/**',
 ]

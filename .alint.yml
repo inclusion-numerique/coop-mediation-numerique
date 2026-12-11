@@ -119,7 +119,7 @@ rules:
     level: error
     message: "Une implémentation porte une seule catégorie, celle de son rôle (ST-5)"
     paths: ["src/features/**/implementations/**"]
-    pattern: '^([a-z0-9]+(-[a-z0-9]+)*\.(query|mutation|transfer|client|sql|where|select|order-by|payload|params|response|middleware|classeur|adapter)(\.(spec|integration))?\.ts|[a-z0-9]+(-[a-z0-9]+)*\.(email|email-fragment)(\.spec)?\.tsx|[a-z0-9]+(-[a-z0-9]+)*\.d\.ts|[a-z0-9]+(-[a-z0-9]+)*\.(openapi|openapi-config)\.json|[a-z0-9]+(-[a-z0-9]+)*\.classeur\.xlsx|index\.ts)$'
+    pattern: '^([a-z0-9]+(-[a-z0-9]+)*\.(query|mutation|transfer|client|sql|where|select|order-by|payload|params|response|middleware|classeur|adapter)(\.(spec|integration))?\.ts|[a-z0-9]+(-[a-z0-9]+)*\.(email|email-fragment)\.tsx|[a-z0-9]+(-[a-z0-9]+)*\.email\.stories\.tsx|[a-z0-9]+(-[a-z0-9]+)*\.d\.ts|[a-z0-9]+(-[a-z0-9]+)*\.(openapi|openapi-config)\.json|[a-z0-9]+(-[a-z0-9]+)*\.classeur\.xlsx|index\.ts)$'
 
   - id: implementations-par-categorie
     kind: dir_only_contains
@@ -132,7 +132,7 @@ rules:
       - "*.{query,mutation,transfer,client,sql,where,select,order-by,payload,params,response,middleware,classeur,adapter}.ts"
       - "*.{query,mutation,transfer,client,sql,where,select,order-by,payload,params,response,middleware,classeur,adapter}.{spec,integration}.ts"
       - "*.email.tsx"
-      - "*.email.spec.tsx"
+      - "*.email.stories.tsx"
       - "*.email-fragment.tsx"
       - "*.openapi.json"
       - "*.openapi-config.json"
@@ -272,10 +272,21 @@ rules:
         to: "$1.stories.tsx"
     require: no_dangling
 
+  - id: courriel-avec-story
+    kind: file_graph
+    level: error
+    message: "Un courriel a sa story à côté de lui, qui le montre tel qu'il sera reçu (TS-12)"
+    nodes: "src/features/**/*.email.tsx"
+    edges:
+      derive_target:
+        from: '^(.+)\.email\.tsx$'
+        to: "$1.email.stories.tsx"
+    require: no_dangling
+
   - id: composant-de-librairie-avec-story
     kind: file_graph
     level: error
-    message: "Un composant de librairie a sa story à côté de lui, hors gabarits d'e-mail (TS-12)"
+    message: "Un composant de librairie a sa story à côté de lui, hors gabarits d'e-mail, montrés par les courriels qui les emploient (TS-12)"
     nodes: "src/libraries/**/[A-Z]*.tsx"
     edges:
       derive_target:

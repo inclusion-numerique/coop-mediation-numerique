@@ -29,7 +29,9 @@ const IMPORTS_ADMIS_DU_CLI = donnees('cli')
 
 const CONFINEMENT = donnees('confinement')
 
-const DEV_DEPENDENCIES_ADMISES = {}
+const DEV_DEPENDENCIES_ADMISES = {
+  '^src/libraries/emails/apercu/': ['node_modules/mjml-browser/'],
+}
 
 const MODULES_NODE_DEPRECIES = [
   '^v8/tools/codemap$',

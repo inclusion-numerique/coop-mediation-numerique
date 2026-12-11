@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-11
+date: 2026-12-12
 decision-makers:
   - Marc Gavanier
 ---
@@ -61,6 +61,13 @@ mêmes lignes, les mêmes branches et les mêmes fonctions, et s'additionnent.
 Les scénarios qui testent un écran dans un navigateur forment une quatrième
 suite, mesurée par Vitest comme les deux siennes. Une story qui ne fait
 qu'afficher un écran n'y entre pas : elle exécute du code sans rien en vérifier.
+
+### Les courriels hors de la couverture
+
+Un courriel n'a aucun comportement : il met en forme ce qu'on lui donne. Sa
+story le montre en entier et sa capture signale chaque changement, ce qui vaut
+tout test qu'on pourrait lui écrire. Les courriels et leurs gabarits sortent
+donc du périmètre mesuré.
 
 ### Des outils standard pour le reste
 
@@ -131,3 +138,4 @@ Les commandes de mesure et de fusion sont décrites dans
 
 - 2026-11-25, Marc Gavanier : rédaction initiale de l'ADR.
 - 2026-12-11, Marc Gavanier : révision, couverture des tests d'interaction.
+- 2026-12-12, Marc Gavanier : révision, courriels hors de la couverture.
