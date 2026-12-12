@@ -173,7 +173,7 @@ settings:
 
 overrides:
   dompurify@<3.5.0: ^3.5.0
-  effect@<3.22.1: ^3.22.1
+  effect@<3.22.1: ^4.0.0
   unzipper@<0.12.4: ^0.12.4
   glob@>=11 <14.0.6: ^14.0.6
   katex@<0.18.2: ^0.18.2
@@ -189,7 +189,7 @@ importers:
     dependencies:
       '@arckit/nextjs':
         specifier: ^2.2.2
-        version: 2.2.2(@arckit/daisyui@1.2.2(7f1df3baad85d458cb5f45e377bc07e9))(@arckit/pipeline@1.0.0(react@19.3.1))(@arckit/resultset@2.1.0)(@arckit/telemetry@1.5.0(@opentelemetry/api@1.10.0)(@sentry/nextjs@11.16.0(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(pino@10.4.0))(effect@3.22.5)(i18next@27.2.3(typescript@7.0.2))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(piqure@2.3.0)(react-dom@19.3.1(react@19.3.1))(react-hot-toast@2.6.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
+        version: 2.2.2(@arckit/daisyui@1.2.2(7f1df3baad85d458cb5f45e377bc07e9))(@arckit/pipeline@1.0.0(react@19.3.1))(@arckit/resultset@2.1.0)(@arckit/telemetry@1.5.0(@opentelemetry/api@1.10.0)(@sentry/nextjs@11.16.0(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(pino@10.4.0))(effect@4.1.6)(i18next@27.2.3(typescript@7.0.2))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(piqure@2.3.0)(react-dom@19.3.1(react@19.3.1))(react-hot-toast@2.6.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)
       '@arckit/pipeline':
         specifier: ^1.0.0
         version: 1.0.0(react@19.3.1)
@@ -670,7 +670,7 @@ packages:
       '@arckit/pipeline': '>=1'
       '@arckit/resultset': '>=1'
       '@arckit/telemetry': '>=1'
-      effect: ^3.22.1
+      effect: ^4.0.0
       i18next: '>=25'
       next: '>=15'
       piqure: '>=2'
@@ -6858,8 +6858,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  effect@3.22.5:
-    resolution: {integrity: sha512-AdIU4llI19BzhJ4xUBZix7kS8oiYSlCsJ61j3UM3UyJw9ecDrsrrweDFm/Ku1nHbJWMLoynK+1Me4it3Zkmjpw==}
+  effect@4.1.6:
+    resolution: {integrity: sha512-P3CxMsdcSCle/7/FnPILd9GJkNqGtduKam2LX9Xsb8LoOjmeQ9Kmsuh16JwtIthaxLyiTCOzUUt+PZsXIohl+A==}
 
   ejs@3.1.10:
     resolution: {integrity: sha512-UeJmFfOrAQS8OJWPZ4qtgHyWExa088/MtK5UEyoJGFH67cDEXkZSviOiKRCZ4Xij0zxI3JECgYs3oKx+AizQBA==}
@@ -7084,10 +7084,6 @@ packages:
 
   extsprintf@1.3.0:
     resolution: {integrity: sha512-11Ndz7Nv+mvAC1j0ktTa7fAb0vLyGGX+rMHNBYQviQDGU0Hw7lhctJANqbPhu9nV9/izT/IntTgZ7Im/9LJs9g==}
-
-  fast-check@3.23.2:
-    resolution: {integrity: sha512-h5+1OzzfCC3Ef7VbtKdcv7zsstUQwUDlYpUTvjeUsJAssPgLn7QzbboPtL5ro04Mq0rPOsMzl7q5hIbRs2wD1A==}
-    engines: {node: '>=8.0.0'}
 
   fast-csv@4.3.6:
     resolution: {integrity: sha512-2RNSpuwwsJGP0frGsOmTb9oUF+VkFSM4SyLTDgwf2ciHWTarN0lQTC+F2f/t5J9QjW+c65VFIAAu85GsvMIusw==}
@@ -9743,9 +9739,6 @@ packages:
     resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
     engines: {node: '>=6'}
 
-  pure-rand@6.1.0:
-    resolution: {integrity: sha512-bVWawvoZoBYpp6yIoQtQXHZjmz35RSVHnUOTefl8Vcjr8snTPY1wnpSPMWekcFwbxI6gtmT7rSYPFvz71ldiOA==}
-
   qs@6.17.1:
     resolution: {integrity: sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==}
     engines: {node: '>=0.6'}
@@ -11638,7 +11631,7 @@ snapshots:
       react-icons: 5.7.0(react@19.3.1)
       tailwind-merge: 3.7.0
 
-  '@arckit/nextjs@2.2.2(@arckit/daisyui@1.2.2(7f1df3baad85d458cb5f45e377bc07e9))(@arckit/pipeline@1.0.0(react@19.3.1))(@arckit/resultset@2.1.0)(@arckit/telemetry@1.5.0(@opentelemetry/api@1.10.0)(@sentry/nextjs@11.16.0(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(pino@10.4.0))(effect@3.22.5)(i18next@27.2.3(typescript@7.0.2))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(piqure@2.3.0)(react-dom@19.3.1(react@19.3.1))(react-hot-toast@2.6.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)':
+  '@arckit/nextjs@2.2.2(@arckit/daisyui@1.2.2(7f1df3baad85d458cb5f45e377bc07e9))(@arckit/pipeline@1.0.0(react@19.3.1))(@arckit/resultset@2.1.0)(@arckit/telemetry@1.5.0(@opentelemetry/api@1.10.0)(@sentry/nextjs@11.16.0(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(pino@10.4.0))(effect@4.1.6)(i18next@27.2.3(typescript@7.0.2))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(piqure@2.3.0)(react-dom@19.3.1(react@19.3.1))(react-hot-toast@2.6.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-icons@5.7.0(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@arckit/daisyui': 1.2.2(7f1df3baad85d458cb5f45e377bc07e9)
       '@arckit/pipeline': 1.0.0(react@19.3.1)
@@ -11652,7 +11645,7 @@ snapshots:
     optionalDependencies:
       '@arckit/resultset': 2.1.0
       '@arckit/telemetry': 1.5.0(@opentelemetry/api@1.10.0)(@sentry/nextjs@11.16.0(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)))(pino@10.4.0)
-      effect: 3.22.5
+      effect: 4.1.6
       i18next: 27.2.3(typescript@7.0.2)
 
   '@arckit/pipeline@1.0.0(react@19.3.1)':
@@ -13699,7 +13692,7 @@ snapshots:
     dependencies:
       c12: 3.3.4(magicast@0.5.5)
       deepmerge-ts: 8.0.2
-      effect: 3.22.5
+      effect: 4.1.6
       empathic: 2.0.0
     transitivePeerDependencies:
       - magicast
@@ -18415,10 +18408,7 @@ snapshots:
       minimatch: 11.0.9
       semver: 7.8.6
 
-  effect@3.22.5:
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-      fast-check: 3.23.2
+  effect@4.1.6: {}
 
   ejs@3.1.10:
     dependencies:
@@ -18728,10 +18718,6 @@ snapshots:
   extend@3.0.2: {}
 
   extsprintf@1.3.0: {}
-
-  fast-check@3.23.2:
-    dependencies:
-      pure-rand: 6.1.0
 
   fast-csv@4.3.6:
     dependencies:
@@ -22147,8 +22133,6 @@ snapshots:
       once: 1.4.0
 
   punycode.js@2.3.1: {}
-
-  pure-rand@6.1.0: {}
 
   qs@6.17.1:
     dependencies:
