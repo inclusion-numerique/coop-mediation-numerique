@@ -24,7 +24,10 @@ export const BarreDesCoordinations = ({
     sansFiltres={barre.sansFiltres}
     actions={exporter}
   >
-    <PeriodeEnPopover debut={barre.periode.debut} fin={barre.periode.fin} />
+    <PeriodeEnPopover
+      debut={barre.periode.debut}
+      derniere={barre.periode.derniere}
+    />
     <ChoixEnPopover
       titre="Type"
       sections={[

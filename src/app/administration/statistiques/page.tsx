@@ -133,7 +133,7 @@ const Page = async (props: {
           barreDeFiltres={
             <BarreDesStatistiques
               barre={barre}
-              periode={{ debut: new Date('2020-01-01') }}
+              periode={{}}
               coordinateur={false}
               importsV1
               actions={null}

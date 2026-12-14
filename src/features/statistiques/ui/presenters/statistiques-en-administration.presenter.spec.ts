@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   adresseDExport,
   adressesDesExports,
-  debutDuFiltreDePeriode,
+  derniereDuFiltreDePeriode,
   groupesDesStatistiques,
   periodeChoisieDans,
   periodeDActivite,
@@ -58,12 +58,14 @@ describe('statistiques en administration', () => {
     })
   })
 
-  it('borne le filtre de période à la première activité', () => {
-    expect(debutDuFiltreDePeriode('2022-03-15')).toEqual(new Date('2022-03-15'))
+  it('donne au filtre de période la dernière activité', () => {
+    expect(derniereDuFiltreDePeriode('2022-03-15')).toEqual(
+      new Date('2022-03-15'),
+    )
   })
 
   it('laisse le filtre de période ouvert sans activité', () => {
-    expect(debutDuFiltreDePeriode(null)).toBeUndefined()
+    expect(derniereDuFiltreDePeriode(null)).toBeUndefined()
   })
 })
 

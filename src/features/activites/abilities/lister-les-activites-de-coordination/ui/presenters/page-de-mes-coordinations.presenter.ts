@@ -32,7 +32,6 @@ export const mesActivitesDeCoordination = async ({
   timezone,
   aussiMediateur,
   lectures,
-  aujourdhui = new Date(),
 }: {
   readonly coordinateurId: string
   readonly parametres: Readonly<Partial<Record<string, string>>>
@@ -40,7 +39,6 @@ export const mesActivitesDeCoordination = async ({
   readonly timezone: string
   readonly aussiMediateur: boolean
   readonly lectures: LecturesDeMesCoordinations
-  readonly aujourdhui?: Date
 }) => {
   const coordinateur = CoordinateurId(coordinateurId)
   const { pagination } = lectureDeLaPagination(parametres)
@@ -58,7 +56,7 @@ export const mesActivitesDeCoordination = async ({
     total: listees.total,
     page: {
       sousTitre: sousTitreDeMesCoordinations(aussiMediateur),
-      options: optionsDeFiltrePresentees(options, aujourdhui),
+      options: optionsDeFiltrePresentees(options),
       liste: listeDesCoordinations({
         listees,
         filtre: estFiltre(criteres),

@@ -7,7 +7,7 @@ import {
 import {
   adresseDExport,
   adressesDesExports,
-  debutDuFiltreDePeriode,
+  derniereDuFiltreDePeriode,
   groupesDesStatistiques,
   type PeriodeChoisie,
   periodeDActivite,
@@ -23,6 +23,7 @@ export const StatistiquesEnAdministration = ({
   periode,
   statistiques,
   maintenant,
+  debutDuFiltreDePeriode,
 }: {
   utilisateurId: string
   coordinateur: boolean
@@ -31,6 +32,7 @@ export const StatistiquesEnAdministration = ({
   periode: PeriodeChoisie
   statistiques: StatistiquesBrutes
   maintenant: Date
+  debutDuFiltreDePeriode: Date
 }) => {
   const exports = adressesDesExports(utilisateurId)
 
@@ -76,8 +78,9 @@ export const StatistiquesEnAdministration = ({
       />
       <div className="fr-mb-8v">
         <PeriodeEnPopover
-          debut={debutDuFiltreDePeriode(premiere)}
-          fin={maintenant}
+          debut={debutDuFiltreDePeriode}
+          derniere={derniereDuFiltreDePeriode(derniere)}
+          aujourdhui={maintenant}
         />
       </div>
       <div className="fr-grid-row fr-grid-row--gutters">

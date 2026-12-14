@@ -54,9 +54,9 @@ export const adressesDesExports = (utilisateurId: string) => ({
   accompagnements: `/administration/utilisateurs/${utilisateurId}/export/accompagnements`,
 })
 
-export const debutDuFiltreDePeriode = (
-  premiere: string | null,
-): Date | undefined => (premiere === null ? undefined : new Date(premiere))
+export const derniereDuFiltreDePeriode = (
+  derniere: string | null,
+): Date | undefined => (derniere === null ? undefined : new Date(derniere))
 
 type Part = {
   readonly label: string

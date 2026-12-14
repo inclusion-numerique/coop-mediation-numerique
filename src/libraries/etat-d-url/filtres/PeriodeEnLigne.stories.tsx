@@ -7,7 +7,8 @@ const meta: Meta<typeof PeriodeEnLigne> = {
   component: PeriodeEnLigne,
   args: {
     debut: new Date('2026-01-05T12:00:00.000Z'),
-    fin: new Date('2026-02-20T12:00:00.000Z'),
+    derniere: new Date('2026-02-20T12:00:00.000Z'),
+    aujourdhui: new Date('2026-02-20T12:00:00.000Z'),
   },
 }
 

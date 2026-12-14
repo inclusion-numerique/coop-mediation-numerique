@@ -6,16 +6,22 @@ import { PeriodeEnLigne } from './PeriodeEnLigne'
 
 export const PeriodeEnPopover = ({
   debut,
-  fin,
+  derniere,
+  aujourdhui,
 }: {
   debut?: Date | undefined
-  fin?: Date | undefined
+  derniere?: Date | undefined
+  aujourdhui?: Date
 }) => (
   <FiltresEnPopover
     titre="Période"
     filtres={[filtreDePeriode]}
     resume={(libelles) => libelles.join(', ')}
   >
-    <PeriodeEnLigne debut={debut} fin={fin} />
+    <PeriodeEnLigne
+      debut={debut}
+      derniere={derniere}
+      {...(aujourdhui === undefined ? {} : { aujourdhui })}
+    />
   </FiltresEnPopover>
 )

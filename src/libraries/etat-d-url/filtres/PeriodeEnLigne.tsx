@@ -2,7 +2,12 @@
 
 import { useState } from 'react'
 import { type DateRange, DateRangePicker } from '@/libraries/ui/primitives'
-import { filtreDePeriode, jourLocal, jourUtc } from '../definition'
+import {
+  bornesDeLaPeriode,
+  filtreDePeriode,
+  jourLocal,
+  jourUtc,
+} from '../definition'
 import { useChampDeFiltre } from './conteneur-de-filtres'
 import { useFiltre } from './use-filtre'
 
@@ -19,10 +24,12 @@ const plageLue = ({
 
 export const PeriodeEnLigne = ({
   debut,
-  fin,
+  derniere,
+  aujourdhui = new Date(),
 }: {
   debut?: Date | undefined
-  fin?: Date | undefined
+  derniere?: Date | undefined
+  aujourdhui?: Date
 }) => {
   const [lues, ecrire] = useFiltre(filtreDePeriode.parametres)
   const [plage, setPlage] = useState(plageLue(lues))
@@ -39,8 +46,7 @@ export const PeriodeEnLigne = ({
     <DateRangePicker
       value={plage}
       onChange={setPlage}
-      minDate={debut}
-      maxDate={fin}
+      {...bornesDeLaPeriode({ debut, derniere, aujourdhui })}
     />
   )
 }

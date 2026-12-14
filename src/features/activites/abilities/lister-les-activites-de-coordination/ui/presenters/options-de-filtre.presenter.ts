@@ -7,15 +7,13 @@ type OptionDeTag = {
 
 export type OptionsDeFiltrePresentees = {
   readonly tags: readonly OptionDeTag[]
-  readonly debut: Date
-  readonly fin: Date
+  readonly derniere: Date | undefined
 }
 
-export const optionsDeFiltrePresentees = (
-  { tags, periodeCouverte }: OptionsDeFiltre,
-  maintenant: Date,
-): OptionsDeFiltrePresentees => ({
+export const optionsDeFiltrePresentees = ({
+  tags,
+  periodeCouverte,
+}: OptionsDeFiltre): OptionsDeFiltrePresentees => ({
   tags: tags.map(({ id, nom }) => ({ value: id, label: nom })),
-  debut: periodeCouverte?.du ?? maintenant,
-  fin: periodeCouverte?.au ?? maintenant,
+  derniere: periodeCouverte?.au,
 })

@@ -54,7 +54,8 @@ export const Choix: Story = {
   tags: ['interaction'],
   args: {
     debut: new Date('2026-05-01T12:00:00.000Z'),
-    fin: new Date('2026-07-31T12:00:00.000Z'),
+    derniere: new Date('2026-07-31T12:00:00.000Z'),
+    aujourdhui: new Date('2026-07-31T12:00:00.000Z'),
   },
   play: async (scenario) => {
     await cliquerSur(scenario, 'Période')
@@ -65,6 +66,28 @@ export const Choix: Story = {
     await expect(
       await scenario.canvas.findByRole('button', {
         name: '10/06/2026 - 03/07/2026',
+      }),
+    ).toBeVisible()
+  },
+}
+
+export const SemaineSansActivite: Story = {
+  name: 'Une semaine sans activité se choisit jusqu’à aujourd’hui',
+  tags: ['interaction'],
+  args: {
+    debut: new Date('2020-11-17T12:00:00.000Z'),
+    derniere: new Date('2026-12-02T12:00:00.000Z'),
+    aujourdhui: new Date('2026-12-07T12:00:00.000Z'),
+  },
+  play: async (scenario) => {
+    await cliquerSur(scenario, 'Période')
+    await cliquerSur(scenario, /samedi 5 décembre 2026/)
+    await cliquerSur(scenario, /lundi 7 décembre 2026/)
+    await cliquerSur(scenario, 'Valider')
+
+    await expect(
+      await scenario.canvas.findByRole('button', {
+        name: '05/12/2026 - 07/12/2026',
       }),
     ).toBeVisible()
   },
