@@ -1,5 +1,6 @@
 import type { AdresseCourante } from '@/libraries/etat-d-url'
 import type { SelectOption } from '@/libraries/ui'
+import { PREMIERE_DATE_D_ACTIVITE } from '../../../../domain'
 import {
   filtresDesCoordinations,
   type ValeursDesCoordinations,
@@ -34,7 +35,10 @@ export const barreDesCoordinations = ({
       libelles: etiquettes.map(({ libelle }) => libelle),
       requete: filtresDesCoordinations.requete(valeurs),
     },
-    periode: { debut: options.debut, fin: options.fin },
+    periode: {
+      debut: new Date(PREMIERE_DATE_D_ACTIVITE),
+      derniere: options.derniere,
+    },
     tags: {
       suggestions: options.tags.map(({ value, label }) => ({ value, label })),
       choisies,

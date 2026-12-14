@@ -184,10 +184,7 @@ const Page = async ({ params, searchParams }: PageProps) => {
               <BarreDesStatistiques
                 barre={barre}
                 periode={{
-                  debut: activitesDuPerimetre.premiere
-                    ? new Date(activitesDuPerimetre.premiere)
-                    : undefined,
-                  fin: activitesDuPerimetre.derniere
+                  derniere: activitesDuPerimetre.derniere
                     ? new Date(activitesDuPerimetre.derniere)
                     : undefined,
                 }}

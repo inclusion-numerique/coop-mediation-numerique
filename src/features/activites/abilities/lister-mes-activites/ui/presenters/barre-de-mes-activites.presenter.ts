@@ -1,5 +1,6 @@
 import type { AdresseCourante } from '@/libraries/etat-d-url'
 import type { SelectOption } from '@/libraries/ui'
+import { PREMIERE_DATE_D_ACTIVITE } from '../../../../domain'
 import {
   filtresDeMesActivites,
   type ValeursDeMesActivites,
@@ -75,8 +76,8 @@ export const barreDeMesActivites = ({
       requete: filtresDeMesActivites.requete(valeurs),
     },
     periode: {
-      debut: options.periodeCouverte.first,
-      fin: options.periodeCouverte.last,
+      debut: new Date(PREMIERE_DATE_D_ACTIVITE),
+      derniere: options.periodeCouverte.last,
     },
     lieux,
     importsV1: options.importsV1,

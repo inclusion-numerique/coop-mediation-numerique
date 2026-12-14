@@ -3,6 +3,7 @@ import {
   BarreDeFiltres,
   PeriodeEnPopover,
 } from '@/libraries/etat-d-url/filtres'
+import { PREMIERE_DATE_D_ACTIVITE } from '../../domain'
 import { FiltreDesMediateurs } from '../components/filtres/FiltreDesMediateurs'
 import { FiltreDuLieuDesActivites } from '../components/filtres/FiltreDuLieuDesActivites'
 import { FiltreDuTypeDActivite } from '../components/filtres/FiltreDuTypeDActivite'
@@ -18,8 +19,7 @@ export const BarreDesStatistiques = ({
 }: {
   barre: BarreDesStatistiquesPresentee
   periode: {
-    readonly debut?: Date | undefined
-    readonly fin?: Date | undefined
+    readonly derniere?: Date | undefined
   }
   coordinateur: boolean
   importsV1: boolean
@@ -36,7 +36,10 @@ export const BarreDesStatistiques = ({
         choisies={barre.mediateurs.choisies}
       />
     )}
-    <PeriodeEnPopover debut={periode.debut} fin={periode.fin} />
+    <PeriodeEnPopover
+      debut={new Date(PREMIERE_DATE_D_ACTIVITE)}
+      derniere={periode.derniere}
+    />
     <FiltreDuLieuDesActivites
       suggestions={barre.lieux.suggestions}
       choisies={barre.lieux.choisies}

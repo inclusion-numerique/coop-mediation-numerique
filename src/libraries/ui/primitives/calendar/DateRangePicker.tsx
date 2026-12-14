@@ -16,17 +16,17 @@ const premierMoisAffichant = (fin: Date) => subMonths(startOfMonth(fin), 1)
 type CustomNavProps = {
   selected?: DateRange | undefined
   minDate?: Date | undefined
-  maxDate?: Date | undefined
+  defaultEndDate?: Date | undefined
 }
 
-const CustomNav = ({ selected, minDate, maxDate }: CustomNavProps) => {
+const CustomNav = ({ selected, minDate, defaultEndDate }: CustomNavProps) => {
   const { goToMonth, previousMonth, nextMonth, months } = useDayPicker()
 
   const firstDisplayedMonth = months[0]?.date
   const lastDisplayedMonth = months[months.length - 1]?.date
 
   const targetStart = selected?.from ?? minDate
-  const targetEnd = selected?.to ?? maxDate
+  const targetEnd = selected?.to ?? defaultEndDate
 
   const goToSelectionStart = () => {
     if (!targetStart) return
@@ -102,13 +102,18 @@ export type DateRangePickerProps = {
   onChange?: ((range: DateRange | undefined) => void) | undefined
   minDate?: Date | undefined
   maxDate?: Date | undefined
+  defaultEndDate?: Date | undefined
 }
+
+const moisAffichePourLaFin = (fin: Date | undefined) =>
+  fin === undefined ? {} : { defaultMonth: premierMoisAffichant(fin) }
 
 export const DateRangePicker = ({
   value,
   onChange,
   minDate,
   maxDate,
+  defaultEndDate,
 }: DateRangePickerProps) => (
   <DayPicker
     className="fr-position-relative"
@@ -117,9 +122,7 @@ export const DateRangePicker = ({
     {...(onChange === undefined ? {} : { onSelect: onChange })}
     numberOfMonths={2}
     locale={fr}
-    {...(value?.to === undefined
-      ? {}
-      : { defaultMonth: premierMoisAffichant(value.to) })}
+    {...moisAffichePourLaFin(value?.to ?? defaultEndDate)}
     captionLayout="dropdown"
     {...(minDate === undefined ? {} : { startMonth: minDate })}
     {...(maxDate === undefined ? {} : { endMonth: maxDate })}
@@ -131,7 +134,11 @@ export const DateRangePicker = ({
     formatters={{ formatWeekdayName }}
     components={{
       Nav: () => (
-        <CustomNav selected={value} minDate={minDate} maxDate={maxDate} />
+        <CustomNav
+          selected={value}
+          minDate={minDate}
+          defaultEndDate={defaultEndDate}
+        />
       ),
     }}
     classNames={{

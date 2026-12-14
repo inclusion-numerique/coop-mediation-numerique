@@ -22,7 +22,10 @@ export const BarreDeMesActivites = ({
     sansFiltres={barre.sansFiltres}
     actions={exportDesAccompagnements}
   >
-    <PeriodeEnPopover debut={barre.periode.debut} fin={barre.periode.fin} />
+    <PeriodeEnPopover
+      debut={barre.periode.debut}
+      derniere={barre.periode.derniere}
+    />
     <FiltreDuLieuDesActivites
       suggestions={barre.lieux.suggestions}
       choisies={barre.lieux.choisies}

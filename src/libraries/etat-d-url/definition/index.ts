@@ -1,3 +1,4 @@
+export { bornesDeLaPeriode } from './bornes-de-la-periode'
 export type {
   AdresseCourante,
   EtiquetteAffichee,

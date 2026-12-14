@@ -33,7 +33,11 @@ import { decrireLesPersonnesAccompagnees } from '@/features/activites/abilities/
 import { profilPresente } from '@/features/activites/abilities/decrire-les-personnes-accompagnees/ui/presenters/profil.presenter'
 import { repartirLesAccompagnements } from '@/features/activites/abilities/repartir-les-accompagnements/implementations/prisma/repartition-des-accompagnements.query'
 import { repartitionPresentee } from '@/features/activites/abilities/repartir-les-accompagnements/ui/presenters/repartition.presenter'
-import { criteresSurLaPeriode, Jour } from '@/features/activites/domain'
+import {
+  criteresSurLaPeriode,
+  Jour,
+  PREMIERE_DATE_D_ACTIVITE,
+} from '@/features/activites/domain'
 import { perimetreDeLUtilisateur } from '@/features/activites/implementations/session/perimetre.query'
 import { utilisateurDeLaSessionParId } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
 import { consulterHistoriqueEmployeuses } from '@/features/employeuse/abilities/consulter-historique-employeuses/domain/consulter-historique-employeuses'
@@ -230,6 +234,7 @@ const sectionStatistiques = async (
       periode={periode}
       statistiques={{ totaux, repartition, profil, lieux, coordination }}
       maintenant={maintenant}
+      debutDuFiltreDePeriode={new Date(PREMIERE_DATE_D_ACTIVITE)}
     />
   )
 }
