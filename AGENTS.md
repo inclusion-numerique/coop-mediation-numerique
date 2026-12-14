@@ -56,7 +56,7 @@ pnpm test:e2e                                    # E2E tests with Cypress, inter
 pnpm cy run                                      # E2E tests with Cypress, headless
 ```
 
-E2E tests need the web server running with `IS_E2E=true` (`IS_E2E=true pnpm dev`): it switches the Dataspace API to a mock. Without it, the conseiller numérique journeys fail, because the real API does not know the fixture users and sign-up treats them as ordinary médiateurs. The sign-in test also needs the simulated ProConnect server (`e2e/proconnect-simule/serveur.ts`) and the matching `NEXT_PUBLIC_PROCONNECT_*` variables; `.github/workflows/ci.yml` shows the full setup.
+E2E tests need the web server running with `IS_E2E=true` (`IS_E2E=true pnpm dev`): it replaces the Recherche d'entreprises API with a reproducible double (`src/configuration/recherche-entreprises`), because sign-up resolves the user's SIRET to find their employer and the real API returns nothing when it is slow or down, and it turns ProConnect sign-in on whatever the deployment. The sign-in test also needs the simulated ProConnect server (`e2e/proconnect-simule/serveur.ts`) and the matching `NEXT_PUBLIC_PROCONNECT_*` variables; `.github/workflows/ci.yml` shows the full setup.
 
 ### Documentation
 
