@@ -278,7 +278,7 @@ export const LieuRetire: Story = {
   play: async (scenario) => {
     await remplirLObligatoire(scenario)
     await choisir(scenario, /^Lieu d’activité/)
-    await cliquer(scenario, 'Déselectionner le lieu d’activité')
+    await cliquer(scenario, 'Désélectionner le lieu d’activité')
     await enregistrer(scenario)
 
     await messageDErreur(scenario, 'Veuillez renseigner le lieu d’activité')

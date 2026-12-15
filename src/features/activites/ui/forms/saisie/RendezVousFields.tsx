@@ -200,6 +200,7 @@ export const RendezVousFields = withFieldGroup({
                             addonEnd={
                               <Button
                                 title="Voir la liste des lieux d’activité"
+                                aria-label="Voir la liste des lieux d’activité"
                                 className="fr-border-left-0 fr-py-7v fr-pl-4v"
                                 style={{
                                   width: 56,
@@ -214,7 +215,8 @@ export const RendezVousFields = withFieldGroup({
                             addinEnd={
                               field.state.value != null && (
                                 <Button
-                                  title="Déselectionner le lieu d’activité"
+                                  title="Désélectionner le lieu d’activité"
+                                  aria-label="Désélectionner le lieu d’activité"
                                   type="button"
                                   iconId="fr-icon-close-circle-fill"
                                   className="fr-border-left-0 fr-py-7v fr-pl-4v"
@@ -271,6 +273,7 @@ export const RendezVousFields = withFieldGroup({
                             addonEnd={
                               <Button
                                 title="Voir la liste des communes"
+                                aria-label="Voir la liste des communes"
                                 className="fr-border-left-0"
                                 iconId="fr-icon-search-line"
                                 {...getToggleButtonProps({ type: 'button' })}
@@ -279,7 +282,8 @@ export const RendezVousFields = withFieldGroup({
                             addinEnd={
                               field.state.value != null && (
                                 <Button
-                                  title="Déselectionner la commune"
+                                  title="Désélectionner la commune"
+                                  aria-label="Désélectionner la commune"
                                   type="button"
                                   iconId="fr-icon-close-line"
                                   priority="tertiary no outline"

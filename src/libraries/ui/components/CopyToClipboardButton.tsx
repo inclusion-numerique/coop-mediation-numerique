@@ -22,6 +22,7 @@ const CopyToClipboardButton = ({
       })
     }}
     title={title}
+    aria-label={title}
     priority="tertiary"
     iconId="ri-file-copy-line"
     {...buttonProps}

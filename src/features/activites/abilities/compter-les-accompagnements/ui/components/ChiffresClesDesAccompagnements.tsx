@@ -36,6 +36,7 @@ export const ChiffresClesDesAccompagnements = ({
         <Button
           className="fr-px-2v fr-no-print"
           title="Plus d’information à propos des accompagnements"
+          aria-label="Plus d’information à propos des accompagnements"
           priority="tertiary no outline"
           size="small"
           type="button"
@@ -108,6 +109,7 @@ export const ChiffresClesDesAccompagnements = ({
             <Button
               className="fr-px-1v fr-ml-1v fr-no-print"
               title="Plus d’information à propos du nombre de nouveaux bénéficiaires accompagnés"
+              aria-label="Plus d’information à propos du nombre de nouveaux bénéficiaires accompagnés"
               priority="tertiary no outline"
               size="small"
               type="button"
@@ -149,6 +151,7 @@ export const ChiffresClesDesAccompagnements = ({
           <Button
             className="fr-px-1v fr-ml-1v fr-no-print"
             title="Plus d’information à propos des bénéficiaires anonymes"
+            aria-label="Plus d’information à propos des bénéficiaires anonymes"
             priority="tertiary no outline"
             size="small"
             type="button"

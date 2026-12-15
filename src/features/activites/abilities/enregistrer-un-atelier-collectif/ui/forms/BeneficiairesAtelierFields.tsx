@@ -173,6 +173,7 @@ export const BeneficiairesAtelierFields = withForm({
                           addonEnd={
                             <Button
                               title="Voir la liste des bénéficiaires"
+                              aria-label="Voir la liste des bénéficiaires"
                               className="fr-border-left-0"
                               iconId="fr-icon-search-line"
                               {...getToggleButtonProps({ type: 'button' })}

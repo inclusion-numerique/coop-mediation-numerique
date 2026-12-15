@@ -24,6 +24,7 @@ export const GraphiqueDesAccompagnements = ({
           <Button
             className="fr-px-1v fr-ml-1v fr-no-print"
             title="Plus d’information à propos du nombre d’accompagnements"
+            aria-label="Plus d’information à propos du nombre d’accompagnements"
             priority="tertiary no outline"
             size="small"
             type="button"

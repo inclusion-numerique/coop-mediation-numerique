@@ -6,6 +6,7 @@ export const CloseButton = ({ closeHref }: { closeHref: string }) => (
     iconId="fr-icon-close-line"
     priority="secondary"
     title="Fermer"
+    aria-label="Fermer"
     linkProps={{ href: closeHref }}
   />
 )

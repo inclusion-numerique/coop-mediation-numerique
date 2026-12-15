@@ -78,7 +78,12 @@ export const CardOutil = ({
           title={`En savoir plus à propos de ${title}`}
           linkProps={{ href: hrefDeLOutil(slug) }}
           iconId="fr-icon-information-line"
-          children="En savoir plus"
+          children={
+            <>
+              En savoir plus
+              <span className="fr-sr-only"> à propos de {title}</span>
+            </>
+          }
           {...actionButton}
         />
       )}
@@ -92,7 +97,7 @@ export const CardOutil = ({
           rel: 'noreferrer',
         }}
       >
-        Accéder
+        Accéder<span className="fr-sr-only"> au service {title}</span>
       </Button>
     </div>
   </div>

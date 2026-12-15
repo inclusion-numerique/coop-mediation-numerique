@@ -95,7 +95,7 @@ export const StatistiquesPartageesPage = ({
                   href="https://docs.numerique.gouv.fr/docs/e2e794bb-30b3-41ea-a24f-4ef5c8ec074c"
                   className="fr-link fr-text--xs"
                 >
-                  En savoir plus
+                  En savoir plus sur les activités de la V1
                 </Link>
               </span>
             }

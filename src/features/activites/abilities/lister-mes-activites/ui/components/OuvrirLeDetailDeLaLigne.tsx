@@ -16,6 +16,7 @@ export const OuvrirLeDetailDeLaLigne = ({ row }: { row: LigneDuTableau }) => {
       type="button"
       className="fr-p-0"
       title="Voir le détail"
+      aria-label="Voir le détail"
       onClick={onClick}
     />
   )

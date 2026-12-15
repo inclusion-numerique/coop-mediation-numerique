@@ -65,7 +65,7 @@ const LieuActiviteCard = <T extends string>({
               iconPosition="right"
               iconId="fr-icon-pencil-line"
             >
-              Modifier
+              Modifier<span className="fr-sr-only"> {lieu.nom}</span>
             </Button>
             {retrait}
           </span>

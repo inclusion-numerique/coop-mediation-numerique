@@ -38,7 +38,7 @@ export const AutonomieBeneficiaireField = withForm({
                 target="_blank"
                 rel="noreferrer"
               >
-                En savoir plus
+                En savoir plus sur les niveaux d’autonomie
               </Link>
             </>
           }

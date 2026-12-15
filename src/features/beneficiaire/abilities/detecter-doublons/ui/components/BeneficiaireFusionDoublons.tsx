@@ -332,6 +332,10 @@ const BeneficiaireRadioColumn = ({
       linkProps={{ href: hrefDuBeneficiaire(id), target: '_blank' }}
     >
       Voir
+      <span className="fr-sr-only">
+        {' '}
+        la fiche de {formatDisplayName(nom, prenom)}
+      </span>
     </Button>
   </div>
 )

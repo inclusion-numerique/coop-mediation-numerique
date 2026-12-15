@@ -32,6 +32,7 @@ export const Features = ({
                       href={feature.link}
                     >
                       En savoir plus
+                      <span className="fr-sr-only"> : {feature.title}</span>
                     </a>
                   </>
                 )}

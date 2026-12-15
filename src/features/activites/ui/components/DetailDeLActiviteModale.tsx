@@ -223,7 +223,7 @@ const RendezVous = ({ detail }: { detail: DetailDActivite }) =>
           title="Voir et modifier le RDV sur Rendez-vous Service Public"
           linkProps={{ href: detail.rendezVous.lien, target: '_blank' }}
         >
-          Voir
+          Voir<span className="fr-sr-only"> et modifier le rendez-vous</span>
         </Button>
       </div>
     </>

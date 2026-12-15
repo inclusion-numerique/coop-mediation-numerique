@@ -16,7 +16,14 @@ const OuvrirLeDetail = ({ carte }: { carte: Carte }) => {
     event.preventDefault()
     event.stopPropagation()
   }
-  return <button type="button" title="Voir le détail" onClick={onClick} />
+  return (
+    <button
+      type="button"
+      title="Voir le détail"
+      aria-label="Voir le détail"
+      onClick={onClick}
+    />
+  )
 }
 
 export type PlaceDansLaPile = {

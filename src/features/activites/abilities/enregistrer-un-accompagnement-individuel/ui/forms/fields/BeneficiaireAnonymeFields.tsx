@@ -61,6 +61,7 @@ export const BeneficiaireAnonymeFields = withForm({
                       <Button
                         className="fr-px-1v fr-ml-1v fr-mt-n1v fr-no-print"
                         title="Plus d’information à propos des bénéficiaires déjà accompagnés"
+                        aria-label="Plus d’information à propos des bénéficiaires déjà accompagnés"
                         priority="tertiary no outline"
                         size="small"
                         type="button"
@@ -104,6 +105,7 @@ export const BeneficiaireAnonymeFields = withForm({
                     addonEnd={
                       <Button
                         title="Voir la liste des communes"
+                        aria-label="Voir la liste des communes"
                         className="fr-border-left-0 fr-py-7v fr-pl-4v"
                         style={{ width: 56, maxWidth: 56, minWidth: 56 }}
                         iconId="fr-icon-search-line"
@@ -113,7 +115,8 @@ export const BeneficiaireAnonymeFields = withForm({
                     addinEnd={
                       field.state.value != null && (
                         <Button
-                          title="Déselectionner la commune"
+                          title="Désélectionner la commune"
+                          aria-label="Désélectionner la commune"
                           type="button"
                           iconId="fr-icon-close-line"
                           priority="tertiary no outline"

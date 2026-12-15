@@ -225,6 +225,7 @@ const CraAnimationForm = ({
                           <Button
                             className="fr-px-1v fr-ml-1v"
                             title="Plus d’information à propos des médiateurs numériques"
+                            aria-label="Plus d’information à propos des médiateurs numériques"
                             priority="tertiary no outline"
                             size="small"
                             type="button"
@@ -270,6 +271,7 @@ const CraAnimationForm = ({
                           <Button
                             className="fr-px-1v fr-ml-1v"
                             title="Plus d’information à propos des structures"
+                            aria-label="Plus d’information à propos des structures"
                             priority="tertiary no outline"
                             size="small"
                             type="button"
@@ -316,6 +318,7 @@ const CraAnimationForm = ({
                           <Button
                             className="fr-px-1v fr-ml-1v"
                             title="Plus d’information à propos des autres acteurs"
+                            aria-label="Plus d’information à propos des autres acteurs"
                             priority="tertiary no outline"
                             size="small"
                             type="button"

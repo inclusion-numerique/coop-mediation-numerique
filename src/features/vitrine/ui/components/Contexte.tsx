@@ -54,9 +54,9 @@ export const Contexte = () => (
             href="https://labo.societenumerique.gouv.fr/fr/articles/la-soci%C3%A9t%C3%A9-num%C3%A9rique-fran%C3%A7aise-d%C3%A9finir-et-mesurer-l%C3%A9loignement-num%C3%A9rique/"
             target="_blank"
             rel="noreferrer"
-            title="En savoir plus à propos des personnes éloignées du numérique - nouvel onglet"
+            title="En savoir plus sur l’éloignement numérique - nouvel onglet"
           >
-            En savoir plus
+            En savoir plus sur l’éloignement numérique
           </Link>
         </div>
       </div>

@@ -46,7 +46,7 @@ const RdvServicePublicAccess = ({
               className="fr-link"
               rel="noreferrer"
             >
-              En savoir plus
+              En savoir plus sur RDV Service Public
             </Link>
           </div>
           <div className="fr-btns-group fr-btns-group--icon-right fr-mt-8v">

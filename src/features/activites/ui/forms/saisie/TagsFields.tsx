@@ -41,6 +41,7 @@ export const TagsFields = withFieldGroup({
                   addonEnd={
                     <Button
                       title="Voir la liste des tags"
+                      aria-label="Voir la liste des tags"
                       className="fr-border-left-0 fr-py-7v fr-pl-4v"
                       style={{ width: 56, maxWidth: 56, minWidth: 56 }}
                       iconId="fr-icon-search-line"
@@ -66,7 +67,7 @@ export const TagsFields = withFieldGroup({
                         target="_blank"
                         rel="noreferrer"
                       >
-                        En savoir plus
+                        En savoir plus sur les tags
                       </a>
                     </>
                   }

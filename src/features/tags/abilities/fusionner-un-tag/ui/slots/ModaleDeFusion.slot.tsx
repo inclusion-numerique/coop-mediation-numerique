@@ -207,6 +207,7 @@ const Fusion = ({ source }: { source: TagAFusionner }) => {
                           addonEnd={
                             <Button
                               title="Voir la liste des tags"
+                              aria-label="Voir la liste des tags"
                               className="fr-border-left-0 fr-py-7v fr-pl-4v"
                               iconId="fr-icon-search-line"
                               {...getToggleButtonProps({ type: 'button' })}
@@ -216,6 +217,7 @@ const Fusion = ({ source }: { source: TagAFusionner }) => {
                             field.state.value != null && (
                               <Button
                                 title="Désélectionner le tag"
+                                aria-label="Désélectionner le tag"
                                 type="button"
                                 size="large"
                                 iconId="fr-icon-close-line"

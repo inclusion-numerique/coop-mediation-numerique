@@ -52,6 +52,7 @@ export const InformationsGeneralesFields = withForm({
                   addonEnd={
                     <Button
                       title="Rechercher"
+                      aria-label="Rechercher"
                       className="fr-border-left-0"
                       iconId="fr-icon-search-line"
                       disabled={isPending}
@@ -63,6 +64,7 @@ export const InformationsGeneralesFields = withForm({
                     !isPending && (
                       <Button
                         title="Vider l’adresse"
+                        aria-label="Vider l’adresse"
                         type="button"
                         iconId="fr-icon-close-line"
                         priority="tertiary no outline"

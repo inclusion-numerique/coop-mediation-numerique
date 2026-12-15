@@ -58,9 +58,9 @@ export const Outils = ({
               href="https://cartographie.societenumerique.gouv.fr"
               target="_blank"
               rel="noreferrer"
-              title="Accéder à la cartographie Nationale des lieux d’inclusion numérique - nouvel onglet"
+              title="Découvrir la Cartographie Nationale - nouvel onglet"
             >
-              Découvrir
+              Découvrir la Cartographie Nationale
             </Link>
           </span>
         </div>
@@ -88,9 +88,9 @@ export const Outils = ({
               href="https://lesbases.anct.gouv.fr/"
               target="_blank"
               rel="noreferrer"
-              title="Accéder aux bases du numérique d’intérêt général - nouvel onglet"
+              title="Découvrir Les Bases - nouvel onglet"
             >
-              Découvrir
+              Découvrir Les Bases
             </Link>
           </span>
         </div>
@@ -115,9 +115,9 @@ export const Outils = ({
               href={lienRdvServicePublic}
               target="_blank"
               rel="noreferrer"
-              title="Accéder à RDV Service Public - nouvel onglet"
+              title="Découvrir RDV Service Public - nouvel onglet"
             >
-              Découvrir
+              Découvrir RDV Service Public
             </a>
           </span>
         </div>
@@ -143,9 +143,9 @@ export const Outils = ({
               href="https://aidantsconnect.beta.gouv.fr"
               target="_blank"
               rel="noreferrer"
-              title="Accéder à Aidants Connect - nouvel onglet"
+              title="Découvrir Aidants Connect - nouvel onglet"
             >
-              Découvrir
+              Découvrir Aidants Connect
             </Link>
           </span>
         </div>
@@ -172,9 +172,9 @@ export const Outils = ({
               href="https://orga.pix.fr/"
               target="_blank"
               rel="noreferrer"
-              title="Accéder à Pix orga - nouvel onglet"
+              title="Découvrir Pix Orga - nouvel onglet"
             >
-              Découvrir
+              Découvrir Pix Orga
             </Link>
           </span>
         </div>
@@ -201,9 +201,9 @@ export const Outils = ({
               href="https://pix.fr/abc-diag/"
               target="_blank"
               rel="noreferrer"
-              title="Accéder à ABC Diag - nouvel onglet"
+              title="Découvrir ABC Diag - nouvel onglet"
             >
-              Découvrir
+              Découvrir ABC Diag
             </Link>
           </span>
         </div>

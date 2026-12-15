@@ -17,6 +17,7 @@ export const ReferentStructure = ({
       <Button
         className="fr-ml-1v"
         title="Plus d’information à propos du contact principal de la structure"
+        aria-label="Plus d’information à propos du contact principal de la structure"
         priority="tertiary no outline"
         size="small"
         iconId="fr-icon-question-line"

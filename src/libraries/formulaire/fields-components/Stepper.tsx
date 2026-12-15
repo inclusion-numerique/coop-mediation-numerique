@@ -55,6 +55,7 @@ export const Stepper = ({
           priority="tertiary"
           iconId="fr-icon-subtract-line"
           title={removeTitle}
+          aria-label={removeTitle}
           nativeButtonProps={{ type: 'button', tabIndex: -1 }}
           onClick={() => field.setValue(Math.max(valeur - step, min))}
         />
@@ -66,6 +67,7 @@ export const Stepper = ({
           priority="tertiary"
           iconId="fr-icon-add-line"
           title={addTitle}
+          aria-label={addTitle}
           nativeButtonProps={{ type: 'button', tabIndex: -1 }}
           onClick={() =>
             max != null

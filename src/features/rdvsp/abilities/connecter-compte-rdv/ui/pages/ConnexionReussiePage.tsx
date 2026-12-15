@@ -49,7 +49,7 @@ const ConnexionReussiePage = ({
             target="_blank"
             rel="noreferrer"
           >
-            En savoir plus
+            En savoir plus sur RDV Service Public
           </Link>
         </div>
 

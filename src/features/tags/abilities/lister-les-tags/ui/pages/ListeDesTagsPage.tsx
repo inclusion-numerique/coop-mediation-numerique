@@ -61,7 +61,7 @@ export const ListeDesTagsPage = ({
             target="_blank"
             rel="noreferrer"
           >
-            En savoir plus
+            En savoir plus sur les tags
           </a>
         </p>
         <div className="fr-flex fr-direction-row fr-align-items-center fr-flex-gap-4v fr-justify-content-space-between fr-mb-8v">

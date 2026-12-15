@@ -128,6 +128,7 @@ const AdministrationRdvspPage = ({
                             }}
                             size="small"
                             title="Détails sur l’integration RDVSP"
+                            aria-label="Détails sur l’integration RDVSP"
                             iconId="fr-icon-eye-line"
                             priority="tertiary"
                           />
