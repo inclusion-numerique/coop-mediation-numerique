@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-12
+date: 2026-12-15
 decision-makers:
   - Marc Gavanier
 ---
@@ -26,6 +26,7 @@ portait que sur une petite partie de l'interface.
   la couverture
   ([ADR-022](./0022-couverture-agregee-et-publiee.md)).
 - Les outils officiels de Storybook et de Vitest, plutôt qu'un script maison.
+- L'accessibilité vérifiée à chaque changement, pas seulement lors d'un audit.
 
 ## Considered Options
 
@@ -52,6 +53,21 @@ une page ou un composant sans story.
 
 Chaque story s'affiche dans un vrai navigateur et joue ses interactions. Une
 erreur fait échouer la CI.
+
+### Un défaut d'accessibilité bloque la fusion
+
+Chaque story passe l'analyse d'axe, par le module officiel de Storybook. Un
+écran s'y vérifie sans compte, sans connexion et sans base. Une violation fait
+échouer la CI : on corrige le composant, ou on justifie l'exception dans la
+story qui la porte. Un simple signalement s'accumulerait sans être lu.
+
+Le linter vérifie en plus le code avec ses règles d'accessibilité. Il voit ce
+que l'affichage ne montre pas, axe voit le résultat assemblé. Quand les deux se
+contredisent, axe l'emporte et l'exception se déclare pour le seul fichier
+concerné, dans la configuration du linter.
+
+Ces contrôles ne détectent qu'une partie des défauts : ils ne remplacent pas un
+audit RGAA.
 
 ### Une interaction se teste dans la story
 
@@ -107,6 +123,10 @@ le run, et le rapport montre en plus les changements d'apparence.
 - Good, because un écran se teste dans un vrai navigateur, sans monter
   d'environnement, et le scénario se rejoue pas à pas dans Storybook.
 - Good, because Storybook, sans webpack, démarre avec l'outillage de Vitest.
+- Good, because un défaut d'accessibilité détectable se voit avant la fusion.
+- Bad, because une page dont la route assemble plusieurs morceaux n'est
+  analysée que par morceaux : un saut de niveau de titre entre deux d'entre eux
+  peut échapper au contrôle.
 - Bad, because une doublure d'action peut s'écarter de la vraie ; seul son type
   les tient ensemble.
 - Bad, because les gestes sont simulés dans la page, pas faits par le pilote du
@@ -160,3 +180,4 @@ Les commandes sont décrites dans [`AGENTS.md`](../../AGENTS.md).
 - 2026-12-11, Marc Gavanier : rédaction initiale de l'ADR.
 - 2026-12-11, Marc Gavanier : révision, tests d'interaction dans les stories.
 - 2026-12-12, Marc Gavanier : révision, stories des courriels.
+- 2026-12-15, Marc Gavanier : révision, accessibilité vérifiée et bloquante.

@@ -23,6 +23,7 @@ const preview: Preview = {
     (Story) => <NuqsTestingAdapter hasMemory>{Story()}</NuqsTestingAdapter>,
   ],
   parameters: {
+    a11y: { test: 'error' },
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {
       matchers: {
