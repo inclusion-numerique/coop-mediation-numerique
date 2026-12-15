@@ -43,8 +43,3 @@ type RdvCollectif = RdvBase & {
 }
 
 export type Rdv = RdvIndividuel | RdvCollectif
-
-export type RdvSynchronise = {
-  readonly rdv: Rdv
-  readonly brut: unknown
-}

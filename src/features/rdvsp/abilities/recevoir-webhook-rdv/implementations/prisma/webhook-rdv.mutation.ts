@@ -14,10 +14,8 @@ import type {
   SupprimerRdvDeLaNotification,
 } from '../../domain/ports'
 
-const traceJson = (brut: unknown) => JSON.parse(JSON.stringify(brut ?? {}))
-
 export const enregistrerRdvDeLaNotification: EnregistrerRdvDeLaNotification =
-  async ({ rdv, brut, etatDu }) => {
+  async ({ rdv, etatDu }) => {
     await prismaClient.$transaction(async (transaction) => {
       await transaction.rdvUser.createMany({
         data: rdv.participations.map((participation) => ({
@@ -53,7 +51,6 @@ export const enregistrerRdvDeLaNotification: EnregistrerRdvDeLaNotification =
 
       const colonnes = {
         ...rdvFromDomain(rdv),
-        rawData: traceJson(brut),
         etatLuLe: etatDu,
       }
 

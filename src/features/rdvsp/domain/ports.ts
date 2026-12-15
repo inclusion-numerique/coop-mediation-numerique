@@ -23,7 +23,7 @@ import type {
 } from './identite'
 import type { Organisation } from './organisation'
 import type { DemandeRdv, DemandeRdvCreee } from './rdv/demande-rdv'
-import type { RdvSynchronise } from './rdv/rdv'
+import type { Rdv } from './rdv/rdv'
 import type {
   StatutPresence,
   StatutPresenceModifiable,
@@ -61,7 +61,7 @@ export type RdvServicePublicApi = {
   readonly listerRdvs: (
     compte: CompteRdvUtilisable,
     filtres?: FiltresRdvs,
-  ) => Promise<Result<readonly RdvSynchronise[], ErreurRdvApi>>
+  ) => Promise<Result<readonly Rdv[], ErreurRdvApi>>
 
   readonly listerUsagers: (
     compte: CompteRdvUtilisable,

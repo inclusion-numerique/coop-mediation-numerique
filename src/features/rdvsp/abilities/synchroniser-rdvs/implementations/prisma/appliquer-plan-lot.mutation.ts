@@ -17,13 +17,10 @@ import type {
   SupprimerRdvs,
 } from '../../domain/ports'
 
-const traceJson = (brut: unknown) => JSON.parse(JSON.stringify(brut ?? {}))
-
-const ecrireRdv = async (rdv: Rdv, brut: unknown, etatDu: Date) =>
+const ecrireRdv = async (rdv: Rdv, etatDu: Date) =>
   prismaClient.$transaction(async (transaction) => {
     const colonnes = {
       ...rdvFromDomain(rdv),
-      rawData: traceJson(brut),
       etatLuLe: etatDu,
     }
 
@@ -56,7 +53,7 @@ const ecrireRdv = async (rdv: Rdv, brut: unknown, etatDu: Date) =>
   })
 
 export const appliquerPlanLot: AppliquerPlanLot = attraperEnEchecTechnique(
-  async ({ plan, bruts, etatDu }) => {
+  async ({ plan, etatDu }) => {
     await prismaClient.rdvUser.createMany({
       data: plan.usagers.aCreer.map((usager) => ({
         ...usagerFromDomain(usager),
@@ -111,7 +108,7 @@ export const appliquerPlanLot: AppliquerPlanLot = attraperEnEchecTechnique(
     await [...plan.rdvs.aCreer, ...plan.rdvs.aMettreAJour].reduce(
       async (precedent, rdv) => {
         await precedent
-        await ecrireRdv(rdv, bruts.get(rdv.id) ?? {}, etatDu)
+        await ecrireRdv(rdv, etatDu)
       },
       Promise.resolve(),
     )

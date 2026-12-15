@@ -377,10 +377,7 @@ export const rdvServicePublicApi = ({
       return success(
         resultats
           .flatMap((resultat) => (resultat.success ? resultat.data : []))
-          .map((payload) => ({
-            rdv: rdvToDomain(payload, compte.agentId),
-            brut: payload,
-          })),
+          .map((payload) => rdvToDomain(payload, compte.agentId)),
       )
     },
 

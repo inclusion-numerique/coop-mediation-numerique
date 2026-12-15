@@ -116,7 +116,6 @@ const semerUnRendezVous = async (
       collectif: false,
       usersCount: 0,
       urlForAgents: `https://rdv.anct.gouv.fr/admin/rdvs/${id}`,
-      rawData: {},
     },
   })
   etat.rendezVous = [...etat.rendezVous, { id, compte: compte.id, statut }]

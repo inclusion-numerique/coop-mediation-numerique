@@ -33,7 +33,7 @@ import { DureeEnMinutes } from '../../../domain/rdv/duree-en-minutes'
 import { type Lieu, LieuId, NomLieu } from '../../../domain/rdv/lieu'
 import { CategorieMotifId, type Motif } from '../../../domain/rdv/motif'
 import type { Participation } from '../../../domain/rdv/participation'
-import type { Rdv, RdvSynchronise } from '../../../domain/rdv/rdv'
+import type { Rdv } from '../../../domain/rdv/rdv'
 import { StatutPresence } from '../../../domain/rdv/statut-presence'
 import { UrlAgent } from '../../../domain/url-agent'
 import type { Usager } from '../../../domain/usager'
@@ -274,7 +274,7 @@ describe('échecs techniques', () => {
     expect(
       await synchroniserRdvs({
         ...dependances,
-        listerRdvs: async () => success([synchronise(rdvFixture(1, {}))]),
+        listerRdvs: async () => success([rdvFixture(1, {})]),
         ...ports,
       })(passe),
     ).toEqual(failure(panne))
@@ -286,11 +286,7 @@ describe('échec au milieu des lots', () => {
     expect(
       await synchroniserRdvs({
         ...dependances,
-        listerRdvs: async () =>
-          success([
-            synchronise(rdvFixture(1, {})),
-            synchronise(rdvFixture(2, {})),
-          ]),
+        listerRdvs: async () => success([rdvFixture(1, {}), rdvFixture(2, {})]),
         etatConnuDuLot: async () => failure(panne),
       })({ ...passe, tailleLot: 1 }),
     ).toEqual(failure(panne))
@@ -302,7 +298,7 @@ describe('rapprochement des bénéficiaires', () => {
     expect(
       await synchroniserRdvs({
         ...dependances,
-        listerRdvs: async () => success([synchronise(rdvFixture(1, {}))]),
+        listerRdvs: async () => success([rdvFixture(1, {})]),
       })(passe),
     ).toMatchObject(
       success({
@@ -321,13 +317,8 @@ const compteSuivi: CompteRdvLie = {
 
 const etatVide: EtatConnu = etatInconnu
 
-const synchronise = (rdv: Rdv): RdvSynchronise => ({
-  rdv,
-  brut: { id: rdv.id },
-})
-
 const synchroniserLot = (surcharge: {
-  readonly recus: readonly RdvSynchronise[]
+  readonly recus: readonly Rdv[]
   readonly connu?: EtatConnu
   readonly enBase?: readonly RdvImporte[]
   readonly tailleLot?: number
@@ -392,7 +383,7 @@ const atelier = (nom: string): Rdv => ({
 describe('plan d’un lot de rendez-vous', () => {
   it('crée tout ce que La Coop ne connaît pas', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {}))],
+      recus: [rdvFixture(1, {})],
     })
 
     expect(resultat).toMatchObject(
@@ -408,10 +399,7 @@ describe('plan d’un lot de rendez-vous', () => {
 
   it('écarte les rendez-vous qui n’ont pas de motif', async () => {
     const resultat = await synchroniserLot({
-      recus: [
-        synchronise(rdvFixture(1, {})),
-        synchronise(rdvFixture(2, { motif: null })),
-      ],
+      recus: [rdvFixture(1, {}), rdvFixture(2, { motif: null })],
     })
 
     expect(resultat).toMatchObject(
@@ -421,10 +409,7 @@ describe('plan d’un lot de rendez-vous', () => {
 
   it('écarte les rendez-vous qui n’ont pas de lieu', async () => {
     const resultat = await synchroniserLot({
-      recus: [
-        synchronise(rdvFixture(1, {})),
-        synchronise(rdvFixture(2, { lieu: null })),
-      ],
+      recus: [rdvFixture(1, {}), rdvFixture(2, { lieu: null })],
     })
 
     expect(resultat).toMatchObject(success({ lieux: { created: 1, count: 1 } }))
@@ -433,14 +418,12 @@ describe('plan d’un lot de rendez-vous', () => {
   it('remonte les usagers de toutes les participations', async () => {
     const resultat = await synchroniserLot({
       recus: [
-        synchronise(
-          rdvFixture(1, {
-            participations: [
-              participationFixture(100, usagerFixture(200, {}), {}),
-              participationFixture(101, usagerFixture(201, {}), {}),
-            ],
-          }),
-        ),
+        rdvFixture(1, {
+          participations: [
+            participationFixture(100, usagerFixture(200, {}), {}),
+            participationFixture(101, usagerFixture(201, {}), {}),
+          ],
+        }),
       ],
     })
 
@@ -451,7 +434,7 @@ describe('plan d’un lot de rendez-vous', () => {
 
   it('dédoublonne un motif, un lieu et un usager portés par plusieurs rendez-vous', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(2, {}))],
+      recus: [rdvFixture(1, {}), rdvFixture(2, {})],
     })
 
     expect(resultat).toMatchObject(
@@ -466,7 +449,7 @@ describe('plan d’un lot de rendez-vous', () => {
 
   it('écarte ce qu’un lot précédent a déjà créé', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(2, {}))],
+      recus: [rdvFixture(1, {}), rdvFixture(2, {})],
       tailleLot: 1,
     })
 
@@ -482,7 +465,7 @@ describe('plan d’un lot de rendez-vous', () => {
 
   it('écarte ce qu’un lot précédent a déjà trouvé inchangé', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(2, {}))],
+      recus: [rdvFixture(1, {}), rdvFixture(2, {})],
       connu: {
         ...etatVide,
         rdvs: new Map(),
@@ -504,7 +487,7 @@ describe('plan d’un lot de rendez-vous', () => {
 
   it('écarte ce qu’un lot précédent a déjà mis à jour', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(2, {}))],
+      recus: [rdvFixture(1, {}), rdvFixture(2, {})],
       connu: {
         ...etatVide,
         rdvs: new Map(),
@@ -532,7 +515,7 @@ describe('plan d’un lot de rendez-vous', () => {
 
   it('laisse tranquille un rendez-vous identique à ce qui est connu', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {}))],
+      recus: [rdvFixture(1, {})],
       connu: {
         ...etatVide,
         rdvs: new Map([[RdvId(1), rdvFixture(1, {})]]),
@@ -548,11 +531,9 @@ describe('plan d’un lot de rendez-vous', () => {
   it('met à jour un lieu retouché sans toucher aux autres modèles', async () => {
     const resultat = await synchroniserLot({
       recus: [
-        synchronise(
-          rdvFixture(1, {
-            lieu: lieuFixture(11, { nom: NomLieu('Médiathèque rénovée') }),
-          }),
-        ),
+        rdvFixture(1, {
+          lieu: lieuFixture(11, { nom: NomLieu('Médiathèque rénovée') }),
+        }),
       ],
       connu: lieuConnu(lieuFixture(11, {})),
     })
@@ -566,7 +547,7 @@ describe('plan d’un lot de rendez-vous', () => {
 describe('rendez-vous disparus', () => {
   it('supprime ce que La Coop détient et que l’API ne renvoie plus', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {})), synchronise(rdvFixture(3, {}))],
+      recus: [rdvFixture(1, {}), rdvFixture(3, {})],
       enBase: [importe(1), importe(2), importe(3)],
     })
 
@@ -575,7 +556,7 @@ describe('rendez-vous disparus', () => {
 
   it('ne supprime rien quand tout est confirmé', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {}))],
+      recus: [rdvFixture(1, {})],
       enBase: [importe(1)],
     })
 
@@ -627,7 +608,7 @@ describe('suppressions notifiées pendant la passe', () => {
 
   it('ne recrée pas un rendez-vous supprimé après le début de la passe', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {}))],
+      recus: [rdvFixture(1, {})],
       connu: rdvSupprimeLe(apresLeDebut),
     })
 
@@ -638,7 +619,7 @@ describe('suppressions notifiées pendant la passe', () => {
 
   it('recrée un rendez-vous supprimé avant le début de la passe', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {}))],
+      recus: [rdvFixture(1, {})],
       connu: rdvSupprimeLe(avantLeDebut),
     })
 
@@ -649,7 +630,7 @@ describe('suppressions notifiées pendant la passe', () => {
 
   it('ne recrée pas un usager effacé après le début de la passe', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(avecUnParticipant)],
+      recus: [avecUnParticipant],
       connu: usagerSupprimeLe(apresLeDebut),
     })
 
@@ -660,7 +641,7 @@ describe('suppressions notifiées pendant la passe', () => {
 
   it('retire du rendez-vous la participation d’un usager effacé après le début de la passe', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(avecUnParticipant)],
+      recus: [avecUnParticipant],
       connu: usagerSupprimeLe(apresLeDebut),
     })
 
@@ -687,21 +668,19 @@ describe('lignes écrites depuis moins de cinq minutes', () => {
     },
   })
 
-  const statutModifie = synchronise(
-    rdvFixture(1, { statutPresence: StatutPresence('seen') }),
-  )
+  const statutModifie = rdvFixture(1, {
+    statutPresence: StatutPresence('seen'),
+  })
 
-  const usagerRenomme = synchronise(
-    rdvFixture(1, {
-      participations: [
-        participationFixture(
-          1,
-          usagerFixture(200, { nom: NomExterne('Durand') }),
-          {},
-        ),
-      ],
-    }),
-  )
+  const usagerRenomme = rdvFixture(1, {
+    participations: [
+      participationFixture(
+        1,
+        usagerFixture(200, { nom: NomExterne('Durand') }),
+        {},
+      ),
+    ],
+  })
 
   it('ignore un rendez-vous écrit il y a moins de cinq minutes', async () => {
     const resultat = await synchroniserLot({
@@ -738,7 +717,7 @@ describe('lignes écrites depuis moins de cinq minutes', () => {
 
   it('ignore un motif et un lieu écrits il y a moins de cinq minutes', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {}))],
+      recus: [rdvFixture(1, {})],
       connu: {
         ...etatVide,
         ecritsLe: {
@@ -776,12 +755,10 @@ describe('lignes écrites depuis moins de cinq minutes', () => {
 })
 
 describe('organisation rattachée pendant la passe', () => {
-  const dansLaNouvelle = synchronise(
-    rdvFixture(1, {
-      organisationId: OrganisationId(7),
-      participations: [participationFixture(1, usagerFixture(200, {}), {})],
-    }),
-  )
+  const dansLaNouvelle = rdvFixture(1, {
+    organisationId: OrganisationId(7),
+    participations: [participationFixture(1, usagerFixture(200, {}), {})],
+  })
 
   it('compte comme import initial les rendez-vous de l’organisation rattachée', async () => {
     const resultat = await synchroniserLot({
@@ -809,14 +786,10 @@ describe('organisation rattachée pendant la passe', () => {
     const resultat = await synchroniserLot({
       recus: [
         dansLaNouvelle,
-        synchronise(
-          rdvFixture(2, {
-            organisationId: OrganisationId(9),
-            participations: [
-              participationFixture(2, usagerFixture(200, {}), {}),
-            ],
-          }),
-        ),
+        rdvFixture(2, {
+          organisationId: OrganisationId(9),
+          participations: [participationFixture(2, usagerFixture(200, {}), {})],
+        }),
       ],
       organisationsRattachees: [OrganisationId(7)],
     })
@@ -834,7 +807,7 @@ describe('organisation rattachée pendant la passe', () => {
 describe('changement d’un motif', () => {
   it('ne voit rien changer entre deux copies', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {}))],
+      recus: [rdvFixture(1, {})],
       connu: motifConnu(motifFixture(3, {})),
     })
 
@@ -851,9 +824,7 @@ describe('changement d’un motif', () => {
     ['la catégorie', { categorieId: CategorieMotifId(2) }],
   ])('détecte un changement sur %s', async (_, changement) => {
     const resultat = await synchroniserLot({
-      recus: [
-        synchronise(rdvFixture(1, { motif: motifFixture(3, changement) })),
-      ],
+      recus: [rdvFixture(1, { motif: motifFixture(3, changement) })],
       connu: motifConnu(motifFixture(3, {})),
     })
 
@@ -864,7 +835,7 @@ describe('changement d’un motif', () => {
 describe('changement d’un lieu', () => {
   it('ne voit rien changer entre deux copies', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {}))],
+      recus: [rdvFixture(1, {})],
       connu: lieuConnu(lieuFixture(11, {})),
     })
 
@@ -879,9 +850,7 @@ describe('changement d’un lieu', () => {
     ['l’organisation', { organisationId: OrganisationId(9) }],
   ])('détecte un changement sur %s', async (_, changement) => {
     const resultat = await synchroniserLot({
-      recus: [
-        synchronise(rdvFixture(1, { lieu: lieuFixture(11, changement) })),
-      ],
+      recus: [rdvFixture(1, { lieu: lieuFixture(11, changement) })],
       connu: lieuConnu(lieuFixture(11, {})),
     })
 
@@ -893,17 +862,15 @@ describe('changement d’un usager', () => {
   it('propage aux fiches liées la modification d’un usager, sans date de modification', async () => {
     const resultat = await synchroniserLot({
       recus: [
-        synchronise(
-          rdvFixture(1, {
-            participations: [
-              participationFixture(
-                100,
-                usagerFixture(200, { nom: NomExterne('Durand') }),
-                {},
-              ),
-            ],
-          }),
-        ),
+        rdvFixture(1, {
+          participations: [
+            participationFixture(
+              100,
+              usagerFixture(200, { nom: NomExterne('Durand') }),
+              {},
+            ),
+          ],
+        }),
       ],
       connu: usagerConnu(usagerFixture(200, {})),
     })
@@ -924,17 +891,15 @@ describe('changement d’un usager', () => {
   it('ne compare que ce que La Coop partage avec la fiche bénéficiaire', async () => {
     const resultat = await synchroniserLot({
       recus: [
-        synchronise(
-          rdvFixture(1, {
-            participations: [
-              participationFixture(
-                100,
-                usagerFixture(200, { notifierParSms: true }),
-                {},
-              ),
-            ],
-          }),
-        ),
+        rdvFixture(1, {
+          participations: [
+            participationFixture(
+              100,
+              usagerFixture(200, { notifierParSms: true }),
+              {},
+            ),
+          ],
+        }),
       ],
       connu: usagerConnu(usagerFixture(200, {})),
     })
@@ -974,13 +939,11 @@ describe('changement d’un usager', () => {
   ])('détecte un changement sur %s', async (_, changement) => {
     const resultat = await synchroniserLot({
       recus: [
-        synchronise(
-          rdvFixture(1, {
-            participations: [
-              participationFixture(100, usagerFixture(200, changement), {}),
-            ],
-          }),
-        ),
+        rdvFixture(1, {
+          participations: [
+            participationFixture(100, usagerFixture(200, changement), {}),
+          ],
+        }),
       ],
       connu: usagerConnu(usagerFixture(200, {})),
     })
@@ -1023,7 +986,7 @@ describe('changement d’un rendez-vous', () => {
     ],
   ])('ne voit rien changer avec %s', async (_, connu, recu) => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(recu)],
+      recus: [recu],
       connu: rdvConnu(connu),
     })
 
@@ -1083,7 +1046,7 @@ describe('changement d’un rendez-vous', () => {
     ['un passage en atelier collectif', atelier('Atelier CV')],
   ])('détecte un changement sur %s', async (_, recu) => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(recu)],
+      recus: [recu],
       connu: rdvConnu(rdvFixture(1, {})),
     })
 
@@ -1092,7 +1055,7 @@ describe('changement d’un rendez-vous', () => {
 
   it('détecte l’apparition d’un motif', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(rdvFixture(1, {}))],
+      recus: [rdvFixture(1, {})],
       connu: rdvConnu(rdvFixture(1, { motif: null })),
     })
 
@@ -1101,7 +1064,7 @@ describe('changement d’un rendez-vous', () => {
 
   it('compare le nom d’atelier des rendez-vous collectifs', async () => {
     const resultat = await synchroniserLot({
-      recus: [synchronise(atelier('Atelier emploi'))],
+      recus: [atelier('Atelier emploi')],
       connu: rdvConnu(atelier('Atelier CV')),
     })
 
@@ -1128,7 +1091,7 @@ describe('lecture des rendez-vous', () => {
   it('planifie les rendez-vous d’une passe restreinte à une organisation', async () => {
     const resultat = await synchroniserRdvs({
       ...dependances,
-      listerRdvs: async () => success([synchronise(rdvFixture(1, {}))]),
+      listerRdvs: async () => success([rdvFixture(1, {})]),
     })({ ...passe, portee: organisationsCiblees([accessible]) })
 
     expect(resultat).toMatchObject(

@@ -111,7 +111,7 @@ export const recevoirWebhookRdv =
       })
     }
 
-    await enregistrer({ rdv, brut: payload, etatDu })
+    await enregistrer({ rdv, etatDu })
 
     const rapprochement = await rapprocherLesUsagers({
       lireLesUsagersARapprocher,
