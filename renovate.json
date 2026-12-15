@@ -16,6 +16,18 @@
   },
   "packageRules": [
     {
+      "description": "Le préréglage config:best-practices fixe un délai plus court pour npm dans une règle de paquets, qui l'emporte sur le délai général : sans cette règle, Renovate propose des versions que pnpm refuse encore d'installer.",
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "15 days"
+    },
+    {
+      "description": "Une surcharge de pnpm force la version corrigée d'une dépendance indirecte, dans la version majeure qu'attendent ses parents : une version majeure au-dessus les casserait.",
+      "matchDepTypes": ["pnpm-workspace.overrides"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "Regrouper les montées mineures et correctives dans une PR hebdomadaire ; chaque montée majeure garde sa propre PR.",
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "minor and patch updates"
@@ -50,8 +62,13 @@
       "groupName": "React"
     },
     {
-      "description": "Vitest et son fournisseur de couverture sont épinglés à la même version exacte : ils montent ensemble.",
-      "matchPackageNames": ["vitest", "@vitest/coverage-v8"],
+      "description": "Vitest, son interface, son pilote de navigateur et son fournisseur de couverture exigent la même version exacte : ils montent ensemble.",
+      "matchPackageNames": [
+        "vitest",
+        "@vitest/browser-playwright",
+        "@vitest/coverage-v8",
+        "@vitest/ui"
+      ],
       "groupName": "Vitest"
     },
     {
