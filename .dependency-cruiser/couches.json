@@ -181,6 +181,7 @@
     "mediateurs/abilities/consulter-le-contrat/domain",
     "mediateurs/domain",
     "mon-reseau/abilities/consulter-un-acteur/domain",
+    "rdvsp/abilities/supprimer-les-usagers-sans-suivi/domain",
     "utilisateurs/abilities/anonymiser-les-comptes-inactifs/domain"
   ],
   "libraries/departement": [
