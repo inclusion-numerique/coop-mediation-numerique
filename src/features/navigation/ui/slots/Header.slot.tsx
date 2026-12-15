@@ -6,8 +6,12 @@ import { projectTitle } from '@/configuration/projet'
 import HeaderBackLink from '@/features/navigation/ui/components/en-tete/HeaderBackLink'
 import { HeaderQuickAccess } from '@/features/navigation/ui/components/en-tete/HeaderQuickAccess'
 import { HeaderUserMenu } from '@/features/navigation/ui/components/en-tete/HeaderUserMenu'
+import { LiensDuCompte } from '@/features/navigation/ui/components/en-tete/LiensDuCompte'
 import { LogoCoop } from '@/libraries/ui/components'
-import type { UtilisateurDeLaNavigation } from '../components/en-tete/HeaderUserMenu'
+import type { UtilisateurDeLaNavigation } from '../components/en-tete/LiensDuCompte'
+
+const LIEN_DE_L_AIDE =
+  'https://docs.numerique.gouv.fr/docs/1cf724be-c40c-4299-906d-df22c181c77b/'
 
 type HeaderVariant = 'public' | 'coop'
 
@@ -112,7 +116,7 @@ const Header = ({
                 <ul className="fr-btns-group">
                   <li>
                     <Link
-                      href="https://docs.numerique.gouv.fr/docs/1cf724be-c40c-4299-906d-df22c181c77b/"
+                      href={LIEN_DE_L_AIDE}
                       className="fr-btn icon-only fr-btn--no-after"
                       target="_blank"
                       rel="noreferrer"
@@ -165,18 +169,39 @@ const Header = ({
           </button>
           <div className="fr-header__menu-links">
             <ul className="fr-btns-group">
-              {/* {menu.map((item) => ( */}
-              {/*  <li key={item.name}> */}
-              {/*    <Link */}
-              {/*      className="fr-btn" */}
-              {/*      href={item.href} */}
-              {/*      aria-controls="modal-menu-mobile" */}
-              {/*    > */}
-              {/*      {item.name} */}
-              {/*    </Link> */}
-              {/*  </li> */}
-              {/* ))} */}
+              <li>
+                <Link
+                  href={LIEN_DE_L_AIDE}
+                  className="fr-btn fr-icon-question-line"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Aide - nouvel onglet"
+                >
+                  Aide
+                </Link>
+              </li>
+              {!user && (
+                <li>
+                  <Link
+                    href="/connexion"
+                    className="fr-btn fr-icon-account-circle-line"
+                  >
+                    Se connecter
+                  </Link>
+                </li>
+              )}
             </ul>
+            {user && (
+              <nav
+                aria-label="Menu utilisateur"
+                className="menu-utilisateur__mobile"
+              >
+                <LiensDuCompte
+                  user={user}
+                  terminerUsurpation={terminerUsurpation}
+                />
+              </nav>
+            )}
           </div>
         </div>
       </div>
