@@ -1,7 +1,7 @@
 import { Meta, StoryObj } from '@storybook/react'
-import { expect, screen, waitFor } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
 import Header from '@/features/navigation/ui/slots/Header.slot'
-import type { UtilisateurDeLaNavigation } from '../components/en-tete/HeaderUserMenu'
+import type { UtilisateurDeLaNavigation } from '../components/en-tete/LiensDuCompte'
 
 const utilisateur: UtilisateurDeLaNavigation = {
   role: 'User',
@@ -64,6 +64,58 @@ export const MenuReferme: Story = {
     await waitFor(() =>
       expect(boutonDuMenu(scenario)).toHaveAttribute('aria-expanded', 'false'),
     )
+  },
+}
+
+const menuMobile = ({ canvasElement }: Scenario) => {
+  const menu = canvasElement.querySelector<HTMLElement>('#modal-menu-mobile')
+  if (menu === null) throw new Error('Le menu mobile est absent')
+  return within(menu)
+}
+
+const ouvrirLeMenuMobile = (scenario: Scenario) =>
+  waitFor(async () => {
+    await scenario.userEvent.click(
+      scenario.canvas.getByRole('button', { name: 'Menu' }),
+    )
+    await expect(
+      menuMobile(scenario).getByRole('button', { name: 'Fermer' }),
+    ).toBeVisible()
+  })
+
+export const MenuMobileConnecte: Story = {
+  name: 'Sur mobile, le menu donne accès au compte',
+  tags: ['interaction'],
+  args: {
+    user: {
+      ...utilisateur,
+      inscriptionValidee: '2026-01-01T00:00:00.000Z',
+      coordinateur: { id: 'coordinateur' },
+    },
+    accueil: '/coop',
+    variant: 'coop',
+  },
+  globals: { viewport: { value: 'mobile1' } },
+  play: async (scenario) => {
+    await ouvrirLeMenuMobile(scenario)
+
+    await expect(
+      menuMobile(scenario).getByRole('link', { name: 'Voir mon profil' }),
+    ).toBeVisible()
+  },
+}
+
+export const MenuMobileNonConnecte: Story = {
+  name: 'Sur mobile, le menu permet de se connecter',
+  tags: ['interaction'],
+  args: { accueil: '/', variant: 'public' },
+  globals: { viewport: { value: 'mobile1' } },
+  play: async (scenario) => {
+    await ouvrirLeMenuMobile(scenario)
+
+    await expect(
+      menuMobile(scenario).getByRole('link', { name: 'Se connecter' }),
+    ).toBeVisible()
   },
 }
 

@@ -11,6 +11,10 @@
     a {
       color: var(--blue-france-sun-113-625);
       font-weight: 500;
+
+      > * {
+        pointer-events: none;
+      }
     }
   }
 }

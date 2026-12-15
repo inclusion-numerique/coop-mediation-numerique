@@ -6,7 +6,7 @@ import SideMenu from '@codegouvfr/react-dsfr/SideMenu'
 import { usePathname } from 'next/navigation'
 import { contactEmail } from '@/configuration/projet'
 import { hrefDesStatistiquesDeLaPeriode } from '@/features/navigation/ui/presenters/liens.presenter'
-import type { UtilisateurDeLaNavigation } from '../components/en-tete/HeaderUserMenu'
+import type { UtilisateurDeLaNavigation } from '../components/en-tete/LiensDuCompte'
 
 const onlyFor =
   (user: UtilisateurDeLaNavigation) =>
