@@ -27,7 +27,7 @@ import { NomExterne, PrenomExterne } from '@/features/rdvsp/domain/identite'
 import { toutesOrganisations } from '@/features/rdvsp/domain/portee-de-synchronisation'
 import { AdresseRdv } from '@/features/rdvsp/domain/rdv/adresse-rdv'
 import { DureeEnMinutes } from '@/features/rdvsp/domain/rdv/duree-en-minutes'
-import type { Rdv, RdvSynchronise } from '@/features/rdvsp/domain/rdv/rdv'
+import type { Rdv } from '@/features/rdvsp/domain/rdv/rdv'
 import { StatutPresence } from '@/features/rdvsp/domain/rdv/statut-presence'
 import { TAILLE_DES_LOTS_DE_RDVS } from '@/features/rdvsp/domain/rdv/taille-des-lots'
 import { UrlAgent } from '@/features/rdvsp/domain/url-agent'
@@ -53,7 +53,7 @@ const USAGER_ID = ID_TEST.usager + 300
 const PARTICIPATION_ID = ID_TEST.participation + 300
 
 type Monde = World & {
-  recus?: RdvSynchronise[]
+  recus?: Rdv[]
   apiRefuse?: boolean
   resultat?: Awaited<ReturnType<ReturnType<typeof synchroniserPour>>>
 }
@@ -145,7 +145,7 @@ Given('un compte RDV à synchroniser', async () => {
 Given(
   'RDV Service Public renvoie un rendez-vous à venir',
   function (this: Monde) {
-    this.recus = [{ rdv: rdvRecu('unknown'), brut: { id: RDV_ID } }]
+    this.recus = [rdvRecu('unknown')]
   },
 )
 
@@ -209,7 +209,7 @@ Given(
 Given(
   'RDV Service Public renvoie ce rendez-vous au statut {string}',
   function (this: Monde, statut: string) {
-    this.recus = [{ rdv: rdvRecu(statut), brut: { id: RDV_ID } }]
+    this.recus = [rdvRecu(statut)]
   },
 )
 

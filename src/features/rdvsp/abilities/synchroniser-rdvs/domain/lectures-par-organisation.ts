@@ -1,15 +1,15 @@
 import { type Failure, type Result, success } from '@/libraries/result'
 import type { ErreurRdvApi } from '../../../domain/errors'
 import type { OrganisationId } from '../../../domain/identifiants/organisation-id'
-import type { RdvSynchronise } from '../../../domain/rdv/rdv'
+import type { Rdv } from '../../../domain/rdv/rdv'
 
 export type LectureOrganisation = {
   readonly organisationId: OrganisationId
-  readonly resultat: Result<readonly RdvSynchronise[], ErreurRdvApi>
+  readonly resultat: Result<readonly Rdv[], ErreurRdvApi>
 }
 
 export type RdvsLus = {
-  readonly rdvs: readonly RdvSynchronise[]
+  readonly rdvs: readonly Rdv[]
   readonly organisationIdsInaccessibles: readonly OrganisationId[]
 }
 

@@ -168,7 +168,6 @@ const toRow = (rdv: Rdv): RdvRow => ({
   compteRenduRegle: false,
   syncedAt: new Date('2026-08-17T06:00:00.000Z'),
   etatLuLe: null,
-  rawData: { id: 1 },
 })
 
 describe('transfer rendez-vous', () => {

@@ -144,7 +144,6 @@ export const seedRdvsFor = async ({
           collectif,
           usersCount: 0,
           urlForAgents: `https://demo.rdv.anct.gouv.fr/agents/rdvs/${id}`,
-          rawData: {},
         }
       },
     ),

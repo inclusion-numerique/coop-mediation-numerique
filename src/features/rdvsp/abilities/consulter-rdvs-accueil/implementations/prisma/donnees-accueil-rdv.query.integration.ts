@@ -42,7 +42,6 @@ const rdv = async ({
       collectif: false,
       usersCount: 0,
       urlForAgents: `https://rdv.anct.gouv.fr/admin/rdvs/${id}`,
-      rawData: {},
     },
   })
 }

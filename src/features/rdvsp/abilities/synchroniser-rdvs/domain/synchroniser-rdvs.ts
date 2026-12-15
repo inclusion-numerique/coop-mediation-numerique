@@ -36,7 +36,6 @@ import {
   type Rapprochement,
   rapprocherLesUsagers,
 } from '@/features/rdvsp/domain/rapprochement'
-import type { RdvSynchronise } from '@/features/rdvsp/domain/rdv/rdv'
 import { type Result, success } from '@/libraries/result'
 import type { EchecDeSynchroniserRdvs } from './errors'
 import type { SynchroniserRdvsPorts } from './ports'
@@ -200,10 +199,6 @@ export const synchroniserRdvs =
     }
 
     const recus = lus.data.rdvs
-    const rdvsRecus = recus.map(({ rdv }) => rdv)
-    const bruts = new Map<RdvId, unknown>(
-      recus.map(({ rdv, brut }: RdvSynchronise) => [rdv.id, brut]),
-    )
 
     const cumul = await decouper(recus, tailleLot).reduce<
       Promise<Result<Cumul, EchecDeSynchroniserRdvs>>
@@ -215,11 +210,9 @@ export const synchroniserRdvs =
           return acquis
         }
 
-        const rdvsDuLot = lot.map(({ rdv }) => rdv)
-
         const connu = await etatConnuDuLot({
-          rdvIds: rdvsDuLot.map((rdv) => rdv.id),
-          usagerIds: rdvsDuLot.flatMap((rdv) =>
+          rdvIds: lot.map((rdv) => rdv.id),
+          usagerIds: lot.flatMap((rdv) =>
             rdv.participations.map((participation) => participation.usagerId),
           ),
           portee,
@@ -230,7 +223,7 @@ export const synchroniserRdvs =
         }
 
         const plan = planifierLot({
-          recus: rdvsDuLot,
+          recus: lot,
           connu: connu.data,
           dejaTraites: acquis.data.traites,
           etatDu: dateDEtatDeLaPasse(maintenant),
@@ -241,7 +234,6 @@ export const synchroniserRdvs =
         const application = await appliquerPlan({
           compte,
           plan,
-          bruts,
           etatDu: dateDEtatDeLaPasse(maintenant),
         })
 
@@ -286,7 +278,7 @@ export const synchroniserRdvs =
 
     const rdvsSupprimes = rdvsASupprimer({
       enBase: dejaImportes.data,
-      recus: rdvsRecus,
+      recus,
       etatDu,
       maintenant,
     })
@@ -316,7 +308,7 @@ export const synchroniserRdvs =
       rdvs: {
         ...cumul.data.rdvs,
         deleted: rdvsSupprimes.length,
-        count: rdvsRecus.length,
+        count: recus.length,
       },
       usagers: { ...cumul.data.usagers, count: traites.usagers.size },
       motifs: {

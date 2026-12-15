@@ -2149,8 +2149,6 @@ model Rdv {
   syncedAt DateTime  @updatedAt @map("synced_at")
   etatLuLe DateTime? @map("etat_lu_le")
 
-  rawData Json @map("raw_data") // Raw data from the RDV API
-
   compteRenduRegle Boolean @default(false) @map("cra_declined")
 
   @@index([rdvAccountId])
