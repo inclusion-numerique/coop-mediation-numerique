@@ -1,0 +1,31 @@
+language: fr-FR
+reviews:
+  profile: chill
+  in_progress_fortune: false
+  suggested_labels: false
+  suggested_reviewers: false
+  path_filters:
+    - "!pnpm-lock.yaml"
+    - "!infrastructure/.terraform.lock.hcl"
+  auto_review:
+    enabled: true
+    drafts: false
+    ignore_usernames:
+      - "renovate[bot]"
+  auto_approvals:
+    enabled: false
+  finishing_touches:
+    autofix:
+      enabled: false
+    fix_ci:
+      enabled: false
+    resolve_merge_conflict:
+      enabled: false
+    unit_tests:
+      enabled: false
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - AGENTS.md
+      - .claude/conventions/feature-architecture.md
