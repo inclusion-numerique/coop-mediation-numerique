@@ -48,6 +48,7 @@ locals {
     "recaler-la-situation-des-activites" = "0 4 * * *"
     "remove-orphan-brevo-contacts"       = "0 3 * * *"
     "retirer-les-roles-vacants"          = "0 0 * * *"
+    "supprimer-les-usagers-sans-suivi"   = "0 5 * * *"
     "sync-rdvsp-data"                    = "0 2 * * *"
     "synchroniser-les-roles-brevo"       = "0 2 * * *"
     } : var.namespace == "dev" ? {

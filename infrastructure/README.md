@@ -50,14 +50,15 @@ Une tâche dure au plus 3 heures et n'est pas relancée en cas d'échec. Elle re
 
 Les horaires sont en UTC (`locals.tf`) :
 
-| Tâche                             | Horaire | Environnements      |
-| --------------------------------- | ------- | ------------------- |
-| `inactive-users-reminders`        | 00:00   | Production          |
-| `retirer-les-roles-vacants`       | 00:00   | Production          |
-| `anonymiser-les-comptes-inactifs` | 01:00   | Production          |
-| `synchroniser-les-roles-brevo`    | 02:00   | Production          |
-| `sync-rdvsp-data`                 | 02:00   | Production et `dev` |
-| `remove-orphan-brevo-contacts`    | 03:00   | Production          |
+| Tâche                              | Horaire | Environnements      |
+| ---------------------------------- | ------- | ------------------- |
+| `inactive-users-reminders`         | 00:00   | Production          |
+| `retirer-les-roles-vacants`        | 00:00   | Production          |
+| `anonymiser-les-comptes-inactifs`  | 01:00   | Production          |
+| `synchroniser-les-roles-brevo`     | 02:00   | Production          |
+| `sync-rdvsp-data`                  | 02:00   | Production et `dev` |
+| `remove-orphan-brevo-contacts`     | 03:00   | Production          |
+| `supprimer-les-usagers-sans-suivi` | 05:00   | Production, à blanc |
 
 Le rôle de chaque tâche est décrit dans le [guide de contribution](../CONTRIBUTING.md#taches).
 

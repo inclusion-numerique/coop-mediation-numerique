@@ -8,6 +8,7 @@ import type { Job, JobExecutor, JobName } from './jobs'
 import { executeRecalerLaSituationDesActivites } from './recaler-la-situation-des-activites/recaler-la-situation-des-activites.execution'
 import { executeRemoveOrphanBrevoContacts } from './remove-orphan-brevo-contacts/remove-orphan-brevo-contacts.execution'
 import { executeRetirerLesRolesVacants } from './retirer-les-roles-vacants/retirer-les-roles-vacants.execution'
+import { executeSupprimerLesUsagersSansSuivi } from './supprimer-les-usagers-sans-suivi/supprimer-les-usagers-sans-suivi.execution'
 import { executeSyncRdvspData } from './sync-rdvsp-data/sync-rdvsp-data.execution'
 import { executeSynchroniserLesRolesBrevo } from './synchroniser-les-roles-brevo/synchroniser-les-roles-brevo.execution'
 
@@ -20,6 +21,7 @@ const jobExecutors: {
   'recaler-la-situation-des-activites': executeRecalerLaSituationDesActivites,
   'remove-orphan-brevo-contacts': executeRemoveOrphanBrevoContacts,
   'retirer-les-roles-vacants': executeRetirerLesRolesVacants,
+  'supprimer-les-usagers-sans-suivi': executeSupprimerLesUsagersSansSuivi,
   'sync-rdvsp-data': executeSyncRdvspData,
   'synchroniser-les-roles-brevo': executeSynchroniserLesRolesBrevo,
 }
