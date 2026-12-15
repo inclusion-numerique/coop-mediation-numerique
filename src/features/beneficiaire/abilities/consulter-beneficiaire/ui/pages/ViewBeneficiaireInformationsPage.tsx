@@ -37,7 +37,7 @@ const ViewBeneficiaireInformationsPage = ({
     <div className="fr-border-radius--8 fr-border fr-mt-6v fr-mb-10v">
       <div className="fr-border--bottom fr-py-6v fr-px-8v fr-flex fr-flex-gap-6v fr-align-items-center fr-justify-content-space-between">
         <div>
-          <h3 className="fr-h6 fr-mb-0">Informations bénéficiaire</h3>
+          <h2 className="fr-h6 fr-mb-0">Informations bénéficiaire</h2>
           <p className="fr-text--sm fr-text-mention--grey fr-mb-0">
             Créé le {dateAsDay(beneficiaire.creation)}
           </p>

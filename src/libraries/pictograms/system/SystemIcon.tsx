@@ -6,6 +6,7 @@ export const SystemIcon: Pictogram = ({
   ...props
 }) => (
   <svg
+    aria-hidden
     width={width}
     height={height}
     {...props}

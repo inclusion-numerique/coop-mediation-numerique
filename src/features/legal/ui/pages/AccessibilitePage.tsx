@@ -15,7 +15,8 @@ export const AccessibilitePage = () => (
     >
       <h1>Déclaration d’accessibilité</h1>
       <p>
-        Établie le <span>15 novembre 2024</span>.
+        Établie le <span>15 novembre 2024</span>, mise à jour le{' '}
+        <span>15 décembre 2026</span>.
       </p>
       <p>
         <span>Agence Nationale de la Cohésion des Territoires</span> s’engage à
@@ -47,6 +48,9 @@ export const AccessibilitePage = () => (
       <ul>
         <li>Plateforme intégralement navigable au clavier</li>
         <li>Plateforme navigable en zoom 200%</li>
+      </ul>
+      <p>Le plan d&apos;action 2027 :</p>
+      <ul>
         <li>Passage de l&apos;audit RGAA</li>
       </ul>
       <br />
@@ -60,7 +64,10 @@ export const AccessibilitePage = () => (
         <abbr title="Référentiel général d’amélioration de l’accessibilité">
           RGAA
         </abbr>
-        . <span>Le site n’a encore pas été audité.</span>
+        .{' '}
+        <span>
+          Le site n’a pas encore été audité : l’audit est prévu en 2027.
+        </span>
       </p>
       <h2>Améliorations</h2>
       <p>

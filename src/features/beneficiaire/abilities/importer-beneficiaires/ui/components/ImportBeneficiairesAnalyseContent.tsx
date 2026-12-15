@@ -167,8 +167,10 @@ const ImportBeneficiairesAnalyseContent = ({
           </div>
         </div>
       )}
-      <div
+      <section
         ref={tableContainerRef}
+        aria-label="Bénéficiaires du fichier"
+        tabIndex={0}
         className={classNames('fr-beneficiaire-import-table', 'fr-mt-6v')}
       >
         <div className={classNames('fr-table')} data-fr-js-table="true">
@@ -267,7 +269,7 @@ const ImportBeneficiairesAnalyseContent = ({
             </div>
           </div>
         </div>
-      </div>
+      </section>
       <div className="fr-btns-group fr-mt-12v">
         <Button
           type="button"

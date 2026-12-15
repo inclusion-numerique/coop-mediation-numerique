@@ -1,9 +1,18 @@
+import { Display } from '@codegouvfr/react-dsfr/Display/Display'
 import { Meta, StoryObj } from '@storybook/react'
 import PublicFooter from '@/features/navigation/ui/slots/PublicFooter.slot'
 
 export default {
   title: 'PublicFooter',
   component: PublicFooter,
+  decorators: [
+    (Story) => (
+      <>
+        {Story()}
+        <Display />
+      </>
+    ),
+  ],
   parameters: {
     design: {
       type: 'figma',

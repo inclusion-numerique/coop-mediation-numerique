@@ -71,7 +71,7 @@ export const ActionChoisie: Story = {
   play: async (scenario) => {
     await ouvrirLeMenu(scenario)
     await scenario.userEvent.click(
-      scenario.canvas.getByRole('menuitem', { name: 'Modifier' }),
+      scenario.canvas.getByRole('button', { name: 'Modifier' }),
     )
 
     await menuFerme(scenario)

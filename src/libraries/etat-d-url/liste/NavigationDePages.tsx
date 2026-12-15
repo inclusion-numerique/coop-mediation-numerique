@@ -15,16 +15,14 @@ const VersUnePage = ({
 }) => (
   <li>
     {href === null ? (
-      <a className={className} aria-disabled="true">
-        {children}
-      </a>
-    ) : (
-      <Link
-        className={className}
-        role="link"
-        href={routeConstruite(href)}
-        prefetch={false}
+      <span
+        className={classNames(className, 'fr-text-disabled-grey')}
+        aria-disabled="true"
       >
+        {children}
+      </span>
+    ) : (
+      <Link className={className} href={routeConstruite(href)} prefetch={false}>
         {children}
       </Link>
     )}
@@ -39,7 +37,6 @@ export const NavigationDePages = ({
   className?: string
 }) => (
   <nav
-    role="navigation"
     aria-label="Pagination"
     className={classNames('fr-pagination fr-flex', className)}
   >
@@ -59,7 +56,7 @@ export const NavigationDePages = ({
       {pages.map((page) =>
         'ellipse' in page ? (
           <li key={page.ellipse}>
-            <a className="fr-pagination__link">...</a>
+            <span className="fr-pagination__link">…</span>
           </li>
         ) : (
           <li key={page.numero}>

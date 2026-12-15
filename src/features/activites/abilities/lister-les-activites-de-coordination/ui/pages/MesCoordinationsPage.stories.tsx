@@ -25,6 +25,7 @@ import {
   TypeDEvenement,
   TypeDeStructurePartenaire,
 } from '../../../../domain'
+import { ModaleDeSaisie } from '../../../../ui/components/ModaleDeSaisie'
 import { SUPPRIMER_LA_COORDINATION_KEY } from '../../action/supprimer-la-coordination.key'
 import { listeDesCoordinations } from '../presenters/liste-des-coordinations.presenter'
 import { sousTitreDeMesCoordinations } from '../presenters/sous-titre.presenter'
@@ -100,6 +101,14 @@ const meta: Meta<typeof MesCoordinationsPage> = {
     nextjs: { navigation: { pathname: '/coop/mes-coordinations' } },
   },
   decorators: [
+    (Story) => (
+      <>
+        {Story()}
+        <ModaleDeSaisie.Component title="Compléter un compte-rendu d’activité">
+          <p>Choix de l’activité</p>
+        </ModaleDeSaisie.Component>
+      </>
+    ),
     (Story) => {
       provide(SUPPRIMER_LA_COORDINATION_KEY, async () => ({
         success: true as const,

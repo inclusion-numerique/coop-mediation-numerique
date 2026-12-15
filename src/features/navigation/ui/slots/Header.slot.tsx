@@ -31,7 +31,7 @@ const Header = ({
   const isFullWidth = fullWidth || isNonPublic
 
   return (
-    <header role="banner" className="fr-header">
+    <header className="fr-header">
       <div className="fr-header__body">
         <div className={isFullWidth ? 'en-tete__corps' : 'fr-container'}>
           <div className="fr-header__body-row">

@@ -45,7 +45,6 @@ export const MenuDActionsDuTag = ({
         ref={boutonRef}
       />
       <div
-        role="menu"
         className="fr-collapse fr-menu"
         id={`tag-actions-menu-${tagId}`}
         ref={menuRef}

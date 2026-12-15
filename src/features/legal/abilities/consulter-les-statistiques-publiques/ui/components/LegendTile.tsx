@@ -24,6 +24,7 @@ export const LegendTile = ({
   >
     <p className="fr-h4 fr-mb-0 fr-flex fr-align-items-center fr-flex-gap-3v">
       <svg
+        aria-hidden
         width="16"
         height="16"
         viewBox="0 0 16 16"

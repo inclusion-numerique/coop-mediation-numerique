@@ -26,6 +26,7 @@ import {
   ThematiqueDeMediation,
   TrancheDAge,
 } from '../../../../domain'
+import { ModaleDeSaisie } from '../../../../ui/components/ModaleDeSaisie'
 import type { ContenuDuTableau } from '../components/TableauDeMesActivites'
 import {
   lignesDuTableau,
@@ -165,6 +166,14 @@ const meta: Meta<typeof TableauDeMesActivitesPage> = {
     nextjs: { navigation: { pathname: '/coop/mes-activites/tableau' } },
   },
   decorators: [
+    (Story) => (
+      <>
+        {Story()}
+        <ModaleDeSaisie.Component title="Compléter un compte-rendu d’activité">
+          <p>Choix de l’activité</p>
+        </ModaleDeSaisie.Component>
+      </>
+    ),
     (Story) => {
       provide(SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY, async () => ({
         success: true as const,

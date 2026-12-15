@@ -120,7 +120,8 @@ export const RendezVousFields = withFieldGroup({
                               max: 23,
                               step: 1,
                             }}
-                            label=""
+                            label="Nombre d’heures"
+                            hideLabel
                           />
                         </div>
                       )}
@@ -147,7 +148,8 @@ export const RendezVousFields = withFieldGroup({
                               max: 59,
                               step: 1,
                             }}
-                            label=""
+                            label="Nombre de minutes"
+                            hideLabel
                           />
                         </div>
                       )}
@@ -239,7 +241,8 @@ export const RendezVousFields = withFieldGroup({
                               ...getInputProps(),
                               placeholder: 'Rechercher un lieu d’activité',
                             }}
-                            label=""
+                            label="Lieu d’activité"
+                            hideLabel
                           />
                           <Options {...options} {...LieuOptions} showEmpty />
                         </>
@@ -295,7 +298,8 @@ export const RendezVousFields = withFieldGroup({
                               placeholder:
                                 'Rechercher une commune par son nom ou son code postal',
                             }}
-                            label=""
+                            label="Commune"
+                            hideLabel
                           />
                           <Options {...options} {...CommuneOptions} />
                         </>

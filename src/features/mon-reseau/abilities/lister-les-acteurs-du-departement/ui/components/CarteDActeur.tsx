@@ -37,7 +37,9 @@ export const CarteDActeur = ({
       <Link
         href={hrefDeLActeur(departement, acteur.acteurId, acteur.acteurId)}
         prefetch={false}
-      />
+      >
+        <span className="fr-sr-only">Voir la fiche de {acteur.nomAffiche}</span>
+      </Link>
     </article>
   )
 }

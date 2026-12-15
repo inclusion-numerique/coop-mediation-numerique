@@ -32,7 +32,11 @@ const meta: Meta<typeof ComboBox<Commune, object>> = {
         className="fr-input-group fr-position-relative"
         style={{ minHeight: 260 }}
       >
-        <label className="fr-label" {...getLabelProps()}>
+        <label
+          className="fr-label"
+          {...getLabelProps()}
+          htmlFor={getLabelProps().htmlFor}
+        >
           Commune
         </label>
         <div className="fr-input-wrap fr-flex">

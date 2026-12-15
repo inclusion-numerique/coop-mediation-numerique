@@ -13,8 +13,6 @@ export const AuthCard = ({
     )}
     id={id}
   >
-    <main role="main" className="fr-mx-auto">
-      {children}
-    </main>
+    <div className="fr-mx-auto">{children}</div>
   </div>
 )

@@ -38,15 +38,16 @@ const Compteur = ({
         <div className="fr-flex fr-align-items-center fr-flex-gap-4v">
           <p
             className={classNames(
-              'fr-h3 fr-text fr-mb-0 fr-text-title--blue-france',
-              vide && 'fr-text-disabled-grey',
+              'fr-h3 fr-text fr-mb-0',
+              !vide && 'fr-text-title--blue-france',
+              vide && 'fr-text-mention--grey',
             )}
           >
             {numberToString(nombre)}
           </p>
           <BadgeDuCompteur
             className={classNames(
-              vide && 'fr-text-disabled-grey',
+              vide && 'fr-text-mention--grey',
               vide && 'fr-background-disabled-grey',
             )}
             statut={badgeStatus}
@@ -70,7 +71,7 @@ const Compteur = ({
         <p
           className={classNames(
             'fr-text--sm fr-mt-4v fr-mb-0 fr-text--medium',
-            vide && 'fr-text-disabled-grey',
+            vide && 'fr-text-mention--grey',
           )}
         >
           {phrase}

@@ -30,7 +30,10 @@ export const SelectedItems = <T,>({
                 children: (
                   <>
                     {itemToString(value)} &nbsp;
-                    <span className="fr-icon-close-line fr-icon--sm" />
+                    <span
+                      className="fr-icon-close-line fr-icon--sm"
+                      aria-hidden
+                    />
                   </>
                 ),
                 nativeButtonProps: { onClick: onClick(value), type: 'button' },

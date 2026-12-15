@@ -10,6 +10,7 @@ const BarreEtEditeur = ({ contenu }: { contenu: string }) => {
   const editor = useEditor({
     extensions,
     content: contenu,
+    editorProps: { attributes: { 'aria-label': 'Texte' } },
     immediatelyRender: false,
   })
 

@@ -16,7 +16,7 @@ const GenericError = ({
   subtitle: string
   lead: string
 }>) => (
-  <main role="main" id="content">
+  <main id="content">
     <div className="fr-container">
       <div className="fr-my-7w fr-mt-md-12w fr-mb-md-10w fr-grid-row fr-grid-row--gutters fr-grid-row--middle">
         <div className="fr-py-0 fr-col-12 fr-col-md-6 fr-col-offset-md-1">

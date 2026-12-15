@@ -54,12 +54,6 @@ const RichTextFormLinkTooltip = ({
   return (
     <div
       className="texte-riche__infobulle-de-lien"
-      onMouseEnter={() => {
-        setIsHover(true)
-      }}
-      onMouseLeave={() => {
-        setIsHover(false)
-      }}
       style={
         // To prevent overflow of container, we place the tooltip on the side where there is most room
         left > right
@@ -75,6 +69,8 @@ const RichTextFormLinkTooltip = ({
         target="_blank"
         className="fr-text--xs texte-riche__url"
         rel="noreferrer"
+        onMouseEnter={() => setIsHover(true)}
+        onMouseLeave={() => setIsHover(false)}
       >
         {url}
       </a>

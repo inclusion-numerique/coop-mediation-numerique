@@ -20,13 +20,12 @@ export const RechercheDeLieux = () => {
       <form onSubmit={handleSubmit(form)} className="fr-width-full">
         <form.AppField name={CHAMP}>
           {(field) => (
-            <div className="fr-search-bar fr-search-bar--lg" role="search">
+            <search className="fr-search-bar fr-search-bar--lg">
               <label className="fr-sr-only" htmlFor={CHAMP}>
                 Rechercher un lieu d’activité
               </label>
               <input
                 className="fr-input fr-input--white"
-                autoFocus
                 id={CHAMP}
                 type="search"
                 name={CHAMP}
@@ -35,7 +34,7 @@ export const RechercheDeLieux = () => {
                 onChange={(event) => field.handleChange(event.target.value)}
               />
               <Button type="submit">Rechercher</Button>
-            </div>
+            </search>
           )}
         </form.AppField>
       </form>

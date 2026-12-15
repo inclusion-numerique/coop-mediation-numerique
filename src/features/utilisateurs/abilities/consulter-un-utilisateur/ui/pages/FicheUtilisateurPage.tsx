@@ -261,7 +261,7 @@ export const FicheUtilisateurPage = ({
             {sections.equipe !== null && (
               <>
                 <div className="fr-flex fr-mt-8v fr-mb-6v fr-align-items-center fr-justify-content-space-between">
-                  <h5 className="fr-mb-0">Équipe</h5>
+                  <h3 className="fr-h5 fr-mb-0">Équipe</h3>
                   <Button
                     iconId="fr-icon-user-add-line"
                     priority="secondary"

@@ -27,15 +27,17 @@ export const OutilsAdministrateurPage = ({
       <div className="fr-container fr-my-8w">
         <div className="fr-grid-row fr-grid-row--gutters">
           <div className="fr-col-12">
-            <Card title="Mode maintenance">{maintenance}</Card>
+            <Card titleAs="h2" title="Mode maintenance">
+              {maintenance}
+            </Card>
           </div>
           <div className="fr-col-12">
-            <Card title="Export des accompagnements">
+            <Card titleAs="h2" title="Export des accompagnements">
               {exportDesAccompagnements}
             </Card>
           </div>
           <div className="fr-col-12">
-            <Card title="Lancer une action planifiée">
+            <Card titleAs="h2" title="Lancer une action planifiée">
               <div className="fr-flex fr-direction-column fr-flex-gap-6v">
                 {relances}
               </div>

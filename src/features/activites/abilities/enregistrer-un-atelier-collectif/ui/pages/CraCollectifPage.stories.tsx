@@ -135,7 +135,7 @@ export const Modification: Story = {
       materiel: ['Ordinateur'],
       titreAtelier: 'Découvrir sa messagerie',
       niveau: 'Debutant',
-      tags: [{ id: tagDuCra.id }],
+      tags: [tagDuFormulaire(tagDuCra)],
       ...craCollectifDefaultValues({
         participants: [beneficiaireDuCra(beneficiaire)],
         participantsAnonymes: {

@@ -69,7 +69,7 @@ export const HeaderUserMenu = ({
   // The click outside default behavior from dsfr js do not work in this case 🤷‍
   // So we have to use client component and hooks to handle the click outside
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const collapseRef = useRef<HTMLDivElement>(null)
+  const collapseRef = useRef<HTMLElement>(null)
   const displayName = nomAffiche({
     prenom: user.firstName,
     nom: user.lastName,
@@ -77,14 +77,14 @@ export const HeaderUserMenu = ({
     courriel: user.email,
   })
   const onClickOrEnterInsideDropdown = (
-    event: KeyboardEvent<HTMLDivElement> | ReactMouseEvent<HTMLDivElement>,
+    event: KeyboardEvent<HTMLElement> | ReactMouseEvent<HTMLElement>,
   ) => {
     // Close the dropdown if a link has been clicked
     if (event.target instanceof HTMLAnchorElement) {
       buttonRef.current?.click()
     }
   }
-  useOnClickOutside(collapseRef as RefObject<HTMLDivElement>, (event) => {
+  useOnClickOutside(collapseRef as RefObject<HTMLElement>, (event) => {
     // Let the event propagate if clicked on the control button
     if (event.target === buttonRef?.current) {
       return
@@ -292,8 +292,8 @@ export const HeaderUserMenu = ({
       >
         {displayName}
       </button>
-      <div
-        role="navigation"
+      <nav
+        aria-label="Menu utilisateur"
         className={classNames(
           'fr-collapse',
           'fr-menu',
@@ -305,9 +305,9 @@ export const HeaderUserMenu = ({
         onKeyDown={onClickOrEnterInsideDropdown}
       >
         {menuContent}
-      </div>
-      <div
-        role="navigation"
+      </nav>
+      <nav
+        aria-label="Menu utilisateur"
         className={classNames(
           'fr-hidden-lg',
           'fr-px-1w',
@@ -315,7 +315,7 @@ export const HeaderUserMenu = ({
         )}
       >
         {menuContent}
-      </div>
+      </nav>
     </>
   )
 }

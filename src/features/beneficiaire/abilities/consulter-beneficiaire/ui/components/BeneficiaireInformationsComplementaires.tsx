@@ -15,9 +15,9 @@ const BeneficiaireInformationsComplementaires = ({
 }) => {
   return (
     <div className="fr-border--bottom fr-pt-6v fr-px-6v fr-pb-8v">
-      <h4 className="fr-text--xs fr-text--bold fr-text--uppercase fr-mb-4v">
+      <h3 className="fr-text--xs fr-text--bold fr-text--uppercase fr-mb-4v">
         Informations complémentaires
-      </h4>
+      </h3>
       <div className="fr-grid-row fr-grid-row--gutters">
         <div className="fr-col-6">
           <InfoLabelValue

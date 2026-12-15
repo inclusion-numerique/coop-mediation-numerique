@@ -32,6 +32,7 @@ export const FiltresEnPopover = ({
 
   return (
     <Popover
+      titre={titre}
       open={ouvert}
       onOpenChange={setOuvert}
       onInteractOutside={fermerApres(registre.valider)}

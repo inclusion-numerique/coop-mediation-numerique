@@ -102,7 +102,11 @@ const LieuActiviteCard = <T extends string>({
           {carte.mediateurs}
         </Tag>
       </div>
-      {!showActionButtons && <Link href={href} prefetch={false} />}
+      {!showActionButtons && (
+        <Link href={href} prefetch={false}>
+          <span className="fr-sr-only">Voir la fiche de {carte.nom}</span>
+        </Link>
+      )}
     </article>
   )
 }

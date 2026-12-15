@@ -10,7 +10,9 @@ export const EquipeTableHead = ({
 }) => (
   <thead>
     <tr>
-      <th scope="col" />
+      <th scope="col">
+        <span className="fr-sr-only">Type de membre</span>
+      </th>
       <EnTeteTriable libelle="Membre" lien={colonnes.membre} />
       <th scope="col">Adresse email</th>
       <EnTeteTriable
@@ -18,7 +20,11 @@ export const EquipeTableHead = ({
         lien={colonnes.structureEmployeuse}
       />
       <EnTeteTriable libelle="Statut" lien={colonnes.statut} />
-      {avecActions && <th scope="col" />}
+      {avecActions && (
+        <th scope="col">
+          <span className="fr-sr-only">Actions</span>
+        </th>
+      )}
       <th scope="col" className="fr-sr-only">
         Profil du membre
       </th>

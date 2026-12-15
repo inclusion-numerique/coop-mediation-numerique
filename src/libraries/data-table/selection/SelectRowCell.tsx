@@ -14,7 +14,6 @@ export const SelectRowCell = ({
   <td
     className="fr-checkbox-group fr-checkbox-group--sm fr-pb-8v"
     style={{ position: 'relative', zIndex: 2, width: 20 }}
-    onClick={(event) => event.stopPropagation()}
   >
     <input
       type="checkbox"

@@ -45,13 +45,15 @@ export const UsurpationPage = ({
                   <thead>
                     <tr>
                       <th scope="col">Utilisateur</th>
-                      <th scope="col" colSpan={2} />
+                      <th scope="col" colSpan={2}>
+                        <span className="fr-sr-only">Actions</span>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     {comptesDeTest.map(({ id, nom }) => (
                       <tr key={id}>
-                        <th>{nom}</th>
+                        <th scope="row">{nom}</th>
                         <td>
                           <BoutonDUsurpation
                             taille="small"

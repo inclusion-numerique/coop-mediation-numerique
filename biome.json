@@ -22,6 +22,9 @@
     "enabled": true,
     "rules": {
       "preset": "none",
+      "a11y": {
+        "recommended": true
+      },
       "performance": {
         "noReExportAll": "error"
       },
@@ -220,6 +223,18 @@
     }
   },
   "overrides": [
+    {
+      "includes": [
+        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ImportBeneficiairesAnalyseContent.tsx"
+      ],
+      "linter": { "rules": { "a11y": { "noNoninteractiveTabindex": "off" } } }
+    },
+    {
+      "includes": ["src/features/navigation/ui/slots/Header.slot.tsx"],
+      "linter": {
+        "rules": { "a11y": { "useAriaPropsSupportedByRole": "off" } }
+      }
+    },
     {
       "includes": ["**/*.ability.md", "**/*.feature.md", "docs/decisions/*.md"],
       "formatter": {
