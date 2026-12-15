@@ -49,14 +49,12 @@ export const MentionsLegalesPage = () => (
       </p>
       <h2>En savoir plus</h2>
       <p>
-        Pour en savoir plus sur la politique d’accessibilité numérique de l’État
-        : <br />
         <Link
           href="http://references.modernisation.gouv.fr/accessibilite-numerique"
           target="_blank"
           rel="noreferrer"
         >
-          Cliquez ici
+          Consulter la politique d’accessibilité numérique de l’État
         </Link>
       </p>
       <h2>Signaler un dysfonctionnement</h2>

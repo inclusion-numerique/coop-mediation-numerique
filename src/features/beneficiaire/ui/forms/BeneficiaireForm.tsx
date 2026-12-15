@@ -97,7 +97,7 @@ const BeneficiaireForm = <TCode extends string = never>({
       rel="noreferrer"
       className="fr-link fr-link--xs"
     >
-      En savoir plus
+      En savoir plus sur les informations des bénéficiaires
     </Link>
   )
 
@@ -372,6 +372,7 @@ const BeneficiaireForm = <TCode extends string = never>({
                       addonEnd={
                         <Button
                           title="Rechercher une commune"
+                          aria-label="Rechercher une commune"
                           className="fr-border-left-0 fr-pl-3v"
                           style={{ width: 48, maxWidth: 48, minWidth: 48 }}
                           iconId="fr-icon-search-line"
@@ -381,7 +382,8 @@ const BeneficiaireForm = <TCode extends string = never>({
                       addinEnd={
                         field.state.value != null && (
                           <Button
-                            title="Déselectionner la commune"
+                            title="Désélectionner la commune"
+                            aria-label="Désélectionner la commune"
                             type="button"
                             iconId="fr-icon-close-line"
                             priority="tertiary no outline"

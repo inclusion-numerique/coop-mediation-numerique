@@ -1,9 +1,11 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { rechercherUneStructureEmployeuseAction } from '@/app/_actions/employeuse/rechercher-une-structure-employeuse.action'
 import { appliquerLesDifferencesAction } from '@/app/_actions/lieux-activite/appliquer-les-differences.action'
 import { modifierLaFicheDuLieuAction } from '@/app/_actions/lieux-activite/modifier-la-fiche-du-lieu.action'
 import { retirerUnMediateurDuLieuAction } from '@/app/_actions/lieux-activite/retirer-un-mediateur-du-lieu.action'
 import { authenticateMediateurOrCoordinateur } from '@/configuration/authentification/serveur'
+import { metadataTitle } from '@/configuration/projet'
 import { listerLesMediateursDuLieu } from '@/features/lieux-activite/abilities/lister-les-mediateurs-du-lieu/implementations/prisma/mediateurs-du-lieu.query'
 import { MediateursDuLieu } from '@/features/lieux-activite/abilities/lister-les-mediateurs-du-lieu/ui/slots/MediateursDuLieu.slot'
 import { APPLIQUER_LES_DIFFERENCES_ACTION_KEY } from '@/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/action/appliquer-les-differences.key'
@@ -22,6 +24,10 @@ import {
 } from '@/features/mon-reseau/ui/pages/LieuDuReseauPage'
 import { departementDuCode } from '@/libraries/departement'
 import { ActionBinder } from '@/libraries/nextjs/injection'
+
+export const metadata: Metadata = {
+  title: metadataTitle('Fiche d’un lieu d’activité'),
+}
 
 const LieuActiviteDetailPage = async (props: {
   params: Promise<{ id: string; departement: string }>

@@ -19,6 +19,7 @@ export const ChiffresCles = ({
         </h2>
         <Button
           title="Plus d’information à propos des thématiques d’accompagnements"
+          aria-label="Plus d’information à propos des thématiques d’accompagnements"
           priority="tertiary no outline"
           size="small"
           type="button"

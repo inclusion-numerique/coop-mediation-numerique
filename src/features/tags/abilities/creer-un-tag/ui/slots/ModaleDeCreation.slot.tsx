@@ -121,9 +121,9 @@ export const ModaleDeCreation = ({
               href="https://docs.numerique.gouv.fr/docs/dcade515-17b9-4298-a2e5-bdf3ed22bf96/"
               target="_blank"
               rel="noreferrer"
-              title="En savoir à propos des tags (nouvelle fenêtre)"
+              title="En savoir plus sur les tags - nouvel onglet"
             >
-              En savoir plus
+              En savoir plus sur les tags
             </a>
           </p>
           <form.AppField name="nom">

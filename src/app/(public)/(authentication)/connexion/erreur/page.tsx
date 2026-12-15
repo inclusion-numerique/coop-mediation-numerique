@@ -1,4 +1,10 @@
+import type { Metadata } from 'next'
+import { metadataTitle } from '@/configuration/projet'
 import { ErreurDeConnexionPage } from '@/features/authentification/abilities/se-connecter/ui/pages/ErreurDeConnexionPage'
+
+export const metadata: Metadata = {
+  title: metadataTitle('Erreur de connexion'),
+}
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0

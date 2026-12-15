@@ -1,9 +1,11 @@
+import type { Metadata } from 'next'
 import { creerUnTagAction } from '@/app/_actions/tags/creer-un-tag.action'
 import { fusionnerUnTagAction } from '@/app/_actions/tags/fusionner-un-tag.action'
 import { modifierUnTagAction } from '@/app/_actions/tags/modifier-un-tag.action'
 import { rechercherDesDestinationsAction } from '@/app/_actions/tags/rechercher-des-destinations.action'
 import { supprimerUnTagAction } from '@/app/_actions/tags/supprimer-un-tag.action'
 import { authenticateUser } from '@/configuration/authentification/serveur'
+import { metadataTitle } from '@/configuration/projet'
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
 import { CREER_UN_TAG_ACTION_KEY } from '@/features/tags/abilities/creer-un-tag/action/creer-un-tag.key'
 import { visibilitesProposees } from '@/features/tags/abilities/creer-un-tag/ui/presenters/visibilites.presenter'
@@ -26,6 +28,10 @@ import { ModaleDeSuppression } from '@/features/tags/abilities/supprimer-un-tag/
 import { acteurDe } from '@/features/tags/implementations/session/acteur.transfer'
 import { MenuDActionsDuTag } from '@/features/tags/ui/slots/MenuDActionsDuTag.slot'
 import { ActionBinder } from '@/libraries/nextjs/injection'
+
+export const metadata: Metadata = {
+  title: metadataTitle('Mes tags'),
+}
 
 const CHEMIN_DES_TAGS = '/coop/tags'
 

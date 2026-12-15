@@ -113,7 +113,7 @@ export const SectionActivites = ({
       >
         <div className="fr-flex">
           <SegmentedControl
-            className="fr-md-col fr-col-12 fr-ml-auto"
+            className="fr-md-col fr-flex-grow-1 fr-min-width-0 fr-ml-auto"
             hideLegend
             legend="Bascule entre les thématiques"
             segments={[
@@ -163,12 +163,11 @@ export const SectionActivites = ({
               <Fragment key={category}>
                 <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-mb-6v">
                   <div className="fr-mb-0 fr-flex fr-align-items-center">
-                    <h3 className="fr-text--md fr-mb-0 fr-text--nowrap">
-                      {title}
-                    </h3>
+                    <h3 className="fr-text--md fr-mb-0">{title}</h3>
                     <Button
                       className="fr-px-1v fr-ml-1v fr-no-print"
                       title={`Plus d’information à propos des ${title.toLowerCase()}`}
+                      aria-label={`Plus d’information à propos des ${title.toLowerCase()}`}
                       priority="tertiary no outline"
                       size="small"
                       type="button"
@@ -221,7 +220,7 @@ export const SectionActivites = ({
         {(!!lieux || !!communes) && (
           <>
             <hr className="fr-separator-1px fr-my-5w" />
-            <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-mb-4v">
+            <div className="fr-flex fr-direction-column fr-direction-md-row fr-align-items-md-center fr-justify-content-space-between fr-flex-gap-4v fr-mb-4v">
               <h3 className="fr-text--md fr-mb-0">
                 Nombre d'accompagnements par{' '}
                 {structuresCategory === 'lieux'

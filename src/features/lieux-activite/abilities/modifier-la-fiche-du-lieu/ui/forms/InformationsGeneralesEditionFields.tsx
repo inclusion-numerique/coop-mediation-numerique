@@ -101,6 +101,7 @@ export const InformationsGeneralesEditionFields = withForm({
                     addonEnd={
                       <Button
                         title="Rechercher"
+                        aria-label="Rechercher"
                         className="fr-border-left-0 fr-pl-3v"
                         style={{ width: 48, maxWidth: 48, minWidth: 48 }}
                         iconId="fr-icon-search-line"
@@ -114,6 +115,7 @@ export const InformationsGeneralesEditionFields = withForm({
                       !noSiret && (
                         <Button
                           title="Vider la recherche"
+                          aria-label="Vider la recherche"
                           type="button"
                           iconId="fr-icon-close-line"
                           priority="tertiary no outline"
@@ -243,6 +245,7 @@ export const InformationsGeneralesEditionFields = withForm({
                         addonEnd={
                           <Button
                             title="Rechercher"
+                            aria-label="Rechercher"
                             className="fr-border-left-0 fr-pl-3v"
                             style={{ width: 48, maxWidth: 48, minWidth: 48 }}
                             iconId="fr-icon-search-line"
@@ -255,6 +258,7 @@ export const InformationsGeneralesEditionFields = withForm({
                           !protectedFieldsDisabled && (
                             <Button
                               title="Vider l'adresse"
+                              aria-label="Vider l'adresse"
                               type="button"
                               iconId="fr-icon-close-line"
                               priority="tertiary no outline"

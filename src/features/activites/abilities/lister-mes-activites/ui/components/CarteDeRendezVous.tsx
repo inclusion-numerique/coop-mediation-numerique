@@ -48,6 +48,7 @@ export const CarteDeRendezVous = ({
               linkProps={{ href: carte.lien, target: '_blank' }}
             >
               Voir
+              <span className="fr-sr-only"> et modifier le rendez-vous</span>
             </Button>
           )}
         </>

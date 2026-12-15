@@ -70,6 +70,7 @@ const Onboarding = ({
                   iconId="fr-icon-arrow-left-line"
                   size="large"
                   title="Précédent"
+                  aria-label="Précédent"
                   priority="tertiary"
                   linkProps={{
                     href: previous.href,

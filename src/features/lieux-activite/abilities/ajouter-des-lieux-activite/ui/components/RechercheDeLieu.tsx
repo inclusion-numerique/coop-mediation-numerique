@@ -76,6 +76,7 @@ export const RechercheDeLieu = ({
         addonEnd={
           <Button
             title="Rechercher"
+            aria-label="Rechercher"
             className="fr-border-left-0"
             iconId="fr-icon-search-line"
             {...getToggleButtonProps({ type: 'button' })}

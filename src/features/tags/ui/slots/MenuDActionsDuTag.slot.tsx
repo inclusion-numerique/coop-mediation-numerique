@@ -41,6 +41,7 @@ export const MenuDActionsDuTag = ({
         priority="tertiary no outline"
         size="small"
         title="Actions"
+        aria-label="Actions"
         iconId="fr-icon-more-fill"
         ref={boutonRef}
       />

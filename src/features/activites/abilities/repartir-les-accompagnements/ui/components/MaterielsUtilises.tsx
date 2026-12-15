@@ -15,6 +15,7 @@ export const MaterielsUtilises = ({
       <Button
         className="fr-px-1v fr-ml-1v fr-no-print"
         title="Plus d’information à propos du matériel utilisé"
+        aria-label="Plus d’information à propos du matériel utilisé"
         priority="tertiary no outline"
         size="small"
         type="button"

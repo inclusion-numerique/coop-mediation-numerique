@@ -1,5 +1,7 @@
+import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { authenticateMediateur } from '@/configuration/authentification/serveur'
+import { metadataTitle } from '@/configuration/projet'
 import { cheminDeDuplicationCollective } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/ui/presenters/page-de-saisie.presenter'
 import { activiteDeMediationLue } from '@/features/activites/implementations/prisma/activite-de-mediation-lue.query'
 import { gestionDesOrganisations } from '@/features/authentification/implementations/proconnect/gestion-des-organisations.transfer'
@@ -10,6 +12,10 @@ import { lireLEmploiActuel } from '@/features/employeuse/implementations/prisma/
 import StructureEmployeuseARenseignerPage from '@/features/employeuse/ui/pages/StructureEmployeuseARenseignerPage'
 import { StructureARenseignerDansProConnect } from '@/features/employeuse/ui/slots/StructureARenseignerDansProConnect.slot'
 import { rendezVousLies } from '@/features/rdvsp/abilities/lister-les-rdvs-des-activites/implementations/prisma/rdvs-des-activites.query'
+
+export const metadata: Metadata = {
+  title: metadataTitle('Dupliquer un atelier collectif'),
+}
 
 const DupliquerPage = async ({
   params,

@@ -56,6 +56,7 @@ export const BeneficiairesMoreOptionsButton = () => {
         aria-expanded="false"
         aria-controls="beneficiaires-more-options-menu"
         title="Plus d’options"
+        aria-label="Plus d’options"
         priority="secondary"
         iconId="fr-icon-more-fill"
         ref={buttonRef}

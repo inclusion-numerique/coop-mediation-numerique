@@ -106,6 +106,7 @@ const GererUneInvitation = ({
         )}
       <Button
         title="Gérer l'invitation"
+        aria-label="Gérer l'invitation"
         size="small"
         priority="tertiary"
         {...buttonProps}

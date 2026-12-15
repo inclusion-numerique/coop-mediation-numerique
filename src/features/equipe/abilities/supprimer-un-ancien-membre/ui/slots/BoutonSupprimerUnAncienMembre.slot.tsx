@@ -100,6 +100,7 @@ const BoutonSupprimerUnAncienMembre = ({
         )}
       <Button
         title="Supprimer définitivement ce membre de mon équipe"
+        aria-label="Supprimer définitivement ce membre de mon équipe"
         size="small"
         priority="tertiary"
         {...buttonProps}

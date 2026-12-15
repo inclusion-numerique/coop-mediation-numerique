@@ -22,9 +22,9 @@ export const Impact = () => (
             href="https://inclusion-numerique.anct.gouv.fr/vitrine/donnees-territoriales/synthese-et-indicateurs/national"
             target="_blank"
             rel="noreferrer"
-            title="Données de l'inclusion numérique en France - nouvel onglet"
+            title="Découvrir les données de l’inclusion numérique - nouvel onglet"
           >
-            Découvrir
+            Découvrir les données de l’inclusion numérique
           </Link>
         </div>
         <div className="fr-col-12 fr-col-sm-6  fr-mb-4v fr-flex fr-justify-content-center">

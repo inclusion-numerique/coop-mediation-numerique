@@ -44,7 +44,7 @@ const BeneficiairesDoublonsPage = ({
             target="_blank"
             rel="noreferrer"
           >
-            En savoir plus
+            En savoir plus sur la fusion des doublons
           </a>
         </p>
 

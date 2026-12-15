@@ -23,10 +23,9 @@ export const BienvenuePage = ({ pageSuivante }: { pageSuivante: string }) => (
             size="large"
             iconId="fr-icon-arrow-right-line"
             iconPosition="right"
-            title="Découvrir les fonctionnalités"
             linkProps={{ href: pageSuivante }}
           >
-            Découvrir
+            Découvrir les fonctionnalités
           </Button>
           <Link className="fr-link" href="/coop">
             Voir plus tard

@@ -49,6 +49,7 @@ export const CaptureButton = ({
     <Button
       {...commonProps}
       title={title}
+      aria-label={title}
       iconId={iconId}
       onClick={handleDownload}
     />

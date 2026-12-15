@@ -63,7 +63,7 @@ const Compteur = ({
                 size="small"
                 linkProps={{ href }}
               >
-                Voir
+                Voir<span className="fr-sr-only"> : {phrase}</span>
               </Button>
             </>
           )}
