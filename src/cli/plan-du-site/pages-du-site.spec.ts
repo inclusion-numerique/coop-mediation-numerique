@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pagesDuSite, pagesSansTitre } from './pages-du-site'
+import { pagesDuSite } from './pages-du-site'
 
 const page = (fichier: string, titre: string, controle = '') => ({
   fichier,
@@ -62,31 +62,6 @@ describe('les pages du site', () => {
     expect(
       pagesDuSite([
         page('inscription/recapitulatif/page.tsx', 'Récapitulatif'),
-      ]),
-    ).toEqual([])
-  })
-})
-
-describe('les pages sans titre', () => {
-  it('signale une page qui affiche un contenu sans titre', () => {
-    expect(
-      pagesSansTitre([
-        { fichier: 'cgu/page.tsx', source: 'const Page = () => <CguPage />' },
-      ]),
-    ).toEqual(['cgu/page.tsx'])
-  })
-
-  it('accepte une page qui a un titre', () => {
-    expect(pagesSansTitre([page('cgu/page.tsx', 'CGU')])).toEqual([])
-  })
-
-  it('accepte une page qui ne fait que rediriger', () => {
-    expect(
-      pagesSansTitre([
-        {
-          fichier: 'aide/page.tsx',
-          source: "const Page = () => redirect('/')",
-        },
       ]),
     ).toEqual([])
   })

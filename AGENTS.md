@@ -145,7 +145,7 @@ A failed action returns only a code, never a text (ADR 0028): the domain error's
 ### Client/Server Components
 
 - Page files (`page.tsx`) should be server components
-- Every page that renders content exports `metadata` (or `generateMetadata`) with a title; `pnpm generate:plan-du-site`, run on install, `dev` and `build`, fails otherwise. It also writes the git-ignored `src/generated/plan-du-site.ts`, the list behind `/plan-du-site`, from each static route's title and access check. Steps of a journey are kept out of it in `src/cli/plan-du-site/pages-du-site.ts`. Never put a beneficiary's name in a title: the audience measurement records it
+- Every page that renders content exports `metadata` (or `generateMetadata`) with a title, which alint checks (`titre-de-page`). `pnpm generate:plan-du-site`, run on install, `dev` and `build`, writes the git-ignored `src/generated/plan-du-site.ts`, the list behind `/plan-du-site`, from each static route's title and access check. Steps of a journey are kept out of it in `src/cli/plan-du-site/pages-du-site.ts`. Never put a beneficiary's name in a title: the audience measurement records it
 - Interactive components use `'use client'` directive
 - Client components receive server actions by injection (`inject(KEY)`), bound by the route with `ActionBinder`
 

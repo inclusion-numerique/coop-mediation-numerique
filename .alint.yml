@@ -545,6 +545,17 @@ rules:
     allow:
       ["*.e2e.ts", "tsconfig.json", "biome.json", "cypress.env", "timings.json"]
 
+  - id: titre-de-page
+    kind: file_content_matches
+    level: error
+    message: "Une page qui affiche un contenu exporte un titre : metadata avec title, ou generateMetadata ; une page qui ne fait que rediriger s'ajoute aux exceptions"
+    paths:
+      - "src/app/**/page.tsx"
+      - "!src/app/(public)/(authentication)/connexion/suivant/page.tsx"
+      - "!src/app/administration/(accueil-administration)/page.tsx"
+      - "!src/app/coop/(full-width-layout)/mes-activites/cra/{animation,evenement,partenariat}/*/dupliquer/page.tsx"
+    pattern: '(?s)export const (generateMetadata\b|metadata\b[^=]*=\s*\{.*?\btitle:)'
+
   - id: pas-de-fichier-blanc
     kind: file_content_matches
     level: error

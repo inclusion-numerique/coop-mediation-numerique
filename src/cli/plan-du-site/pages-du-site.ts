@@ -46,10 +46,6 @@ const ETAPES_HORS_DU_PLAN: readonly string[] = [
 
 const TITRE = /title:\s*metadataTitle\(\s*(['"`])((?:(?!\1)[^$])*)\1,?\s*\)/
 
-const DECLARE_UN_TITRE = /export const (?:metadata|generateMetadata)\b/
-
-const AFFICHE_UN_CONTENU = /(?:=>|return)\s*\(?\s*</
-
 const cheminDeLaPage = (fichier: string): string =>
   `/${fichier
     .split('/')
@@ -88,16 +84,6 @@ const accesDe =
       .find(estPrecis) ??
     accesPropres.get(chemin) ??
     'Public'
-
-export const pagesSansTitre = (
-  fichiers: readonly FichierDePage[],
-): readonly string[] =>
-  fichiers
-    .filter(
-      ({ source }) =>
-        AFFICHE_UN_CONTENU.test(source) && !DECLARE_UN_TITRE.test(source),
-    )
-    .map(({ fichier }) => fichier)
 
 export const pagesDuSite = (
   fichiers: readonly FichierDePage[],

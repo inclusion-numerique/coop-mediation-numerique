@@ -1,8 +1,8 @@
 import { glob, mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { getDirname } from '@/libraries/chemins'
-import { output, outputError } from '@/libraries/console'
-import { pagesDuSite, pagesSansTitre } from './pages-du-site'
+import { output } from '@/libraries/console'
+import { pagesDuSite } from './pages-du-site'
 
 const SRC = path.resolve(getDirname(import.meta.url), '../..')
 const DOSSIER_DES_PAGES = path.join(SRC, 'app')
@@ -16,15 +16,6 @@ const fichiers = await Promise.all(
     }),
   ),
 )
-
-const sansTitre = pagesSansTitre(fichiers)
-
-if (sansTitre.length > 0) {
-  outputError(
-    `Ces pages n’ont pas de titre, exporter metadata ou generateMetadata :\n${sansTitre.join('\n')}`,
-  )
-  process.exit(1)
-}
 
 const pages = pagesDuSite(fichiers)
 
