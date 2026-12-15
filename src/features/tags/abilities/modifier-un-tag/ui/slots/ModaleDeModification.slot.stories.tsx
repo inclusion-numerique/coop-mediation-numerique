@@ -45,7 +45,7 @@ const meta: Meta<typeof ModaleDeModification> = {
   render: () => (
     <>
       <Toaster />
-      <ul role="menu">
+      <ul>
         <BoutonModifier tag={busNumerique} />
       </ul>
       <ModaleDeModification />
@@ -60,7 +60,7 @@ type Story = StoryObj<typeof ModaleDeModification>
 type Scenario = Parameters<NonNullable<Story['play']>>[0]
 
 const ouvrirLaModale = async ({ canvas, userEvent }: Scenario) => {
-  await userEvent.click(canvas.getByRole('menuitem', { name: 'Modifier' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Modifier' }))
   await canvas.findByRole('dialog', { name: /Modifier le tag/ })
 }
 

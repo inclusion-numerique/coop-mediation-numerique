@@ -16,12 +16,12 @@ import { createToast } from '@/libraries/ui/toast'
 
 export const BeneficiairesMoreOptionsButton = () => {
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const collapseRef = useRef<HTMLDivElement>(null)
+  const collapseRef = useRef<HTMLElement>(null)
   const searchParams = useSearchParams()
   const params = new URLSearchParams(searchParams.toString())
 
   const onClickOrEnterInsideDropdown = (
-    event: KeyboardEvent<HTMLDivElement> | ReactMouseEvent<HTMLDivElement>,
+    event: KeyboardEvent<HTMLElement> | ReactMouseEvent<HTMLElement>,
   ) => {
     if (event.target instanceof HTMLAnchorElement) {
       buttonRef.current?.click()
@@ -60,8 +60,8 @@ export const BeneficiairesMoreOptionsButton = () => {
         iconId="fr-icon-more-fill"
         ref={buttonRef}
       />
-      <div
-        role="navigation"
+      <nav
+        aria-label="Options des bénéficiaires"
         className={classNames('fr-collapse', 'fr-menu', 'fr-menu--dropdown')}
         id="beneficiaires-more-options-menu"
         ref={collapseRef}
@@ -113,7 +113,7 @@ export const BeneficiairesMoreOptionsButton = () => {
             </Link>
           </li>
         </ul>
-      </div>
+      </nav>
     </div>
   )
 }

@@ -22,7 +22,7 @@ const Template = () => (
       Open
     </button>
     <BaseModal
-      title=""
+      title="Titre de la modale"
       buttons={[
         {
           title: 'Annuler',

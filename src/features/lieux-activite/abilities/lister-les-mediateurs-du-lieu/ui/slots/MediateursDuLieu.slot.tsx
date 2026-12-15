@@ -46,12 +46,13 @@ export const MediateursDuLieu = ({
           <hr className="fr-separator-1px" />
           <ul className="fr-list-group fr-my-0">
             {affiches.map((mediateur) => (
-              <CarteDuMediateur
-                key={mediateur.rattachementId}
-                mediateur={mediateur}
-                departement={departement}
-                retrait={retraits?.[mediateur.rattachementId]}
-              />
+              <li key={mediateur.rattachementId}>
+                <CarteDuMediateur
+                  mediateur={mediateur}
+                  departement={departement}
+                  retrait={retraits?.[mediateur.rattachementId]}
+                />
+              </li>
             ))}
           </ul>
         </>

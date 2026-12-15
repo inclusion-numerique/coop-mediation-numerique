@@ -2,6 +2,7 @@ import { Pictogram } from '@/libraries/pictograms/pictogram'
 
 export const AIIcon: Pictogram = ({ width = 80, height = 80, ...props }) => (
   <svg
+    aria-hidden
     width={width}
     height={height}
     {...props}

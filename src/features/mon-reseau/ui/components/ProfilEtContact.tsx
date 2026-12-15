@@ -29,13 +29,7 @@ export const ProfilEtContact = ({
         )}
       >
         {icone !== null && (
-          <img
-            src={icone}
-            alt={libelle}
-            className="fr-mr-1w"
-            width={18}
-            height={18}
-          />
+          <img src={icone} alt="" className="fr-mr-1w" width={18} height={18} />
         )}
         {libelle}
         {coordinateurs.length > 0 && (

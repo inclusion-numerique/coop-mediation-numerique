@@ -96,5 +96,7 @@
   overflow-x: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  margin: 4px 12px;
+  margin: 0;
+  padding: 4px 12px;
+  background-origin: content-box;
 }

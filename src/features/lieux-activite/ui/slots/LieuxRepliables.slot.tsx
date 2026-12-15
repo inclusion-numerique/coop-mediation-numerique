@@ -38,16 +38,17 @@ export const LieuxRepliables = ({
       <hr className="fr-separator-1px" />
       <ul className="fr-list-group fr-my-0">
         {affiches.map((lieu, rang) => (
-          <LieuActiviteCard
-            key={lieu.id}
-            lieu={lieu}
-            href={hrefDuLieuEnListe(lieu)}
-            className={
-              !plusQueLeDepart && rang === affiches.length - 1
-                ? 'fr-border-none'
-                : undefined
-            }
-          />
+          <li key={lieu.id}>
+            <LieuActiviteCard
+              lieu={lieu}
+              href={hrefDuLieuEnListe(lieu)}
+              className={
+                !plusQueLeDepart && rang === affiches.length - 1
+                  ? 'fr-border-none'
+                  : undefined
+              }
+            />
+          </li>
         ))}
       </ul>
       {plusQueLeDepart && (

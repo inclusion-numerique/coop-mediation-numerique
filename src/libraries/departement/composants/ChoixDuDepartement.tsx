@@ -47,7 +47,11 @@ export const ChoixDuDepartement = ({
         ...optionsProps
       }) => (
         <div className="fr-input-group fr-mb-0">
-          <label className="fr-label" {...getLabelProps()}>
+          <label
+            className="fr-label"
+            {...getLabelProps()}
+            htmlFor={getLabelProps().htmlFor}
+          >
             {libelle}
             {indice && <span className="fr-hint-text">{indice}</span>}
           </label>

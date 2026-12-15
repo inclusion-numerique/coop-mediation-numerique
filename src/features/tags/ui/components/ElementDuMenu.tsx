@@ -12,7 +12,6 @@ export const ElementDuMenu = ({
   <li>
     <button
       type="button"
-      role="menuitem"
       className="fr-nav__link fr-display-block"
       onClick={onClick}
     >

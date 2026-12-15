@@ -22,7 +22,6 @@ export const ActivitesDeCoordinationListe = ({
       <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full fr-my-6v">
         <h2 className="fr-text--bold fr-text--lg fr-mb-0">{titre}</h2>
       </div>
-      <DetailDeCoordinationModale />
       {jours.map(({ cle, jour, cartes }) => (
         <div key={cle} className="fr-mb-8v">
           <h3 className="fr-text--xs fr-text-mention--grey fr-text--bold fr-text--uppercase fr-mt-6v fr-mb-4v">
@@ -40,5 +39,6 @@ export const ActivitesDeCoordinationListe = ({
         total={total}
         lignesParPage={lignesParPage}
       />
+      <DetailDeCoordinationModale />
     </div>
   )

@@ -41,13 +41,7 @@ export const CarteDuMediateur = ({
       </div>
       <p className="fr-text--sm fr-flex fr-align-items-center fr-mb-2v">
         {icone !== null && (
-          <img
-            src={icone}
-            alt={libelle}
-            className="fr-mr-1w"
-            width={18}
-            height={18}
-          />
+          <img src={icone} alt="" className="fr-mr-1w" width={18} height={18} />
         )}
         {libelle}
         {coordinateurs.length > 0 && (
@@ -86,7 +80,9 @@ export const CarteDuMediateur = ({
       <Link
         href={hrefDeLActeur(departement, acteurId, acteurId)}
         prefetch={false}
-      />
+      >
+        <span className="fr-sr-only">Voir la fiche de {nomAffiche}</span>
+      </Link>
     </article>
   )
 }

@@ -8,6 +8,7 @@ export const Popover = ({
   onOpenChange,
   onInteractOutside,
   onEscapeKeyDown,
+  titre,
   trigger,
   children,
 }: {
@@ -19,6 +20,7 @@ export const Popover = ({
       originalEvent: FocusEvent
     }>,
   ) => void
+  titre: string
   trigger: ReactNode
   children: ReactNode
 }) => {
@@ -37,6 +39,7 @@ export const Popover = ({
       <RadixPopover.Trigger asChild>{trigger}</RadixPopover.Trigger>
       <RadixPopover.Portal>
         <RadixPopover.Content
+          aria-label={titre}
           onEscapeKeyDown={onEscapeKeyDown}
           onInteractOutside={onInteractOutside}
           align="start"

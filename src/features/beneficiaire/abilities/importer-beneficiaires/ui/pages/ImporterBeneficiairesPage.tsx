@@ -55,9 +55,9 @@ export const ImporterBeneficiairesPage = () => (
                   href="/modeles/coop-numerique_import-beneficiaires.xlsx"
                   download
                   title="Télécharger le modèle"
-                  aria-label="Télécharger le modèle"
                 >
                   <span className="fr-icon-download-line" aria-hidden />
+                  <span className="fr-sr-only">Télécharger le modèle</span>
                 </a>
               </div>
             </div>

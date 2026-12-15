@@ -148,7 +148,8 @@ const CraAnimationForm = ({
                               max: 23,
                               step: 1,
                             }}
-                            label=""
+                            label="Nombre d’heures"
+                            hideLabel
                           />
                         </div>
                       )}
@@ -178,7 +179,8 @@ const CraAnimationForm = ({
                               max: 59,
                               step: 1,
                             }}
-                            label=""
+                            label="Nombre de minutes"
+                            hideLabel
                           />
                         </div>
                       )}

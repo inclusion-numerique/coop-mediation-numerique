@@ -6,6 +6,7 @@ export const ScolarshipIcon: Pictogram = ({
   ...props
 }) => (
   <svg
+    aria-hidden
     width={width}
     height={height}
     {...props}

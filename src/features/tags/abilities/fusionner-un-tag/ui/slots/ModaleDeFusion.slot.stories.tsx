@@ -70,7 +70,7 @@ const meta: Meta<typeof ModaleDeFusion> = {
   render: () => (
     <>
       <Toaster />
-      <ul role="menu">
+      <ul>
         <BoutonFusionner {...parentalite} />
       </ul>
       <ModaleDeFusion />
@@ -90,7 +90,7 @@ type Story = StoryObj<typeof ModaleDeFusion>
 type Scenario = Parameters<NonNullable<Story['play']>>[0]
 
 const ouvrirLaModale = async ({ canvas, userEvent }: Scenario) => {
-  await userEvent.click(canvas.getByRole('menuitem', { name: 'Fusionner' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Fusionner' }))
   await canvas.findByRole('dialog', { name: 'Fusion de tag' })
 }
 

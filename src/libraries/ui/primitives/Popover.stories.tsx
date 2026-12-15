@@ -6,6 +6,7 @@ const meta: Meta<typeof Popover> = {
   title: 'Librairies/ui/Primitives/Popover',
   component: Popover,
   args: {
+    titre: 'Filtres',
     trigger: <Button priority="secondary">Filtrer</Button>,
     children: <p className="fr-mb-0">Contenu du filtre</p>,
   },

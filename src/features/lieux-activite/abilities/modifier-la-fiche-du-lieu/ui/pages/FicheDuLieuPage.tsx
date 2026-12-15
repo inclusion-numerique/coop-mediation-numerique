@@ -52,6 +52,7 @@ export const FicheDuLieuPage = ({
         className="fr-mb-6v"
         severity="info"
         small
+        as="h2"
         title="D’autres personnes travaillent sur ce lieu"
         description={
           <>

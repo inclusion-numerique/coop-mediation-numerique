@@ -1,5 +1,5 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react'
-import { expect, waitFor } from 'storybook/test'
+import { expect, waitFor, within } from 'storybook/test'
 import {
   ServerActionError,
   type ServerActionResult,
@@ -49,7 +49,7 @@ const meta: Meta<typeof ModaleDeSuppression> = {
   render: () => (
     <>
       <Toaster />
-      <ul role="menu">
+      <ul>
         <BoutonSupprimer tag={parentalite} />
       </ul>
       <ModaleDeSuppression />
@@ -64,12 +64,14 @@ type Story = StoryObj<typeof ModaleDeSuppression>
 type Scenario = Parameters<NonNullable<Story['play']>>[0]
 
 const ouvrirLaModale = async ({ canvas, userEvent }: Scenario) => {
-  await userEvent.click(canvas.getByRole('menuitem', { name: 'Supprimer' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Supprimer' }))
   await canvas.findByRole('dialog', { name: /Supprimer le tag personnel/ })
 }
 
 const cliquerSur = ({ canvas, userEvent }: Scenario, bouton: string) =>
-  userEvent.click(canvas.getByRole('button', { name: bouton }))
+  userEvent.click(
+    within(canvas.getByRole('dialog')).getByRole('button', { name: bouton }),
+  )
 
 const modaleFermee = ({ canvas }: Scenario) =>
   waitFor(() => expect(canvas.queryByRole('dialog')).not.toBeInTheDocument())

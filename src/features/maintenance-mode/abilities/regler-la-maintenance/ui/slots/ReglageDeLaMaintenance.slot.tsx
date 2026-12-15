@@ -108,7 +108,7 @@ export const ReglageDeLaMaintenance = ({
       </div>
       {historique.length > 0 && (
         <div>
-          <h4 className="fr-h6 fr-mb-1v">Historique des maintenances</h4>
+          <h3 className="fr-h6 fr-mb-1v">Historique des maintenances</h3>
           <ul className="fr-text--sm fr-mb-0">
             {historique.map(
               ({ id, debut, fin, message: messageDeLaPeriode }) => (

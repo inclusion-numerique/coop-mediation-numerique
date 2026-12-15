@@ -76,7 +76,8 @@ const RechercheDUnLieu = ({
                       ...getInputProps(),
                       placeholder: 'Rechercher une structure...',
                     }}
-                    label=""
+                    label="Structure"
+                    hideLabel
                   />
                   <Options
                     {...optionsProps}

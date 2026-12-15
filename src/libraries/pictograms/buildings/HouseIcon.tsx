@@ -2,6 +2,7 @@ import { Pictogram } from '@/libraries/pictograms/pictogram'
 
 export const HouseIcon: Pictogram = ({ width = 80, height = 80, ...props }) => (
   <svg
+    aria-hidden
     width={width}
     height={height}
     {...props}

@@ -1,6 +1,7 @@
 'use client'
 
 import classNames from 'classnames'
+import type { UseComboboxReturnValue } from 'downshift'
 import { ReactNode, RefObject, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { statutDesOptions } from './statut-des-options'
@@ -40,7 +41,7 @@ export const Options = <T,>({
   showEmpty?: boolean
   selectedItem: T | null
   highlightedItem: T | null
-  getMenuProps?: () => object
+  getMenuProps?: UseComboboxReturnValue<T>['getMenuProps']
   getItemProps?: ({ item, index }: { item: T; index: number }) => object
   children?: ReactNode
   /**
@@ -94,6 +95,8 @@ export const Options = <T,>({
   const isSelected = (item: T) =>
     selectedItem != null && itemToKey(item) === itemToKey(selectedItem)
 
+  const { ref, ...listeProps } = getMenuProps?.() ?? {}
+
   const menuContent = (
     <div
       className={classNames(
@@ -113,35 +116,37 @@ export const Options = <T,>({
           : undefined
       }
     >
-      <ul className="fr-menu-options__list" {...getMenuProps?.()}>
-        {isOpen &&
-          items.map(
-            (item: T, index: number): ReactNode => (
-              <li
-                {...getItemProps?.({ item, index })}
-                key={itemToKey(item)}
-                className={classNames(
-                  'fr-menu-options__item',
-                  isHighlighted(item) && 'fr-background-alt--grey',
-                  isSelected(item) && 'fr-text-label--blue-france',
-                )}
-              >
-                {renderItem({
-                  item,
-                  index,
-                  isHighlighted: isHighlighted(item),
-                  isSelected: isSelected(item),
-                })}
-              </li>
-            ),
-          )}
+      <div ref={ref} className="fr-menu-options__list">
+        <ul {...listeProps} className="fr-p-0 fr-m-0">
+          {isOpen &&
+            items.map(
+              (item: T, index: number): ReactNode => (
+                <li
+                  {...getItemProps?.({ item, index })}
+                  key={itemToKey(item)}
+                  className={classNames(
+                    'fr-menu-options__item',
+                    isHighlighted(item) && 'fr-background-alt--grey',
+                    isSelected(item) && 'fr-text-label--blue-france',
+                  )}
+                >
+                  {renderItem({
+                    item,
+                    index,
+                    isHighlighted: isHighlighted(item),
+                    isSelected: isSelected(item),
+                  })}
+                </li>
+              ),
+            )}
+        </ul>
         {isOpen && items.length === 0 && children && (
-          <li className="fr-menu-options__item">{children}</li>
+          <div className="fr-menu-options__item">{children}</div>
         )}
         {isOpen && footer && (
-          <li className="fr-menu-options__item">{footer}</li>
+          <div className="fr-menu-options__item">{footer}</div>
         )}
-      </ul>
+      </div>
     </div>
   )
 

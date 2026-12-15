@@ -18,10 +18,7 @@ const RechercheEmployeuses = () => {
 
   return (
     <form onSubmit={onSubmit} className="fr-width-full">
-      <div
-        className={classNames('fr-search-bar fr-search-bar--lg')}
-        role="search"
-      >
+      <search className={classNames('fr-search-bar fr-search-bar--lg')}>
         <label className="fr-sr-only" htmlFor="recherche">
           Rechercher une structure employeuse
         </label>
@@ -29,7 +26,6 @@ const RechercheEmployeuses = () => {
           key={recherche}
           defaultValue={recherche}
           className="fr-input fr-input--white"
-          autoFocus
           id="recherche"
           type="search"
           name="recherche"
@@ -37,7 +33,7 @@ const RechercheEmployeuses = () => {
         />
 
         <Button type="submit">Rechercher</Button>
-      </div>
+      </search>
     </form>
   )
 }
