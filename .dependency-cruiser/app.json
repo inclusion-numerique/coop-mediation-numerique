@@ -18,6 +18,7 @@
     "features/beneficiaire/abilities/exporter-beneficiaires/action/filtres-de-l-export.validation.ts": [
       "app/coop/(sidemenu-layout)/mes-beneficiaires/(liste)/export/route.ts"
     ],
+    "generated/plan-du-site.ts": ["app/(public)/plan-du-site/page.tsx"],
     "libraries/chemin-interne": [
       "app/(public)/(authentication)/deconnexion/start/route.ts"
     ],

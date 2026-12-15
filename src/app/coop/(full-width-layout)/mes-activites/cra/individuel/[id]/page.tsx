@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { enregistrerUnAccompagnementIndividuelAction } from '@/app/_actions/activites/enregistrer-un-accompagnement-individuel.action'
 import { rechercherBeneficiairesAction } from '@/app/_actions/beneficiaire/rechercher-beneficiaires.action'
@@ -5,6 +6,7 @@ import { rechercherUnLieuActiviteAction } from '@/app/_actions/lieux-activite/re
 import { creerUnTagAction } from '@/app/_actions/tags/creer-un-tag.action'
 import { rechercherDesTagsDuCraAction } from '@/app/_actions/tags/rechercher-des-tags.action'
 import { authenticateMediateur } from '@/configuration/authentification/serveur'
+import { metadataTitle } from '@/configuration/projet'
 import { ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ACTION_KEY } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/action/enregistrer-un-accompagnement-individuel.key'
 import CraIndividuelPage from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/ui/pages/CraIndividuelPage'
 import { saisieIndividuelleAModifier } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/ui/presenters/page-de-saisie.presenter'
@@ -31,6 +33,10 @@ import { tagsInitiauxAvec } from '@/features/tags/abilities/rechercher-des-tags/
 import { acteurDe } from '@/features/tags/implementations/session/acteur.transfer'
 import { tagAffiche } from '@/features/tags/ui/presenters/tag-affiche.presenter'
 import { ActionBinder } from '@/libraries/nextjs/injection'
+
+export const metadata: Metadata = {
+  title: metadataTitle('Modifier un accompagnement individuel'),
+}
 
 const UpdateCraIndividuelPage = async ({
   params,

@@ -1,8 +1,10 @@
+import type { Metadata } from 'next'
 import { rechercherEmployeusesDesActivitesAction } from '@/app/_actions/activites/rechercher-employeuses-des-activites.action'
 import { rechercherLesLieuxDeMesActivitesAction } from '@/app/_actions/activites/rechercher-les-lieux-de-mes-activites.action'
 import { supprimerUneActiviteDeMediationAction } from '@/app/_actions/activites/supprimer-une-activite-de-mediation.action'
 import { rechercherDesTagsAction } from '@/app/_actions/tags/rechercher-des-tags.action'
 import { authenticateMediateur } from '@/configuration/authentification/serveur'
+import { metadataTitle } from '@/configuration/projet'
 import { ExportDeMesAccompagnements } from '@/features/activites/abilities/exporter-mes-accompagnements/ui/slots/ExportDeMesAccompagnements.slot'
 import { optionsDesFiltres } from '@/features/activites/abilities/lister-les-options-de-filtre-des-activites/implementations/prisma/options-de-la-barre.query'
 import { tagsChoisis } from '@/features/activites/abilities/lister-les-options-de-filtre-des-activites/implementations/prisma/tags-choisis.query'
@@ -31,6 +33,10 @@ import {
   rendezVousParIds,
 } from '@/features/rdvsp/abilities/lister-les-rdvs-des-activites/implementations/prisma/rdvs-des-activites.query'
 import { ActionBinder } from '@/libraries/nextjs/injection'
+
+export const metadata: Metadata = {
+  title: metadataTitle('Mes activités - Tableau'),
+}
 
 type Parametres = Record<string, string | string[] | undefined>
 

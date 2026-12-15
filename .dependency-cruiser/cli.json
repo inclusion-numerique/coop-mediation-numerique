@@ -12,14 +12,14 @@
   "configuration/projet": ["commands", "github"],
   "generated/prisma": ["fixtures"],
   "libpg-query": ["commands"],
-  "libraries/chemins": ["commands", "dot-env-file.ts"],
+  "libraries/chemins": ["commands", "dot-env-file.ts", "plan-du-site"],
   "libraries/fixtures": ["fixtures"],
   "libraries/result": ["index.ts"],
   "node:child_process": ["commands"],
   "node:crypto": ["branch-namespace.ts"],
   "node:fs": ["commands"],
-  "node:fs/promises": ["commands", "dot-env-file.ts"],
-  "node:path": ["commands", "dot-env-file.ts"],
+  "node:fs/promises": ["commands", "dot-env-file.ts", "plan-du-site"],
+  "node:path": ["commands", "dot-env-file.ts", "plan-du-site"],
   "node:util": ["commands"],
   "p-retry": ["get-avec-nouvelles-tentatives.ts", "secrets"]
 }

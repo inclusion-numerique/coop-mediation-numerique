@@ -1,7 +1,9 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { rechercherLesEmployeusesDuPartageAction } from '@/app/_actions/statistiques/rechercher-les-employeuses-du-partage.action'
 import { rechercherLesLieuxDuPartageAction } from '@/app/_actions/statistiques/rechercher-les-lieux-du-partage.action'
 import { rechercherLesTagsDuPartageAction } from '@/app/_actions/statistiques/rechercher-les-tags-du-partage.action'
+import { metadataTitle } from '@/configuration/projet'
 import { compterLesAccompagnements } from '@/features/activites/abilities/compter-les-accompagnements/domain'
 import {
   activitesComptees,
@@ -82,6 +84,10 @@ import {
   sectionGenerale,
 } from '@/features/statistiques/ui/slots/SectionsDesStatistiques.slot'
 import { ActionBinder } from '@/libraries/nextjs/injection'
+
+export const metadata: Metadata = {
+  title: metadataTitle('Statistiques partagées'),
+}
 
 const statistiquesDesActivites = statistiquesAvec({
   totalCounts: source(

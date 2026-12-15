@@ -1,8 +1,10 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { enregistrerUneActiviteDeCoordinationAction } from '@/app/_actions/activites/enregistrer-une-activite-de-coordination.action'
 import { creerUnTagAction } from '@/app/_actions/tags/creer-un-tag.action'
 import { rechercherDesTagsDuCraAction } from '@/app/_actions/tags/rechercher-des-tags.action'
 import { authenticateCoordinateur } from '@/configuration/authentification/serveur'
+import { metadataTitle } from '@/configuration/projet'
 import { ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ACTION_KEY } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/action/enregistrer-une-activite-de-coordination.key'
 import { lireUneActiviteDeCoordination } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/implementations/prisma/lire-une-activite-de-coordination.query'
 import CraPartenariatPage from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/pages/CraPartenariatPage'
@@ -19,6 +21,10 @@ import { tagsInitiauxAvec } from '@/features/tags/abilities/rechercher-des-tags/
 import { acteurDe } from '@/features/tags/implementations/session/acteur.transfer'
 import { tagAffiche } from '@/features/tags/ui/presenters/tag-affiche.presenter'
 import { ActionBinder } from '@/libraries/nextjs/injection'
+
+export const metadata: Metadata = {
+  title: metadataTitle('Modifier un partenariat'),
+}
 
 const UpdateCraPartenariatPage = async ({
   searchParams,

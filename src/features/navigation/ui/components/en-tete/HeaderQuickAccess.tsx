@@ -55,6 +55,7 @@ export const HeaderQuickAccess = () => {
           className="fr-btn icon-only fr-btn--no-after"
           type="button"
           title="Accès rapide à mes outils"
+          aria-label="Accès rapide à mes outils"
         >
           <span className="ri-apps-2-line" aria-hidden />
         </button>
