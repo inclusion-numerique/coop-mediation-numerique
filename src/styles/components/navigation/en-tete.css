@@ -32,8 +32,10 @@
   line-height: 24px;
 
   &.en-tete__titre--non-public {
-    white-space: nowrap;
-    width: 352px;
+    @media (min-width: 48em) {
+      white-space: nowrap;
+      width: 352px;
+    }
   }
 
   &.en-tete__titre--public {
