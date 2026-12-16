@@ -19,47 +19,61 @@ const ECARTS_DES_DEPENDANCES = [
   {
     dependance: 'recharts',
     motif:
-      /^Attribute “[\w-]+” not allowed on element “(text|tspan|path|line|svg|g|rect|circle)”/,
+      /^Attribute “(x|y|cx|cy|width|height|angle|font-size|index|name|offset|orientation|payload|radius|type|value)” not allowed on element “(text|tspan|path|line|svg|g|rect|circle)”/,
+    balisage: /recharts-|<line stroke-dasharray="3 3"/,
   },
   {
     dependance: 'recharts',
     motif: /^Attribute “(width|height)” not allowed on element “div”/,
+    balisage: /recharts-/,
   },
   {
     dependance: 'react-day-picker',
-    motif:
-      /^The “role” attribute must not be used on a “td”|^The “aria-label” attribute must not be specified on any “abbr”/,
+    motif: /^The “role” attribute must not be used on a “td”/,
+    balisage: /selecteur-de-periode__|rdp-/,
+  },
+  {
+    dependance: 'react-calendar',
+    motif: /^The “aria-label” attribute must not be specified on any “abbr”/,
+    balisage: /<abbr aria-label="(\d{1,2} \p{L}+ \d{4}|\p{L}+" title=)/u,
   },
   {
     dependance: 'downshift',
     motif: /^Bad value “” for attribute “aria-activedescendant”/,
+    balisage: /role="combobox"|aria-autocomplete/,
   },
   {
     dependance: 'react-dsfr',
     motif: /^Attribute “target” not allowed on element “button”/,
+    balisage: /fr-sidemenu__link/,
   },
   {
     dependance: 'react-dsfr',
     motif: /^The “aria-disabled” attribute must not be used on any “label”/,
+    balisage: /for="fr-upload-/,
   },
   {
     dependance: 'react-dsfr',
     motif:
       /^Bad value “true” for attribute “open” on element “dialog”|^Attribute “open” not allowed on element “div”/,
+    balisage: /fr-modal/,
   },
   {
     dependance: 'react-dsfr',
     motif:
       /^The “aria-labelledby” attribute must not be specified on any “div”/,
+    balisage: /fr-header__menu/,
   },
   {
     dependance: 'vite',
     motif:
       /^Bad value .*for attribute “src” on element “img”: Illegal character/,
+    balisage: /src="data:image\/svg\+xml/,
   },
   {
     dependance: 'axe',
     motif: /^The heading “.*skipping \d+ heading level/,
+    balisage: /<h[1-6]/,
   },
 ]
 
@@ -70,8 +84,10 @@ const STORIES_RENDUES_PAR_UNE_DEPENDANCE = [
   },
 ]
 
-const vientDUneDependance = ({ message, url }: Message) =>
-  ECARTS_DES_DEPENDANCES.some(({ motif }) => motif.test(message)) ||
+const vientDUneDependance = ({ message, extract = '', url }: Message) =>
+  ECARTS_DES_DEPENDANCES.some(
+    ({ motif, balisage }) => motif.test(message) && balisage.test(extract),
+  ) ||
   STORIES_RENDUES_PAR_UNE_DEPENDANCE.some(({ story }) => url.includes(story))
 
 const javaEstInstalle = () =>
