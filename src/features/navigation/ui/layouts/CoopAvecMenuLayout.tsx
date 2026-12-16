@@ -16,7 +16,7 @@ export const CoopAvecMenuLayout = ({
   <>
     {entete}
     <div className="fr-flex fr-direction-column fr-direction-md-row">
-      <div className="sideMenu">{menu}</div>
+      <div className="sideMenu fr-no-print">{menu}</div>
       <div className="fr-px-4v fr-px-md-20v fr-pb-24v fr-width-full fr-flex-grow-1 fr-min-width-0">
         {children}
       </div>
