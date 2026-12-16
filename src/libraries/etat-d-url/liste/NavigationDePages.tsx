@@ -2,18 +2,26 @@ import classNames from 'classnames'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { routeConstruite } from '@/libraries/nextjs'
-import type { LiensDePagination } from '../definition'
+import { type LiensDePagination, pagesSelonLaPlace } from '../definition'
+
+const SELON_LA_PLACE = {
+  toujours: undefined,
+  etroite: 'pied-de-liste__si-etroit',
+  large: 'pied-de-liste__si-large',
+} as const
 
 const VersUnePage = ({
   href,
   className,
+  raccourci = false,
   children,
 }: {
   href: string | null
   className: string
+  raccourci?: boolean
   children: ReactNode
 }) => (
-  <li>
+  <li className={raccourci ? 'pied-de-liste__raccourci' : undefined}>
     {href === null ? (
       <span
         className={classNames(className, 'fr-text-disabled-grey')}
@@ -31,35 +39,29 @@ const VersUnePage = ({
 
 export const NavigationDePages = ({
   liens: { pages, premiere, precedente, suivante, derniere },
-  className,
 }: {
   liens: LiensDePagination
-  className?: string
 }) => (
-  <nav
-    aria-label="Pagination"
-    className={classNames('fr-pagination fr-flex', className)}
-  >
+  <nav aria-label="Pagination" className="fr-pagination">
     <ul className="fr-pagination__list">
       <VersUnePage
         href={premiere}
+        raccourci
         className="fr-pagination__link fr-pagination__link--first"
       >
         Première page
       </VersUnePage>
       <VersUnePage
         href={precedente}
-        className="fr-pagination__link fr-pagination__link--prev fr-pagination__link--lg-label"
+        className="fr-pagination__link fr-pagination__link--prev"
       >
         Précédent
       </VersUnePage>
-      {pages.map((page) =>
-        'ellipse' in page ? (
-          <li key={page.ellipse}>
+      {pagesSelonLaPlace(pages).map(({ cle, page, quand }) => (
+        <li key={cle} className={SELON_LA_PLACE[quand]}>
+          {'ellipse' in page ? (
             <span className="fr-pagination__link">…</span>
-          </li>
-        ) : (
-          <li key={page.numero}>
+          ) : (
             <Link
               className="fr-pagination__link"
               aria-current={page.courante ? 'page' : undefined}
@@ -69,17 +71,18 @@ export const NavigationDePages = ({
             >
               {page.numero}
             </Link>
-          </li>
-        ),
-      )}
+          )}
+        </li>
+      ))}
       <VersUnePage
         href={suivante}
-        className="fr-pagination__link fr-pagination__link--next fr-pagination__link--lg-label"
+        className="fr-pagination__link fr-pagination__link--next"
       >
         Suivant
       </VersUnePage>
       <VersUnePage
         href={derniere}
+        raccourci
         className="fr-pagination__link fr-pagination__link--last"
       >
         Dernière page

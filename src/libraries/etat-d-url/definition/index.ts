@@ -16,9 +16,7 @@ export { filtreDePeriode } from './filtre-de-periode'
 export { filtreDeRecherche } from './filtre-de-recherche'
 export { jourLocal, jourUtc } from './jour'
 export { optionsRecherchees } from './options-recherchees'
-
+export { pagesSelonLaPlace } from './pages-selon-la-place'
 export { pagination } from './pagination'
-
 export { rechercheLibre } from './recherche-libre'
-
 export { triParmi } from './tri-parmi'
