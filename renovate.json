@@ -99,6 +99,25 @@
       "dependencyDashboardApproval": true
     },
     {
+      "description": "Les versions mineures et correctives de Node.js portent ses correctifs de sécurité, qu'aucune alerte ne signale à Renovate pour une image Docker : elles montent dans une PR à part, sans attendre la quarantaine ni le samedi, dans tous les fichiers qui portent la version.",
+      "matchDepNames": ["node"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "Node.js",
+      "schedule": ["at any time"],
+      "minimumReleaseAge": null,
+      "prPriority": 10
+    },
+    {
+      "description": "La version de Node.js monte aussi dans les contraintes qui admettent déjà la nouvelle, comme engines : tous les fichiers restent alignés sur l'image Docker.",
+      "matchDepNames": ["node"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "pnpm refuse de lire les archives npm de Cypress 16.4.0 et 16.5.0 : l'installation échoue, et bloque avec elle toutes les montées regroupées.",
+      "matchPackageNames": ["cypress"],
+      "allowedVersions": "!/^16\\.(4|5)\\.0$/"
+    },
+    {
       "description": "L'infrastructure s'applique avec OpenTofu, dont le lockfile référence le registre d'OpenTofu, pas celui de Terraform.",
       "matchDatasources": ["terraform-provider", "terraform-module"],
       "registryUrls": ["https://registry.opentofu.org"]

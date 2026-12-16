@@ -74,6 +74,19 @@ désactivés : deux robots ouvriraient deux PR pour la même faille. pnpm refuse
 pourtant la version corrigée tant qu'elle a moins de 15 jours : la PR ajoute
 alors son exclusion par version exacte, selon la règle de l'ADR-017.
 
+### Node.js monte sans attendre, et un contrôle quotidien le vérifie
+
+Ni la base OSV ni les alertes de Dependabot ne signalent à Renovate une faille
+de Node.js lui-même, que l'application reçoit par son image Docker. Ses
+versions mineures et correctives montent donc dans une PR à part, sans attendre
+ni la quarantaine ni le samedi, qu'elles corrigent une faille ou non.
+
+Un workflow compare chaque jour la version de l'image à la base de failles de
+Node.js, avec l'outil du projet Node.js, is-my-node-vulnerable. Il échoue si la
+version est vulnérable ou en fin de vie : il rattrape une PR de Renovate
+absente, bloquée ou oubliée. Cette base suit les avis avec un retard qui a
+atteint 16 jours : le contrôle complète Renovate, il ne le remplace pas.
+
 ### Mineures regroupées, majeures séparées, paquets liés ensemble
 
 Les montées mineures et correctives arrivent dans une seule PR par semaine.
@@ -184,6 +197,8 @@ scan, pour des commits déjà publiés.
   quarantaine de pnpm, sauf exclusion de sa version exacte.
 - Bad, because le scan de secrets en CI ne voit pas les secrets déjà dans
   l'historique.
+- Bad, because une version de Node.js piégée ne serait pas arrêtée par la
+  quarantaine, seulement par la CI et la relecture.
 - Neutral, because les alertes de Dependabot restent actives à côté de
   celles de la base OSV.
 
@@ -240,3 +255,5 @@ l'organisation refuse l'application tierce.
 ### Historique
 
 - 2026-12-01, Marc Gavanier : rédaction initiale de l'ADR.
+- 2026-12-16, Marc Gavanier : Node.js sort de la quarantaine, avec un contrôle
+  quotidien de sa version.
