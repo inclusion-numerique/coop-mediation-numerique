@@ -156,6 +156,7 @@ export const PartageStatistiques = ({
         <Button
           {...PartageStatistiquesModal.buttonProps}
           title="Partager mes statistiques"
+          aria-label="Partager mes statistiques"
           priority="secondary"
           iconId="fr-icon-link"
         ></Button>

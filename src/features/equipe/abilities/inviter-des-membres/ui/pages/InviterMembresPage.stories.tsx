@@ -172,6 +172,36 @@ export const PersonneRetiree: Story = {
   },
 }
 
+const retirer = async ({ canvas, userEvent }: Scenario, nom: RegExp) =>
+  userEvent.click(await canvas.findByRole('button', { name: nom }))
+
+export const FocusApresUnRetrait: Story = {
+  name: 'Retirer une personne passe le focus à la suivante',
+  tags: ['interaction'],
+  decorators: [invitationReussie],
+  play: async (scenario) => {
+    await choisir(scenario, 'martin', /Camille Martin/)
+    await choisir(scenario, 'martin', /Alex Martin/)
+    await retirer(scenario, /Camille Martin/)
+
+    await expect(
+      await scenario.canvas.findByRole('button', { name: /Alex Martin/ }),
+    ).toHaveFocus()
+  },
+}
+
+export const FocusApresLeDernierRetrait: Story = {
+  name: 'Retirer la seule personne rend le focus à la recherche',
+  tags: ['interaction'],
+  decorators: [invitationReussie],
+  play: async (scenario) => {
+    await choisir(scenario, 'martin', /Camille Martin/)
+    await retirer(scenario, /Camille Martin/)
+
+    await expect(await champDeRecherche(scenario)).toHaveFocus()
+  },
+}
+
 export const EntreeDansLaRecherche: Story = {
   name: 'Entrée choisit la personne surlignée sans envoyer l’invitation',
   tags: ['interaction'],

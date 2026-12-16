@@ -1,6 +1,6 @@
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { contentId } from '@/libraries/liens-d-evitement'
 import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
 import {
@@ -34,9 +34,9 @@ export const StatistiquesPartageesPage = ({
   beneficiaires: ReactNode
 }) => {
   return (
-    <ImpressionPreteProvider key={filtres.requete}>
+    <ImpressionPreteProvider requete={filtres.requete}>
       <SkipLinksPortal />
-      {impression}
+      <Fragment key={filtres.requete}>{impression}</Fragment>
       <main
         id={contentId}
         className="fr-container fr-no-print fr-container--800 fr-mt-12v fr-mb-32v"
@@ -66,6 +66,7 @@ export const StatistiquesPartageesPage = ({
         {barreDeFiltres(
           <div className="fr-flex fr-flex-wrap fr-justify-content-end fr-flex-gap-2v">
             <BlocEnAttente
+              key={filtres.requete}
               attente={
                 <ExportStatistiquesEnAttente title="Export des statistiques" />
               }
@@ -101,9 +102,11 @@ export const StatistiquesPartageesPage = ({
             }
           />
         )}
-        <section className="fr-mb-6w fr-mt-6v">{generale}</section>
-        <section className="fr-mb-6w">{activites}</section>
-        <section className="fr-mb-6w">{beneficiaires}</section>
+        <Fragment key={filtres.requete}>
+          <section className="fr-mb-6w fr-mt-6v">{generale}</section>
+          <section className="fr-mb-6w">{activites}</section>
+          <section className="fr-mb-6w">{beneficiaires}</section>
+        </Fragment>
       </main>
     </ImpressionPreteProvider>
   )
