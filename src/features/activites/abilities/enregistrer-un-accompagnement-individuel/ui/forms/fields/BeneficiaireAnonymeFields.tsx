@@ -97,7 +97,7 @@ export const BeneficiaireAnonymeFields = withForm({
                           type="button"
                           iconId="fr-icon-close-line"
                           priority="tertiary no outline"
-                          className="fr-mt-2v fr-mr-2v"
+                          className="fr-mr-2v"
                           onClick={() => {
                             field.setValue(null)
                             setInputValue('')

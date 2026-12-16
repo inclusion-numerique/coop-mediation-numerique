@@ -145,3 +145,20 @@ select.fr-select {
 .fr-input--clear:not(:disabled) {
   box-shadow: inset 0 -2px 0 0 var(--border-plain-grey);
 }
+
+.fr-input-wrap--addon
+  > .fr-input:first-child
+  ~ .fr-btn--tertiary:last-child:not(:disabled) {
+  --trait-du-champ: var(--border-action-high-blue-france);
+  box-shadow:
+    inset 0 -2px 0 0 var(--trait-du-champ),
+    inset 0 0 0 1px var(--border-default-grey);
+
+  .fr-input-group--error & {
+    --trait-du-champ: var(--border-plain-error);
+  }
+
+  .fr-input-group--valid & {
+    --trait-du-champ: var(--border-plain-success);
+  }
+}

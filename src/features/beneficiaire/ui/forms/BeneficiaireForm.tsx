@@ -375,7 +375,6 @@ const BeneficiaireForm = <TCode extends string = never>({
                             type="button"
                             iconId="fr-icon-close-line"
                             priority="tertiary no outline"
-                            className="fr-border-top fr-border-bottom"
                             onClick={() => {
                               field.setValue(null)
                               setInputValue('')
