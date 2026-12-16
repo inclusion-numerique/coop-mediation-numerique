@@ -95,19 +95,11 @@ const Illustration = ({
   )
 }
 
-const Aide = <T,>({
-  option: { label, extra },
-  isTiled,
-}: {
-  option: OptionDeCase<T>
-  isTiled: boolean
-}) =>
+const Aide = <T,>({ option: { label, extra } }: { option: OptionDeCase<T> }) =>
   extra?.tooltips && (
     <span
-      className={
-        isTiled ? 'fr-position-absolute fr-no-hover-bg-content' : undefined
-      }
-      style={isTiled ? { top: 1, right: 1 } : undefined}
+      className="fr-position-absolute fr-no-hover-bg-content"
+      style={{ top: 1, right: 1 }}
     >
       <AideContextuelle libelle={label}>
         {extra.tooltips.map((tooltip) => (
@@ -141,7 +133,6 @@ const Case = <T,>({
     className={classNames(
       'fr-checkbox-group',
       small && 'fr-checkbox-group--sm',
-      !isTiled && option.extra?.tooltips && 'fr-flex fr-align-items-center',
       className,
     )}
   >
@@ -156,13 +147,13 @@ const Case = <T,>({
             </span>
           )}
         </span>
-        <Illustration extra={option.extra} />
+        {isTiled && <Illustration extra={option.extra} />}
       </span>
       {option.extra?.hintText !== undefined && (
         <span className="fr-hint-text">{option.extra.hintText}</span>
       )}
     </label>
-    <Aide option={option} isTiled={isTiled} />
+    {isTiled && <Aide option={option} />}
   </div>
 )
 

@@ -43,7 +43,7 @@ export const Popover = ({
           onEscapeKeyDown={onEscapeKeyDown}
           onInteractOutside={onInteractOutside}
           align="start"
-          collisionPadding={16}
+          collisionPadding={{ top: 16, right: 16, bottom: 16, left: 0 }}
           style={{
             boxSizing: 'border-box',
             maxWidth: 'calc(100vw - 2rem)',

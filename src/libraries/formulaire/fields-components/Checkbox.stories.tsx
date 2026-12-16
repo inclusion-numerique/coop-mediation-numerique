@@ -21,6 +21,11 @@ const options = [
   },
 ]
 
+const optionsSimples = [
+  { label: 'Lire les activités', value: 'lecture' },
+  { label: 'Modifier les activités', value: 'ecriture' },
+]
+
 const Demonstration = ({
   valeur,
   erreur,
@@ -50,8 +55,10 @@ const Demonstration = ({
           <field.Checkbox
             isPending={enAttente}
             isTiled={presentation === 'tuiles'}
-            legend="Thématiques abordées"
-            options={options}
+            legend={
+              presentation === 'tuiles' ? 'Thématiques abordées' : 'Permissions'
+            }
+            options={presentation === 'tuiles' ? options : optionsSimples}
             exclusives={exclusives}
           />
         )}
@@ -76,7 +83,7 @@ export const EnTuiles: Story = {
 
 export const Simples: Story = {
   name: 'Cases simples',
-  render: () => <Demonstration valeur={['courriels']} presentation="simples" />,
+  render: () => <Demonstration valeur={['lecture']} presentation="simples" />,
 }
 
 export const EnErreur: Story = {
