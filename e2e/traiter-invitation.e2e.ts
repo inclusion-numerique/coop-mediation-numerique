@@ -160,7 +160,7 @@ describe('ETQ médiateur non inscrit, je peux donner suite à une invitation', (
 
     cy.findByText('Accepter l’invitation').click()
 
-    cy.findByRole('status').should(
+    cy.findByRole('alert').should(
       'contain',
       'Finalisez votre inscription : vous rejoindrez cette équipe dès sa validation',
     )

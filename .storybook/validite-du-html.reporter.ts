@@ -63,8 +63,16 @@ const ECARTS_DES_DEPENDANCES = [
   },
 ]
 
-const vientDUneDependance = ({ message }: Message) =>
-  ECARTS_DES_DEPENDANCES.some(({ motif }) => motif.test(message))
+const STORIES_RENDUES_PAR_UNE_DEPENDANCE = [
+  {
+    dependance: '@scalar/api-reference-react',
+    story: 'DocumentationDeLApiPage',
+  },
+]
+
+const vientDUneDependance = ({ message, url }: Message) =>
+  ECARTS_DES_DEPENDANCES.some(({ motif }) => motif.test(message)) ||
+  STORIES_RENDUES_PAR_UNE_DEPENDANCE.some(({ story }) => url.includes(story))
 
 const javaEstInstalle = () =>
   spawnSync('java', ['-version'], { stdio: 'ignore' }).status === 0
