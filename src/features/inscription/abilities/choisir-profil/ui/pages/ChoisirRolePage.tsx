@@ -127,7 +127,7 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
                 options={[
                   {
                     label: (
-                      <>
+                      <span>
                         J’ai lu et j’accepte les{' '}
                         <a
                           href="/cgu"
@@ -138,7 +138,7 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
                           conditions générales d’utilisation du service
                         </a>{' '}
                         <RedAsterisk />
-                      </>
+                      </span>
                     ),
                     value: true,
                   },
