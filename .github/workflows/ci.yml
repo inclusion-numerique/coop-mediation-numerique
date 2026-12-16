@@ -340,6 +340,14 @@ jobs:
             echo "::error::Des stories ne fonctionnent pas, voir le journal de cette étape"
             exit 1
           fi
+      - name: Check that the HTML of every story is valid
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -f bilan-stories/html.txt ] || [ -s bilan-stories/html.txt ]; then
+            cat bilan-stories/html.txt || true
+            echo "::error::Des stories produisent du HTML invalide, voir le journal de cette étape"
+            exit 1
+          fi
       - name: Name report
         if: ${{ !cancelled() }}
         run: cp rapport-stories/index.html rapport-stories.html

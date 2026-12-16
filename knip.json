@@ -5,7 +5,7 @@
     "src/configuration/telemetry/error-reporter/*/index.*.ts!",
     "src/libraries/server-only-cli/index.ts",
     "src/**/*.{steps,cucumber}.ts",
-    ".storybook/{captures,horloge}.setup.ts",
+    ".storybook/{captures,horloge,html}.setup.ts",
     "e2e/proconnect-simule/serveur.ts",
     "e2e/tasks/task-executor.ts",
     "prisma/entrepot/schema.prisma",
@@ -29,7 +29,7 @@
       "src/app/**/route.test.ts"
     ]
   },
-  "ignoreBinaries": ["scw", "tofu", "dot", "terraform-docs"],
+  "ignoreBinaries": ["java", "scw", "tofu", "dot", "terraform-docs"],
   "ignoreDependencies": ["markdownlint-cli2"],
   "astro": {
     "config": ["docs/astro.config.mjs"],

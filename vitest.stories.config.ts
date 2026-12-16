@@ -4,6 +4,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 import { bilanDesStories } from './.storybook/bilan-des-stories.reporter'
+import { validiteDuHtml } from './.storybook/validite-du-html.reporter'
 import { FICHIERS_EXCLUS } from './scripts/couverture/perimetre.mjs'
 
 const depuisIci = (chemin: string) =>
@@ -12,6 +13,10 @@ const depuisIci = (chemin: string) =>
 export default defineConfig(({ mode }) => {
   const captures = mode === 'captures'
   const interactions = mode === 'interactions'
+  const validationDuHtml = validiteDuHtml({
+    bilan: depuisIci('./bilan-stories'),
+    javaObligatoire: Boolean(process.env.CI),
+  })
 
   return {
     plugins: [
@@ -32,10 +37,11 @@ export default defineConfig(({ mode }) => {
       isolate: !interactions,
       setupFiles: [
         depuisIci('./.storybook/horloge.setup.ts'),
+        depuisIci('./.storybook/html.setup.ts'),
         ...(captures ? [depuisIci('./.storybook/captures.setup.ts')] : []),
       ],
       onConsoleLog: (journal) => !journal.startsWith('dsfr :'),
-      ...(captures ? { api: { allowWrite: true } } : {}),
+      api: { allowWrite: true },
       browser: {
         enabled: true,
         headless: true,
@@ -77,7 +83,7 @@ export default defineConfig(({ mode }) => {
         reportsDirectory: depuisIci('./coverage-interactions'),
       },
       reporters: interactions
-        ? ['default']
+        ? ['default', validationDuHtml]
         : [
             'default',
             [
@@ -85,6 +91,7 @@ export default defineConfig(({ mode }) => {
               { outputDir: depuisIci('./rapport-stories'), singleFile: true },
             ],
             bilanDesStories(depuisIci('./bilan-stories')),
+            validationDuHtml,
           ],
     },
   }
