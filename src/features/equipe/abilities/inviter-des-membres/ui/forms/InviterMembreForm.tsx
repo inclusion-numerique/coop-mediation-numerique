@@ -119,6 +119,7 @@ const InviterMembreForm = () => {
                         onClick: () => field.removeValue(index),
                       }}
                     >
+                      <span className="fr-sr-only">Retirer </span>
                       {libelleDe(membre)}&nbsp;
                       <span
                         className="fr-icon-close-line fr-icon--sm"

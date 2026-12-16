@@ -5,6 +5,7 @@ import { fr } from 'date-fns/locale/fr'
 import { startOfMonth } from 'date-fns/startOfMonth'
 import { subMonths } from 'date-fns/subMonths'
 import { type DateRange, DayPicker, useDayPicker } from 'react-day-picker'
+import { fr as francais } from 'react-day-picker/locale'
 
 export type { DateRange }
 
@@ -121,7 +122,7 @@ export const DateRangePicker = ({
     {...(value === undefined ? {} : { selected: value })}
     {...(onChange === undefined ? {} : { onSelect: onChange })}
     numberOfMonths={2}
-    locale={fr}
+    locale={francais}
     {...moisAffichePourLaFin(value?.to ?? defaultEndDate)}
     captionLayout="dropdown"
     {...(minDate === undefined ? {} : { startMonth: minDate })}
@@ -143,7 +144,7 @@ export const DateRangePicker = ({
     }}
     classNames={{
       root: 'selecteur-de-periode',
-      months: 'fr-flex fr-flex-gap-6v',
+      months: 'fr-flex fr-direction-column fr-direction-md-row fr-flex-gap-6v',
       month: 'fr-flex fr-direction-column fr-flex-gap-1v',
       month_caption: 'fr-flex fr-justify-content-center',
       caption_label: 'fr-display-none',

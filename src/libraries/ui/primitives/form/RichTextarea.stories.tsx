@@ -7,7 +7,6 @@ const meta: Meta<typeof RichTextarea> = {
   component: RichTextarea,
   args: {
     id: 'notes',
-    name: 'notes',
     label: 'Notes',
     hint: 'Visibles par vous seulement',
   },
@@ -108,7 +107,9 @@ export const LienVide: Story = {
     await cliquerSur(scenario, 'Modifier')
 
     await expect(
-      await screen.findByText('Veuillez renseigner un lien valide'),
+      await screen.findByText(
+        /Veuillez renseigner un lien valide, par exemple/,
+      ),
     ).toBeVisible()
   },
 }

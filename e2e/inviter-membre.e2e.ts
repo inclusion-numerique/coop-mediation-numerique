@@ -31,7 +31,7 @@ const searchAndInviteUser = ({
 
   cy.contains('[role="option"]', email, { timeout: 10_000 }).click()
 
-  cy.findByRole('button', { name: displayName })
+  cy.findByRole('button', { name: `Retirer ${displayName}` })
 }
 
 describe('ETQ coordinateur, je peux inviter un médiateur à rejoindre mon équipe', () => {

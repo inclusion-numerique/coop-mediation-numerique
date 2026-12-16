@@ -7,13 +7,12 @@ const MesBeneficiairesListeLayout = ({ children }: PropsWithChildren) => (
   <CoopPageContainer size={56}>
     <SkipLinksPortal />
     <CoopBreadcrumbs currentPage="Mes bénéficiaires" />
-    <main
-      id={contentId}
-      className="fr-mt-4v fr-mb-5v fr-width-full fr-flex fr-justify-content-space-between fr-align-items-center"
-    >
-      <h1 className="fr-text-title--blue-france fr-mb-0">Mes bénéficiaires</h1>
+    <main id={contentId}>
+      <h1 className="fr-text-title--blue-france fr-mt-4v fr-mb-5v">
+        Mes bénéficiaires
+      </h1>
+      {children}
     </main>
-    {children}
   </CoopPageContainer>
 )
 

@@ -46,10 +46,8 @@ export const OrientationFields = withForm({
                   className="fr-flex-basis-0 fr-flex-grow-1 fr-mb-8v"
                   isPending={isPending}
                   options={structuresRedirectionOptions}
-                  placeholder="Structure de redirection"
-                  label={
-                    <span className="fr-sr-only">Structure de redirection</span>
-                  }
+                  placeholder="Sélectionnez une structure"
+                  label="Structure de redirection"
                 />
               )}
             </form.AppField>

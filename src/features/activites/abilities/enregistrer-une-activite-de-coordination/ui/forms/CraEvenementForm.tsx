@@ -118,7 +118,11 @@ const CraEvenementForm = ({
                 wrap: 'fr-col-12 fr-col-md-2 fr-col-sm-3 fr-mt-0',
                 nativeInputOrTextArea: 'fr-input--plus-minus',
               }}
-              label="Nombre de participants à l’évènement"
+              label={
+                <>
+                  Nombre de participants à l’évènement <RedAsterisk />
+                </>
+              }
               addTitle="Ajouter un participant"
               removeTitle="Retirer un participant"
               size="small"
@@ -178,7 +182,8 @@ const CraEvenementForm = ({
                 options={ORGANISATEURS_OPTIONS}
                 placeholder="Sélectionnez le ou les organisateur(s)"
                 hint="Vous pouvez sélectionner un ou plusieurs choix."
-                nativeSelectProps={{ className: 'fr-py-4v' }}
+                grand
+                libelleDuBouton="Voir la liste des organisateurs"
                 label={
                   <>
                     Organisé par <RedAsterisk />

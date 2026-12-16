@@ -60,6 +60,19 @@
   left: auto;
   margin-top: 4px;
 
+  @media (max-width: 61.99em) {
+    width: 20rem;
+    max-width: calc(100vw - 2rem);
+    margin-right: 0;
+    margin-left: 0;
+    z-index: calc(var(--ground) + 1000);
+
+    &.fr-collapse--expanded {
+      background-color: var(--background-overlap-grey);
+      filter: drop-shadow(var(--overlap-shadow));
+    }
+  }
+
   ul {
     margin-bottom: 0;
     padding: 0;

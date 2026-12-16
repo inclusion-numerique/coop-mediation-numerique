@@ -16,7 +16,7 @@ export const LignesParPage = ({
   const [{ lignes }, ecrire] = useFiltre(PARAMETRES_DES_LIGNES)
 
   return (
-    <div className={classNames(className)}>
+    <div className={classNames('fr-flex-shrink-0', className)}>
       <select
         className="fr-select fr-select--white"
         aria-label="Nombre de lignes par page"

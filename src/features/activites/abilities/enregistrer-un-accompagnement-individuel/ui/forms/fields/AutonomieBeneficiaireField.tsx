@@ -25,7 +25,10 @@ export const AutonomieBeneficiaireField = withForm({
       {(field) => (
         <field.RadioButtons
           className="fr-flex-basis-0 fr-flex-grow-1 fr-mb-12v"
-          classes={{ content: 'fr-display-grid fr-grid--3x1 fr-grid-gap-2v' }}
+          classes={{
+            content:
+              'fr-display-grid fr-grid--1x1 fr-grid-md--3x1 fr-grid-gap-2v',
+          }}
           isPending={isPending}
           options={autonomieOptionsWithExtras}
           orientation="horizontal"

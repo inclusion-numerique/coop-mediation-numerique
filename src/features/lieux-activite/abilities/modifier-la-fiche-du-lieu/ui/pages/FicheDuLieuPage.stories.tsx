@@ -411,16 +411,18 @@ export const NouvelHoraire: Story = {
   play: async (scenario) => {
     const { canvas, userEvent } = scenario
     await modifier(scenario, 'Informations pratiques')
-    await userEvent.click(await canvas.findByTitle('Ouverture du mardi matin'))
+    await userEvent.click(
+      await canvas.findByRole('checkbox', { name: 'Ouvert le mardi matin' }),
+    )
     await cliquerSur(scenario, 'Enregistrer')
     await expect(await canvas.findAllByText('À renseigner')).toHaveLength(2)
     await expect(donneesEnvoyees(canvas)).toEqual([])
     await userEvent.type(
-      canvas.getByLabelText('Horaire d’ouverture du mardi matin'),
+      canvas.getByLabelText('Ouverture du mardi matin'),
       '08:30',
     )
     await userEvent.type(
-      canvas.getByLabelText('Horaire de fermeture du mardi matin'),
+      canvas.getByLabelText('Fermeture du mardi matin'),
       '12:00',
     )
     await cliquerSur(scenario, 'Enregistrer')
@@ -445,7 +447,9 @@ export const CreneauFerme: Story = {
   play: async (scenario) => {
     const { canvas, userEvent } = scenario
     await modifier(scenario, 'Informations pratiques')
-    await userEvent.click(await canvas.findByTitle('Ouverture du lundi matin'))
+    await userEvent.click(
+      await canvas.findByRole('checkbox', { name: 'Ouvert le lundi matin' }),
+    )
     await cliquerSur(scenario, 'Enregistrer')
 
     await expect(await modificationEnvoyee(scenario)).toMatchObject({

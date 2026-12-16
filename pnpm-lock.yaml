@@ -572,6 +572,9 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@24.19.2)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+      vnu-jar:
+        specifier: 26.11.28
+        version: 26.11.28
 
 packages:
 
@@ -11283,6 +11286,11 @@ packages:
         optional: true
       jsdom:
         optional: true
+
+  vnu-jar@26.11.28:
+    resolution: {integrity: sha512-Y45W9C1/HXmfPIxBEh2fY+H5sJMUmwrF5qFxB2AzFTWO8Nj1mOy4lBT8zcB2WpeUvJolQoXGexsgi//n+benPA==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   vue-component-type-helpers@3.3.14:
     resolution: {integrity: sha512-Pq3+OnbCiPCHk0R7KSZrx+j/XXaUn2kSQ1epxq60w8CPbByLjC1EJgV51n4WY851sTXUVzsNMuitywdkdVyKjA==}
@@ -23858,6 +23866,8 @@ snapshots:
       '@vitest/ui': 5.1.2(vitest@5.1.2)
     transitivePeerDependencies:
       - msw
+
+  vnu-jar@26.11.28: {}
 
   vue-component-type-helpers@3.3.14: {}
 

@@ -108,16 +108,16 @@ export const LienPose: Story = {
 }
 
 export const GrasSignale: Story = {
-  name: 'Sélectionner un texte en gras active le bouton Gras',
+  name: 'Sélectionner un texte en gras enfonce le bouton Gras',
   tags: ['interaction'],
   render: () => <BarreEtEditeur contenu="<p><strong>La Coop</strong></p>" />,
   play: async (scenario) => {
     await selectionnerTout(scenario)
 
     await waitFor(() =>
-      expect(scenario.canvas.getByTestId('Gras-button')).toHaveClass(
-        'texte-riche__bouton--actif',
-      ),
+      expect(
+        scenario.canvas.getByRole('button', { name: 'Gras', pressed: true }),
+      ).toBeVisible(),
     )
   },
 }

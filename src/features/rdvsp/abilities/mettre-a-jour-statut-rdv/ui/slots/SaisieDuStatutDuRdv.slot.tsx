@@ -124,10 +124,10 @@ const SaisieDuStatutDuRdv = ({
             onClick={handleCreateCra}
             type="button"
           >
-            <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
+            <span className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
               Renseigner un CRA pour ce RDV
               <span className="fr-icon-edit-line saisie-du-statut-rdv__icone-d-action" />
-            </div>
+            </span>
           </Button>
           <hr className="fr-separator fr-separator-1px fr-my-2w" />
           <Button
@@ -136,10 +136,10 @@ const SaisieDuStatutDuRdv = ({
             type="button"
             onClick={() => handleUpdateStatus('seen')}
           >
-            <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
+            <span className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
               Je ne souhaite pas compléter de CRA pour ce RDV
               <span className="ri-file-check-line saisie-du-statut-rdv__icone-d-action" />
-            </div>
+            </span>
           </Button>
         </div>
 
@@ -152,20 +152,22 @@ const SaisieDuStatutDuRdv = ({
               'saisie-du-statut-rdv__annulation-collective fr-border fr-border-radius--8 fr-p-3w fr-width-full',
             )}
           >
-            <div className="fr-flex fr-flex-gap-3v fr-width-full">
-              <div className="saisie-du-statut-rdv__icone saisie-du-statut-rdv__icone--non-honore">
+            <span className="fr-flex fr-flex-gap-3v fr-width-full">
+              <span className="saisie-du-statut-rdv__icone saisie-du-statut-rdv__icone--non-honore">
                 <span
                   className="fr-icon-calendar-close-fill fr-icon--sm"
                   aria-hidden
                 />
-              </div>
-              <div>
-                <p className="fr-mb-0">Rendez-vous collectif annulé</p>
-                <p className="fr-text--xs fr-text-mention--grey fr-mb-0 fr-text--left">
+              </span>
+              <span>
+                <span className="fr-display-block fr-mb-0">
+                  Rendez-vous collectif annulé
+                </span>
+                <span className="fr-display-block fr-text--xs fr-text-mention--grey fr-mb-0 fr-text--left">
                   Le rendez-vous a dû être annulé
-                </p>
-              </div>
-            </div>
+                </span>
+              </span>
+            </span>
           </Button>
         ) : (
           <div className="fr-border fr-border-radius--8 fr-p-3w">
@@ -191,13 +193,13 @@ const SaisieDuStatutDuRdv = ({
               onClick={() => handleUpdateStatus('noshow')}
               type="button"
             >
-              <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
+              <span className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
                 Absence non excusée
                 <span
                   className="ri-user-forbid-line saisie-du-statut-rdv__icone-d-action"
                   aria-hidden
                 />
-              </div>
+              </span>
             </Button>
             <hr className="fr-separator fr-separator-1px fr-my-2w" />
 
@@ -207,13 +209,13 @@ const SaisieDuStatutDuRdv = ({
               onClick={() => handleUpdateStatus('excused')}
               type="button"
             >
-              <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
+              <span className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
                 Rendez-vous annulé à l'initiative du bénéficiaire
                 <span
                   className="ri-user-unfollow-line saisie-du-statut-rdv__icone-d-action"
                   aria-hidden
                 />
-              </div>
+              </span>
             </Button>
             <hr className="fr-separator fr-separator-1px fr-my-2w" />
 
@@ -223,13 +225,13 @@ const SaisieDuStatutDuRdv = ({
               onClick={() => handleUpdateStatus('revoked')}
               type="button"
             >
-              <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
+              <span className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full">
                 Rendez-vous annulé à l'initiative du service
                 <span
                   className="ri-calendar-close-line saisie-du-statut-rdv__icone-d-action"
                   aria-hidden
                 />
-              </div>
+              </span>
             </Button>
           </div>
         )}

@@ -12,15 +12,12 @@ import type { ProfilPresente } from '../presenters/profil.presenter'
 
 const toProgress = ({
   label,
-  count,
   proportion,
 }: {
   label: string
-  count?: number
   proportion: number
 }) => ({
   label,
-  ...(count === undefined ? {} : { count }),
   percentage: proportion,
 })
 
@@ -58,7 +55,6 @@ export const ProfilDesPersonnesAccompagnees = ({
             size="large"
             progress={beneficiaires.trancheAges.map(toProgress)}
             colors={tranchesAgeColors}
-            tooltipKey="tranches-age"
           />
         </div>
         <QuantifiedShareLegend
@@ -73,7 +69,6 @@ export const ProfilDesPersonnesAccompagnees = ({
             size="large"
             progress={beneficiaires.statutsSocial.map(toProgress)}
             colors={couleursDesStatuts}
-            tooltipKey="status-beneficiaires"
           />
         </div>
         <QuantifiedShareLegend

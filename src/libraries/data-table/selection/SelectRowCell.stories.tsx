@@ -7,7 +7,7 @@ const meta: Meta<typeof SelectRowCell> = {
   component: SelectRowCell,
   decorators: [
     (Story) => (
-      <DataTable>
+      <DataTable titre="Sélection">
         <tbody>
           <tr>
             <Story />

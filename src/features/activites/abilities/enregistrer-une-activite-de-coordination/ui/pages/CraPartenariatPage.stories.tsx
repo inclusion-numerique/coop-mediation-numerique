@@ -1,5 +1,5 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react'
-import { expect, waitFor } from 'storybook/test'
+import { expect, waitFor, within } from 'storybook/test'
 import { CREER_UN_TAG_DU_CRA_KEY } from '@/features/activites/action/creer-un-tag.key'
 import {
   RECHERCHER_DES_TAGS_DU_CRA_KEY,
@@ -168,15 +168,15 @@ const nouvelleSaisie = NouvelleSaisie.args ?? {}
 const cliquer = async ({ canvas, userEvent }: Scenario, nom: string) =>
   userEvent.click(await canvas.findByRole('button', { name: nom }))
 
-const choisirDansLaListe = async (
+const ajouterDepuisLaListe = async (
   { canvas, userEvent }: Scenario,
   liste: RegExp,
-  valeur: string,
-) =>
-  userEvent.selectOptions(
-    await canvas.findByRole('combobox', { name: liste }),
-    valeur,
-  )
+  choix: string,
+) => {
+  await userEvent.click(await canvas.findByRole('combobox', { name: liste }))
+  const proposees = within(await canvas.findByRole('listbox', { name: liste }))
+  await userEvent.click(await proposees.findByRole('option', { name: choix }))
+}
 
 const preciserAutre = async ({ canvas, userEvent }: Scenario, texte: string) =>
   userEvent.type(
@@ -212,7 +212,11 @@ const decrireLePartenaire = async (
 const mairie = { nom: 'Mairie fictive', type: 'Commune' }
 
 const remplirLObligatoire = async (scenario: Scenario) => {
-  await choisirDansLaListe(scenario, /Nature du partenariat/, 'RDVElu')
+  await ajouterDepuisLaListe(
+    scenario,
+    /Nature du partenariat/,
+    'Rendez-vous avec un·e élu·e',
+  )
   await decrireLePartenaire(scenario, 0, mairie)
 }
 
@@ -294,10 +298,7 @@ export const PartenaireRetire: Story = {
   play: async (scenario) => {
     await remplirLObligatoire(scenario)
     await ajouterLeHub(scenario)
-    const [retirerLePremier] = scenario.canvas.getAllByRole('button', {
-      name: 'Retirer',
-    })
-    await scenario.userEvent.click(retirerLePremier as HTMLElement)
+    await cliquer(scenario, 'Retirer le partenaire #1')
     await enregistrer(scenario)
 
     await expect(await premierEnvoi(scenario)).toMatchObject({
@@ -313,7 +314,7 @@ export const AutreNature: Story = {
   decorators: [enregistrementReussi],
   play: async (scenario) => {
     await remplirLObligatoire(scenario)
-    await choisirDansLaListe(scenario, /Nature du partenariat/, 'Autre')
+    await ajouterDepuisLaListe(scenario, /Nature du partenariat/, 'Autre')
     await enregistrer(scenario)
     await messageDErreur(scenario, 'Veuillez préciser la nature du partenariat')
     await preciserAutre(scenario, 'Mutualisation')

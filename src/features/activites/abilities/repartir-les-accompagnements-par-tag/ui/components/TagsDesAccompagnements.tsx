@@ -14,16 +14,12 @@ const toMaxProportion = (
 
 export const TagsDesAccompagnements = ({
   tags,
-  pourImpression = false,
 }: {
   tags: ReturnType<typeof parTagPresentes>
-  pourImpression?: boolean | undefined
 }) => (
   <ProgressItemList
     items={[...tags].sort(desc)}
     colors={tagsColor}
     maxProportion={tags.reduce(toMaxProportion, 0)}
-    oneLineLabel={!pourImpression}
-    tooltipKey={pourImpression ? undefined : 'tags'}
   />
 )

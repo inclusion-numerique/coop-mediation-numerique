@@ -26,81 +26,85 @@ export const ModalitesAccesAuServiceFields = withForm({
         <p className="fr-mb-4w fr-text--sm fr-text-mention--grey">
           Ces champs sont optionnels
         </p>
-        <p className="fr-mb-1v">Modalités d’accès</p>
-        <p className="fr-text-mention--grey fr-text--sm fr-mb-4v">
-          Indiquez comment bénéficier de ses services. Sélectionnez un ou
-          plusieurs choix.
-        </p>
 
         <div className="fr-flex fr-direction-column fr-flex-gap-6v">
-          <div className="fr-flex fr-direction-column fr-flex-gap-3v">
-            <form.AppField name="modalitesAcces.surPlace">
-              {(field) => (
-                <field.Checkbox
-                  className="fr-mb-0"
-                  isPending={isPending}
-                  isTiled={false}
-                  options={[{ label: 'Se présenter sur place', value: true }]}
-                />
-              )}
-            </form.AppField>
-
-            <form.AppField name="modalitesAcces.parTelephone">
-              {(field) => (
-                <field.Checkbox
-                  className="fr-mb-0"
-                  isPending={isPending}
-                  isTiled={false}
-                  options={[{ label: 'Téléphoner', value: true }]}
-                />
-              )}
-            </form.AppField>
-
-            {parTelephone && (
-              <form.AppField name="modalitesAcces.numeroTelephone">
+          <fieldset className="fr-fieldset--neutre">
+            <legend className="fr-mb-4v">
+              Modalités d’accès
+              <span className="fr-display-block fr-text-mention--grey fr-text--sm fr-mt-1v fr-mb-0">
+                Indiquez comment bénéficier de ses services. Sélectionnez un ou
+                plusieurs choix.
+              </span>
+            </legend>
+            <div className="fr-flex fr-direction-column fr-flex-gap-3v">
+              <form.AppField name="modalitesAcces.surPlace">
                 {(field) => (
-                  <field.Input
+                  <field.Checkbox
                     className="fr-mb-0"
                     isPending={isPending}
-                    label={
-                      <>
-                        Précisez le téléphone de contact <RedAsterisk />
-                      </>
-                    }
-                    hintText="Exemples : 06 00 00 00 00 ou 0600000000"
+                    isTiled={false}
+                    options={[{ label: 'Se présenter sur place', value: true }]}
                   />
                 )}
               </form.AppField>
-            )}
 
-            <form.AppField name="modalitesAcces.parMail">
-              {(field) => (
-                <field.Checkbox
-                  className="fr-mb-0"
-                  isPending={isPending}
-                  isTiled={false}
-                  options={[{ label: 'Contacter par mail', value: true }]}
-                />
-              )}
-            </form.AppField>
-
-            {parMail && (
-              <form.AppField name="modalitesAcces.adresseMail">
+              <form.AppField name="modalitesAcces.parTelephone">
                 {(field) => (
-                  <field.Input
+                  <field.Checkbox
                     className="fr-mb-0"
                     isPending={isPending}
-                    label={
-                      <>
-                        Précisez l’adresse mail de contact <RedAsterisk />
-                      </>
-                    }
-                    hintText="Format attendu : nom@domaine.fr"
+                    isTiled={false}
+                    options={[{ label: 'Téléphoner', value: true }]}
                   />
                 )}
               </form.AppField>
-            )}
-          </div>
+
+              {parTelephone && (
+                <form.AppField name="modalitesAcces.numeroTelephone">
+                  {(field) => (
+                    <field.Input
+                      className="fr-mb-0"
+                      isPending={isPending}
+                      label={
+                        <>
+                          Précisez le téléphone de contact <RedAsterisk />
+                        </>
+                      }
+                      hintText="Exemples : 06 00 00 00 00 ou 0600000000"
+                    />
+                  )}
+                </form.AppField>
+              )}
+
+              <form.AppField name="modalitesAcces.parMail">
+                {(field) => (
+                  <field.Checkbox
+                    className="fr-mb-0"
+                    isPending={isPending}
+                    isTiled={false}
+                    options={[{ label: 'Contacter par mail', value: true }]}
+                  />
+                )}
+              </form.AppField>
+
+              {parMail && (
+                <form.AppField name="modalitesAcces.adresseMail">
+                  {(field) => (
+                    <field.Input
+                      className="fr-mb-0"
+                      isPending={isPending}
+                      label={
+                        <>
+                          Précisez l’adresse mail de contact <RedAsterisk />
+                        </>
+                      }
+                      hintText="Format attendu : nom@domaine.fr"
+                    />
+                  )}
+                </form.AppField>
+              )}
+            </div>
+          </fieldset>
 
           <form.AppField name="fraisACharge">
             {(field) => (

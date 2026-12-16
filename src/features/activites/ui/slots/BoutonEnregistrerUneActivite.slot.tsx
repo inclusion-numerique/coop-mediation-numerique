@@ -5,6 +5,7 @@ export const BoutonEnregistrerUneActivite = () => (
   <Button
     type="button"
     {...ModaleDeSaisie.buttonProps}
+    id={`${ModaleDeSaisie.buttonProps.id}-acces-rapide`}
     className="fr-quick-action"
   >
     <span

@@ -53,7 +53,6 @@ export const AccessibilitePage = () => (
       <ul>
         <li>Passage de l&apos;audit RGAA</li>
       </ul>
-      <br />
       <h2>État de conformité</h2>
       <p>
         <strong>{projectTitle()}</strong> est{' '}
@@ -119,11 +118,8 @@ export const AccessibilitePage = () => (
         </li>
         <li>
           Envoyer un courrier par la poste (gratuit, ne pas mettre de
-          timbre)&nbsp;:
-          <br />
-          Défenseur des droits
-          <br />
-          Libre réponse 71120 75342 Paris CEDEX 07
+          timbre)&nbsp;: Défenseur des droits, Libre réponse 71120, 75342 Paris
+          CEDEX 07
         </li>
       </ul>
       <hr />

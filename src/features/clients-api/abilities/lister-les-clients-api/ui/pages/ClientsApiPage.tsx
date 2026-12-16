@@ -23,7 +23,7 @@ export const ClientsApiPage = ({
       <AdministrationTitle
         icon="ri-key-2-line"
         actions={
-          <div className="fr-flex fr-flex-gap-2v">
+          <div className="fr-flex fr-flex-wrap fr-flex-gap-2v">
             <BoutonDocumentation />
             <Button
               iconId="fr-icon-add-line"

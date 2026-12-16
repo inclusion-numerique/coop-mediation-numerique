@@ -33,9 +33,9 @@ export const LancerLesRelancesDInscription = () => {
   return (
     <div className="fr-grid-row fr-flex-gap-4v">
       <div className="fr-col">
-        <h4 className="fr-h6 fr-mb-2v">
+        <h3 className="fr-h6 fr-mb-2v">
           Envoyer les mails de relance aux utilisateurs en cours d’inscription
-        </h4>
+        </h3>
         <p className="fr-text--sm fr-mb-0">
           Cette action envoie des mails de relance aux utilisateurs qui n’ont
           pas encore finalisé leur inscription&nbsp;:

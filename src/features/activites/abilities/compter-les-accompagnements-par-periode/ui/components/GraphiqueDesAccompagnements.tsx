@@ -4,7 +4,9 @@ import Button from '@codegouvfr/react-dsfr/Button'
 import { SegmentedControl } from '@codegouvfr/react-dsfr/SegmentedControl'
 import { useState } from 'react'
 import { AccompagnementBarChart } from '@/features/activites/abilities/compter-les-accompagnements-par-periode/ui/components/AccompagnementBarChart'
+import { DonneesDuGraphique } from '@/libraries/data-table/table'
 import type { LabelAndCount } from '@/libraries/proportions'
+import { pointsDuGraphique } from '../presenters/points-du-graphique.presenter'
 
 export const GraphiqueDesAccompagnements = ({
   accompagnementsParMois,
@@ -16,10 +18,16 @@ export const GraphiqueDesAccompagnements = ({
   const [isAccompagnementCountByMonth, setIsAccompagnementCountByMonth] =
     useState(true)
 
+  const accompagnements = isAccompagnementCountByMonth
+    ? accompagnementsParMois
+    : accompagnementsParJour
+
+  const titre = `Nombre d’accompagnements par ${isAccompagnementCountByMonth ? 'mois' : 'jour'}`
+
   return (
     <div className="fr-col fr-border fr-pt-6v fr-pb-4v fr-px-8v fr-border-radius--16 fr-flex fr-direction-column">
       <div className="fr-mb-3w fr-flex fr-flex-wrap fr-justify-content-space-between fr-align-items-center fr-flex-gap-2v">
-        <div className="fr-mb-0 fr-flex fr-align-items-center fr-text--nowrap">
+        <div className="fr-mb-0 fr-flex fr-align-items-center">
           <h3 className="fr-text--lg fr-mb-0">Nombre d'accompagnements</h3>
           <Button
             className="fr-px-1v fr-ml-1v fr-no-print"
@@ -72,13 +80,19 @@ export const GraphiqueDesAccompagnements = ({
       </div>
       <div className="fr-flex-grow-1 zone-du-graphique">
         <AccompagnementBarChart
-          data={
-            isAccompagnementCountByMonth
-              ? accompagnementsParMois
-              : accompagnementsParJour
-          }
+          data={accompagnements}
+          libelle={`${titre}, données dans le tableau qui suit`}
         />
       </div>
+      <DonneesDuGraphique
+        titre={titre}
+        periode={isAccompagnementCountByMonth ? 'Mois' : 'Jour'}
+        series={['Accompagnements']}
+        lignes={pointsDuGraphique(accompagnements).map(({ label, count }) => ({
+          libelle: label,
+          valeurs: [count],
+        }))}
+      />
     </div>
   )
 }

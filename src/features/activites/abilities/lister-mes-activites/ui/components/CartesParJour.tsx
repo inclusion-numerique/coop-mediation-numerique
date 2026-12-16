@@ -14,16 +14,19 @@ export const CartesParJour = ({
       <h3 className="fr-text--xs fr-text-mention--grey fr-text--bold fr-text--uppercase fr-mt-6v fr-mb-4v">
         {jour}
       </h3>
-      {cartes.map((carte) =>
-        carte._tag === 'RendezVous' ? (
-          <CarteDeRendezVous
-            key={carte.carte.id}
-            carte={carte.carte}
-            renseignerLeStatut={renseignerLeStatut}
-          />
-        ) : (
-          <CarteDActivite key={carte.carte.id} carte={carte.carte} />
-        ),
-      )}
+      <ul className="fr-raw-list">
+        {cartes.map((carte) => (
+          <li key={carte.carte.id}>
+            {carte._tag === 'RendezVous' ? (
+              <CarteDeRendezVous
+                carte={carte.carte}
+                renseignerLeStatut={renseignerLeStatut}
+              />
+            ) : (
+              <CarteDActivite carte={carte.carte} />
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   ))

@@ -104,7 +104,7 @@ export const ExportStatistiques = ({
               <strong>{nombreDAccompagnements}</strong> accompagnements prêt à
               être exportés
             </p>
-            <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
+            <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
               <div
                 className="fr-background-alt--blue-france fr-p-3v fr-border-radius--8 fr-flex"
                 aria-hidden="true"
@@ -115,19 +115,21 @@ export const ExportStatistiques = ({
                 Liste des accompagnements
               </div>
               <Button
-                title="Télécharger liste des accompagnements au format xlsx"
                 priority="tertiary no outline"
                 iconId="fr-icon-download-line"
                 iconPosition="right"
                 onClick={onExportAccompagnementsXlsx}
               >
                 Tableur (xlsx)
+                <span className="fr-sr-only">
+                  &nbsp;: liste des accompagnements
+                </span>
               </Button>
             </div>
           </>
         )}
         {exportStatistiques && (
-          <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
+          <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
             <div
               className="fr-background-alt--blue-france fr-p-3v fr-border-radius--8 fr-flex"
               aria-hidden="true"
@@ -138,22 +140,21 @@ export const ExportStatistiques = ({
               Statistiques
             </div>
             <Button
-              title="Télécharger les statistiques d’accompagnement au format PDF"
               priority="tertiary no outline"
               iconId="fr-icon-download-line"
               iconPosition="right"
               onClick={onExportStatistiquesPdf}
             >
-              PDF
+              PDF<span className="fr-sr-only">&nbsp;: statistiques</span>
             </Button>
             <Button
-              title="Télécharger les statistiques d’accompagnement au format xlsx"
               priority="tertiary no outline"
               iconId="fr-icon-download-line"
               iconPosition="right"
               onClick={onExportStatistiquesXlsx}
             >
               Tableur (xlsx)
+              <span className="fr-sr-only">&nbsp;: statistiques</span>
             </Button>
           </div>
         )}

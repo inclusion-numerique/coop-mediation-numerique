@@ -33,7 +33,7 @@ export const SectionGenerale = ({
       </div>
       <div
         ref={captureRef}
-        className="fr-grid-row fr-flex-gap-6v fr-background-default--grey fr-border-radius--16"
+        className="statistiques-generales fr-grid-row fr-flex-gap-6v fr-background-default--grey fr-border-radius--16"
       >
         {chiffresCles}
         {graphique}

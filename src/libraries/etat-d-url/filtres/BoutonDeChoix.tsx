@@ -30,6 +30,7 @@ export const BoutonDeChoix = ({
         'fr-border-radius--4',
         actif && 'fr-background-alt--blue-france',
       )}
+      nativeButtonProps={{ 'aria-pressed': actif }}
       priority={actif ? 'secondary' : 'tertiary'}
       onClick={() =>
         ecrire({

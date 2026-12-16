@@ -5,7 +5,7 @@ export const niveauAtelierValues = NIVEAUX_D_ATELIER
 
 export type NiveauAtelier = (typeof niveauAtelierValues)[number]
 
-const niveauAtelierLabels: {
+export const niveauAtelierLabels: {
   [key in NiveauAtelier]: string
 } = {
   Debutant: 'Débutant',

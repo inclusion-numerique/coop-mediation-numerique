@@ -60,7 +60,10 @@ export const classeurDesBeneficiaires: ConstruireLeClasseurDesBeneficiaires<
 }) => {
   const workbook = new Excel.Workbook()
 
-  setWorkbookMetadata(workbook)
+  setWorkbookMetadata(workbook)({
+    worksheetGenerationDate,
+    titre: 'Mes bénéficiaires – La Coop de la médiation numérique',
+  })
 
   const worksheet = workbook.addWorksheet('Bénéficiaires')
 

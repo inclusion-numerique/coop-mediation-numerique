@@ -410,6 +410,7 @@
         "prisma.config.ts",
         "prisma/**/prisma.config.ts",
         "vitest.config.ts",
+        "vitest.stories.config.ts",
         "scripts/**",
         "cypress.config.ts"
       ],

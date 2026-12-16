@@ -7,7 +7,7 @@ export const LieuAccueillantPublicTitle = () => (
       />
     </div>
     <div>
-      <h2 className="fr-h4 fr-mb-0 fr-text-label--blue-france" id="description">
+      <h2 className="fr-h4 fr-mb-0 fr-text-label--blue-france">
         Lieu accueillant du public
       </h2>
       <p className="fr-text--sm fr-mb-0">

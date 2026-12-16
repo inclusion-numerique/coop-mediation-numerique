@@ -34,7 +34,7 @@ const LieuActiviteCard = <T extends string>({
         className,
       )}
     >
-      <div className="fr-flex fr-justify-content-space-between fr-align-items-center fr-mb-2v">
+      <div className="fr-flex fr-flex-wrap fr-flex-gap-2v fr-justify-content-space-between fr-align-items-center fr-mb-2v">
         {carte.miseAJour._tag === 'TropAncienne' ? (
           <div className="fr-flex fr-align-items-center fr-flex-gap-2v">
             <div
@@ -57,7 +57,7 @@ const LieuActiviteCard = <T extends string>({
           </p>
         )}
         {showActionButtons ? (
-          <span className="fr-flex fr-flex-gap-2v">
+          <span className="fr-flex fr-flex-wrap fr-flex-gap-2v">
             <Button
               size="small"
               priority="tertiary no outline"
@@ -76,9 +76,9 @@ const LieuActiviteCard = <T extends string>({
         )}
       </div>
 
-      <p className="fr-text--bold fr-text--lg fr-mb-2v fr-text-title--blue-france">
+      <h3 className="fr-text--bold fr-text--lg fr-mb-2v fr-text-title--blue-france">
         {carte.nom}
-      </p>
+      </h3>
 
       <p className="fr-text--sm fr-mb-4v fr-text-mention--grey fr-flex fr-align-items-center">
         <span className="ri-map-pin-2-line fr-mr-1w" aria-hidden />
@@ -92,6 +92,7 @@ const LieuActiviteCard = <T extends string>({
           </Badge>
         )}
         <CartographyIndicator
+          nom={carte.nom}
           status={carte.statutCartographie}
           structureCartographieNationaleId={lieu.identifiantCartographie}
           structureId={lieu.id}

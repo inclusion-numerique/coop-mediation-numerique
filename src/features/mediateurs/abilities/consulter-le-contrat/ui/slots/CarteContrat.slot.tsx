@@ -22,8 +22,8 @@ export const CarteContrat = ({
         <span className="fr-flex fr-flex-gap-3v fr-align-items-center fr-h6 fr-mb-0">
           <span className="fr-flex fr-background-alt--blue-france fr-p-1-5v fr-border-radius--8">
             <img
-              width="20px"
-              height="20px"
+              width={20}
+              height={20}
               src={
                 coordinateur
                   ? '/images/illustrations/role/coordination.svg'

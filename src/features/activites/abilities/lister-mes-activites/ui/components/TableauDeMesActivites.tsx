@@ -27,8 +27,13 @@ const Contenu = async ({
   const { decompte, lignes, total, lignesParPage } = await contenu
   return (
     <>
-      <p className="fr-text--bold fr-text--lg fr-my-6v">{decompte}</p>
-      <DataTable className="fr-table--nowrap fr-width-full fr-mb-8v">
+      <div role="status">
+        <h2 className="fr-text--bold fr-text--lg fr-my-6v">{decompte}</h2>
+      </div>
+      <DataTable
+        titre="Mes activités"
+        className="fr-table--nowrap fr-width-full fr-mb-8v"
+      >
         <EnTeteDuTableauDeMesActivites
           adresse={ADRESSE}
           parametres={parametres}

@@ -2,6 +2,19 @@
 
 import Button from '@codegouvfr/react-dsfr/Button'
 import { ReactNode, useState } from 'react'
+import { useFocusAuPremierChamp } from '../hooks/use-focus-au-premier-champ'
+
+const ChampsACompleter = ({
+  prendreLeFocus,
+  children,
+}: {
+  prendreLeFocus: boolean
+  children: ReactNode
+}) => (
+  <div ref={useFocusAuPremierChamp(prendreLeFocus)} className="fr-mt-2w">
+    {children}
+  </div>
+)
 
 export const CompleteFields = ({
   title,
@@ -44,7 +57,11 @@ export const CompleteFields = ({
         )}
       </div>
 
-      {canComplete && <div className="fr-mt-2w">{children}</div>}
+      {canComplete && (
+        <ChampsACompleter prendreLeFocus={!defaultCanComplete}>
+          {children}
+        </ChampsACompleter>
+      )}
     </div>
   )
 }

@@ -229,7 +229,7 @@ export const IdentiteDeLActeur = ({
       </modaleDInvitation.Component>
       <BackButton href={retourHref} />
       <div className="fr-flex fr-direction-column">
-        <div className="fr-flex fr-align-items-center fr-mb-3v">
+        <div className="fr-flex fr-flex-wrap fr-align-items-center fr-mb-3v">
           <p className="fr-mb-0 fr-text-mention--grey fr-text--sm">
             Profil créé le {dateAsDay(profilCreeLe)}&nbsp;&nbsp;·&nbsp;&nbsp;
           </p>
@@ -238,7 +238,7 @@ export const IdentiteDeLActeur = ({
         <h1 className="fr-h2 fr-page-title fr-mb-3v">{nomAffiche}</h1>
         <ProfilEtContact acteur={acteur} className="fr-mb-4v" />
       </div>
-      <div className="fr-flex fr-align-items-center fr-flex-gap-2v fr-mt-2v fr-mb-12v">
+      <div className="fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-2v fr-mt-2v fr-mb-12v">
         <ButtonsGroup
           className="fr-mb-0"
           buttonsSize="small"

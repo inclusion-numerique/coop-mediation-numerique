@@ -72,7 +72,7 @@ export const ChoixEnLigne = ({
               }
             />
             <label
-              className="fr-label fr-whitespace-nowrap"
+              className="fr-label"
               htmlFor={`filtre-${filtre.cle}-${valeur}`}
             >
               {libelle}

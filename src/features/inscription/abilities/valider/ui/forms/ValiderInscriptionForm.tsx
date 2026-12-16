@@ -74,7 +74,7 @@ const ValiderInscriptionForm = ({
                 options={[
                   {
                     label: (
-                      <>
+                      <span>
                         J’ai lu et j’accepte les{' '}
                         <a
                           href="/cgu"
@@ -84,7 +84,7 @@ const ValiderInscriptionForm = ({
                         >
                           conditions générales d’utilisation du service
                         </a>
-                      </>
+                      </span>
                     ),
                     value: true,
                   },

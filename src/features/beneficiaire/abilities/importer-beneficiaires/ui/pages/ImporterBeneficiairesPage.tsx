@@ -84,7 +84,7 @@ export const ImporterBeneficiairesPage = () => (
             <img
               className="fr-width-full fr-border-radius--8"
               src="/modeles/import-beneficiaires.png"
-              alt=""
+              alt="Début du modèle, avec une ligne d’exemple : colonnes Nom, Prénom et Année de naissance. Viennent ensuite Commune (nom, code INSEE et code postal), N° de téléphone, E-mail, Genre et Notes supplémentaires."
             />
           </div>
         </div>

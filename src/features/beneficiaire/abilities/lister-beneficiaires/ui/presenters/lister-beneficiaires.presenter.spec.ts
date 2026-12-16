@@ -9,7 +9,10 @@ import { Nom } from '@/features/beneficiaire/domain/nom'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
 import { StatutSocial } from '@/features/beneficiaire/domain/statut-social'
 import { TrancheAge } from '@/features/beneficiaire/domain/tranche-age'
-import { presentMesBeneficiaires } from './lister-beneficiaires.presenter'
+import {
+  presentMesBeneficiaires,
+  resumeDeLaListe,
+} from './lister-beneficiaires.presenter'
 
 const baseId = '00000000-0000-0000-0000-0000000000'
 
@@ -95,5 +98,29 @@ describe('presentMesBeneficiaires', () => {
       totalPages: 3,
       hasMultiplePages: true,
     })
+  })
+})
+
+describe('resumeDeLaListe', () => {
+  it('annonce le nombre de bénéficiaires trouvés', () => {
+    expect(
+      resumeDeLaListe({
+        tag: 'results',
+        rows: [],
+        pagination: {
+          currentPage: 1,
+          pageSize: 50,
+          totalItems: 12,
+          totalPages: 1,
+          hasMultiplePages: false,
+        },
+      }),
+    ).toBe('12 bénéficiaires dans la liste')
+  })
+
+  it('annonce une recherche sans résultat', () => {
+    expect(resumeDeLaListe({ tag: 'noResults', recherche: 'Zoé' })).toBe(
+      'Aucun bénéficiaire ne correspond à votre recherche',
+    )
   })
 })

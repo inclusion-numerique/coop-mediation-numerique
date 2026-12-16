@@ -22,14 +22,12 @@ export const LieuxDesAccompagnements = ({
           hideLabel: 'Réduire',
           count: 5,
         }}
-        truncateLabel
-        tooltipKey="lieux"
         order="desc"
         quantifiedShares={structures}
         color={nombreAccompagnementParLieuColor}
         style={{
           label: {
-            width: '244px',
+            maxWidth: '244px',
           },
         }}
       />

@@ -6,10 +6,12 @@ import type { ReactNode } from 'react'
  * fournit le contenu `<thead>`/`<tbody>` via `children`.
  */
 export const DataTable = ({
+  titre,
   className,
   tableClassName,
   children,
 }: {
+  titre: string
   className?: string
   tableClassName?: string
   children: ReactNode
@@ -24,7 +26,11 @@ export const DataTable = ({
     <div className="fr-table__wrapper">
       <div className="fr-table__container">
         <div className="fr-table__content">
-          <table className={tableClassName} data-fr-js-table-element="true">
+          <table
+            className={tableClassName}
+            aria-label={titre}
+            data-fr-js-table-element="true"
+          >
             {children}
           </table>
         </div>

@@ -25,7 +25,7 @@ const AdministrationInlineLabelsValues = ({
         <p className="fr-text--sm fr-mb-0">
           <strong>{label}&nbsp;:</strong>
         </p>
-        <div>{value}</div>
+        <div className="fr-min-width-0 fr-text--break-anywhere">{value}</div>
       </Fragment>
     ))}
   </div>

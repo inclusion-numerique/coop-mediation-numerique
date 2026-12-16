@@ -9,7 +9,8 @@ const Stars = ({
   className?: string | undefined
   max?: number | undefined
 }) => (
-  <div
+  <span
+    aria-hidden
     className={classNames(
       'fr-text-title--blue-france fr-flex fr-flex-nowrap',
       className,
@@ -35,7 +36,7 @@ const Stars = ({
           />
         ))
       : null}
-  </div>
+  </span>
 )
 
 export default Stars

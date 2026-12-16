@@ -78,17 +78,19 @@ const choisirLAdresse = async ({ canvas, userEvent }: Scenario) => {
   )
 }
 
-const choisirDans = (
+const choisirDans = async (
   { canvas, userEvent }: Scenario,
   liste: RegExp,
   choix: string,
-) =>
-  userEvent.selectOptions(canvas.getByRole('combobox', { name: liste }), choix)
+) => {
+  await userEvent.click(canvas.getByRole('combobox', { name: liste }))
+  await userEvent.click(await canvas.findByRole('option', { name: choix }))
+}
 
 const remplirLObligatoire = async (scenario: Scenario) => {
   await saisirLeNom(scenario)
   await choisirLAdresse(scenario)
-  await choisirDans(scenario, /Typologies/, 'TIERS_LIEUX')
+  await choisirDans(scenario, /Typologies/, 'Tiers lieu & coworking')
 }
 
 const publier = async ({ canvas, userEvent }: Scenario) => {
@@ -120,7 +122,9 @@ const cocher = ({ canvas, userEvent }: Scenario, nom: RegExp) =>
   userEvent.click(canvas.getByRole('checkbox', { name: nom }))
 
 const ouvrirOuFermerLeLundiMatin = ({ canvas, userEvent }: Scenario) =>
-  userEvent.click(canvas.getByTitle('Ouverture du lundi matin'))
+  userEvent.click(
+    canvas.getByRole('checkbox', { name: 'Ouvert le lundi matin' }),
+  )
 
 const creer = async ({ canvas, userEvent }: Scenario) =>
   userEvent.click(
@@ -234,11 +238,11 @@ export const Publication: Story = {
     await completer(scenario, 'Informations pratiques')
     await ouvrirOuFermerLeLundiMatin(scenario)
     await userEvent.type(
-      canvas.getByLabelText('Horaire d’ouverture du lundi matin'),
+      canvas.getByLabelText('Ouverture du lundi matin'),
       '09:00',
     )
     await userEvent.type(
-      canvas.getByLabelText('Horaire de fermeture du lundi matin'),
+      canvas.getByLabelText('Fermeture du lundi matin'),
       '12:00',
     )
     await completer(scenario, 'Modalités d’accès au service')
@@ -270,16 +274,16 @@ export const CreneauReferme: Story = {
     await completer(scenario, 'Informations pratiques')
     await ouvrirOuFermerLeLundiMatin(scenario)
     await userEvent.type(
-      canvas.getByLabelText('Horaire d’ouverture du lundi matin'),
+      canvas.getByLabelText('Ouverture du lundi matin'),
       '09:00',
     )
     await ouvrirOuFermerLeLundiMatin(scenario)
 
+    await expect(canvas.getByLabelText('Ouverture du lundi matin')).toHaveValue(
+      '',
+    )
     await expect(
-      canvas.getByLabelText('Horaire d’ouverture du lundi matin'),
-    ).toHaveValue('')
-    await expect(
-      canvas.getByLabelText('Horaire d’ouverture du lundi matin'),
+      canvas.getByLabelText('Ouverture du lundi matin'),
     ).toBeDisabled()
   },
 }

@@ -29,12 +29,8 @@ describe('ETQ Mediateur, je peux créer un CRA individuel', () => {
 
     cy.findByLabelText(/Pas de matériel/i).click({ force: true })
 
-    cy.findAllByLabelText(/Bureautique/i)
-      .eq(1)
-      .click({ force: true })
-    cy.findAllByLabelText(/Parentalité/i)
-      .eq(1)
-      .click({ force: true })
+    cy.findByLabelText(/Bureautique/i).click({ force: true })
+    cy.findByLabelText(/Parentalité/i).click({ force: true })
 
     cy.findByLabelText(/Autonome avec guidage/i).click({ force: true })
     cy.get('button[type="submit"]').contains('Enregistrer l’activité').click()

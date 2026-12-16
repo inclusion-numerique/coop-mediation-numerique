@@ -7,11 +7,11 @@
 }
 
 .proportions--barres {
-  grid-template-columns: auto auto auto 1fr;
+  grid-template-columns: auto auto auto minmax(4rem, 1fr);
 }
 
 .proportions--legende {
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
 }
 
 .proportions__ligne {
@@ -21,16 +21,7 @@
 .proportions__libelle {
   text-align: left;
   margin-bottom: 0;
-}
-
-.proportions__libelle--une-ligne {
-  white-space: nowrap;
-}
-
-.proportions__libelle--tronque {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .proportions__nombre,
@@ -41,4 +32,18 @@
 
 .proportions__barre {
   width: 100%;
+}
+
+@media (max-width: 36em) {
+  .proportions--barres {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+
+    .proportions__libelle {
+      max-width: none !important;
+    }
+
+    .proportions__barre {
+      grid-column: 1 / -1;
+    }
+  }
 }

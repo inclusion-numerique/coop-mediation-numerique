@@ -28,13 +28,7 @@ export const CommunesDeResidence = ({
             count: 5,
           }}
           quantifiedShares={communes}
-          oneLineLabel
           color={communeColor}
-          style={{
-            label: {
-              minWidth: '244px',
-            },
-          }}
         />
       </>
     )}

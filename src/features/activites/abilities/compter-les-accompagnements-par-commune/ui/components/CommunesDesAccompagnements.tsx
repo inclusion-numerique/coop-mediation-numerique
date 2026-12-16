@@ -22,14 +22,12 @@ export const CommunesDesAccompagnements = ({
           hideLabel: 'Réduire',
           count: 5,
         }}
-        truncateLabel
-        tooltipKey="communes"
         order="desc"
         quantifiedShares={communes}
         color={nombreAccompagnementParCommuneColor}
         style={{
           label: {
-            width: '244px',
+            maxWidth: '244px',
           },
         }}
       />

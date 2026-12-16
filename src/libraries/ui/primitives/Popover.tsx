@@ -43,7 +43,14 @@ export const Popover = ({
           onEscapeKeyDown={onEscapeKeyDown}
           onInteractOutside={onInteractOutside}
           align="start"
-          className="fr-background-default-light--alt-dark fr-tile--shadow fr-rounded-md fr-mt-4v fr-p-8v fr-border-radius--8"
+          collisionPadding={{ top: 16, right: 16, bottom: 16, left: 0 }}
+          style={{
+            boxSizing: 'border-box',
+            maxWidth: 'calc(100vw - 2rem)',
+            maxHeight: 'var(--radix-popover-content-available-height)',
+            overflow: 'auto',
+          }}
+          className="fr-index-2000 fr-background-default-light--alt-dark fr-tile--shadow fr-rounded-md fr-mt-4v fr-p-8v fr-border-radius--8"
         >
           {children}
         </RadixPopover.Content>

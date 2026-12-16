@@ -55,7 +55,7 @@ export const LienInvalide: Story = {
     await ouvrirLaModale(canvas.getByRole('button'), userEvent.click)
     await userEvent.click(screen.getByRole('button', { name: 'Modifier' }))
     await expect(
-      screen.getByText('Veuillez renseigner un lien valide'),
+      screen.getByText(/Veuillez renseigner un lien valide, par exemple/),
     ).toBeVisible()
   },
 }

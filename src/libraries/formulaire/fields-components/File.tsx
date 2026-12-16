@@ -3,7 +3,7 @@ import {
   type UploadProps as DsfrUploadProps,
 } from '@codegouvfr/react-dsfr/Upload'
 import { ChangeEvent } from 'react'
-import { useFieldContext } from '@/libraries/formulaire/form-context'
+import { useChamp } from '../hooks/use-champ'
 
 type FileProps = Omit<DsfrUploadProps, 'state' | 'stateRelatedMessage'> & {
   isPending: boolean
@@ -17,7 +17,7 @@ export const File = ({
   nativeInputProps,
   ...props
 }: FileProps) => {
-  const { name, state, handleBlur, handleChange } = useFieldContext<
+  const { name, state, handleBlur, handleChange } = useChamp<
     globalThis.File | undefined
   >()
   const errors: Error[] = state.meta.errors
@@ -27,7 +27,9 @@ export const File = ({
   return (
     <DsfrUpload
       state={hasErrors ? 'error' : 'default'}
-      {...(message === undefined ? {} : { stateRelatedMessage: message })}
+      {...(message === undefined
+        ? {}
+        : { stateRelatedMessage: <span role="alert">{message}</span> })}
       disabled={isPending || (disabled ?? false)}
       {...props}
       nativeInputProps={{

@@ -374,7 +374,7 @@ export const ParticipantRetire: Story = {
   play: async (scenario) => {
     await ajouterLeBeneficiaire(scenario)
     await totalDesParticipants(scenario, 1)
-    await cliquer(scenario, 'Camille Exemple')
+    await cliquer(scenario, 'Retirer Camille Exemple')
 
     await totalDesParticipants(scenario, 0)
   },

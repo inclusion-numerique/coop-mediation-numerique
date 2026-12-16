@@ -45,6 +45,7 @@ export type ComboBoxProps<TItem, TPayload extends object> = {
   defaultItems?: TItem[]
   defaultValue?: Partial<TItem>
   clearOnSelect?: boolean
+  proposable?: ((item: TItem) => boolean) | undefined
   onSelect?: ((item: TItem) => void) | undefined
   children: (props: {
     getLabelProps: UseComboboxReturnValue<TItem>['getLabelProps']
@@ -83,12 +84,15 @@ export const ComboBox = <TItem, TPayload extends object>({
   loadSuggestions,
   itemToString,
   clearOnSelect = false,
+  proposable = () => true,
   onSelect,
   children,
 }: ComboBoxProps<TItem, TPayload>) => {
-  const [{ items, payload }, setEtat] = useState<
+  const [{ items: suggestions, payload }, setEtat] = useState<
     EtatDesSuggestions<TItem, TPayload>
   >({ saisie: '', items: defaultItems, payload: {} as TPayload })
+
+  const items = suggestions.filter(proposable)
 
   const setItems: Dispatch<SetStateAction<TItem[]>> = (action) =>
     setEtat((etat) => ({
@@ -133,8 +137,9 @@ export const ComboBox = <TItem, TPayload extends object>({
         onSelect?.(selectedItem)
       if (!clearOnSelect) return
       setInputValue('')
-      setItems([])
+      setItems(defaultItems)
     },
+    ...(clearOnSelect ? { selectedItem: null } : {}),
     defaultInputValue: itemToString((defaultValue as TItem) ?? null),
   })
 

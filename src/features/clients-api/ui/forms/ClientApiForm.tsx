@@ -10,7 +10,7 @@ import {
   useHydrated,
 } from '@/libraries/formulaire/hooks'
 import type { MessagesDEchec, ServerActionResult } from '@/libraries/nextjs'
-import { RedAsterisk } from '@/libraries/ui/form'
+import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 import { createToast } from '@/libraries/ui/toast'
 import {
   ClientApiValidation,
@@ -68,6 +68,7 @@ export const ClientApiForm = <TCode extends string>({
   return (
     <form.AppForm>
       <form onSubmit={handleSubmit(form)}>
+        <RequiredFieldsDisclaimer as="p" className="fr-mb-6v" />
         <form.AppField name="nom">
           {(field) => (
             <field.Input

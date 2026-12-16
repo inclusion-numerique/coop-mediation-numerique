@@ -69,63 +69,65 @@ export const SectionModalitesAccesAuService = ({
       }
       edition={
         <div className="fr-flex fr-direction-column fr-flex-gap-6v">
-          <div className="fr-flex fr-direction-column fr-flex-gap-3v">
-            <p className="fr-label fr-text--medium fr-mb-0">
+          <fieldset className="fr-fieldset--neutre">
+            <legend className="fr-label fr-text--medium fr-mb-3v">
               Comment accéder au service ?
-            </p>
-            <form.AppField name="surPlace">
-              {(field) => (
-                <field.Checkbox
-                  className="fr-mb-0"
-                  isPending={isPending}
-                  isTiled={false}
-                  options={[{ label: 'Se présenter', value: true }]}
-                />
-              )}
-            </form.AppField>
-            <form.AppField name="parTelephone">
-              {(field) => (
-                <field.Checkbox
-                  className="fr-mb-0"
-                  isPending={isPending}
-                  isTiled={false}
-                  options={[{ label: 'Téléphoner', value: true }]}
-                />
-              )}
-            </form.AppField>
-            {parTelephone && (
-              <form.AppField name="numeroTelephone">
+            </legend>
+            <div className="fr-flex fr-direction-column fr-flex-gap-3v">
+              <form.AppField name="surPlace">
                 {(field) => (
-                  <field.Input
+                  <field.Checkbox
                     className="fr-mb-0"
-                    label="Numéro de téléphone"
                     isPending={isPending}
+                    isTiled={false}
+                    options={[{ label: 'Se présenter', value: true }]}
                   />
                 )}
               </form.AppField>
-            )}
-            <form.AppField name="parMail">
-              {(field) => (
-                <field.Checkbox
-                  className="fr-mb-0"
-                  isPending={isPending}
-                  isTiled={false}
-                  options={[{ label: 'Contacter par mail', value: true }]}
-                />
-              )}
-            </form.AppField>
-            {parMail && (
-              <form.AppField name="adresseMail">
+              <form.AppField name="parTelephone">
                 {(field) => (
-                  <field.Input
+                  <field.Checkbox
                     className="fr-mb-0"
-                    label="Adresse email"
                     isPending={isPending}
+                    isTiled={false}
+                    options={[{ label: 'Téléphoner', value: true }]}
                   />
                 )}
               </form.AppField>
-            )}
-          </div>
+              {parTelephone && (
+                <form.AppField name="numeroTelephone">
+                  {(field) => (
+                    <field.Input
+                      className="fr-mb-0"
+                      label="Numéro de téléphone"
+                      isPending={isPending}
+                    />
+                  )}
+                </form.AppField>
+              )}
+              <form.AppField name="parMail">
+                {(field) => (
+                  <field.Checkbox
+                    className="fr-mb-0"
+                    isPending={isPending}
+                    isTiled={false}
+                    options={[{ label: 'Contacter par mail', value: true }]}
+                  />
+                )}
+              </form.AppField>
+              {parMail && (
+                <form.AppField name="adresseMail">
+                  {(field) => (
+                    <field.Input
+                      className="fr-mb-0"
+                      label="Adresse email"
+                      isPending={isPending}
+                    />
+                  )}
+                </form.AppField>
+              )}
+            </div>
+          </fieldset>
           <form.AppField name="fraisACharge">
             {(field) => (
               <field.Checkbox

@@ -62,7 +62,12 @@ const Rubriques = ({ rubriques }: { rubriques: readonly Rubrique[] }) =>
         </ul>
       )}
       {rubrique._tag === 'Etoiles' && (
-        <Stars count={rubrique.etoiles} max={3} />
+        <div className="fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-2v">
+          <p className="fr-text--sm fr-text--medium fr-mb-0">
+            {rubrique.libelle}
+          </p>
+          <Stars count={rubrique.etoiles} max={3} />
+        </div>
       )}
       {rubrique._tag === 'Texte' && (
         <p className="fr-text--sm fr-mb-0 fr-text--medium">{rubrique.texte}</p>
@@ -271,14 +276,12 @@ export const DetailDeLActiviteModale = () => {
   return (
     <DetailDeLActiviteDynamicModal.Component
       title={
-        <div className="fr-flex fr-align-items-center">
-          <p className="fr-text--xs fr-text-default--grey fr-text--regular fr-mb-0 fr-py-2v">
-            Enregistrée le {detail.enregistreeLe}
-            {detail.modifieeLe !== null && (
-              <>&nbsp;&nbsp;|&nbsp; Modifiée le {detail.modifieeLe}</>
-            )}
-          </p>
-        </div>
+        <span className="fr-flex fr-text--xs fr-text-default--grey fr-text--regular fr-mb-0 fr-py-2v">
+          Enregistrée le {detail.enregistreeLe}
+          {detail.modifieeLe !== null && (
+            <>&nbsp;&nbsp;|&nbsp; Modifiée le {detail.modifieeLe}</>
+          )}
+        </span>
       }
       className="modale-de-detail"
       {...(confirmation

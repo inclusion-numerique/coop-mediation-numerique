@@ -49,7 +49,7 @@ pnpm test path/to/file.spec.ts                   # Single unit test file (no `--
 pnpm test:integration                            # Integration tests: hit DATABASE_URL, run them on a throwaway database
 pnpm test:integration path/to/file.integration.ts  # Single integration test
 pnpm test:cucumber                               # BDD scenarios: same database caveat as integration tests
-pnpm test:stories                                # Renders every Storybook story in Chromium and runs its play function; an accessibility violation found by axe fails the story
+pnpm test:stories                                # Renders every Storybook story in Chromium and runs its play function; an accessibility violation found by axe fails the story, and invalid HTML found by the W3C validator (needs Java) fails the run
 pnpm test:stories:captures                       # Same without the interaction stories, and compares screenshots with captures/ (git-ignored; add --update to rewrite them)
 pnpm test:interactions                           # Plays only the stories tagged `interaction`, which test a page or a slot by using it; add --coverage to measure them
 pnpm test:e2e                                    # E2E tests with Cypress, interactive

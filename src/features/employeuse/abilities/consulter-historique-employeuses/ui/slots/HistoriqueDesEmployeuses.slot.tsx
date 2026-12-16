@@ -14,19 +14,19 @@ import type { EmployeuseHistoriqueAffichage } from '../presenters/historique-emp
 const informationsDeLaStructure = ({
   structure,
 }: EmployeuseHistoriqueAffichage): LabelAndValue[] => [
-  { label: 'Nom', value: structure.nom },
   {
-    label: 'Id',
+    label: 'Nom',
     value: (
       <Link
         href={hrefDeLaStructureEmployeuse(structure.id)}
         target="_blank"
         rel="noreferrer"
       >
-        {structure.id}
+        {structure.nom}
       </Link>
     ),
   },
+  { label: 'Id', value: structure.id },
   { label: 'Adresse', value: structure.adresse || 'Non renseignée' },
   { label: 'Siret', value: structure.siret || 'Non renseigné' },
   { label: 'Rna', value: structure.rna || 'Non renseigné' },

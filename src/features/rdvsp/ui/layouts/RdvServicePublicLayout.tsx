@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { contentId } from '@/libraries/liens-d-evitement'
+import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
 
 export const RdvServicePublicLayout = ({
   children,
@@ -6,8 +8,12 @@ export const RdvServicePublicLayout = ({
   children: ReactNode
 }) => (
   <div className="fr-flex fr-direction-column fr-background-alt--blue-ecume fr-height-full">
-    <div className="fr-container fr-container--narrow fr-mb-20v">
+    <SkipLinksPortal />
+    <main
+      id={contentId}
+      className="fr-container fr-container--narrow fr-mb-20v"
+    >
       {children}
-    </div>
+    </main>
   </div>
 )

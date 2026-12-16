@@ -56,7 +56,6 @@ export const ConfidentialitePage = () => (
         données des bénéficiaires uniquement pour assurer leur suivi.
       </p>
 
-      <br />
       <h2>
         Quelles sont les données à caractère personnel que nous traitons ?
       </h2>
@@ -82,8 +81,6 @@ export const ConfidentialitePage = () => (
         </li>
       </ul>
 
-      <br />
-
       <h2>
         Qu’est-ce qui nous autorise à traiter des données à caractère personnel
         ?
@@ -101,12 +98,16 @@ export const ConfidentialitePage = () => (
         l’article L. 1231-2 du code général des collectivités territoriales.
       </p>
 
-      <br />
-
-      <h2>Pendant combien de temps conservons-nous vos données ?</h2>
+      <h2 id="durees-de-conservation">
+        Pendant combien de temps conservons-nous vos données ?
+      </h2>
 
       <div className="fr-table" data-fr-js-table="true">
-        <table className="data-table" data-fr-js-table-element="true">
+        <table
+          className="data-table"
+          data-fr-js-table-element="true"
+          aria-labelledby="durees-de-conservation"
+        >
           <thead>
             <tr>
               <th scope="col">Catégories de données</th>
@@ -115,32 +116,32 @@ export const ConfidentialitePage = () => (
           </thead>
           <tbody>
             <tr>
-              <th>Données relatives aux comptes des médiateurs</th>
+              <th scope="row">Données relatives aux comptes des médiateurs</th>
               <td>
                 2 ans après le dernier contact avec l'utilisateur, puis
                 anonymisation totale
               </td>
             </tr>
             <tr>
-              <th>Données relatives aux bénéficiaires</th>
+              <th scope="row">Données relatives aux bénéficiaires</th>
               <td>
                 2 ans après la dernière mise à jour des données, puis
                 anonymisation totale
               </td>
             </tr>
             <tr>
-              <th>Données d'accompagnement</th>
+              <th scope="row">Données d'accompagnement</th>
               <td>Conservation illimitée (anonymisées après 2 ans)</td>
             </tr>
             <tr>
-              <th>Données relatives à la lettre d'information</th>
+              <th scope="row">Données relatives à la lettre d'information</th>
               <td>
                 Jusqu’à la désinscription de l’utilisateur et 2 ans après sa
                 demande de désinscription
               </td>
             </tr>
             <tr>
-              <th>Données relatives au formulaire de contact</th>
+              <th scope="row">Données relatives au formulaire de contact</th>
               <td>2 ans après l’envoi du message par l’utilisateur</td>
             </tr>
           </tbody>
@@ -194,7 +195,7 @@ export const ConfidentialitePage = () => (
         numérique.
       </p>
 
-      <h2>Qui nous aide à traiter vos données ?</h2>
+      <h2 id="sous-traitants">Qui nous aide à traiter vos données ?</h2>
 
       <p>
         Certaines données sont communiquées à des « sous-traitants » qui
@@ -202,7 +203,11 @@ export const ConfidentialitePage = () => (
       </p>
 
       <div className="fr-table" data-fr-js-table="true">
-        <table className="data-table" data-fr-js-table-element="true">
+        <table
+          className="data-table"
+          data-fr-js-table-element="true"
+          aria-labelledby="sous-traitants"
+        >
           <thead>
             <tr>
               <th scope="col">Sous-traitant</th>
@@ -213,7 +218,7 @@ export const ConfidentialitePage = () => (
           </thead>
           <tbody>
             <tr>
-              <th>Scaleway</th>
+              <th scope="row">Scaleway</th>
               <td>Hébergement</td>
               <td>France</td>
               <td>
@@ -228,7 +233,7 @@ export const ConfidentialitePage = () => (
               </td>
             </tr>
             <tr>
-              <th>Brevo</th>
+              <th scope="row">Brevo</th>
               <td>Gestion de la lettre d’information</td>
               <td>France</td>
               <td>
@@ -286,9 +291,9 @@ export const ConfidentialitePage = () => (
 
       <div className="fr-mb-3w" id="piwik-consent">
         <iframe
-          title="Matomo"
-          style={{ border: 0, height: 200, width: 600 }}
-          src="https://matomo.incubateur.anct.gouv.fr/index.php?module=CoreAdminHome&action=optOut&language=en&backgroundColor=&fontColor=&fontSize=16px&fontFamily=Helvetica"
+          title="Refuser la mesure d’audience Matomo"
+          style={{ border: 0, height: 200, width: '100%', maxWidth: 600 }}
+          src="https://matomo.incubateur.anct.gouv.fr/index.php?module=CoreAdminHome&action=optOut&language=fr&backgroundColor=&fontColor=&fontSize=16px&fontFamily=Helvetica"
         />
       </div>
 
@@ -315,7 +320,6 @@ export const ConfidentialitePage = () => (
           </a>
         </li>
       </ul>
-      <p />
 
       <h2>
         Quelles sont les mesures de sécurité que nous avons mis en place ?

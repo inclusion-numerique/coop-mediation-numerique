@@ -16,6 +16,7 @@ type RenduDuComboBox = Parameters<
 export const RechercheDeLieu = ({
   isPending,
   onCreer,
+  erreur,
   getLabelProps,
   getInputProps,
   getToggleButtonProps,
@@ -24,6 +25,7 @@ export const RechercheDeLieu = ({
 }: RenduDuComboBox & {
   isPending: boolean
   onCreer: (recherche: string) => void
+  erreur?: string | undefined
 }) => {
   const { recherche, enCours, enEchec, nonAffiches } = payload
   const rechercheFaite =
@@ -83,6 +85,9 @@ export const RechercheDeLieu = ({
           />
         }
         isConnected={false}
+        {...(erreur === undefined
+          ? {}
+          : { state: 'error' as const, stateRelatedMessage: erreur })}
         isPending={isPending}
         nativeLabelProps={getLabelProps()}
         nativeInputProps={getInputProps()}

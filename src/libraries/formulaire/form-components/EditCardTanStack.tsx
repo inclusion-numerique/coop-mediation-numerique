@@ -6,8 +6,16 @@ import type { AnyFormApi } from '@tanstack/react-form'
 import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { Suspense, useState } from 'react'
+import {
+  useFocusALaFermeture,
+  useFocusAuPremierChamp,
+} from '@/libraries/ui/hooks'
 import { Card } from '../../ui/components'
 import { handleSubmit } from '../hooks/handle-submit'
+
+const Edition = ({ children }: { children: ReactNode }) => (
+  <div ref={useFocusAuPremierChamp(true)}>{children}</div>
+)
 
 const EditCardTanStack = ({
   id,
@@ -46,6 +54,7 @@ const EditCardTanStack = ({
 }) => {
   const router = useRouter()
   const [editMode, setEditMode] = useState(false)
+  const boutonModifier = useFocusALaFermeture<HTMLButtonElement>(editMode)
 
   return (
     <Card
@@ -58,6 +67,7 @@ const EditCardTanStack = ({
         !editMode &&
         canEdit && (
           <Button
+            ref={boutonModifier}
             data-testid="edit-card-button"
             size="small"
             priority="tertiary no outline"
@@ -85,7 +95,9 @@ const EditCardTanStack = ({
             }
           }}
         >
-          <Suspense>{edition}</Suspense>
+          <Suspense>
+            <Edition>{edition}</Edition>
+          </Suspense>
           <ButtonsGroup
             inlineLayoutWhen="always"
             alignment="right"

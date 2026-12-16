@@ -8,9 +8,11 @@ import { libelleDesLieux } from '../../../../ui/presenters/profil.presenter'
 export const CarteDActeur = ({
   acteur,
   departement,
+  titreAs: Titre = 'h3',
 }: {
   acteur: Acteur
   departement: string
+  titreAs?: 'h3' | 'h4' | undefined
 }) => {
   const nombreDeLieux = acteur.profil.mediation?.nombreDeLieux ?? 0
 
@@ -19,9 +21,9 @@ export const CarteDActeur = ({
       id={acteur.acteurId}
       className="fr-acteur-card fr-enlarge-link fr-border-bottom fr-pt-4v fr-px-2v fr-pb-6v"
     >
-      <p className="fr-text--bold fr-text--lg fr-mb-2v fr-text-title--blue-france">
+      <Titre className="fr-text--bold fr-text--lg fr-mb-2v fr-text-title--blue-france">
         {acteur.nomAffiche}
-      </p>
+      </Titre>
       <ProfilEtContact
         acteur={acteur}
         compact

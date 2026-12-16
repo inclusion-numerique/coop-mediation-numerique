@@ -2,6 +2,7 @@
 
 import Button from '@codegouvfr/react-dsfr/Button'
 import { type ReactNode, useEffect, useRef } from 'react'
+import { idDuNomDuTag } from '../presenters/nom-du-tag.presenter'
 
 export const MenuDActionsDuTag = ({
   tagId,
@@ -11,6 +12,7 @@ export const MenuDActionsDuTag = ({
   children: ReactNode
 }) => {
   const boutonRef = useRef<HTMLButtonElement>(null)
+  const boutonId = `tag-actions-${tagId}`
   const menuRef = useRef<HTMLDivElement>(null)
 
   const fermer = () => {
@@ -36,12 +38,14 @@ export const MenuDActionsDuTag = ({
     <div className="fr-position-relative">
       <Button
         type="button"
+        id={boutonId}
+        aria-labelledby={`${boutonId} ${idDuNomDuTag(tagId)}`}
         aria-expanded="false"
         aria-controls={`tag-actions-menu-${tagId}`}
         priority="tertiary no outline"
         size="small"
         title="Actions"
-        aria-label="Actions"
+        aria-label="Actions sur le tag"
         iconId="fr-icon-more-fill"
         ref={boutonRef}
       />

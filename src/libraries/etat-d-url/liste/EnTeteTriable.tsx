@@ -12,15 +12,17 @@ export const EnTeteTriable = ({
   lien: LienDeTri
   className?: string | undefined
 }) => {
-  const montant = actif && ordre === 'asc'
+  const montant = ordre === 'desc'
+  const sens = montant ? 'ascending' : 'descending'
+  const fleche = montant ? 'fr-icon-arrow-up-line' : 'fr-icon-arrow-down-line'
 
   return (
-    <th scope="col" className={className}>
+    <th scope="col" className={className} aria-sort={actif ? sens : undefined}>
       <Link
         className={classNames('lien-de-tri', {
           'lien-de-tri--inactif': !actif,
         })}
-        title={`Trier par ${libelle}, ordre ${montant ? 'décroissant' : 'croissant'}`}
+        title={`Trier par ${libelle}, ordre ${ordre === 'asc' ? 'croissant' : 'décroissant'}`}
         href={routeConstruite(href)}
         scroll={false}
       >
@@ -28,7 +30,7 @@ export const EnTeteTriable = ({
         <span
           className={classNames(
             'lien-de-tri__fleche',
-            montant ? 'fr-icon-arrow-up-line' : 'fr-icon-arrow-down-line',
+            actif ? fleche : 'fr-icon-arrow-up-down-line',
             'fr-icon--sm',
           )}
           aria-hidden="true"

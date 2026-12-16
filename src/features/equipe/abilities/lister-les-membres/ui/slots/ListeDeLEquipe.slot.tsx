@@ -34,7 +34,7 @@ export const ListeDeLEquipe = ({
 
   return (
     <>
-      <div className="fr-my-4v fr-flex fr-flex-gap-4v fr-justify-content-space-between fr-align-items-center">
+      <div className="fr-my-4v fr-flex fr-flex-wrap fr-flex-nowrap-md fr-flex-gap-4v fr-justify-content-space-between fr-align-items-center">
         <ChampDeRecherche
           className="fr-flex-grow-1"
           placeholder="Rechercher par nom ou adresse e-mail"

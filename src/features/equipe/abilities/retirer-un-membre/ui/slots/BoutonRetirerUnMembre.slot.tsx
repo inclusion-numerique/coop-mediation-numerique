@@ -98,8 +98,8 @@ const BoutonRetirerUnMembre = ({
           document.body,
         )}
       <Button
-        title="Retirer ce membre de mon équipe"
-        aria-label="Retirer ce membre de mon équipe"
+        title={`Retirer ${nomAffiche} de mon équipe`}
+        aria-label={`Retirer ${nomAffiche} de mon équipe`}
         size="small"
         priority="tertiary"
         {...buttonProps}

@@ -1,3 +1,4 @@
+export { AideContextuelle } from './AideContextuelle'
 export type { CalendarProps } from './calendar/Calendar'
 export { Calendar } from './calendar/Calendar'
 export type { DateRange } from './calendar/DateRangePicker'

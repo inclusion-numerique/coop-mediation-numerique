@@ -35,7 +35,7 @@ import {
   routeConstruite,
 } from '@/libraries/nextjs'
 import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
-import { Options } from '@/libraries/ui/primitives'
+import { AideContextuelle, Options } from '@/libraries/ui/primitives'
 import { createToast } from '@/libraries/ui/toast'
 
 const anneeSaisie = (
@@ -268,27 +268,13 @@ const BeneficiaireForm = <TCode extends string = never>({
                       max: anneeNaissanceMax,
                       step: 1,
                     }}
-                    label={
-                      <>
-                        Année de naissance
-                        <button
-                          type="button"
-                          className="fr-btn--tooltip fr-btn"
-                          aria-describedby="annee-naissance-tooltip"
-                        >
-                          Information typologies
-                        </button>
-                        <span
-                          className="fr-tooltip fr-placement"
-                          id="annee-naissance-tooltip"
-                          role="tooltip"
-                          aria-hidden
-                        >
-                          L’année de naissance permet d’éviter les doublons de
-                          bénéficiaires (en cas d’homonyme) et de compléter la
-                          tranche d’âge automatiquement.
-                        </span>
-                      </>
+                    label="Année de naissance"
+                    aide={
+                      <AideContextuelle libelle="année de naissance">
+                        L’année de naissance permet d’éviter les doublons de
+                        bénéficiaires (en cas d’homonyme) et de compléter la
+                        tranche d’âge automatiquement.
+                      </AideContextuelle>
                     }
                   />
                 )}
@@ -315,6 +301,7 @@ const BeneficiaireForm = <TCode extends string = never>({
                     className="fr-flex-grow-1 fr-flex-basis-0 fr-mb-0"
                     isPending={isPending || pasDeTelephone}
                     label="Numéro de téléphone"
+                    hintText="Exemple : 06 00 00 00 00"
                   />
                 )}
               </form.AppField>
@@ -340,6 +327,7 @@ const BeneficiaireForm = <TCode extends string = never>({
                     isPending={isPending}
                     nativeInputProps={{ type: 'email' }}
                     label="E-mail"
+                    hintText="Format attendu : nom@domaine.fr"
                   />
                 )}
               </form.AppField>
@@ -387,7 +375,6 @@ const BeneficiaireForm = <TCode extends string = never>({
                             type="button"
                             iconId="fr-icon-close-line"
                             priority="tertiary no outline"
-                            className="fr-border-top fr-border-bottom"
                             onClick={() => {
                               field.setValue(null)
                               setInputValue('')
@@ -420,7 +407,8 @@ const BeneficiaireForm = <TCode extends string = never>({
               <field.RadioButtons
                 className="fr-mb-12v"
                 classes={{
-                  content: 'fr-display-grid fr-grid--3x1 fr-grid-gap-2v',
+                  content:
+                    'fr-display-grid fr-grid--1x1 fr-grid-md--3x1 fr-grid-gap-2v',
                 }}
                 isPending={isPending}
                 options={genreOptions}

@@ -11,8 +11,3 @@ export const Ecran: Story = {
   name: 'Écran',
   render: () => <TagsDesAccompagnements tags={[]} />,
 }
-
-export const Imprime: Story = {
-  name: 'Imprimé',
-  render: () => <TagsDesAccompagnements tags={[]} pourImpression />,
-}

@@ -69,6 +69,22 @@ concerné, dans la configuration du linter.
 Ces contrôles ne détectent qu'une partie des défauts : ils ne remplacent pas un
 audit RGAA.
 
+### Un HTML invalide bloque la fusion
+
+Le HTML de chaque story passe au validateur du W3C, celui qu'un audit RGAA
+emploie. Axe n'a plus de règle pour la validité du code, et le linter lit
+chaque fichier seul : aucun des deux ne voit un bloc placé dans un bouton trois
+composants plus haut.
+
+Les écarts produits par une dépendance, que le dépôt ne peut pas corriger, sont
+écartés par une liste qui nomme la dépendance en cause. Tout autre écart se
+corrige.
+
+Les pages réelles ne sont pas validées une par une : leurs blocs ont leurs
+stories, qui montrent aussi les états ouverts, sans serveur ni base. Un
+identifiant en double entre deux blocs assemblés par la route peut échapper au
+contrôle.
+
 ### Une interaction se teste dans la story
 
 Afficher un écran ne dit pas qu'il fonctionne. Les stories qui testent un

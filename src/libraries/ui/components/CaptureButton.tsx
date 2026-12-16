@@ -23,6 +23,15 @@ const downloadCapture =
     URL.revokeObjectURL(url)
   }
 
+const sansLesElementsExclus = async (zone: HTMLElement) => {
+  zone.classList.add('capture-en-cours')
+  try {
+    return await snapdom.toCanvas(zone, { filter })
+  } finally {
+    zone.classList.remove('capture-en-cours')
+  }
+}
+
 type CaptureButtonProps = ButtonProps.Common &
   ButtonProps.IconOnly &
   ButtonProps.AsButton & {
@@ -41,7 +50,7 @@ export const CaptureButton = ({
 }: CaptureButtonProps) => {
   const handleDownload = async () => {
     if (!captureRef.current) return
-    const canvas = await snapdom.toCanvas(captureRef.current, { filter })
+    const canvas = await sansLesElementsExclus(captureRef.current)
     canvas.toBlob(downloadCapture(captureName, includeDate), 'image/png', 1.0)
   }
 

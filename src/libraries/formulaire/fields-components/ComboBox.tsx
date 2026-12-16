@@ -19,6 +19,7 @@ export type ComboBoxProps<TItem, TPayload extends object> = ComboBoxBaseProps<
   TPayload
 > & {
   isPending: boolean
+  multiple?: boolean
   itemToKey: (item: TItem) => string
   resetValue?: Partial<TItem> | TItem[] | null
   onSelect?: ((item: TItem) => void) | undefined
@@ -41,7 +42,11 @@ export const ComboBox = <TItem, TPayload extends object>(
 ) => {
   const { state, setValue, setMeta } = useFieldContext<TItem>()
 
-  const isMultipleSelection = getMultipleSelection(state)
+  const isMultipleSelection =
+    comboBoxProps.multiple === true || getMultipleSelection(state)
+  const selection = getMultipleSelection(state) ? state.value : []
+
+  const valeurVide = (comboBoxProps.resetValue ?? null) as TItem
 
   const appendValue = (value: TItem, values: TItem[]): void => {
     if (values.some(alreadyExist(comboBoxProps)(value))) return
@@ -54,7 +59,9 @@ export const ComboBox = <TItem, TPayload extends object>(
       .includes(comboBoxProps.itemToKey(defaultItem))
 
   const valeur =
-    (state.value ? comboBoxProps.itemToKey(state.value) : null) ?? SANS_VALEUR
+    (state.value && !isMultipleSelection
+      ? comboBoxProps.itemToKey(state.value)
+      : null) ?? SANS_VALEUR
 
   const [suivi, setSuivi] = useState({
     valeur,
@@ -77,7 +84,8 @@ export const ComboBox = <TItem, TPayload extends object>(
       {...comboBoxProps}
       onSelect={undefined}
       clearOnSelect={isMultipleSelection}
-      defaultValue={state.value}
+      proposable={isMultipleSelection ? notSelectedIn(selection) : undefined}
+      {...(isMultipleSelection ? {} : { defaultValue: state.value })}
     >
       {({
         getLabelProps,
@@ -105,18 +113,15 @@ export const ComboBox = <TItem, TPayload extends object>(
 
             const resetItemsToDefault = () => {
               if (isMultipleSelection) {
-                setItems(
-                  comboBoxProps.defaultItems?.filter(
-                    notSelectedIn(state.value),
-                  ) ?? [],
-                )
+                setItems(comboBoxProps.defaultItems ?? [])
                 return
               }
               if (aUneValeur) {
                 setItems(comboBoxProps.defaultItems ?? [])
                 return
               }
-              setValue((comboBoxProps.resetValue ?? null) as TItem)
+              if (isEqual(state.value ?? null, valeurVide)) return
+              setValue(valeurVide)
             }
 
             return getInputProps({
@@ -129,7 +134,7 @@ export const ComboBox = <TItem, TPayload extends object>(
               onInput: () => {
                 if (isMultipleSelection) return
                 setSuivi({ ...suivi, saisieEnCours: true })
-                setValue((comboBoxProps.resetValue ?? null) as TItem)
+                setValue(valeurVide)
               },
               onBlur: () => {
                 setMeta({ ...state.meta, isBlurred: true })
@@ -138,7 +143,7 @@ export const ComboBox = <TItem, TPayload extends object>(
               onKeyDown: (e: KeyboardEvent<HTMLInputElement>): void => {
                 if (e.key !== 'Enter' || highlightedItem == null) return
                 isMultipleSelection
-                  ? appendValue(highlightedItem, state.value)
+                  ? appendValue(highlightedItem, selection)
                   : setValue(highlightedItem)
                 comboBoxProps.onSelect?.(highlightedItem)
               },
@@ -153,7 +158,7 @@ export const ComboBox = <TItem, TPayload extends object>(
                 const item = options?.item
                 if (item == null) return
                 isMultipleSelection
-                  ? appendValue(item, state.value)
+                  ? appendValue(item, selection)
                   : setValue(item)
                 comboBoxProps.onSelect?.(item)
               },

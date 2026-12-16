@@ -24,6 +24,7 @@ export namespace InputProps {
     id?: string | undefined
     label: ReactNode
     info?: ReactNode | undefined
+    aide?: ReactNode | undefined
     hintText?: ReactNode | undefined
     hideLabel?: boolean | undefined
     disabled?: boolean | undefined
@@ -96,6 +97,7 @@ export const Input = memo(
       id,
       label,
       info,
+      aide,
       hintText,
       hideLabel,
       disabled = false,
@@ -132,7 +134,24 @@ export const Input = memo(
     })()
 
     const messageId = `${inputId}-desc-error`
+    const infoId = `${inputId}-info`
     const messagesGroupId = `${inputId}-messages-group`
+
+    const libelle = Boolean(label || hintText) && (
+      <label
+        className={cx(
+          fr.cx('fr-label', hideLabel && 'fr-sr-only'),
+          aide === undefined && classes.label,
+        )}
+        htmlFor={inputId}
+        {...(nativeLabelProps as {})}
+      >
+        {label}
+        {hintText !== undefined && (
+          <span className="fr-hint-text">{hintText}</span>
+        )}
+      </label>
+    )
 
     return (
       <div
@@ -161,20 +180,18 @@ export const Input = memo(
         id={id}
         {...rest}
       >
-        {Boolean(label || hintText) && (
-          <label
+        {aide === undefined ? (
+          libelle
+        ) : (
+          <div
             className={cx(
-              fr.cx('fr-label', hideLabel && 'fr-sr-only'),
+              'fr-label fr-flex fr-align-items-center',
               classes.label,
             )}
-            htmlFor={inputId}
-            {...(nativeLabelProps as {})}
           >
-            {label}
-            {hintText !== undefined && (
-              <span className="fr-hint-text">{hintText}</span>
-            )}
-          </label>
+            {libelle}
+            {aide}
+          </div>
         )}
         {(() => {
           const nativeInputOrTextArea = (
@@ -213,6 +230,7 @@ export const Input = memo(
               aria-describedby={
                 [
                   state !== 'default' ? messageId : undefined,
+                  info ? infoId : undefined,
                   nativeInputOrTextAreaProps['aria-describedby'],
                 ]
                   .filter((value) => value !== undefined)
@@ -260,14 +278,11 @@ export const Input = memo(
             nativeInputOrTextArea
           )
         })()}
-        <div
-          id={messagesGroupId}
-          className={fr.cx('fr-messages-group')}
-          aria-live="polite"
-        >
+        <div id={messagesGroupId} className={fr.cx('fr-messages-group')}>
           {state !== 'default' && (
             <p
               id={messageId}
+              role={state === 'error' ? 'alert' : 'status'}
               className={cx(
                 fr.cx(
                   (() => {
@@ -290,7 +305,11 @@ export const Input = memo(
             </p>
           )}
         </div>
-        {info && <span className="fr-hint-text fr-mt-1v fr-mb-0">{info}</span>}
+        {info && (
+          <span id={infoId} className="fr-hint-text fr-mt-1v fr-mb-0">
+            {info}
+          </span>
+        )}
       </div>
     )
   }),

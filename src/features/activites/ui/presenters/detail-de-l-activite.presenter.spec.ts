@@ -11,6 +11,7 @@ import {
   EmployeuseId,
   LienAgent,
   MediateurId,
+  NiveauDAtelier,
   NomDeFamille,
   NomDeTag,
   Notes,
@@ -23,7 +24,10 @@ import {
   ThematiqueDeMediation,
   TitreDAtelier,
 } from '../../domain'
-import { detailDeLActivite } from './detail-de-l-activite.presenter'
+import {
+  detailDeLActivite,
+  intituleDuDetail,
+} from './detail-de-l-activite.presenter'
 
 const instant = new Date('2026-03-03T10:15:00.000Z')
 const suivi = BeneficiaireId('b0000000-0000-4000-8000-000000000001')
@@ -96,7 +100,9 @@ const accompagnementSuivi = (): ActiviteConsultee => ({
   },
 })
 
-const atelierMixte = (): ActiviteConsultee => {
+const atelierMixte = (
+  niveau: NiveauDAtelier | null = null,
+): ActiviteConsultee => {
   if (!anonymes.success) throw new Error(anonymes.error._tag)
   return {
     activite: {
@@ -119,7 +125,7 @@ const atelierMixte = (): ActiviteConsultee => {
       creation: instant,
       modification: new Date('2026-03-04T08:00:00.000Z'),
       titre: TitreDAtelier('Découvrir sa messagerie'),
-      niveau: null,
+      niveau,
       participants: { suivis: [suivi], anonymes: anonymes.data },
     },
     affichage: {
@@ -226,5 +232,28 @@ describe('détail d’une activité', () => {
         ],
       },
     })
+  })
+
+  it('nomme en toutes lettres le niveau d’un atelier', () => {
+    expect(
+      detailDeLActivite(
+        atelierMixte(NiveauDAtelier('Intermediaire')),
+        'Europe/Paris',
+      ).rubriques.at(-1),
+    ).toEqual({
+      _tag: 'Etoiles',
+      titre: 'Niveau de l’atelier',
+      etoiles: 2,
+      libelle: 'Intermédiaire',
+    })
+  })
+
+  it('intitule le bouton du détail par le type et le jour de l’activité', () => {
+    expect(
+      intituleDuDetail({
+        titre: 'Accompagnement individuel',
+        jour: 'mardi 3 mars 2026',
+      }),
+    ).toBe('Voir le détail : Accompagnement individuel, mardi 3 mars 2026')
   })
 })

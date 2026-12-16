@@ -62,11 +62,11 @@ const Card = <T extends string>({
     <div className="fr-card__body">
       <div className={classNames('fr-card__content', classes.frame?.content)}>
         {title && (
-          <div className="fr-flex fr-justify-content-space-between fr-flex-gap-6v">
-            <div>
+          <div className="fr-flex fr-flex-wrap fr-flex-nowrap-md fr-justify-content-space-between fr-flex-gap-6v">
+            <div className="fr-min-width-0">
               <CardTitle className="fr-card__title fr-flex fr-justify-content-space-between fr-flex-gap-6v">
                 {href ? (
-                  <Link href={href} target={isExternal ? '_blank' : ''}>
+                  <Link href={href} target={isExternal ? '_blank' : '_self'}>
                     {title}
                   </Link>
                 ) : (

@@ -26,7 +26,7 @@ const FormatDExport = ({
   titre: string
   children: ReactNode
 }) => (
-  <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
+  <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
     <div
       className="fr-background-alt--blue-france fr-p-3v fr-border-radius--8 fr-flex"
       aria-hidden="true"
@@ -121,33 +121,34 @@ export const BoutonDExport = ({
           titre="Liste des accompagnements"
         >
           <Button
-            title="Télécharger la liste des accompagnements au format xlsx"
             priority="tertiary no outline"
             iconId="fr-icon-download-line"
             iconPosition="right"
             onClick={exporterLesAccompagnements}
           >
             Tableur (xlsx)
+            <span className="fr-sr-only">
+              &nbsp;: liste des accompagnements
+            </span>
           </Button>
         </FormatDExport>
         <FormatDExport icone="fr-icon-chat-poll-fill" titre="Statistiques">
           <Button
-            title="Télécharger les statistiques d’accompagnement au format PDF"
             priority="tertiary no outline"
             iconId="fr-icon-download-line"
             iconPosition="right"
             onClick={imprimerLesStatistiques}
           >
-            PDF
+            PDF<span className="fr-sr-only">&nbsp;: statistiques</span>
           </Button>
           <Button
-            title="Télécharger les statistiques d’accompagnement au format xlsx"
             priority="tertiary no outline"
             iconId="fr-icon-download-line"
             iconPosition="right"
             onClick={exporterLesStatistiques}
           >
             Tableur (xlsx)
+            <span className="fr-sr-only">&nbsp;: statistiques</span>
           </Button>
         </FormatDExport>
       </ModaleDExport.Component>

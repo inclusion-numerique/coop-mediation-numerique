@@ -21,14 +21,14 @@ export const MigrationPage = () => (
                 src="/images/services/conseillers-numerique-logo.svg"
                 alt=""
               />
-              <span>
+              <p className="fr-mb-0">
                 Les adresses e-mails professionnelles{' '}
                 <span className="fr-text--bold fr-text--nowrap">
                   @conseiller-numerique.fr
                 </span>{' '}
                 ainsi que l’ancienne version de l’espace Coop ont été supprimées
                 aujourd’hui.
-              </span>
+              </p>
             </div>
             <p className="fr-text--xl fr-mb-10v">
               Nous vous invitons à créer votre compte sur la nouvelle version de
@@ -52,9 +52,9 @@ export const MigrationPage = () => (
                 backgroundColor="var(--blue-france-925-125)"
                 className="fr-mr-3v"
               />
-              <div className="fr-text--lg fr-text--medium fr-mb-0">
+              <p className="fr-text--lg fr-text--medium fr-mb-0">
                 La Coop de la médiation numérique
-              </div>
+              </p>
             </div>
             <img
               className="fr-border-radius--16 fr-responsive-img"

@@ -26,13 +26,3 @@ export const Ecran: Story = {
     <DemarchesDesAccompagnements thematiquesDemarches={thematiquesDemarches} />
   ),
 }
-
-export const Imprime: Story = {
-  name: 'Imprimé',
-  render: () => (
-    <DemarchesDesAccompagnements
-      thematiquesDemarches={thematiquesDemarches}
-      pourImpression
-    />
-  ),
-}

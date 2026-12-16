@@ -49,7 +49,9 @@ const ouvrirLaModale = async ({ canvas, userEvent }: Scenario) => {
     ).toHaveAttribute('data-fr-js-modal'),
   )
   await userEvent.click(
-    canvas.getByRole('button', { name: 'Retirer ce membre de mon équipe' }),
+    canvas.getByRole('button', {
+      name: 'Retirer Camille Martin de mon équipe',
+    }),
   )
   return within(
     await screen.findByRole('dialog', {

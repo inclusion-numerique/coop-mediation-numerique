@@ -13,7 +13,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { DonneesDuGraphique } from '@/libraries/data-table/table'
 import { numberToString } from '@/libraries/nombre'
+import { lignesDuTableau } from '../presenters/lignes-du-tableau.presenter'
 import CustomTooltip from './CustomTooltip'
 
 export type LegendeDesStatistiques<T extends object = object> = {
@@ -30,7 +32,7 @@ export type ChartSerie = {
   key: string
 }
 
-export type DonneesDuGraphique =
+export type DonneesDuMois =
   | {
       mois: string
     }
@@ -38,6 +40,10 @@ export type DonneesDuGraphique =
 
 const valeurDe = (ligne: object, cle: PropertyKey): unknown =>
   Object.entries(ligne).find(([nom]) => nom === String(cle))?.[1]
+
+const GRADUATION = { fill: 'var(--text-mention-grey)' }
+
+const LISERE = 'var(--background-default-grey)'
 
 const remplissage = (couleur: { fill: string } | undefined) =>
   couleur === undefined ? {} : { fill: couleur.fill }
@@ -69,10 +75,9 @@ const StatisticsTooltip = <T extends object>({
   />
 )
 
-const nextTitleMap = new Map<
-  'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div',
-  'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div'
->([
+type NiveauDeTitre = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div'
+
+const nextTitleMap = new Map<NiveauDeTitre, 'h2' | 'h3' | 'h4' | 'h5' | 'h6'>([
   ['h1', 'h2'],
   ['h2', 'h3'],
   ['h3', 'h4'],
@@ -89,11 +94,11 @@ export const MonthChart = ({
   runningTotal,
 }: {
   title: string
-  nextForTitleAs: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div'
+  nextForTitleAs: NiveauDeTitre
   chartColors: { fill: string }[]
   series: ChartSerie[]
-  counts: DonneesDuGraphique[]
-  runningTotal?: DonneesDuGraphique[] | undefined
+  counts: DonneesDuMois[]
+  runningTotal?: DonneesDuMois[] | undefined
 }) => {
   const [isCumulative, setIsCumulative] = useState(false)
 
@@ -109,6 +114,14 @@ export const MonthChart = ({
     label,
     key,
   }))
+
+  const titreDuTableau = `${title}, ${isCumulative ? 'en cumulé' : 'par mois'}`
+
+  const restitution = {
+    accessibilityLayer: false,
+    role: 'img',
+    'aria-label': `${titreDuTableau}, données dans le tableau qui suit`,
+  }
 
   return (
     <>
@@ -145,6 +158,7 @@ export const MonthChart = ({
         <ResponsiveContainer width="100%" height="100%">
           {isCumulative ? (
             <AreaChart
+              {...restitution}
               {...(runningTotal === undefined ? {} : { data: runningTotal })}
             >
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -153,10 +167,12 @@ export const MonthChart = ({
                 dataKey={xAxisDataKey.toString()}
                 interval={0}
                 fontSize={10}
+                tick={GRADUATION}
               />
               <YAxis
                 width={54}
                 fontSize={10}
+                tick={GRADUATION}
                 tickFormatter={numberToString}
                 allowDecimals={false}
               />
@@ -164,23 +180,27 @@ export const MonthChart = ({
                 <Area
                   key={dataKey.toString()}
                   stackId="stack-0"
+                  stroke={LISERE}
+                  fillOpacity={1}
                   dataKey={dataKey.toString()}
                   {...remplissage(chartColors[index])}
                 />
               ))}
             </AreaChart>
           ) : (
-            <BarChart data={counts}>
+            <BarChart {...restitution} data={counts}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
               {StatisticsTooltip({ tooltipLabelDataKey, legends })}
               <XAxis
                 dataKey={xAxisDataKey.toString()}
                 interval={0}
                 fontSize={10}
+                tick={GRADUATION}
               />
               <YAxis
                 width={54}
                 fontSize={10}
+                tick={GRADUATION}
                 tickFormatter={numberToString}
                 allowDecimals={false}
               />
@@ -189,6 +209,7 @@ export const MonthChart = ({
                   key={dataKey.toString()}
                   stackId="stack-0"
                   barSize={35}
+                  stroke={LISERE}
                   dataKey={dataKey.toString()}
                   {...remplissage(chartColors[index])}
                 />
@@ -197,6 +218,16 @@ export const MonthChart = ({
           )}
         </ResponsiveContainer>
       </div>
+      <DonneesDuGraphique
+        titre={titreDuTableau}
+        titreAs={nextTitleMap.get(ChartTitle)}
+        periode="Mois"
+        series={series.map(({ label }) => label)}
+        lignes={lignesDuTableau(
+          isCumulative ? (runningTotal ?? []) : counts,
+          dataKeys,
+        )}
+      />
     </>
   )
 }

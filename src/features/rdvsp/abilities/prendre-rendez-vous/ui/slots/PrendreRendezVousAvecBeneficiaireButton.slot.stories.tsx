@@ -67,7 +67,7 @@ export const Demande: Story = {
 }
 
 export const FicheNonMiseAJour: Story = {
-  name: 'Une fiche non mise à jour est signalée avant de partir',
+  name: 'Une fiche non mise à jour est signalée, et la personne choisit quand partir',
   decorators: [
     quiRepond(
       ServerActionSuccess({
@@ -82,6 +82,11 @@ export const FicheNonMiseAJour: Story = {
     await scenario.canvas.findByText(
       'Le rendez-vous est demandé. L’e-mail n’a pas pu être mis à jour chez RDV Service Public : l’usager s’est déjà connecté avec le sien.',
     )
+    await expect(
+      scenario.canvas.getByRole('button', {
+        name: 'Continuer vers RDV Service Public',
+      }),
+    ).toHaveFocus()
   },
 }
 

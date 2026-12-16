@@ -72,8 +72,8 @@ export const SectionInformationsPratiques = ({
               />
             )}
           </form.AppField>
-          <fieldset className="fr-fieldset fr-mb-0">
-            <legend className="fr-fieldset__legend fr-text--regular fr-mb-2w">
+          <fieldset className="fr-fieldset--neutre fr-mt-4v">
+            <legend className="fr-text--regular fr-mb-2w">
               Horaires d’ouverture
             </legend>
             <form.AppForm>

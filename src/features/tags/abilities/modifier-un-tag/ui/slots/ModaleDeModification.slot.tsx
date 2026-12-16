@@ -7,7 +7,7 @@ import { useEffect } from 'react'
 import { handleSubmit, useAppForm } from '@/libraries/formulaire/hooks'
 import { inject } from '@/libraries/nextjs/injection'
 import { createDynamicModal } from '@/libraries/ui/components'
-import { RedAsterisk } from '@/libraries/ui/form'
+import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import {
@@ -121,6 +121,7 @@ const FormulaireDeModification = ({ tag }: { tag: TagAffiche }) => {
               }
             />
           )}
+          <RequiredFieldsDisclaimer as="p" className="fr-mb-4v" />
           <form.AppField name="nom">
             {(field) => (
               <field.Input

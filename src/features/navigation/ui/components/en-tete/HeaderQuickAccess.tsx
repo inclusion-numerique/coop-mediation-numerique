@@ -1,7 +1,7 @@
 'use client'
 
 import { Popover } from 'radix-ui'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Pictogram } from '@/libraries/pictograms'
 import {
   AbcDiagLogo,
@@ -47,6 +47,7 @@ const tools: { label: string; href: string; icon: Pictogram }[] = [
 
 export const HeaderQuickAccess = () => {
   const [open, setOpen] = useState(false)
+  const titreId = useId()
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
@@ -61,26 +62,35 @@ export const HeaderQuickAccess = () => {
         </button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={8} className="acces-rapide">
-          <p className="fr-text--bold fr-text--sm fr-text--uppercase fr-mb-3w fr-text-label--blue-france fr-text--center">
+        <Popover.Content
+          align="end"
+          sideOffset={8}
+          className="acces-rapide"
+          aria-labelledby={titreId}
+        >
+          <p
+            id={titreId}
+            className="fr-text--bold fr-text--sm fr-text--uppercase fr-mb-3w fr-text-label--blue-france fr-text--center"
+          >
             Accès rapide à mes outils
           </p>
-          <div className="acces-rapide__grille fr-display-grid fr-grid-cols-3">
+          <ul className="acces-rapide__grille fr-raw-list fr-display-grid fr-grid-cols-3">
             {tools.map((tool) => (
-              <a
-                key={tool.label}
-                href={tool.href}
-                target="_blank"
-                rel="noreferrer"
-                className="acces-rapide__outil"
-              >
-                <div className="acces-rapide__icone">
-                  <tool.icon width={40} height={40} />
-                </div>
-                <span className="acces-rapide__libelle">{tool.label}</span>
-              </a>
+              <li key={tool.label}>
+                <a
+                  href={tool.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="acces-rapide__outil"
+                >
+                  <span className="acces-rapide__icone" aria-hidden>
+                    <tool.icon width={40} height={40} />
+                  </span>
+                  <span className="acces-rapide__libelle">{tool.label}</span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

@@ -1,13 +1,14 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import Link from 'next/link'
+import { contentId } from '@/libraries/liens-d-evitement'
 import { LogoCoop } from '@/libraries/ui/components'
 import { CloseButton } from '../components/CloseButton'
 
 export const BienvenuePage = ({ pageSuivante }: { pageSuivante: string }) => (
   <div className="fr-layout fr-background-alt--blue-france">
-    <div className="fr-layout__inner">
+    <main id={contentId} className="fr-layout__inner">
       <div className=" fr-container--narrow fr-m-auto">
-        <div className="fr-background-default--grey fr-p-6w fr-border-radius--16 fr-mx-3w fr-text--center ">
+        <div className="fr-background-default--grey fr-p-6w fr-border-radius--16 fr-mx-md-3w fr-text--center ">
           <LogoCoop className="fr-mb-6w" />
           <div className="fr-mb-6w">
             <h1 className="fr-h3 fr-mb-1w fr-text-title--blue-france">
@@ -33,6 +34,6 @@ export const BienvenuePage = ({ pageSuivante }: { pageSuivante: string }) => (
         </div>
       </div>
       <CloseButton closeHref="/coop" />
-    </div>
+    </main>
   </div>
 )

@@ -39,6 +39,7 @@ allowBuilds:
   core-js-pure: false
   puppeteer: false
   yarn: false
+  vnu-jar: false
   vue-demi: false
 
 dedupePeerDependents: false

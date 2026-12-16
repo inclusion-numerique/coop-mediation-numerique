@@ -15,11 +15,11 @@ export const ActivitesDeCoordinationListe = ({
   pagination: Readonly<Record<string, string>>
   lignesParPage: number
 }) =>
-  jours.length === 0 ? (
-    <CoordinationEmptyState isFiltered={filtre} />
+  jours.length === 0 && !filtre ? (
+    <CoordinationEmptyState />
   ) : (
     <div>
-      <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full fr-my-6v">
+      <div role="status" className="fr-my-6v">
         <h2 className="fr-text--bold fr-text--lg fr-mb-0">{titre}</h2>
       </div>
       {jours.map(({ cle, jour, cartes }) => (
@@ -27,18 +27,24 @@ export const ActivitesDeCoordinationListe = ({
           <h3 className="fr-text--xs fr-text-mention--grey fr-text--bold fr-text--uppercase fr-mt-6v fr-mb-4v">
             {jour}
           </h3>
-          {cartes.map((carte) => (
-            <CarteDeCoordination key={carte.id} carte={carte} />
-          ))}
+          <ul className="fr-raw-list">
+            {cartes.map((carte) => (
+              <li key={carte.id}>
+                <CarteDeCoordination carte={carte} />
+              </li>
+            ))}
+          </ul>
         </div>
       ))}
-      <PaginationDesActivites
-        className="fr-mt-12v"
-        adresse="/coop/mes-coordinations"
-        parametres={pagination}
-        total={total}
-        lignesParPage={lignesParPage}
-      />
+      {jours.length > 0 && (
+        <PaginationDesActivites
+          className="fr-mt-12v"
+          adresse="/coop/mes-coordinations"
+          parametres={pagination}
+          total={total}
+          lignesParPage={lignesParPage}
+        />
+      )}
       <DetailDeCoordinationModale />
     </div>
   )

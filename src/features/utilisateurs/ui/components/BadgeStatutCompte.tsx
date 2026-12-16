@@ -6,7 +6,7 @@ import {
 } from '../presenters/statut-compte.presenter'
 
 export const BadgeStatutCompte = ({ statut }: { statut: StatutCompte }) => (
-  <Badge small severity={severiteDuStatut(statut)}>
+  <Badge as="span" small severity={severiteDuStatut(statut)}>
     {libelleDuStatut(statut)}
   </Badge>
 )

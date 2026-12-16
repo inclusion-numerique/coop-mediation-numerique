@@ -19,7 +19,7 @@ export const AbcDiagLogo: Pictogram = ({
         y1=".77"
         x2="23.303"
         y2="34.816"
-        id="2753f3de"
+        id="degrade-2753f3de"
         gradientTransform="scale(.80172 1.24732)"
         gradientUnits="userSpaceOnUse"
       >
@@ -31,7 +31,7 @@ export const AbcDiagLogo: Pictogram = ({
         y1="8.039"
         x2="113.928"
         y2="21.539"
-        id="2f4856ca"
+        id="degrade-2f4856ca"
         gradientTransform="scale(.4557 2.19443)"
         gradientUnits="userSpaceOnUse"
       >
@@ -43,7 +43,7 @@ export const AbcDiagLogo: Pictogram = ({
         y1="15.002"
         x2="91.232"
         y2="42.728"
-        id="0136b67e"
+        id="degrade-0136b67e"
         gradientTransform="scale(.89615 1.11588)"
         gradientUnits="userSpaceOnUse"
       >
@@ -72,7 +72,7 @@ export const AbcDiagLogo: Pictogram = ({
         />
         <path
           d="M33.686.96c2.944 0 3.68.737 3.68 3.68v36.957c0 11.692-6.868 17.497-18.642 17.497C6.214 59.094 0 53.29 0 41.597v-7.032C0 22.71 5.723 16.741 17.088 16.741c5.724 0 9.73 1.799 11.938 5.315V4.64c0-2.943.736-3.68 3.68-3.68zM18.642 24.59c-7.931 0-10.22 2.944-10.22 9.812v7.031c0 6.869 2.125 9.73 10.22 9.73s10.384-2.943 10.384-9.73v-7.031c0-6.868-2.453-9.812-10.384-9.812"
-          fill="url(#2753f3de)"
+          fill="url(#degrade-2753f3de)"
           transform="translate(160.357)"
         />
         <path
@@ -81,12 +81,12 @@ export const AbcDiagLogo: Pictogram = ({
         />
         <path
           d="M52.448 58.195c2.944 0 3.68-.736 3.68-3.68V21.32c0-2.944-.736-3.68-3.68-3.68h-1.063c-2.943 0-3.68.736-3.68 3.68v33.195c0 2.944.737 3.68 3.68 3.68z"
-          fill="url(#2f4856ca)"
+          fill="url(#degrade-2f4856ca)"
           transform="translate(160.357)"
         />
         <path
           d="M80.286 16.741c11.855 0 18.478 3.68 18.478 13.41v15.861c0 9.076-5.315 13.082-17.415 13.082-11.039 0-16.598-4.17-16.598-12.591 0-8.749 5.887-12.346 16.68-12.346h8.993V30.15c0-4.824-3.189-6.214-9.648-6.214q-4.905 0-8.585.736c-2.371.409-3.025-.082-3.025-2.616V20.91c0-2.371.654-3.107 2.943-3.516a51 51 0 0 1 8.177-.654m10.138 23.793H81.43c-5.641 0-8.258 1.635-8.258 5.805 0 4.334 3.107 5.642 8.013 5.642 6.132 0 9.24-1.227 9.24-6.378z"
-          fill="url(#0136b67e)"
+          fill="url(#degrade-0136b67e)"
           transform="translate(160.357)"
         />
         <path

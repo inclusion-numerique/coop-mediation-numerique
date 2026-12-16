@@ -6,6 +6,10 @@
   }
 }
 
+.fr-modal__body {
+  scroll-padding-bottom: 9rem;
+}
+
 .fr-modal--overflow-visible {
   .fr-container {
     overflow: visible !important;

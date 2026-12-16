@@ -6,11 +6,13 @@ import { TooltipIcon } from '@/libraries/ui/components'
 import type { StatutCartographie } from '../presenters/statut-cartographie.presenter'
 
 const CartographyIndicator = ({
+  nom,
   status,
   structureCartographieNationaleId,
   structureId,
   className,
 }: {
+  nom: string
   status: StatutCartographie
   structureCartographieNationaleId?: string | null
   structureId: string
@@ -37,6 +39,7 @@ const CartographyIndicator = ({
           aria-hidden
         />
         Voir sur la cartographie
+        <span className="fr-sr-only">&nbsp;: {nom}</span>
       </Link>
     )
   }
@@ -84,6 +87,7 @@ const CartographyIndicator = ({
         >
           <span className="ri-loader-2-line fr-mr-1v" aria-hidden />
           Infos en cours de mise à jour sur la cartographie
+          <span className="fr-sr-only">&nbsp;: {nom}</span>
           <TooltipIcon tooltipId={tooltipId} />
         </Link>
         <span

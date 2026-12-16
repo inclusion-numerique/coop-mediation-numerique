@@ -14,3 +14,7 @@
     }
   }
 }
+
+.capture-en-cours .fr-no-print {
+  display: none !important;
+}

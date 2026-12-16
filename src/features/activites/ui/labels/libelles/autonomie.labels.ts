@@ -5,7 +5,7 @@ export const autonomieValues = AUTONOMIES
 
 export type Autonomie = (typeof autonomieValues)[number]
 
-const autonomieLabels: {
+export const autonomieLabels: {
   [key in Autonomie]: string
 } = {
   EntierementAccompagne: 'Avec guidage',

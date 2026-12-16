@@ -35,12 +35,8 @@ describe('ETQ Mediateur, je peux créer un CRA collectif', () => {
 
     cy.findByLabelText(/Pas de matériel/i).click({ force: true })
 
-    cy.findAllByLabelText(/Bureautique/i)
-      .eq(1)
-      .click({ force: true })
-    cy.findAllByLabelText(/Parentalité/i)
-      .eq(1)
-      .click({ force: true })
+    cy.findByLabelText(/Bureautique/i).click({ force: true })
+    cy.findByLabelText(/Parentalité/i).click({ force: true })
 
     cy.findByLabelText(/Avancé/i).click({ force: true })
 

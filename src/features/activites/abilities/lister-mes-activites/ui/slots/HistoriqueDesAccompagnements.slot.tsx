@@ -23,6 +23,7 @@ export const HistoriqueDesAccompagnements = ({
   renseignerLeStatut: RenseignerLeStatut
 }) => (
   <>
+    <h2 className="fr-sr-only">Historique des accompagnements</h2>
     <CartesParJour jours={jours} renseignerLeStatut={renseignerLeStatut} />
     <PaginationDesActivites
       className="fr-mt-12v"

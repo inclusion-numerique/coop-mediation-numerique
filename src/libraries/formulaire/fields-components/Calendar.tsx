@@ -31,7 +31,9 @@ export const Calendar = ({ isPending, ...props }: CalendarProps) => {
         {...props}
       />
       {errors.length > 0 && (
-        <p className="fr-error-text">{errors[0]?.message}</p>
+        <p role="alert" className="fr-error-text">
+          {errors[0]?.message}
+        </p>
       )}
     </>
   )

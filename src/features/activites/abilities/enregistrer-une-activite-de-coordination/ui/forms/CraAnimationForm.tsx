@@ -28,6 +28,7 @@ import { replaceRouteWithoutRerender } from '@/libraries/navigateur'
 import { inject } from '@/libraries/nextjs/injection'
 import type { SelectOption } from '@/libraries/ui'
 import { RedAsterisk } from '@/libraries/ui/form'
+import { AideContextuelle } from '@/libraries/ui/primitives'
 import { createToast } from '@/libraries/ui/toast'
 import { ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ECHECS } from '../labels/enregistrer-une-activite-de-coordination-echecs.labels'
 
@@ -219,32 +220,11 @@ const CraAnimationForm = ({
                         wrap: 'fr-col-12 fr-col-md-2 fr-col-sm-3 fr-mt-0',
                         nativeInputOrTextArea: 'fr-input--plus-minus',
                       }}
-                      label={
-                        <>
-                          Médiateur·ice·s numérique·s{' '}
-                          <Button
-                            className="fr-px-1v fr-ml-1v"
-                            title="Plus d’information à propos des médiateurs numériques"
-                            aria-label="Plus d’information à propos des médiateurs numériques"
-                            priority="tertiary no outline"
-                            size="small"
-                            type="button"
-                            aria-describedby="tooltip-mediateurs-numeriques"
-                          >
-                            <span
-                              className="ri-information-line fr-text--lg"
-                              aria-hidden
-                            />
-                          </Button>
-                          <span
-                            className="fr-tooltip fr-placement"
-                            id="tooltip-mediateurs-numeriques"
-                            role="tooltip"
-                            aria-hidden
-                          >
-                            Médiateurs numériques et conseillers numériques
-                          </span>
-                        </>
+                      label="Médiateur·ice·s numérique·s"
+                      aide={
+                        <AideContextuelle libelle="Médiateur·ice·s numérique·s">
+                          Médiateurs numériques et conseillers numériques
+                        </AideContextuelle>
                       }
                       addTitle="Ajouter un médiateur ou une médiatrice numérique"
                       removeTitle="Retirer un un médiateur ou une médiatrice numérique"
@@ -265,33 +245,12 @@ const CraAnimationForm = ({
                         wrap: 'fr-col-12 fr-col-md-2 fr-col-sm-3 fr-mt-0',
                         nativeInputOrTextArea: 'fr-input--plus-minus',
                       }}
-                      label={
-                        <>
-                          Structure·s{' '}
-                          <Button
-                            className="fr-px-1v fr-ml-1v"
-                            title="Plus d’information à propos des structures"
-                            aria-label="Plus d’information à propos des structures"
-                            priority="tertiary no outline"
-                            size="small"
-                            type="button"
-                            aria-describedby="tooltip-structures"
-                          >
-                            <span
-                              className="ri-information-line fr-text--lg"
-                              aria-hidden
-                            />
-                          </Button>
-                          <span
-                            className="fr-tooltip fr-placement"
-                            id="tooltip-structures"
-                            role="tooltip"
-                            aria-hidden
-                          >
-                            Collectivités, organismes publics, associations,
-                            entreprises...
-                          </span>
-                        </>
+                      label="Structure·s"
+                      aide={
+                        <AideContextuelle libelle="Structure·s">
+                          Collectivités, organismes publics, associations,
+                          entreprises...
+                        </AideContextuelle>
                       }
                       addTitle="Ajouter une structure"
                       removeTitle="Retirer une structure"
@@ -312,32 +271,11 @@ const CraAnimationForm = ({
                         wrap: 'fr-col-12 fr-col-md-2 fr-col-sm-3 fr-mt-0',
                         nativeInputOrTextArea: 'fr-input--plus-minus',
                       }}
-                      label={
-                        <>
-                          Autres acteur.trice.s (Réseau d’inclusion numérique){' '}
-                          <Button
-                            className="fr-px-1v fr-ml-1v"
-                            title="Plus d’information à propos des autres acteurs"
-                            aria-label="Plus d’information à propos des autres acteurs"
-                            priority="tertiary no outline"
-                            size="small"
-                            type="button"
-                            aria-describedby="tooltip-autres-acteurs"
-                          >
-                            <span
-                              className="ri-information-line fr-text--lg"
-                              aria-hidden
-                            />
-                          </Button>
-                          <span
-                            className="fr-tooltip fr-placement"
-                            id="tooltip-autres-acteurs"
-                            role="tooltip"
-                            aria-hidden
-                          >
-                            Aidants, travailleurs sociaux...
-                          </span>
-                        </>
+                      label="Autres acteur.trice.s (Réseau d’inclusion numérique)"
+                      aide={
+                        <AideContextuelle libelle="Autres acteur.trice.s (Réseau d’inclusion numérique)">
+                          Aidants, travailleurs sociaux...
+                        </AideContextuelle>
                       }
                       addTitle="Ajouter un autre acteur ou actrice"
                       removeTitle="Retirer un autre acteur ou actrice"

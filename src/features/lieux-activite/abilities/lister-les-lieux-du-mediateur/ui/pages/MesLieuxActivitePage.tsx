@@ -47,15 +47,19 @@ export const MesLieuxActivitePage = ({
             ) : (
               <>
                 <div className="fr-mb-6v fr-flex fr-align-items-center fr-justify-content-space-between fr-flex-gap-2v">
-                  <span className="fr-text--bold fr-text--uppercase fr-text--xs fr-mb-0">
+                  <h2 className="fr-text--bold fr-text--uppercase fr-text--xs fr-mb-0">
                     {lieux.length} {pluriel(lieux.length, 'lieu', 'lieux')}
-                  </span>
+                  </h2>
                   <span className="fr-mr-4v">
                     <TriDesLieuxDuMediateur />
                   </span>
                 </div>
                 <hr className="fr-separator-1px" />
-                {lieux.map(carte)}
+                <ul className="fr-raw-list">
+                  {lieux.map((lieu) => (
+                    <li key={lieu.id}>{carte(lieu)}</li>
+                  ))}
+                </ul>
                 {modaleDeRetrait}
               </>
             )}

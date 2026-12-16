@@ -92,14 +92,12 @@ export const DetailDeCoordinationModale = () => {
   return (
     <DetailDeCoordinationDynamicModal.Component
       title={
-        <div className="fr-flex fr-align-items-center">
-          <p className="fr-text--xs fr-text-default--grey fr-text--regular fr-mb-0 fr-py-2v">
-            Enregistrée le {detail.enregistreeLe}
-            {detail.modifieeLe !== null && (
-              <>&nbsp;&nbsp;|&nbsp; Modifiée le {detail.modifieeLe}</>
-            )}
-          </p>
-        </div>
+        <span className="fr-flex fr-text--xs fr-text-default--grey fr-text--regular fr-mb-0 fr-py-2v">
+          Enregistrée le {detail.enregistreeLe}
+          {detail.modifieeLe !== null && (
+            <>&nbsp;&nbsp;|&nbsp; Modifiée le {detail.modifieeLe}</>
+          )}
+        </span>
       }
       className="modale-de-detail"
       {...(confirmation

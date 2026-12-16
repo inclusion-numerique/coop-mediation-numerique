@@ -257,7 +257,10 @@ export const classeurDesStatistiques = ({
 }: EntreeDuClasseurDesStatistiques): Excel.Workbook => {
   const workbook = new Excel.Workbook()
 
-  setWorkbookMetadata(workbook)
+  setWorkbookMetadata(workbook)({
+    worksheetGenerationDate,
+    titre: 'Statistiques – La Coop de la médiation numérique',
+  })
 
   const worksheet = workbook.addWorksheet('Statistiques')
 

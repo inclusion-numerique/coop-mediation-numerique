@@ -2,7 +2,7 @@ import Button from '@codegouvfr/react-dsfr/Button'
 import { formOptions, useSelector } from '@tanstack/react-form'
 import classNames from 'classnames'
 import { useRouter } from 'next/navigation'
-import { Fragment, useCallback } from 'react'
+import { Fragment, type ReactNode, useCallback, useId } from 'react'
 import { CraCollectifData } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/ui/forms/cra-collectif.validation'
 import {
   nombreDeGenresNonCommuniques,
@@ -54,6 +54,56 @@ const NonCommuniqueCount = ({
   </div>
 )
 
+const ErreurDeDepassement = ({
+  id,
+  visible,
+  children,
+}: {
+  id: string
+  visible: boolean
+  children: ReactNode
+}) => (
+  <div id={id} role="alert">
+    {visible && <p className="fr-error-text fr-mt-4v fr-mb-0">{children}</p>}
+  </div>
+)
+
+const Serie = ({
+  titre,
+  className,
+  depassement,
+  erreur,
+  children,
+}: {
+  titre: string
+  className?: string
+  depassement: boolean
+  erreur: string
+  children: ReactNode
+}) => {
+  const erreurId = useId()
+
+  return (
+    <fieldset
+      className={classNames('fr-fieldset--neutre fr-mt-6v', className)}
+      aria-describedby={erreurId}
+    >
+      <legend
+        className={classNames(
+          'fr-text--medium fr-mb-1v',
+          depassement && 'fr-text-default--error',
+        )}
+      >
+        {titre}
+      </legend>
+      <div className="fr-display-flow-root">{children}</div>
+      <ErreurDeDepassement id={erreurId} visible={depassement}>
+        {erreur}
+      </ErreurDeDepassement>
+    </fieldset>
+  )
+}
+
 export const BeneficiairesAtelierFields = withForm({
   ...options,
   props: {} as {
@@ -68,6 +118,7 @@ export const BeneficiairesAtelierFields = withForm({
     beneficiairesProposes,
   }) => {
     const router = useRouter()
+    const erreurDejaAccompagnesId = useId()
 
     const participants =
       useSelector(form.store, (state) => state.values.participants) ?? []
@@ -150,13 +201,13 @@ export const BeneficiairesAtelierFields = withForm({
         <form.AppField name="participants">
           {(field) => (
             <>
-              <div className="fr-background-alt--blue-france fr-px-8v fr-py-6v fr-border-radius-top--8 fr-flex fr-flex-gap-8v fr-align-items-center">
+              <div className="fr-background-alt--blue-france fr-px-8v fr-py-6v fr-border-radius-top--8 fr-flex fr-flex-gap-8v fr-align-items-center fr-direction-sm-row fr-direction-column">
                 <IconInSquare
                   iconId="fr-icon-user-heart-line"
                   size="large"
                   background="fr-background-default--grey"
                 />
-                <div className="fr-flex-grow-1">
+                <div className="fr-flex-grow-1 fr-width-full">
                   <field.ComboBox
                     isPending={isPending}
                     defaultItems={[...beneficiairesProposes]}
@@ -265,87 +316,85 @@ export const BeneficiairesAtelierFields = withForm({
                                 : {}
                             }
                             label="Bénéficiaires déjà accompagnés"
+                            nativeInputProps={{
+                              'aria-describedby': erreurDejaAccompagnesId,
+                            }}
                             addTitle="Ajouter un bénéficiaire déjà accompagné"
                             removeTitle="Retirer un bénéficiaire déjà accompagné"
                             max={participantsAnonymes.total ?? 0}
                             isPending={isPending}
                           />
-                          {(field.state?.value ?? 0) >
-                            (participantsAnonymes.total ?? 0) && (
-                            <p className="fr-error-text fr-my-0">
-                              Le nombre de bénéficiaires déjà accompagné
-                              renseignés dépasse le nombre de bénéficiaires
-                              anonymes
-                            </p>
-                          )}
+                          <ErreurDeDepassement
+                            id={erreurDejaAccompagnesId}
+                            visible={
+                              (field.state?.value ?? 0) >
+                              (participantsAnonymes.total ?? 0)
+                            }
+                          >
+                            Le nombre de bénéficiaires déjà accompagnés
+                            renseigné dépasse le nombre de bénéficiaires
+                            anonymes
+                          </ErreurDeDepassement>
                         </>
                       )}
                     </form.AppField>
-                    <p
-                      className={classNames(
-                        'fr-text--medium fr-mb-3v fr-mt-6v',
-                        (participantsAnonymes.genreNonCommunique ?? 0) < 0 &&
-                          'fr-text-default--error',
-                      )}
+                    <Serie
+                      titre="Genre"
+                      depassement={
+                        (participantsAnonymes.genreNonCommunique ?? 0) < 0
+                      }
+                      erreur="Le nombre de genres renseignés dépasse le nombre de bénéficiaires anonymes"
                     >
-                      Genre
-                    </p>
+                      <div className="fr-grid-row fr-grid-row-sm--gutters">
+                        {genreValues.map((genre) => (
+                          <Fragment key={genre}>
+                            {genre === 'NonCommunique' ? (
+                              <NonCommuniqueCount
+                                className="fr-col-sm-4 fr-col-12"
+                                label={genreLabels[genre]}
+                                count={
+                                  participantsAnonymes.genreNonCommunique ?? 0
+                                }
+                              />
+                            ) : (
+                              <form.AppField
+                                name={`participantsAnonymes.genre${genre}`}
+                                listeners={{
+                                  onChange: onGenreStepperChange,
+                                }}
+                              >
+                                {(field) => (
+                                  <field.StepperStacked
+                                    classes={{
+                                      label: 'fr-mt-1v',
+                                    }}
+                                    className="fr-col-12 fr-col-sm-4"
+                                    label={genreLabels[genre]}
+                                    addTitle={`Ajouter un genre ${genreLabels[genre]}`}
+                                    removeTitle={`Retirer un genre ${genreLabels[genre]}`}
+                                    max={
+                                      (participantsAnonymes.genreNonCommunique ??
+                                        0) + (field.state.value ?? 0)
+                                    }
+                                    isPending={isPending}
+                                  />
+                                )}
+                              </form.AppField>
+                            )}
+                          </Fragment>
+                        ))}
+                      </div>
+                    </Serie>
                     <div className="fr-grid-row fr-grid-row-sm--gutters">
-                      {genreValues.map((genre) => (
-                        <Fragment key={genre}>
-                          {genre === 'NonCommunique' ? (
-                            <NonCommuniqueCount
-                              className="fr-col-sm-4 fr-col-12"
-                              label={genreLabels[genre]}
-                              count={
-                                participantsAnonymes.genreNonCommunique ?? 0
-                              }
-                            />
-                          ) : (
-                            <form.AppField
-                              name={`participantsAnonymes.genre${genre}`}
-                              listeners={{
-                                onChange: onGenreStepperChange,
-                              }}
-                            >
-                              {(field) => (
-                                <field.StepperStacked
-                                  classes={{
-                                    label: 'fr-mt-1v',
-                                  }}
-                                  className="fr-col-12 fr-col-sm-4"
-                                  label={genreLabels[genre]}
-                                  addTitle={`Ajouter un genre ${genreLabels[genre]}`}
-                                  removeTitle={`Retirer un genre ${genreLabels[genre]}`}
-                                  max={
-                                    (participantsAnonymes.genreNonCommunique ??
-                                      0) + (field.state.value ?? 0)
-                                  }
-                                  isPending={isPending}
-                                />
-                              )}
-                            </form.AppField>
-                          )}
-                        </Fragment>
-                      ))}
-                      {(participantsAnonymes.genreNonCommunique ?? 0) < 0 && (
-                        <p className="fr-error-text fr-my-0 fr-mx-3v">
-                          Le nombre de genres renseignés dépasse le nombre de
-                          bénéficiaires anonymes
-                        </p>
-                      )}
-                    </div>
-                    <div className="fr-grid-row fr-grid-row-sm--gutters">
-                      <div className="fr-col-sm-6 fr-col-12">
-                        <p
-                          className={classNames(
-                            'fr-text--medium fr-mb-3v fr-mt-6v',
-                            (participantsAnonymes.trancheAgeNonCommunique ??
-                              0) < 0 && 'fr-text-default--error',
-                          )}
-                        >
-                          Tranche d’âge
-                        </p>
+                      <Serie
+                        titre="Tranche d’âge"
+                        depassement={
+                          (participantsAnonymes.trancheAgeNonCommunique ?? 0) <
+                          0
+                        }
+                        erreur="Le nombre de tranches d’âge renseignées dépasse le nombre de bénéficiaires anonymes"
+                        className="fr-col-sm-6 fr-col-12"
+                      >
                         {trancheAgeValues.map((trancheAge) => (
                           <Fragment key={trancheAge}>
                             {trancheAge === 'NonCommunique' ? (
@@ -379,24 +428,16 @@ export const BeneficiairesAtelierFields = withForm({
                             )}
                           </Fragment>
                         ))}
-                        {(participantsAnonymes.trancheAgeNonCommunique ?? 0) <
-                          0 && (
-                          <p className="fr-error-text">
-                            Le nombre de tranches d’âge renseignées dépasse le
-                            nombre de bénéficiaires anonymes
-                          </p>
-                        )}
-                      </div>
-                      <div className="fr-col-sm-6 fr-col-12">
-                        <p
-                          className={classNames(
-                            'fr-text--medium fr-mb-3v fr-mt-6v',
-                            (participantsAnonymes.statutSocialNonCommunique ??
-                              0) < 0 && 'fr-text-default--error',
-                          )}
-                        >
-                          Statut du bénéficiaire
-                        </p>
+                      </Serie>
+                      <Serie
+                        titre="Statut du bénéficiaire"
+                        depassement={
+                          (participantsAnonymes.statutSocialNonCommunique ??
+                            0) < 0
+                        }
+                        erreur="Le nombre de statuts renseignés dépasse le nombre de bénéficiaires anonymes"
+                        className="fr-col-sm-6 fr-col-12"
+                      >
                         {statutSocialValues.map((statutSocial) => (
                           <Fragment key={statutSocial}>
                             {statutSocial === 'NonCommunique' ? (
@@ -430,14 +471,7 @@ export const BeneficiairesAtelierFields = withForm({
                             )}
                           </Fragment>
                         ))}
-                        {(participantsAnonymes.statutSocialNonCommunique ?? 0) <
-                          0 && (
-                          <p className="fr-error-text">
-                            Le nombre de statuts renseignés dépasse le nombre de
-                            bénéficiaires anonymes
-                          </p>
-                        )}
-                      </div>
+                      </Serie>
                     </div>
                   </>
                 )}
@@ -446,7 +480,7 @@ export const BeneficiairesAtelierFields = withForm({
           </form.AppField>
         </div>
         <hr className="fr-separator-1px" />
-        <div className="fr-p-8v fr-flex fr-justify-content-space-between fr-align-items-center">
+        <div className="fr-p-8v fr-flex fr-direction-column fr-direction-md-row fr-flex-gap-2v fr-justify-content-space-between fr-align-items-center">
           <p className="fr-text-mention--grey fr-text--sm fr-mb-0">
             {participants.length}{' '}
             {pluriel(

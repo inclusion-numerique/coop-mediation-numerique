@@ -79,7 +79,9 @@ const gererLInvitation = async ({ canvas, userEvent }: Scenario) => {
     ).toHaveAttribute('data-fr-js-modal'),
   )
   await userEvent.click(
-    canvas.getByRole('button', { name: "Gérer l'invitation" }),
+    canvas.getByRole('button', {
+      name: 'Gérer l’invitation de invitation@example.org',
+    }),
   )
   return within(
     await screen.findByRole('dialog', {

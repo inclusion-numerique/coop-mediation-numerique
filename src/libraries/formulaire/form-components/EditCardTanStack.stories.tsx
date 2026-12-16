@@ -64,20 +64,19 @@ export const Lecture: Story = {
 }
 
 export const Edition: Story = {
-  name: 'Édition',
+  name: 'Modifier place le focus sur le premier champ',
   tags: ['interaction'],
   render: () => <Demonstration />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
       await canvas.findByRole('button', { name: 'Modifier' }),
     )
-    await expect(
-      await canvas.findByRole(
-        'textbox',
-        { name: 'Description' },
-        { timeout: 5000 },
-      ),
-    ).toBeVisible()
+    const champ = await canvas.findByRole(
+      'textbox',
+      { name: 'Description' },
+      { timeout: 5000 },
+    )
+    await waitFor(() => expect(champ).toHaveFocus())
   },
 }
 
@@ -136,6 +135,11 @@ export const Annulation: Story = {
     await expect(
       scenario.canvas.getByText('Un lieu ouvert à tous.'),
     ).toBeVisible()
+    await waitFor(() =>
+      expect(
+        scenario.canvas.getByRole('button', { name: 'Modifier' }),
+      ).toHaveFocus(),
+    )
   },
 }
 
@@ -168,14 +172,32 @@ export const Refus: Story = {
 }
 
 export const SaisieInvalide: Story = {
-  name: 'Une saisie invalide s’explique et laisse l’édition ouverte',
+  name: 'Une saisie invalide s’annonce et ramène le focus sur le champ',
   tags: ['interaction'],
   render: () => <Demonstration />,
   play: async (scenario) => {
     await decrire(scenario, ' {Backspace}')
     await cliquerSur(scenario, 'Enregistrer')
 
-    await scenario.canvas.findByText('Veuillez décrire le lieu')
-    await expect(scenario.canvas.getByRole('textbox')).toBeVisible()
+    await expect(await scenario.canvas.findByRole('alert')).toHaveTextContent(
+      'Veuillez décrire le lieu',
+    )
+    await expect(scenario.canvas.getByRole('textbox')).toHaveFocus()
+  },
+}
+
+export const ErreurConservee: Story = {
+  name: 'Quitter un champ en erreur sans le corriger garde son erreur',
+  tags: ['interaction'],
+  render: () => <Demonstration />,
+  play: async (scenario) => {
+    await decrire(scenario, ' {Backspace}')
+    await cliquerSur(scenario, 'Enregistrer')
+    await scenario.canvas.findByRole('alert')
+    await scenario.userEvent.tab()
+
+    await expect(scenario.canvas.getByRole('alert')).toHaveTextContent(
+      'Veuillez décrire le lieu',
+    )
   },
 }

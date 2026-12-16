@@ -40,7 +40,6 @@ const attributsDeSaisie = ({
 
 export type RichTextareaProps = {
   id: string
-  name: string
   label?: ReactNode | undefined
   erreur?: string | undefined
   hint?: ReactNode | undefined
@@ -55,7 +54,6 @@ export type RichTextareaProps = {
 
 export const RichTextarea = ({
   id,
-  name,
   label,
   erreur,
   hint,
@@ -122,7 +120,6 @@ export const RichTextarea = ({
           <EditorContent
             editor={editor}
             className="texte-riche__saisie"
-            name={name}
             id={id}
             onMouseOver={(event) => {
               if (event.target instanceof HTMLAnchorElement) {
@@ -140,7 +137,7 @@ export const RichTextarea = ({
         </div>
       ) : null}
       {erreur !== undefined && (
-        <p id={erreurId} className="fr-error-text">
+        <p id={erreurId} role="alert" className="fr-error-text">
           {erreur}
         </p>
       )}

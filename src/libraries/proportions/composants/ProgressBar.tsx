@@ -2,26 +2,19 @@
 
 import classNames from 'classnames'
 import { motion } from 'motion/react'
-import { type CSSProperties, Fragment } from 'react'
-import { numberToPercentage } from '@/libraries/nombre'
+import type { CSSProperties } from 'react'
 
 const ProgressBar = ({
   progress = [],
-  min = 0,
-  max = 100,
   size = 'medium',
   colors = [],
   className,
-  tooltipKey,
   style,
 }: {
-  progress?: { percentage: number; count?: number; label: string }[] | undefined
-  min?: number | undefined
-  max?: number | undefined
+  progress?: { percentage: number; label: string }[] | undefined
   size?: 'medium' | 'small' | 'large' | undefined
   colors?: string[] | undefined
   className?: string | undefined
-  tooltipKey?: string | undefined
   style?: CSSProperties | undefined
 }) => (
   <span
@@ -32,70 +25,40 @@ const ProgressBar = ({
       size === 'large' && 'fr-progress--lg',
     )}
     style={style}
+    aria-hidden
   >
-    {progress.map(({ percentage, label, count }, index) => (
-      <Fragment key={label}>
-        {tooltipKey && (
-          <span
-            className="fr-tooltip fr-placement fr-text--sm fr-mb-2v fr-p-2v fr-border-radius--8"
-            id={`tooltip-progress-bar-${tooltipKey}-${index}`}
-            style={{ background: 'rgba(30, 27, 57, 0.95)', color: 'white' }}
-            role="tooltip"
-            aria-hidden
-          >
-            <span className="fr-text--bold">{label}</span>
-            <br />
-            <span>
-              <span className="fr-text--xs fr-mb-0">
-                Accompagnements&nbsp;:
-              </span>{' '}
-              <span className="fr-text--bold">{count}</span>&emsp;
-              {numberToPercentage(percentage)}
-            </span>
-          </span>
+    {progress.map(({ percentage, label }, index) => (
+      <motion.span
+        key={label}
+        className={classNames(
+          'fr-progress',
+          size === 'small' && 'fr-progress--sm',
+          size === 'large' && 'fr-progress--lg',
         )}
+        animate={
+          progress.length > 1
+            ? { width: `${percentage ?? 0}%`, transition: { duration: 0.2 } }
+            : {}
+        }
+      >
         <motion.span
-          aria-describedby={
-            tooltipKey
-              ? `tooltip-progress-bar-${tooltipKey}-${index}`
-              : undefined
-          }
-          key={label}
-          className={classNames(
-            'fr-progress',
-            size === 'small' && 'fr-progress--sm',
-            size === 'large' && 'fr-progress--lg',
-          )}
-          role="progressbar"
-          aria-label={label}
-          aria-valuenow={percentage ?? 0}
-          aria-valuemin={min}
-          aria-valuemax={max}
+          className="fr-progress__bar"
+          style={{
+            backgroundColor:
+              colors.length > 0
+                ? colors[index % colors.length]
+                : 'var(--background-active-blue-france)',
+          }}
           animate={
-            progress.length > 1
-              ? { width: `${percentage ?? 0}%`, transition: { duration: 0.2 } }
+            progress.length === 1
+              ? {
+                  width: `${percentage ?? 0}%`,
+                  transition: { duration: 0.2 },
+                }
               : {}
           }
-        >
-          <motion.span
-            className="fr-progress__bar"
-            style={{
-              backgroundColor:
-                colors.length > 0
-                  ? colors[index % colors.length]
-                  : 'var(--background-active-blue-france)',
-            }}
-            animate={
-              progress.length === 1
-                ? {
-                    width: `${percentage ?? 0}%`,
-                    transition: { duration: 0.2 },
-                  }
-                : {}
-            }
-          />
-        </motion.span>
-      </Fragment>
+        />
+      </motion.span>
     ))}
   </span>
 )

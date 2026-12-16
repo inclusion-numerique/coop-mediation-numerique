@@ -4,7 +4,6 @@ import { useSelector } from '@tanstack/react-form'
 import { RESUME_MAX_LENGTH } from '@/features/lieux-activite/domain/saisie/regles-de-saisie'
 import { formationLabelOptions } from '@/features/lieux-activite/ui/labels/options-du-lieu.labels'
 import { withForm } from '@/libraries/formulaire/hooks'
-import { optionsWithEmptyValue } from '@/libraries/ui'
 import { creerLieuActiviteFormOptions } from '../creer-lieu-activite.form-options'
 
 const proprietes: { isPending: boolean } = { isPending: false }
@@ -55,7 +54,8 @@ export const DescriptionFields = withForm({
                 isPending={isPending}
                 label="Formations et labels"
                 hint="Indiquez si le lieu a obtenu un(e) ou plusieurs formations et labels."
-                options={optionsWithEmptyValue(formationLabelOptions)}
+                options={formationLabelOptions}
+                libelleDuBouton="Voir la liste des formations et labels"
               />
               <field.SelectedItems
                 itemToString={(item: string) => item ?? item}

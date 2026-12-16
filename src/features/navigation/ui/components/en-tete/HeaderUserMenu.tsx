@@ -2,7 +2,6 @@
 
 import classNames from 'classnames'
 import {
-  KeyboardEvent,
   MouseEvent as ReactMouseEvent,
   type ReactNode,
   RefObject,
@@ -29,9 +28,7 @@ export const HeaderUserMenu = ({
     nomComplet: user.name,
     courriel: user.email,
   })
-  const onClickOrEnterInsideDropdown = (
-    event: KeyboardEvent<HTMLElement> | ReactMouseEvent<HTMLElement>,
-  ) => {
+  const fermerAuChoixDUnLien = (event: ReactMouseEvent<HTMLElement>) => {
     // Close the dropdown if a link has been clicked
     if (event.target instanceof HTMLAnchorElement) {
       buttonRef.current?.click()
@@ -72,8 +69,7 @@ export const HeaderUserMenu = ({
         )}
         id="header-user-menu"
         ref={collapseRef}
-        onClick={onClickOrEnterInsideDropdown}
-        onKeyDown={onClickOrEnterInsideDropdown}
+        onClickCapture={fermerAuChoixDUnLien}
       >
         <LiensDuCompte user={user} terminerUsurpation={terminerUsurpation} />
       </nav>

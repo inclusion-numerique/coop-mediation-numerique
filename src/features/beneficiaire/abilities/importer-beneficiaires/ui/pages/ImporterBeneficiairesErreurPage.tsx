@@ -1,10 +1,13 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import ContactSupportLink from '@/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ContactSupportLink'
+import { contentId } from '@/libraries/liens-d-evitement'
+import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
 import { BackButton, CoopBreadcrumbs } from '@/libraries/ui/components'
 
 export const ImporterBeneficiairesErreurPage = () => (
   <div className="fr-container fr-container--medium">
+    <SkipLinksPortal />
     <CoopBreadcrumbs
       parents={[
         {
@@ -20,7 +23,10 @@ export const ImporterBeneficiairesErreurPage = () => (
     />
     <BackButton />
 
-    <div className="fr-mb-12v fr-border fr-border-radius--8 fr-p-12v">
+    <main
+      id={contentId}
+      className="fr-mb-12v fr-border fr-border-radius--8 fr-p-12v"
+    >
       <img
         src="/images/iconographie/visuel-erreur.svg"
         alt=""
@@ -34,7 +40,7 @@ export const ImporterBeneficiairesErreurPage = () => (
         title="Nous n’avons pas pu analyser le fichier que vous souhaitez importer."
       />
       <p className="fr-mt-12v fr-mb-6v">
-        L’erreur lors de l’analyse de votre fichier pour avoir des causes
+        L’erreur lors de l’analyse de votre fichier peut avoir des causes
         différentes&nbsp;:
       </p>
       <ul>
@@ -76,6 +82,6 @@ export const ImporterBeneficiairesErreurPage = () => (
           Besoin d’aide&nbsp;? Contactez le support
         </ContactSupportLink>
       </div>
-    </div>
+    </main>
   </div>
 )

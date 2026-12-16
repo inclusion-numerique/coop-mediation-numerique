@@ -32,8 +32,10 @@ const Contenu = async ({
 
   return (
     <>
-      <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-width-full fr-my-6v">
-        <h2 className="fr-text--bold fr-text--lg fr-mb-0">{decompte}</h2>
+      <div className="fr-flex fr-flex-wrap fr-flex-gap-4v fr-align-items-center fr-justify-content-space-between fr-width-full fr-my-6v">
+        <div role="status">
+          <h2 className="fr-text--bold fr-text--lg fr-mb-0">{decompte}</h2>
+        </div>
         {basculeDesRendezVous}
       </div>
       {aucuneActivite ? (

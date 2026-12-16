@@ -1,5 +1,5 @@
 import Button from '@codegouvfr/react-dsfr/Button'
-import { formOptions } from '@tanstack/react-form'
+import { formOptions, useSelector } from '@tanstack/react-form'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import type { CraIndividuelData } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/ui/forms/cra-individuel.validation'
@@ -12,6 +12,7 @@ import type { BeneficiaireDuCra } from '@/features/activites/ui/presenters/saisi
 import type { DefaultValues } from '@/libraries/formulaire'
 import { withForm } from '@/libraries/formulaire/hooks'
 import { IconInSquare } from '@/libraries/ui/components'
+import { useFocusALaFermeture } from '@/libraries/ui/hooks'
 import { Options } from '@/libraries/ui/primitives'
 
 const valeursDuFormulaire: DefaultValues<CraIndividuelData> & {
@@ -59,6 +60,14 @@ export const BeneficiaireFields = withForm({
     const router = useRouter()
 
     const [isSearching, setIsSearching] = useState<boolean>(false)
+
+    const beneficiaire = useSelector(
+      form.store,
+      (state) => state.values.beneficiaire,
+    )
+    const boutonLier = useFocusALaFermeture<HTMLButtonElement>(
+      isSearching || isBeneficiaire({ state: { value: beneficiaire } }),
+    )
 
     const onCreer = () => {
       const creationUrl = hrefDeCreationDuBeneficiaire(
@@ -125,6 +134,7 @@ export const BeneficiaireFields = withForm({
                           nativeLabelProps={getLabelProps()}
                           nativeInputProps={{
                             ...getInputProps(),
+                            autoFocus: true,
                             placeholder:
                               'Rechercher parmi vos bénéficiaires enregistrés',
                           }}
@@ -154,6 +164,7 @@ export const BeneficiaireFields = withForm({
             </div>
             {estAnonyme(field) && !isSearching && (
               <Button
+                ref={boutonLier}
                 type="button"
                 priority="secondary"
                 iconId="fr-icon-add-line"
@@ -172,7 +183,7 @@ export const BeneficiaireFields = withForm({
                 iconPosition="right"
                 onClick={() => {
                   setIsSearching(false)
-                  isBeneficiaire(field) && field.setValue({})
+                  if (isBeneficiaire(field)) field.setValue({})
                 }}
               >
                 Annuler

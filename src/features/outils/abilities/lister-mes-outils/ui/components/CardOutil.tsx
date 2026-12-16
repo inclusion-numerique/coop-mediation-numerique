@@ -32,11 +32,11 @@ export const CardOutil = ({
   <div className="fr-border-radius--16 fr-border fr-height-full fr-flex fr-direction-column">
     <div
       className={classNames(
-        'fr-flex fr-align-items-center fr-align-items-xl-start fr-flex-gap-6v fr-height-full fr-direction-xl-column fr-p-8v',
+        'fr-flex fr-direction-column fr-direction-md-row fr-align-items-md-center fr-align-items-xl-start fr-flex-gap-6v fr-height-full fr-direction-xl-column fr-p-8v',
       )}
     >
       <div
-        className="fr-flex fr-flex-gap-4v fr-justify-content-space-between fr-align-items-center"
+        className="fr-flex fr-flex-wrap fr-flex-gap-4v fr-justify-content-space-between fr-align-items-center"
         style={{ alignSelf: 'stretch' }}
       >
         <Pictogram
@@ -65,7 +65,7 @@ export const CardOutil = ({
     <hr className="fr-separator-1px" />
     <div
       className={classNames(
-        'fr-px-8v fr-py-6v fr-flex',
+        'fr-px-8v fr-py-6v fr-flex fr-flex-wrap fr-flex-gap-2v',
         slug == null
           ? 'fr-justify-content-end'
           : 'fr-justify-content-space-between',

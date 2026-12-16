@@ -12,14 +12,16 @@ export type SelectedItemProps<T> = Omit<SelectedItemsBaseProps<T>, 'values'>
 export const SelectedItems = <T,>({
   ...props
 }: SelectedItemProps<T>): ReactNode => {
-  const { state, setValue } = useFieldContext<T[]>()
+  const { state, setValue } = useFieldContext<T[] | undefined>()
 
   return (
     <SelectedItemsBase<T>
-      values={state.value}
+      values={state.value ?? []}
       onClick={(valueToRemove: T) => (): void => {
         setValue(
-          state.value.filter((value: T): boolean => value !== valueToRemove),
+          (state.value ?? []).filter(
+            (value: T): boolean => value !== valueToRemove,
+          ),
         )
       }}
       {...props}

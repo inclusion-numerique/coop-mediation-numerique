@@ -1,6 +1,7 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import { Meta, StoryObj } from '@storybook/react'
 import { useEffect } from 'react'
+import { expect, screen } from 'storybook/test'
 import { createToast } from '@/libraries/ui/toast/create-toast'
 import Toaster from '@/libraries/ui/toast/Toaster'
 
@@ -55,4 +56,28 @@ export const Simple: Story = {
 
 export const Action: Story = {
   render: () => <Template action />,
+}
+
+export const Erreur: Story = {
+  name: 'Une notification d’erreur est annoncée comme une alerte',
+  tags: ['interaction'],
+  render: () => (
+    <>
+      <Toaster />
+      <Button
+        onClick={() =>
+          createToast({ priority: 'error', message: 'Enregistrement refusé' })
+        }
+      >
+        Enregistrer
+      </Button>
+    </>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Enregistrer' }))
+
+    await expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Enregistrement refusé',
+    )
+  },
 }

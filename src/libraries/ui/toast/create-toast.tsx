@@ -19,6 +19,11 @@ const icons: { [key in ToastPriority]: string } = {
   success: 'fr-icon-checkbox-circle-fill',
 }
 
+const annonces = {
+  alerte: { role: 'alert', 'aria-live': 'assertive' },
+  statut: { role: 'status', 'aria-live': 'polite' },
+} as const
+
 export const createToast = ({
   priority,
   message,
@@ -47,6 +52,7 @@ export const createToast = ({
     {
       ...(duration === undefined ? {} : { duration }),
       className: classNames('notification', variantes[priority]),
+      ariaProps: priority === 'error' ? annonces.alerte : annonces.statut,
       icon: (
         <span className={classNames('notification__icone', icons[priority])} />
       ),

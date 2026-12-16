@@ -24,10 +24,3 @@ export const Ecran: Story = {
   name: 'Écran',
   render: () => <ThematiquesDesAccompagnements thematiques={thematiques} />,
 }
-
-export const Imprime: Story = {
-  name: 'Imprimé',
-  render: () => (
-    <ThematiquesDesAccompagnements thematiques={thematiques} pourImpression />
-  ),
-}

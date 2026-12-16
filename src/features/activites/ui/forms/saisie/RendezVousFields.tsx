@@ -302,8 +302,11 @@ export const RendezVousFields = withFieldGroup({
                               placeholder:
                                 'Rechercher une commune par son nom ou son code postal',
                             }}
-                            label="Commune"
-                            hideLabel
+                            label={
+                              <>
+                                Commune <RedAsterisk />
+                              </>
+                            }
                           />
                           <Options {...options} {...CommuneOptions} />
                         </>

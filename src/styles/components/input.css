@@ -25,6 +25,10 @@
   transform: translateX(-100%);
 }
 
+.fr-input--addin-end > .fr-btn {
+  background-clip: content-box;
+}
+
 .fr-input--plus-minus {
   text-align: right;
   appearance: textfield;

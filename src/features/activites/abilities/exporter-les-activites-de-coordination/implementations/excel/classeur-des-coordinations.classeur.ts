@@ -25,7 +25,10 @@ export const classeurDesCoordinations = ({
   genereLe: Date
 }): Excel.Workbook => {
   const classeur = new Excel.Workbook()
-  setWorkbookMetadata(classeur)({ worksheetGenerationDate: genereLe })
+  setWorkbookMetadata(classeur)({
+    worksheetGenerationDate: genereLe,
+    titre: 'Mes activités de coordination – La Coop de la médiation numérique',
+  })
 
   const feuille = classeur.addWorksheet('Activités de coordination')
   addExportMetadata(feuille)({

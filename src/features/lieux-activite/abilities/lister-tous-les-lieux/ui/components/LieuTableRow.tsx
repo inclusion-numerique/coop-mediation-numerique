@@ -15,6 +15,7 @@ const estUnLieuDActivite = ({ _count }: LigneDeLaListe) =>
 const VisibiliteCarto = ({
   visiblePourCartographieNationale,
   structureCartographieNationaleId,
+  nom,
 }: LigneDeLaListe) =>
   !visiblePourCartographieNationale ? (
     <Badge small severity="warning">
@@ -42,6 +43,7 @@ const VisibiliteCarto = ({
         }}
       >
         Voir sur la carto
+        <span className="fr-sr-only">&nbsp;: {nom}</span>
       </Button>
     </div>
   )
