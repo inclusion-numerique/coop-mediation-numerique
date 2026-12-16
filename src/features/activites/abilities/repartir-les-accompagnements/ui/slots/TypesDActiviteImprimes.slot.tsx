@@ -5,17 +5,17 @@ import type { RepartitionPresentee } from '../presenters/repartition.presenter'
 
 export const TypesDActiviteImprimes = ({
   typeActivites,
-  participations,
+  ateliers,
 }: {
   typeActivites: RepartitionPresentee['typeActivites']
-  participations: number
+  ateliers: number
 }) => (
   <ul>
     {typeActivites.map(({ count, proportion, value }) => (
       <li key={value}>
         <b>{numberToString(count)}</b> {typeActivitePluralLabels[value]}
         {value === 'Collectif' &&
-          `, ${participations} sur ${pluriel(participations, 'participation', 'participations')} au total`}{' '}
+          `, sur ${numberToString(ateliers)} ${pluriel(ateliers, 'atelier', 'ateliers')}`}{' '}
         ({numberToPercentage(proportion)} des activités)
       </li>
     ))}

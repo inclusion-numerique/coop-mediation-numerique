@@ -233,9 +233,7 @@ const Page = async ({ params, searchParams }: PageProps) => {
                   types: (
                     <TypesDActiviteImprimes
                       typeActivites={fournies.activites.typeActivites}
-                      participations={
-                        fournies.totalCounts.accompagnements.collectifs.total
-                      }
+                      ateliers={fournies.totalCounts.activites.collectifs.total}
                     />
                   ),
                   thematiques: (

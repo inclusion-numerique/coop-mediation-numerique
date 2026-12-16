@@ -19,7 +19,7 @@ export const MaterielsImprimes = ({
       {materiels.map(({ value, label, count, proportion }) => (
         <StatistiqueMateriel
           key={value}
-          className="fr-col-2"
+          className="fr-col-4"
           value={value}
           label={label}
           count={count}
