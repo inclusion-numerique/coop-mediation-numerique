@@ -65,7 +65,7 @@ export type LienDeTri = {
   readonly ordre: SortDirection
 }
 
-type LienDePage =
+export type LienDePage =
   | {
       readonly numero: number
       readonly courante: boolean
