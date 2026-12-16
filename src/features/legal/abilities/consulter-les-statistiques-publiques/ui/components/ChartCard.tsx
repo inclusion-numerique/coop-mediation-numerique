@@ -11,8 +11,8 @@ import { ChartSerie, DonneesDuMois, MonthChart } from './MonthChart'
 
 const chartColors = [
   { fill: 'var(--blue-france-sun-113-625)' },
-  { fill: 'var(--green-archipel-main-557)' },
-  { fill: 'var(--pink-tuile-main-556)' },
+  { fill: 'var(--blue-ecume-925-125-active)' },
+  { fill: 'var(--graphique-troisieme-serie)' },
 ]
 
 type ChartCardUIProps = {

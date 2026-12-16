@@ -11,8 +11,10 @@
 :root {
   --blue-france-alt-light--action-low-dark: var(--blue-france-975-75);
   --grey-default-light--alt-dark: var(--grey-1000-50);
+  --graphique-troisieme-serie: var(--blue-cumulus-main-526);
 }
 :root[data-fr-theme="dark"] {
+  --graphique-troisieme-serie: #bfccfb;
   --blue-france-alt-light--action-low-dark: var(--blue-france-925-125);
   --grey-default-light--alt-dark: var(--grey-975-75);
   --grey-1000-50-hover: #2a2a2a;
