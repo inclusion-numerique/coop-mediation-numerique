@@ -3,10 +3,7 @@
 }
 
 @media (min-width: 78em) {
-  .statistiques-generales:not(.capture-en-cours):has(
-      .fr-accordion__btn[aria-expanded="true"]
-    )
-    > :first-child {
+  .statistiques-generales:not(.capture-en-cours) > :first-child {
     align-self: flex-start;
     min-height: 24.75rem;
   }
