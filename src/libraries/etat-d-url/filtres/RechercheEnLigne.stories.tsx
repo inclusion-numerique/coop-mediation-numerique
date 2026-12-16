@@ -18,6 +18,7 @@ const lieux = [
 const meta: Meta<typeof RechercheEnLigne> = {
   title: 'Librairies/etat-d-url/RechercheEnLigne',
   component: RechercheEnLigne,
+  decorators: [(Story) => <div className="fr-p-8v">{Story()}</div>],
   args: {
     filtre: filtreDesLieux,
     libelle: 'Rechercher un lieu',

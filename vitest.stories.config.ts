@@ -38,6 +38,7 @@ export default defineConfig(({ mode }) => {
       setupFiles: [
         depuisIci('./.storybook/horloge.setup.ts'),
         depuisIci('./.storybook/html.setup.ts'),
+        depuisIci('./.storybook/accessibilite.setup.ts'),
         ...(captures ? [depuisIci('./.storybook/captures.setup.ts')] : []),
       ],
       onConsoleLog: (journal) => !journal.startsWith('dsfr :'),

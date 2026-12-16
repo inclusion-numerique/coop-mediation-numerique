@@ -50,7 +50,7 @@ export const ListeParDessusLesCompteurs: Story = {
   tags: ['interaction'],
   args: { estConseillerNumerique: false },
   render: ({ reseau }) => (
-    <div style={{ width: 400 }}>
+    <div style={{ maxWidth: 400 }}>
       <DepartementComboBox defaultDepartement={reseau.departement} />
       <CompteurDuReseau
         count={reseau.acteurs}

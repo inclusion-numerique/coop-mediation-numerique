@@ -61,6 +61,17 @@ Chaque story passe l'analyse d'axe, par le module officiel de Storybook. Un
 échouer la CI : on corrige le composant, ou on justifie l'exception dans la
 story qui la porte. Un simple signalement s'accumulerait sans être lu.
 
+Axe ne voit que l'écran tel qu'il s'affiche. Chaque story est donc aussi
+contrôlée dans les conditions qu'un audit fait varier : les contrastes en thème
+sombre, l'affichage à 320 px de large sans défilement horizontal, et le texte
+dont l'espacement augmente sans être coupé. La taille minimale des cibles,
+demandée par WCAG 2.2, est vérifiée par axe. Les courriels en sont exclus : leur
+gabarit a une largeur fixe et un seul thème.
+
+Le parcours au clavier n'a pas de contrôle général. Essayé sur toutes les
+stories, il ne signalait que des fenêtres qui retiennent le focus à dessein. Il
+se teste dans les stories d'interaction des composants concernés.
+
 Le linter vérifie en plus le code avec ses règles d'accessibilité. Il voit ce
 que l'affichage ne montre pas, axe voit le résultat assemblé. Quand les deux se
 contredisent, axe l'emporte et l'exception se déclare pour le seul fichier
