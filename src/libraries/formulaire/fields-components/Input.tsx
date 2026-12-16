@@ -4,11 +4,11 @@ import {
   HTMLInputTypeAttribute,
   LabelHTMLAttributes,
 } from 'react'
-import { useFieldContext } from '@/libraries/formulaire/form-context'
 import {
   Input as DsfrInput,
   InputProps as DsfrInputProps,
 } from '@/libraries/ui/primitives'
+import { useChamp } from '../hooks/use-champ'
 
 export type InputProps = Omit<DsfrInputProps, 'name'> & {
   isPending: boolean
@@ -35,7 +35,7 @@ export const Input = ({
   classes,
   ...props
 }: InputProps) => {
-  const { name, state, handleBlur, handleChange } = useFieldContext<
+  const { name, state, handleBlur, handleChange } = useChamp<
     string | number | undefined
   >()
   const errors: Error[] = state.meta.errors
@@ -104,7 +104,6 @@ export const Input = ({
       state={hasErrors ? 'error' : undefined}
       stateRelatedMessage={hasErrors ? errors[0]?.message : undefined}
       label={label}
-      id={name}
       disabled={isPending ?? props.disabled}
       classes={{
         ...classes,

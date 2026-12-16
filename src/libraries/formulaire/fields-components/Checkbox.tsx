@@ -1,42 +1,44 @@
-import {
-  Checkbox as DsfrCheckbox,
-  CheckboxProps as DsfrCheckboxProps,
-} from '@codegouvfr/react-dsfr/Checkbox'
-import { Tooltip } from '@codegouvfr/react-dsfr/Tooltip'
 import classNames from 'classnames'
 import {
   ChangeEvent,
   DetailedHTMLProps,
-  LabelHTMLAttributes,
+  InputHTMLAttributes,
   ReactNode,
+  useId,
 } from 'react'
-import { useFieldContext } from '@/libraries/formulaire/form-context'
 import { Pictogram } from '@/libraries/pictograms'
+import { AideContextuelle } from '@/libraries/ui/primitives'
 import { casesCochees } from '../cases-cochees'
+import { useChamp } from '../hooks/use-champ'
 
-type CheckboxProps<T> = Omit<DsfrCheckboxProps, 'name' | 'options'> & {
+type OptionDeCase<T> = {
+  label: ReactNode
+  value: T
+  hint?: string | undefined
+  extra?:
+    | {
+        illustration?: string | Pictogram | undefined
+        disabled?: boolean | undefined
+        hintText?: string | undefined
+        tooltips?: readonly string[] | undefined
+      }
+    | undefined
+  nativeInputProps?:
+    | DetailedHTMLProps<InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>
+    | undefined
+}
+
+type CheckboxProps<T> = {
   isPending: boolean
   isTiled?: boolean | undefined
+  small?: boolean | undefined
   exclusives?: readonly T[] | undefined
-  options: {
-    label: ReactNode
-    value: T
-    hint?: string | undefined
-    extra?:
-      | {
-          illustration?: string | Pictogram | undefined
-          disabled?: boolean | undefined
-          hintText?: string | undefined
-          tooltips?: readonly string[] | undefined
-        }
-      | undefined
-    nativeInputProps?:
-      | DetailedHTMLProps<
-          LabelHTMLAttributes<HTMLInputElement>,
-          HTMLInputElement
-        >
-      | undefined
-  }[]
+  legend?: ReactNode | undefined
+  hintText?: ReactNode | undefined
+  orientation?: 'vertical' | 'horizontal' | undefined
+  className?: string | undefined
+  classes?: { content?: string | undefined } | undefined
+  options: OptionDeCase<T>[]
 }
 
 const toggleValueFor =
@@ -81,97 +83,180 @@ const Illustration = ({
 }) => {
   if (extra?.illustration == null) return null
   return typeof extra.illustration === 'string' ? (
-    <img width={56} src={extra.illustration} alt="" className="fr-ml-2v" />
+    <img
+      width={56}
+      src={extra.illustration}
+      alt=""
+      className="fr-ml-2v"
+      style={{ minWidth: 40 }}
+    />
   ) : (
-    <extra.illustration width={56} height={56} />
+    <extra.illustration width={56} height={56} style={{ minWidth: 40 }} />
   )
 }
+
+const Aide = <T,>({
+  option: { label, extra },
+  isTiled,
+}: {
+  option: OptionDeCase<T>
+  isTiled: boolean
+}) =>
+  extra?.tooltips && (
+    <span
+      className={
+        isTiled ? 'fr-position-absolute fr-no-hover-bg-content' : undefined
+      }
+      style={isTiled ? { top: 1, right: 1 } : undefined}
+    >
+      <AideContextuelle libelle={label}>
+        {extra.tooltips.map((tooltip) => (
+          <span key={tooltip} className="fr-display-block">
+            {tooltip}
+          </span>
+        ))}
+      </AideContextuelle>
+    </span>
+  )
+
+const Case = <T,>({
+  id,
+  option,
+  isTiled,
+  small,
+  className,
+  inputProps,
+}: {
+  id: string
+  option: OptionDeCase<T>
+  isTiled: boolean
+  small: boolean
+  className?: string | undefined
+  inputProps: DetailedHTMLProps<
+    InputHTMLAttributes<HTMLInputElement>,
+    HTMLInputElement
+  >
+}) => (
+  <div
+    className={classNames(
+      'fr-checkbox-group',
+      small && 'fr-checkbox-group--sm',
+      !isTiled && option.extra?.tooltips && 'fr-flex fr-align-items-center',
+      className,
+    )}
+  >
+    <input type="checkbox" id={id} {...inputProps} />
+    <label className="fr-label" htmlFor={id}>
+      <span className="fr-flex fr-justify-content-space-between fr-align-items-center fr-flex-gap-4v fr-width-full fr-height-full">
+        <span className="fr-flex fr-direction-column">
+          {option.label}
+          {option.hint && (
+            <span className="fr-text--xs fr-mb-0 fr-text-mention--grey fr-text--regular">
+              {option.hint}
+            </span>
+          )}
+        </span>
+        <Illustration extra={option.extra} />
+      </span>
+      {option.extra?.hintText !== undefined && (
+        <span className="fr-hint-text">{option.extra.hintText}</span>
+      )}
+    </label>
+    <Aide option={option} isTiled={isTiled} />
+  </div>
+)
 
 export const Checkbox = <T,>({
   isPending,
   legend,
+  hintText,
+  orientation = 'vertical',
   options,
   isTiled = true,
+  small = false,
   exclusives = [],
   className,
   classes,
-  ...props
 }: CheckboxProps<T>) => {
-  const { name, state, handleBlur, handleChange } = useFieldContext<
-    T | T[] | null
-  >()
+  const { name, state, handleBlur, handleChange } = useChamp<T | T[] | null>()
+  const id = `fr-fieldset-checkbox-${useId()}`
   const errors: Error[] = state.meta.errors
   const hasErrors = errors.length > 0 && state.meta.isTouched
   const isSingleCheckbox = options.length === 1
   const message = hasErrors ? errors[0]?.message : undefined
+  const classe = classNames(isTiled && 'fr-checkbox-buttons', className)
+
+  const cases = options.map((option, index) => ({
+    id: `${id}-${index}`,
+    option,
+    isTiled,
+    small,
+    inputProps: {
+      name,
+      value: option.value as string,
+      checked: isChecked(option, isSingleCheckbox)(state),
+      disabled: isPending || option.extra?.disabled,
+      onBlur: handleBlur,
+      onChange: (e: ChangeEvent<HTMLInputElement>) =>
+        handleChange(
+          e.target.checked
+            ? setValue(option, isSingleCheckbox, exclusives)(state)
+            : removeValue(option, isSingleCheckbox)(state),
+        ),
+      ...option.nativeInputProps,
+    },
+  }))
+
+  if (!legend && message === undefined && isSingleCheckbox)
+    return cases.map((proprietes) => (
+      <Case key={proprietes.id} {...proprietes} className={classe} />
+    ))
 
   return (
-    <DsfrCheckbox
-      {...(hasErrors ? { state: 'error' as const } : {})}
-      {...(message === undefined ? {} : { stateRelatedMessage: message })}
-      className={classNames(isTiled ? 'fr-checkbox-buttons' : '', className)}
-      legend={
-        legend && <span className="fr-label fr-text--medium">{legend}</span>
-      }
-      classes={{
-        ...classes,
-        content: classNames(
-          classes?.content,
-          props.hintText ? 'fr-mt-1v' : 'fr-mt-0',
-        ),
-      }}
+    <fieldset
+      id={id}
+      className={classNames(
+        'fr-fieldset',
+        orientation === 'horizontal' && 'fr-fieldset--inline',
+        hasErrors && 'fr-fieldset--error',
+        classe,
+      )}
       disabled={isPending}
-      options={options.map((option) => ({
-        label: (
-          <span className="fr-flex fr-justify-content-space-between fr-align-items-center fr-flex-gap-4v fr-width-full fr-height-full">
-            <span className="fr-flex fr-direction-column">
-              {option.label}
-              {option.hint && (
-                <span className="fr-text--xs fr-mb-0 fr-text-mention--grey fr-text--regular">
-                  {option.hint}
-                </span>
-              )}
-            </span>
-            <Illustration extra={option.extra} />
-            {option.extra?.tooltips && (
-              <span className="fr-position-absolute fr-top-0 fr-right-0 fr-no-hover-bg-content">
-                <Tooltip
-                  kind="click"
-                  title={
-                    <ul className="fr-mb-0 fr-raw-list">
-                      {option.extra.tooltips.map((tooltip, index) => (
-                        <li key={index}>{tooltip}</li>
-                      ))}
-                    </ul>
-                  }
-                />
-              </span>
-            )}
-          </span>
-        ),
-        ...(option.extra?.hintText === undefined
-          ? {}
-          : { hintText: option.extra.hintText }),
-        nativeInputProps: {
-          name,
-          value: option.value as string,
-          checked: isChecked(option, isSingleCheckbox)(state),
-          // `isPending` est aussi posé sur le fieldset, mais `nativeInputProps`
-          // est spread en dernier sur l'input : sans le répéter ici, il l'écrase
-          // et la case reste cliquable alors que le champ est censé être inerte
-          // (typiquement avant hydratation — la coche serait alors perdue).
-          disabled: isPending || option.extra?.disabled,
-          onBlur: handleBlur,
-          onChange: (e: ChangeEvent<HTMLInputElement>) =>
-            handleChange(
-              e.target.checked
-                ? setValue(option, isSingleCheckbox, exclusives)(state)
-                : removeValue(option, isSingleCheckbox)(state),
-            ),
-          ...option.nativeInputProps,
-        },
-      }))}
-      {...props}
-    />
+      aria-labelledby={classNames(
+        { [`${id}-legend`]: Boolean(legend) },
+        `${id}-messages`,
+      )}
+      role={hasErrors ? 'group' : undefined}
+    >
+      {legend && (
+        <legend
+          id={`${id}-legend`}
+          className="fr-fieldset__legend fr-text--regular"
+        >
+          <span className="fr-label fr-text--medium">{legend}</span>
+          {hintText !== undefined && (
+            <span className="fr-hint-text">{hintText}</span>
+          )}
+        </legend>
+      )}
+      <div
+        className={classNames(
+          'fr-fieldset__content',
+          classes?.content,
+          hintText ? 'fr-mt-1v' : 'fr-mt-0',
+        )}
+      >
+        {cases.map((proprietes) => (
+          <Case key={proprietes.id} {...proprietes} />
+        ))}
+      </div>
+      <div className="fr-messages-group" id={`${id}-messages`}>
+        {message !== undefined && (
+          <p role="alert" className="fr-message fr-message--error">
+            {message}
+          </p>
+        )}
+      </div>
+    </fieldset>
   )
 }

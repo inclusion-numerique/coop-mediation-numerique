@@ -14,6 +14,7 @@ export const LieuxTable = ({
   colonnes: LiensDeLaListe['colonnes']
 }) => (
   <DataTable
+    titre="Lieux d’activité"
     className="fr-table--nowrap fr-width-full fr-mb-8v"
     tableClassName="fr-table--transparent"
   >

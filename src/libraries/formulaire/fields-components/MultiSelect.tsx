@@ -1,61 +1,104 @@
-import {
-  Select as DsfrSelect,
-  SelectProps as DsfrSelectProps,
-} from '@codegouvfr/react-dsfr/SelectNext'
+import Button from '@codegouvfr/react-dsfr/Button'
+import type { ReactNode } from 'react'
+import type { SelectOption } from '@/libraries/ui'
+import { Options } from '@/libraries/ui/primitives'
+import { ComboBox } from './ComboBox'
+import { Input } from './Input'
 
-import Option = DsfrSelectProps.Option
-
-import classNames from 'classnames'
-import { ChangeEvent } from 'react'
-import { useFieldContext } from '@/libraries/formulaire/form-context'
-import { Label } from './Label'
-
-type MultiSelectProps<T extends Option<string>[]> = Omit<
-  DsfrSelectProps<T>,
-  'name'
-> & {
+type MultiSelectProps = {
   isPending: boolean
+  label: ReactNode
+  hint?: ReactNode | undefined
+  placeholder?: string | undefined
+  libelleDuBouton?: string | undefined
+  grand?: boolean | undefined
+  options: readonly SelectOption[]
 }
 
-const MultiSelect = <T extends Option<string>[]>({
+const sansAccent = (texte: string): string =>
+  texte
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+
+const correspondA =
+  (recherche: string) =>
+  ({ label }: SelectOption): boolean =>
+    sansAccent(label).includes(sansAccent(recherche.trim()))
+
+const cle = (valeur: string): string => valeur
+
+const MultiSelect = ({
   isPending,
   label,
+  hint,
+  placeholder = 'Sélectionnez une ou plusieurs options',
+  libelleDuBouton = 'Voir la liste des options',
+  grand = false,
   options,
-  nativeSelectProps,
-  ...props
-}: MultiSelectProps<T>) => {
-  const { name, state, handleBlur, handleChange } = useFieldContext<string[]>()
-  const errors: Error[] = state.meta.errors
-  const hasErrors = errors.length > 0 && state.meta.isTouched
-  const message = hasErrors ? errors[0]?.message : undefined
+}: MultiSelectProps) => {
+  const cote = grand ? 56 : 48
+  const libelleDe = (valeur: string): string =>
+    options.find(({ value }) => value === valeur)?.label ?? valeur
 
   return (
-    <DsfrSelect
-      {...(hasErrors ? { state: 'error' as const } : {})}
-      {...(message === undefined ? {} : { stateRelatedMessage: message })}
-      label={<Label hasErrors={hasErrors}>{label}</Label>}
-      options={
-        options.map((option) => ({
-          ...option,
-          disabled: state.value?.includes(option.value) ?? option.disabled,
-        })) as T
-      }
-      disabled={isPending}
-      nativeSelectProps={{
-        ...nativeSelectProps,
-        name,
-        value: '',
-        onBlur: handleBlur,
-        onChange: (e: ChangeEvent<HTMLSelectElement>) =>
-          handleChange([...(state.value ?? []), e.target.value]),
-        className: classNames(
-          'fr-select--white',
-          props.className,
-          nativeSelectProps?.className,
-        ),
-      }}
-      {...props}
-    />
+    <ComboBox<string, object>
+      multiple
+      isPending={isPending}
+      defaultItems={options.map(({ value }) => value)}
+      itemToKey={cle}
+      itemToString={(valeur) => (valeur === null ? '' : libelleDe(valeur))}
+      loadSuggestions={async (recherche) => ({
+        items: options.filter(correspondA(recherche)).map(({ value }) => value),
+      })}
+    >
+      {({
+        getLabelProps,
+        getInputProps,
+        getToggleButtonProps,
+        ...optionsProps
+      }) => (
+        <div>
+          <Input
+            isConnected={false}
+            isPending={isPending}
+            label={label}
+            hintText={hint}
+            nativeLabelProps={getLabelProps()}
+            {...(grand
+              ? { classes: { nativeInputOrTextArea: 'fr-input--tall' } }
+              : {})}
+            nativeInputProps={{ ...getInputProps(), placeholder }}
+            addonEnd={
+              <Button
+                title={libelleDuBouton}
+                aria-label={libelleDuBouton}
+                className={
+                  grand
+                    ? 'fr-border-left-0 fr-py-7v fr-pl-4v'
+                    : 'fr-border-left-0 fr-pl-3v'
+                }
+                style={{ width: cote, maxWidth: cote, minWidth: cote }}
+                priority="tertiary"
+                iconId="fr-icon-arrow-down-s-line"
+                disabled={isPending}
+                {...getToggleButtonProps({ type: 'button' })}
+              />
+            }
+          />
+          <Options
+            {...optionsProps}
+            className="fr-mt-n4v"
+            showEmpty
+            itemToKey={cle}
+            renderItem={({ item }) => libelleDe(item)}
+          >
+            <span className="fr-text-mention--grey">Aucun résultat</span>
+          </Options>
+        </div>
+      )}
+    </ComboBox>
   )
 }
+
 export default MultiSelect

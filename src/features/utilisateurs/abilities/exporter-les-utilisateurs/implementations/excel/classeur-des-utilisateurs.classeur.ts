@@ -41,7 +41,10 @@ export const classeurDesUtilisateurs = ({
   readonly colonnes: readonly Colonne[]
 }): Excel.Workbook => {
   const classeur = new Excel.Workbook()
-  setWorkbookMetadata(classeur)
+  setWorkbookMetadata(classeur)({
+    worksheetGenerationDate: genereLe,
+    titre: 'Utilisateurs – La Coop de la médiation numérique',
+  })
 
   const feuille = classeur.addWorksheet('Utilisateurs')
 

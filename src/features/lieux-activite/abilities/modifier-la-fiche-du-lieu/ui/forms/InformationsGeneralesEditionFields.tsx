@@ -19,7 +19,6 @@ import {
   AdresseBanOptions,
 } from '@/libraries/ban/composants'
 import { withForm } from '@/libraries/formulaire/hooks'
-import { optionsWithEmptyValue } from '@/libraries/ui'
 import { RedAsterisk } from '@/libraries/ui/form'
 import { Options } from '@/libraries/ui/primitives'
 import { informationsGeneralesFormOptions } from './informations-generales.form-data'
@@ -337,7 +336,8 @@ export const InformationsGeneralesEditionFields = withForm({
                     Typologies de la structure <RedAsterisk />
                   </>
                 }
-                options={optionsWithEmptyValue(typologieStructureOptions)}
+                options={typologieStructureOptions}
+                libelleDuBouton="Voir la liste des typologies"
               />
               <field.SelectedItems
                 itemToString={(item: string) =>

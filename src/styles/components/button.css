@@ -20,5 +20,36 @@ th .lien-de-tri {
 }
 
 th .lien-de-tri--inactif .lien-de-tri__fleche {
-  color: var(--text-disabled-grey);
+  color: var(--text-mention-grey);
+}
+
+.choix-de-vue {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border-radius: 0.25rem;
+  box-shadow: inset 0 0 0 1px var(--border-default-grey);
+}
+
+.choix-de-vue__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  color: var(--text-action-high-grey);
+  font-weight: 500;
+  white-space: nowrap;
+  background-image: none;
+
+  &::before {
+    --icon-size: 1rem;
+
+    margin-left: -0.125rem;
+    margin-right: 0.5rem;
+  }
+
+  &[aria-current="page"] {
+    color: var(--text-active-blue-france);
+    box-shadow: inset 0 0 0 1px var(--border-active-blue-france);
+  }
 }

@@ -112,7 +112,16 @@ export const BoutonChangerLesRoles = ({
           },
         ]}
       >
-        <fieldset className="fr-fieldset">
+        <fieldset
+          className="fr-fieldset"
+          aria-labelledby="roles-de-l-utilisateur"
+        >
+          <legend
+            className="fr-fieldset__legend fr-fieldset__legend--regular"
+            id="roles-de-l-utilisateur"
+          >
+            Rôles
+          </legend>
           <CaseDuRole
             id="role-mediateur"
             libelle="Médiateur"

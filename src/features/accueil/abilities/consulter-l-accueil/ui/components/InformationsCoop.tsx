@@ -34,8 +34,10 @@ export const InformationsCoop = () => (
           href="https://docs.numerique.gouv.fr/docs/1cf724be-c40c-4299-906d-df22c181c77b/"
           isExternal
         >
-          Nous vous guidons dans la prise en main des différentes
-          fonctionnalités de la Coop de la médiation numérique.
+          <p className="fr-text--sm fr-text--medium fr-mb-0">
+            Nous vous guidons dans la prise en main des différentes
+            fonctionnalités de la Coop de la médiation numérique.
+          </p>
         </Card>
       </div>
     </div>

@@ -30,7 +30,7 @@ export const MediateursDuLieu = ({
       titleAs="div"
       id="mediateurs"
       title={
-        <span className="fr-flex fr-flex-gap-3v fr-align-items-center fr-mb-0">
+        <div className="fr-flex fr-flex-gap-3v fr-align-items-center fr-mb-0">
           <span
             className="ri-account-circle-line fr-line-height-1 fr-text--medium fr-text-label--blue-france fr-background-alt--blue-france fr-p-2v fr-border-radius--8"
             aria-hidden
@@ -38,7 +38,7 @@ export const MediateursDuLieu = ({
           <h2 className="fr-text-title--blue-france fr-h6 fr-m-0">
             Médiateurs numériques référencés sur ce lieu · {mediateurs.length}
           </h2>
-        </span>
+        </div>
       }
     >
       {mediateurs.length > 0 && (

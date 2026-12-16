@@ -298,6 +298,7 @@ const Fusion = ({ source }: { source: TagAFusionner }) => {
                 aria-hidden
               />
               <Badge
+                as="span"
                 severity="info"
                 noIcon
                 className="fr-text-label--blue-france"

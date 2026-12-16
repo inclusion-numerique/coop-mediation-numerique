@@ -27,19 +27,19 @@ export const LieuxDActiviteEnAdministration = ({
           </p>
           <AdministrationInlineLabelsValues
             items={[
-              { label: 'Nom', value: lieu.nom },
               {
-                label: 'Id',
+                label: 'Nom',
                 value: (
                   <Link
                     href={hrefDeModificationDuLieu(lieu.id)}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {lieu.id}
+                    {lieu.nom}
                   </Link>
                 ),
               },
+              { label: 'Id', value: lieu.id },
               { label: 'Adresse', value: lieu.adresse },
               { label: 'Commune', value: lieu.commune },
               { label: 'Code Insee', value: lieu.codeInsee },

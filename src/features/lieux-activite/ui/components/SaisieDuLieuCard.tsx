@@ -3,6 +3,7 @@ import classNames from 'classnames'
 import type { ReactNode } from 'react'
 import { libelleDeTypologie } from '@/features/lieux-activite/ui/labels/typologie.labels'
 import { addresseFromParts } from '@/libraries/adresse'
+import { AideContextuelle } from '@/libraries/ui/primitives'
 
 export type LieuSaisi = {
   readonly nom: string
@@ -27,8 +28,6 @@ export const SaisieDuLieuCard = ({
   topRight?: ReactNode
   infoLinkHref?: string
 }) => {
-  const tooltipId = `tooltip-${nom.replaceAll('"', '')}-${typologies?.join(',')}-${siret}-${codePostal}-${commune}-${adresse}`
-
   const adresseAffichee = addresseFromParts({ adresse, codePostal, commune })
 
   return (
@@ -53,21 +52,9 @@ export const SaisieDuLieuCard = ({
         <p className="fr-mt-1v fr-text--sm fr-text-mention--grey fr-mb-0 fr-flex fr-align-items-center">
           <span className="fr-icon-government-line fr-icon--sm fr-mr-1w" />
           {typologies.join(', ')}
-          <button
-            type="button"
-            className="fr-btn--tooltip fr-btn"
-            aria-describedby={tooltipId}
-          >
-            Information typologies
-          </button>
-          <span
-            className="fr-tooltip fr-placement"
-            id={tooltipId}
-            role="tooltip"
-            aria-hidden
-          >
+          <AideContextuelle libelle={`typologies de ${nom}`}>
             {libelles(typologies)}
-          </span>
+          </AideContextuelle>
         </p>
       )}
 

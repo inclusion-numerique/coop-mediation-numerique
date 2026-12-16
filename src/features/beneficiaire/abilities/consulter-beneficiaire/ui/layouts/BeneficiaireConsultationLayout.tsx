@@ -51,7 +51,7 @@ const BeneficiaireConsultationLayout = ({
         <BackButton fallbackHref="/coop/mes-beneficiaires" />
         <div
           className={classNames(
-            'fr-width-full fr-flex fr-justify-content-space-between fr-align-items-center fr-flex-gap-8v',
+            'fr-width-full fr-flex fr-flex-wrap fr-justify-content-space-between fr-align-items-center fr-flex-gap-4v fr-flex-gap-md-8v',
             hasRdvIntegration ? 'fr-mb-2v' : 'fr-mb-4v',
           )}
         >
@@ -90,7 +90,7 @@ const BeneficiaireConsultationLayout = ({
         </div>
         {hasRdvIntegration && rdvActions && (
           <div className="fr-border--top fr-border--bottom fr-py-4v fr-width-full fr-my-6v ">
-            <div className="fr-flex fr-flex-gap-4v fr-flex-nowrap fr-flex-shrink-0">
+            <div className="fr-flex fr-flex-wrap fr-flex-gap-4v">
               {rdvActions}
             </div>
           </div>

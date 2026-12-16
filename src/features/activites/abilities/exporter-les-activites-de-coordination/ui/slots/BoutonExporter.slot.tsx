@@ -67,7 +67,7 @@ export const BoutonExporter = ({
         <p className="fr-text-label--blue-france fr-text--sm">
           <strong>{activitesCount}</strong> activités prêtes à être exportées
         </p>
-        <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
+        <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
           <div
             className="fr-background-alt--blue-france fr-p-3v fr-border-radius--8 fr-flex"
             aria-hidden="true"
@@ -89,13 +89,15 @@ export const BoutonExporter = ({
             </span>
           </div>
           <Button
-            title="Télécharger vos activités de coordination au format xlsx"
             priority="tertiary no outline"
             iconId="fr-icon-download-line"
             iconPosition="right"
             onClick={onExportActivitesXlsx}
           >
             Tableur (xlsx)
+            <span className="fr-sr-only">
+              &nbsp;: mes activités de coordination
+            </span>
           </Button>
         </div>
       </ExportActiviteModal.Component>

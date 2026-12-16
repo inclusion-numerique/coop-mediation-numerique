@@ -17,7 +17,7 @@ import {
 import { handleSubmit, useAppForm } from '@/libraries/formulaire/hooks'
 import { inject } from '@/libraries/nextjs/injection'
 import { createDynamicModal } from '@/libraries/ui/components'
-import { RedAsterisk } from '@/libraries/ui/form'
+import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { CREER_UN_TAG_ECHECS } from '../../labels/creer-un-tag-echecs.labels'
@@ -170,6 +170,7 @@ export const ModaleDeCreationDeTag = ({
               En savoir plus sur les tags
             </a>
           </p>
+          <RequiredFieldsDisclaimer as="p" className="fr-mb-4v" />
           <form.AppField name="nom">
             {(field) => (
               <field.Input
@@ -183,10 +184,10 @@ export const ModaleDeCreationDeTag = ({
               />
             )}
           </form.AppField>
-          <p className="fr-label fr-text--medium fr-mb-2v">
-            Sélectionnez la visibilité de ce tag&nbsp;:
-          </p>
           <fieldset className="fr-fieldset">
+            <legend className="fr-fieldset__legend fr-text--medium">
+              Sélectionnez la visibilité de ce tag&nbsp;:
+            </legend>
             <div className="fr-fieldset__content">
               {visibilites.map((option) => {
                 const cle = cleDeLaVisibilite(option)

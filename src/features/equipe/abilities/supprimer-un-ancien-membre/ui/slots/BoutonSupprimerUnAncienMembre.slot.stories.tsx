@@ -58,7 +58,7 @@ const ouvrirLaModale = async ({ canvas, userEvent }: Scenario) => {
   )
   await userEvent.click(
     canvas.getByRole('button', {
-      name: 'Supprimer définitivement ce membre de mon équipe',
+      name: 'Supprimer définitivement Camille Martin de mon équipe',
     }),
   )
   return within(

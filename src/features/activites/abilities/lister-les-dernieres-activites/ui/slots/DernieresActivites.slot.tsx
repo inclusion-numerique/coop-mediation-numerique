@@ -48,17 +48,20 @@ export const DernieresActivites = ({
       </Button>
     </div>
     {activites.length > 0 ? (
-      activites.map(({ carte, jour }, rang) => (
-        <CarteDActivite
-          key={carte.id}
-          carte={carte}
-          jour={jour}
-          pile={{
-            premiere: rang === 0,
-            derniere: rang === activites.length - 1,
-          }}
-        />
-      ))
+      <ul className="fr-raw-list">
+        {activites.map(({ carte, jour }, rang) => (
+          <li key={carte.id}>
+            <CarteDActivite
+              carte={carte}
+              jour={jour}
+              pile={{
+                premiere: rang === 0,
+                derniere: rang === activites.length - 1,
+              }}
+            />
+          </li>
+        ))}
+      </ul>
     ) : (
       <AucuneActiviteEnregistree />
     )}

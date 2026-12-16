@@ -78,6 +78,11 @@ export const ImporterBeneficiairesPage = () => (
             exemple en première ligne, que vous pouvez supprimer. Veuillez
             respecter le format de chaque cellule.
           </p>
+          <p className="fr-text--sm">
+            Les colonnes du tableau sont, dans l’ordre&nbsp;: Nom, Prénom, Année
+            de naissance, Commune (nom, code INSEE et code postal), N° de
+            téléphone, E-mail, Genre et Notes supplémentaires.
+          </p>
         </div>
         <div className="fr-col-12 fr-col-md-7 fr-flex fr-align-items-center">
           <div className="fr-width-full fr-border fr-border-radius--8 fr-p-4v">

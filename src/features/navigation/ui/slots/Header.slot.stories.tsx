@@ -67,6 +67,43 @@ export const MenuReferme: Story = {
   },
 }
 
+const deplierJusquALaDeconnexion = async (scenario: Scenario) => {
+  await scenario.userEvent.click(boutonDuMenu(scenario))
+  return scenario.canvas.findByRole(
+    'link',
+    { name: 'Se déconnecter' },
+    { timeout: 1000 },
+  )
+}
+
+const laisserReagirLeMenu = () =>
+  new Promise((resolve) => setTimeout(resolve, 500))
+
+export const MenuAuClavier: Story = {
+  name: 'Au clavier, la tabulation parcourt le menu de l’utilisateur jusqu’à « Se déconnecter »',
+  tags: ['interaction'],
+  args: {
+    user: { ...utilisateur, inscriptionValidee: '2026-01-01T00:00:00.000Z' },
+    accueil: '/coop',
+    variant: 'coop',
+  },
+  play: async (scenario) => {
+    const deconnexion = await waitFor(() =>
+      deplierJusquALaDeconnexion(scenario),
+    )
+    boutonDuMenu(scenario).focus()
+    await scenario.userEvent.tab()
+    await scenario.userEvent.tab()
+    await laisserReagirLeMenu()
+
+    await expect(deconnexion).toHaveFocus()
+    await expect(boutonDuMenu(scenario)).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  },
+}
+
 const menuMobile = ({ canvasElement }: Scenario) => {
   const menu = canvasElement.querySelector<HTMLElement>('#modal-menu-mobile')
   if (menu === null) throw new Error('Le menu mobile est absent')
@@ -116,6 +153,22 @@ export const MenuMobileNonConnecte: Story = {
     await expect(
       menuMobile(scenario).getByRole('link', { name: 'Se connecter' }),
     ).toBeVisible()
+  },
+}
+
+export const AccesRapideNomme: Story = {
+  name: 'La fenêtre d’accès rapide porte un nom et une liste d’outils',
+  tags: ['interaction'],
+  args: { user: utilisateur, accueil: '/coop', variant: 'coop' },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Accès rapide à mes outils' }),
+    )
+    const fenetre = await screen.findByRole('dialog', {
+      name: 'Accès rapide à mes outils',
+    })
+
+    await expect(within(fenetre).getAllByRole('listitem')).toHaveLength(6)
   },
 }
 

@@ -27,7 +27,7 @@ const IconInSquare = ({
       }
     | undefined
 }) => (
-  <div
+  <span
     className={classNames(
       background,
       'fr-border-radius--8 fr-text-title--blue-france',
@@ -44,7 +44,7 @@ const IconInSquare = ({
         classes?.icon,
       )}
     />
-  </div>
+  </span>
 )
 
 export default IconInSquare

@@ -15,9 +15,15 @@ import type {
   Commune,
   ParticipantsAnonymes,
 } from '../../domain'
-import { autonomieStars } from '../labels/libelles/autonomie.labels'
+import {
+  autonomieLabels,
+  autonomieStars,
+} from '../labels/libelles/autonomie.labels'
 import { materielLabels } from '../labels/libelles/materiel.labels'
-import { niveauAtelierStars } from '../labels/libelles/niveau-atelier.labels'
+import {
+  niveauAtelierLabels,
+  niveauAtelierStars,
+} from '../labels/libelles/niveau-atelier.labels'
 import {
   sexeLabels,
   statutSocialLabels,
@@ -41,6 +47,7 @@ export type Rubrique =
       readonly _tag: 'Etoiles'
       readonly titre: string
       readonly etoiles: number
+      readonly libelle: string
     }
   | { readonly _tag: 'Texte'; readonly titre: string; readonly texte: string }
 
@@ -152,6 +159,7 @@ const rubriquesDe = (
             _tag: 'Etoiles' as const,
             titre: 'Niveau de l’atelier',
             etoiles: valeurDe(niveauAtelierStars)(activite.niveau),
+            libelle: valeurDe(niveauAtelierLabels)(activite.niveau),
           },
         ]
       : []),
@@ -168,6 +176,7 @@ const rubriquesIndividuelles = (
           _tag: 'Etoiles' as const,
           titre: 'Niveau d’autonomie du bénéficiaire',
           etoiles: valeurDe(autonomieStars)(activite.autonomie),
+          libelle: valeurDe(autonomieLabels)(activite.autonomie),
         },
       ]),
   ...(activite.orientation._tag === 'Oriente' &&
@@ -394,6 +403,12 @@ const participantsDe = (
     anonymes: anonymes > 0 ? anonymesDe(atelier.participants.anonymes) : [],
   }
 }
+
+export const intituleDuDetail = ({
+  titre,
+  jour,
+}: Pick<DetailDActivite, 'titre' | 'jour'>): string =>
+  `Voir le détail : ${titre}, ${jour}`
 
 const horodatage = (date: Date, fuseau: string): string =>
   `${dateAsDayInTimeZone(date, fuseau)} à ${dateAsTimeInTimeZone(date, fuseau)}`

@@ -193,17 +193,12 @@ export const AjouterDesLieuxActivitePage = ({
                   {...rendu}
                   isPending={isPending}
                   onCreer={setEnCreation}
+                  erreur={panierError ?? rechercheError ?? undefined}
                 />
               )}
             </field.ComboBox>
           )}
         </form.AppField>
-
-        {(panierError ?? rechercheError) && (
-          <p className="fr-text-default--error fr-text--sm">
-            {panierError ?? rechercheError}
-          </p>
-        )}
 
         <div className="fr-mt-2v">
           <Link

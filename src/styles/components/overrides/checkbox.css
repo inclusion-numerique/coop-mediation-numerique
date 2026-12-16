@@ -8,7 +8,7 @@
     font-weight: 500;
     color: var(--text-default-grey);
     box-sizing: border-box;
-    border: var(--slim-grey-border);
+    border: 1px solid var(--text-mention-grey);
     border-radius: 4px;
     padding: 1rem;
     width: 100%;

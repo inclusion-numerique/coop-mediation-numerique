@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, waitFor } from 'storybook/test'
 import { ElementDuMenu } from '../components/ElementDuMenu'
+import { idDuNomDuTag } from '../presenters/nom-du-tag.presenter'
 import { MenuDActionsDuTag } from './MenuDActionsDuTag.slot'
 
 const meta: Meta<typeof MenuDActionsDuTag> = {
@@ -20,6 +21,7 @@ const meta: Meta<typeof MenuDActionsDuTag> = {
   render: (args) => (
     <>
       <p>Ailleurs dans la page</p>
+      <p id={idDuNomDuTag(args.tagId)}>Numérique</p>
       <MenuDActionsDuTag {...args} />
     </>
   ),
@@ -32,7 +34,7 @@ type Story = StoryObj<typeof MenuDActionsDuTag>
 type Scenario = Parameters<NonNullable<Story['play']>>[0]
 
 const bouton = ({ canvas }: Scenario) =>
-  canvas.getByRole('button', { name: 'Actions' })
+  canvas.getByRole('button', { name: 'Actions sur le tag Numérique' })
 
 const menuOuvert = (scenario: Scenario) =>
   waitFor(

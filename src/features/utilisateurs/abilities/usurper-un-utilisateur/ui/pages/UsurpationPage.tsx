@@ -45,8 +45,11 @@ export const UsurpationPage = ({
                   <thead>
                     <tr>
                       <th scope="col">Utilisateur</th>
-                      <th scope="col" colSpan={2}>
-                        <span className="fr-sr-only">Actions</span>
+                      <th scope="col">
+                        <span className="fr-sr-only">Usurper</span>
+                      </th>
+                      <th scope="col">
+                        <span className="fr-sr-only">Réinitialiser</span>
                       </th>
                     </tr>
                   </thead>
@@ -65,7 +68,7 @@ export const UsurpationPage = ({
                     ))}
                     {comptesDeTest.length === 0 && (
                       <tr>
-                        <td colSpan={4}>
+                        <td colSpan={3}>
                           Aucun utilisateur de test n’a été chargé
                         </td>
                       </tr>

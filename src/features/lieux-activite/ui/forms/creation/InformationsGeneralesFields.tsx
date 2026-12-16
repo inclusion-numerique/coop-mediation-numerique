@@ -8,7 +8,6 @@ import {
   AdresseBanOptions,
 } from '@/libraries/ban/composants'
 import { withForm } from '@/libraries/formulaire/hooks'
-import { optionsWithEmptyValue } from '@/libraries/ui'
 import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 import { Options } from '@/libraries/ui/primitives'
 import { creerLieuActiviteFormOptions } from '../creer-lieu-activite.form-options'
@@ -128,7 +127,8 @@ export const InformationsGeneralesFields = withForm({
                   Typologies de la structure <RedAsterisk />
                 </>
               }
-              options={optionsWithEmptyValue(typologieStructureOptions)}
+              options={typologieStructureOptions}
+              libelleDuBouton="Voir la liste des typologies"
             />
             <field.SelectedItems
               itemToString={libelleDeTypologie}

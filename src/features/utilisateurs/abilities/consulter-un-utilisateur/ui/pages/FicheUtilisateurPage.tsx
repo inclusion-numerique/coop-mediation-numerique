@@ -110,7 +110,7 @@ export const FicheUtilisateurPage = ({
           icon="fr-icon-user-line"
           actions={
             supprime ? null : (
-              <div className="fr-flex fr-flex-gap-2v">
+              <div className="fr-flex fr-flex-wrap fr-flex-gap-2v">
                 {sections.roles}
                 {fiche.role === 'User' && sections.suppression}
               </div>
@@ -121,7 +121,7 @@ export const FicheUtilisateurPage = ({
           <BadgeStatutCompte statut={fiche.statut} />
         </AdministrationTitle>
         {sections.avertissements}
-        <div className="fr-flex fr-flex-gap-2v fr-mb-6v">
+        <div className="fr-flex fr-flex-wrap fr-flex-gap-2v fr-mb-6v">
           {etiquettesDuCompte(fiche).map((etiquette) => (
             <Tag key={etiquette} small>
               {etiquette}
@@ -180,11 +180,9 @@ export const FicheUtilisateurPage = ({
               {
                 label: 'Dernière connexion',
                 value: (
-                  <div className="fr-grid-row fr-grid-row--middle fr-grid-row--gutters">
-                    <div className="fr-col-auto">
-                      {aParis(fiche.derniereConnexion)}
-                    </div>
-                    <div className="fr-col-auto">{deconnexion}</div>
+                  <div className="fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-2v">
+                    <span>{aParis(fiche.derniereConnexion)}</span>
+                    {deconnexion}
                   </div>
                 ),
               },

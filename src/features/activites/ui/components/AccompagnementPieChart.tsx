@@ -59,41 +59,40 @@ export const AccompagnementPieChart = ({
   const emptyData = [{ label: 'Aucune donnée', count: 1, proportion: 100 }]
 
   return (
-    <ResponsiveContainer
-      width={size}
-      height={half ? size / 2 + 10 : size}
-      {...(className === undefined ? {} : { className })}
-    >
-      <PieChart>
-        <Pie
-          strokeWidth={0}
-          dataKey="count"
-          nameKey="label"
-          isAnimationActive={isAnimationActive}
-          data={isEmpty ? emptyData : data}
-          cx="50%"
-          cy={half ? '100%' : '50%'}
-          innerRadius={size / 2 - width}
-          outerRadius={size / 2}
-          startAngle={half ? 180 : 0}
-          endAngle={half ? 0 : 360}
-        >
-          {isEmpty ? (
-            <Cell fill="var(--blue-france-975-75)" />
-          ) : (
-            data.map((item, index) => {
-              const fill = colors[index % colors.length]
-              return (
-                <Cell
-                  key={item.label}
-                  {...(fill === undefined ? {} : { fill })}
-                />
-              )
-            })
-          )}
-        </Pie>
-        {!isEmpty && <Tooltip content={<CustomTooltip />} />}
-      </PieChart>
-    </ResponsiveContainer>
+    <div aria-hidden className={className} style={{ width: size }}>
+      <ResponsiveContainer width={size} height={half ? size / 2 + 10 : size}>
+        <PieChart accessibilityLayer={false}>
+          <Pie
+            rootTabIndex={-1}
+            strokeWidth={0}
+            dataKey="count"
+            nameKey="label"
+            isAnimationActive={isAnimationActive}
+            data={isEmpty ? emptyData : data}
+            cx="50%"
+            cy={half ? '100%' : '50%'}
+            innerRadius={size / 2 - width}
+            outerRadius={size / 2}
+            startAngle={half ? 180 : 0}
+            endAngle={half ? 0 : 360}
+          >
+            {isEmpty ? (
+              <Cell fill="var(--blue-france-975-75)" />
+            ) : (
+              data.map((item, index) => {
+                const fill = colors[index % colors.length]
+                return (
+                  <Cell
+                    key={item.label}
+                    {...(fill === undefined ? {} : { fill })}
+                  />
+                )
+              })
+            )}
+          </Pie>
+          {!isEmpty && <Tooltip content={<CustomTooltip />} />}
+        </PieChart>
+      </ResponsiveContainer>
+    </div>
   )
 }

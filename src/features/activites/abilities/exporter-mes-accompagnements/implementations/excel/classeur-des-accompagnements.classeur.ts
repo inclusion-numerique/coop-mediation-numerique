@@ -50,7 +50,10 @@ export const classeurDesAccompagnements = ({
   readonly date: Date
 }): Excel.Workbook => {
   const classeur = new Excel.Workbook()
-  setWorkbookMetadata(classeur)({ worksheetGenerationDate: date })
+  setWorkbookMetadata(classeur)({
+    worksheetGenerationDate: date,
+    titre: 'Mes accompagnements – La Coop de la médiation numérique',
+  })
   const feuille = classeur.addWorksheet('Activités')
 
   addExportMetadata(feuille)({

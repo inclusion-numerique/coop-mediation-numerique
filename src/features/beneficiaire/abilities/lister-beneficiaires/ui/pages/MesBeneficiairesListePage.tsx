@@ -3,7 +3,10 @@ import { BeneficiairesListHeader } from '../components/BeneficiairesListHeader'
 import { BeneficiairesNoResults } from '../components/BeneficiairesNoResults'
 import { BeneficiairesResults } from '../components/BeneficiairesResults'
 import type { LiensDeLaListe } from '../filtres/liste-des-beneficiaires.filtre'
-import type { VueDeMesBeneficiaires } from '../presenters/lister-beneficiaires.presenter'
+import {
+  resumeDeLaListe,
+  type VueDeMesBeneficiaires,
+} from '../presenters/lister-beneficiaires.presenter'
 
 const BASE_HREF = '/coop/mes-beneficiaires'
 
@@ -19,6 +22,9 @@ export const MesBeneficiairesListePage = ({
   return (
     <>
       <BeneficiairesListHeader baseHref={BASE_HREF} />
+      <p role="status" className="fr-sr-only">
+        {resumeDeLaListe(view)}
+      </p>
       {view.tag === 'noResults' ? (
         <BeneficiairesNoResults recherche={view.recherche} />
       ) : (

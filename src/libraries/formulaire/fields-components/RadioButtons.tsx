@@ -11,9 +11,9 @@ import {
   LabelHTMLAttributes,
   ReactNode,
 } from 'react'
-import { useFieldContext } from '@/libraries/formulaire/form-context'
 import { Pictogram } from '@/libraries/pictograms'
 import { Stars } from '@/libraries/ui/components'
+import { useChamp } from '../hooks/use-champ'
 
 type RadioButtonsProps = Omit<DsfrRadioButtonsProps, 'name' | 'options'> & {
   isPending: boolean
@@ -78,7 +78,7 @@ export const RadioButtons = ({
   classes,
   ...props
 }: RadioButtonsProps) => {
-  const { name, state, handleBlur, handleChange } = useFieldContext<
+  const { name, state, handleBlur, handleChange } = useChamp<
     string | undefined
   >()
   const errors: Error[] = state.meta.errors

@@ -178,7 +178,8 @@ const CoopSideMenu = ({
         root: 'menu-lateral-coop',
       }}
       items={items.filter(onlyFor(user))}
-      burgerMenuButtonText="Menu"
+      burgerMenuButtonText="Rubriques"
+      aria-label="Rubriques de la Coop"
       sticky
       fullHeight
     />

@@ -7,7 +7,7 @@ const meta: Meta<typeof SelectAllHeaderCell> = {
   component: SelectAllHeaderCell,
   decorators: [
     (Story) => (
-      <DataTable>
+      <DataTable titre="Sélection">
         <thead>
           <tr>
             <Story />

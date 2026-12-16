@@ -48,19 +48,19 @@ export const PixOrgaLogo: Pictogram = ({
         fillRule="evenodd"
         clipRule="evenodd"
         d="M19.93 18.102c-1.073 0-1.104-.153-.46-.977l3.676-4.489c.275-.336.429-.61.429-.824 0-.244-.154-.52-.43-.825L19.47 6.5c-.644-.824-.613-.977.46-.977h.367c1.072 0 1.47.214 2.113.977l2.819 3.42c1.195 1.374 1.195 2.412 0 3.786l-2.818 3.42c-.644.763-1.042.977-2.114.977z"
-        fill="url(#330231e2)"
+        fill="url(#degrade-330231e2)"
       />
       <path
         fillRule="evenodd"
         clipRule="evenodd"
         d="M0 22.016c0 .912.229 1.14 1.143 1.14h.305c.915 0 1.143-.228 1.143-1.14v-5.292c.686 1.089 1.931 1.646 3.735 1.646 3.532 0 5.285-1.849 5.285-5.52v-2.203c0-3.672-1.88-5.394-5.818-5.394C2.134 5.253 0 7.025 0 10.646zM8.994 12.9c0 2.127-.711 3.014-3.176 3.014-2.515 0-3.227-.912-3.227-3.014v-2.177c0-2.128.763-3.04 3.227-3.04 2.515 0 3.176.912 3.176 3.04z"
-        fill="url(#4476f8db)"
+        fill="url(#degrade-4476f8db)"
       />
       <path
         fillRule="evenodd"
         clipRule="evenodd"
         d="M14.056 16.932c0 .911.229 1.14 1.144 1.14h.33c.915 0 1.143-.229 1.143-1.14V6.652c0-.913-.228-1.14-1.143-1.14h-.33c-.915 0-1.144.227-1.144 1.14zm.178-14.155c.635.608 1.652.608 2.261 0 .636-.633.636-1.646 0-2.254-.61-.633-1.626-.633-2.26 0-.636.608-.636 1.62 0 2.254"
-        fill="url(#6a8150b9)"
+        fill="url(#degrade-6a8150b9)"
       />
     </g>
     <defs>
@@ -87,7 +87,7 @@ export const PixOrgaLogo: Pictogram = ({
         <stop offset="1" stopColor="#3D68FF" />
       </linearGradient>
       <linearGradient
-        id="330231e2"
+        id="degrade-330231e2"
         x1="-215.747"
         y1="5.522"
         x2="-807.55"
@@ -98,7 +98,7 @@ export const PixOrgaLogo: Pictogram = ({
         <stop offset="1" stopColor="#0095C0" />
       </linearGradient>
       <linearGradient
-        id="4476f8db"
+        id="degrade-4476f8db"
         x1="336.354"
         y1="5.253"
         x2="1298.26"
@@ -109,7 +109,7 @@ export const PixOrgaLogo: Pictogram = ({
         <stop offset="1" stopColor="#3D68FF" />
       </linearGradient>
       <linearGradient
-        id="6a8150b9"
+        id="degrade-6a8150b9"
         x1="169.345"
         y1=".048"
         x2="481.15"

@@ -14,7 +14,7 @@ const BeneficiairePageNavigationBar = ({
   current: 'informations' | 'accompagnements'
 }) => (
   <div className="fr-flex fr-border--bottom fr-mb-8v fr-mb-md-12v fr-nav-tabs">
-    <nav className="fr-nav">
+    <nav className="fr-nav" aria-label="Fiche du bénéficiaire">
       <ul className="fr-nav__list">
         <li className="fr-nav__item">
           <Link

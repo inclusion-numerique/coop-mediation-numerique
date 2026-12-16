@@ -1,11 +1,24 @@
 'use client'
 
-import { SegmentedControl } from '@codegouvfr/react-dsfr/SegmentedControl'
-import { useRouter, useSearchParams } from 'next/navigation'
-import type { ComponentProps, FormEvent } from 'react'
+import classNames from 'classnames'
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { routeConstruite } from '@/libraries/nextjs'
 
-type ChampDeVue = ComponentProps<'input'> & Record<'data-vue', string>
+const VUES = [
+  {
+    vue: 'liste',
+    libelle: 'Vue liste',
+    segment: '',
+    icone: 'fr-icon-list-unordered',
+  },
+  {
+    vue: 'tableau',
+    libelle: 'Vue tableau',
+    segment: '/tableau',
+    icone: 'fr-icon-table-line',
+  },
+] as const
 
 export const ChoixDeLaVue = ({
   href,
@@ -14,47 +27,24 @@ export const ChoixDeLaVue = ({
   href: string
   courante: 'liste' | 'tableau'
 }) => {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-
-  const onChange = ({ target }: FormEvent) => {
-    if (!(target instanceof HTMLInputElement) || !target.checked) return
-    router.push(
-      target.dataset['vue'] === 'tableau'
-        ? routeConstruite(`${href}/tableau?${searchParams.toString()}`)
-        : routeConstruite(`${href}?${searchParams.toString()}`),
-    )
-  }
-
-  const liste: ChampDeVue = {
-    defaultChecked: courante === 'liste',
-    'data-vue': 'liste',
-  }
-
-  const tableau: ChampDeVue = {
-    defaultChecked: courante === 'tableau',
-    'data-vue': 'tableau',
-  }
+  const recherche = useSearchParams().toString()
+  const requete = recherche === '' ? '' : `?${recherche}`
 
   return (
-    <form onChange={onChange} key={courante}>
-      <SegmentedControl
-        name="vue"
-        legend="Type de vue"
-        hideLegend
-        segments={[
-          {
-            iconId: 'fr-icon-list-unordered',
-            label: 'Vue liste',
-            nativeInputProps: liste,
-          },
-          {
-            iconId: 'fr-icon-table-line',
-            label: 'Vue tableau',
-            nativeInputProps: tableau,
-          },
-        ]}
-      />
-    </form>
+    <nav aria-label="Type de vue">
+      <ul className="fr-raw-list choix-de-vue">
+        {VUES.map(({ vue, libelle, segment, icone }) => (
+          <li key={vue}>
+            <Link
+              className={classNames('choix-de-vue__lien', icone)}
+              href={routeConstruite(`${href}${segment}${requete}`)}
+              aria-current={vue === courante ? 'page' : undefined}
+            >
+              {libelle}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

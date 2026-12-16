@@ -38,13 +38,13 @@ export const StatistiquesDeLActeur = ({
   statistiques: StatistiquesSur30Jours
 }) => (
   <>
-    <span className="fr-flex fr-direction-column fr-direction-md-row fr-flex-gap-3v fr-mb-6v">
-      <span className="fr-flex fr-align-items-center fr-flex-gap-3v">
+    <div className="fr-flex fr-direction-column fr-direction-md-row fr-flex-gap-3v fr-mb-6v">
+      <div className="fr-flex fr-align-items-center fr-flex-gap-3v">
         <span className="ri-chat-poll-line fr-text-mention--grey" aria-hidden />
         <h2 className="fr-h6 fr-text-mention--grey fr-mb-0">
           Statistiques d’activité sur les 30 derniers jours
         </h2>
-      </span>
+      </div>
       <Button
         className="fr-ml-md-auto"
         priority="tertiary no outline"
@@ -56,7 +56,7 @@ export const StatistiquesDeLActeur = ({
       >
         Voir ses statistiques
       </Button>
-    </span>
+    </div>
     <div className="fr-grid-row fr-grid-row--gutters">
       <div className="fr-col-md-6 fr-col-12">
         <Statistique

@@ -27,17 +27,11 @@ export const QuantifiedShareList = ({
   order,
   colors,
   color,
-  truncateLabel = false,
-  oneLineLabel = false,
-  tooltipKey,
   classes,
   style,
 }: {
   quantifiedShares: QuantifiedShare[]
   order?: 'asc' | 'desc' | undefined
-  truncateLabel?: boolean | undefined // If true, the label will be truncated to the first line and an ellipsis will be added
-  oneLineLabel?: boolean | undefined // If true, the label will be displayed on one line only, may break the layout
-  tooltipKey?: string | undefined // Used to generate unique tooltip IDs
   colors?: string[] | undefined
   color?: string | undefined
   // If limit is defined, the list will be truncated to the first limit.count items
@@ -95,9 +89,6 @@ export const QuantifiedShareList = ({
         colors={colors}
         color={color}
         maxProportion={maxProportion}
-        truncateLabel={truncateLabel}
-        oneLineLabel={oneLineLabel}
-        tooltipKey={tooltipKey}
         classes={classes}
         style={style}
       />

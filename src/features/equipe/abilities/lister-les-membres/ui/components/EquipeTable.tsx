@@ -21,7 +21,10 @@ export const EquipeTable = ({
   colonnes: LiensDeLaListe['colonnes']
   actions: ((ligne: LigneEquipe) => ReactNode) | null
 }) => (
-  <DataTable className="fr-table--nowrap fr-width-full">
+  <DataTable
+    titre="Membres de l’équipe"
+    className="fr-table--nowrap fr-width-full"
+  >
     <EquipeTableHead colonnes={colonnes} avecActions={actions !== null} />
     <tbody>
       {lignes.map((ligne) => (

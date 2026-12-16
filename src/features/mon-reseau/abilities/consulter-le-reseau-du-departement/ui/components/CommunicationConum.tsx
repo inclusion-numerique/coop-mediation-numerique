@@ -40,7 +40,9 @@ export const CommunicationConum = () => (
           href="https://discussion.conseiller-numerique.gouv.fr/"
           isExternal
         >
-          Accédez à la plateforme de discussions des conseillers numériques.
+          <p className="fr-text--sm fr-text--medium fr-mb-0">
+            Accédez à la plateforme de discussions des conseillers numériques.
+          </p>
         </Card>
       </div>
       <div className="fr-col-lg-6 fr-col-md-12 fr-col-sm-6 fr-col-12">
@@ -66,7 +68,9 @@ export const CommunicationConum = () => (
           href="https://lesbases.anct.gouv.fr/ressources/kit-de-communication-conseiller-numerique"
           isExternal
         >
-          Valorisez le dispositif sur vos différents canaux de communication.
+          <p className="fr-text--sm fr-text--medium fr-mb-0">
+            Valorisez le dispositif sur vos différents canaux de communication.
+          </p>
         </Card>
       </div>
     </div>

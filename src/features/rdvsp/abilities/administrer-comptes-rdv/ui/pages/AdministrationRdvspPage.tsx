@@ -127,8 +127,8 @@ const AdministrationRdvspPage = ({
                               href: hrefDuCompteRdvEnAdministration(id),
                             }}
                             size="small"
-                            title="Détails sur l’integration RDVSP"
-                            aria-label="Détails sur l’integration RDVSP"
+                            title={`Détails sur l’intégration RDV Service Public de ${name}`}
+                            aria-label={`Détails sur l’intégration RDV Service Public de ${name}`}
                             iconId="fr-icon-eye-line"
                             priority="tertiary"
                           />

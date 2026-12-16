@@ -213,10 +213,8 @@ const remplirLeNouveauLieu = async (scenario: Scenario) => {
     '21 rue des ardennes',
   )
   await choisir(scenario, /21 Rue des Ardennes/)
-  await userEvent.selectOptions(
-    canvas.getByRole('combobox', { name: /Typologies/ }),
-    'TIERS_LIEUX',
-  )
+  await userEvent.click(canvas.getByRole('combobox', { name: /Typologies/ }))
+  await choisir(scenario, /Tiers lieu/)
 }
 
 const lieuxEnvoyes = async ({ canvas }: Scenario): Promise<unknown> => {

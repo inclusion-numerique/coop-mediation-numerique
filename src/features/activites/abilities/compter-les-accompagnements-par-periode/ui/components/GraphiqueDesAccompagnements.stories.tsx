@@ -45,6 +45,15 @@ const accompagnementsParMois = [
   { label: 'Août', count: 350 },
 ]
 
+const graphique = () => (
+  <div className="fr-flex" style={{ height: 400 }}>
+    <GraphiqueDesAccompagnements
+      accompagnementsParJour={accompagnementsParJour}
+      accompagnementsParMois={accompagnementsParMois}
+    />
+  </div>
+)
+
 export default {
   title: 'Statistiques des activités/Accompagnements par période',
 } satisfies Meta
@@ -53,14 +62,7 @@ type Story = StoryObj
 
 export const Ecran: Story = {
   name: 'Écran',
-  render: () => (
-    <div className="fr-flex" style={{ height: 400 }}>
-      <GraphiqueDesAccompagnements
-        accompagnementsParJour={accompagnementsParJour}
-        accompagnementsParMois={accompagnementsParMois}
-      />
-    </div>
-  ),
+  render: graphique,
 }
 
 export const Imprime: Story = {
@@ -76,21 +78,30 @@ export const Imprime: Story = {
 export const ParJour: Story = {
   name: 'Le graphique bascule des mois aux jours',
   tags: ['interaction'],
-  render: () => (
-    <div className="fr-flex" style={{ height: 400 }}>
-      <GraphiqueDesAccompagnements
-        accompagnementsParJour={accompagnementsParJour}
-        accompagnementsParMois={accompagnementsParMois}
-      />
-    </div>
-  ),
+  render: graphique,
   play: async ({ canvas, userEvent }) => {
-    await canvas.findByText('Juil.')
+    await canvas.findByRole('img', { name: /par mois/ })
     await userEvent.click(canvas.getByRole('radio', { name: 'Par jour' }))
 
-    await canvas.findByText('01/08')
+    await canvas.findByRole('img', { name: /par jour/ })
     await waitFor(() =>
       expect(canvas.queryByText('Juil.')).not.toBeInTheDocument(),
     )
+  },
+}
+
+export const DonneesParJour: Story = {
+  name: 'Le tableau des données suit la bascule du graphique',
+  tags: ['interaction'],
+  render: graphique,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('radio', { name: 'Par jour' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: /^Voir les données du graphique/ }),
+    )
+
+    await expect(
+      await canvas.findByRole('row', { name: '10/08 40' }),
+    ).toBeVisible()
   },
 }

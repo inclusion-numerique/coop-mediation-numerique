@@ -1,5 +1,5 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react'
-import { expect, waitFor } from 'storybook/test'
+import { expect, waitFor, within } from 'storybook/test'
 import { CREER_UN_TAG_DU_CRA_KEY } from '@/features/activites/action/creer-un-tag.key'
 import {
   RECHERCHER_DES_TAGS_DU_CRA_KEY,
@@ -171,6 +171,16 @@ const choisirDansLaListe = async (
     valeur,
   )
 
+const ajouterDepuisLaListe = async (
+  { canvas, userEvent }: Scenario,
+  liste: RegExp,
+  choix: string,
+) => {
+  await userEvent.click(await canvas.findByRole('combobox', { name: liste }))
+  const proposees = within(await canvas.findByRole('listbox', { name: liste }))
+  await userEvent.click(await proposees.findByRole('option', { name: choix }))
+}
+
 const preciserAutre = async ({ canvas, userEvent }: Scenario, texte: string) =>
   userEvent.type(
     await canvas.findByLabelText('Veuillez préciser le choix “Autre” :'),
@@ -195,7 +205,7 @@ const ajouterUnParticipant = (scenario: Scenario) =>
 const remplirLObligatoire = async (scenario: Scenario) => {
   await ajouterUnParticipant(scenario)
   await choisirDansLaListe(scenario, /Type d’évènement/, 'NecLocal')
-  await choisirDansLaListe(scenario, /Organisé par/, 'Commune')
+  await ajouterDepuisLaListe(scenario, /Organisé par/, 'Une commune')
 }
 
 export const SaisieIncomplete: Story = {
@@ -227,7 +237,7 @@ export const SaisieMinimale: Story = {
   decorators: [enregistrementReussi],
   play: async (scenario) => {
     await remplirLObligatoire(scenario)
-    await choisirDansLaListe(scenario, /Organisé par/, 'Region')
+    await ajouterDepuisLaListe(scenario, /Organisé par/, 'La région')
     await enregistrer(scenario)
 
     await expect(await premierEnvoi(scenario)).toMatchObject({
@@ -247,7 +257,7 @@ export const OrganisateurRetire: Story = {
   decorators: [enregistrementReussi],
   play: async (scenario) => {
     await remplirLObligatoire(scenario)
-    await cliquer(scenario, 'Une commune')
+    await cliquer(scenario, 'Retirer Une commune')
     await enregistrer(scenario)
 
     await messageDErreur(
@@ -265,7 +275,7 @@ export const AutreOrganisateur: Story = {
   decorators: [enregistrementReussi],
   play: async (scenario) => {
     await remplirLObligatoire(scenario)
-    await choisirDansLaListe(scenario, /Organisé par/, 'Autre')
+    await ajouterDepuisLaListe(scenario, /Organisé par/, 'Autre')
     await enregistrer(scenario)
     await messageDErreur(scenario, 'Veuillez préciser l’organisateur')
     await preciserAutre(scenario, 'Médiathèque')

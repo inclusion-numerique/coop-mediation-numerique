@@ -22,7 +22,7 @@ export const MesActivitesPage = ({
     <SkipLinksPortal />
     <CoopBreadcrumbs currentPage="Mes activités" />
     <main id={contentId}>
-      <div className="fr-mb-5v fr-width-full fr-flex fr-justify-content-space-between fr-align-items-center">
+      <div className="fr-mb-5v fr-width-full fr-flex fr-flex-wrap fr-flex-gap-4v fr-justify-content-space-between fr-align-items-center">
         <div>
           <h1 className="fr-text-title--blue-france fr-mb-0">Mes activités</h1>
           {sousTitre !== undefined && (

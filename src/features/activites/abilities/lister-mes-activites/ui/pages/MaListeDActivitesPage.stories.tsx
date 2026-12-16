@@ -292,7 +292,7 @@ const modaleSansConfirmation = async ({ canvas }: Scenario) => {
 
 const ouvrir = async ({ canvas, userEvent }: Scenario, rang: number) => {
   const boutons = await canvas.findAllByRole('button', {
-    name: 'Voir le détail',
+    name: /^Voir le détail : /,
   })
   await userEvent.click(boutons[rang] as HTMLElement)
   await canvas.findByRole('dialog')

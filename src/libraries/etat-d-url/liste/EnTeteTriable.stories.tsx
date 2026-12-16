@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { EnTeteTriable } from './EnTeteTriable'
 
 const meta: Meta<typeof EnTeteTriable> = {
@@ -36,10 +37,21 @@ export const Inactif: Story = { name: 'Colonne non triée' }
 
 export const Croissant: Story = {
   name: 'Tri croissant',
-  args: { lien: { href: '?tri=nom&ordre=desc', actif: true, ordre: 'asc' } },
+  args: { lien: { href: '?tri=nom&ordre=desc', actif: true, ordre: 'desc' } },
 }
 
 export const Decroissant: Story = {
   name: 'Tri décroissant',
-  args: { lien: { href: '?tri=nom', actif: true, ordre: 'desc' } },
+  args: { lien: { href: '?tri=nom', actif: true, ordre: 'asc' } },
+}
+
+export const SensAnnonce: Story = {
+  name: 'Une colonne triée par ordre décroissant l’annonce',
+  tags: ['interaction'],
+  args: Decroissant.args ?? {},
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('columnheader', { name: 'Nom' }),
+    ).toHaveAttribute('aria-sort', 'descending')
+  },
 }

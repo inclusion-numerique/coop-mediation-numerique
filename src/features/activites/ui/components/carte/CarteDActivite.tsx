@@ -5,6 +5,7 @@ import { RDVServicePublicLogo } from '@/libraries/pictograms/services'
 import { TruncateText } from '@/libraries/ui/primitives'
 import { typeActivitePictograms } from '../../labels/libelles/type-activite.labels'
 import type { CarteDActivite as Carte } from '../../presenters/carte-d-activite.presenter'
+import { intituleDuDetail } from '../../presenters/detail-de-l-activite.presenter'
 import { DetailDeLActiviteDynamicModal } from '../DetailDeLActiviteModale'
 import ActiviteCardSpacer from './ActiviteCardSpacer'
 import ListCard from './ListCard'
@@ -16,11 +17,12 @@ const OuvrirLeDetail = ({ carte }: { carte: Carte }) => {
     event.preventDefault()
     event.stopPropagation()
   }
+  const intitule = intituleDuDetail(carte.detail)
   return (
     <button
       type="button"
-      title="Voir le détail"
-      aria-label="Voir le détail"
+      title={intitule}
+      aria-label={intitule}
       onClick={onClick}
     />
   )
@@ -92,11 +94,7 @@ export const CarteDActivite = ({
         ) : (
           <>
             <span className="fr-icon-user-line fr-mr-1w fr-icon--sm" />
-            <TruncateText
-              className="fr-text--nowrap"
-              text={carte.personnes.nom}
-              maxLength={20}
-            />
+            <TruncateText text={carte.personnes.nom} maxLength={20} />
           </>
         )}
         <OuvrirLeDetail carte={carte} />

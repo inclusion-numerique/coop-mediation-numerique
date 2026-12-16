@@ -55,35 +55,12 @@ export const BeneficiaireAnonymeFields = withForm({
               isTiled={false}
               options={[
                 {
-                  label: (
-                    <span className="fr-flex">
-                      J’ai déjà accompagné ce bénéficiaire{' '}
-                      <Button
-                        className="fr-px-1v fr-ml-1v fr-mt-n1v fr-no-print"
-                        title="Plus d’information à propos des bénéficiaires déjà accompagnés"
-                        aria-label="Plus d’information à propos des bénéficiaires déjà accompagnés"
-                        priority="tertiary no outline"
-                        size="small"
-                        type="button"
-                        aria-describedby="tooltip-beneficiaire-deja-accompagne"
-                      >
-                        <span
-                          className="ri-information-line fr-text--lg"
-                          aria-hidden
-                        />
-                      </Button>
-                      <span
-                        className="fr-tooltip fr-placement"
-                        id="tooltip-beneficiaire-deja-accompagne"
-                        role="tooltip"
-                        aria-hidden
-                      >
-                        Cette case à cocher permet, lorsque vous filtrez vos
-                        statistiques sur une période donnée, de compter le
-                        nombre de nouveaux bénéficiaires sur cette période
-                      </span>
-                    </span>
-                  ),
+                  label: 'J’ai déjà accompagné ce bénéficiaire',
+                  extra: {
+                    tooltips: [
+                      'Cette case à cocher permet, lorsque vous filtrez vos statistiques sur une période donnée, de compter le nombre de nouveaux bénéficiaires sur cette période',
+                    ],
+                  },
                   value: true,
                 },
               ]}
@@ -150,7 +127,8 @@ export const BeneficiaireAnonymeFields = withForm({
             <field.RadioButtons
               className="fr-flex-basis-0 fr-flex-grow-1 fr-mb-12v"
               classes={{
-                content: 'fr-display-grid fr-grid--3x1 fr-grid-gap-2v',
+                content:
+                  'fr-display-grid fr-grid--1x1 fr-grid-md--3x1 fr-grid-gap-2v',
               }}
               isPending={isPending}
               options={genreOptions}
@@ -159,7 +137,7 @@ export const BeneficiaireAnonymeFields = withForm({
             />
           )}
         </form.AppField>
-        <div className="fr-flex fr-flex-gap-12v">
+        <div className="fr-flex fr-flex-gap-12v fr-direction-column fr-direction-md-row">
           <div className="fr-flex-basis-0 fr-flex-grow-1">
             <form.AppField name="beneficiaire.trancheAge">
               {(field) => (

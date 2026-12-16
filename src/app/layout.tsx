@@ -12,6 +12,7 @@ import { Matomo } from '@/configuration/telemetry'
 import { EnvInformation } from '@/features/navigation/ui/slots/EnvInformation.slot'
 import { TERMINER_L_USURPATION_ACTION_KEY } from '@/features/utilisateurs/abilities/terminer-l-usurpation/action/terminer-l-usurpation.key'
 import { ActionBinder } from '@/libraries/nextjs/injection'
+import { RendreLeFocus } from '@/libraries/ui/components'
 import { Toaster } from '@/libraries/ui/toast'
 
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ const RootLayout = ({ children }: PropsWithChildren) => (
         >
           <NuqsAdapter>{children}</NuqsAdapter>
         </ActionBinder>
+        <RendreLeFocus />
         <Toaster />
         <Display />
       </DsfrProvider>

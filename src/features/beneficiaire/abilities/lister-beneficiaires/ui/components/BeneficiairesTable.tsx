@@ -16,7 +16,7 @@ export const BeneficiairesTable = ({
   colonnes: LiensDeLaListe['colonnes']
   selection: DataTableSelection
 }) => (
-  <DataTable className="fr-mb-8v">
+  <DataTable titre="Mes bénéficiaires" className="fr-mb-8v">
     <BeneficiairesTableHead
       colonnes={colonnes}
       allSelected={selection.allSelected}

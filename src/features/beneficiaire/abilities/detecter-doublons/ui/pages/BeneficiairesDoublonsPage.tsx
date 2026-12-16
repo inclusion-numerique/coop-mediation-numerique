@@ -48,7 +48,7 @@ const BeneficiairesDoublonsPage = ({
           </a>
         </p>
 
-        <div className="fr-p-12v fr-mt-12v fr-border fr-border-radius--8">
+        <div className="fr-p-4v fr-p-md-12v fr-mt-12v fr-border fr-border-radius--8">
           {count === 0 ? (
             <Notice
               className="fr-notice--success"

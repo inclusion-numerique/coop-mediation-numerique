@@ -47,7 +47,11 @@ export const FiltresEnPopover = ({
     >
       <ChampsDeFiltres registre={registre}>
         <form
-          style={largeur === undefined ? undefined : { width: largeur }}
+          style={
+            largeur === undefined
+              ? undefined
+              : { width: largeur, maxWidth: '100%' }
+          }
           action={fermerApres(registre.valider)}
         >
           {children}

@@ -1,5 +1,8 @@
+import { contentId } from '@/libraries/liens-d-evitement'
+
 const InvitationPlusValide = () => (
-  <div
+  <main
+    id={contentId}
     className="fr-flex fr-direction-column fr-background-alt--blue-ecume"
     style={{ minHeight: '100%' }}
   >
@@ -18,7 +21,7 @@ const InvitationPlusValide = () => (
         nouvelle invitation.
       </p>
     </div>
-  </div>
+  </main>
 )
 
 export default InvitationPlusValide

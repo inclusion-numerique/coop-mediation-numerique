@@ -31,15 +31,15 @@ const ModalNavigationButton = ({
       className,
     )}
   >
-    <div
+    <span
       className="fr-background-alt--blue-france fr-flex fr-align-items-center fr-p-4v fr-border-radius-left--8"
       aria-hidden
     >
       {pictogram}
-    </div>
-    <div className="fr-p-5v fr-flex fr-align-items-center fr-align-self-center fr-text--medium fr-height-full">
+    </span>
+    <span className="fr-p-5v fr-flex fr-align-items-center fr-align-self-center fr-text--medium fr-height-full">
       {children}
-    </div>
+    </span>
   </button>
 )
 
@@ -121,39 +121,39 @@ const CreateCraModalContent = ({
             pictogram={<EcosystemIcon width={56} height={56} />}
             onClick={() => navigateTo('/coop/mes-activites/cra/animation')}
           >
-            <div className="fr-text--left">
+            <span className="fr-text--left">
               Animation (aide, réunion, moment d’échanges...)
-              <p className="fr-text--sm fr-text--regular fr-text-mention--grey fr-mb-0">
+              <span className="fr-display-block fr-text--sm fr-text--regular fr-text-mention--grey fr-mb-0">
                 Soutenir au quotidien les professionnels de la médiation
                 numérique et leurs structures en leur apportant des informations
                 clés.
-              </p>
-            </div>
+              </span>
+            </span>
           </ModalNavigationButton>
           <ModalNavigationButton
             pictogram={<CalendarIcon width={56} height={56} />}
             onClick={() => navigateTo('/coop/mes-activites/cra/evenement')}
           >
-            <div className="fr-text--left">
+            <span className="fr-text--left">
               Évènement
-              <p className="fr-text--sm fr-text--regular fr-text-mention--grey fr-mb-0">
+              <span className="fr-display-block fr-text--sm fr-text--regular fr-text-mention--grey fr-mb-0">
                 Événements que vous avez organisé ou auxquels vous avez
                 participé autour de l'inclusion numérique.
-              </p>
-            </div>
+              </span>
+            </span>
           </ModalNavigationButton>
           <ModalNavigationButton
             pictogram={<HumanCooperationIcon width={56} height={56} />}
             onClick={() => navigateTo('/coop/mes-activites/cra/partenariat')}
           >
-            <div className="fr-text--left">
+            <span className="fr-text--left">
               Partenariat
-              <p className="fr-text--sm fr-text--regular fr-text-mention--grey fr-mb-0">
+              <span className="fr-display-block fr-text--sm fr-text--regular fr-text-mention--grey fr-mb-0">
                 Partenariats mis en place avec les acteurs du territoire pour
                 développer des collaborations et renforcer le maillage et les
                 synergies locales.
-              </p>
-            </div>
+              </span>
+            </span>
           </ModalNavigationButton>
         </>
       )}

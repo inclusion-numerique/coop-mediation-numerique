@@ -431,7 +431,9 @@ export const Orientation: Story = {
     await remplirLObligatoire(scenario)
     await choisir(scenario, /^Oui/)
     await scenario.userEvent.selectOptions(
-      await scenario.canvas.findByDisplayValue('Structure de redirection'),
+      await scenario.canvas.findByRole('combobox', {
+        name: 'Structure de redirection',
+      }),
       'Administration',
     )
     await enregistrer(scenario)

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Children, type ReactNode } from 'react'
 import type { Departement } from '@/libraries/departement'
 import type { LiensDePagination } from '@/libraries/etat-d-url'
 import { BarreDeFiltres } from '@/libraries/etat-d-url/filtres'
@@ -78,7 +78,7 @@ const LieuxDuDepartementPage = ({
 
           <hr className="fr-separator-1px" />
 
-          <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-my-6v">
+          <div className="fr-flex fr-flex-wrap fr-flex-gap-2v fr-align-items-center fr-justify-content-space-between fr-my-6v">
             <h2 className="fr-text--bold fr-text--xs fr-text--uppercase fr-mb-0">
               {libelleDesResultats(lieux.totalItems, estFiltre(criteres))}
             </h2>
@@ -87,7 +87,11 @@ const LieuxDuDepartementPage = ({
 
           <hr className="fr-separator-1px" />
 
-          {listeDesLieux}
+          <ul className="fr-raw-list">
+            {Children.map(listeDesLieux, (lieu) => (
+              <li>{lieu}</li>
+            ))}
+          </ul>
 
           <PiedDeListe
             className="fr-mt-12v"

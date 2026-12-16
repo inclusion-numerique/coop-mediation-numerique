@@ -35,13 +35,17 @@ const GroupeDActeurs = ({
   acteurs.length > 0 && (
     <section className="fr-mt-4v">
       <h3 className="fr-h6 fr-mb-2v">{titre}</h3>
-      {acteurs.map((acteur) => (
-        <CarteDActeur
-          key={acteur.acteurId}
-          acteur={acteur}
-          departement={departement}
-        />
-      ))}
+      <ul className="fr-raw-list">
+        {acteurs.map((acteur) => (
+          <li key={acteur.acteurId}>
+            <CarteDActeur
+              acteur={acteur}
+              departement={departement}
+              titreAs="h4"
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   )
 
@@ -105,7 +109,7 @@ const ActeursDuDepartementPage = ({
 
           <hr className="fr-separator-1px" />
 
-          <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-my-6v">
+          <div className="fr-flex fr-flex-wrap fr-flex-gap-2v fr-align-items-center fr-justify-content-space-between fr-my-6v">
             <h2 className="fr-text--bold fr-text--xs fr-text--uppercase fr-mb-0">
               {libelleDesResultats(acteurs.totalItems, estFiltre(criteres))}
             </h2>
@@ -115,13 +119,16 @@ const ActeursDuDepartementPage = ({
           <hr className="fr-separator-1px" />
 
           {sansCoordinateur ? (
-            acteurs.items.map((acteur) => (
-              <CarteDActeur
-                key={acteur.acteurId}
-                acteur={acteur}
-                departement={departement.code}
-              />
-            ))
+            <ul className="fr-raw-list">
+              {acteurs.items.map((acteur) => (
+                <li key={acteur.acteurId}>
+                  <CarteDActeur
+                    acteur={acteur}
+                    departement={departement.code}
+                  />
+                </li>
+              ))}
+            </ul>
           ) : (
             <>
               <GroupeDActeurs

@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { pointsDuGraphique } from '../presenters/points-du-graphique.presenter'
 
 const CustomTooltip = ({ active, payload, label }: TooltipContentProps) =>
   active &&
@@ -32,24 +33,25 @@ const CustomTooltip = ({ active, payload, label }: TooltipContentProps) =>
 
 export const AccompagnementBarChart = ({
   data,
+  libelle,
   height = '100%',
   isAnimationActive = 'auto',
 }: {
   data: { label: string; count: number }[]
+  libelle: string
   height?: number | `${number}%`
   isAnimationActive?: boolean | 'auto'
 }) => {
   const isEmpty = data.length === 0 || data.every((item) => item.count === 0)
   const emptyData = data.map((item) => ({ ...item, count: 1 }))
-  const displayData = isEmpty
-    ? emptyData
-    : data.length > 12
-      ? data.slice(-30)
-      : data
+  const displayData = isEmpty ? emptyData : pointsDuGraphique(data)
 
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart
+        accessibilityLayer={false}
+        role="img"
+        aria-label={libelle}
         data={displayData}
         margin={{ top: 15, right: 10, left: 0, bottom: 0 }}
         barSize={displayData.length > 18 ? 16 : 20}
@@ -61,13 +63,14 @@ export const AccompagnementBarChart = ({
           stroke="#ddd"
         />
         <XAxis
-          tick={{ fontSize: 12 }}
+          tick={{ fontSize: 12, fill: 'var(--text-mention-grey)' }}
           dataKey="label"
           scale="point"
           padding={{ left: 14, right: 14 }}
           tickLine={false}
           axisLine={false}
-          interval={displayData.length > 12 ? 2 : 0}
+          interval="equidistantPreserveStart"
+          minTickGap={1}
         />
         <YAxis
           width="auto"
@@ -76,7 +79,7 @@ export const AccompagnementBarChart = ({
           axisLine={false}
           allowDecimals={false}
           {...(isEmpty ? { domain: [0, 1] } : {})}
-          tick={{ fontSize: 12 }}
+          tick={{ fontSize: 12, fill: 'var(--text-mention-grey)' }}
           tickFormatter={(value) =>
             isEmpty
               ? ''
@@ -99,6 +102,7 @@ export const AccompagnementBarChart = ({
               style={{
                 fontSize: displayData.length > 12 ? 10 : 12,
                 fontWeight: 'bold',
+                fill: 'var(--text-default-grey)',
               }}
               formatter={(label) => {
                 const count = typeof label === 'number' ? label : Number(label)

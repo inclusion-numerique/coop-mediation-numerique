@@ -155,7 +155,7 @@ const BeneficiaireFusionDoublons = ({
 
   return (
     <>
-      <div className="fr-p-6v fr-my-6v fr-border fr-border-radius--8 fr-flex fr-align-items-center fr-justify-content-space-between">
+      <div className="fr-p-6v fr-my-6v fr-border fr-border-radius--8 fr-flex fr-flex-wrap fr-flex-gap-2v fr-align-items-center fr-justify-content-space-between">
         <div className="fr-checkbox-group fr-checkbox-group--sm fr-mb-0 fr-py-2v">
           <input
             type="checkbox"
@@ -186,7 +186,7 @@ const BeneficiaireFusionDoublons = ({
           </Button>
         )}
       </div>
-      {duplicates.map((duplicate) => {
+      {duplicates.map((duplicate, rang) => {
         const fusionItem = fusionItems.get(duplicate.id)
 
         if (!fusionItem) return null
@@ -204,7 +204,7 @@ const BeneficiaireFusionDoublons = ({
               selected && 'fr-border--blue-france',
             )}
           >
-            <div className="fr-pr-6v fr-pl-8v fr-flex fr-align-items-center fr-justify-content-center fr-flex-shrink-0">
+            <div className="fr-px-3v fr-pr-md-6v fr-pl-md-8v fr-flex fr-align-items-center fr-justify-content-center fr-flex-shrink-0">
               <div className="fr-checkbox-group fr-checkbox-group--sm fr-mb-0">
                 <input
                   type="checkbox"
@@ -221,24 +221,29 @@ const BeneficiaireFusionDoublons = ({
                 </label>
               </div>
             </div>
-            <BeneficiaireRadioColumn
-              disabled={!selected}
-              columnId={keepAId}
-              duplicateId={duplicate.id}
-              isActive={keep === 'a'}
-              onSelect={onKeepItem}
-              side="a"
-              {...duplicate.a}
-            />
-            <BeneficiaireRadioColumn
-              disabled={!selected}
-              columnId={keepBId}
-              duplicateId={duplicate.id}
-              isActive={keep === 'b'}
-              onSelect={onKeepItem}
-              side="b"
-              {...duplicate.b}
-            />
+            <fieldset className="fr-fieldset--neutre fr-flex fr-direction-column fr-direction-md-row fr-flex-grow-1">
+              <legend className="fr-sr-only">
+                Fiche à conserver, doublon {rang + 1}
+              </legend>
+              <BeneficiaireRadioColumn
+                disabled={!selected}
+                columnId={keepAId}
+                duplicateId={duplicate.id}
+                isActive={keep === 'a'}
+                onSelect={onKeepItem}
+                side="a"
+                {...duplicate.a}
+              />
+              <BeneficiaireRadioColumn
+                disabled={!selected}
+                columnId={keepBId}
+                duplicateId={duplicate.id}
+                isActive={keep === 'b'}
+                onSelect={onKeepItem}
+                side="b"
+                {...duplicate.b}
+              />
+            </fieldset>
           </article>
         )
       })}
@@ -279,11 +284,14 @@ const BeneficiaireRadioColumn = ({
 }: BeneficiaireColumnProps) => (
   <div
     className={classNames(
-      'fr-border-left fr-px-4v fr-py-3v fr-flex fr-align-items-center fr-justify-content-space-between fr-flex-gap-4v fr-flex-grow-1 fr-flex-basis-0 fr-min-width-0',
+      'fr-border-left fr-px-4v fr-py-3v fr-flex fr-flex-wrap fr-align-items-center fr-justify-content-space-between fr-flex-gap-4v fr-flex-grow-1 fr-flex-basis-0 fr-min-width-0',
       className,
     )}
   >
-    <div className="fr-radio-group fr-radio-group--vertical-center fr-justify-content-center fr-radio-group--sm fr-mb-0 fr-flex fr-align-items-center fr-flex-grow-1 fr-min-width-0">
+    <div
+      className="fr-radio-group fr-radio-group--vertical-center fr-justify-content-center fr-radio-group--sm fr-mb-0 fr-flex fr-align-items-center fr-flex-grow-1 fr-min-width-0"
+      style={{ flexBasis: '9rem' }}
+    >
       <input
         type="radio"
         id={columnId}
@@ -302,25 +310,15 @@ const BeneficiaireRadioColumn = ({
           <span
             className={classNames(
               'fr-display-block fr-text--bold fr-mb-0 fr-text--break-all',
-              isActive ? 'fr-text-title--grey-700' : 'fr-text-disabled-grey',
+              isActive && 'fr-text-title--grey-700',
             )}
           >
             {formatDisplayName(nom, prenom)}
           </span>
-          <span
-            className={classNames(
-              'fr-display-block fr-text--sm fr-mb-0 fr-text--break-all',
-              !isActive && 'fr-text-disabled-grey',
-            )}
-          >
+          <span className="fr-display-block fr-text--sm fr-mb-0 fr-text--break-all">
             {formatDisplayPhone(telephone)}
           </span>
-          <span
-            className={classNames(
-              'fr-display-block fr-text--sm fr-mb-0 fr-text--break-all',
-              !isActive && 'fr-text-disabled-grey',
-            )}
-          >
+          <span className="fr-display-block fr-text--sm fr-mb-0 fr-text--break-all">
             {email || '/'}
           </span>
         </span>

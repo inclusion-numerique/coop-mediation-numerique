@@ -14,16 +14,12 @@ const toMaxProportion = (
 
 export const ThematiquesDesAccompagnements = ({
   thematiques,
-  pourImpression = false,
 }: {
   thematiques: RepartitionPresentee['thematiques']
-  pourImpression?: boolean | undefined
 }) => (
   <ProgressItemList
     items={[...thematiques].sort(desc)}
     colors={thematiquesAccompagnementColors}
     maxProportion={thematiques.reduce(toMaxProportion, 0)}
-    oneLineLabel={!pourImpression}
-    tooltipKey={pourImpression ? undefined : 'thematiques'}
   />
 )

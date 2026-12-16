@@ -16,8 +16,8 @@ const LogoCoop = ({
     viewBox="0 0 88 88"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
+    aria-hidden
   >
-    <title>Logo coop</title>
     <rect
       y="-0.000488281"
       width="88"

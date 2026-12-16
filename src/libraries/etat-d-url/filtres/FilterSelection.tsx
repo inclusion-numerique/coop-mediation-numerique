@@ -24,6 +24,7 @@ export const FilterSelection = ({
               onClick: () => onRemoveFilter(option),
             }}
           >
+            <span className="fr-sr-only">Retirer </span>
             {option.label}&nbsp;
             <span className="fr-icon-close-line fr-icon--sm" aria-hidden />
           </Tag>

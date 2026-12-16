@@ -117,8 +117,8 @@ describe('groupes des statistiques en administration', () => {
         titre: 'Accompagnements',
         lignes: [
           { libelle: 'Total', valeur: '1\u202f412' },
-          { libelle: 'Individuels', valeur: '1\u202f040 (74 %)' },
-          { libelle: 'Collectifs', valeur: '372 (26 %)' },
+          { libelle: 'Individuels', valeur: '1\u202f040\u00a0(74\u00a0%)' },
+          { libelle: 'Collectifs', valeur: '372\u00a0(26\u00a0%)' },
         ],
       },
     )
@@ -141,8 +141,8 @@ describe('groupes des statistiques en administration', () => {
         ({ titre }) => titre === 'Thématiques',
       )?.lignes,
     ).toEqual([
-      { libelle: 'Diagnostic', valeur: '8 (80 %)' },
-      { libelle: 'E-mail', valeur: '2 (20 %)' },
+      { libelle: 'Diagnostic', valeur: '8\u00a0(80\u00a0%)' },
+      { libelle: 'E-mail', valeur: '2\u00a0(20\u00a0%)' },
     ])
   })
 
@@ -185,6 +185,6 @@ describe('groupes des statistiques en administration', () => {
         },
         periode: {},
       }).find(({ titre }) => titre === 'Thématiques')?.lignes,
-    ).toEqual([{ libelle: 'Bureautique', valeur: '2 (67 %)' }])
+    ).toEqual([{ libelle: 'Bureautique', valeur: '2\u00a0(67\u00a0%)' }])
   })
 })

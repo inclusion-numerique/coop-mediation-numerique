@@ -9,7 +9,10 @@ const options = [
     label: 'Gérer ses courriels',
     value: 'courriels',
     hint: 'Boîte de réception, pièces jointes',
-    extra: { illustration: MailSendIcon },
+    extra: {
+      illustration: MailSendIcon,
+      tooltips: ['Boîte de réception', 'Pièces jointes'],
+    },
   },
   {
     label: 'Naviguer sur internet',
@@ -132,5 +135,23 @@ export const ValeurExclusive: Story = {
     await expect(
       await caseACocher(scenario, /Naviguer sur internet/),
     ).not.toBeChecked()
+  },
+}
+
+export const Aide: Story = {
+  name: 'L’aide d’une case se nomme d’après elle, sans entrer dans son nom',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur={[]} />,
+  play: async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole('button', {
+        name: /^Plus d’information\s: Gérer ses courriels$/,
+      }),
+    ).toHaveAccessibleDescription(/Boîte de réception.*Pièces jointes/)
+    await expect(
+      canvas.getByRole('checkbox', {
+        name: 'Gérer ses courriels Boîte de réception, pièces jointes',
+      }),
+    ).toBeInTheDocument()
   },
 }

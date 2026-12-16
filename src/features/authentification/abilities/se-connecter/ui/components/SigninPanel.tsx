@@ -1,4 +1,5 @@
 import { Route } from 'next'
+import { projectTitle } from '@/configuration/projet'
 import ProConnectSigninButton from '@/features/authentification/abilities/se-connecter/ui/components/ProConnectSigninButton'
 import { EmailSigninForm } from '@/features/authentification/abilities/se-connecter/ui/forms/EmailSigninForm'
 import { messageDErreurDeConnexion } from '@/features/authentification/abilities/se-connecter/ui/labels/erreur-de-connexion.labels'
@@ -22,14 +23,17 @@ const SigninPanel = ({
     <div className="fr-flex fr-width-full fr-justify-content-center">
       <LogoCoop />
     </div>
+    <h1 className="fr-h3 fr-text--center fr-mt-6v fr-mb-0">
+      Connexion à {projectTitle()}
+    </h1>
     {connexion.via === 'proconnect' && (
-      <p className="fr-text--xl fr-text--center fr-mb-0 fr-mt-8v">
+      <p className="fr-text--xl fr-text--center fr-mb-0 fr-mt-6v">
         Accédez à ce service grâce à <strong>ProConnect</strong>, votre
         identifiant unique pour accéder à plusieurs services de l’État.
       </p>
     )}
     {connexion.via === 'courriel' && (
-      <p className="fr-text--xl fr-text--center fr-mb-0 fr-mt-8v">
+      <p className="fr-text--xl fr-text--center fr-mb-0 fr-mt-6v">
         Connexion par réception d’un lien unique par email
       </p>
     )}

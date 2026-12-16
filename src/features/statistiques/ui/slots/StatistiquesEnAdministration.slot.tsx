@@ -41,7 +41,7 @@ export const StatistiquesEnAdministration = ({
       title={titreDesStatistiques({ coordinateur })}
       id="statistiques"
       actions={
-        <div className="fr-flex fr-flex-gap-2v">
+        <div className="fr-flex fr-flex-wrap fr-justify-content-end fr-flex-gap-2v">
           <Button
             iconId="fr-icon-download-line"
             priority="secondary"
@@ -87,11 +87,11 @@ export const StatistiquesEnAdministration = ({
         {groupesDesStatistiques({ ...statistiques, periode }).map(
           ({ titre, lignes }) => (
             <section key={titre} className="fr-col-12 fr-col-lg-6">
-              <h5 className="fr-mb-3v">{titre}</h5>
+              <h3 className="fr-h5 fr-mb-3v">{titre}</h3>
               <AdministrationInlineLabelsValues
                 items={lignes.map(({ libelle, valeur }) => ({
                   label: libelle,
-                  value: <span className="fr-whitespace-nowrap">{valeur}</span>,
+                  value: valeur,
                 }))}
               />
             </section>

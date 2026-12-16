@@ -11,10 +11,10 @@ const LieuxActivitePage = ({ formulaire }: { formulaire: ReactNode }) => (
     totalSteps={3}
     nextStepTitle="Récapitulatif de vos informations"
     subtitle={
-      <span className="fr-mb-4v">
+      <>
         Vos lieux d'activité sont les lieux où vous accueillez et accompagnez
         vos bénéficiaires (ex : lieu de permanence...)
-      </span>
+      </>
     }
   >
     {formulaire}

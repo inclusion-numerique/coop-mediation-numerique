@@ -54,7 +54,7 @@ export const MesStatistiquesPage = ({
             {titreDesStatistiques(user)}
           </h1>
           {barreDeFiltres(
-            <div className="fr-flex fr-flex-gap-2v">
+            <div className="fr-flex fr-flex-wrap fr-justify-content-end fr-flex-gap-2v">
               {partage}
               <BlocEnAttente attente={<ExportStatistiquesEnAttente />}>
                 <ExportStatistiques

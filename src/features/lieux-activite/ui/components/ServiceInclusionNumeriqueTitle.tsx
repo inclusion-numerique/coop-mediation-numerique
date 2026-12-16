@@ -7,10 +7,7 @@ export const ServiceInclusionNumeriqueTitle = () => (
       />
     </div>
     <div>
-      <h2
-        className="fr-h4 fr-mb-0 fr-text-label--blue-france"
-        id="services-et-accompagnement"
-      >
+      <h2 className="fr-h4 fr-mb-0 fr-text-label--blue-france">
         Services d’inclusion numérique
       </h2>
       <p className="fr-text--sm fr-mb-0">

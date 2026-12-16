@@ -15,7 +15,11 @@ export const RichTextLinkModal = createModal({
 const RichTextLinkValidation = z.object({
   url: z
     .string({ error: 'Veuillez renseigner le lien' })
-    .pipe(z.url('Veuillez renseigner un lien valide')),
+    .pipe(
+      z.url(
+        'Veuillez renseigner un lien valide, par exemple https://exemple.fr',
+      ),
+    ),
 })
 export type RichTextLink = z.infer<typeof RichTextLinkValidation>
 

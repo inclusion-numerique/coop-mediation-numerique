@@ -239,23 +239,12 @@ const Page = async ({ params, searchParams }: PageProps) => {
                     />
                   ),
                   thematiques: (
-                    <BlocDesThematiques
-                      repartition={fournies.activites}
-                      pourImpression
-                    />
+                    <BlocDesThematiques repartition={fournies.activites} />
                   ),
                   demarches: (
-                    <BlocDesDemarches
-                      repartition={fournies.activites}
-                      pourImpression
-                    />
+                    <BlocDesDemarches repartition={fournies.activites} />
                   ),
-                  tags: (
-                    <BlocDesTags
-                      tags={fournies.activites.tags}
-                      pourImpression
-                    />
-                  ),
+                  tags: <BlocDesTags tags={fournies.activites.tags} />,
                   materiels: (
                     <MaterielsImprimes
                       materiels={fournies.activites.materiels}

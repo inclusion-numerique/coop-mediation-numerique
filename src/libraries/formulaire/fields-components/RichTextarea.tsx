@@ -1,15 +1,13 @@
 'use client'
 
-import { useFieldContext } from '@/libraries/formulaire/form-context'
+import { useId } from 'react'
 import {
   RichTextarea as RichTextareaBase,
   RichTextareaProps as RichTextareaBaseProps,
 } from '@/libraries/ui/primitives'
+import { useChamp } from '../hooks/use-champ'
 
-type RichTextareaProps = Omit<
-  RichTextareaBaseProps,
-  'id' | 'name' | 'erreur'
-> & {
+type RichTextareaProps = Omit<RichTextareaBaseProps, 'id' | 'erreur'> & {
   isPending: boolean
 }
 
@@ -18,14 +16,14 @@ export const RichTextarea = ({
   disabled,
   ...props
 }: RichTextareaProps) => {
-  const { name, state, handleBlur, handleChange } = useFieldContext<string>()
+  const id = useId()
+  const { state, handleBlur, handleChange } = useChamp<string>()
 
   const errors: Error[] = state.meta.errors
 
   return (
     <RichTextareaBase
-      id={name}
-      name={name}
+      id={id}
       value={state.value}
       onBlur={handleBlur}
       onChange={(content: string) => handleChange(content)}

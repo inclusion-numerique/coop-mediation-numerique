@@ -127,7 +127,7 @@ const ReseauDuDepartementPage = ({
           </h2>
         </div>
         <div className="fr-p-8v fr-border-radius--16 fr-background-alt--brown-caramel">
-          <div className="fr-flex fr-flex-gap-12v fr-align-items-center">
+          <div className="fr-flex fr-direction-column fr-direction-md-row fr-flex-gap-6v fr-flex-gap-md-10v fr-align-items-md-center">
             <img
               src="/images/services/mon-inclusion-numerique.svg"
               alt=""

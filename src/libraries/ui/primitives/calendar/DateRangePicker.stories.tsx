@@ -47,3 +47,17 @@ export const RetourALaSelection: Story = {
     ).toBeVisible()
   },
 }
+
+export const ChoixDuMois: Story = {
+  name: 'Les listes du mois et de l’année portent un nom français',
+  tags: ['interaction'],
+  args: Nominal.args ?? {},
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getAllByRole('combobox', { name: 'Choisir le mois' }),
+    ).toHaveLength(2)
+    await expect(
+      canvas.getAllByRole('combobox', { name: /Choisir l.année/ }),
+    ).toHaveLength(2)
+  },
+}

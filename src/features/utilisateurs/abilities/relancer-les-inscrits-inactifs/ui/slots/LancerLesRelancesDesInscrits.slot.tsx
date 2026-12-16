@@ -31,9 +31,9 @@ export const LancerLesRelancesDesInscrits = () => {
   return (
     <div className="fr-grid-row fr-flex-gap-4v">
       <div className="fr-col">
-        <h4 className="fr-h6 fr-mb-2v">
+        <h3 className="fr-h6 fr-mb-2v">
           Envoyer les mails de relance aux nouveaux comptes inactifs
-        </h4>
+        </h3>
         <p className="fr-text--sm fr-mb-0">
           Cette action envoie des mails de relance aux utilisateurs qui ont
           finalisé leur inscription mais n'utilisent pas la plateforme&nbsp;:

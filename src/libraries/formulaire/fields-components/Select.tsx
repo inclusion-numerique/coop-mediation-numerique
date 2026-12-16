@@ -7,22 +7,25 @@ import Option = DsfrSelectProps.Option
 
 import classNames from 'classnames'
 import { ChangeEvent } from 'react'
-import { useFieldContext } from '@/libraries/formulaire/form-context'
+import { useChamp } from '../hooks/use-champ'
 import { Label } from './Label'
 
-type SelectProps<T extends Option<string>[]> = Omit<
-  DsfrSelectProps<T>,
-  'name'
-> & {
+type SelectProps = Omit<DsfrSelectProps<Option<string>[]>, 'name'> & {
   isPending: boolean
 }
 
-export const Select = <T extends Option<string>[]>({
+const sansExtra = ({
+  extra: _,
+  ...option
+}: Option<string> & { extra?: unknown }) => option
+
+export const Select = ({
   isPending,
   label,
+  options,
   ...props
-}: SelectProps<T>) => {
-  const { name, state, handleBlur, handleChange } = useFieldContext<string>()
+}: SelectProps) => {
+  const { name, state, handleBlur, handleChange } = useChamp<string>()
   const errors: Error[] = state.meta.errors
   const hasErrors = errors.length > 0 && state.meta.isTouched
   const message = hasErrors ? errors[0]?.message : undefined
@@ -30,8 +33,11 @@ export const Select = <T extends Option<string>[]>({
   return (
     <DsfrSelect
       {...(hasErrors ? { state: 'error' as const } : {})}
-      {...(message === undefined ? {} : { stateRelatedMessage: message })}
+      {...(message === undefined
+        ? {}
+        : { stateRelatedMessage: <span role="alert">{message}</span> })}
       label={<Label hasErrors={hasErrors}>{label}</Label>}
+      options={options.map(sansExtra)}
       disabled={isPending}
       nativeSelectProps={{
         name,

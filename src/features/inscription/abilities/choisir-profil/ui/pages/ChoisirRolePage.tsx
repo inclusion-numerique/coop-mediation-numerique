@@ -20,6 +20,7 @@ import {
 } from '@/libraries/formulaire/hooks'
 import { avecRepliReseau, type ServerActionResult } from '@/libraries/nextjs'
 import { LogoCoop } from '@/libraries/ui/components'
+import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 import { createToast } from '@/libraries/ui/toast'
 import type { EchecDeChoisirProfil } from '../../domain/errors'
 import { CHOISIR_PROFIL_ECHECS } from '../labels/choisir-profil-echecs.labels'
@@ -100,6 +101,7 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
           </p>
         </div>
         <form onSubmit={handleSubmit(form)}>
+          <RequiredFieldsDisclaimer as="p" className="fr-mb-4v" />
           <form.AppField name="role">
             {(field) => (
               <field.RadioButtons
@@ -108,7 +110,11 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
                 }}
                 isPending={isPending}
                 options={roleOptions}
-                legend="Choisissez votre rôle"
+                legend={
+                  <>
+                    Choisissez votre rôle <RedAsterisk />
+                  </>
+                }
               />
             )}
           </form.AppField>
@@ -130,7 +136,8 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
                           rel="noreferrer"
                         >
                           conditions générales d’utilisation du service
-                        </a>
+                        </a>{' '}
+                        <RedAsterisk />
                       </>
                     ),
                     value: true,

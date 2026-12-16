@@ -76,6 +76,7 @@ export const TypesDePublicsAccueillisFields = withForm({
             small
             isPending={isPending}
             isTiled={false}
+            legend="Publics spécifiquement accueillis"
             options={publicSpecifiquementAdresseOptions}
           />
         )}

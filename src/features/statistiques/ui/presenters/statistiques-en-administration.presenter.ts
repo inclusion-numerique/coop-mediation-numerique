@@ -117,7 +117,7 @@ export type GroupeDeStatistiques = {
 const nombre = (valeur: number): string => numberToString(valeur)
 
 const avecSaPart = ({ total, proportion }: Total): string =>
-  `${nombre(total)} (${nombre(Math.round(proportion))} %)`
+  `${nombre(total)}\u00a0(${nombre(Math.round(proportion))}\u00a0%)`
 
 const ligneDeLaPart = ({ label, count, proportion }: Part): Ligne => ({
   libelle: label,

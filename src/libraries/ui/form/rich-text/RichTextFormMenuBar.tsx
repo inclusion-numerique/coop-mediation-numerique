@@ -14,6 +14,7 @@ import {
 const MenuButton = ({
   title,
   active,
+  bascule = true,
   disabled,
   onClick,
   icon,
@@ -22,12 +23,14 @@ const MenuButton = ({
   icon: string
   onClick: MouseEventHandler<HTMLButtonElement>
   active?: boolean
+  bascule?: boolean
   disabled?: boolean
 }) => (
   <button
     data-testid={`${title}-button`}
     title={title}
     aria-label={title}
+    aria-pressed={bascule ? (active ?? false) : undefined}
     className={classNames(
       icon,
       'texte-riche__bouton',
@@ -74,7 +77,10 @@ const RichTextFormMenuBar = ({
 
   return (
     <>
-      <div className="texte-riche__barre-d-outils">
+      <fieldset
+        className="texte-riche__barre-d-outils"
+        aria-label="Mise en forme"
+      >
         <MenuButton
           title="Titre 1"
           icon="fr-icon-h-1"
@@ -149,8 +155,9 @@ const RichTextFormMenuBar = ({
           }}
           disabled={disabled || !etat.lienPossible}
           active={etat.lien}
+          bascule={false}
         />
-      </div>
+      </fieldset>
       <RichTextLinkModalForm
         onSubmit={editLink.onSubmit}
         url={editLink.url}

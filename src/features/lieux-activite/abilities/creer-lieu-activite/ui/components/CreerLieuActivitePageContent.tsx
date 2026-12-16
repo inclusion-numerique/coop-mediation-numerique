@@ -40,10 +40,10 @@ export const CreerLieuActivitePageContent = ({
         >
           {retourLabel}
         </Button>
-        <span className="fr-flex fr-direction-row fr-align-items-center fr-flex-gap-6v fr-mb-5w">
+        <div className="fr-flex fr-direction-row fr-align-items-center fr-flex-gap-6v fr-mb-5w">
           <IconInSquare iconId="ri-home-office-line" />
           <h1 className="fr-page-title fr-m-0">Lieu d’activité</h1>
-        </span>
+        </div>
         <CreerLieuActiviteForm
           nom={nom}
           annulerHref={retourHref}

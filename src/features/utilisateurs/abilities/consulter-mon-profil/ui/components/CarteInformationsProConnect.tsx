@@ -33,12 +33,12 @@ export const CarteInformationsProConnect = (informations: {
       className="fr-border fr-border-radius--8 fr-mb-4v"
       id="description"
       title={
-        <div className="fr-flex fr-align-items-center">
+        <span className="fr-flex fr-align-items-center">
           <span className="fr-flex fr-flex-gap-3v fr-align-items-center fr-h6 fr-mb-0">
             <span className="fr-flex fr-background-alt--blue-france fr-pl-2v fr-pr-1v fr-pt-1v fr-border-radius--8">
               <img
-                width="36px"
-                height="30px"
+                width={36}
+                height={30}
                 src="/images/services/pro-connect-logo.svg"
                 alt=""
               />
@@ -47,7 +47,7 @@ export const CarteInformationsProConnect = (informations: {
               Vos informations ProConnect
             </span>
           </span>
-        </div>
+        </span>
       }
       titleAs="h2"
       action={
@@ -68,10 +68,10 @@ export const CarteInformationsProConnect = (informations: {
     </Card>
     <UpdateProfileWithProConnectModal
       title={
-        <div className="fr-flex fr-flex-gap-2v">
+        <span className="fr-flex fr-flex-gap-2v">
           <span className="ri-arrow-right-line" aria-hidden /> Modifier
           informations ProConnect
-        </div>
+        </span>
       }
       buttons={[
         {

@@ -20,7 +20,7 @@ import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
 import { ActionBinder } from '@/libraries/nextjs/injection'
 
 export const metadata: Metadata = {
-  title: metadataTitle('Modifier une structure'),
+  title: metadataTitle('Modifier un lieu d’activité'),
 }
 
 const Page = async (props: { params: Promise<{ structureId: string }> }) => {

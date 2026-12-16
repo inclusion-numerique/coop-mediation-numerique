@@ -83,3 +83,7 @@
     text-align: right !important;
   }
 }
+
+.fr-text--break-anywhere {
+  overflow-wrap: anywhere;
+}

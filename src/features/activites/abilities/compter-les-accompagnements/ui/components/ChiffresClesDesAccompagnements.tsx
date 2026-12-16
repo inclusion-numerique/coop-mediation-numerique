@@ -44,7 +44,7 @@ export const ChiffresClesDesAccompagnements = ({
         >
           <span className="ri-information-line fr-text--lg" aria-hidden />
         </Button>
-        <span
+        <div
           className="fr-tooltip fr-placement fr-text--regular"
           id="tooltip-accompagnements"
           role="tooltip"
@@ -75,7 +75,7 @@ export const ChiffresClesDesAccompagnements = ({
           *Les ateliers collectifs comptent pour 1 accompagnement par
           participant. Ex&nbsp;: Un atelier collectif avec 10 participants
           compte pour 10 accompagnements.
-        </span>
+        </div>
       </div>
     </div>
     <div className="fr-px-8v fr-py-6v fr-border-radius--16 fr-background-alt--brown-caramel fr-flex-grow-1">
@@ -141,7 +141,7 @@ export const ChiffresClesDesAccompagnements = ({
             'bénéficiaires suivis',
           )}
         </div>
-        <div className="fr-whitespace-nowrap">
+        <div>
           <strong>{numberToString(totalCounts.beneficiaires.anonymes)}</strong>{' '}
           {pluriel(
             totalCounts.beneficiaires.anonymes,

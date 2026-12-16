@@ -27,12 +27,12 @@ export const LieuxRepliables = ({
       className="fr-border fr-border-radius--8"
       titleAs="div"
       title={
-        <span className="fr-flex fr-flex-gap-3v fr-align-items-center fr-mb-0">
+        <div className="fr-flex fr-flex-gap-3v fr-align-items-center fr-mb-0">
           <IconInSquare iconId="ri-home-office-line" size="small" />
           <h2 className="fr-text-title--blue-france fr-h6 fr-m-0">
             Lieux d’activité · {lieux.length}
           </h2>
-        </span>
+        </div>
       }
     >
       <hr className="fr-separator-1px" />

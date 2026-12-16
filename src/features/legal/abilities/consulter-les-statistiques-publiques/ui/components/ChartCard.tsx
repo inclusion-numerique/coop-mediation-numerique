@@ -7,12 +7,12 @@ import {
   totalDepuis,
 } from '../labels/statistiques-publiques.labels'
 import { LegendTile } from './LegendTile'
-import { ChartSerie, DonneesDuGraphique, MonthChart } from './MonthChart'
+import { ChartSerie, DonneesDuMois, MonthChart } from './MonthChart'
 
 const chartColors = [
   { fill: 'var(--blue-france-sun-113-625)' },
-  { fill: 'var(--blue-ecume-925-125-active)' },
-  { fill: 'var(--blue-cumulus-925-125)' },
+  { fill: 'var(--green-archipel-main-557)' },
+  { fill: 'var(--pink-tuile-main-556)' },
 ]
 
 type ChartCardUIProps = {
@@ -26,8 +26,8 @@ type ChartCardUIProps = {
 
 export type ChartCardDataProps = {
   series: ChartSerie[]
-  perMonth: DonneesDuGraphique[]
-  runningTotalPerMonth?: DonneesDuGraphique[]
+  perMonth: DonneesDuMois[]
+  runningTotalPerMonth?: DonneesDuMois[]
   total: number
 }
 
@@ -52,25 +52,25 @@ export const ChartCard = ({
     )}
   >
     <div className="fr-text-default--grey fr-mb-8v fr-grid-row">
-      <span className="fr-col-12 fr-col-lg fr-inline-flex fr-align-items-center fr-flex-gap-6v">
+      <div className="fr-col-12 fr-col-lg fr-flex fr-align-items-center fr-flex-gap-6v">
         <IconInSquare
           iconId={icon}
           classes={{ icon: color ? `fr-text-label--${color}` : undefined }}
           background="fr-background-default--grey"
         />
-        <span>
+        <div className="fr-min-width-0">
           <CardTitle className="fr-mb-1v">{title}</CardTitle>
           <p className="fr-text--xs fr-text-mention--grey fr-mb-0">
             {datesDonneesRecolteesEtMisesAJour()}
           </p>
-        </span>
-      </span>
-      <span className="fr-col-12 fr-col-lg-auto fr-text--right">
+        </div>
+      </div>
+      <div className="fr-col-12 fr-col-lg-auto fr-text--right">
         <span className="fr-h3 fr-mb-1v">{numberToString(total)}</span>
         <p className="fr-text--xs fr-text-mention--grey fr-mb-0">
           {totalDepuis()}
         </p>
-      </span>
+      </div>
     </div>
     {legend && <p className="fr-mb-8v">{legend}</p>}
     <div className="fr-border-radius--8 fr-p-8v fr-background-default--grey">

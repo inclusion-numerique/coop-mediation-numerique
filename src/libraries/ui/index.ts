@@ -1,5 +1,5 @@
 export type { SelectOption } from './options'
-export { labelsToOptions, optionsWithEmptyValue } from './options'
+export { labelsToOptions } from './options'
 
 export {
   booleanToYesNoLabel,

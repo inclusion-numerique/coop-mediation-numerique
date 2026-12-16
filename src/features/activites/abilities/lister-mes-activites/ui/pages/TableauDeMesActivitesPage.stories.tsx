@@ -213,7 +213,7 @@ export const Detail: Story = {
   args: AvecActivites.args ?? {},
   play: async ({ canvas, userEvent }) => {
     const [, deuxieme] = await canvas.findAllByRole('button', {
-      name: 'Voir le détail',
+      name: /^Voir le détail : /,
     })
     await userEvent.click(deuxieme as HTMLElement)
 

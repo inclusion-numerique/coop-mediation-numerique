@@ -201,10 +201,13 @@ const parJour = (
       : [...jours, [activite]]
   }, [])
 
-const titreDeLaListe = (total: number, filtre: boolean): string =>
-  filtre
+const titreDeLaListe = (total: number, filtre: boolean): string => {
+  if (total === 0 && filtre)
+    return 'Aucune activité ne correspond à votre recherche'
+  return filtre
     ? `${total} ${pluriel(total, 'activité correspond', 'activités correspondent')} à votre recherche`
     : `${total} ${pluriel(total, 'activité enregistrée', 'activités enregistrées')}`
+}
 
 export const listeDesCoordinations = ({
   listees: { activites, total },

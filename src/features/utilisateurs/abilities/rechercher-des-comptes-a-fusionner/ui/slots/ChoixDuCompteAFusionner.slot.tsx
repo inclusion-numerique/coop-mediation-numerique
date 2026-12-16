@@ -19,7 +19,7 @@ const Compte = ({ item }: { item: CompteTrouve }) => (
     <span>
       {item.nom}{' '}
       {item.etat._tag === 'supprime' && (
-        <Badge small severity="warning">
+        <Badge as="span" small severity="warning">
           Supprimé le {dateAsDay(item.etat.depuis)}
         </Badge>
       )}

@@ -33,9 +33,9 @@ const Compteur = ({
   const vide = nombre === 0
 
   return (
-    <div className="fr-col-6">
+    <div className="fr-col-12 fr-col-sm-6">
       <div className="fr-border-radius--16 fr-border fr-p-6v fr-height-full">
-        <div className="fr-flex fr-align-items-center fr-flex-gap-4v">
+        <div className="fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-4v">
           <p
             className={classNames(
               'fr-h3 fr-text fr-mb-0',

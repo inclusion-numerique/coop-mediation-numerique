@@ -56,10 +56,15 @@ const DemiJournee = withForm({
               {(field) => (
                 <field.Input
                   isPending={isPending || !isOpen}
-                  hideLabel
-                  label={`Horaire d’ouverture du ${libelle}`}
-                  className="fr-flex-grow-1 fr-border-right fr-m-0"
+                  label={
+                    <>
+                      Ouverture
+                      <span className="fr-sr-only"> du {libelle}</span>
+                    </>
+                  }
+                  className="fr-flex-grow-1 fr-flex-basis-0 fr-min-width-0 fr-border-right fr-m-0"
                   classes={{
+                    label: 'fr-text--center fr-text--xs fr-mb-0 fr-pt-2v',
                     nativeInputOrTextArea: 'fr-input--clear fr-text--center',
                   }}
                   nativeInputProps={{ type: 'time' }}
@@ -70,10 +75,15 @@ const DemiJournee = withForm({
               {(field) => (
                 <field.Input
                   isPending={isPending || !isOpen}
-                  hideLabel
-                  label={`Horaire de fermeture du ${libelle}`}
-                  className="fr-flex-grow-1 fr-m-0"
+                  label={
+                    <>
+                      Fermeture
+                      <span className="fr-sr-only"> du {libelle}</span>
+                    </>
+                  }
+                  className="fr-flex-grow-1 fr-flex-basis-0 fr-min-width-0 fr-m-0"
                   classes={{
+                    label: 'fr-text--center fr-text--xs fr-mb-0 fr-pt-2v',
                     nativeInputOrTextArea: 'fr-input--clear fr-text--center',
                   }}
                   nativeInputProps={{ type: 'time' }}
@@ -83,12 +93,15 @@ const DemiJournee = withForm({
           </div>
           <div className="fr-px-4v fr-py-2v fr-toggle-centre">
             <ToggleSwitch
-              inputTitle={`Ouverture du ${libelle}`}
               className="fr-m-0"
               classes={{ root: 'fr-m-0' }}
               disabled={isPending}
               checked={isOpen}
-              label={isOpen ? 'Ouvert' : 'Fermé'}
+              label={
+                <>
+                  Ouvert<span className="fr-sr-only"> le {libelle}</span>
+                </>
+              }
               labelPosition="left"
               showCheckedHint={false}
               onChange={(checked) => {
@@ -118,7 +131,7 @@ export const OpeningHoursFields = withForm({
     <div className="fr-grid-row fr-grid-row--gutters fr-mb-2w">
       {jours.flatMap((day) =>
         periodes.map((period) => (
-          <div className="fr-col-6" key={`${day}-${period}`}>
+          <div className="fr-col-12 fr-col-sm-6" key={`${day}-${period}`}>
             <DemiJournee
               form={form}
               isPending={isPending}

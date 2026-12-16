@@ -1,5 +1,9 @@
 import { headerFooterDisplayItem } from '@codegouvfr/react-dsfr/Display'
 import Footer, { type FooterProps } from '@codegouvfr/react-dsfr/Footer'
+import { projectTitle } from '@/configuration/projet'
+
+const intituleDeLAccueil = () =>
+  `Accueil - ${projectTitle()} - Agence nationale de la cohésion des territoires`
 
 export const publicFooterProps = {
   accessibility: 'non compliant',
@@ -61,12 +65,12 @@ const PublicFooter = () => {
       }
       operatorLogo={{
         imgUrl: '/images/logo-anct.svg',
-        alt: "Logo de l'Agence Nationale de la Cohésion des Territoires",
+        alt: intituleDeLAccueil(),
         orientation: 'horizontal',
       }}
       homeLinkProps={{
         href: '/',
-        title: 'Accueil',
+        title: intituleDeLAccueil(),
       }}
       bottomItems={[...publicFooterProps.bottomItems, headerFooterDisplayItem]}
     />

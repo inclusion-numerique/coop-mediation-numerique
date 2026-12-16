@@ -145,6 +145,16 @@ describe('liste des activités de coordination', () => {
     })
   })
 
+  it('annonce une recherche sans résultat', () => {
+    expect(
+      listeDesCoordinations({
+        listees: { activites: [], total: Effectif(0), pages: Effectif(0) },
+        filtre: true,
+        timezone: 'Europe/Paris',
+      }).titre,
+    ).toBe('Aucune activité ne correspond à votre recherche')
+  })
+
   it('accorde le titre d’une recherche', () => {
     expect(
       listeDesCoordinations({

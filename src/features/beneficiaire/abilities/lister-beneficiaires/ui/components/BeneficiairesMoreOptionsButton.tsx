@@ -4,25 +4,18 @@ import Button from '@codegouvfr/react-dsfr/Button'
 import classNames from 'classnames'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import {
-  type KeyboardEvent,
-  type MouseEvent as ReactMouseEvent,
-  useEffect,
-  useRef,
-} from 'react'
+import { type MouseEvent as ReactMouseEvent, useEffect, useRef } from 'react'
 import { hrefDeLExportDesBeneficiaires } from '@/features/beneficiaire/ui/presenters/liens.presenter'
 import { download } from '@/libraries/navigateur'
 import { createToast } from '@/libraries/ui/toast'
 
 export const BeneficiairesMoreOptionsButton = () => {
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const collapseRef = useRef<HTMLElement>(null)
+  const collapseRef = useRef<HTMLDivElement>(null)
   const searchParams = useSearchParams()
   const params = new URLSearchParams(searchParams.toString())
 
-  const onClickOrEnterInsideDropdown = (
-    event: KeyboardEvent<HTMLElement> | ReactMouseEvent<HTMLElement>,
-  ) => {
+  const fermerAuChoixDUnLien = (event: ReactMouseEvent<HTMLElement>) => {
     if (event.target instanceof HTMLAnchorElement) {
       buttonRef.current?.click()
     }
@@ -61,13 +54,11 @@ export const BeneficiairesMoreOptionsButton = () => {
         iconId="fr-icon-more-fill"
         ref={buttonRef}
       />
-      <nav
-        aria-label="Options des bénéficiaires"
+      <div
         className={classNames('fr-collapse', 'fr-menu', 'fr-menu--dropdown')}
         id="beneficiaires-more-options-menu"
         ref={collapseRef}
-        onClick={onClickOrEnterInsideDropdown}
-        onKeyDown={onClickOrEnterInsideDropdown}
+        onClickCapture={fermerAuChoixDUnLien}
       >
         <ul className="fr-menu__list">
           <li>
@@ -114,7 +105,7 @@ export const BeneficiairesMoreOptionsButton = () => {
             </Link>
           </li>
         </ul>
-      </nav>
+      </div>
     </div>
   )
 }

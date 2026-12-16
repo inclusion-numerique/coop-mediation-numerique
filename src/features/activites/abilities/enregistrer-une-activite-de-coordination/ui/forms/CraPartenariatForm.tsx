@@ -129,7 +129,8 @@ const CraPartenariatForm = ({
                 options={NATURE_OPTIONS}
                 placeholder="Sélectionnez la ou les natures du partenariat"
                 hint="Vous pouvez sélectionner un ou plusieurs choix."
-                nativeSelectProps={{ className: 'fr-py-4v' }}
+                grand
+                libelleDuBouton="Voir la liste des natures de partenariat"
                 label={
                   <>
                     Nature du partenariat <RedAsterisk />
@@ -180,27 +181,30 @@ const CraPartenariatForm = ({
           {(field) => (
             <>
               {field.state.value?.map((_, index: number) => (
-                <div
+                <fieldset
                   key={index}
-                  className="fr-border fr-px-8v fr-my-6v fr-border-radius--4"
+                  className="fr-fieldset--neutre fr-position-relative fr-border fr-px-8v fr-my-6v fr-border-radius--4"
                 >
-                  <div className="fr-flex fr-justify-content-space-between fr-align-items-center">
-                    <p className="fr-my-6v fr-text--xs fr-text-mention--grey fr-text--bold fr-text--uppercase">
-                      Partenaire #{index + 1}
-                    </p>
-                    {(field.state.value?.length ?? 0) > 1 && (
-                      <Button
-                        type="button"
-                        size="small"
-                        priority="tertiary no outline"
-                        iconId="fr-icon-close-circle-line"
-                        iconPosition="right"
-                        onClick={() => field.removeValue(index)}
-                      >
-                        Retirer
-                      </Button>
-                    )}
-                  </div>
+                  <legend className="fr-my-6v fr-text--xs fr-text-mention--grey fr-text--bold fr-text--uppercase">
+                    Partenaire #{index + 1}
+                  </legend>
+                  {(field.state.value?.length ?? 0) > 1 && (
+                    <Button
+                      type="button"
+                      size="small"
+                      className="fr-position-absolute fr-top-0 fr-right-0 fr-mt-5v fr-mr-8v"
+                      priority="tertiary no outline"
+                      iconId="fr-icon-close-circle-line"
+                      iconPosition="right"
+                      onClick={() => field.removeValue(index)}
+                    >
+                      Retirer
+                      <span className="fr-sr-only">
+                        {' '}
+                        le partenaire #{index + 1}
+                      </span>
+                    </Button>
+                  )}
                   <form.AppField name={`structuresPartenaires[${index}].nom`}>
                     {(subField) => (
                       <subField.Input
@@ -253,7 +257,7 @@ const CraPartenariatForm = ({
                       </>
                     )}
                   </form.AppField>
-                </div>
+                </fieldset>
               ))}
               <Button
                 type="button"

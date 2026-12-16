@@ -14,7 +14,7 @@ export const ActivitesDeCoordination = ({
 
   return (
     <>
-      <div className="fr-flex fr-justify-content-space-between fr-align-items-center fr-mb-3w">
+      <div className="fr-flex fr-flex-wrap fr-flex-gap-2v fr-justify-content-space-between fr-align-items-center fr-mb-3w">
         <h2 className="fr-h6 fr-text-mention--grey fr-mb-0">
           <span
             className="ri-team-line fr-text--regular fr-mr-2v"

@@ -1,5 +1,6 @@
 import type { Paginated } from '@arckit/resultset'
 import type { BeneficiaireListItem } from '@/features/beneficiaire/abilities/lister-beneficiaires/domain/liste-des-beneficiaires'
+import { pluriel } from '@/libraries/pluriel'
 import {
   type BeneficiaireRow,
   toBeneficiaireRow,
@@ -21,6 +22,11 @@ export type VueDeMesBeneficiaires =
       readonly rows: readonly BeneficiaireRow[]
       readonly pagination: BeneficiairesPaginationView
     }
+
+export const resumeDeLaListe = (view: VueDeMesBeneficiaires): string =>
+  view.tag === 'results'
+    ? `${view.pagination.totalItems} ${pluriel(view.pagination.totalItems, 'bénéficiaire', 'bénéficiaires')} dans la liste`
+    : 'Aucun bénéficiaire ne correspond à votre recherche'
 
 export const presentMesBeneficiaires = (
   result: Paginated<BeneficiaireListItem>,

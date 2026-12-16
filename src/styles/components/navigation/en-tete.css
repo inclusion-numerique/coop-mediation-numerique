@@ -1,11 +1,6 @@
 .en-tete__corps {
-  padding-left: 12px;
-  padding-right: 12px;
-
-  @media (min-width: 48em) {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
+  padding-left: 16px;
+  padding-right: 16px;
 
   @media (min-width: 62em) {
     padding-left: 24px;

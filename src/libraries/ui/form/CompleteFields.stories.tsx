@@ -9,7 +9,7 @@ const meta: Meta<typeof CompleteFields> = {
     id: 'informations-complementaires',
     title: 'Informations complémentaires',
     description: 'Ces informations sont facultatives',
-    children: <p className="fr-mb-0">Champs à compléter</p>,
+    children: <input aria-label="Horaires" className="fr-input" />,
   },
 }
 
@@ -25,13 +25,15 @@ export const Deplie: Story = {
 }
 
 export const Depliage: Story = {
-  name: 'Compléter déplie les champs',
+  name: 'Compléter déplie les champs et place le focus sur le premier',
   tags: ['interaction'],
   play: async ({ canvas, userEvent }) => {
     const bouton = canvas.getByRole('button', { name: 'Compléter' })
     await userEvent.click(bouton)
 
-    await expect(canvas.getByText('Champs à compléter')).toBeVisible()
+    await expect(
+      canvas.getByRole('textbox', { name: 'Horaires' }),
+    ).toHaveFocus()
     await expect(bouton).not.toBeInTheDocument()
   },
 }

@@ -22,12 +22,14 @@ const Header = ({
   backLink,
   fullWidth,
   variant,
+  navigation,
 }: {
   user?: UtilisateurDeLaNavigation | null
   accueil: Route
   terminerUsurpation?: ReactNode
   backLink?: boolean
   fullWidth?: boolean
+  navigation?: ReactNode
   variant: HeaderVariant // public header with "République Française" logo and text variant
 }) => {
   const isPublic = variant === 'public'
@@ -54,7 +56,6 @@ const Header = ({
                     <div className="fr-header__logo">
                       <Link
                         href={accueil}
-                        aria-current="page"
                         target="_self"
                         title={projectTitle()}
                       >
@@ -72,7 +73,7 @@ const Header = ({
                     id="header-mobile-menu-button"
                     data-fr-opened="false"
                     aria-controls="modal-menu-mobile"
-                    aria-haspopup="menu"
+                    aria-haspopup="dialog"
                     title="Menu"
                     type="button"
                     className="fr-btn--menu fr-btn"
@@ -86,7 +87,6 @@ const Header = ({
                 <div className="fr-header__service">
                   <Link
                     href={accueil}
-                    aria-current="page"
                     target="_self"
                     title={`Accueil - ${projectTitle()}`}
                   >
@@ -203,6 +203,7 @@ const Header = ({
               </nav>
             )}
           </div>
+          {navigation}
         </div>
       </div>
     </header>

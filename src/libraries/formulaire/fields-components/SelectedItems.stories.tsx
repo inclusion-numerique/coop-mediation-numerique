@@ -43,7 +43,7 @@ export const Nominal: Story = {
 }
 
 export const Retrait: Story = {
-  name: 'Cliquer sur un élément le retire de la sélection',
+  name: 'Cliquer sur un élément le retire et laisse le focus sur le suivant',
   tags: ['interaction'],
   render: () => (
     <Demonstration valeur={['Aide aux démarches', 'Sécurité numérique']} />
@@ -57,7 +57,7 @@ export const Retrait: Story = {
       canvas.queryByRole('button', { name: /Aide aux démarches/ }),
     ).not.toBeInTheDocument()
     await expect(
-      canvas.getByRole('button', { name: /Sécurité numérique/ }),
-    ).toBeVisible()
+      canvas.getByRole('button', { name: 'Retirer Sécurité numérique' }),
+    ).toHaveFocus()
   },
 }

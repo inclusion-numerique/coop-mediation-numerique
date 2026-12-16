@@ -23,10 +23,3 @@ export const labelsToOptions = <T extends string>(
         } as SelectOption<T>)
       : ({ label, value } as SelectOption<T>),
   )
-
-export const optionsWithEmptyValue = <T extends string>(
-  options: SelectOption<T>[],
-): SelectOption<T>[] => [
-  { label: '', value: '' } as SelectOption<T>,
-  ...options,
-]
