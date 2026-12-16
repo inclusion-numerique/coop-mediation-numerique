@@ -1,6 +1,6 @@
 import axe from 'axe-core'
-import { afterEach } from 'vitest'
 import { page } from 'vitest/browser'
+import { apresChaqueStory } from './apres-chaque-story'
 
 const LARGEUR_REDUITE = 320
 const MARGES_D_UNE_PAGE =
@@ -118,9 +118,8 @@ const coupuresDuTexteEspace = async (): Promise<readonly string[]> => {
   )
 }
 
-afterEach(async ({ task }) => {
-  if (task.result?.state === 'fail') return
-  if (task.file.name.endsWith('.email.stories.tsx')) return
+apresChaqueStory(async ({ file }) => {
+  if (file.name.endsWith('.email.stories.tsx')) return
 
   const defauts = [
     ...(await contrastesEnThemeSombre()),

@@ -1,11 +1,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Reporter, TestCase, TestModule } from 'vitest/node'
+import { estUnEcartVisuel } from './ecart-visuel'
 
 type Erreur = { readonly message: string }
-
-const estUnEcartVisuel = ({ message }: Erreur) =>
-  message.includes('toMatchScreenshot')
 
 const erreursDe = (test: TestCase): readonly Erreur[] =>
   test.result().errors ?? []
