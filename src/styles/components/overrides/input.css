@@ -162,3 +162,7 @@ select.fr-select {
     --trait-du-champ: var(--border-plain-success);
   }
 }
+
+.fr-upload-group {
+  position: relative;
+}

@@ -11,6 +11,10 @@
   }
 }
 
+:root[data-fr-theme="dark"] .fr-btn--danger:not(:disabled):hover {
+  background-color: var(--error-425-625-hover) !important;
+}
+
 .fr-btn--no-after {
   &::after {
     display: none !important;

@@ -26,7 +26,7 @@ export const MauvaiseAdresseDeCourrielPage = ({ email }: { email: string }) => (
         <Notice
           className="fr-notice--warning fr-notice--flex"
           title={
-            <span className="fr-text--left fr-text-default--grey fr-text--regular fr-ml-2v">
+            <span className="fr-text--left fr-text-default--grey fr-text--regular fr-ml-2v fr-text--break-anywhere">
               Vous êtes actuellement connecté à La Coop de la médiation
               numérique via ce mail : <strong>{email}</strong>
             </span>

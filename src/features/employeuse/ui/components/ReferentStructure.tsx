@@ -43,7 +43,7 @@ export const ReferentStructure = ({
         </span>
       )}
       {(courrielReferent || telephoneReferent) && (
-        <span className="fr-text-mention--grey fr-text--sm fr-mb-0 fr-flex fr-flex-gap-2v">
+        <span className="fr-text-mention--grey fr-text--sm fr-mb-0 fr-flex fr-flex-wrap fr-flex-gap-2v fr-text--break-anywhere">
           {courrielReferent && (
             <span>
               <span className="ri-mail-line fr-mr-2v" aria-hidden />

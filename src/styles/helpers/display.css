@@ -52,7 +52,7 @@
 }
 
 .fr-grid-cols-auto-1fr {
-  grid-template-columns: auto 1fr;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
 }
 
 .fr-grid-gap-2v-4v {
