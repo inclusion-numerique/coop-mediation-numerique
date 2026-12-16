@@ -1,6 +1,6 @@
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { getUserDepartement } from '@/libraries/departement'
 import { contentId } from '@/libraries/liens-d-evitement'
 import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
@@ -44,11 +44,11 @@ export const MesStatistiquesPage = ({
   beneficiaires: ReactNode
 }) => {
   return (
-    <ImpressionPreteProvider key={filtres.requete}>
+    <ImpressionPreteProvider requete={filtres.requete}>
       <CoopPageContainer size={56}>
         <CoopBreadcrumbs currentPage={titreDesStatistiques(user)} />
         <SkipLinksPortal />
-        {impression}
+        <Fragment key={filtres.requete}>{impression}</Fragment>
         <main className="fr-no-print" id={contentId}>
           <h1 className="fr-text-title--blue-france fr-mb-5v">
             {titreDesStatistiques(user)}
@@ -56,7 +56,10 @@ export const MesStatistiquesPage = ({
           {barreDeFiltres(
             <div className="fr-flex fr-flex-wrap fr-justify-content-end fr-flex-gap-2v">
               {partage}
-              <BlocEnAttente attente={<ExportStatistiquesEnAttente />}>
+              <BlocEnAttente
+                key={filtres.requete}
+                attente={<ExportStatistiquesEnAttente />}
+              >
                 <ExportStatistiques
                   libelles={filtres.libelles}
                   requete={filtres.requete}
@@ -84,9 +87,11 @@ export const MesStatistiquesPage = ({
               }
             />
           )}
-          <section className="fr-mb-6w fr-mt-6v">{generale}</section>
-          <section className="fr-mb-6w">{activites}</section>
-          <section className="fr-mb-6w">{beneficiaires}</section>
+          <Fragment key={filtres.requete}>
+            <section className="fr-mb-6w fr-mt-6v">{generale}</section>
+            <section className="fr-mb-6w">{activites}</section>
+            <section className="fr-mb-6w">{beneficiaires}</section>
+          </Fragment>
           <section className="fr-mb-6w">
             <StatistiquesImpact
               codeDepartement={getUserDepartement(user)?.code}

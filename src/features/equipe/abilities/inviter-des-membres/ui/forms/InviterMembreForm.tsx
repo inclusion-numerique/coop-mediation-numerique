@@ -12,6 +12,7 @@ import {
   useHydrated,
 } from '@/libraries/formulaire/hooks'
 import { inject } from '@/libraries/nextjs/injection'
+import { champLePlusProche, focusApresRetrait } from '@/libraries/ui/hooks'
 import { createToast } from '@/libraries/ui/toast'
 import { INVITER_DES_MEMBRES_ACTION_KEY } from '../../action/inviter-des-membres.key'
 import { RechercheDePersonne } from '../components/RechercheDePersonne'
@@ -116,7 +117,13 @@ const InviterMembreForm = () => {
                     <Tag
                       nativeButtonProps={{
                         type: 'button',
-                        onClick: () => field.removeValue(index),
+                        onClick: ({ currentTarget }) => {
+                          focusApresRetrait(
+                            currentTarget,
+                            champLePlusProche(currentTarget.closest('ul')),
+                          )
+                          field.removeValue(index)
+                        },
                       }}
                     >
                       <span className="fr-sr-only">Retirer </span>

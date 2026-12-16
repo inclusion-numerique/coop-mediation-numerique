@@ -1,5 +1,6 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { BarreDeFiltres } from './BarreDeFiltres'
 import TriggerButton from './TriggerButton'
 
@@ -39,5 +40,44 @@ export const AvecFiltres: Story = {
       },
     ],
     actions: <Button priority="secondary">Exporter</Button>,
+  },
+}
+
+const deuxFiltres = AvecFiltres.args?.etiquettes ?? []
+
+export const RetraitDUnFiltre: Story = {
+  name: 'Retirer un filtre passe le focus au suivant',
+  tags: ['interaction'],
+  args: { etiquettes: deuxFiltres },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('link', { name: /Individuel/ }))
+
+    await expect(
+      canvas.getByRole('link', { name: /Médiathèque des Exemples/ }),
+    ).toHaveFocus()
+  },
+}
+
+export const RetraitDuDernierFiltre: Story = {
+  name: 'Retirer le seul filtre rend le focus au premier bouton de la barre',
+  tags: ['interaction'],
+  args: { etiquettes: deuxFiltres.slice(0, 1) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('link', { name: /Individuel/ }))
+
+    await expect(canvas.getByRole('button', { name: 'Type' })).toHaveFocus()
+  },
+}
+
+export const EffacementDesFiltres: Story = {
+  name: 'Effacer les filtres rend le focus au premier bouton de la barre',
+  tags: ['interaction'],
+  args: { etiquettes: deuxFiltres },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('link', { name: /Effacer les filtres/ }),
+    )
+
+    await expect(canvas.getByRole('button', { name: 'Type' })).toHaveFocus()
   },
 }

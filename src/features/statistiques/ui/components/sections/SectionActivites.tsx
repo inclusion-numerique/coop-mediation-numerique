@@ -266,7 +266,7 @@ export const SectionActivites = ({
           <CaptureButton
             captureRef={captureCreneauxAccompagnementsRef}
             captureName="creneaux-accompagnements"
-            title="Télécharger l’image des crénaux d’accompagnements"
+            title="Télécharger l’image des créneaux d’accompagnements"
             iconId="fr-icon-download-line"
             size="small"
             priority="tertiary no outline"

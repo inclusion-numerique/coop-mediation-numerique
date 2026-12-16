@@ -15,12 +15,15 @@ const ImpressionPreteContext = createContext<{
 }>({ prete: true, signaler: () => undefined })
 
 export const ImpressionPreteProvider = ({
+  requete,
   children,
 }: {
+  requete: string
   children: ReactNode
 }) => {
-  const [prete, setPrete] = useState(false)
-  const signaler = useCallback(() => setPrete(true), [])
+  const [requetePrete, setRequetePrete] = useState<string | null>(null)
+  const signaler = useCallback(() => setRequetePrete(requete), [requete])
+  const prete = requetePrete === requete
   return (
     <ImpressionPreteContext.Provider value={{ prete, signaler }}>
       {children}

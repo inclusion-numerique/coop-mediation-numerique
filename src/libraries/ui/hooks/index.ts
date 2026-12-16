@@ -1,3 +1,5 @@
+export { focusApresRetrait } from './focus-apres-retrait'
+export { champLePlusProche } from './premier-champ'
 export { useFocusALaFermeture } from './use-focus-a-la-fermeture'
 export { useFocusAuPremierChamp } from './use-focus-au-premier-champ'
 export { useModalVisibility } from './use-modal-visibility'
