@@ -1,6 +1,7 @@
 import { z } from 'zod'
+import { TexteDeRecherche } from '@/libraries/saisie'
 
 export const RechercherDesMediateursAAjouterValidation = z.object({
   coordinateurId: z.guid(),
-  recherche: z.string().trim().min(2),
+  recherche: TexteDeRecherche.trim().min(2),
 })

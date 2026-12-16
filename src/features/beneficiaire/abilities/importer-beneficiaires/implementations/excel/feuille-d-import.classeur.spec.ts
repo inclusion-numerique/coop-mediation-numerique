@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import type { Worksheet } from 'exceljs'
 import Excel from 'exceljs'
+import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
 import { importBeneficiaireWorksheetName } from '../../domain/analyse-de-l-import'
 import { getBeneficiaireImportSheet } from './feuille-d-import.classeur'
@@ -15,6 +16,110 @@ const classeur = async (
   }, new Excel.Workbook())
   return Buffer.from(await workbook.xlsx.writeBuffer())
 }
+
+const ENTETE =
+  '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+
+const CELLULE =
+  '<row r="4"><c r="A4" t="inlineStr"><is><t>Exemple</t></is></c></row>'
+
+const FEUILLE = 'xl/worksheets/sheet1.xml'
+
+const CLASSEUR = 'xl/workbook.xml'
+
+const classeurModifie = async (
+  entree: string,
+  modifier: (xml: string) => string,
+): Promise<Buffer> => {
+  const archive = await JSZip.loadAsync(
+    await classeur([
+      importBeneficiaireWorksheetName,
+      (feuille) => {
+        feuille.getCell('A4').value = 'Exemple'
+      },
+    ]),
+  )
+  const xml = (await archive.file(entree)?.async('string')) ?? ''
+  return archive
+    .file(entree, modifier(xml))
+    .generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' })
+}
+
+const feuilleXml = (contenu: string) => () => `${ENTETE}${contenu}</worksheet>`
+
+describe('lecture d’un classeur piégé', () => {
+  it.each<[string, string, (xml: string) => string]>([
+    [
+      'une fusion de toute la feuille',
+      FEUILLE,
+      feuilleXml(
+        `<sheetData>${CELLULE}</sheetData><mergeCells count="1"><mergeCell ref="A1:XFD1048576"/></mergeCells>`,
+      ),
+    ],
+    [
+      'une validation de toute la feuille',
+      FEUILLE,
+      feuilleXml(
+        `<sheetData>${CELLULE}</sheetData><dataValidations count="1"><dataValidation type="whole" sqref="A1:XFD1048576"><formula1>1</formula1></dataValidation></dataValidations>`,
+      ),
+    ],
+    [
+      'un milliard de colonnes',
+      FEUILLE,
+      feuilleXml(
+        `<cols><col min="1" max="1000000000" width="10"/></cols><sheetData>${CELLULE}</sheetData>`,
+      ),
+    ],
+    [
+      'un nom défini sur toute la feuille',
+      CLASSEUR,
+      (xml) =>
+        xml.replace(
+          '</sheets>',
+          `</sheets><definedNames><definedName name="tout">'${importBeneficiaireWorksheetName}'!$A$1:$XFD$1048576</definedName></definedNames>`,
+        ),
+    ],
+  ])('ignore %s', async (_, entree, modifier) => {
+    const feuille = await getBeneficiaireImportSheet(
+      await classeurModifie(entree, modifier),
+    )
+
+    expect(feuille[3]).toEqual(['Exemple'])
+  })
+
+  it('ne lit que les colonnes du modèle', async () => {
+    const feuille = await getBeneficiaireImportSheet(
+      await classeurModifie(
+        FEUILLE,
+        feuilleXml(
+          '<sheetData><row r="1"><c r="XFD1"><v>1</v></c></row></sheetData>',
+        ),
+      ),
+    )
+
+    expect(feuille[0]).toHaveLength(10)
+  })
+
+  it.each<[string, string]>([
+    [
+      'une ligne au numéro démesuré',
+      '<sheetData><row r="1000000000"><c r="A1000000000"><v>1</v></c></row></sheetData>',
+    ],
+    [
+      'un contenu démesuré une fois décompressé',
+      `<sheetData>${' '.repeat(40 * 1024 * 1024)}</sheetData>`,
+    ],
+    ['trop de lignes', `<sheetData>${'<row/>'.repeat(100_001)}</sheetData>`],
+    [
+      'trop de cellules',
+      `<sheetData><row r="1">${'<c r="A1"/>'.repeat(300_001)}</row></sheetData>`,
+    ],
+  ])('refuse %s', async (_, contenu) => {
+    const fichier = await classeurModifie(FEUILLE, feuilleXml(contenu))
+
+    await expect(getBeneficiaireImportSheet(fichier)).rejects.toThrow()
+  })
+})
 
 describe('getBeneficiaireImportSheet', () => {
   it('should leave empty the cells hidden by a merge', async () => {
@@ -30,7 +135,7 @@ describe('getBeneficiaireImportSheet', () => {
     ])
 
     expect(await getBeneficiaireImportSheet(fichier)).toEqual([
-      ['Commune', null, null],
+      ['Commune'],
       ['Nom', 'Code INSEE', 'Code postal'],
     ])
   })

@@ -1,13 +1,14 @@
 import { z } from 'zod'
+import { TexteCourt, TexteDeRecherche } from '@/libraries/saisie'
 
 export const RechercherLesEmployeusesDesActivitesValidation = z.object({
-  recherche: z.string(),
-  exclues: z.array(z.string().regex(/^\d+$/)),
+  recherche: TexteDeRecherche,
+  exclues: z.array(z.string().regex(/^\d{1,10}$/)).max(1_000),
 })
 
 export const RechercherLesEmployeusesDuPartageValidation =
   RechercherLesEmployeusesDesActivitesValidation.extend({
-    partage: z.string(),
+    partage: TexteCourt,
   })
 
 export type RechercheDEmployeusesDesActivites = z.input<

@@ -387,7 +387,7 @@ const FEATURES = [
 
 const SOCLES = {
   domain: ['zod', 'libraries/model', 'libraries/result', '@arckit/resultset'],
-  action: ['zod', 'libraries/nextjs'],
+  action: ['zod', 'libraries/nextjs', 'libraries/saisie'],
   middlewares: ['libraries/nextjs', 'next'],
   'implementations/api': ['axios', 'zod'],
   'implementations/api-entreprise': [

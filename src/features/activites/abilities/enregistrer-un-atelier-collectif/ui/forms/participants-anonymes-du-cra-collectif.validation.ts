@@ -1,10 +1,10 @@
 import z from 'zod'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { numberToString } from '@/libraries/nombre'
+import { PARTICIPANTS_ANONYMES_MAXIMUM } from '../../../../domain'
 
-const participantsAnonymesMax = 10_000
 const participantsAnonymesMaxLocaleString = numberToString(
-  participantsAnonymesMax,
+  PARTICIPANTS_ANONYMES_MAXIMUM,
 )
 
 const participantsAnonymeNumber = ({ maxMessage }: { maxMessage: string }) =>
@@ -13,7 +13,7 @@ const participantsAnonymeNumber = ({ maxMessage }: { maxMessage: string }) =>
     .int({
       message: 'Veuillez renseigner un nombre entier',
     })
-    .max(participantsAnonymesMax, maxMessage)
+    .max(PARTICIPANTS_ANONYMES_MAXIMUM, maxMessage)
 
 const totalDesGenres = ({
   genreFeminin,

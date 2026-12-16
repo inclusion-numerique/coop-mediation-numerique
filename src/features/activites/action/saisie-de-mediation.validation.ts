@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { TexteCourt } from '@/libraries/saisie'
 import {
   ActiviteId,
   Commune,
@@ -24,9 +25,9 @@ import {
 const AIDE_AUX_DEMARCHES = 'AideAuxDemarchesAdministratives'
 
 export const CommuneSaisie = z.object({
-  nom: z.string(),
-  codePostal: z.string(),
-  codeInsee: z.string(),
+  nom: TexteCourt,
+  codePostal: TexteCourt,
+  codeInsee: TexteCourt,
 })
 
 export const saisieDeMediation = {
@@ -36,12 +37,15 @@ export const saisieDeMediation = {
   typeLieu: TypeDeLieu.schema,
   lieuActiviteId: z.guid().nullish(),
   lieuCommune: CommuneSaisie.nullish(),
-  thematiques: z.array(z.string()),
-  precisionsDemarche: z.string().nullish(),
-  materiel: z.array(z.union([Materiel.schema, z.literal('Aucun')])).default([]),
-  tags: z.array(z.guid()).default([]),
+  thematiques: z.array(TexteCourt).max(100),
+  precisionsDemarche: z.string().max(5_000).nullish(),
+  materiel: z
+    .array(z.union([Materiel.schema, z.literal('Aucun')]))
+    .max(100)
+    .default([]),
+  tags: z.array(z.guid()).max(100).default([]),
   notes: NotesSaisies,
-  rdvId: z.number().int().positive().nullish(),
+  rdvId: z.int32().positive().nullish(),
 }
 
 type Saisie = z.output<z.ZodObject<typeof saisieDeMediation>>

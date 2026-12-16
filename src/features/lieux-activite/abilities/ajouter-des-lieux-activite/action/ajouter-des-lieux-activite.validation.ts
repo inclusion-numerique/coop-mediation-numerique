@@ -1,26 +1,28 @@
 import { z } from 'zod'
+import { TexteCourt } from '@/libraries/saisie'
 
 const LieuAAjouterValidation = z.object({
   id: z.guid().nullish(),
-  structureCartographieNationaleId: z.string().nullish(),
-  nom: z.string().trim().min(1, 'Le lieu doit porter un nom'),
+  structureCartographieNationaleId: TexteCourt.nullish(),
+  nom: TexteCourt.trim().min(1, 'Le lieu doit porter un nom'),
   siret: z
     .string()
     .regex(/^\d{14}$/, 'Le SIRET doit comporter 14 chiffres')
     .nullish(),
-  adresse: z.string().trim().min(1, 'Le lieu doit porter une adresse'),
-  commune: z.string().trim().min(1, 'Le lieu doit porter une commune'),
-  codePostal: z.string().trim().min(1, 'Le lieu doit porter un code postal'),
-  codeInsee: z.string().nullish(),
-  banId: z.string().nullish(),
-  latitude: z.number().nullish(),
-  longitude: z.number().nullish(),
+  adresse: TexteCourt.trim().min(1, 'Le lieu doit porter une adresse'),
+  commune: TexteCourt.trim().min(1, 'Le lieu doit porter une commune'),
+  codePostal: TexteCourt.trim().min(1, 'Le lieu doit porter un code postal'),
+  codeInsee: TexteCourt.nullish(),
+  banId: TexteCourt.nullish(),
+  latitude: z.number().min(-90).max(90).nullish(),
+  longitude: z.number().min(-180).max(180).nullish(),
 })
 
 export const LieuxAAjouterValidation = z.object({
   lieux: z
     .array(LieuAAjouterValidation)
-    .min(1, 'Veuillez sélectionner au moins un lieu d’activité'),
+    .min(1, 'Veuillez sélectionner au moins un lieu d’activité')
+    .max(500),
 })
 
 export type LieuxAAjouterData = z.infer<typeof LieuxAAjouterValidation>

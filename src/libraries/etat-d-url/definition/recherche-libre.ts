@@ -12,6 +12,8 @@ export type RechercheLibre = PieceLue<
 export const rechercheLibre: RechercheLibre = {
   _tag: 'Recherche',
   parametres,
-  lire: ({ recherche }) => ({ recherche: Search(recherche.trim()) }),
+  lire: ({ recherche }) => ({
+    recherche: Search(recherche.trim().slice(0, 100)),
+  }),
   ecrire: ({ recherche }) => (recherche === undefined ? {} : { recherche }),
 }

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { TexteCourt } from '@/libraries/saisie'
 import {
   communDeLaSaisie,
   saisieDeMediation,
@@ -20,7 +21,7 @@ const nombre = z.coerce
   .min(0, 'Le nombre doit être positif')
   .max(
     PARTICIPANTS_ANONYMES_MAXIMUM,
-    'Le nombre de participants anonymes ne doit pas dépasser 10 000',
+    'Le nombre de participants anonymes ne doit pas dépasser 5 000',
   )
   .transform(Effectif)
 
@@ -30,9 +31,9 @@ const DEPASSEMENT =
 export const EnregistrerUnAtelierCollectifValidation = z
   .object({
     ...saisieDeMediation,
-    titreAtelier: z.string().nullish(),
+    titreAtelier: TexteCourt.nullish(),
     niveau: NiveauDAtelier.schema.nullish(),
-    participants: z.array(z.guid()).default([]),
+    participants: z.array(z.guid()).max(1_000).default([]),
     participantsAnonymes: z.object({
       total: nombre,
       dejaAccompagnes: nombre,

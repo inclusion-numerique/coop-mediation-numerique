@@ -365,6 +365,10 @@
       "plugins": ["./biome/domaine-pur.grit", "./biome/ports-du-domaine.grit"]
     },
     {
+      "includes": ["src/features/**/action/*.validation.ts"],
+      "plugins": ["./biome/saisies-bornees.grit"]
+    },
+    {
       "includes": ["src/features/**/domain/**/*.spec.ts"],
       "plugins": ["./biome/tests-du-domaine.grit"],
       "linter": {

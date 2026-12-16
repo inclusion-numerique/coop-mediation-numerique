@@ -6,6 +6,7 @@ import {
   NomDuClientApi,
   PorteeApi,
 } from '@/features/clients-api/domain'
+import { TexteCourt } from '@/libraries/saisie'
 
 const date = z.iso
   .date('Veuillez renseigner une date valide')
@@ -13,17 +14,17 @@ const date = z.iso
 
 export const champsDuClientApi = z.object({
   nom: NomDuClientApi.schema,
-  debut: z
-    .string()
-    .min(1, 'Veuillez renseigner une date de début de validité')
-    .pipe(date),
-  fin: z
-    .string()
-    .transform((jour) => (jour === '' ? null : jour))
-    .pipe(date.nullable()),
+  debut: TexteCourt.min(
+    1,
+    'Veuillez renseigner une date de début de validité',
+  ).pipe(date),
+  fin: TexteCourt.transform((jour) => (jour === '' ? null : jour)).pipe(
+    date.nullable(),
+  ),
   portees: z
     .array(PorteeApi.schema)
-    .min(1, 'Veuillez renseigner au moins une permission'),
+    .min(1, 'Veuillez renseigner au moins une permission')
+    .max(100),
 })
 
 export const periodeCoherente = {

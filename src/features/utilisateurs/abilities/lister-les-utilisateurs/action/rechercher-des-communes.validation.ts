@@ -1,5 +1,6 @@
 import { z } from 'zod'
+import { TexteDeRecherche } from '@/libraries/saisie'
 
 export const RechercherDesCommunesValidation = z.object({
-  recherche: z.string().trim().min(2),
+  recherche: TexteDeRecherche.trim().min(2),
 })

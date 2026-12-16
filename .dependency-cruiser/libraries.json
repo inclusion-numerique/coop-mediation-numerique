@@ -26,7 +26,6 @@
   "html-to-text": ["texte"],
   "libphonenumber-js": ["telephone"],
   "libraries/adresse": ["ban"],
-  "libraries/chemins": ["emails"],
   "libraries/collections": ["tableur", "ui"],
   "libraries/date": ["ui"],
   "libraries/etat-encode": ["json-api"],
@@ -59,8 +58,8 @@
     "nextjs",
     "ui"
   ],
-  "node:fs": ["chemins", "emails"],
-  "node:path": ["chemins", "emails"],
+  "node:fs": ["chemins"],
+  "node:path": ["chemins"],
   "node:url": ["chemins"],
   "nuqs": ["etat-d-url"],
   "p-retry": ["recherche-entreprises"],
@@ -98,6 +97,7 @@
     "model",
     "nextjs",
     "nom-affiche",
+    "saisie",
     "telephone",
     "ui"
   ],

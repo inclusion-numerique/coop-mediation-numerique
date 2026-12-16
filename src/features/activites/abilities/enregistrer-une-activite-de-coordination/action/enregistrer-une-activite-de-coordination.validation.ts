@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { TexteCourt } from '@/libraries/saisie'
 import {
   ActiviteDeCoordinationId,
   type Choix,
@@ -30,12 +31,12 @@ const AUTRE = z.literal('Autre')
 
 const avecAutre = <S extends z.ZodType>(valeur: S) => z.union([valeur, AUTRE])
 
-const texte = z.string().nullish()
+const texte = TexteCourt.nullish()
 
 const commun = {
   id: z.guid().nullish(),
   date: DateDActivite.schema,
-  tags: z.array(z.guid()).default([]),
+  tags: z.array(z.guid()).max(100).default([]),
   notes: NotesSaisies,
 }
 
@@ -43,6 +44,7 @@ const effectif = z.coerce
   .number<number>()
   .int('Veuillez renseigner un nombre entier')
   .min(0, 'Le nombre doit être positif')
+  .max(1_000_000, 'Le nombre ne doit pas dépasser 1 000 000')
 
 const AnimationSaisie = z.object({
   ...commun,
@@ -50,7 +52,9 @@ const AnimationSaisie = z.object({
   duree: DureeEnMinutes.schema,
   typeAnimation: avecAutre(TypeDAnimation.schema),
   typeAnimationAutre: texte,
-  thematiquesAnimation: z.array(avecAutre(ThematiqueDAnimation.schema)),
+  thematiquesAnimation: z
+    .array(avecAutre(ThematiqueDAnimation.schema))
+    .max(100),
   thematiqueAnimationAutre: texte,
   initiative: Initiative.schema.nullish(),
   mediateurs: effectif.nullish(),
@@ -65,7 +69,7 @@ const EvenementSaisi = z.object({
   participants: effectif,
   typeEvenement: avecAutre(TypeDEvenement.schema),
   typeEvenementAutre: texte,
-  organisateurs: z.array(avecAutre(Organisateur.schema)),
+  organisateurs: z.array(avecAutre(Organisateur.schema)).max(100),
   organisateurAutre: texte,
   echelonTerritorial: EchelonTerritorial.schema.nullish(),
 })
@@ -74,16 +78,18 @@ const PartenariatSaisi = z.object({
   ...commun,
   type: z.literal('Partenariat'),
   nom: texte,
-  naturePartenariat: z.array(avecAutre(NatureDePartenariat.schema)),
+  naturePartenariat: z.array(avecAutre(NatureDePartenariat.schema)).max(100),
   naturePartenariatAutre: texte,
   echelonTerritorial: EchelonTerritorial.schema.nullish(),
-  structuresPartenaires: z.array(
-    z.object({
-      nom: z.string(),
-      type: avecAutre(TypeDeStructurePartenaire.schema),
-      typeAutre: texte,
-    }),
-  ),
+  structuresPartenaires: z
+    .array(
+      z.object({
+        nom: TexteCourt,
+        type: avecAutre(TypeDeStructurePartenaire.schema),
+        typeAutre: texte,
+      }),
+    )
+    .max(100),
 })
 
 type Contexte = z.core.$RefinementCtx

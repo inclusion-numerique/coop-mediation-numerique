@@ -24,7 +24,7 @@ export const RESUME_MAX_LENGTH = RESUME_LONGUEUR_MAXIMALE
 
 const DETAIL_MAX_LENGTH = DETAIL_LONGUEUR_MAXIMALE
 
-export const texteFacultatif = z.string().trim().nullish()
+export const texteFacultatif = z.string().trim().max(2_000).nullish()
 
 const reconnu = (estReconnue: (valeur: string) => boolean, message: string) =>
   texteFacultatif.refine(
@@ -95,8 +95,14 @@ export const PresentationResumeSaisie = z
   )
   .nullish()
 
+const DETAIL_AVANT_NETTOYAGE_MAX_LENGTH = DETAIL_MAX_LENGTH * 5
+
 export const PresentationDetailSaisi = z
   .string()
+  .max(
+    DETAIL_AVANT_NETTOYAGE_MAX_LENGTH,
+    `Cette description doit faire au plus ${DETAIL_MAX_LENGTH} caractères`,
+  )
   .transform(assainirLeTexteRiche)
   .pipe(
     z

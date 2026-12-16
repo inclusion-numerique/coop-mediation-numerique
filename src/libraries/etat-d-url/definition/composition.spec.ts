@@ -244,6 +244,12 @@ describe('lecture de l’état d’une liste', () => {
     })
   })
 
+  it('ne lit que les cent premiers caractères de la recherche', () => {
+    expect(
+      liste.charger({ recherche: 'a '.repeat(5_000) }).recherche,
+    ).toHaveLength(100)
+  })
+
   it('garde les virgules et retire les espaces autour de la recherche', () => {
     expect(liste.charger({ recherche: '  Dupont, Jean ' }).recherche).toBe(
       'Dupont, Jean',
