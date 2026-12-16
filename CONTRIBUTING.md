@@ -179,10 +179,11 @@ Les workflows GitHub Actions sont dans `.github/workflows/` :
 - **Remove ephemeral environment** : détruit l'environnement de preview d'une branche.
 - **Postgres CI image** : depuis `main`, publie pour la CI l'image PostgreSQL du poste local (`docker/postgres`). La CI règle par la configuration de ses services ce qui lui est propre : connexion sans mot de passe (`POSTGRES_HOST_AUTH_METHOD`) et 200 connexions (`POSTGRES_INITDB_ARGS`).
 - **security.txt** : chaque lundi, valide le `security.txt` de la production selon la RFC 9116 avec [sectxt](https://github.com/DigitalTrustCenter/sectxt), et échoue s'il expire dans moins de 30 jours. L'échec est notifié par e-mail à l'auteur du dernier changement de son planning.
+- **Node.js vulnerabilities** : chaque jour, et sur une PR qui change l'image de l'application, compare la version de Node.js de l'image à la base de failles de Node.js avec [is-my-node-vulnerable](https://github.com/nodejs/is-my-node-vulnerable), et échoue si elle est vulnérable ou en fin de vie. L'échec est notifié de la même façon ; le correctif est la PR « Node.js » de Renovate.
 
 Le détail du déploiement et de l'approbation des changements d'infrastructure est dans [l'infrastructure](./infrastructure/README.md#deploiement).
 
-Les montées de dépendances (paquets npm, actions GitHub, images Docker, fournisseurs OpenTofu) sont proposées chaque samedi par l'application [Renovate](https://docs.renovatebot.com), configurée dans `renovate.json`, après la même quarantaine de 15 jours que pnpm. Ses PR passent toute la CI et se relisent comme les autres ; son tableau de bord des dépendances, une issue du dépôt, liste les montées en attente et celles qui attendent une approbation, comme une version majeure de Node.js.
+Les montées de dépendances (paquets npm, actions GitHub, images Docker, fournisseurs OpenTofu) sont proposées chaque samedi par l'application [Renovate](https://docs.renovatebot.com), configurée dans `renovate.json`, après la même quarantaine de 15 jours que pnpm. Les versions mineures et correctives de Node.js font exception : elles portent ses correctifs de sécurité, et arrivent dans une PR à part, sans attendre. Ses PR passent toute la CI et se relisent comme les autres ; son tableau de bord des dépendances, une issue du dépôt, liste les montées en attente et celles qui attendent une approbation, comme une version majeure de Node.js.
 
 <h2 id="securite">🔐 Sécurité</h2>
 
