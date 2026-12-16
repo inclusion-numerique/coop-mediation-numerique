@@ -6,6 +6,10 @@
   display: inline-flex !important;
 }
 
+.fr-display-flow-root {
+  display: flow-root;
+}
+
 .fr-display-block {
   display: block !important;
 }

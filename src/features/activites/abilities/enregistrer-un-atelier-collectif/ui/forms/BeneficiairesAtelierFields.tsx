@@ -90,13 +90,13 @@ const Serie = ({
     >
       <legend
         className={classNames(
-          'fr-text--medium fr-mb-3v',
+          'fr-text--medium fr-mb-1v',
           depassement && 'fr-text-default--error',
         )}
       >
         {titre}
       </legend>
-      <div>{children}</div>
+      <div className="fr-display-flow-root">{children}</div>
       <ErreurDeDepassement id={erreurId} visible={depassement}>
         {erreur}
       </ErreurDeDepassement>
