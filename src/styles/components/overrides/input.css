@@ -27,6 +27,7 @@
 .fr-input {
   background-color: var(--background-alt-grey);
   border: var(--slim-grey-border);
+  border-bottom-width: 0;
   border-radius: 4px;
 
   &.fr-input--white {
@@ -65,6 +66,7 @@
 select.fr-select {
   background-color: var(--background-alt-grey);
   border: var(--slim-grey-border);
+  border-bottom-width: 0;
   border-radius: 4px;
 
   &.fr-select--white {
