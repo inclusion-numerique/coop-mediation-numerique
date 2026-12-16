@@ -175,8 +175,39 @@ jobs:
       - name: Check jobs runner
         run: pnpm --silent with-env node dist/verifier-le-bundle.cjs
 
+  maildev-image:
+    name: MailDev image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      COPY: ghcr.io/inclusion-numerique/coop-maildev-ci
+    outputs:
+      image: ${{ steps.copy.outputs.image }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Log in to GitHub Container Registry
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Copy the image of compose.yaml if it is missing
+        id: copy
+        run: |
+          source=$(yq --exit-status '.services.maildev.image' compose.yaml)
+          version=${source#*:}
+          tag=${version%@*}
+          image="$COPY:$version"
+          if ! docker buildx imagetools inspect "$image" > /dev/null 2>&1; then
+            docker buildx imagetools create --tag "$COPY:$tag" "$source"
+            docker buildx imagetools inspect "$image"
+          fi
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
   integration-tests:
     name: Integration tests
+    needs: maildev-image
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}-integration-tests
@@ -202,7 +233,10 @@ jobs:
           --health-timeout=5s
           --health-retries=5
       maildev:
-        image: maildev/maildev:3.0.0@sha256:6e09695961f4aef9016a390ad391314a078220216601b15a35d389a7df2a3855
+        image: ${{ needs.maildev-image.outputs.image }}
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
         env:
           MAILDEV_INCOMING_USER: mailuser
           MAILDEV_INCOMING_PASS: mailpassword
@@ -241,6 +275,7 @@ jobs:
 
   cucumber:
     name: Cucumber
+    needs: maildev-image
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}-cucumber
@@ -266,7 +301,10 @@ jobs:
           --health-timeout=5s
           --health-retries=5
       maildev:
-        image: maildev/maildev:3.0.0@sha256:6e09695961f4aef9016a390ad391314a078220216601b15a35d389a7df2a3855
+        image: ${{ needs.maildev-image.outputs.image }}
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
         env:
           MAILDEV_INCOMING_USER: mailuser
           MAILDEV_INCOMING_PASS: mailpassword
@@ -429,6 +467,7 @@ jobs:
 
   e2e:
     name: E2E ${{ matrix.conteneur }}
+    needs: maildev-image
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}-e2e-${{ matrix.conteneur }}
@@ -458,7 +497,10 @@ jobs:
           --health-timeout=5s
           --health-retries=5
       maildev:
-        image: maildev/maildev:3.0.0@sha256:6e09695961f4aef9016a390ad391314a078220216601b15a35d389a7df2a3855
+        image: ${{ needs.maildev-image.outputs.image }}
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
         env:
           MAILDEV_INCOMING_USER: mailuser
           MAILDEV_INCOMING_PASS: mailpassword
