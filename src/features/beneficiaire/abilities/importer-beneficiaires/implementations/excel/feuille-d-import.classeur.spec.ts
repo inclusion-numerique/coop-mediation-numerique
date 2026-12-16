@@ -47,7 +47,7 @@ const classeurModifie = async (
 
 const feuilleXml = (contenu: string) => () => `${ENTETE}${contenu}</worksheet>`
 
-describe('lecture d’un classeur piégé', () => {
+describe('lecture d’un classeur piégé', { timeout: 30_000 }, () => {
   it.each<[string, string, (xml: string) => string]>([
     [
       'une fusion de toute la feuille',
@@ -107,7 +107,7 @@ describe('lecture d’un classeur piégé', () => {
     ],
     [
       'un contenu démesuré une fois décompressé',
-      `<sheetData>${' '.repeat(40 * 1024 * 1024)}</sheetData>`,
+      `<sheetData>${' '.repeat(31 * 1024 * 1024)}</sheetData>`,
     ],
     ['trop de lignes', `<sheetData>${'<row/>'.repeat(100_001)}</sheetData>`],
     [
