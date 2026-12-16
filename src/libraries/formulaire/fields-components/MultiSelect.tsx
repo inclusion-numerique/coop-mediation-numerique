@@ -58,7 +58,7 @@ const MultiSelect = ({
         getToggleButtonProps,
         ...optionsProps
       }) => (
-        <div>
+        <div className="fr-display-flow-root fr-mb-4v">
           <Input
             isConnected={false}
             isPending={isPending}
