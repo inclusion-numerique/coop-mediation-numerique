@@ -81,7 +81,7 @@ export const ParJour: Story = {
   render: graphique,
   play: async ({ canvas, userEvent }) => {
     await canvas.findByRole('img', { name: /par mois/ })
-    await userEvent.click(canvas.getByRole('radio', { name: 'Par jour' }))
+    await userEvent.click(canvas.getByRole('tab', { name: 'Par jour' }))
 
     await canvas.findByRole('img', { name: /par jour/ })
     await waitFor(() =>
@@ -95,7 +95,7 @@ export const DonneesParJour: Story = {
   tags: ['interaction'],
   render: graphique,
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('radio', { name: 'Par jour' }))
+    await userEvent.click(canvas.getByRole('tab', { name: 'Par jour' }))
     await userEvent.click(
       canvas.getByRole('button', { name: /^Voir les données du graphique/ }),
     )
@@ -103,5 +103,20 @@ export const DonneesParJour: Story = {
     await expect(
       await canvas.findByRole('row', { name: '10/08 40' }),
     ).toBeVisible()
+  },
+}
+
+export const AuClavier: Story = {
+  name: 'La tabulation passe des onglets aux données sans s’arrêter dans le graphique',
+  tags: ['interaction'],
+  render: graphique,
+  play: async ({ canvas, userEvent }) => {
+    await canvas.findByRole('img', { name: /par mois/ })
+    canvas.getByRole('tabpanel').focus()
+    await userEvent.tab()
+
+    await expect(
+      canvas.getByRole('button', { name: /^Voir les données du graphique/ }),
+    ).toHaveFocus()
   },
 }
