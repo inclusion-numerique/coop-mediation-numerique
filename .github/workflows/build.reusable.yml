@@ -10,7 +10,7 @@ on:
         required: true
     outputs:
       environnement:
-        description: "GitHub environment name of the branch"
+        description: "Namespace of the environment of the branch"
         value: ${{ jobs.build.outputs.environnement }}
       image:
         description: "Pushed container image"

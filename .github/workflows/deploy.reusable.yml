@@ -8,8 +8,8 @@ on:
         description: "Branch whose environment to deploy"
         type: string
         required: true
-      environnement-github:
-        description: "GitHub environment name of the branch"
+      namespace:
+        description: "Namespace of the environment: main, dev or the preview's"
         type: string
         required: true
       image:
@@ -35,10 +35,10 @@ jobs:
       contents: read
       deployments: write
     environment:
-      name: ${{ inputs.environnement-github }}
+      name: ${{ contains(fromJSON('["main", "dev"]'), inputs.namespace) && inputs.namespace || 'preview' }}
       url: ${{ steps.status.outputs.url }}
     env:
-      ENVIRONNEMENT: ${{ inputs.environnement-github }}
+      ENVIRONNEMENT: ${{ inputs.namespace }}
       WEB_CONTAINER_IMAGE: ${{ inputs.image }}
       AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
@@ -60,7 +60,7 @@ jobs:
       - name: Infrastructure
         uses: ./.github/actions/infrastructure
         with:
-          namespace: ${{ inputs.environnement-github }}
+          namespace: ${{ inputs.namespace }}
       - name: Migrate coop schema on the Entrepôt (SSH tunnel)
         if: env.BRANCHE == 'main'
         run: |
@@ -122,3 +122,4 @@ jobs:
           set +a
           pnpm --silent cli deployment:check-status "https://$WEB_BASE_URL"
           echo "url=https://$WEB_BASE_URL" >> "$GITHUB_OUTPUT"
+          echo "Déployé sur https://$WEB_BASE_URL" >> "$GITHUB_STEP_SUMMARY"

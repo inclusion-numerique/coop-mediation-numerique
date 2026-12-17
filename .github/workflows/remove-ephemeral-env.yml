@@ -90,34 +90,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm --silent cli github:deployment:deactivate "$BRANCHE"
-      - name: Create GitHub App token
-        id: jeton
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ vars.COOP_CI_APP_CLIENT_ID }}
-          private-key: ${{ secrets.COOP_CI_APP_PRIVATE_KEY }}
-          permission-administration: write
-      - name: Delete GitHub environment
-        env:
-          GH_TOKEN: ${{ steps.jeton.outputs.token }}
-          ENVIRONNEMENT: ${{ steps.environnement.outputs.nom }}
-        run: |
-          case "$ENVIRONNEMENT" in
-            ''|main|dev)
-              echo "L'environnement « $ENVIRONNEMENT » n'est jamais supprimé"
-              exit 1
-              ;;
-          esac
-          if ! erreur=$(gh api "repos/$GITHUB_REPOSITORY/environments/$ENVIRONNEMENT" 2>&1 > /dev/null); then
-            if [[ "$erreur" == *"HTTP 404"* ]]; then
-              echo "L'environnement « $ENVIRONNEMENT » n'existe plus"
-              exit 0
-            fi
-            echo "Lecture de l'environnement « $ENVIRONNEMENT » impossible : $erreur"
-            exit 1
-          fi
-          gh api --method DELETE "repos/$GITHUB_REPOSITORY/environments/$ENVIRONNEMENT"
-          echo "Environnement « $ENVIRONNEMENT » supprimé"
       - name: Delete Sentry environment issues
         run: pnpm --silent cli sentry:delete-environment-issues "$BRANCHE"
       - name: Delete container image

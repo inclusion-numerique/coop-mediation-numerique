@@ -1,18 +1,19 @@
 import { Command } from '@commander-js/extra-typings'
-import { computeBranchNamespace } from '@/cli/branch-namespace'
 import { octokit, owner, repo } from '@/cli/github/github'
 import { output } from '@/libraries/console'
+
+const ENVIRONNEMENT_DES_PREVIEWS = 'preview'
 
 export const deactivateGithubDeployment = new Command()
   .command('github:deployment:deactivate')
   .argument('<branch>', 'branch target')
   .action(async (branch) => {
-    const environment = computeBranchNamespace(branch)
-
     const { data: deployments } = await octokit.rest.repos.listDeployments({
       owner,
       repo,
-      environment,
+      environment: ENVIRONNEMENT_DES_PREVIEWS,
+      ref: branch,
+      per_page: 100,
     })
 
     const deploymentIds = deployments.map(({ id }) => Number(id))
