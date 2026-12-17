@@ -41,14 +41,14 @@ export const UtilisateursPage = ({
         <RechercheDUtilisateurs />
       </div>
       {barreDeFiltres(
-        <span className="fr-text--semi-bold">
+        <p className="fr-text--semi-bold fr-mb-0">
           {trouves.totalItems}{' '}
           {pluriel(
             trouves.totalItems,
             'utilisateur trouvé',
             'utilisateurs trouvés',
           )}
-        </span>,
+        </p>,
       )}
       <UtilisateursTable
         utilisateurs={trouves.items}

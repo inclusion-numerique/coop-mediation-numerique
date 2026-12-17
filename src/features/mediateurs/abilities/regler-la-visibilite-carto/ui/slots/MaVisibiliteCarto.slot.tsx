@@ -69,12 +69,12 @@ export const MaVisibiliteCarto = ({ visible }: { visible: boolean }) => {
           onChange={basculer}
         />
       </div>
-      <span className="fr-text--xs fr-text-mention--grey">
+      <p className="fr-text--xs fr-text-mention--grey fr-mb-0">
         Informations de votre profil visibles par les usagers (mises à jour sous
         24 heures)&nbsp;:
         <br />
         Nom, prénom, adresse e-mail, numéro de téléphone.
-      </span>
+      </p>
     </div>
   )
 }

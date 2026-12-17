@@ -110,8 +110,12 @@ export const RichTextarea = ({
           id={libelleId}
           className="fr-label fr-mb-1v fr-text--medium fr-mb-3v"
         >
-          {label}
-          {hint && <span className="fr-mt-1v fr-hint-text">{hint}</span>}
+          {typeof label === 'string' ? (
+            <p className="fr-mb-0">{label}</p>
+          ) : (
+            label
+          )}
+          {hint && <p className="fr-mt-1v fr-mb-0 fr-hint-text">{hint}</p>}
         </div>
       )}
       {editor ? (

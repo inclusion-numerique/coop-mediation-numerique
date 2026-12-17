@@ -66,7 +66,7 @@ export const ChartCard = ({
         </div>
       </div>
       <div className="fr-col-12 fr-col-lg-auto fr-text--right">
-        <span className="fr-h3 fr-mb-1v">{numberToString(total)}</span>
+        <p className="fr-h3 fr-mb-0">{numberToString(total)}</p>
         <p className="fr-text--xs fr-text-mention--grey fr-mb-0">
           {totalDepuis()}
         </p>

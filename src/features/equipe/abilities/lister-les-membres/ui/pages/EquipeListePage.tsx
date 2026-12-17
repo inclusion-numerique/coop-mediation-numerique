@@ -35,9 +35,11 @@ const EquipeListePage = ({
             <div>{enTete}</div>
           </div>
           <div className="fr-mb-12v">
-            Équipe coordonnée par{' '}
-            <span className="fr-text--bold">{coordinateur.nom}</span>
-            <div className="fr-flex fr-flex-wrap fr-text-mention--grey fr-text--sm fr-mt-2v fr-mb-0 fr-flex-gap-2v">
+            <p className="fr-mb-0">
+              Équipe coordonnée par{' '}
+              <span className="fr-text--bold">{coordinateur.nom}</span>
+            </p>
+            <p className="fr-flex fr-flex-wrap fr-text-mention--grey fr-text--sm fr-mt-2v fr-mb-0 fr-flex-gap-2v">
               <span className="fr-text--break-all">
                 <span className="ri-mail-line fr-mr-2v" aria-hidden />
                 {coordinateur.email}
@@ -53,7 +55,7 @@ const EquipeListePage = ({
                   </span>
                 </>
               )}
-            </div>
+            </p>
           </div>
           {liste}
         </ContenuPrincipal>

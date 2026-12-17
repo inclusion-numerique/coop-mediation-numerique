@@ -55,10 +55,10 @@ export const CarteSupprimerMonCompte = () => {
         id="delete-account"
       >
         <div className="fr-flex fr-direction-md-row fr-direction-column fr-flex-gap-4v">
-          <div>
+          <p className="fr-mb-0">
             Cette action est irréversible et entraîne la suppression définitive
             de votre profil. Utilisez cette fonction avec précaution.
-          </div>
+          </p>
           <div>
             <Button
               className="fr-btn--danger"

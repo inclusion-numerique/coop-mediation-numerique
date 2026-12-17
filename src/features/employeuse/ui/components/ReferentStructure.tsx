@@ -36,12 +36,10 @@ export const ReferentStructure = ({
     </div>
     <div className="fr-flex fr-direction-column fr-flex-gap-1v">
       {nomReferent && (
-        <span className="fr-text--lg fr-text--bold fr-mb-1v">
-          {nomReferent}
-        </span>
+        <p className="fr-text--lg fr-text--bold fr-mb-1v">{nomReferent}</p>
       )}
       {(courrielReferent || telephoneReferent) && (
-        <span className="fr-text-mention--grey fr-text--sm fr-mb-0 fr-flex fr-flex-wrap fr-flex-gap-2v fr-text--break-anywhere">
+        <p className="fr-text-mention--grey fr-text--sm fr-mb-0 fr-flex fr-flex-wrap fr-flex-gap-2v fr-text--break-anywhere">
           {courrielReferent && (
             <span>
               <span className="ri-mail-line fr-mr-2v" aria-hidden />
@@ -59,7 +57,7 @@ export const ReferentStructure = ({
               {telephoneReferent}
             </span>
           )}
-        </span>
+        </p>
       )}
     </div>
   </div>
