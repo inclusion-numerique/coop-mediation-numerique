@@ -70,7 +70,7 @@
     },
     {
       "spec": "e2e/accessibilite.e2e.ts",
-      "duration": 56000
+      "duration": 106000
     }
   ]
 }

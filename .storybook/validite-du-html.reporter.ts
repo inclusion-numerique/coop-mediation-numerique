@@ -33,16 +33,6 @@ const ECARTS_DES_DEPENDANCES = [
     balisage: /selecteur-de-periode__|rdp-/,
   },
   {
-    dependance: 'downshift',
-    motif: /^Bad value “” for attribute “aria-activedescendant”/,
-    balisage: /role="combobox"|aria-autocomplete/,
-  },
-  {
-    dependance: 'react-dsfr',
-    motif: /^Attribute “target” not allowed on element “button”/,
-    balisage: /fr-sidemenu__link/,
-  },
-  {
     dependance: 'react-dsfr',
     motif: /^The “aria-disabled” attribute must not be used on any “label”/,
     balisage: /for="fr-upload-/,
@@ -57,7 +47,7 @@ const ECARTS_DES_DEPENDANCES = [
     dependance: 'react-dsfr',
     motif:
       /^The “aria-labelledby” attribute must not be specified on any “div”/,
-    balisage: /fr-header__menu/,
+    balisage: /data-fr-js-header-modal="true"/,
   },
   {
     dependance: 'vite',

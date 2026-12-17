@@ -71,6 +71,7 @@
     "pretest:stories": "react-dsfr update-icons --silent",
     "test:stories": "vitest run --config vitest.stories.config.ts",
     "pretest:stories:captures": "react-dsfr update-icons --silent",
+    "test:stories:safari": "vitest run --config vitest.stories.config.ts --mode safari",
     "test:stories:captures": "vitest run --config vitest.stories.config.ts --mode captures",
     "pretest:interactions": "react-dsfr update-icons --silent",
     "test:interactions": "vitest run --config vitest.stories.config.ts --mode interactions $(grep -rl \"'interaction'\" src --include='*.stories.tsx')",

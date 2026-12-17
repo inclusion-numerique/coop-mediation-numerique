@@ -1,5 +1,6 @@
 import { createApiClient } from '@e2e/tasks/handlers/client-api.tasks'
 import { createInvitation } from '@e2e/tasks/handlers/create-invitation'
+import { listerLesFichiersDePage } from '@e2e/tasks/handlers/pages.tasks'
 import { partagerLesStatistiques } from '@e2e/tasks/handlers/partage-de-statistiques.tasks'
 import { preparerLesPersonas } from '@e2e/tasks/handlers/personas.tasks'
 import {
@@ -26,6 +27,7 @@ export const tasks = {
   deleteSession,
   preparerLesPersonas,
   partagerLesStatistiques,
+  listerLesFichiersDePage,
   createInvitation,
   createApiClient,
   createCoordinateurFor,
