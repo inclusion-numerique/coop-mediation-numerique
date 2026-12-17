@@ -80,7 +80,7 @@ export const AvecLieux: Story = {
       />
     ),
     visibilite: (
-      <p className="fr-border fr-border-radius--8 fr-p-4v">
+      <p className="fr-border fr-border-radius--8 fr-p-4v fr-mb-0">
         Ma visibilité sur la cartographie nationale
       </p>
     ),

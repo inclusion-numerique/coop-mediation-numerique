@@ -22,13 +22,13 @@ const CustomTooltip = ({ active, payload, label }: TooltipContentProps) =>
       className="fr-p-2v fr-border-radius--8 fr-tile--shadow fr-whitespace-nowrap fr-text--sm"
       style={{ backgroundColor: 'rgba(30, 27, 57, 0.95)', color: 'white' }}
     >
-      <div className="fr-text--bold">{label}</div>
-      <div>
+      <p className="fr-text--sm fr-text--bold fr-mb-0">{label}</p>
+      <p className="fr-text--sm fr-mb-0">
         <span className="fr-text--xs">Accompagnements&nbsp;:</span>{' '}
         <span className="fr-text--bold">
           {payload[0]?.value?.toLocaleString('fr-FR')}
         </span>
-      </div>
+      </p>
     </div>
   )
 

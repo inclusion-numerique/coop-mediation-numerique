@@ -20,7 +20,7 @@ export const Nominal: Story = {
   name: 'Lieux à renseigner',
   args: {
     formulaire: (
-      <p className="fr-border fr-border-radius--8 fr-p-6v">
+      <p className="fr-border fr-border-radius--8 fr-p-6v fr-mb-0">
         Formulaire des lieux d’activité
       </p>
     ),

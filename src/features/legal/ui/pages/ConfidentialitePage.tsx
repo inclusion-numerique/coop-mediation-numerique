@@ -101,62 +101,50 @@ export const ConfidentialitePage = () => (
         Pendant combien de temps conservons-nous vos données ?
       </h2>
 
-      <div className="fr-table fr-table--multiline" data-fr-js-table="true">
-        <div className="fr-table__wrapper">
-          <div className="fr-table__container">
-            <div className="fr-table__content">
-              <table
-                className="data-table"
-                data-fr-js-table-element="true"
-                aria-labelledby="durees-de-conservation"
-              >
-                <thead>
-                  <tr>
-                    <th scope="col">Catégories de données</th>
-                    <th scope="col">Durée de conservation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">
-                      Données relatives aux comptes des médiateurs
-                    </th>
-                    <td>
-                      2 ans après le dernier contact avec l'utilisateur, puis
-                      anonymisation totale
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Données relatives aux bénéficiaires</th>
-                    <td>
-                      2 ans après la dernière mise à jour des données, puis
-                      anonymisation totale
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Données d'accompagnement</th>
-                    <td>Conservation illimitée (anonymisées après 2 ans)</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      Données relatives à la lettre d'information
-                    </th>
-                    <td>
-                      Jusqu’à la désinscription de l’utilisateur et 2 ans après
-                      sa demande de désinscription
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      Données relatives au formulaire de contact
-                    </th>
-                    <td>2 ans après l’envoi du message par l’utilisateur</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+      <div className="fr-table" data-fr-js-table="true">
+        <table
+          className="data-table"
+          data-fr-js-table-element="true"
+          aria-labelledby="durees-de-conservation"
+        >
+          <thead>
+            <tr>
+              <th scope="col">Catégories de données</th>
+              <th scope="col">Durée de conservation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Données relatives aux comptes des médiateurs</th>
+              <td>
+                2 ans après le dernier contact avec l'utilisateur, puis
+                anonymisation totale
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Données relatives aux bénéficiaires</th>
+              <td>
+                2 ans après la dernière mise à jour des données, puis
+                anonymisation totale
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Données d'accompagnement</th>
+              <td>Conservation illimitée (anonymisées après 2 ans)</td>
+            </tr>
+            <tr>
+              <th scope="row">Données relatives à la lettre d'information</th>
+              <td>
+                Jusqu’à la désinscription de l’utilisateur et 2 ans après sa
+                demande de désinscription
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Données relatives au formulaire de contact</th>
+              <td>2 ans après l’envoi du message par l’utilisateur</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <h2>Quels sont vos droits ?</h2>
@@ -213,59 +201,53 @@ export const ConfidentialitePage = () => (
         agissent pour le compte de l’ANCT, selon ses instructions.
       </p>
 
-      <div className="fr-table fr-table--multiline" data-fr-js-table="true">
-        <div className="fr-table__wrapper">
-          <div className="fr-table__container">
-            <div className="fr-table__content">
-              <table
-                className="data-table"
-                data-fr-js-table-element="true"
-                aria-labelledby="sous-traitants"
-              >
-                <thead>
-                  <tr>
-                    <th scope="col">Sous-traitant</th>
-                    <th scope="col">Traitement réalisé</th>
-                    <th scope="col">Pays destinataire</th>
-                    <th scope="col">Garanties</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Scaleway</th>
-                    <td>Hébergement</td>
-                    <td>France</td>
-                    <td>
-                      <a
-                        href="https://www-uploads.scaleway.com/DPA_FR_v17072024_439cb4fdae.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Garanties de Scaleway
-                        <span className="fr-sr-only"> - nouvelle fenêtre</span>
-                      </a>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Brevo</th>
-                    <td>Gestion de la lettre d’information</td>
-                    <td>France</td>
-                    <td>
-                      <a
-                        href="https://www.brevo.com/legal/termsofuse/#data-processing-agreement-dpa"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Garanties de Brevo
-                        <span className="fr-sr-only"> - nouvelle fenêtre</span>
-                      </a>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+      <div className="fr-table" data-fr-js-table="true">
+        <table
+          className="data-table"
+          data-fr-js-table-element="true"
+          aria-labelledby="sous-traitants"
+        >
+          <thead>
+            <tr>
+              <th scope="col">Sous-traitant</th>
+              <th scope="col">Traitement réalisé</th>
+              <th scope="col">Pays destinataire</th>
+              <th scope="col">Garanties</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Scaleway</th>
+              <td>Hébergement</td>
+              <td>France</td>
+              <td>
+                <a
+                  href="https://www-uploads.scaleway.com/DPA_FR_v17072024_439cb4fdae.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Garanties de Scaleway
+                  <span className="fr-sr-only"> - nouvelle fenêtre</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Brevo</th>
+              <td>Gestion de la lettre d’information</td>
+              <td>France</td>
+              <td>
+                <a
+                  href="https://www.brevo.com/legal/termsofuse/#data-processing-agreement-dpa"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Garanties de Brevo
+                  <span className="fr-sr-only"> - nouvelle fenêtre</span>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <h2>Témoins de connexion et traceurs</h2>
