@@ -226,8 +226,8 @@ export const ConfidentialitePage = () => (
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Lien vers les garanties
-                  <span className="fr-sr-only">Ouvre une nouvelle fenêtre</span>
+                  Garanties de Scaleway
+                  <span className="fr-sr-only"> - nouvelle fenêtre</span>
                 </a>
               </td>
             </tr>
@@ -241,8 +241,8 @@ export const ConfidentialitePage = () => (
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Lien vers les garanties
-                  <span className="fr-sr-only">Ouvre une nouvelle fenêtre</span>
+                  Garanties de Brevo
+                  <span className="fr-sr-only"> - nouvelle fenêtre</span>
                 </a>
               </td>
             </tr>
@@ -305,7 +305,7 @@ export const ConfidentialitePage = () => (
             rel="noreferrer"
           >
             Cookies &amp; traceurs : que dit la loi ?
-            <span className="fr-sr-only">Ouvre une nouvelle fenêtre</span>
+            <span className="fr-sr-only">&nbsp;- nouvelle fenêtre</span>
           </a>
         </li>
         <li>
@@ -315,7 +315,7 @@ export const ConfidentialitePage = () => (
             rel="noreferrer"
           >
             Cookies : les outils pour les maîtriser
-            <span className="fr-sr-only">Ouvre une nouvelle fenêtre</span>
+            <span className="fr-sr-only">&nbsp;- nouvelle fenêtre</span>
           </a>
         </li>
       </ul>

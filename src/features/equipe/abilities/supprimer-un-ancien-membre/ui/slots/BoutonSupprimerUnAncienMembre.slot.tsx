@@ -80,8 +80,10 @@ const BoutonSupprimerUnAncienMembre = ({
               },
             ]}
           >
-            Êtes-vous sûr de vouloir supprimer définitivement '{nomAffiche}' de
-            vos archives&nbsp;?
+            <p className="fr-mb-0">
+              Êtes-vous sûr de vouloir supprimer définitivement '{nomAffiche}'
+              de vos archives&nbsp;?
+            </p>
             <Notice
               className="fr-notice--flex fr-mt-4v fr-notice--warning"
               title={

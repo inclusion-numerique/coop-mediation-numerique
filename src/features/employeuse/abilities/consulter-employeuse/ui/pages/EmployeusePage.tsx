@@ -90,7 +90,7 @@ const EmployeusePage = ({
             {employeuse.personnesEmployees.map((personne) => (
               <li
                 key={personne.id}
-                className="fr-py-2v fr-border-bottom fr-flex fr-justify-content-space-between fr-align-items-center"
+                className="fr-py-2v fr-border-bottom fr-flex fr-flex-wrap fr-flex-gap-2v fr-justify-content-space-between fr-align-items-center fr-text--break-anywhere"
               >
                 <span className="fr-text--md">{personne.libelle}</span>
                 <span className="fr-text--xs fr-text-mention--grey">

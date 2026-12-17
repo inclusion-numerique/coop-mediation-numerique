@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { useRef } from 'react'
+import { expect } from 'storybook/test'
 import { CaptureButton } from './CaptureButton'
 
 const ContenuACapturer = () => {
@@ -30,6 +31,17 @@ export default meta
 type Story = StoryObj<typeof CaptureButton>
 
 export const Nominal: Story = {
-  name: 'Bouton de capture d’un contenu',
+  name: 'Lien de téléchargement de l’image d’un contenu',
   render: () => <ContenuACapturer />,
+}
+
+export const LienDeTelechargement: Story = {
+  name: 'Le téléchargement est un lien, qui annonce le format du fichier',
+  tags: ['interaction'],
+  render: () => <ContenuACapturer />,
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('link', { name: 'Télécharger l’image (PNG)' }),
+    ).toHaveAttribute('download', 'exemple.png')
+  },
 }

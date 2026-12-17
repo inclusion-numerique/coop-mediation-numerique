@@ -39,14 +39,14 @@ const EmployeusesListePage = ({
         <RechercheEmployeuses />
       </div>
       <div className="fr-flex fr-justify-content-space-between fr-align-items-center fr-mb-6v">
-        <span className="fr-text--semi-bold">
+        <p className="fr-text--semi-bold fr-mb-0">
           {trouvees}{' '}
           {pluriel(
             trouvees,
             'structure employeuse trouvée',
             'structures employeuses trouvées',
           )}
-        </span>
+        </p>
       </div>
       <EmployeusesTable
         employeuses={employeuses}

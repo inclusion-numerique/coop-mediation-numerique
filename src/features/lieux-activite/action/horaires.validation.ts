@@ -11,7 +11,10 @@ const Heure = z
     z.literal(''),
     z.custom<Time>(
       (valeur) => typeof valeur === 'string' && FORMAT_HEURE.test(valeur),
-      { message: 'Veuillez renseigner une heure au format HH:MM' },
+      {
+        message:
+          'Veuillez renseigner une heure au format HH:MM. Exemple : 09:30',
+      },
     ),
   ])
   .nullish()

@@ -274,7 +274,8 @@ describe('analyse de la feuille d’import', () => {
       nombreDeLignes: 1,
       anneeNaissance: 25_569,
       errors: {
-        anneeNaissance: 'Veuillez renseigner une année de naissance valide',
+        anneeNaissance:
+          'Veuillez renseigner une année de naissance valide. Exemple : 1980',
       },
     })
   })

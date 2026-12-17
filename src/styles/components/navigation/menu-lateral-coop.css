@@ -44,6 +44,10 @@
     }
   }
 
+  .fr-collapse .fr-sidemenu__link {
+    outline-offset: -2px;
+  }
+
   .fr-sidemenu__link.fr-btn {
     padding: 0.5rem 1rem;
     color: var(--text-inverted-blue-france);

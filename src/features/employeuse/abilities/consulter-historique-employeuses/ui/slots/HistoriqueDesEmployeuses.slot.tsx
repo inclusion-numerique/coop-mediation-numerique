@@ -52,7 +52,7 @@ const Emploi = ({
 }) => (
   <div>
     <hr className="fr-separator-1px fr-mt-4v" />
-    <div className="fr-text--lg fr-text--medium fr-mb-4v fr-mt-8v">
+    <h3 className="fr-text--lg fr-text--medium fr-mb-4v fr-mt-8v">
       {emploi.structure.nom}{' '}
       {termine ? (
         <Badge className="fr-ml-2w" severity="warning" small>
@@ -63,7 +63,7 @@ const Emploi = ({
           Contrat en cours
         </Badge>
       )}
-    </div>
+    </h3>
     <AdministrationInlineLabelsValues
       className="fr-mt-4v"
       items={[

@@ -1,5 +1,7 @@
+import { ContenuPrincipal } from '@/libraries/liens-d-evitement/composants'
+
 const InvitationRefuseePage = () => (
-  <div
+  <ContenuPrincipal
     className="fr-flex fr-direction-column fr-background-alt--blue-ecume"
     style={{ minHeight: '100%' }}
   >
@@ -16,7 +18,7 @@ const InvitationRefuseePage = () => (
         de votre refus.
       </p>
     </div>
-  </div>
+  </ContenuPrincipal>
 )
 
 export default InvitationRefuseePage

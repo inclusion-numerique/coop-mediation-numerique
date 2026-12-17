@@ -7,7 +7,10 @@ const LieuAAjouterValidation = z.object({
   nom: TexteCourt.trim().min(1, 'Le lieu doit porter un nom'),
   siret: z
     .string()
-    .regex(/^\d{14}$/, 'Le SIRET doit comporter 14 chiffres')
+    .regex(
+      /^\d{14}$/,
+      'Le SIRET doit comporter 14 chiffres. Exemple : 13002603200016',
+    )
     .nullish(),
   adresse: TexteCourt.trim().min(1, 'Le lieu doit porter une adresse'),
   commune: TexteCourt.trim().min(1, 'Le lieu doit porter une commune'),

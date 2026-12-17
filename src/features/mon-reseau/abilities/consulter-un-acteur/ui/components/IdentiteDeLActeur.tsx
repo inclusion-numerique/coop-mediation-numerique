@@ -190,8 +190,10 @@ export const IdentiteDeLActeur = ({
           { children: 'Retirer de mon équipe', onClick: retirer },
         ]}
       >
-        Êtes-vous sûr de vouloir retirer ce médiateur numérique de votre
-        équipe&nbsp;?
+        <p className="fr-mb-0">
+          Êtes-vous sûr de vouloir retirer ce médiateur numérique de votre
+          équipe&nbsp;?
+        </p>
         <Notice
           className="fr-notice--flex fr-mt-4v"
           title={
@@ -202,10 +204,10 @@ export const IdentiteDeLActeur = ({
                 à partir du moment où vous aurez retiré ‘{nomAffiche}’ de votre
                 équipe.
               </b>
-              <br />
-              <br />
-              Vous conserverez uniquement l’accès à ses activités et
-              statistiques archivés <b>jusqu’à ce jour.</b>
+              <span className="fr-display-block fr-mt-3w">
+                Vous conserverez uniquement l’accès à ses activités et
+                statistiques archivés <b>jusqu’à ce jour.</b>
+              </span>
             </span>
           }
         />
@@ -225,7 +227,9 @@ export const IdentiteDeLActeur = ({
           },
         ]}
       >
-        <strong>{nomAffiche}</strong> va recevoir une invitation par mail.
+        <p className="fr-mb-0">
+          <strong>{nomAffiche}</strong> va recevoir une invitation par mail.
+        </p>
       </modaleDInvitation.Component>
       <BackButton href={retourHref} />
       <div className="fr-flex fr-direction-column">

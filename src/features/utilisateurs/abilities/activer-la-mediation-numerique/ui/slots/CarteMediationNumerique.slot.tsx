@@ -40,7 +40,7 @@ export const CarteMediationNumerique = ({ active }: { active: boolean }) => {
       className="fr-border fr-border-radius--8"
       titleAs="div"
       title={
-        <div className="fr-flex fr-flex-gap-2v fr-align-items-center fr-justify-content-space-between fr-mb-2v fr-width-full">
+        <div className="fr-flex fr-flex-wrap fr-flex-nowrap-md fr-flex-gap-2v fr-align-items-center fr-justify-content-space-between fr-mb-2v fr-width-full">
           <h2 className="fr-text-title--blue-france fr-mb-0 fr-h4">
             Fonctionnalités de médiation numérique
           </h2>
@@ -53,12 +53,12 @@ export const CarteMediationNumerique = ({ active }: { active: boolean }) => {
       }
       description={
         <>
-          <div className="fr-text-mention--grey">
+          <p className="fr-text--sm fr-text-mention--grey fr-mb-0">
             En tant que coordinateur, vous pouvez également réaliser des
             accompagnements de médiation numérique et profiter des mêmes
             fonctionnalités que les médiateurs numériques (compléter des comptes
             rendus d’activité, suivre vos bénéficiaires...)
-          </div>
+          </p>
           {!active && (
             <div className="fr-mt-3w">
               <Button

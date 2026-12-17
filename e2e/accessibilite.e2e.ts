@@ -3,6 +3,7 @@ import {
   defautsSurPetitEcran,
 } from '@e2e/support/accessibilite'
 import { appUrl } from '@e2e/support/helpers'
+import { administrateur } from '@/features/utilisateurs/fixtures/administrateur'
 import { coordinateurInscritAvecTout } from '@/features/utilisateurs/fixtures/coordinateurs/coordinateur-inscrit-avec-tout'
 import {
   mediateurAvecActivite,
@@ -40,6 +41,8 @@ const echantillon = [
       '/coop',
       '/coop/mes-statistiques',
       '/coop/mes-activites',
+      '/coop/mes-activites/tableau',
+      '/coop/mes-beneficiaires',
       '/coop/mes-activites/cra/individuel',
       '/coop/mes-beneficiaires/nouveau',
       '/coop/mes-beneficiaires/importer',
@@ -50,7 +53,12 @@ const echantillon = [
   {
     visiteur: 'coordinateur',
     connecter: () => cy.signin(coordinateurInscritAvecTout),
-    chemins: ['/coop/mes-activites/cra/partenariat'],
+    chemins: ['/coop/mes-activites/cra/partenariat', '/coop/mon-equipe'],
+  },
+  {
+    visiteur: 'administrateur',
+    connecter: () => cy.signin(administrateur),
+    chemins: ['/administration/utilisateurs', '/administration/lieux-activite'],
   },
 ]
 
@@ -85,6 +93,7 @@ describe('Les pages de l’échantillon RGAA restent accessibles', () => {
   before(() => {
     cy.execute('preparerLesPersonas', {
       ids: [
+        administrateur.id,
         mediateurAvecActivite.id,
         mediateurInscription.id,
         coordinateurInscritAvecTout.id,

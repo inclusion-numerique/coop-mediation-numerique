@@ -19,7 +19,7 @@ export const derniereDateDuFormulaire = (): DateDActivite =>
 
 export const CraDateValidation = z
   .string({ error: 'Veuillez renseigner une date' })
-  .date('Veuillez renseigner une date valide')
+  .date('Veuillez renseigner une date valide. Exemple : 31/01/2026')
   .refine((date) => date >= debutDispositifConum, {
     message:
       'La date ne peut pas être antérieure au 17/11/2020, début du dispositif Conseiller numérique',

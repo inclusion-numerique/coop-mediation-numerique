@@ -73,3 +73,8 @@ select.fr-input--tall {
   max-height: 56px !important;
   height: 56px !important;
 }
+
+input[type="date"]:focus-within {
+  outline: 2px solid #0a76f6;
+  outline-offset: 2px;
+}

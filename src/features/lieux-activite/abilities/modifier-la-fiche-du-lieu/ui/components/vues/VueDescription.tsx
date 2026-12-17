@@ -12,18 +12,18 @@ export const VueDescription = ({
 }) => (
   <div className="fr-flex fr-direction-column fr-flex-gap-6v">
     <div>
-      <span className="fr-text-mention--grey">Résumé</span>
-      <div
-        className="fr-text--medium"
+      <p className="fr-text-mention--grey fr-mb-0">Résumé</p>
+      <p
+        className="fr-text--medium fr-mb-0"
         data-testid="description-presentation-resume"
       >
         {(presentationResume?.length ?? 0) > 0
           ? presentationResume
           : 'Non renseignée'}
-      </div>
+      </p>
     </div>
     <div>
-      <span className="fr-text-mention--grey">Présentation</span>
+      <p className="fr-text-mention--grey fr-mb-0">Présentation</p>
       <div
         className="fr-text--medium"
         data-testid="description-presentation-detail"
@@ -35,13 +35,13 @@ export const VueDescription = ({
             }}
           />
         ) : (
-          'Non renseigné'
+          <p className="fr-mb-0">Non renseigné</p>
         )}
       </div>
     </div>
     {formationsLabels != null && formationsLabels.length > 0 && (
       <div>
-        <span className="fr-text-mention--grey">Formations et labels</span>
+        <p className="fr-text-mention--grey fr-mb-0">Formations et labels</p>
         <ul className="fr-tags-group fr-mt-3v">
           {formationsLabels.map((formationLabel) => (
             <li key={formationLabel}>

@@ -277,6 +277,7 @@ export const DetailDeLActiviteModale = () => {
     <DetailDeLActiviteDynamicModal.Component
       title={
         <span className="fr-flex fr-text--xs fr-text-default--grey fr-text--regular fr-mb-0 fr-py-2v">
+          <span className="fr-sr-only">{detail.titre},&nbsp;</span>
           Enregistrée le {detail.enregistreeLe}
           {detail.modifieeLe !== null && (
             <>&nbsp;&nbsp;|&nbsp; Modifiée le {detail.modifieeLe}</>

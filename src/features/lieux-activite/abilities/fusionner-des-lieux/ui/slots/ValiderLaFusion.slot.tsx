@@ -72,7 +72,10 @@ const ValiderLaFusion = ({
           },
         ]}
       >
-        Êtes-vous sûr de vouloir fusionner les lieux d’activité suivants&nbsp;?
+        <p className="fr-mb-0">
+          Êtes-vous sûr de vouloir fusionner les lieux d’activité
+          suivants&nbsp;?
+        </p>
         <ul className="fr-mb-8v">
           <li>
             <strong>{sourceStructure.nom}</strong> (sera supprimé)

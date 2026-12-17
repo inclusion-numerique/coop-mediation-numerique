@@ -21,10 +21,9 @@ export const MentionsLegalesPage = () => (
       <p>
         20 avenue de Ségur <br />
         75007 Paris <br />
-        France <br />
-        <br />
-        Téléphone : 01 85 58 60 00
+        France
       </p>
+      <p>Téléphone : 01 85 58 60 00</p>
       <h2>Directeur de la publication</h2>
       <p>
         Le directeur de publication est Henri Prevost, Directeur général de
@@ -36,10 +35,9 @@ export const MentionsLegalesPage = () => (
       <p>
         Scaleway SAS <br />8 rue de la Ville l’Evêque <br />
         75008 Paris <br />
-        France <br />
-        <br />
-        Téléphone : 01 84 13 00 00
+        France
       </p>
+      <p>Téléphone : 01 84 13 00 00</p>
       <h2>Accessibilité</h2>
       <p>
         La conformité aux normes d’accessibilité numérique est un objectif

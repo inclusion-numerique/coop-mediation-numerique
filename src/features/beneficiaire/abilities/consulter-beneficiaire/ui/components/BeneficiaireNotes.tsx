@@ -5,10 +5,11 @@ const BeneficiaireNotes = ({ notes }: { notes: string | null }) => (
     <h3 className="fr-text--xs fr-text--bold fr-text--uppercase fr-mb-4v">
       Notes supplémentaires
     </h3>
-    {notes ? (
+    {notes?.includes('<') && (
       <div dangerouslySetInnerHTML={{ __html: assainirLeTexteRiche(notes) }} />
-    ) : (
-      <p className="fr-text--sm">-</p>
+    )}
+    {!notes?.includes('<') && (
+      <p className={notes ? 'fr-mb-0' : 'fr-text--sm'}>{notes || '-'}</p>
     )}
   </div>
 )

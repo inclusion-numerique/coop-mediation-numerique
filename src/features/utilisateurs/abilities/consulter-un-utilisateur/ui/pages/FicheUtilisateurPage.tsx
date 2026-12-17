@@ -183,7 +183,7 @@ export const FicheUtilisateurPage = ({
                 label: 'Dernière connexion',
                 value: (
                   <div className="fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-2v">
-                    <span>{aParis(fiche.derniereConnexion)}</span>
+                    <p className="fr-mb-0">{aParis(fiche.derniereConnexion)}</p>
                     {deconnexion}
                   </div>
                 ),

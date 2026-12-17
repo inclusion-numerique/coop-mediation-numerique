@@ -24,7 +24,7 @@ export const Hero = ({
         className="fr-link"
         target="_blank"
         rel="noreferrer"
-        title={`Accéder à ${title} - nouvel onglet`}
+        title={`${websiteLinkLabel ?? 'Voir le site'} ${title} - nouvel onglet`}
         href={website}
       >
         {websiteLinkLabel ?? 'Voir le site'}

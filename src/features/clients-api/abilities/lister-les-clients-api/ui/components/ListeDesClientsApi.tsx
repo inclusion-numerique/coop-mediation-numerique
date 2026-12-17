@@ -11,7 +11,7 @@ export const ListeDesClientsApi = ({
     <div className="fr-table__wrapper">
       <div className="fr-table__container">
         <div className="fr-table__content">
-          <table data-fr-js-table-element="true">
+          <table aria-label="Clients API" data-fr-js-table-element="true">
             <thead>
               <tr>
                 <th scope="col">Nom</th>

@@ -17,6 +17,7 @@ th .lien-de-tri {
   color: inherit;
   font: inherit;
   background-image: none;
+  scroll-margin-inline: 0.5rem;
 }
 
 th .lien-de-tri--inactif .lien-de-tri__fleche {

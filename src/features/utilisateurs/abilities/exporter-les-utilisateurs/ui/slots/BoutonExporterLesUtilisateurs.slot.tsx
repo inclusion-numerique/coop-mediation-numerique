@@ -3,7 +3,7 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import Tag from '@codegouvfr/react-dsfr/Tag'
-import { download } from '@/libraries/navigateur'
+import { routeConstruite } from '@/libraries/nextjs'
 import { createToast } from '@/libraries/ui/toast'
 import { lienDExport } from '../search-params/requete-de-l-export.search-params'
 
@@ -23,8 +23,7 @@ export const BoutonExporterLesUtilisateurs = ({
   nombre: number
   recherche: string | null
 }) => {
-  const exporter = () => {
-    download(lienDExport(requete))
+  const confirmerLExport = () => {
     ExportModal.close()
     createToast({
       priority: 'success',
@@ -60,11 +59,14 @@ export const BoutonExporterLesUtilisateurs = ({
             type: 'button',
           },
           {
-            title: 'Exporter',
             doClosesModal: false,
             children: 'Exporter',
-            type: 'button',
-            onClick: exporter,
+            linkProps: {
+              href: routeConstruite(lienDExport(requete)),
+              download: true,
+              prefetch: false,
+              onClick: confirmerLExport,
+            },
           },
         ]}
       >

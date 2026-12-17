@@ -51,7 +51,9 @@ export const SensAnnonce: Story = {
   args: Decroissant.args ?? {},
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole('columnheader', { name: 'Nom' }),
+      canvas.getByRole('columnheader', {
+        name: 'Trier par Nom, ordre croissant',
+      }),
     ).toHaveAttribute('aria-sort', 'descending')
   },
 }

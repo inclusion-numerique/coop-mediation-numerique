@@ -2,7 +2,7 @@
 
 import classNames from 'classnames'
 import type { UseComboboxReturnValue } from 'downshift'
-import { ReactNode, RefObject, useEffect, useState } from 'react'
+import { ReactNode, RefObject, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { statutDesOptions } from './statut-des-options'
 
@@ -33,6 +33,7 @@ export type OptionsData<T> = {
 export const Options = <T,>({
   items,
   isOpen = false,
+  fermer,
   showEmpty = false,
   selectedItem,
   highlightedItem,
@@ -48,6 +49,7 @@ export const Options = <T,>({
 }: {
   items: T[]
   isOpen?: boolean
+  fermer?: (() => void) | undefined
   showEmpty?: boolean
   selectedItem: T | null
   highlightedItem: T | null
@@ -70,6 +72,11 @@ export const Options = <T,>({
     width: number
   } | null>(null)
   const [conteneur, setConteneur] = useState<HTMLElement | null>(null)
+  const propositions = useRef<HTMLDivElement>(null)
+  const messageVide = useRef<HTMLDivElement>(null)
+  const [annonceVide, setAnnonceVide] = useState('')
+
+  useEffect(() => setAnnonceVide(messageVide.current?.textContent ?? ''))
 
   useEffect(
     () => setConteneur(fenetreDe(anchorRef?.current) ?? document.body),
@@ -110,10 +117,39 @@ export const Options = <T,>({
   const isSelected = (item: T) =>
     selectedItem != null && itemToKey(item) === itemToKey(selectedItem)
 
-  const { ref, ...listeProps } = getMenuProps?.() ?? {}
+  const proprietesDeLaListe = getMenuProps?.()
+  const { ref, ...listeProps } = proprietesDeLaListe ?? {}
+
+  const listeId = proprietesDeLaListe?.id
+
+  useEffect(() => {
+    const groupe = propositions.current
+    if (groupe === null || !isOpen) return
+
+    const fermerEnSortant = ({ relatedTarget }: FocusEvent) => {
+      if (relatedTarget instanceof Node && groupe.contains(relatedTarget))
+        return
+      fermer?.()
+    }
+    const revenirAuChamp = ({ key }: KeyboardEvent) => {
+      if (key !== 'Escape') return
+      document
+        .querySelector<HTMLInputElement>(`[aria-controls="${listeId}"]`)
+        ?.focus()
+      fermer?.()
+    }
+
+    groupe.addEventListener('focusout', fermerEnSortant)
+    groupe.addEventListener('keydown', revenirAuChamp)
+    return () => {
+      groupe.removeEventListener('focusout', fermerEnSortant)
+      groupe.removeEventListener('keydown', revenirAuChamp)
+    }
+  }, [isOpen, fermer, listeId])
 
   const menuContent = (
     <div
+      ref={propositions}
       className={classNames(
         'fr-menu-options',
         className,
@@ -157,7 +193,9 @@ export const Options = <T,>({
             )}
         </ul>
         {isOpen && items.length === 0 && children && (
-          <div className="fr-menu-options__item">{children}</div>
+          <div ref={messageVide} className="fr-menu-options__item">
+            {children}
+          </div>
         )}
         {isOpen && footer && (
           <div className="fr-menu-options__item">{footer}</div>
@@ -176,7 +214,7 @@ export const Options = <T,>({
   return (
     <>
       <p role="status" className="fr-sr-only">
-        {statut}
+        {statut === '' ? annonceVide : statut}
       </p>
       {anchorRef && conteneur
         ? createPortal(menuContent, conteneur)

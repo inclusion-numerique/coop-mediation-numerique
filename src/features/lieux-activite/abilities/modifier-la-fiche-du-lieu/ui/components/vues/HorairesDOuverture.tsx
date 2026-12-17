@@ -15,7 +15,11 @@ const OpeningHoursRange = ({
 const OpeningHoursComment = ({ horaires }: { horaires: string }) => {
   const comment = horaires?.match(/".+"/g)?.toString().replaceAll('"', '')
   return (
-    comment && <i className="fr-text--sm fr-text-mention--grey">{comment}</i>
+    comment && (
+      <p className="fr-text--sm fr-text-mention--grey fr-mb-0">
+        <i>{comment}</i>
+      </p>
+    )
   )
 }
 
@@ -32,30 +36,32 @@ export const HorairesDOuverture = ({
       'fr-flex fr-direction-column fr-flex-gap-2v',
     )}
   >
-    {Object.entries(safeToTimetableOpeningHours(new Date())(horaires)).map(
-      ([day, daySchedule], index) => (
-        <div key={day} className="fr-flex fr-flex-gap-4v">
-          <span className="fr-text--medium" style={{ width: '38px' }}>
-            {JOURS_DE_LA_SEMAINE[index]}.
-          </span>
-          <span>
-            {daySchedule.am.isOpen ? (
-              <OpeningHoursRange {...daySchedule.am} />
-            ) : (
-              'Fermé'
-            )}
-          </span>
-          <span>/</span>
-          <span>
-            {daySchedule.pm.isOpen ? (
-              <OpeningHoursRange {...daySchedule.pm} />
-            ) : (
-              'Fermé'
-            )}
-          </span>
-        </div>
-      ),
-    )}
+    <ul className="fr-raw-list fr-flex fr-direction-column fr-flex-gap-2v">
+      {Object.entries(safeToTimetableOpeningHours(new Date())(horaires)).map(
+        ([day, daySchedule], index) => (
+          <li key={day} className="fr-flex fr-flex-gap-4v">
+            <span className="fr-text--medium" style={{ width: '38px' }}>
+              {JOURS_DE_LA_SEMAINE[index]}.
+            </span>
+            <span>
+              {daySchedule.am.isOpen ? (
+                <OpeningHoursRange {...daySchedule.am} />
+              ) : (
+                'Fermé'
+              )}
+            </span>
+            <span>/</span>
+            <span>
+              {daySchedule.pm.isOpen ? (
+                <OpeningHoursRange {...daySchedule.pm} />
+              ) : (
+                'Fermé'
+              )}
+            </span>
+          </li>
+        ),
+      )}
+    </ul>
     <OpeningHoursComment horaires={horaires} />
   </div>
 )

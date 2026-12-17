@@ -13,6 +13,8 @@ import type { UtilisateurDeLaNavigation } from '../components/en-tete/LiensDuCom
 const LIEN_DE_L_AIDE =
   'https://docs.numerique.gouv.fr/docs/1cf724be-c40c-4299-906d-df22c181c77b/'
 
+const retourALAccueil = () => `Retour à l’accueil - ${projectTitle()}`
+
 type HeaderVariant = 'public' | 'coop'
 
 const Header = ({
@@ -57,7 +59,7 @@ const Header = ({
                       <Link
                         href={accueil}
                         target="_self"
-                        title={projectTitle()}
+                        aria-label={`République Française - ${retourALAccueil()}`}
                       >
                         <p className="fr-logo">
                           République
@@ -88,7 +90,7 @@ const Header = ({
                   <Link
                     href={accueil}
                     target="_self"
-                    title={`Accueil - ${projectTitle()}`}
+                    aria-label={retourALAccueil()}
                   >
                     <p
                       className={classNames(
@@ -157,7 +159,6 @@ const Header = ({
         id="modal-menu-mobile"
         className="fr-header__menu fr-modal"
         title="Menu"
-        aria-labelledby="header-mobile-menu-button"
       >
         <div className="fr-container">
           <button

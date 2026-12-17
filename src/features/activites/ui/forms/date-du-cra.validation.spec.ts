@@ -21,7 +21,7 @@ describe('CraDateValidation', () => {
 
   it('refuse une date invalide', () => {
     expect(() => CraDateValidation.parse('2024-13-01')).toThrow(
-      'Veuillez renseigner une date valide',
+      'Veuillez renseigner une date valide. Exemple : 31/01/2026',
     )
   })
 

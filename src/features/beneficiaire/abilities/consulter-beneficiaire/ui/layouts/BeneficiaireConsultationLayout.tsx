@@ -85,7 +85,7 @@ const BeneficiaireConsultationLayout = ({
             )}
           </div>
           {!hasRdvIntegration && primaryActions && (
-            <div className="fr-flex fr-flex-gap-4v fr-flex-nowrap fr-flex-shrink-0">
+            <div className="fr-flex fr-flex-wrap fr-flex-gap-4v">
               {primaryActions}
             </div>
           )}

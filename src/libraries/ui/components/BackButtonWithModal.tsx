@@ -61,7 +61,7 @@ const BackButtonWithModal = ({
           backButtonProps,
         ]}
       >
-        {modalContent}
+        <p className="fr-mb-0">{modalContent}</p>
       </BackButtonModalDefinition.Component>
     </>
   )

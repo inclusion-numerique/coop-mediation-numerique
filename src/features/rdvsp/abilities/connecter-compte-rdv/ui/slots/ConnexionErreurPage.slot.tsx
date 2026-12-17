@@ -29,7 +29,7 @@ const ConnexionErreurPage = () => (
           RDV&nbsp;Service&nbsp;Public à La&nbsp;Coop.
         </p>
         <Link
-          href={`mailto:${rdvSupportEmail}?subject=Erreur lors de la connexion à La Coop de la médiation numérique`}
+          href={`mailto:${rdvSupportEmail}?subject=${encodeURIComponent('Erreur lors de la connexion à La Coop de la médiation numérique')}`}
           className="fr-link fr-text--center"
         >
           <span className="fr-icon-mail-line fr-icon--sm" aria-hidden />{' '}

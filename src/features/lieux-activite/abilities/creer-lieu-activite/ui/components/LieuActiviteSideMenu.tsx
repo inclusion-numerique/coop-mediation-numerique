@@ -48,7 +48,7 @@ const LieuActiviteSideMenu = ({
         ],
       },
     ]}
-    burgerMenuButtonText="Sections"
+    burgerMenuButtonText="Sections de la page"
     contentId="form"
     sticky
     fullHeight

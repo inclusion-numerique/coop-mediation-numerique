@@ -206,7 +206,6 @@ export const AjouterDesLieuxActivitePage = ({
             href="https://annuaire-entreprises.data.gouv.fr/"
             target="_blank"
             rel="noreferrer"
-            title="Annuaire des Entreprises - nouvelle fenêtre"
           >
             Retrouvez votre SIRET sur l’Annuaire des Entreprises
           </Link>

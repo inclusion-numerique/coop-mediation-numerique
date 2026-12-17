@@ -164,7 +164,10 @@ const ImportBeneficiairesAnalyseContent = ({
           <div className={classNames('fr-table__wrapper')}>
             <div className={classNames('fr-table__container')}>
               <div className={classNames('fr-table__content')}>
-                <table data-fr-js-table-element="true">
+                <table
+                  aria-label="Bénéficiaires à importer"
+                  data-fr-js-table-element="true"
+                >
                   <thead>
                     <tr>
                       {analysisTableHeaders.map((header, index) => (

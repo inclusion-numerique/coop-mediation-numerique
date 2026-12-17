@@ -127,18 +127,18 @@ export const RechercheEnLigne = ({
                       precision={precision}
                       footer={
                         precision === undefined ? null : (
-                          <span className="fr-text--sm fr-text-mention--grey">
+                          <p className="fr-text--sm fr-text-mention--grey fr-mb-0">
                             {precision}
-                          </span>
+                          </p>
                         )
                       }
                       anchorRef={champRef}
                       className="fr-index-2000"
                     >
                       {payload.etat === undefined ? null : (
-                        <span className="fr-text-mention--grey">
+                        <p className="fr-text-mention--grey fr-mb-0">
                           {messageDeLaRecherche(payload.etat, longueurMinimale)}
-                        </span>
+                        </p>
                       )}
                     </Options>
                   </>

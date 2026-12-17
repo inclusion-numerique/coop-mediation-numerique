@@ -30,9 +30,9 @@ export const MesCoordinationsPage = ({
         <div>
           <h1 className="fr-text-title--blue-france fr-mb-0">Mes activités</h1>
           {sousTitre !== undefined && (
-            <span className="fr-mb-0 fr-text--xs fr-text--uppercase fr-text--bold fr-text-mention--grey">
+            <p className="fr-mb-0 fr-text--xs fr-text--uppercase fr-text--bold fr-text-mention--grey">
               {sousTitre}
-            </span>
+            </p>
           )}
         </div>
       </div>

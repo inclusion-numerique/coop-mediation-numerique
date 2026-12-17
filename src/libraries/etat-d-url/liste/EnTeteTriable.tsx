@@ -14,6 +14,7 @@ export const EnTeteTriable = ({
 }) => {
   const montant = ordre === 'desc'
   const sens = montant ? 'ascending' : 'descending'
+  const intitule = `Trier par ${libelle}, ordre ${ordre === 'asc' ? 'croissant' : 'décroissant'}`
   const fleche = montant ? 'fr-icon-arrow-up-line' : 'fr-icon-arrow-down-line'
 
   return (
@@ -22,7 +23,8 @@ export const EnTeteTriable = ({
         className={classNames('lien-de-tri', {
           'lien-de-tri--inactif': !actif,
         })}
-        title={`Trier par ${libelle}, ordre ${ordre === 'asc' ? 'croissant' : 'décroissant'}`}
+        title={intitule}
+        aria-label={intitule}
         href={routeConstruite(href)}
         scroll={false}
       >

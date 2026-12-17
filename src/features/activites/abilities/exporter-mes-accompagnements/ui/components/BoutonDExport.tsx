@@ -3,9 +3,7 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import Tag from '@codegouvfr/react-dsfr/Tag'
-import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
-import { download } from '@/libraries/navigateur'
 import { numberToString } from '@/libraries/nombre'
 import { pluriel } from '@/libraries/pluriel'
 import { createToast } from '@/libraries/ui/toast'
@@ -33,9 +31,9 @@ const FormatDExport = ({
     >
       <div className={`${icone} fr-line-height-1 fr-text-label--blue-france`} />
     </div>
-    <div className="fr-flex fr-align-items-center fr-justify-content-start fr-text--medium fr-mb-0 fr-flex-grow-1">
+    <p className="fr-flex fr-align-items-center fr-justify-content-start fr-text--medium fr-mb-0 fr-flex-grow-1">
       {titre}
-    </div>
+    </p>
     {children}
   </div>
 )
@@ -49,34 +47,29 @@ export const BoutonDExport = ({
   requete: string
   nombreDAccompagnements: number
 }) => {
-  const router = useRouter()
+  const lienDeTelechargement = (chemin: string, message: string) => ({
+    href: cheminAvecRequete(chemin, requete),
+    download: true,
+    prefetch: false,
+    onClick: () => {
+      ModaleDExport.close()
+      createToast({ priority: 'success', message })
+    },
+  })
 
-  const telecharger = (chemin: string, message: string) => {
-    download(cheminAvecRequete(chemin, requete))
-    ModaleDExport.close()
-    createToast({ priority: 'success', message })
-  }
+  const exportDesAccompagnements = lienDeTelechargement(
+    '/coop/mes-activites/export',
+    pluriel(
+      nombreDAccompagnements,
+      'Le téléchargement de votre accompagnement est en cours.',
+      `Le téléchargement de vos ${numberToString(nombreDAccompagnements)} accompagnements est en cours.`,
+    ),
+  )
 
-  const exporterLesAccompagnements = () =>
-    telecharger(
-      '/coop/mes-activites/export',
-      pluriel(
-        nombreDAccompagnements,
-        'Le téléchargement de votre accompagnement est en cours.',
-        `Le téléchargement de vos ${numberToString(nombreDAccompagnements)} accompagnements est en cours.`,
-      ),
-    )
-
-  const exporterLesStatistiques = () =>
-    telecharger(
-      '/coop/mes-statistiques/export',
-      'Le téléchargement de vos statistiques est en cours.',
-    )
-
-  const imprimerLesStatistiques = () => {
-    ModaleDExport.close()
-    router.push(cheminDImpressionDesStatistiques(requete))
-  }
+  const exportDesStatistiques = lienDeTelechargement(
+    '/coop/mes-statistiques/export',
+    'Le téléchargement de vos statistiques est en cours.',
+  )
 
   return (
     <>
@@ -124,7 +117,7 @@ export const BoutonDExport = ({
             priority="tertiary no outline"
             iconId="fr-icon-download-line"
             iconPosition="right"
-            onClick={exporterLesAccompagnements}
+            linkProps={exportDesAccompagnements}
           >
             Tableur (xlsx)
             <span className="fr-sr-only">
@@ -137,7 +130,11 @@ export const BoutonDExport = ({
             priority="tertiary no outline"
             iconId="fr-icon-download-line"
             iconPosition="right"
-            onClick={imprimerLesStatistiques}
+            linkProps={{
+              href: cheminDImpressionDesStatistiques(requete),
+              prefetch: false,
+              onClick: ModaleDExport.close,
+            }}
           >
             PDF<span className="fr-sr-only">&nbsp;: statistiques</span>
           </Button>
@@ -145,7 +142,7 @@ export const BoutonDExport = ({
             priority="tertiary no outline"
             iconId="fr-icon-download-line"
             iconPosition="right"
-            onClick={exporterLesStatistiques}
+            linkProps={exportDesStatistiques}
           >
             Tableur (xlsx)
             <span className="fr-sr-only">&nbsp;: statistiques</span>

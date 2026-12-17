@@ -22,10 +22,10 @@ const Statistique = ({
         )}
         aria-hidden
       />
-      <span className="fr-flex fr-direction-column">
+      <p className="fr-flex fr-direction-column fr-mb-0">
         <span className="fr-text--lg fr-text--bold fr-mb-0">{valeur}</span>
         <span className="fr-text-mention--grey fr-text--sm fr-mb-0">{nom}</span>
-      </span>
+      </p>
     </div>
   </div>
 )
@@ -51,7 +51,6 @@ export const StatistiquesDeLActeur = ({
         size="small"
         iconId="fr-icon-arrow-right-line"
         iconPosition="right"
-        title="Ouvre la page des statistiques"
         linkProps={{ href: hrefDesStatistiquesDuMediateur(mediateurId) }}
       >
         Voir ses statistiques

@@ -29,7 +29,9 @@ export const BeneficiairesTableHead = ({
           className={column.alignRight ? 'fr-text--right' : undefined}
         />
       ))}
-      <th className="fr-sr-only">Fiche bénéficiaire</th>
+      <th scope="col" className="fr-sr-only">
+        Fiche bénéficiaire
+      </th>
     </tr>
   </thead>
 )

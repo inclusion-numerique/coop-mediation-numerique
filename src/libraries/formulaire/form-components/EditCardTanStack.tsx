@@ -73,10 +73,10 @@ const EditCardTanStack = ({
             priority="tertiary no outline"
             iconId="fr-icon-edit-line"
             iconPosition="right"
-            title={isEmpty ? 'Compléter' : 'Modifier'}
             onClick={() => setEditMode(true)}
           >
             {isEmpty ? 'Compléter' : 'Modifier'}
+            <span className="fr-sr-only">&nbsp;: {title}</span>
           </Button>
         )
       }
@@ -85,6 +85,7 @@ const EditCardTanStack = ({
     >
       {editMode && (
         <form
+          noValidate
           onSubmit={async (e) => {
             await handleSubmit(form)(e)
             if (form.state.isValid && estEnregistree()) {

@@ -16,7 +16,7 @@ export const AnneeNaissance = (maintenant: Date) =>
 export type AnneeNaissance = Model.TypeOf<ReturnType<typeof AnneeNaissance>>
 
 export const anneeNaissanceInvalide =
-  'Veuillez renseigner une année de naissance valide'
+  'Veuillez renseigner une année de naissance valide. Exemple : 1980'
 
 export const anneeNaissanceValidation = (maintenant: Date) =>
   z

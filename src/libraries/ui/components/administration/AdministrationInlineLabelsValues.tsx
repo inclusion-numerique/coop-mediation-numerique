@@ -7,6 +7,9 @@ export type LabelAndValue = {
   value: ReactNode
 }
 
+const estUnTexte = (valeur: ReactNode): valeur is string | number =>
+  typeof valeur === 'string' || typeof valeur === 'number'
+
 const AdministrationInlineLabelsValues = ({
   items,
   className,
@@ -25,7 +28,13 @@ const AdministrationInlineLabelsValues = ({
         <p className="fr-text--sm fr-mb-0">
           <strong>{label}&nbsp;:</strong>
         </p>
-        <div className="fr-min-width-0 fr-text--break-anywhere">{value}</div>
+        {estUnTexte(value) ? (
+          <p className="fr-mb-0 fr-min-width-0 fr-text--break-anywhere">
+            {value}
+          </p>
+        ) : (
+          <div className="fr-min-width-0 fr-text--break-anywhere">{value}</div>
+        )}
       </Fragment>
     ))}
   </div>

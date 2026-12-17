@@ -46,7 +46,9 @@ export const BeneficiaireValidation = z.object({
   pasDeTelephone: z.boolean().nullish(),
   email: z
     .union([
-      z.email('Veuillez renseigner une adresse email valide'),
+      z.email(
+        'Veuillez renseigner une adresse email valide. Exemple : prenom.nom@domaine.fr',
+      ),
       z
         .string()
         .max(0)
