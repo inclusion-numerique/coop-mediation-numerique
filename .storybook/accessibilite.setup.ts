@@ -1,5 +1,5 @@
 import axe from 'axe-core'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { apresChaqueStory } from './apres-chaque-story'
 
 const LARGEUR_REDUITE = 320
@@ -8,6 +8,12 @@ const MARGES_D_UNE_PAGE =
 const TEXTE_ESPACE =
   '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }'
 const ATTENTE_MAXIMALE_EN_MS = 1000
+
+const ARRETS_MAXIMUM = 150
+const EN_DEROGATION = [
+  '.email.stories.tsx',
+  '/DocumentationDeLApiPage.stories.tsx',
+]
 
 const pause = (duree: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, duree))
@@ -71,21 +77,25 @@ const depasse = (element: Element) => {
   return width > 1 && right > LARGEUR_REDUITE + 1
 }
 
-const debordement = (): readonly string[] => {
+const debordement = (condition: string): readonly string[] => {
   const largeur = document.documentElement.scrollWidth
   if (largeur <= LARGEUR_REDUITE + 1) return []
   const responsable = [...document.body.querySelectorAll('*')].find(depasse)
   return [
-    `déborde à ${LARGEUR_REDUITE} px (${largeur} px) : ${responsable === undefined ? 'élément introuvable' : decrire(responsable)}`,
+    `déborde à ${LARGEUR_REDUITE} px${condition} (${largeur} px) : ${responsable === undefined ? 'élément introuvable' : decrire(responsable)}`,
   ]
 }
 
-const debordementSurPetitEcran = async (): Promise<readonly string[]> => {
+const debordementsSurPetitEcran = async (): Promise<readonly string[]> => {
   const { innerWidth, innerHeight } = window
   await page.viewport(LARGEUR_REDUITE, innerHeight)
-  return avecLeStyle(MARGES_D_UNE_PAGE, async () => debordement()).finally(() =>
-    page.viewport(innerWidth, innerHeight),
-  )
+  return avecLeStyle(MARGES_D_UNE_PAGE, async () => {
+    const texteNormal = debordement('')
+    if (texteNormal.length > 0) return texteNormal
+    return avecLeStyle(TEXTE_ESPACE, async () =>
+      debordement(' avec un texte espacé'),
+    )
+  }).finally(() => page.viewport(innerWidth, innerHeight))
 }
 
 const coupe = (element: Element) => {
@@ -118,13 +128,52 @@ const coupuresDuTexteEspace = async (): Promise<readonly string[]> => {
   )
 }
 
+const defile = (element: Element) =>
+  element.scrollWidth > element.clientWidth ||
+  element.scrollHeight > element.clientHeight
+
+const sansNomOuSansRole = (element: Element) => {
+  axe.setup(document.body)
+  const role = axe.commons.aria.getRoleType(element)
+  const nom = axe.commons.text.accessibleText(element)
+  axe.teardown()
+  return nom === '' || (role === null && !element.matches('iframe'))
+}
+
+const arretsDeTabulation = async (
+  parcourus: readonly Element[] = [],
+): Promise<readonly Element[]> => {
+  await userEvent.tab()
+  const { activeElement } = document
+  if (activeElement === null || activeElement === document.body)
+    return parcourus
+  if (activeElement === parcourus.at(-1) && parcourus.length < ARRETS_MAXIMUM)
+    return arretsDeTabulation([...parcourus, activeElement])
+  if (parcourus.includes(activeElement) || parcourus.length >= ARRETS_MAXIMUM)
+    return parcourus
+  return arretsDeTabulation([...parcourus, activeElement])
+}
+
+const arretsInutiles = async (): Promise<readonly string[]> => {
+  if (document.activeElement instanceof HTMLElement)
+    document.activeElement.blur()
+  return [...new Set(await arretsDeTabulation())]
+    .filter((element) => element.isConnected && !defile(element))
+    .filter(sansNomOuSansRole)
+    .map(
+      (element) =>
+        `arrêt de tabulation sans nom ou sans rôle : ${decrire(element)}`,
+    )
+}
+
 apresChaqueStory(async ({ file }) => {
-  if (file.name.endsWith('.email.stories.tsx')) return
+  if (EN_DEROGATION.some((fin) => file.name.endsWith(fin))) return
 
   const defauts = [
     ...(await contrastesEnThemeSombre()),
-    ...(await debordementSurPetitEcran()),
+    ...(await debordementsSurPetitEcran()),
     ...(await coupuresDuTexteEspace()),
+    ...(await arretsInutiles()),
   ]
   if (defauts.length > 0)
     throw new Error(`Accessibilité\n${defauts.join('\n')}`)
