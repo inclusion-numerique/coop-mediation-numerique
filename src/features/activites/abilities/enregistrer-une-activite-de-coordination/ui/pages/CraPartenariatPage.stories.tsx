@@ -382,3 +382,37 @@ export const ModificationSansChangement: Story = {
     })
   },
 }
+
+const invitesCoupees = (element: Element) => {
+  const contexte = document.createElement('canvas').getContext('2d')
+  return [...element.querySelectorAll('main select, form select')]
+    .filter((liste) => liste instanceof HTMLSelectElement)
+    .filter((liste) => {
+      const { font, paddingLeft, paddingRight } = getComputedStyle(liste)
+      const texte = liste.selectedOptions[0]?.textContent ?? ''
+      if (contexte === null) return true
+      contexte.font = font
+      const largeur =
+        contexte.measureText(texte).width +
+        texte.length * 0.12 * 16 +
+        (texte.split(' ').length - 1) * 0.16 * 16
+      return (
+        largeur >
+        liste.clientWidth -
+          Number.parseFloat(paddingLeft) -
+          Number.parseFloat(paddingRight)
+      )
+    })
+    .map((liste) => liste.selectedOptions[0]?.textContent)
+}
+
+export const InvitesLisibles: Story = {
+  name: 'Le texte espacé des listes tient sur un écran de 320 px',
+  tags: ['interaction'],
+  args: NouvelleSaisie.args ?? {},
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(320)
+    await expect(invitesCoupees(canvasElement)).toEqual([])
+  },
+}

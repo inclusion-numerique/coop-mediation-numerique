@@ -151,7 +151,7 @@ const CraEvenementForm = ({
                 isPending={isPending}
                 options={TYPE_EVENEMENT_OPTIONS}
                 className="fr-py-4v"
-                placeholder="Sélectionnez le type d’évènement"
+                placeholder="Choisir un type"
                 label={
                   <>
                     Type d’évènement <RedAsterisk />
@@ -220,7 +220,7 @@ const CraEvenementForm = ({
               isPending={isPending}
               options={ECHELON_TERRITORIAL_OPTIONS}
               className="fr-py-4v"
-              placeholder="Sélectionnez l’échelon territorial de l’évènement"
+              placeholder="Choisir un échelon"
               label="Échelon territorial de l’évènement"
             />
           )}
