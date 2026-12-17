@@ -73,7 +73,7 @@ jobs:
     uses: ./.github/workflows/deploy.reusable.yml
     with:
       environnement: dev
-      environnement-github: ${{ needs.build-dev.outputs.environnement }}
+      namespace: ${{ needs.build-dev.outputs.environnement }}
       image: ${{ needs.build-dev.outputs.image }}
     permissions:
       contents: read
@@ -92,7 +92,7 @@ jobs:
     uses: ./.github/workflows/deploy.reusable.yml
     with:
       environnement: main
-      environnement-github: ${{ needs.build-production.outputs.environnement }}
+      namespace: ${{ needs.build-production.outputs.environnement }}
       image: ${{ needs.build-production.outputs.image }}
     permissions:
       contents: read

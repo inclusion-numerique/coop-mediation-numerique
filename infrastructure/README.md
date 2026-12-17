@@ -77,8 +77,8 @@ Le déploiement passe par les workflows GitHub Actions de `.github/workflows/` :
   2. Si un plan change autre chose que les marques de sensibilité de l'état, attend l'approbation du job `Approve dev infrastructure` ou `Approve production infrastructure` (environnement GitHub `infrastructure-approval`). Le plan se lit dans le résumé du run.
   3. Déploie `dev`, puis la production si `dev` a réussi. En production, la migration du schéma `coop` sur l'Entrepôt passe, par le bastion, avant le déploiement du conteneur.
   4. Élague le registre d'images (`infrastructure:prune-registry`).
-- **Preview** : le label `preview` sur une PR déploie l'environnement de sa branche ; le retirer, fermer ou fusionner la PR le détruit.
-- **Remove ephemeral environment** : détruit l'infrastructure d'une preview (`tofu destroy`), supprime son image du registre, ses déploiements et son environnement GitHub, et nettoie ses erreurs dans Sentry.
+- **Preview** : le label `preview` sur une PR déploie l'environnement de sa branche ; le retirer, fermer ou fusionner la PR le détruit. Toutes les previews partagent l'environnement GitHub `preview` : GitHub ne montre comme actif que le dernier déploiement, et l'adresse de chacune figure dans le résumé de son workflow.
+- **Remove ephemeral environment** : détruit l'infrastructure d'une preview (`tofu destroy`), supprime son image du registre, ses déploiements GitHub, et nettoie ses erreurs dans Sentry.
 - **CI** : quand une branche modifie `infrastructure/`, les jobs `Infrastructure plan dev` et `Infrastructure plan main` publient le plan de chaque environnement dans le résumé du run.
 
 Les workflows réutilisables `infrastructure-plan.reusable.yml`, `build.reusable.yml` et `deploy.reusable.yml` planifient, construisent et appliquent ; un seul déploiement à la fois par environnement. Ils utilisent les secrets de dépôt `SCW_ACCESS_KEY` et `SCW_SECRET_KEY`, qui lisent les autres secrets dans le Secret Manager de Scaleway.
