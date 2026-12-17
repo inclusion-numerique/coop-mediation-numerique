@@ -18,9 +18,7 @@ export const Desktop: Story = {
 }
 export const Mobile: Story = {
   args: { ...Desktop.args },
-  parameters: {
-    viewport: {
-      defaultViewport: 'mobile1',
-    },
+  globals: {
+    viewport: { value: 'mobile1' },
   },
 }

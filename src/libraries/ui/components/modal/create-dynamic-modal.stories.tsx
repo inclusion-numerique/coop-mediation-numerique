@@ -46,9 +46,7 @@ export const Default: Story = {
     })
     canvas.getByRole('button').click()
   },
-  parameters: {
-    viewport: {
-      defaultViewport: 'mobile1',
-    },
+  globals: {
+    viewport: { value: 'mobile1' },
   },
 }

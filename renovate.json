@@ -113,11 +113,6 @@
       "rangeStrategy": "bump"
     },
     {
-      "description": "pnpm refuse de lire les archives npm de Cypress 16.4.0 et 16.5.0 : l'installation échoue, et bloque avec elle toutes les montées regroupées.",
-      "matchPackageNames": ["cypress"],
-      "allowedVersions": "!/^16\\.(4|5)\\.0$/"
-    },
-    {
       "description": "L'infrastructure s'applique avec OpenTofu, dont le lockfile référence le registre d'OpenTofu, pas celui de Terraform.",
       "matchDatasources": ["terraform-provider", "terraform-module"],
       "registryUrls": ["https://registry.opentofu.org"]

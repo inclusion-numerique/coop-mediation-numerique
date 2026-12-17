@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing'
 import { toast } from 'react-hot-toast'
 import { configure } from 'storybook/test'
-import { DEFAULT_VIEWPORT, MINIMAL_VIEWPORTS } from 'storybook/viewport'
+import { MINIMAL_VIEWPORTS } from 'storybook/viewport'
 
 configure({ asyncUtilTimeout: 5000 })
 
@@ -43,7 +43,6 @@ const preview: Preview = {
       appDirectory: true,
     },
     viewport: {
-      defaultViewport: DEFAULT_VIEWPORT,
       viewports: {
         ...MINIMAL_VIEWPORTS,
         mediumContainer: {
