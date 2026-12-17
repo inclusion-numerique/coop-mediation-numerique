@@ -24,6 +24,7 @@ import {
   semerLesLieuxDeDemonstration,
   structureEmployeuse,
 } from '@/features/lieux-activite/fixtures/lieux-de-demonstration'
+import { semerLesLieuxDeLaCartographieDeDemonstration } from '@/features/lieux-activite/fixtures/lieux-de-la-cartographie-de-demonstration'
 import { coordinateurInscritAvecToutCoordinateurId } from '@/features/utilisateurs/fixtures/coordinateurs/coordinateur-inscrit-avec-tout'
 import { enregistrerLesUtilisateurs } from '@/features/utilisateurs/fixtures/enregistrer-les-utilisateurs'
 import {
@@ -77,6 +78,7 @@ const equipeDeDemonstration = {
 
 export const seed = async (transaction: Prisma.TransactionClient) => {
   await semerLesLieuxDeDemonstration(transaction)
+  await semerLesLieuxDeLaCartographieDeDemonstration(transaction)
   await semerLesEmployeusesDeDemonstration(transaction, {
     structureEmployeuse,
     mediateque,

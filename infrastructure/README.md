@@ -16,7 +16,7 @@ L'infrastructure de chaque environnement (`main`, `dev` et les previews) est dé
 
 Les ressources communes à tous les environnements sont gérées par l'infrastructure de l'incubateur, hors de ce dépôt : l'instance de base de données des environnements hors production, l'espace de noms des conteneurs, le registre d'images, les zones DNS et le MailDev qui reçoit les e-mails de `dev` et des previews (`maildev.coop-numerique.anct.gouv.fr`). Ce dépôt les lit sans les modifier. La production envoie ses e-mails par un serveur SMTP réel.
 
-La base de la production n'est pas sur cette instance : c'est le schéma `coop` de l'Entrepôt de données de l'inclusion numérique (`ENTREPOT_DATABASE_URL`), joignable seulement par un bastion SSH.
+La base de la production n'est pas sur cette instance : c'est le schéma `coop` de l'Entrepôt de données de l'inclusion numérique (`ENTREPOT_DATABASE_URL`), joignable seulement par un bastion SSH. Seule la production reçoit cet accès : `dev` et les previews lisent la cartographie nationale dans leur propre base, où les données de test sèment quelques lieux. Une précondition sur le conteneur (`container.tf`) fait échouer le plan d'un autre environnement qui recevrait une variable `ENTREPOT_*`.
 
 <h2 id="ressources">📦 Ressources d'un environnement</h2>
 
