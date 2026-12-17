@@ -13,16 +13,16 @@ export const QuantifiedShareLegend = ({
   quantifiedShares: QuantifiedShare[]
   className?: string | undefined
 }) => (
-  <div
+  <ul
     className={classNames(
-      'fr-width-full fr-px-0',
+      'fr-raw-list fr-width-full fr-px-0 fr-mb-0',
       'proportions proportions--legende',
       className,
     )}
   >
     {quantifiedShares.map(({ label, count, proportion }, index) => {
       return (
-        <div key={label} className={'proportions__ligne'}>
+        <li key={label} className="proportions__ligne">
           <span
             className="ri-circle-fill"
             style={{ color: colors[index % colors.length] }}
@@ -30,6 +30,7 @@ export const QuantifiedShareLegend = ({
           />
           <span className={classNames('fr-text--sm', 'proportions__libelle')}>
             {label}
+            <span className="fr-sr-only">&nbsp;:</span>
           </span>
           <span
             className={classNames(
@@ -45,10 +46,11 @@ export const QuantifiedShareLegend = ({
               'proportions__proportion',
             )}
           >
+            <span className="fr-sr-only">soit </span>
             {numberToPercentage(proportion)}
           </span>
-        </div>
+        </li>
       )
     })}
-  </div>
+  </ul>
 )

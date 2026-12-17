@@ -36,16 +36,16 @@ export const StatistiqueAccompagnement = ({
         <Pictogram width={56} height={56} />
       </div>
       <div className="fr-min-width-0">
-        <div className="fr-flex fr-flex-wrap fr-direction-row fr-align-items-baseline">
+        <p className="fr-flex fr-flex-wrap fr-direction-row fr-align-items-baseline fr-mb-0">
           <span className="fr-h4 fr-mb-0">{numberToString(count ?? 0)}</span>
           <span className="fr-ml-2v fr-text--sm fr-mb-0 fr-text-mention--grey ">
             {numberToPercentage(proportion)}
           </span>
           {children}
-        </div>
-        <div className="fr-text--sm fr-mb-0">
+        </p>
+        <p className="fr-text--sm fr-mb-0">
           {typeActivitePluralLabels[typeActivite]}
-        </div>
+        </p>
       </div>
     </div>
   )
