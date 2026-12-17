@@ -42,8 +42,8 @@ export const NavigationDePages = ({
 }: {
   liens: LiensDePagination
 }) => (
-  <nav aria-label="Pagination" className="fr-pagination">
-    <ul className="fr-pagination__list">
+  <nav role="navigation" aria-label="Pagination" className="fr-pagination">
+    <ol className="fr-pagination__list">
       <VersUnePage
         href={premiere}
         raccourci
@@ -87,6 +87,6 @@ export const NavigationDePages = ({
       >
         Dernière page
       </VersUnePage>
-    </ul>
+    </ol>
   </nav>
 )

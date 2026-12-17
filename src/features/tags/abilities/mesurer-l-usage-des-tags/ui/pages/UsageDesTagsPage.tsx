@@ -1,5 +1,7 @@
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { numberToString } from '@/libraries/nombre'
 import {
   AdministrationBreadcrumbs,
@@ -19,7 +21,7 @@ export const UsageDesTagsPage = ({
   <CoopPageContainer>
     <SkipLinksPortal />
     <AdministrationBreadcrumbs currentPage="Tags" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="ri-price-tag-3-line">Tags</AdministrationTitle>
       <div className="fr-my-16v">
         <section className="fr-mb-12v">
@@ -75,6 +77,6 @@ export const UsageDesTagsPage = ({
           </ul>
         </section>
       </div>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

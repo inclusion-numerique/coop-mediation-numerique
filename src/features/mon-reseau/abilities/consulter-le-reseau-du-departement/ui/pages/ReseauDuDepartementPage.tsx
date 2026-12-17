@@ -1,8 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { CommunicationConum } from '@/features/mon-reseau/abilities/consulter-le-reseau-du-departement/ui/components/CommunicationConum'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   Card,
   CoopBreadcrumbs,
@@ -30,7 +32,7 @@ const ReseauDuDepartementPage = ({
   <CoopPageContainer size={56}>
     <SkipLinksPortal />
     <CoopBreadcrumbs currentPage={libelleDuReseau(departement.code)} />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <div className="fr-flex fr-flex-wrap fr-align-items-center fr-justify-content-space-between fr-flex-gap-4v fr-mt-8v fr-mb-4v">
         <h1 className="fr-text-title--blue-france fr-mb-0">Mon réseau</h1>
         <div style={{ minWidth: '280px' }}>
@@ -151,7 +153,7 @@ const ReseauDuDepartementPage = ({
           </div>
         </div>
       </section>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )
 

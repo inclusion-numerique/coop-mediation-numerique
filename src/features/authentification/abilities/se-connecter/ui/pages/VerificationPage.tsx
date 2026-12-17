@@ -1,5 +1,7 @@
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 import { Verify } from '../components/Verify'
 
@@ -10,8 +12,8 @@ export const VerificationPage = ({ email }: { email: string | undefined }) => (
       currentPage="Vérification"
       parents={[{ label: 'Connexion', linkProps: { href: '/connexion' } }]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <Verify email={email} />
-    </main>
+    </ContenuPrincipal>
   </>
 )

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { CoopPageContainer } from '@/libraries/ui/components'
 import type { Accueil as AccueilDuVisiteur } from '../../domain'
 import { ActionsRapides } from '../components/ActionsRapides'
@@ -23,7 +25,7 @@ export const AccueilPage = ({
 }) => (
   <CoopPageContainer size={56}>
     <SkipLinksPortal />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <h1 className="fr-text-title--blue-france fr-mt-12v fr-mb-0">
         👋 Bonjour {salutation}
       </h1>
@@ -47,6 +49,6 @@ export const AccueilPage = ({
       <section className="fr-flex-xl fr-flex-gap-4v fr-background-alt--blue-france fr-p-4w fr-border-radius--16">
         <Support />
       </section>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

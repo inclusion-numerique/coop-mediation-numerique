@@ -1,13 +1,15 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import { AuthCard } from '@/features/authentification/ui/components/AuthCard'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import SignoutButton from '../components/SignoutButton'
 
 export const DeconnexionPage = () => (
   <>
     <SkipLinksPortal />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AuthCard className="fr-text--center">
         <div
           className="fr-background-alt--blue-france fr-border-radius--16 fr-text-title--blue-france fr-display-inline-block fr-p-6v"
@@ -34,6 +36,6 @@ export const DeconnexionPage = () => (
           </Button>
         </div>
       </AuthCard>
-    </main>
+    </ContenuPrincipal>
   </>
 )

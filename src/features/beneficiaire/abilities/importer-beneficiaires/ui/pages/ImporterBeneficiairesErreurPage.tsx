@@ -1,8 +1,10 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import ContactSupportLink from '@/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ContactSupportLink'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { BackButton, CoopBreadcrumbs } from '@/libraries/ui/components'
 
 export const ImporterBeneficiairesErreurPage = () => (
@@ -23,10 +25,7 @@ export const ImporterBeneficiairesErreurPage = () => (
     />
     <BackButton />
 
-    <main
-      id={contentId}
-      className="fr-mb-12v fr-border fr-border-radius--8 fr-p-12v"
-    >
+    <ContenuPrincipal className="fr-mb-12v fr-border fr-border-radius--8 fr-p-12v">
       <img
         src="/images/iconographie/visuel-erreur.svg"
         alt=""
@@ -82,6 +81,6 @@ export const ImporterBeneficiairesErreurPage = () => (
           Besoin d’aide&nbsp;? Contactez le support
         </ContactSupportLink>
       </div>
-    </main>
+    </ContenuPrincipal>
   </div>
 )

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
+import { ContenuPrincipal } from '@/libraries/liens-d-evitement/composants'
 import { pluriel } from '@/libraries/pluriel'
 import { telephoneDisplayString } from '@/libraries/telephone'
 import { LogoCoop } from '@/libraries/ui/components'
@@ -15,10 +15,7 @@ const InvitationEnAttentePage = ({
   tailleEquipe: number
   reponse: ReactNode
 }) => (
-  <main
-    id={contentId}
-    className="fr-layout__main fr-container-fluid fr-height-full"
-  >
+  <ContenuPrincipal className="fr-layout__main fr-container-fluid fr-height-full">
     <div className="fr-grid-row fr-height-full">
       <div className="fr-col-md-6 fr-col-12">
         <div className="fr-flex fr-align-items-center fr-mx-auto fr-height-full ">
@@ -104,7 +101,7 @@ const InvitationEnAttentePage = ({
         </div>
       </div>
     </div>
-  </main>
+  </ContenuPrincipal>
 )
 
 export default InvitationEnAttentePage

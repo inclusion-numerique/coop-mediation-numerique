@@ -1,5 +1,7 @@
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Contexte } from '../components/Contexte'
 import { Faq } from '../components/Faq'
 import { Fonctionnalites } from '../components/Fonctionnalites'
@@ -17,7 +19,7 @@ export const LandingPage = ({
 }) => (
   <>
     <SkipLinksPortal />
-    <main id={contentId} className="fr-container--fluid">
+    <ContenuPrincipal className="fr-container--fluid">
       <section className="fr-background-alt--brown-caramel-950 fr-py-md-12w fr-py-6w">
         <Hero />
       </section>
@@ -45,6 +47,6 @@ export const LandingPage = ({
       <section>
         <Webinaire />
       </section>
-    </main>
+    </ContenuPrincipal>
   </>
 )

@@ -31,7 +31,7 @@ export const ChoixDeLaVue = ({
   const requete = recherche === '' ? '' : `?${recherche}`
 
   return (
-    <nav aria-label="Type de vue">
+    <nav role="navigation" aria-label="Type de vue">
       <ul className="fr-raw-list choix-de-vue">
         {VUES.map(({ vue, libelle, segment, icone }) => (
           <li key={vue}>

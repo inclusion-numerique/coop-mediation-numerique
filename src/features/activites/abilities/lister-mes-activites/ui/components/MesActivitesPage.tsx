@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { CoopBreadcrumbs, CoopPageContainer } from '@/libraries/ui/components'
 import { DetailDeLActiviteModale } from '../../../../ui/components/DetailDeLActiviteModale'
 import { ChoixDeLaVue } from './ChoixDeLaVue'
@@ -21,7 +23,7 @@ export const MesActivitesPage = ({
   <CoopPageContainer size={56}>
     <SkipLinksPortal />
     <CoopBreadcrumbs currentPage="Mes activités" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <div className="fr-mb-5v fr-width-full fr-flex fr-flex-wrap fr-flex-gap-4v fr-justify-content-space-between fr-align-items-center">
         <div>
           <h1 className="fr-text-title--blue-france fr-mb-0">Mes activités</h1>
@@ -34,7 +36,7 @@ export const MesActivitesPage = ({
         {!vide && <ChoixDeLaVue courante={vue} href="/coop/mes-activites" />}
       </div>
       {children}
-    </main>
+    </ContenuPrincipal>
     <DetailDeLActiviteModale />
     {saisieDuStatutDesRendezVous}
   </CoopPageContainer>

@@ -1,5 +1,7 @@
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   BackButton,
   CoopBreadcrumbs,
@@ -27,10 +29,7 @@ export const AjouterDesLieuxPage = ({
         currentPage={"Ajouter un lieu d'activité"}
       />
       <BackButton />
-      <main
-        id={contentId}
-        className="fr-mb-32v fr-p-12v fr-width-full fr-border-radius--8 fr-background-default--grey"
-      >
+      <ContenuPrincipal className="fr-mb-32v fr-p-12v fr-width-full fr-border-radius--8 fr-background-default--grey">
         <div className="fr-flex fr-direction-row fr-align-items-center fr-flex-gap-6v fr-mb-5w">
           <IconInSquare iconId="ri-home-office-line" />
           <h1 className="fr-h3 fr-page-title fr-m-0">
@@ -45,7 +44,7 @@ export const AjouterDesLieuxPage = ({
           issue={{ _tag: 'Ajout', retourHref }}
           lienDePriseDeRendezVous={lienDePriseDeRendezVous}
         />
-      </main>
+      </ContenuPrincipal>
     </div>
   </>
 )

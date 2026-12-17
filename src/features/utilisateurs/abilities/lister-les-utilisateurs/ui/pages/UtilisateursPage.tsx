@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { PiedDeListe } from '@/libraries/etat-d-url/liste'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { pluriel } from '@/libraries/pluriel'
 import {
   AdministrationBreadcrumbs,
@@ -28,7 +30,7 @@ export const UtilisateursPage = ({
   <CoopPageContainer size="full">
     <SkipLinksPortal />
     <AdministrationBreadcrumbs currentPage="Utilisateurs" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-team-line" actions={actions}>
         Utilisateurs
       </AdministrationTitle>
@@ -53,6 +55,6 @@ export const UtilisateursPage = ({
         colonnes={liens.colonnes}
       />
       <PiedDeListe liens={liens.pages} pagination={paginationDesUtilisateurs} />
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

@@ -1,15 +1,14 @@
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 
 export const CguPage = () => (
   <div className="fr-container">
     <SkipLinksPortal />
     <Breadcrumbs currentPage="Conditions générales d'utilisation" />
-    <main
-      id={contentId}
-      className="fr-container landing-main-container fr-my-8w"
-    >
+    <ContenuPrincipal className="fr-container landing-main-container fr-my-8w">
       <div className="fr-grid-row fr-grid-row--center">
         <div className="fr-col-md-8">
           <h1>
@@ -203,6 +202,6 @@ export const CguPage = () => (
           </p>
         </div>
       </div>
-    </main>
+    </ContenuPrincipal>
   </div>
 )

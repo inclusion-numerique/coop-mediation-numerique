@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import type { Departement } from '@/libraries/departement'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { CoopBreadcrumbs } from '@/libraries/ui/components'
 import { filDArianeDuReseau } from '../../../../ui/presenters/fil-d-ariane.presenter'
 import { hrefDesActeurs } from '../../../../ui/presenters/liens.presenter'
@@ -46,7 +48,7 @@ export const FicheActeurPage = ({
           ]}
           currentPage={acteur.nomAffiche}
         />
-        <main id={contentId} className="fr-mb-16w">
+        <ContenuPrincipal className="fr-mb-16w">
           <section className="fr-mt-8v">
             <IdentiteDeLActeur
               acteur={acteur}
@@ -81,7 +83,7 @@ export const FicheActeurPage = ({
               {lieux}
             </section>
           )}
-        </main>
+        </ContenuPrincipal>
       </div>
     </>
   )

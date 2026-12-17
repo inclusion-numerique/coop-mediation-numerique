@@ -37,7 +37,7 @@ const Header = ({
   const isFullWidth = fullWidth || isNonPublic
 
   return (
-    <header className="fr-header">
+    <header role="banner" className="fr-header">
       <div className="fr-header__body">
         <div className={isFullWidth ? 'en-tete__corps' : 'fr-container'}>
           <div className="fr-header__body-row">
@@ -193,6 +193,7 @@ const Header = ({
             </ul>
             {user && (
               <nav
+                role="navigation"
                 aria-label="Menu utilisateur"
                 className="menu-utilisateur__mobile"
               >

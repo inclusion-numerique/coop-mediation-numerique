@@ -2,8 +2,10 @@ import type { Departement } from '@/libraries/departement'
 import type { LiensDePagination } from '@/libraries/etat-d-url'
 import { BarreDeFiltres } from '@/libraries/etat-d-url/filtres'
 import { ChampDeRecherche, PiedDeListe } from '@/libraries/etat-d-url/liste'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { BackButton, CoopBreadcrumbs } from '@/libraries/ui/components'
 import type { Acteur } from '../../../../domain'
 import { FiltreDesCommunesDuReseau } from '../../../../ui/components/FiltreDesCommunesDuReseau'
@@ -75,7 +77,7 @@ const ActeursDuDepartementPage = ({
           currentPage="Annuaire des acteurs"
           parents={filDArianeDuReseau(departement.code)}
         />
-        <main id={contentId} className="fr-mb-16w fr-mt-8v">
+        <ContenuPrincipal className="fr-mb-16w fr-mt-8v">
           <BackButton />
           <div className="fr-flex fr-align-items-center fr-flex-gap-6v fr-mb-6v">
             <span
@@ -154,7 +156,7 @@ const ActeursDuDepartementPage = ({
             liens={pages}
             pagination={paginationDuReseau}
           />
-        </main>
+        </ContenuPrincipal>
       </div>
     </>
   )

@@ -1,6 +1,8 @@
 import type { ComponentProps } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 import { Accompagnements } from '../components/page-sections/Accompagnements'
 import { Beneficiaires } from '../components/page-sections/Beneficiaires'
@@ -31,7 +33,7 @@ const StatistiquesPubliquesPage = ({
     <div className="fr-container">
       <SkipLinksPortal />
       <Breadcrumbs currentPage="Statistiques" />
-      <main id={contentId} className="fr-mt-12v fr-mb-30v">
+      <ContenuPrincipal className="fr-mt-12v fr-mb-30v">
         <h1 className="fr-text-title--blue-france fr-mb-2v">
           Statistiques d’impact de la plateforme
         </h1>
@@ -105,7 +107,7 @@ const StatistiquesPubliquesPage = ({
         <section>
           <UtilisateursActifs utilisateursActifs={utilisateursActifs} />
         </section>
-      </main>
+      </ContenuPrincipal>
     </div>
   )
 }

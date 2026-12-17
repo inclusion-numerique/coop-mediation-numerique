@@ -1,7 +1,9 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AbcDiagLogo,
   PixOrgaLogo,
@@ -28,7 +30,7 @@ export const MesOutilsPage = ({
   <CoopPageContainer size={56}>
     <CoopBreadcrumbs currentPage="Mes outils" />
     <SkipLinksPortal />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <h1 className="fr-text-title--blue-france fr-mb-1v">Mes outils</h1>
       <p className="fr-text-mention--grey">
         Retrouvez des outils utiles dans votre pratique de la médiation
@@ -113,6 +115,6 @@ export const MesOutilsPage = ({
           </div>
         </div>
       </section>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

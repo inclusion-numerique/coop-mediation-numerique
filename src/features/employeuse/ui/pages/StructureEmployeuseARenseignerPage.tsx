@@ -1,7 +1,9 @@
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { IconInSquare } from '@/libraries/ui/components'
 
 const StructureEmployeuseARenseignerPage = ({
@@ -13,7 +15,7 @@ const StructureEmployeuseARenseignerPage = ({
 }) => (
   <div className="fr-container fr-container--800">
     <SkipLinksPortal />
-    <main id={contentId} className="fr-mb-16w">
+    <ContenuPrincipal className="fr-mb-16w">
       <div className="fr-flex fr-flex-wrap fr-direction-row fr-align-items-center fr-flex-gap-4v fr-my-12v">
         <IconInSquare iconId="fr-icon-building-line" />
         <h1 className="fr-page-title fr-m-0">
@@ -26,7 +28,7 @@ const StructureEmployeuseARenseignerPage = ({
         description="Votre structure employeuse est l’organisation de votre compte ProConnect."
       />
       {renseignement}
-    </main>
+    </ContenuPrincipal>
   </div>
 )
 

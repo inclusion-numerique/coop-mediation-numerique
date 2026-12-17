@@ -2,8 +2,10 @@ import classNames from 'classnames'
 import Link from 'next/link'
 import type { PropsWithChildren, ReactNode } from 'react'
 import { nomAfficheDepuisLIdentite } from '@/features/beneficiaire/domain/beneficiaire'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   BackButton,
   CoopBreadcrumbs,
@@ -47,7 +49,7 @@ const BeneficiaireConsultationLayout = ({
         ]}
         currentPage={displayName}
       />
-      <main id={contentId}>
+      <ContenuPrincipal>
         <BackButton fallbackHref="/coop/mes-beneficiaires" />
         <div
           className={classNames(
@@ -97,7 +99,7 @@ const BeneficiaireConsultationLayout = ({
         )}
         {children}
         {deleteModal}
-      </main>
+      </ContenuPrincipal>
       {refreshRdvs}
     </CoopPageContainer>
   )

@@ -6,8 +6,10 @@ import {
   type CreerLieuActiviteFormData,
   donneesDeCreation,
 } from '@/features/lieux-activite/ui/forms/creer-lieu-activite.form-data'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { inject } from '@/libraries/nextjs/injection'
 import { CoopBreadcrumbs } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
@@ -52,7 +54,7 @@ const CreerLieuActivitePage = ({
   return (
     <>
       <SkipLinksPortal />
-      <main id={contentId}>
+      <ContenuPrincipal>
         <CreerLieuActivitePageContent
           contentTop={
             <CoopBreadcrumbs
@@ -69,7 +71,7 @@ const CreerLieuActivitePage = ({
           onCreer={onCreer}
           lienDePriseDeRendezVous={lienDePriseDeRendezVous}
         />
-      </main>
+      </ContenuPrincipal>
     </>
   )
 }

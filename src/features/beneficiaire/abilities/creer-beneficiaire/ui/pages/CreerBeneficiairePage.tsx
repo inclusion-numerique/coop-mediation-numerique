@@ -4,8 +4,10 @@ import BeneficiaireForm, {
   type EnregistrerBeneficiaire,
 } from '@/features/beneficiaire/ui/forms/BeneficiaireForm'
 import type { EncodedState } from '@/libraries/etat-encode'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { ECHECS_TRANSVERSES } from '@/libraries/nextjs'
 import {
   BackButton,
@@ -40,7 +42,7 @@ export const CreerBeneficiairePage = ({
         },
       ]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <BackButton />
       <div className="fr-flex fr-flex-gap-6v fr-align-items-start fr-mb-12v">
         <IconInSquare iconId="fr-icon-user-add-line" size="large" />
@@ -99,6 +101,6 @@ export const CreerBeneficiairePage = ({
         retour={retour}
         cra={cra}
       />
-    </main>
+    </ContenuPrincipal>
   </div>
 )

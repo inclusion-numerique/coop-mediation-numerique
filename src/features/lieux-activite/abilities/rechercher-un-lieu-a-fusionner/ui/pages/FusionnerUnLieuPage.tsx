@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { hrefDeModificationDuLieu } from '@/features/lieux-activite/ui/presenters/href-du-lieu.presenter'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationTitle,
@@ -34,11 +36,11 @@ export const FusionnerUnLieuPage = ({
         },
       ]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-git-merge-line">
         Fusionner {nom} avec un autre lieu d’activité
       </AdministrationTitle>
       {choixDuLieu}
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

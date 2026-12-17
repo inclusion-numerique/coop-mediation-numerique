@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationTitle,
@@ -20,7 +22,7 @@ export const OutilsAdministrateurPage = ({
   <CoopPageContainer>
     <SkipLinksPortal />
     <AdministrationBreadcrumbs currentPage="Outils" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-settings-5-line">
         Outils administrateur
       </AdministrationTitle>
@@ -45,6 +47,6 @@ export const OutilsAdministrateurPage = ({
           </div>
         </div>
       </div>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

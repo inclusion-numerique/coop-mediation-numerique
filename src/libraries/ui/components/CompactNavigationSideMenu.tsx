@@ -55,6 +55,7 @@ const CompactNavigationSideMenu = memo(
     }
     return (
       <nav
+        role="navigation"
         id={id}
         {...rest}
         style={style}

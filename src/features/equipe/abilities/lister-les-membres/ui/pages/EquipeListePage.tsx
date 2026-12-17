@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { telephoneDisplayString } from '@/libraries/telephone'
 import { CoopBreadcrumbs } from '@/libraries/ui/components'
 import type { MembresDeLEquipe } from '../../domain'
@@ -21,7 +23,7 @@ const EquipeListePage = ({
       <SkipLinksPortal />
       <div className="fr-container fr-container--1200">
         <CoopBreadcrumbs currentPage="Mon équipe" />
-        <main id={contentId} className="fr-mb-16w">
+        <ContenuPrincipal className="fr-mb-16w">
           <div className="fr-flex fr-flex-wrap fr-flex-gap-4v fr-align-items-center fr-justify-content-space-between fr-mt-12v fr-mb-6v">
             <div className="fr-flex fr-flex-wrap fr-direction-row fr-align-items-center fr-flex-gap-4v">
               <span
@@ -54,7 +56,7 @@ const EquipeListePage = ({
             </div>
           </div>
           {liste}
-        </main>
+        </ContenuPrincipal>
       </div>
     </>
   )

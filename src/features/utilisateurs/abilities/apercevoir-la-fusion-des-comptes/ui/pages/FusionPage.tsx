@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { hrefDeLUtilisateur } from '@/features/utilisateurs/ui/presenters/liens.presenter'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationTitle,
@@ -36,7 +38,7 @@ export const FusionPage = ({
         },
       ]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-git-merge-line">
         Fusionner {cible.nom} avec un autre utilisateur
       </AdministrationTitle>
@@ -70,6 +72,6 @@ export const FusionPage = ({
           {validation}
         </>
       )}
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )
