@@ -11,6 +11,8 @@ import { colonnesDeLaFicheFusionnee } from './fiche-fusionnable.transfer'
 
 type PrismaTransaction = Prisma.TransactionClient
 
+const DELAI_DE_TRANSACTION_MS = 300_000
+
 const transfererLesMediateurs = async (
   prisma: PrismaTransaction,
   {
@@ -108,21 +110,24 @@ const lieuDisparu = async (
 }
 
 export const fusionnerLesLieux: FusionnerLesLieux = async (fusion) =>
-  prismaClient.$transaction(async (prisma): Promise<FusionDesLieux> => {
-    const { source, cible, fusionneLe, fiche } = fusion
-    const disparu = await lieuDisparu(prisma, fusion)
+  prismaClient.$transaction(
+    async (prisma): Promise<FusionDesLieux> => {
+      const { source, cible, fusionneLe, fiche } = fusion
+      const disparu = await lieuDisparu(prisma, fusion)
 
-    if (disparu !== null) return { _tag: 'LieuDisparu', lieuId: disparu }
+      if (disparu !== null) return { _tag: 'LieuDisparu', lieuId: disparu }
 
-    await transfererLesMediateurs(prisma, fusion)
-    await mergeActivitesLieu(prisma)(source, cible)
-    await ecrireLaFicheFusionnee(prisma, {
-      cible,
-      fiche,
-      maintenant: fusionneLe,
-    })
-    await fusionnerAuRegistre(prisma, fusion)
-    await deleteStructure(prisma)(source)
+      await transfererLesMediateurs(prisma, fusion)
+      await mergeActivitesLieu(prisma)(source, cible)
+      await ecrireLaFicheFusionnee(prisma, {
+        cible,
+        fiche,
+        maintenant: fusionneLe,
+      })
+      await fusionnerAuRegistre(prisma, fusion)
+      await deleteStructure(prisma)(source)
 
-    return { _tag: 'Fusionnes' }
-  })
+      return { _tag: 'Fusionnes' }
+    },
+    { timeout: DELAI_DE_TRANSACTION_MS },
+  )
