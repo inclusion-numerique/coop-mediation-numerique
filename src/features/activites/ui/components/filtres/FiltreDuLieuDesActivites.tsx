@@ -69,6 +69,9 @@ export const FiltreDuLieuDesActivites = ({
     <FiltresEnPopover
       titre="Lieu"
       filtres={GENRES.map(({ filtre }) => filtre)}
+      choix={GENRES.flatMap(({ cle }) => choisies[cle]).map(
+        ({ label }) => label,
+      )}
       largeur={384}
     >
       <div className="fr-select-group">

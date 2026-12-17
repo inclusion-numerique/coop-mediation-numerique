@@ -5,15 +5,18 @@ import { forwardRef, ReactNode } from 'react'
 type TriggerButtonProps = {
   isOpen: boolean
   isFilled?: boolean
+  nom?: string | undefined
   children: ReactNode
 }
 
 const TriggerButton = forwardRef<HTMLButtonElement, TriggerButtonProps>(
-  ({ isOpen, isFilled = false, children, ...props }, ref) => (
+  ({ isOpen, isFilled = false, nom, children, ...props }, ref) => (
     <Button
       ref={ref}
       priority={isFilled ? 'secondary' : 'tertiary'}
       {...props}
+      {...(nom === undefined ? {} : { 'aria-label': nom })}
+      aria-expanded={undefined}
       className={classNames(
         'fr-border-radius--4',
         isFilled && 'fr-background-alt--blue-france',

@@ -177,7 +177,7 @@ export const Effacement: Story = {
     await filtresRetenus(scenario, {
       conseiller_numerique: 'ConseillerNumerique',
     })
-    await ouvrir(scenario, 'Dispositif · 1')
+    await ouvrir(scenario, 'Dispositif · 1 : Conseiller numérique')
     await cliquerSur(scenario, 'Effacer')
 
     await filtresRetenus(scenario, { conseiller_numerique: null })

@@ -141,7 +141,9 @@ export const SectionAjoutee: Story = {
     await cliquerSur(scenario, 'Ajouter les statuts')
 
     await expect(
-      scenario.canvas.getByRole('button', { name: 'Type · 2' }),
+      scenario.canvas.getByRole('button', {
+        name: 'Type · 2 : Individuel, Collectif',
+      }),
     ).toBeVisible()
   },
 }

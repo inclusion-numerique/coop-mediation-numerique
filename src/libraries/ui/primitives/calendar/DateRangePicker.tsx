@@ -4,7 +4,14 @@ import { format } from 'date-fns/format'
 import { fr } from 'date-fns/locale/fr'
 import { startOfMonth } from 'date-fns/startOfMonth'
 import { subMonths } from 'date-fns/subMonths'
-import { type DateRange, DayPicker, useDayPicker } from 'react-day-picker'
+import { type ComponentProps, createContext, useContext } from 'react'
+import {
+  type DateRange,
+  DayPicker,
+  type DayPickerProps,
+  type Modifiers,
+  useDayPicker,
+} from 'react-day-picker'
 import { fr as francais } from 'react-day-picker/locale'
 
 export type { DateRange }
@@ -50,11 +57,8 @@ const CustomNav = ({ selected, minDate, defaultEndDate }: CustomNavProps) => {
   }
 
   return (
-    <nav
-      className="fr-flex fr-justify-content-space-between fr-width-full fr-position-absolute fr-text-label--blue-france"
-      style={{ pointerEvents: 'none' }}
-    >
-      <div style={{ pointerEvents: 'auto' }}>
+    <div className="selecteur-de-periode__fleches fr-flex fr-justify-content-space-between fr-width-full fr-text-label--blue-france">
+      <div>
         <button
           type="button"
           className="selecteur-de-periode__navigation fr-px-1v"
@@ -74,7 +78,7 @@ const CustomNav = ({ selected, minDate, defaultEndDate }: CustomNavProps) => {
           <span className="ri-arrow-left-s-line" />
         </button>
       </div>
-      <div style={{ pointerEvents: 'auto' }}>
+      <div>
         <button
           type="button"
           className="selecteur-de-periode__navigation fr-px-1v"
@@ -94,9 +98,87 @@ const CustomNav = ({ selected, minDate, defaultEndDate }: CustomNavProps) => {
           <span className="ri-arrow-right-double-line" />
         </button>
       </div>
-    </nav>
+    </div>
   )
 }
+
+type Surcharges = NonNullable<DayPickerProps['components']>
+type Surcharge<C extends keyof Surcharges> = ComponentProps<
+  NonNullable<Surcharges[C]>
+>
+
+const BorneDuMois = createContext('début')
+
+const EnTeteDuMois = ({
+  calendarMonth: _,
+  displayIndex,
+  ...props
+}: Surcharge<'MonthCaption'>) => (
+  <BorneDuMois value={displayIndex === 0 ? 'début' : 'fin'}>
+    <div {...props} />
+  </BorneDuMois>
+)
+
+const ListeDesMois = (props: Surcharge<'MonthsDropdown'>) => {
+  const { components } = useDayPicker()
+  const borne = useContext(BorneDuMois)
+
+  return (
+    <components.Dropdown
+      {...props}
+      aria-label={`Choisir le mois de ${borne} de la période`}
+    />
+  )
+}
+
+const ListeDesAnnees = (props: Surcharge<'YearsDropdown'>) => {
+  const { components } = useDayPicker()
+  const borne = useContext(BorneDuMois)
+
+  return (
+    <components.Dropdown
+      {...props}
+      aria-label={`Choisir l’année de ${borne} de la période`}
+    />
+  )
+}
+
+const EnTetesDesJours = (props: Surcharge<'Weekdays'>) => (
+  <thead>
+    <tr {...props} />
+  </thead>
+)
+
+const avecMajuscule = (mot = '') =>
+  `${mot.charAt(0).toUpperCase()}${mot.slice(1)}`
+
+const EnTeteDuJour = (props: Surcharge<'Weekday'>) => (
+  <th {...props} abbr={avecMajuscule(props['aria-label'])} />
+)
+
+const CaseDuJour = ({
+  day: _,
+  modifiers: __,
+  role: ___,
+  ...props
+}: Surcharge<'Day'>) => <td {...props} />
+
+const borneDuJour = ({ range_start, range_end }: Modifiers) => {
+  if (range_start && range_end) return ', début et fin de la période'
+  if (range_start) return ', début de la période'
+  if (range_end) return ', fin de la période'
+  return ''
+}
+
+const annonceDuJour = (date: Date, modifiers: Modifiers) =>
+  [
+    modifiers['today'] && 'Aujourd’hui, ',
+    format(date, 'PPPP', { locale: fr }),
+    modifiers['selected'] && ', sélectionné',
+    borneDuJour(modifiers),
+  ]
+    .filter(Boolean)
+    .join('')
 
 export type DateRangePickerProps = {
   value?: DateRange | undefined
@@ -133,7 +215,16 @@ export const DateRangePicker = ({
     ]}
     showOutsideDays={false}
     formatters={{ formatWeekdayName }}
+    labels={{
+      labelDayButton: annonceDuJour,
+    }}
     components={{
+      MonthCaption: EnTeteDuMois,
+      MonthsDropdown: ListeDesMois,
+      YearsDropdown: ListeDesAnnees,
+      Weekdays: EnTetesDesJours,
+      Weekday: EnTeteDuJour,
+      Day: CaseDuJour,
       Nav: () => (
         <CustomNav
           selected={value}

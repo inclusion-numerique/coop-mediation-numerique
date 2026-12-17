@@ -17,6 +17,10 @@ export const PeriodeEnPopover = ({
     titre="Période"
     filtres={[filtreDePeriode]}
     resume={(libelles) => libelles.join(', ')}
+    nomDuBouton={(_, choix) =>
+      ['Période des données à afficher', ...choix].join(', ')
+    }
+    objet="la période sélectionnée"
   >
     <PeriodeEnLigne
       debut={debut}

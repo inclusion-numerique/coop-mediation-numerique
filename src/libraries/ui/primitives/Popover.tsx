@@ -40,6 +40,7 @@ export const Popover = ({
       <RadixPopover.Portal>
         <RadixPopover.Content
           aria-label={titre}
+          aria-modal
           onEscapeKeyDown={onEscapeKeyDown}
           onInteractOutside={onInteractOutside}
           align="start"
@@ -49,8 +50,9 @@ export const Popover = ({
             maxWidth: 'calc(100vw - 2rem)',
             maxHeight: 'var(--radix-popover-content-available-height)',
             overflow: 'auto',
+            boxShadow: 'var(--overlap-shadow)',
           }}
-          className="fr-index-2000 fr-background-default-light--alt-dark fr-tile--shadow fr-rounded-md fr-mt-4v fr-p-8v fr-border-radius--8"
+          className="fr-index-2000 fr-background-default-light--alt-dark fr-rounded-md fr-mt-4v fr-p-8v fr-border-radius--8"
         >
           {children}
         </RadixPopover.Content>

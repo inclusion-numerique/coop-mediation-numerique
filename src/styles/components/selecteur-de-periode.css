@@ -3,6 +3,20 @@
   font-weight: 500;
 }
 
+.selecteur-de-periode__fleches {
+  margin-bottom: -1rem;
+
+  @media (min-width: 48em) {
+    position: absolute;
+    margin-bottom: 0;
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+}
+
 .selecteur-de-periode__liste-deroulante {
   appearance: none;
   border: none;
@@ -13,6 +27,7 @@
   cursor: pointer;
   padding: 0;
   width: auto;
+  field-sizing: content;
   text-align: center;
   text-transform: capitalize;
 
@@ -37,6 +52,8 @@
 .selecteur-de-periode__bouton-du-jour {
   width: 100%;
   height: 100%;
+  padding: 0;
+  white-space: nowrap;
   border: none;
   background: transparent;
   cursor: pointer;
