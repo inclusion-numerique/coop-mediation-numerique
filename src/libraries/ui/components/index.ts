@@ -18,6 +18,11 @@ export { default as CoopPageContainer } from './CoopPageContainer'
 export { default as CopyToClipboardButton } from './CopyToClipboardButton'
 export { default as IconInSquare } from './IconInSquare'
 export { default as InfoLabelValue } from './InfoLabelValue'
+export {
+  BoutonDInformation,
+  InformationDepliable,
+  TexteDInformation,
+} from './InformationDepliable'
 export { default as LogoCoop } from './LogoCoop'
 export { createDynamicModal } from './modal/create-dynamic-modal'
 export { RendreLeFocus } from './modal/RendreLeFocus'
