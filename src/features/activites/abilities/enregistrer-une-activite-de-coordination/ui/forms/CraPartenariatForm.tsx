@@ -230,7 +230,7 @@ const CraPartenariatForm = ({
                           isPending={isPending}
                           options={TYPE_DE_STRUCTURE_PARTENAIRE_OPTIONS}
                           className="fr-py-4v"
-                          placeholder="Choisir un type"
+                          placeholder="Choisir"
                           label={
                             <>
                               Type de la structure partenaire <RedAsterisk />
