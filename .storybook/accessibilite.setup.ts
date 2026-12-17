@@ -155,8 +155,12 @@ const arretsDeTabulation = async (
 }
 
 const arretsInutiles = async (): Promise<readonly string[]> => {
-  if (document.activeElement instanceof HTMLElement)
-    document.activeElement.blur()
+  const { activeElement } = document
+  if (
+    activeElement instanceof HTMLElement &&
+    activeElement.closest('[role="dialog"]') === null
+  )
+    activeElement.blur()
   return [...new Set(await arretsDeTabulation())]
     .filter((element) => element.isConnected && !defile(element))
     .filter(sansNomOuSansRole)
