@@ -1,22 +1,12 @@
 name: "Test environment"
-description: "Create the .env file for tests against the CI database, then migrate it"
-
-inputs:
-  scw-access-key:
-    description: "Scaleway access key reading the Secret Manager"
-    required: true
-  scw-secret-key:
-    description: "Scaleway secret key reading the Secret Manager"
-    required: true
+description: "Create the .env file for tests against the CI database, without any real secret, then migrate it"
 
 runs:
   using: "composite"
   steps:
-    - name: Secrets environment
-      uses: ./.github/actions/secrets-env
-      with:
-        scw-access-key: ${{ inputs.scw-access-key }}
-        scw-secret-key: ${{ inputs.scw-secret-key }}
+    - name: Create env file
+      run: cp .env.example .env
+      shell: bash
     - name: Add NEXT_PUBLIC variables to env file
       run: pnpm --silent cli dotenv:add-next-public --local "${GITHUB_REF_NAME//\//-}"
       shell: bash
