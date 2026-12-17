@@ -12,7 +12,7 @@ await build({
   outExtension: { '.js': '.cjs' },
   bundle: true,
   platform: 'node',
-  target: 'node24',
+  target: 'node26',
   format: 'cjs',
   jsx: 'automatic',
   tsconfig: 'tsconfig.json',

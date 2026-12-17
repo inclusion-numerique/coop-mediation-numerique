@@ -6,7 +6,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "^24.24.0"
+    "node": "^26.15.0"
   },
   "packageManager": "pnpm@12.26.0",
   "scripts": {
@@ -175,7 +175,7 @@
     "@types/lodash-es": "4.17.12",
     "@types/mjml": "5.4.2",
     "@types/mjml-browser": "5.0.0",
-    "@types/node": "24.19.4",
+    "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/sanitize-html": "2.16.2",
