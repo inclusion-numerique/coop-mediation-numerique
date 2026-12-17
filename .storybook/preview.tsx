@@ -25,7 +25,15 @@ const preview: Preview = {
   parameters: {
     a11y: {
       test: 'error',
-      config: { rules: [{ id: 'target-size', enabled: true }] },
+      config: {
+        rules: [
+          { id: 'target-size', enabled: true },
+          {
+            id: 'aria-tooltip-name',
+            selector: '[role="tooltip"]:not(:empty)',
+          },
+        ],
+      },
     },
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {

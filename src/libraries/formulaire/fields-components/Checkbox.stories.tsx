@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { InternetIcon, MailSendIcon } from '@/libraries/pictograms/digital'
 import { Checkbox } from './Checkbox'
@@ -145,20 +145,50 @@ export const ValeurExclusive: Story = {
   },
 }
 
+const boutonDAide = (
+  canvas: Parameters<NonNullable<Story['play']>>[0]['canvas'],
+) =>
+  canvas.findByRole('button', {
+    name: /^Plus d’information\s: Gérer ses courriels$/,
+  })
+
 export const Aide: Story = {
-  name: 'L’aide d’une case se nomme d’après elle, sans entrer dans son nom',
+  name: 'L’aide d’une case se nomme d’après elle et décrit son bouton',
   tags: ['interaction'],
   render: () => <Demonstration valeur={[]} />,
-  play: async ({ canvas }) => {
-    await expect(
-      await canvas.findByRole('button', {
-        name: /^Plus d’information\s: Gérer ses courriels$/,
-      }),
-    ).toHaveAccessibleDescription(/Boîte de réception.*Pièces jointes/)
+  play: async ({ canvas, userEvent }) => {
+    const bouton = await boutonDAide(canvas)
+    await userEvent.hover(bouton)
+    await waitFor(() =>
+      expect(bouton).toHaveAccessibleDescription(
+        /Boîte de réception.*Pièces jointes/,
+      ),
+    )
+  },
+}
+
+export const NomDeLaCase: Story = {
+  name: 'L’aide n’entre pas dans le nom de la case',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur={[]} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.hover(await boutonDAide(canvas))
     await expect(
       canvas.getByRole('checkbox', {
         name: 'Gérer ses courriels Boîte de réception, pièces jointes',
       }),
     ).toBeInTheDocument()
+  },
+}
+
+export const AideSansCocher: Story = {
+  name: 'Ouvrir l’aide ne coche pas la case',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur={[]} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await boutonDAide(canvas))
+    await expect(
+      canvas.getByRole('checkbox', { name: /^Gérer ses courriels/ }),
+    ).not.toBeChecked()
   },
 }
