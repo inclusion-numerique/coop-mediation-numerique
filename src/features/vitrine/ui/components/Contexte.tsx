@@ -10,9 +10,9 @@ export const Contexte = () => (
         src="/images/illustrations/landing-page/contexte/identifier.svg"
         alt=""
       />
-      <div className="fr-text-mention--grey fr-text--bold fr-text--xl fr-text--uppercase fr-mt-3w fr-mb-0">
+      <p className="fr-text-mention--grey fr-text--bold fr-text--xl fr-text--uppercase fr-mt-3w fr-mb-0">
         Le contexte
-      </div>
+      </p>
       <h2 className="fr-h1 fr-text-title--blue-france fr-mb-10w">
         L’inclusion numérique
       </h2>

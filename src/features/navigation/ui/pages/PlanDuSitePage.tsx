@@ -1,8 +1,10 @@
 import Link from 'next/link'
 import type { EntreeDuPlan, RubriqueDuPlan } from '@/features/navigation/domain'
 import { RUBRIQUES_DU_PLAN } from '@/features/navigation/ui/labels/rubriques-du-plan.labels'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 
 const Entrees = ({ pages }: { pages: readonly EntreeDuPlan[] }) => (
@@ -26,10 +28,7 @@ export const PlanDuSitePage = ({
   <div className="fr-container">
     <SkipLinksPortal />
     <Breadcrumbs currentPage="Plan du site" />
-    <main
-      id={contentId}
-      className="fr-container landing-main-container fr-my-8w"
-    >
+    <ContenuPrincipal className="fr-container landing-main-container fr-my-8w">
       <h1>Plan du site</h1>
       {rubriques.map(({ rubrique, pages }) => (
         <section key={rubrique} className="fr-mb-6w">
@@ -37,6 +36,6 @@ export const PlanDuSitePage = ({
           <Entrees pages={pages} />
         </section>
       ))}
-    </main>
+    </ContenuPrincipal>
   </div>
 )

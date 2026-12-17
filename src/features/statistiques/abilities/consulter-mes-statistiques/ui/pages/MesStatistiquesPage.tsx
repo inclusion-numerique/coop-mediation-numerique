@@ -2,8 +2,10 @@ import Notice from '@codegouvfr/react-dsfr/Notice'
 import Link from 'next/link'
 import { Fragment, type ReactNode } from 'react'
 import { getUserDepartement } from '@/libraries/departement'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { CoopBreadcrumbs, CoopPageContainer } from '@/libraries/ui/components'
 import {
   ExportStatistiques,
@@ -49,7 +51,7 @@ export const MesStatistiquesPage = ({
         <CoopBreadcrumbs currentPage={titreDesStatistiques(user)} />
         <SkipLinksPortal />
         <Fragment key={filtres.requete}>{impression}</Fragment>
-        <main className="fr-no-print" id={contentId}>
+        <ContenuPrincipal className="fr-no-print">
           <h1 className="fr-text-title--blue-france fr-mb-5v">
             {titreDesStatistiques(user)}
           </h1>
@@ -97,7 +99,7 @@ export const MesStatistiquesPage = ({
               codeDepartement={getUserDepartement(user)?.code}
             />
           </section>
-        </main>
+        </ContenuPrincipal>
       </CoopPageContainer>
     </ImpressionPreteProvider>
   )

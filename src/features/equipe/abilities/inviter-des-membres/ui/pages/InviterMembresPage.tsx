@@ -1,5 +1,7 @@
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { BackButton, Card, CoopBreadcrumbs } from '@/libraries/ui/components'
 import InviterMembreForm from '../forms/InviterMembreForm'
 
@@ -47,9 +49,9 @@ export const InviterMembresPage = () => (
         currentPage="Inviter des membres"
       />
       <BackButton />
-      <main id={contentId} className="fr-mb-16w">
+      <ContenuPrincipal className="fr-mb-16w">
         <CarteDInvitation />
-      </main>
+      </ContenuPrincipal>
     </div>
   </div>
 )

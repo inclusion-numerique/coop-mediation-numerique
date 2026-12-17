@@ -34,7 +34,7 @@ export const ApercuDuCompte = ({
         className={source === null ? 'ri-user-unfollow-line' : 'ri-group-line'}
         aria-hidden
       />
-      <span className="fr-flex fr-direction-column">
+      <span className="fr-flex fr-direction-column fr-text--break-anywhere">
         {compte.nom}
         <span className="fr-text-mention--grey fr-text--sm fr-mb-0">
           {compte.courriel}

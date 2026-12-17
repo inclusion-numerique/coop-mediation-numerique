@@ -1,19 +1,20 @@
 import type { PropsWithChildren } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { BackButton, CoopBreadcrumbs } from '@/libraries/ui/components'
 import { filDArianeDesLieux } from '../presenters/fil-d-ariane.presenter'
 
 export const LieuDuReseauPage = ({ children }: PropsWithChildren) => (
   <>
     <SkipLinksPortal />
-    <main
-      id={contentId}
+    <ContenuPrincipal
       className="fr-container fr-flex fr-justify-content-center"
       style={{ maxWidth: 2500 }}
     >
       {children}
-    </main>
+    </ContenuPrincipal>
   </>
 )
 

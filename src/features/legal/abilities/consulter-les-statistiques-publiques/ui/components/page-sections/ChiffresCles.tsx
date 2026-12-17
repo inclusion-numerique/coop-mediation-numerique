@@ -1,4 +1,8 @@
-import Button from '@codegouvfr/react-dsfr/Button'
+import {
+  BoutonDInformation,
+  InformationDepliable,
+  TexteDInformation,
+} from '@/libraries/ui/components'
 import { datesDonneesRecolteesEtMisesAJour } from '../../labels/statistiques-publiques.labels'
 import { StatTile } from '../StatTile'
 
@@ -13,38 +17,29 @@ export const ChiffresCles = ({
 }) => {
   return (
     <>
-      <div className="fr-flex fr-align-items-center fr-flex-gap-4v">
-        <h2 className="fr-h3 fr-mb-0">
-          Chiffres clés pour suivre l’usage de la plateforme
-        </h2>
-        <Button
-          title="Plus d’information à propos des thématiques d’accompagnements"
-          aria-label="Plus d’information à propos des thématiques d’accompagnements"
-          priority="tertiary no outline"
-          size="small"
-          type="button"
-          aria-describedby="tooltip-thematiques-accompagnement"
-        >
-          <span className="ri-information-line fr-text--lg" aria-hidden />
-        </Button>
-        <span
-          className="fr-tooltip fr-placement"
-          id="tooltip-thematiques-accompagnement"
-          role="tooltip"
-          aria-hidden
-        >
-          Un médiateur et/ou conseiller numérique est considéré actif lorsqu’il
-          a renseigné au moins un compte-rendu d’activité sur les 30 derniers
-          jours.
-          <br />
-          Un coordinateur est considéré actif lorsqu’il s’est connecté au moins
-          1 fois sur les 30 derniers jours.
-        </span>
-        <span className="fr-flex-grow-1" />
-        <p className="fr-text--xs fr-text-mention--grey fr-mb-0">
-          {datesDonneesRecolteesEtMisesAJour()}
-        </p>
-      </div>
+      <InformationDepliable>
+        <div className="fr-flex fr-flex-wrap fr-flex-nowrap-md fr-align-items-center fr-flex-gap-4v">
+          <h2 className="fr-h3 fr-mb-0">
+            Chiffres clés pour suivre l’usage de la plateforme
+          </h2>
+          <BoutonDInformation libelle="Plus d’information à propos des profils actifs" />
+          <span className="fr-flex-grow-1" />
+          <p className="fr-text--xs fr-text-mention--grey fr-mb-0">
+            {datesDonneesRecolteesEtMisesAJour()}
+          </p>
+        </div>
+        <TexteDInformation>
+          <p className="fr-text--sm fr-mb-1w">
+            Un médiateur et/ou conseiller numérique est considéré actif
+            lorsqu’il a renseigné au moins un compte-rendu d’activité sur les 30
+            derniers jours.
+          </p>
+          <p className="fr-text--sm fr-mb-0">
+            Un coordinateur est considéré actif lorsqu’il s’est connecté au
+            moins 1 fois sur les 30 derniers jours.
+          </p>
+        </TexteDInformation>
+      </InformationDepliable>
       <div className="fr-mt-6v fr-grid-row fr-grid-row--gutters fr-mb-9v fr-align-items-stretch">
         <div className="fr-col-12 fr-col-lg-4">
           <StatTile

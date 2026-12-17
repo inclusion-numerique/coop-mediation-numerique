@@ -71,7 +71,18 @@ export const FermetureAuClavier: Story = {
     await userEvent.keyboard('{Escape}')
 
     await expect(
-      await canvas.findByRole('button', { name: 'Type · 1' }),
+      await canvas.findByRole('button', { name: 'Type · 1 : Collectif' }),
+    ).toBeVisible()
+  },
+}
+
+export const NomDuFiltreActif: Story = {
+  name: 'Le bouton nomme les choix actifs',
+  tags: ['interaction'],
+  decorators: AvecResume.decorators ?? [],
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('button', { name: 'Type · 2 : Individuel, Collectif' }),
     ).toBeVisible()
   },
 }

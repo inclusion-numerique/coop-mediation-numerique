@@ -1,16 +1,15 @@
 import { contactEmail, projectTitle } from '@/configuration/projet'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 
 export const ConfidentialitePage = () => (
   <div className="fr-container">
     <SkipLinksPortal />
     <Breadcrumbs currentPage="Politique de confidentialité" />
-    <main
-      id={contentId}
-      className="fr-container landing-main-container fr-my-8w"
-    >
+    <ContenuPrincipal className="fr-container landing-main-container fr-my-8w">
       <h1>Politique de confidentialité - {projectTitle()}</h1>
 
       <h2>Qui sommes-nous ?</h2>
@@ -348,6 +347,6 @@ export const ConfidentialitePage = () => (
         </li>
         <li>Chiffrement des données : site uniquement accessible en HTTPS.</li>
       </ul>
-    </main>
+    </ContenuPrincipal>
   </div>
 )

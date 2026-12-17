@@ -1,7 +1,9 @@
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import type { DetecterDoublons } from '@/features/beneficiaire/abilities/detecter-doublons/domain/ports'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { numberToString } from '@/libraries/nombre'
 import { pluriel } from '@/libraries/pluriel'
 import { BackButton, CoopBreadcrumbs } from '@/libraries/ui/components'
@@ -29,7 +31,7 @@ const BeneficiairesDoublonsPage = ({
         currentPage="Gérer les doublons"
         className="fr-mb-12v"
       />
-      <main id={contentId}>
+      <ContenuPrincipal>
         <BackButton />
         <h1 className="fr-h3 fr-text-title--blue-france fr-mb-2v">
           Gérer les doublons de bénéficiaires
@@ -78,7 +80,7 @@ const BeneficiairesDoublonsPage = ({
             </>
           )}
         </div>
-      </main>
+      </ContenuPrincipal>
     </div>
   )
 }

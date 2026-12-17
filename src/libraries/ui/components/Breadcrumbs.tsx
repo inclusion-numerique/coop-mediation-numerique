@@ -1,5 +1,12 @@
-import Breadcrumb from '@codegouvfr/react-dsfr/Breadcrumb'
+import Breadcrumb, {
+  addBreadcrumbTranslations,
+} from '@codegouvfr/react-dsfr/Breadcrumb'
 import type { Route } from 'next'
+
+addBreadcrumbTranslations({
+  lang: 'fr',
+  messages: { 'navigation label': "Fil d'ariane" },
+})
 
 type BreadcrumbParent<T extends string> = {
   label: string

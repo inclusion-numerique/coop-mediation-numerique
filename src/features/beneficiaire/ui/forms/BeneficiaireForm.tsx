@@ -34,8 +34,13 @@ import {
   avecRepliReseau,
   routeConstruite,
 } from '@/libraries/nextjs'
+import {
+  BoutonDInformation,
+  InformationDepliable,
+  TexteDInformation,
+} from '@/libraries/ui/components'
 import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
-import { AideContextuelle, Options } from '@/libraries/ui/primitives'
+import { Options } from '@/libraries/ui/primitives'
 import { createToast } from '@/libraries/ui/toast'
 
 const anneeSaisie = (
@@ -260,23 +265,30 @@ const BeneficiaireForm = <TCode extends string = never>({
                 listeners={{ onChange: deriveTrancheAge }}
               >
                 {(field) => (
-                  <field.Input
-                    isPending={isPending}
-                    nativeInputProps={{
-                      type: 'number',
-                      min: anneeNaissanceMin,
-                      max: anneeNaissanceMax,
-                      step: 1,
-                    }}
-                    label="Année de naissance"
-                    aide={
-                      <AideContextuelle libelle="année de naissance">
-                        L’année de naissance permet d’éviter les doublons de
-                        bénéficiaires (en cas d’homonyme) et de compléter la
-                        tranche d’âge automatiquement.
-                      </AideContextuelle>
-                    }
-                  />
+                  <InformationDepliable>
+                    <field.Input
+                      isPending={isPending}
+                      nativeInputProps={{
+                        type: 'number',
+                        min: anneeNaissanceMin,
+                        max: anneeNaissanceMax,
+                        step: 1,
+                      }}
+                      label="Année de naissance"
+                      aide={
+                        <BoutonDInformation
+                          icone="question"
+                          className="fr-my-n1v"
+                          libelle="Plus d’information à propos de l’année de naissance"
+                        />
+                      }
+                    />
+                    <TexteDInformation>
+                      L’année de naissance permet d’éviter les doublons de
+                      bénéficiaires (en cas d’homonyme) et de compléter la
+                      tranche d’âge automatiquement.
+                    </TexteDInformation>
+                  </InformationDepliable>
                 )}
               </form.AppField>
             </div>

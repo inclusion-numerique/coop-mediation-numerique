@@ -296,7 +296,7 @@ const CraAnimationForm = ({
                 isPending={isPending}
                 options={TYPE_ANIMATION_OPTIONS}
                 className="fr-py-4v"
-                placeholder="Sélectionnez le type d’animation"
+                placeholder="Choisir un type"
                 label={
                   <>
                     Type d’animation <RedAsterisk />

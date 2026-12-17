@@ -34,7 +34,12 @@ export const BarreDesCoordinations = ({
         { filtre: filtreDuTypeDeCoordination, legende: 'Filtrer par :' },
       ]}
     />
-    <FiltresEnPopover titre="Tags" filtres={[filtreDesTags]} largeur={384}>
+    <FiltresEnPopover
+      titre="Tags"
+      filtres={[filtreDesTags]}
+      choix={barre.tags.choisies.map(({ label }) => label)}
+      largeur={384}
+    >
       <RechercheDesTags
         suggestions={barre.tags.suggestions}
         choisies={barre.tags.choisies}

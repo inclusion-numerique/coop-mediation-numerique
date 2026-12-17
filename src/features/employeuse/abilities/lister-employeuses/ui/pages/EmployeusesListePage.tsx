@@ -1,5 +1,7 @@
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { pluriel } from '@/libraries/pluriel'
 import {
   AdministrationBreadcrumbs,
@@ -26,7 +28,7 @@ const EmployeusesListePage = ({
   <CoopPageContainer size="full">
     <SkipLinksPortal />
     <AdministrationBreadcrumbs currentPage="Structures employeuses" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-building-line">
         Structures employeuses
       </AdministrationTitle>
@@ -51,7 +53,7 @@ const EmployeusesListePage = ({
         barre={barre}
         baseHref={CHEMIN_DES_EMPLOYEUSES}
       />
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )
 

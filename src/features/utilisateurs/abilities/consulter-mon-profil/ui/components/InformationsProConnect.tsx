@@ -12,27 +12,33 @@ export const InformationsProConnect = ({
 }) => (
   <div className="fr-flex fr-direction-column fr-flex-gap-6v">
     <div>
-      <span className="fr-text-mention--grey">Prénom Nom</span>
-      <div className="fr-text--medium" data-testid="informations-generales-nom">
+      <p className="fr-text-mention--grey fr-mb-0">Prénom Nom</p>
+      <p
+        className="fr-text--medium fr-mb-0"
+        data-testid="informations-generales-nom"
+      >
         {name}
-      </div>
+      </p>
     </div>
     <div>
-      <span className="fr-text-mention--grey">
+      <p className="fr-text-mention--grey fr-mb-0">
         Numéro de téléphone professionnel
-      </span>
-      <div
-        className="fr-text--medium"
+      </p>
+      <p
+        className="fr-text--medium fr-mb-0"
         data-testid="informations-generales-complement-adresse"
       >
         {(phone?.length ?? 0) > 0 ? phone : 'Non renseigné'}
-      </div>
+      </p>
     </div>
     <div>
-      <span className="fr-text-mention--grey">Adresse e-mail</span>
-      <div className="fr-text--medium" data-testid="informations-generales-nom">
+      <p className="fr-text-mention--grey fr-mb-0">Adresse e-mail</p>
+      <p
+        className="fr-text--medium fr-mb-0"
+        data-testid="informations-generales-nom"
+      >
         {email}
-      </div>
+      </p>
     </div>
     <Notice
       className="fr-notice--flex fr-align-items-center"

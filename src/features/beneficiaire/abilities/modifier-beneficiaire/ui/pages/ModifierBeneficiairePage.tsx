@@ -4,8 +4,10 @@ import BeneficiaireForm, {
   type EnregistrerBeneficiaire,
 } from '@/features/beneficiaire/ui/forms/BeneficiaireForm'
 import { hrefDuBeneficiaire } from '@/features/beneficiaire/ui/presenters/liens.presenter'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   BackButton,
   CoopBreadcrumbs,
@@ -40,7 +42,7 @@ export const ModifierBeneficiairePage = ({
         },
       ]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <BackButton />
       <div className="fr-flex fr-flex-gap-6v fr-align-items-start fr-mb-12v">
         <IconInSquare iconId="fr-icon-user-setting-line" size="large" />
@@ -64,6 +66,6 @@ export const ModifierBeneficiairePage = ({
         retour={retour}
         edit
       />
-    </main>
+    </ContenuPrincipal>
   </div>
 )

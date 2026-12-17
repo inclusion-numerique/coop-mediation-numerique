@@ -1,3 +1,4 @@
+import Badge from '@codegouvfr/react-dsfr/Badge'
 import { RECHERCHER_DES_TAGS_DU_CRA_KEY } from '@/features/activites/action/rechercher-des-tags.key'
 import {
   type Tag,
@@ -5,7 +6,6 @@ import {
 } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
 import { ComboBoxData } from '@/libraries/formulaire/fields-components'
 import { inject } from '@/libraries/nextjs/injection'
-import { BadgeAvecInfobulle } from '@/libraries/ui/components'
 import { OptionsData, SelectedItemsData } from '@/libraries/ui/primitives'
 
 const itemToKey = (item: { id: string }): string => item.id
@@ -35,8 +35,20 @@ const renderItem = ({ item }: { item: Tag }) => (
           {item.description}
         </span>
       )}
+      {item.badge.precision !== null && (
+        <span className="fr-text--xs fr-text-mention--grey fr-mb-0">
+          {item.badge.precision}
+        </span>
+      )}
     </div>
-    <BadgeAvecInfobulle small {...item.badge} />
+    <Badge
+      as="span"
+      noIcon
+      small
+      className={`fr-text--nowrap fr-flex-shrink-0 ${item.badge.classe}`}
+    >
+      {item.badge.libelle}
+    </Badge>
   </div>
 )
 

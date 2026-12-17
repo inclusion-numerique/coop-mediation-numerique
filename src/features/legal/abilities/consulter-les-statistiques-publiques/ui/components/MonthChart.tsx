@@ -1,6 +1,5 @@
 'use client'
 
-import { SegmentedControl } from '@codegouvfr/react-dsfr/SegmentedControl'
 import { useState } from 'react'
 import {
   Area,
@@ -8,13 +7,18 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts'
 import { DonneesDuGraphique } from '@/libraries/data-table/table'
 import { numberToString } from '@/libraries/nombre'
+import {
+  ListeDOnglets,
+  type Onglet,
+  Onglets,
+  PanneauDOnglet,
+} from '@/libraries/ui/primitives'
 import { lignesDuTableau } from '../presenters/lignes-du-tableau.presenter'
 import CustomTooltip from './CustomTooltip'
 
@@ -41,7 +45,19 @@ export type DonneesDuMois =
 const valeurDe = (ligne: object, cle: PropertyKey): unknown =>
   Object.entries(ligne).find(([nom]) => nom === String(cle))?.[1]
 
-const GRADUATION = { fill: 'var(--text-mention-grey)' }
+const GRADUATION = { fontSize: '0.625rem', fill: 'var(--text-mention-grey)' }
+
+type Cumul = 'mois' | 'cumul'
+
+const ONGLETS: readonly Onglet<Cumul>[] = [
+  { valeur: 'mois', libelle: 'Par mois' },
+  { valeur: 'cumul', libelle: 'En cumulé' },
+]
+
+const SUFFIXES: Record<Cumul, string> = {
+  mois: 'par mois',
+  cumul: 'en cumulé',
+}
 
 const LISERE = 'var(--background-default-grey)'
 
@@ -100,7 +116,7 @@ export const MonthChart = ({
   counts: DonneesDuMois[]
   runningTotal?: DonneesDuMois[] | undefined
 }) => {
-  const [isCumulative, setIsCumulative] = useState(false)
+  const [cumul, setCumul] = useState<Cumul>('mois')
 
   const dataKeys = series.map(({ key }) => key)
 
@@ -115,63 +131,33 @@ export const MonthChart = ({
     key,
   }))
 
-  const titreDuTableau = `${title}, ${isCumulative ? 'en cumulé' : 'par mois'}`
+  const graphique = (valeur: Cumul) => {
+    const titre = `${title}, ${SUFFIXES[valeur]}`
 
-  const restitution = {
-    accessibilityLayer: false,
-    role: 'img',
-    'aria-label': `${titreDuTableau}, données dans le tableau qui suit`,
-  }
-
-  return (
-    <>
-      <div className="fr-grid-row fr-mb-8v fr-align-items-center">
-        <ChartTitle className="fr-h6 fr-col-12 fr-col-lg fr-mb-4v fr-mb-md-0">
-          {title}
-        </ChartTitle>
-        {runningTotal != null && (
-          <SegmentedControl
-            className="fr-col-12 fr-col-lg-auto"
-            hideLegend
-            small
-            legend="Bascule entre entre les périodes"
-            segments={[
-              {
-                label: 'Par mois',
-                nativeInputProps: {
-                  checked: !isCumulative,
-                  onChange: () => setIsCumulative(false),
-                },
-              },
-              {
-                label: 'En cumulé',
-                nativeInputProps: {
-                  checked: isCumulative,
-                  onChange: () => setIsCumulative(true),
-                },
-              },
-            ]}
-          />
-        )}
-      </div>
-      <div style={{ height: 240, marginLeft: -32 }}>
-        <ResponsiveContainer width="100%" height="100%">
-          {isCumulative ? (
+    return (
+      <>
+        <div
+          role="img"
+          aria-label={`${titre}, données dans le tableau qui suit`}
+          style={{ height: 240 }}
+        >
+          {valeur === 'cumul' ? (
             <AreaChart
-              {...restitution}
+              accessibilityLayer={false}
+              className="graphique"
+              responsive
               {...(runningTotal === undefined ? {} : { data: runningTotal })}
             >
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
               {StatisticsTooltip({ tooltipLabelDataKey, legends })}
               <XAxis
                 dataKey={xAxisDataKey.toString()}
-                interval={0}
-                fontSize={10}
+                interval="equidistantPreserveEnd"
+                minTickGap={4}
                 tick={GRADUATION}
               />
               <YAxis
-                width={54}
-                fontSize={10}
+                width="auto"
                 tick={GRADUATION}
                 tickFormatter={numberToString}
                 allowDecimals={false}
@@ -188,18 +174,22 @@ export const MonthChart = ({
               ))}
             </AreaChart>
           ) : (
-            <BarChart {...restitution} data={counts}>
+            <BarChart
+              accessibilityLayer={false}
+              className="graphique"
+              responsive
+              data={counts}
+            >
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
               {StatisticsTooltip({ tooltipLabelDataKey, legends })}
               <XAxis
                 dataKey={xAxisDataKey.toString()}
-                interval={0}
-                fontSize={10}
+                interval="equidistantPreserveEnd"
+                minTickGap={4}
                 tick={GRADUATION}
               />
               <YAxis
-                width={54}
-                fontSize={10}
+                width="auto"
                 tick={GRADUATION}
                 tickFormatter={numberToString}
                 allowDecimals={false}
@@ -216,18 +206,56 @@ export const MonthChart = ({
               ))}
             </BarChart>
           )}
-        </ResponsiveContainer>
+        </div>
+        <DonneesDuGraphique
+          titre={titre}
+          titreAs={nextTitleMap.get(ChartTitle)}
+          periode="Mois"
+          series={series.map(({ label }) => label)}
+          lignes={lignesDuTableau(
+            valeur === 'cumul' ? (runningTotal ?? []) : counts,
+            dataKeys,
+          )}
+        />
+      </>
+    )
+  }
+
+  const titreDuGraphique = (
+    <ChartTitle className="fr-h6 fr-col-12 fr-col-lg fr-mb-4v fr-mb-md-0">
+      {title}
+    </ChartTitle>
+  )
+
+  if (runningTotal == null)
+    return (
+      <>
+        <div className="fr-grid-row fr-mb-8v fr-align-items-center">
+          {titreDuGraphique}
+        </div>
+        {graphique('mois')}
+      </>
+    )
+
+  return (
+    <Onglets valeur={cumul} onglets={ONGLETS} onChange={setCumul}>
+      <div className="fr-grid-row fr-mb-8v fr-align-items-center">
+        {titreDuGraphique}
+        <ListeDOnglets
+          libelle={`Affichage des données : ${title}`}
+          onglets={ONGLETS}
+          petit
+        />
       </div>
-      <DonneesDuGraphique
-        titre={titreDuTableau}
-        titreAs={nextTitleMap.get(ChartTitle)}
-        periode="Mois"
-        series={series.map(({ label }) => label)}
-        lignes={lignesDuTableau(
-          isCumulative ? (runningTotal ?? []) : counts,
-          dataKeys,
-        )}
-      />
-    </>
+      {ONGLETS.map(({ valeur }) => (
+        <PanneauDOnglet
+          key={valeur}
+          valeur={valeur}
+          libelle={`${title}, ${SUFFIXES[valeur]}`}
+        >
+          {graphique(valeur)}
+        </PanneauDOnglet>
+      ))}
+    </Onglets>
   )
 }

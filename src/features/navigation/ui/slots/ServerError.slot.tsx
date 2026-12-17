@@ -5,7 +5,7 @@ import technicalError from '@codegouvfr/react-dsfr/dsfr/artwork/pictograms/syste
 import { getAssetUrl } from '@codegouvfr/react-dsfr/tools/getAssetUrl'
 import { PropsWithChildren, useEffect } from 'react'
 import { contactEmail } from '@/configuration/projet'
-import { contentId } from '@/libraries/liens-d-evitement'
+import { ContenuPrincipal } from '@/libraries/liens-d-evitement/composants'
 
 const GenericError = ({
   title,
@@ -17,7 +17,7 @@ const GenericError = ({
   subtitle: string
   lead: string
 }>) => (
-  <main id={contentId}>
+  <ContenuPrincipal>
     <div className="fr-container">
       <div className="fr-my-7w fr-mt-md-12w fr-mb-md-10w fr-grid-row fr-grid-row--gutters fr-grid-row--middle">
         <div className="fr-py-0 fr-col-12 fr-col-md-6 fr-col-offset-md-1">
@@ -73,7 +73,7 @@ const GenericError = ({
         </div>
       </div>
     </div>
-  </main>
+  </ContenuPrincipal>
 )
 
 export const ServerError = ({

@@ -3,7 +3,7 @@ import type { Route } from 'next'
 import { PropsWithChildren, ReactNode } from 'react'
 import { CloseButton } from '@/features/utilisateurs/abilities/marquer-l-onboarding-comme-vu/ui/components/CloseButton'
 import CompleteOnboardingButton from '@/features/utilisateurs/abilities/marquer-l-onboarding-comme-vu/ui/components/CompleteOnboardingButton'
-import { contentId } from '@/libraries/liens-d-evitement'
+import { ContenuPrincipal } from '@/libraries/liens-d-evitement/composants'
 
 const Onboarding = ({
   image,
@@ -25,7 +25,7 @@ const Onboarding = ({
   next?: { href: Route; label?: string; isComplete?: boolean }
   closeHref: string
 }>) => (
-  <main id={contentId} className="fr-layout__main fr-container-fluid">
+  <ContenuPrincipal className="fr-layout__main fr-container-fluid">
     <div className="fr-grid-row fr-height-full">
       <div className="fr-col-md-6 fr-col-12">
         <div className="fr-flex fr-align-items-center fr-mx-auto fr-height-full ">
@@ -89,7 +89,7 @@ const Onboarding = ({
       </div>
     </div>
     <CloseButton closeHref={closeHref} />
-  </main>
+  </ContenuPrincipal>
 )
 
 export default Onboarding

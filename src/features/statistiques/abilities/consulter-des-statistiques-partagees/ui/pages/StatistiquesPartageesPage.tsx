@@ -1,8 +1,10 @@
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import Link from 'next/link'
 import { Fragment, type ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   ExportStatistiques,
   ExportStatistiquesEnAttente,
@@ -37,10 +39,7 @@ export const StatistiquesPartageesPage = ({
     <ImpressionPreteProvider requete={filtres.requete}>
       <SkipLinksPortal />
       <Fragment key={filtres.requete}>{impression}</Fragment>
-      <main
-        id={contentId}
-        className="fr-container fr-no-print fr-container--800 fr-mt-12v fr-mb-32v"
-      >
+      <ContenuPrincipal className="fr-container fr-no-print fr-container--800 fr-mt-12v fr-mb-32v">
         <h1 className="fr-text-title--blue-france fr-h3 fr-mb-5v">
           Statistiques d’activités de médiation numérique de {username}
         </h1>
@@ -107,7 +106,7 @@ export const StatistiquesPartageesPage = ({
           <section className="fr-mb-6w">{activites}</section>
           <section className="fr-mb-6w">{beneficiaires}</section>
         </Fragment>
-      </main>
+      </ContenuPrincipal>
     </ImpressionPreteProvider>
   )
 }

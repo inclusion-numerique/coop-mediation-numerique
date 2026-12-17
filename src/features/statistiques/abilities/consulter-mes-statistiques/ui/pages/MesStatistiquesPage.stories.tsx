@@ -100,8 +100,8 @@ const basculerVers = async (
   bascule: string,
   choix: RegExp,
 ) => {
-  const groupe = within(await canvas.findByRole('group', { name: bascule }))
-  await userEvent.click(groupe.getByRole('radio', { name: choix }))
+  const groupe = within(await canvas.findByRole('tablist', { name: bascule }))
+  await userEvent.click(groupe.getByRole('tab', { name: choix }))
 }
 
 const sectionAffichee = async (
@@ -120,7 +120,7 @@ export const ParTag: Story = {
   play: async (scenario) => {
     await basculerVers(
       scenario,
-      'Bascule entre les thématiques',
+      'Affichage des thématiques des accompagnements',
       /Tags spécifiques/,
     )
 
@@ -138,7 +138,7 @@ export const ParCommune: Story = {
   play: async (scenario) => {
     await basculerVers(
       scenario,
-      'Bascule entre lieux et communes',
+      'Affichage du nombre d’accompagnements',
       /Par communes/,
     )
 

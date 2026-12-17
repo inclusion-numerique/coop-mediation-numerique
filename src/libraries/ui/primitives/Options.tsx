@@ -6,6 +6,15 @@ import { ReactNode, RefObject, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { statutDesOptions } from './statut-des-options'
 
+const fenetreDe = (champ: HTMLElement | null | undefined) =>
+  champ?.closest<HTMLElement>('[role="dialog"]')
+
+const origineDe = (champ: HTMLElement | null) =>
+  fenetreDe(champ)?.parentElement?.getBoundingClientRect() ?? {
+    top: 0,
+    left: 0,
+  }
+
 export type OptionsData<T> = {
   itemToKey: (item: T) => string
   renderItem: ({
@@ -60,9 +69,12 @@ export const Options = <T,>({
     left: number
     width: number
   } | null>(null)
-  const [isMounted, setIsMounted] = useState(false)
+  const [conteneur, setConteneur] = useState<HTMLElement | null>(null)
 
-  useEffect(() => setIsMounted(true), [])
+  useEffect(
+    () => setConteneur(fenetreDe(anchorRef?.current) ?? document.body),
+    [anchorRef],
+  )
 
   useEffect(() => {
     if (!anchorRef?.current || !isOpen) {
@@ -73,9 +85,10 @@ export const Options = <T,>({
     const updatePosition = () => {
       const rect = anchorRef.current?.getBoundingClientRect()
       if (rect) {
+        const origine = origineDe(anchorRef.current)
         setPosition({
-          top: rect.bottom,
-          left: rect.left,
+          top: rect.bottom - origine.top,
+          left: rect.left - origine.left,
           width: rect.width,
         })
       }
@@ -128,7 +141,8 @@ export const Options = <T,>({
                   key={itemToKey(item)}
                   className={classNames(
                     'fr-menu-options__item',
-                    isHighlighted(item) && 'fr-background-alt--grey',
+                    isHighlighted(item) &&
+                      'fr-menu-options__item--active fr-background-alt--grey',
                     isSelected(item) && 'fr-text-label--blue-france',
                   )}
                 >
@@ -164,8 +178,8 @@ export const Options = <T,>({
       <p role="status" className="fr-sr-only">
         {statut}
       </p>
-      {anchorRef && isMounted
-        ? createPortal(menuContent, document.body)
+      {anchorRef && conteneur
+        ? createPortal(menuContent, conteneur)
         : menuContent}
     </>
   )

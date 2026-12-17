@@ -61,6 +61,7 @@ export const HeaderUserMenu = ({
         {displayName}
       </button>
       <nav
+        role="navigation"
         aria-label="Menu utilisateur"
         className={classNames(
           'fr-collapse',

@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import type { ClientApi } from '@/features/clients-api/domain'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationInfoCard,
@@ -28,7 +30,7 @@ export const ClientApiPage = ({
         { label: 'Clients API', linkProps: { href: HREF_DES_CLIENTS_API } },
       ]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle
         icon="ri-key-2-line"
         actions={<BoutonDocumentation />}
@@ -43,6 +45,6 @@ export const ClientApiPage = ({
         <h2 className="fr-h4">Modifier le client API</h2>
         {modification}
       </AdministrationInfoCard>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

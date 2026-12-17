@@ -1,12 +1,13 @@
 import Notice from '@codegouvfr/react-dsfr/Notice'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 
 export const MauvaiseAdresseDeCourrielPage = ({ email }: { email: string }) => (
   <>
     <SkipLinksPortal />
-    <main
-      id={contentId}
+    <ContenuPrincipal
       className="fr-flex fr-direction-column fr-background-alt--blue-ecume"
       style={{ minHeight: '100%' }}
     >
@@ -33,6 +34,6 @@ export const MauvaiseAdresseDeCourrielPage = ({ email }: { email: string }) => (
           }
         />
       </div>
-    </main>
+    </ContenuPrincipal>
   </>
 )

@@ -29,6 +29,11 @@
   z-index: 2;
 }
 
+.fr-lieu-activite-card__explication {
+  order: 1;
+  width: 100%;
+}
+
 .fr-tag--carto-visible,
 .fr-tag--carto-mise-a-jour {
   background-color: var(--background-action-high-blue-france);

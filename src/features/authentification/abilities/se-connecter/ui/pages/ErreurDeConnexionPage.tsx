@@ -2,8 +2,10 @@ import Link from 'next/link'
 import { projectTitle } from '@/configuration/projet'
 import { connexionImpossibleMessage } from '@/features/authentification/abilities/se-connecter/ui/labels/erreur-de-connexion.labels'
 import { AuthCard } from '@/features/authentification/ui/components/AuthCard'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 
 export const ErreurDeConnexionPage = ({
@@ -17,7 +19,7 @@ export const ErreurDeConnexionPage = ({
       currentPage="Erreur"
       parents={[{ label: 'Connexion', linkProps: { href: '/connexion' } }]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AuthCard>
         <h1 style={{ textAlign: 'center' }} className="fr-h2 fr-mb-12v">
           Connexion à {projectTitle()}
@@ -35,6 +37,6 @@ export const ErreurDeConnexionPage = ({
           </li>
         </ul>
       </AuthCard>
-    </main>
+    </ContenuPrincipal>
   </>
 )

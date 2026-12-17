@@ -35,24 +35,25 @@ const ActeurStructureEmployeuse = ({
 }: ActeurStructureEmployeuseProps) => (
   <Card noBorder className="fr-border fr-border-radius--8" titleAs="div">
     {title}
-    <span className="fr-text--lg fr-text--bold fr-mb-1v">{nom}</span>
+    <p className="fr-text--lg fr-text--bold fr-mb-1v">{nom}</p>
     <div className="fr-text--sm fr-mb-1v fr-text-mention--grey fr-flex fr-direction-column fr-flex-gap-1v">
       {adresseComplete && (
-        <div>
-          <span className="ri-map-pin-2-line fr-mr-1v" /> {adresseComplete}
-        </div>
+        <p className="fr-text--sm fr-mb-0">
+          <span className="ri-map-pin-2-line fr-mr-1v" aria-hidden />{' '}
+          {adresseComplete}
+        </p>
       )}
       {(siret || rna) && (
         <>
           {siret && (
-            <span>
+            <p className="fr-text--sm fr-mb-0">
               <span className="fr-text--medium">SIRET</span> : {siret}
-            </span>
+            </p>
           )}
           {rna && (
-            <span>
+            <p className="fr-text--sm fr-mb-0">
               <span className="fr-text--medium">RNA</span> : {rna}
-            </span>
+            </p>
           )}
         </>
       )}

@@ -4,6 +4,7 @@ export const ErreurGenerale = () => (
   <>
     <title>{`Erreur inattendue | ${projectTitle()}`}</title>
     <main
+      role="main"
       style={{
         fontFamily: 'Marianne, arial, sans-serif',
         lineHeight: 1.5,

@@ -26,7 +26,7 @@ const parentalite: TagAFusionner = {
     badge: {
       libelle: 'Tag d’équipe',
       classe: 'fr-badge--brown-caramel',
-      infobulle: null,
+      precision: null,
     },
   },
   accompagnements: 12,
@@ -42,7 +42,7 @@ const famille: DestinationAffichee = {
     badge: {
       libelle: 'Tag départemental',
       classe: 'fr-badge--info',
-      infobulle: null,
+      precision: null,
     },
   },
   accompagnements: 3,

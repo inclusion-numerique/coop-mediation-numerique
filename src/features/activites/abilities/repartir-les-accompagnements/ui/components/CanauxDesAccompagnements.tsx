@@ -12,7 +12,6 @@ export const CanauxDesAccompagnements = ({
     <h3 className="fr-text--md fr-mb-4v">Canaux des accompagnements</h3>
     <div className="fr-flex fr-direction-column fr-direction-sm-row fr-align-items-center fr-flex-gap-6v">
       <AccompagnementPieChart
-        className="fr-flex-shrink-0"
         size={80}
         width={18}
         data={typeLieu}

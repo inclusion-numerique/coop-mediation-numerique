@@ -1,5 +1,18 @@
+.graphique-des-accompagnements__panneau:not([hidden]) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
 .zone-du-graphique {
+  position: relative;
   min-height: 15.375rem;
+  max-height: 20rem;
+
+  > [role="img"] {
+    position: absolute;
+    inset: 0;
+  }
 }
 
 @media (min-width: 78em) {

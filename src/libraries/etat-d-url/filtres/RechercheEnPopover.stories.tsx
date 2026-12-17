@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react'
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing'
-import { expect, screen, waitFor } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
 import { z } from 'zod'
 import { filtreDeRecherche } from '../definition'
 import { AdresseTemoin, adressesEcrites } from '../temoin'
@@ -96,5 +96,46 @@ export const SuggestionPuisRecherche: Story = {
     await userEvent.click(screen.getByRole('button', { name: 'Valider' }))
 
     await adresseEcrite(scenario, '?lieux=mediatheque,port')
+  },
+}
+
+export const SuggestionsDansLaFenetre: Story = {
+  name: 'Les suggestions s’affichent dans la fenêtre, sous leur champ',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Lieu' }))
+    const champ = await screen.findByPlaceholderText('Nom du lieu')
+    await userEvent.click(champ)
+    const liste = await within(
+      screen.getByRole('dialog', { name: 'Lieu' }),
+    ).findByRole('listbox')
+
+    await waitFor(() =>
+      expect(
+        liste.getBoundingClientRect().top -
+          champ.getBoundingClientRect().bottom,
+      ).toBeLessThan(24),
+    )
+  },
+}
+
+export const SuggestionsEntieres: Story = {
+  name: 'Les suggestions dépassent de la fenêtre sans être coupées',
+  tags: ['interaction'],
+  args: {
+    suggestions: [...lieux, ...lieux].map(({ label }, rang) => ({
+      value: `${rang}`,
+      label,
+    })),
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Lieu' }))
+    await userEvent.click(await screen.findByPlaceholderText('Nom du lieu'))
+    const derniere = (await screen.findAllByRole('option')).at(-1)
+    const { left, bottom } = derniere?.getBoundingClientRect() ?? new DOMRect()
+
+    await expect(
+      document.elementFromPoint(left + 20, bottom - 10)?.closest('li'),
+    ).toBe(derniere)
   },
 }

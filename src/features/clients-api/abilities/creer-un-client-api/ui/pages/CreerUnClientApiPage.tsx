@@ -1,5 +1,7 @@
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationInfoCard,
@@ -22,13 +24,13 @@ export const CreerUnClientApiPage = ({
         { label: 'Clients API', linkProps: { href: HREF_DES_CLIENTS_API } },
       ]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="ri-key-2-line">
         Créer un client API
       </AdministrationTitle>
       <AdministrationInfoCard>
         <CreerUnClientApi aujourdHui={aujourdHui} />
       </AdministrationInfoCard>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

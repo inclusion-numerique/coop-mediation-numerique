@@ -3,8 +3,10 @@ import { statutIntegration } from '@/features/rdvsp/domain/compte/sante-compte'
 import RdvServicePublicStatusTag from '@/features/rdvsp/ui/components/RdvServicePublicStatusTag'
 import { hrefDuCompteRdvEnAdministration } from '@/features/rdvsp/ui/presenters/liens.presenter'
 import { dateAsDayAndTimeInTimeZone } from '@/libraries/date'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { numberToString } from '@/libraries/nombre'
 import { pluriel } from '@/libraries/pluriel'
 import {
@@ -24,7 +26,7 @@ const AdministrationRdvspPage = ({
   <CoopPageContainer>
     <SkipLinksPortal />
     <AdministrationBreadcrumbs currentPage="RDVSP" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="ri-calendar-check-line">
         Rendez-Vous Service Public
       </AdministrationTitle>
@@ -147,7 +149,7 @@ const AdministrationRdvspPage = ({
           </div>
         </div>
       </div>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )
 

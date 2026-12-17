@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { CoopBreadcrumbs } from '@/libraries/ui/components'
 
 export const MaStructureEmployeusePage = ({
@@ -16,7 +18,7 @@ export const MaStructureEmployeusePage = ({
     <SkipLinksPortal />
     <div className="fr-container fr-container--800">
       <CoopBreadcrumbs currentPage="Ma structure employeuse" />
-      <main id={contentId} className="fr-mb-16w">
+      <ContenuPrincipal className="fr-mb-16w">
         <div className="fr-flex fr-flex-wrap fr-direction-row fr-align-items-center fr-flex-gap-4v fr-my-12v">
           <span
             className="ri-home-smile-2-line fr-line-height-1 fr-text-label--blue-france fr-background-alt--blue-france fr-p-2w fr-m-0 fr-border-radius--8"
@@ -41,7 +43,7 @@ export const MaStructureEmployeusePage = ({
             {modification}
           </>
         )}
-      </main>
+      </ContenuPrincipal>
     </div>
   </>
 )

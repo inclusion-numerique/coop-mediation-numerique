@@ -1,6 +1,8 @@
 import { hrefDuCoordinateurEnAdministration } from '@/features/equipe/ui/presenters/liens.presenter'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationTitle,
@@ -31,11 +33,11 @@ export const AjouterUnMembrePage = ({
         },
       ]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-user-add-line">
         Ajouter un membre à l’équipe de {equipe.nom}
       </AdministrationTitle>
       <AjouterUnMembre equipe={equipe} />
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

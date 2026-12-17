@@ -1,13 +1,15 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import Image from 'next/image'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { LogoCoop } from '@/libraries/ui/components'
 
 export const MigrationPage = () => (
   <div className="fr-container">
     <SkipLinksPortal />
-    <main id={contentId} className="fr-container fr-my-8w">
+    <ContenuPrincipal className="fr-container fr-my-8w">
       <div className="fr-background-alt--brown-caramel fr-p-xl-24v fr-p-md-12v fr-p-8v fr-border-radius--32">
         <div className="fr-grid-row fr-grid-row--gutters fr-align-items-center">
           <div className="fr-col-lg-7 fr-col-12">
@@ -68,6 +70,6 @@ export const MigrationPage = () => (
           </div>
         </div>
       </div>
-    </main>
+    </ContenuPrincipal>
   </div>
 )

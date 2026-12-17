@@ -1,6 +1,8 @@
 import { PiedDeListe } from '@/libraries/etat-d-url/liste'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { pluriel } from '@/libraries/pluriel'
 import {
   AdministrationBreadcrumbs,
@@ -25,7 +27,7 @@ export const LieuxPage = ({
   <CoopPageContainer size="full">
     <SkipLinksPortal />
     <AdministrationBreadcrumbs currentPage="Lieux d’activité" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-home-4-line">
         Lieux d’activité
       </AdministrationTitle>
@@ -37,17 +39,17 @@ export const LieuxPage = ({
         <RechercheDeLieux />
       </div>
       <div className="fr-flex fr-justify-content-space-between fr-align-items-center fr-mb-6v">
-        <span className="fr-text--semi-bold">
+        <p className="fr-text--semi-bold fr-mb-0">
           {lieux.totalItems}{' '}
           {pluriel(
             lieux.totalItems,
             'lieu d’activité trouvé',
             'lieux d’activité trouvés',
           )}
-        </span>
+        </p>
       </div>
       <LieuxTable lignes={lieux.items} colonnes={liens.colonnes} />
       <PiedDeListe liens={liens.pages} pagination={paginationDesLieux} />
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

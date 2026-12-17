@@ -20,9 +20,9 @@ export const Outils = ({
         src="/images/illustrations/landing-page/outils/outiller.svg"
         alt=""
       />
-      <div className="fr-text-mention--grey fr-text--bold fr-text--xl fr-text--uppercase fr-mt-3w fr-mb-0">
+      <p className="fr-text-mention--grey fr-text--bold fr-text--xl fr-text--uppercase fr-mt-3w fr-mb-0">
         Une suite d’outils à votre disposition
-      </div>
+      </p>
       <h2 id="outils" className="fr-h1 fr-text-title--blue-france">
         Découvrez les outils intégrés
       </h2>

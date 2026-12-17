@@ -112,7 +112,7 @@ export const EnCumule: Story = {
   args: Nominal.args ?? {},
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.queryByText(/^300\s000$/)).not.toBeInTheDocument()
-    await userEvent.click(canvas.getByRole('radio', { name: 'En cumulé' }))
+    await userEvent.click(canvas.getByRole('tab', { name: 'En cumulé' }))
 
     await canvas.findByText(/^300\s000$/)
   },

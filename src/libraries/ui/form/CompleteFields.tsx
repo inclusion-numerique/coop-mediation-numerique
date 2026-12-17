@@ -33,7 +33,7 @@ export const CompleteFields = ({
 
   return (
     <div className="fr-py-4w">
-      <div className="fr-flex">
+      <div className="fr-flex fr-direction-column fr-direction-sm-row">
         <div>
           <h3 className="fr-h6 fr-mb-0" id={id}>
             {title}

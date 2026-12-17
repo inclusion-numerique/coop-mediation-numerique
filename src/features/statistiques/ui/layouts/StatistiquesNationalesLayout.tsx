@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationTitle,
@@ -15,11 +17,11 @@ export const StatistiquesNationalesLayout = ({
   <CoopPageContainer>
     <SkipLinksPortal />
     <AdministrationBreadcrumbs currentPage="Statistiques" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-line-chart-line">
         Statistiques
       </AdministrationTitle>
       {children}
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

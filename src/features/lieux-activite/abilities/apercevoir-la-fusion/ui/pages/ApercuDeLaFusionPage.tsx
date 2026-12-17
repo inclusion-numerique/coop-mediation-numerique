@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { hrefDeModificationDuLieu } from '@/features/lieux-activite/ui/presenters/href-du-lieu.presenter'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationTitle,
@@ -39,7 +41,7 @@ export const ApercuDeLaFusionPage = ({
         },
       ]}
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-git-merge-line">
         Fusionner {nomAffiche(mergeData.mergeTarget.nom)} avec un autre lieu
         d’activité
@@ -69,6 +71,6 @@ export const ApercuDeLaFusionPage = ({
         </div>
       </div>
       {validation}
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

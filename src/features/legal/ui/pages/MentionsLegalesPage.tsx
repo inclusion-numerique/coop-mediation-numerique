@@ -1,17 +1,16 @@
 import Link from 'next/link'
 import { contactEmail, projectTitle } from '@/configuration/projet'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 
 export const MentionsLegalesPage = () => (
   <div className="fr-container">
     <SkipLinksPortal />
     <Breadcrumbs currentPage="Mentions légales" />
-    <main
-      id={contentId}
-      className="fr-container landing-main-container fr-my-8w"
-    >
+    <ContenuPrincipal className="fr-container landing-main-container fr-my-8w">
       <h1>Mentions légales</h1>
       <h2>Éditeur de la plateforme</h2>
       <p>
@@ -82,6 +81,6 @@ export const MentionsLegalesPage = () => (
         d’envoi d&lsquo;email pour demander la saisie d’informations
         personnelles.
       </p>
-    </main>
+    </ContenuPrincipal>
   </div>
 )

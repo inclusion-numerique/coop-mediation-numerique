@@ -1,7 +1,9 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import type { ClientApi } from '@/features/clients-api/domain'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationTitle,
@@ -19,7 +21,7 @@ export const ClientsApiPage = ({
   <CoopPageContainer size="full">
     <SkipLinksPortal />
     <AdministrationBreadcrumbs currentPage="Clients API" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle
         icon="ri-key-2-line"
         actions={
@@ -37,6 +39,6 @@ export const ClientsApiPage = ({
         Clients API
       </AdministrationTitle>
       <ListeDesClientsApi clients={clients} />
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

@@ -1,5 +1,7 @@
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationTitle,
@@ -40,7 +42,7 @@ const EmployeusePage = ({
       />
     </div>
 
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="fr-icon-building-line">
         {employeuse.nom}
       </AdministrationTitle>
@@ -99,7 +101,7 @@ const EmployeusePage = ({
           </ul>
         )}
       </section>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )
 

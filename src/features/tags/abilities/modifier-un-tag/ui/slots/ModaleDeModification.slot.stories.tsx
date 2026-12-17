@@ -21,7 +21,7 @@ const busNumerique: TagAffiche = {
   badge: {
     libelle: 'Tag départemental',
     classe: 'fr-badge--info',
-    infobulle: null,
+    precision: null,
   },
 }
 

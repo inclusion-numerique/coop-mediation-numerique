@@ -52,7 +52,7 @@ export const ProfilImprime = ({
         Total des bénéficiaires dont le genre a été complété&nbsp;:{' '}
         {totalWithGenre}/{beneficiaires.total} bénéficiaires suivis ou anonymes
       </small>
-      <div className="fr-flex fr-align-items-center">
+      <div className="fr-flex fr-direction-column fr-direction-sm-row fr-align-items-center">
         <AccompagnementPieChart
           size={128}
           data={beneficiaires.genres}

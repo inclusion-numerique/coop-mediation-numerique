@@ -1,7 +1,9 @@
 import Badge from '@codegouvfr/react-dsfr/Badge'
 import { dateAsDayAndTimeInTimeZone } from '@/libraries/date'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { numberToString } from '@/libraries/nombre'
 import {
   AdministrationBreadcrumbs,
@@ -77,7 +79,7 @@ export const AdministrationRdvspUserPage = ({
         ]}
         currentPage={name ?? 'Utilisateur'}
       />
-      <main id={contentId}>
+      <ContenuPrincipal>
         <AdministrationTitle icon="ri-calendar-check-line">
           Rendez-Vous Service Public - {name ?? 'Détails'}
         </AdministrationTitle>
@@ -293,7 +295,7 @@ export const AdministrationRdvspUserPage = ({
             </span>
           )}
         </AdministrationInfoCard>
-      </main>
+      </ContenuPrincipal>
     </CoopPageContainer>
   )
 }

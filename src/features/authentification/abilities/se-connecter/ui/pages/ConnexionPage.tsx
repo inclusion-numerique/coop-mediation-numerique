@@ -1,6 +1,8 @@
 import type { Route } from 'next'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 import SigninPanel, {
   type AffichageDeLaConnexion,
@@ -18,12 +20,12 @@ export const ConnexionPage = ({
   <>
     <SkipLinksPortal />
     <Breadcrumbs currentPage="Connexion" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <SigninPanel
         error={error}
         callbackUrl={callbackUrl}
         connexion={connexion}
       />
-    </main>
+    </ContenuPrincipal>
   </>
 )

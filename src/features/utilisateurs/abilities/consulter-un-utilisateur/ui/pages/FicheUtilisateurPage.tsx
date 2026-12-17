@@ -20,8 +20,10 @@ import {
   dateAsDayAndTime,
   dateAsDayAndTimeInTimeZone,
 } from '@/libraries/date'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { numberToString } from '@/libraries/nombre'
 import {
   AdministrationBreadcrumbs,
@@ -105,7 +107,7 @@ export const FicheUtilisateurPage = ({
           },
         ]}
       />
-      <main id={contentId}>
+      <ContenuPrincipal>
         <AdministrationTitle
           icon="fr-icon-user-line"
           actions={
@@ -312,7 +314,7 @@ export const FicheUtilisateurPage = ({
             vide="Aucune mutation enregistrée."
           />
         </AdministrationInfoCard>
-      </main>
+      </ContenuPrincipal>
     </CoopPageContainer>
   )
 }

@@ -10,10 +10,7 @@ import type { ComboBoxData } from '@/libraries/formulaire/fields-components'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { inject } from '@/libraries/nextjs/injection'
 import { pluriel } from '@/libraries/pluriel'
-import {
-  BadgeAvecInfobulle,
-  createDynamicModal,
-} from '@/libraries/ui/components'
+import { createDynamicModal } from '@/libraries/ui/components'
 import { useModalVisibility } from '@/libraries/ui/hooks'
 import { Options } from '@/libraries/ui/primitives'
 import { createToast } from '@/libraries/ui/toast'
@@ -263,13 +260,20 @@ const Fusion = ({ source }: { source: TagAFusionner }) => {
                   {destinationsPossibles.titre}&nbsp;:
                 </div>
                 <div className="fr-flex fr-flex-gap-2v">
-                  {destinationsPossibles.portees.map((portee) => (
-                    <BadgeAvecInfobulle
-                      key={portee}
-                      {...badgeDePortee(portee, null)}
-                      small
-                    />
-                  ))}
+                  {destinationsPossibles.portees.map((portee) => {
+                    const { libelle, classe } = badgeDePortee(portee, null)
+                    return (
+                      <Badge
+                        key={portee}
+                        as="span"
+                        noIcon
+                        small
+                        className={`fr-text--nowrap ${classe}`}
+                      >
+                        {libelle}
+                      </Badge>
+                    )
+                  })}
                 </div>
               </div>
             )}

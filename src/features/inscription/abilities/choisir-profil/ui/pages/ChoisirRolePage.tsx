@@ -89,7 +89,7 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
 
   return (
     <form.AppForm>
-      <div className="fr-border fr-mb-32v fr-p-12v fr-width-full fr-border-radius--8 fr-background-default--grey fr-mt-32v">
+      <div className="fr-border fr-mb-32v fr-p-6v fr-p-md-12v fr-text--break-anywhere fr-width-full fr-border-radius--8 fr-background-default--grey fr-mt-32v">
         <div className="fr-flex fr-direction-column fr-align-items-center">
           <LogoCoop />
           <h1 className="fr-h3 fr-text-title--blue-france fr-mt-10v fr-mb-2v fr-text--center">

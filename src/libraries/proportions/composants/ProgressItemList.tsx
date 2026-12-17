@@ -35,15 +35,13 @@ export const ProgressItemList = ({
       }
     | undefined
 }) => (
-  <div
-    className={classNames('fr-width-full', 'proportions proportions--barres')}
-  >
+  <ul className="fr-raw-list fr-width-full fr-mb-0 proportions proportions--barres">
     {items.map(({ label, count, proportion }, index) => {
       const couleur = color || colors?.[index % colors.length]
       const computedColors = couleur === undefined ? [] : [couleur]
 
       return (
-        <div key={index} className={'proportions__ligne'}>
+        <li key={index} className="proportions__ligne">
           <span
             className={classNames(
               'fr-text--sm',
@@ -53,6 +51,7 @@ export const ProgressItemList = ({
             style={style?.label}
           >
             {label}
+            <span className="fr-sr-only">&nbsp;:</span>
           </span>
           <span
             className={classNames(
@@ -72,6 +71,7 @@ export const ProgressItemList = ({
             )}
             style={style?.proportion}
           >
+            <span className="fr-sr-only">soit </span>
             {numberToPercentage(proportion)}
           </span>
           <ProgressBar
@@ -86,8 +86,8 @@ export const ProgressItemList = ({
             ]}
             colors={computedColors}
           />
-        </div>
+        </li>
       )
     })}
-  </div>
+  </ul>
 )

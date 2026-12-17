@@ -12,14 +12,14 @@ export const CommunesDeResidence = ({
       Commune de résidence des bénéficiaires
     </h3>
     {communes.length === 0 || communes.every((c) => c.count === 0) ? (
-      <div className="fr-text--center fr-background-alt--blue-france fr-p-12v fr-border-radius--8">
+      <p className="fr-text--center fr-background-alt--blue-france fr-p-12v fr-border-radius--8 fr-mb-0">
         Aucune commune de résidence renseignée
-      </div>
+      </p>
     ) : (
       <>
-        <div className="fr-text--bold fr-text--uppercase fr-text--xs fr-text-mention--grey fr-mb-1w">
+        <p className="fr-text--bold fr-text--uppercase fr-text--xs fr-text-mention--grey fr-mb-1w">
           Commune
-        </div>
+        </p>
         <QuantifiedShareList
           order="desc"
           limit={{

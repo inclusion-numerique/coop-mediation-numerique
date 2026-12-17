@@ -5,12 +5,12 @@ import type { RegardDuLecteur, StatutDActivitePublic } from '../../domain'
 export type StatutAffiche = {
   readonly libelle: string
   readonly severite: 'success' | 'warning'
-  readonly infobulle: boolean
+  readonly explique: boolean
 }
 
 export const statutAffiche = (statut: StatutDActivitePublic): StatutAffiche => {
   if (statut._tag === 'Actif') {
-    return { libelle: 'Actif', severite: 'success', infobulle: false }
+    return { libelle: 'Actif', severite: 'success', explique: false }
   }
   return {
     libelle:
@@ -18,7 +18,7 @@ export const statutAffiche = (statut: StatutDActivitePublic): StatutAffiche => {
         ? `Inactif depuis le ${dateAsDay(statut.derniereActivite)}`
         : 'Inactif',
     severite: 'warning',
-    infobulle: true,
+    explique: true,
   }
 }
 

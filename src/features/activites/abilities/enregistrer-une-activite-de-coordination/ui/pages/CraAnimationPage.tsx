@@ -6,8 +6,10 @@ import type {
   VisibiliteDuTagDuCra,
 } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
 import type { DefaultValues } from '@/libraries/formulaire'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import type { SelectOption } from '@/libraries/ui'
 import { BackButtonWithModal, CoopBreadcrumbs } from '@/libraries/ui/components'
 import { RequiredFieldsDisclaimer } from '@/libraries/ui/form'
@@ -41,7 +43,7 @@ const CraAnimationPage = ({
       modalContent="Êtes-vous sûr de vouloir quitter votre compte-rendu d’activité sans enregistrer ?"
     />
 
-    <main id={contentId}>
+    <ContenuPrincipal>
       <h1 className="fr-h2 fr-text-title--blue-france fr-mb-2v fr-mt-4v">
         Animation (aide, réunion, moment d’échange...)
       </h1>
@@ -64,7 +66,7 @@ const CraAnimationPage = ({
         initialTagsOptions={initialTagsOptions}
         retour={retour}
       />
-    </main>
+    </ContenuPrincipal>
   </div>
 )
 

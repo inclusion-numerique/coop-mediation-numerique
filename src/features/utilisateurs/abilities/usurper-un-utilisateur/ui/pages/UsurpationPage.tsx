@@ -1,7 +1,9 @@
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   AdministrationBreadcrumbs,
   AdministrationTitle,
@@ -25,7 +27,7 @@ export const UsurpationPage = ({
   <CoopPageContainer>
     <SkipLinksPortal />
     <AdministrationBreadcrumbs currentPage="Usurpation" />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <AdministrationTitle icon="ri-spy-line">
         Usurpation d’utilisateurs de test
       </AdministrationTitle>
@@ -80,6 +82,6 @@ export const UsurpationPage = ({
           </div>
         </div>
       )}
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

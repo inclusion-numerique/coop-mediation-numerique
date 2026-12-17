@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { Options } from './Options'
 
 const meta: Meta<typeof Options<string>> = {
@@ -38,4 +39,17 @@ export const SansResultat: Story = {
 export const AvecPied: Story = {
   name: 'Avec une issue sous les résultats',
   args: { footer: 'Ajouter une commune' },
+}
+
+export const OptionActive: Story = {
+  name: 'L’option active se repère par un contour',
+  tags: ['interaction'],
+  args: { selectedItem: 'Paris', highlightedItem: 'Lyon' },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas
+        .getAllByRole('listitem')
+        .map((option) => getComputedStyle(option).outlineStyle),
+    ).toEqual(['solid', 'none', 'none'])
+  },
 }

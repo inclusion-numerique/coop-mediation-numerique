@@ -11,7 +11,7 @@ export const RECHERCHER_DES_TAGS_DU_CRA_KEY = keyFor<
 export type BadgeDuTag = {
   readonly libelle: string
   readonly classe: string
-  readonly infobulle: string | null
+  readonly precision: string | null
 }
 
 export type TagDuCra = {

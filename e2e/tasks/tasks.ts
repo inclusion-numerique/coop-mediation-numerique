@@ -1,5 +1,6 @@
 import { createApiClient } from '@e2e/tasks/handlers/client-api.tasks'
 import { createInvitation } from '@e2e/tasks/handlers/create-invitation'
+import { partagerLesStatistiques } from '@e2e/tasks/handlers/partage-de-statistiques.tasks'
 import { preparerLesPersonas } from '@e2e/tasks/handlers/personas.tasks'
 import {
   connectRdvAccountFor,
@@ -24,6 +25,7 @@ export const tasks = {
   createSession,
   deleteSession,
   preparerLesPersonas,
+  partagerLesStatistiques,
   createInvitation,
   createApiClient,
   createCoordinateurFor,

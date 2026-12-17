@@ -9,7 +9,7 @@ export const Verify = ({ email }: { email: string | undefined }) => (
       <picture>
         <img
           src={getAssetUrl(mailSend)}
-          alt="Boite email"
+          alt=""
           style={{ textAlign: 'center', width: 96 }}
         />
       </picture>

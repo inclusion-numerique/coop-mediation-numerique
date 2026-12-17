@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { contactEmail, projectTitle } from '@/configuration/projet'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { Breadcrumbs } from '@/libraries/ui/components'
 
 export const AccessibilitePage = () => (
@@ -9,10 +11,7 @@ export const AccessibilitePage = () => (
     <SkipLinksPortal />
     <Breadcrumbs currentPage="Accessibilité" />
 
-    <main
-      id={contentId}
-      className="fr-container landing-main-container fr-my-8w"
-    >
+    <ContenuPrincipal className="fr-container landing-main-container fr-my-8w">
       <h1>Déclaration d’accessibilité</h1>
       <p>
         Établie le <span>15 novembre 2024</span>, mise à jour le{' '}
@@ -131,6 +130,6 @@ export const AccessibilitePage = () => (
         </a>
         .
       </p>
-    </main>
+    </ContenuPrincipal>
   </div>
 )

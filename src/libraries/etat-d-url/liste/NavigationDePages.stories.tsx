@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { NavigationDePages } from './NavigationDePages'
 
 const vers = (page: number) => `?page=${page}`
@@ -29,6 +30,10 @@ type Story = StoryObj<typeof NavigationDePages>
 export const PremierePage: Story = {
   name: 'Première page',
   args: { liens: premierePage },
+  play: async ({ canvas }) => {
+    const { tagName } = canvas.getByRole('list')
+    await expect(tagName).toBe('OL')
+  },
 }
 
 export const AuMilieu: Story = {

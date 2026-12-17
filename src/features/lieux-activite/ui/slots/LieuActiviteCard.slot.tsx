@@ -95,7 +95,6 @@ const LieuActiviteCard = <T extends string>({
           nom={carte.nom}
           status={carte.statutCartographie}
           structureCartographieNationaleId={lieu.identifiantCartographie}
-          structureId={lieu.id}
           className="fr-lieu-activite-card__au-dessus"
         />
         <Tag small className="fr-lieu-activite-card__au-dessus">

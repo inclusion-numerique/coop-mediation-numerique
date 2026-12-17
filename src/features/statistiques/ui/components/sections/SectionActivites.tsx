@@ -1,12 +1,57 @@
 'use client'
 
 import Button from '@codegouvfr/react-dsfr/Button'
-import { SegmentedControl } from '@codegouvfr/react-dsfr/SegmentedControl'
-import { Fragment, type ReactNode, useRef, useState } from 'react'
-import { CaptureButton } from '@/libraries/ui/components'
+import { type ReactNode, useRef, useState } from 'react'
+import {
+  BoutonDInformation,
+  CaptureButton,
+  InformationDepliable,
+  TexteDInformation,
+} from '@/libraries/ui/components'
+import {
+  ListeDOnglets,
+  type Onglet,
+  Onglets,
+  PanneauDOnglet,
+} from '@/libraries/ui/primitives'
 
 type AccompagnementCategory = 'thematiques' | 'demarches' | 'tags'
 type StructuresCategory = 'lieux' | 'communes'
+
+const ONGLETS_DES_THEMATIQUES: readonly Onglet<AccompagnementCategory>[] = [
+  { valeur: 'thematiques', libelle: 'Médiation numérique' },
+  { valeur: 'demarches', libelle: 'Démarches administratives' },
+  {
+    valeur: 'tags',
+    libelle: (
+      <>
+        <span className="ri-price-tag-3-line fr-mr-2v" aria-hidden />
+        Tags spécifiques
+      </>
+    ),
+  },
+]
+
+const ONGLETS_DES_LIEUX: readonly Onglet<StructuresCategory>[] = [
+  {
+    valeur: 'lieux',
+    libelle: (
+      <>
+        <span className="ri-home-office-line fr-mr-2v" aria-hidden />
+        Par lieux d'activités
+      </>
+    ),
+  },
+  {
+    valeur: 'communes',
+    libelle: (
+      <>
+        <span className="ri-road-map-line fr-mr-2v" aria-hidden />
+        Par communes
+      </>
+    ),
+  },
+]
 
 export const SectionActivites = ({
   wording = 'personnel',
@@ -44,7 +89,13 @@ export const SectionActivites = ({
   const [structuresCategory, setStructuresCategory] =
     useState<StructuresCategory>('lieux')
 
-  const accompagnementCategories = [
+  const accompagnementCategories: {
+    category: AccompagnementCategory
+    title: string
+    description: string
+    contenu: ReactNode
+    actions?: ReactNode
+  }[] = [
     {
       category: 'thematiques',
       title: 'Thématiques des accompagnements de médiation numérique',
@@ -108,91 +159,53 @@ export const SectionActivites = ({
         {types}
       </div>
       <div
-        className="fr-border fr-p-4w fr-mb-3w fr-border-radius--16 fr-background-default--grey fr-border-radius--16"
+        className="fr-border fr-p-2w fr-p-md-4w fr-mb-3w fr-border-radius--16 fr-background-default--grey fr-border-radius--16"
         ref={captureThematiquesAccompagnementsRef}
       >
-        <div className="fr-flex">
-          <SegmentedControl
-            className="fr-md-col fr-flex-grow-1 fr-min-width-0 fr-ml-auto"
-            hideLegend
-            legend="Bascule entre les thématiques"
-            segments={[
-              {
-                label: 'Médiation numérique',
-                nativeInputProps: {
-                  checked: accompagnementCategory === 'thematiques',
-                  onChange: () => setAccompagnementCategory('thematiques'),
-                },
-              },
-              {
-                label: 'Démarches administratives',
-                nativeInputProps: {
-                  checked: accompagnementCategory === 'demarches',
-                  onChange: () => setAccompagnementCategory('demarches'),
-                },
-              },
-              {
-                label: (
-                  <>
-                    <span className="ri-price-tag-3-line" aria-hidden />
-                    &ensp;Tags spécifiques
-                  </>
-                ),
-                nativeInputProps: {
-                  checked: accompagnementCategory === 'tags',
-                  onChange: () => setAccompagnementCategory('tags'),
-                },
-              },
-            ]}
-          />
-          <span className="fr-no-print">
-            <CaptureButton
-              captureRef={captureThematiquesAccompagnementsRef}
-              captureName="thematiques-accompagnements"
-              title="Télécharger l’image des thematiques d’accompagnements"
-              iconId="fr-icon-download-line"
-              size="small"
-              priority="tertiary no outline"
+        <Onglets
+          valeur={accompagnementCategory}
+          onglets={ONGLETS_DES_THEMATIQUES}
+          onChange={setAccompagnementCategory}
+        >
+          <div className="fr-flex fr-justify-content-space-between fr-flex-gap-2v">
+            <ListeDOnglets
+              libelle="Affichage des thématiques des accompagnements"
+              onglets={ONGLETS_DES_THEMATIQUES}
             />
-          </span>
-        </div>
-        <hr className="fr-separator-8v" />
-        {accompagnementCategories.map(
-          ({ category, title, description, contenu, actions }) =>
-            category === accompagnementCategory && (
-              <Fragment key={category}>
-                <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-mb-6v">
-                  <div className="fr-mb-0 fr-flex fr-align-items-center">
-                    <h3 className="fr-text--md fr-mb-0">{title}</h3>
-                    <Button
-                      className="fr-px-1v fr-ml-1v fr-no-print"
-                      title={`Plus d’information à propos des ${title.toLowerCase()}`}
-                      aria-label={`Plus d’information à propos des ${title.toLowerCase()}`}
-                      priority="tertiary no outline"
-                      size="small"
-                      type="button"
-                      aria-describedby={`tooltip-accompagnement-${category}`}
-                    >
-                      <span
-                        className="ri-information-line fr-text--lg"
-                        aria-hidden
+            <span className="fr-no-print">
+              <CaptureButton
+                captureRef={captureThematiquesAccompagnementsRef}
+                captureName="thematiques-accompagnements"
+                title="Télécharger l’image des thematiques d’accompagnements"
+                iconId="fr-icon-download-line"
+                size="small"
+                priority="tertiary no outline"
+              />
+            </span>
+          </div>
+          <hr className="fr-separator-8v" />
+          {accompagnementCategories.map(
+            ({ category, title, description, contenu, actions }) => (
+              <PanneauDOnglet key={category} valeur={category} libelle={title}>
+                <InformationDepliable>
+                  <div className="fr-flex fr-align-items-center fr-justify-content-space-between fr-mb-1w">
+                    <div className="fr-mb-0 fr-flex fr-align-items-center">
+                      <h3 className="fr-text--md fr-mb-0">{title}</h3>
+                      <BoutonDInformation
+                        libelle={`Plus d’information à propos des ${title.toLowerCase()}`}
                       />
-                    </Button>
-                    <span
-                      className="fr-tooltip fr-placement"
-                      id={`tooltip-accompagnement-${category}`}
-                      role="tooltip"
-                      aria-hidden
-                    >
-                      {description}
-                    </span>
+                    </div>
+                    <div className="fr-no-print">{actions}</div>
                   </div>
-                  <div className="fr-no-print">{actions && actions}</div>
-                </div>
-                {contenu}
-              </Fragment>
+                  <TexteDInformation>
+                    <p className="fr-text--sm fr-mb-0">{description}</p>
+                  </TexteDInformation>
+                </InformationDepliable>
+                <div className="fr-mt-2w">{contenu}</div>
+              </PanneauDOnglet>
             ),
-        )}
+          )}
+        </Onglets>
       </div>
       <div
         className="fr-border fr-p-8v fr-pb-10v fr-mb-3w fr-border-radius--16 fr-background-default--grey fr-border-radius--16 fr-position-relative"
@@ -218,7 +231,11 @@ export const SectionActivites = ({
           {canauxEtDurees}
         </div>
         {(!!lieux || !!communes) && (
-          <>
+          <Onglets
+            valeur={structuresCategory}
+            onglets={ONGLETS_DES_LIEUX}
+            onChange={setStructuresCategory}
+          >
             <hr className="fr-separator-1px fr-my-5w" />
             <div className="fr-flex fr-direction-column fr-direction-md-row fr-align-items-md-center fr-justify-content-space-between fr-flex-gap-4v fr-mb-4v">
               <h3 className="fr-text--md fr-mb-0">
@@ -227,40 +244,25 @@ export const SectionActivites = ({
                   ? "lieux d'activités"
                   : 'communes'}
               </h3>
-              <SegmentedControl
-                hideLegend
-                legend="Bascule entre lieux et communes"
-                segments={[
-                  {
-                    label: (
-                      <>
-                        <span className="ri-home-office-line" aria-hidden />
-                        &ensp;Par lieux d'activités
-                      </>
-                    ),
-                    nativeInputProps: {
-                      checked: structuresCategory === 'lieux',
-                      onChange: () => setStructuresCategory('lieux'),
-                    },
-                  },
-                  {
-                    label: (
-                      <>
-                        <span className="ri-road-map-line" aria-hidden />
-                        &ensp;Par communes
-                      </>
-                    ),
-                    nativeInputProps: {
-                      checked: structuresCategory === 'communes',
-                      onChange: () => setStructuresCategory('communes'),
-                    },
-                  },
-                ]}
+              <ListeDOnglets
+                className="fr-flex-shrink-0"
+                libelle="Affichage du nombre d’accompagnements"
+                onglets={ONGLETS_DES_LIEUX}
               />
             </div>
-            {structuresCategory === 'lieux' && lieux}
-            {structuresCategory === 'communes' && communes}
-          </>
+            <PanneauDOnglet
+              valeur="lieux"
+              libelle="Nombre d’accompagnements par lieux d’activités"
+            >
+              {lieux}
+            </PanneauDOnglet>
+            <PanneauDOnglet
+              valeur="communes"
+              libelle="Nombre d’accompagnements par communes"
+            >
+              {communes}
+            </PanneauDOnglet>
+          </Onglets>
         )}
         <span className="fr-no-print fr-position-absolute fr-top-0 fr-right-0 fr-p-4v">
           <CaptureButton

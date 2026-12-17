@@ -1,6 +1,8 @@
 import classNames from 'classnames'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import {
   BackButton,
   CoopBreadcrumbs,
@@ -36,7 +38,7 @@ export const OutilPage = ({
       currentPage={title}
     />
     <SkipLinksPortal />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <BackButton />
       {emplacements.avis}
       {notice ? <ComingSoon text={notice} /> : null}
@@ -68,6 +70,6 @@ export const OutilPage = ({
         </div>
         {!!more && <div className=" fr-col-12">{more}</div>}
       </section>
-    </main>
+    </ContenuPrincipal>
   </CoopPageContainer>
 )

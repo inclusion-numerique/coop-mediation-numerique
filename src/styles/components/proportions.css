@@ -1,4 +1,5 @@
 .proportions {
+  position: relative;
   width: 100%;
   padding: 0;
   display: grid;
@@ -15,7 +16,11 @@
 }
 
 .proportions__ligne {
-  display: contents;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: inherit;
+  align-items: center;
 }
 
 .proportions__libelle {

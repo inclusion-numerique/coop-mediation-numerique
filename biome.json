@@ -23,7 +23,8 @@
     "rules": {
       "preset": "none",
       "a11y": {
-        "recommended": true
+        "recommended": true,
+        "noRedundantRoles": "off"
       },
       "performance": {
         "noReExportAll": "error"
@@ -232,7 +233,12 @@
     {
       "includes": ["src/features/navigation/ui/slots/Header.slot.tsx"],
       "linter": {
-        "rules": { "a11y": { "useAriaPropsSupportedByRole": "off" } }
+        "rules": {
+          "a11y": {
+            "noInteractiveElementToNoninteractiveRole": "off",
+            "useAriaPropsSupportedByRole": "off"
+          }
+        }
       }
     },
     {

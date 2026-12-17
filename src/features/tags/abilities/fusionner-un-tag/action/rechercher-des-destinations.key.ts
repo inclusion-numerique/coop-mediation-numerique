@@ -22,7 +22,7 @@ export type DestinationAffichee = {
     readonly badge: {
       readonly libelle: string
       readonly classe: string
-      readonly infobulle: string | null
+      readonly precision: string | null
     }
   }
   readonly accompagnements: number

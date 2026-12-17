@@ -67,6 +67,10 @@
     {
       "spec": "src/app/coop/(sidemenu-layout)/mes-outils/[slug]/page.test.ts",
       "duration": 6000
+    },
+    {
+      "spec": "e2e/accessibilite.e2e.ts",
+      "duration": 56000
     }
   ]
 }

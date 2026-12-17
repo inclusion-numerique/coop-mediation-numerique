@@ -167,7 +167,7 @@ const CraPartenariatForm = ({
               isPending={isPending}
               options={ECHELON_TERRITORIAL_OPTIONS}
               className="fr-py-4v"
-              placeholder="Sélectionnez l’échelon territorial du partenariat"
+              placeholder="Choisir un échelon"
               label="Échelon territorial du partenariat"
             />
           )}
@@ -230,7 +230,7 @@ const CraPartenariatForm = ({
                           isPending={isPending}
                           options={TYPE_DE_STRUCTURE_PARTENAIRE_OPTIONS}
                           className="fr-py-4v"
-                          placeholder="Sélectionnez le type de structure"
+                          placeholder="Choisir"
                           label={
                             <>
                               Type de la structure partenaire <RedAsterisk />

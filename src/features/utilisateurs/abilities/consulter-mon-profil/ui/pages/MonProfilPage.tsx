@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { CoopBreadcrumbs } from '@/libraries/ui/components'
 import type { IdentiteDuProfil } from '../../../../ui/presenters/mon-profil.presenter'
 import { CarteInformationsProConnect } from '../components/CarteInformationsProConnect'
@@ -23,7 +25,7 @@ export const MonProfilPage = ({
     <SkipLinksPortal />
     <div className="fr-container fr-container--800 fr-pb-16w">
       <CoopBreadcrumbs currentPage="Mon profil" />
-      <main id={contentId}>
+      <ContenuPrincipal>
         <div className="fr-flex fr-flex-wrap fr-direction-row fr-align-items-center fr-flex-gap-4v fr-my-12v">
           <span
             className="ri-account-circle-line fr-line-height-1 fr-text-label--blue-france fr-background-alt--blue-france fr-p-2w fr-m-0 fr-border-radius--8"
@@ -41,7 +43,7 @@ export const MonProfilPage = ({
         <Section>{sections.contrats}</Section>
         <Section>{sections.mediation}</Section>
         <Section>{sections.suppression}</Section>
-      </main>
+      </ContenuPrincipal>
     </div>
   </>
 )

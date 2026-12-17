@@ -8,22 +8,41 @@ import { FilterFooter } from './FilterFooter'
 import TriggerButton from './TriggerButton'
 import { useEtiquettesActives } from './use-etiquettes-actives'
 
+const avecLesChoix = (nom: string, choix: readonly string[]) =>
+  choix.length === 0 ? undefined : `${nom} : ${choix.join(', ')}`
+
 export const FiltresEnPopover = ({
   titre,
   filtres,
   resume,
+  choix,
+  nomDuBouton = avecLesChoix,
+  objet,
   largeur,
   children,
 }: {
   titre: string
   filtres: readonly FiltreQuelconque[]
   resume?: (libelles: readonly string[]) => string
+  choix?: readonly string[] | undefined
+  nomDuBouton?: (
+    affiche: string,
+    choix: readonly string[],
+  ) => string | undefined
+  objet?: string | undefined
   largeur?: number
   children: ReactNode
 }) => {
   const registre = useRegistreDeFiltres()
   const [ouvert, setOuvert] = useState(false)
   const actives = useEtiquettesActives(filtres)
+
+  const affiche =
+    actives.length === 0
+      ? titre
+      : (resume?.(actives) ?? `${titre} · ${actives.length}`)
+  const nommes = choix ?? actives
+  const choixAJour = nommes.length === actives.length ? nommes : []
 
   const fermerApres = (action: () => void) => () => {
     action()
@@ -38,10 +57,12 @@ export const FiltresEnPopover = ({
       onInteractOutside={fermerApres(registre.valider)}
       onEscapeKeyDown={fermerApres(registre.valider)}
       trigger={
-        <TriggerButton isOpen={ouvert} isFilled={actives.length > 0}>
-          {actives.length === 0
-            ? titre
-            : (resume?.(actives) ?? `${titre} · ${actives.length}`)}
+        <TriggerButton
+          isOpen={ouvert}
+          isFilled={actives.length > 0}
+          nom={nomDuBouton(affiche, choixAJour)}
+        >
+          {affiche}
         </TriggerButton>
       }
     >
@@ -55,7 +76,10 @@ export const FiltresEnPopover = ({
           action={fermerApres(registre.valider)}
         >
           {children}
-          <FilterFooter onClearFilters={fermerApres(registre.effacer)} />
+          <FilterFooter
+            objet={objet}
+            onClearFilters={fermerApres(registre.effacer)}
+          />
         </form>
       </ChampsDeFiltres>
     </Popover>

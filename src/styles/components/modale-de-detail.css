@@ -72,7 +72,7 @@ dialog.modale-de-detail {
 }
 
 .tableau-des-activites__lieu {
+  min-width: 140px;
   max-width: 209px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }

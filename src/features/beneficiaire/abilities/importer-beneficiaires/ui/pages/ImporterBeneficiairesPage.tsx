@@ -1,7 +1,9 @@
 import documentPictogram from '@codegouvfr/react-dsfr/dsfr/artwork/pictograms/document/document.svg'
 import { getAssetUrl } from '@codegouvfr/react-dsfr/tools/getAssetUrl'
-import { contentId } from '@/libraries/liens-d-evitement'
-import { SkipLinksPortal } from '@/libraries/liens-d-evitement/composants'
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { BackButton, CoopBreadcrumbs } from '@/libraries/ui/components'
 import UploadBeneficiaireFileForm from '../forms/UploadBeneficiaireFileForm'
 
@@ -18,7 +20,7 @@ export const ImporterBeneficiairesPage = () => (
       currentPage="Importer des bénéficiaires"
       className="fr-mb-12v"
     />
-    <main id={contentId}>
+    <ContenuPrincipal>
       <BackButton />
       <h1 className="fr-h3 fr-text-title--blue-france fr-mb-2v">
         Importer des bénéficiaires
@@ -91,6 +93,6 @@ export const ImporterBeneficiairesPage = () => (
       </div>
       <hr className="fr-separator-12v" />
       <UploadBeneficiaireFileForm />
-    </main>
+    </ContenuPrincipal>
   </div>
 )

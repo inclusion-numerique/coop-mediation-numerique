@@ -13,7 +13,7 @@ export const CanauxImprimes = ({
     <small role="note" className="fr-mb-6v fr-display-block">
       Répartition des accompagnements enregistrées par canal.
     </small>
-    <div className="fr-flex fr-align-items-center">
+    <div className="fr-flex fr-direction-column fr-direction-sm-row fr-align-items-center">
       <AccompagnementPieChart
         size={128}
         data={typeLieu}

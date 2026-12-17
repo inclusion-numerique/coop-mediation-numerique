@@ -22,7 +22,7 @@ const ConseillerNumeriqueRoleNotice = ({
       className="flex-shrink-0"
       src="/images/iconographie/profil-conseiller-numerique.svg"
     />
-    <div>
+    <div className="fr-min-width-0 fr-text--break-anywhere">
       <p className="fr-text--bold fr-mb-0">
         Vous avez été identifié en tant que{' '}
         {profilInscriptionLabels[conseillerNumeriqueRole].toLowerCase()}

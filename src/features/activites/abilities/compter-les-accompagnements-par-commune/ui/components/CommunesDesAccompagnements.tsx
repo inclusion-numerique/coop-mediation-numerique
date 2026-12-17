@@ -8,14 +8,14 @@ export const CommunesDesAccompagnements = ({
   communes: ReturnType<typeof parCommunePresentes>
 }) =>
   communes.length === 0 || communes.every((c) => c.count === 0) ? (
-    <div className="fr-text--center fr-background-alt--blue-france fr-p-12v fr-border-radius--8">
+    <p className="fr-text--center fr-background-alt--blue-france fr-p-12v fr-border-radius--8 fr-mb-0">
       Aucun accompagnement renseigné dans une commune
-    </div>
+    </p>
   ) : (
     <>
-      <div className="fr-text--bold fr-text--uppercase fr-text--xs fr-text-mention--grey fr-mb-2v">
+      <p className="fr-text--bold fr-text--uppercase fr-text--xs fr-text-mention--grey fr-mb-2v">
         Communes
-      </div>
+      </p>
       <QuantifiedShareList
         limit={{
           showLabel: 'Voir toutes les communes',

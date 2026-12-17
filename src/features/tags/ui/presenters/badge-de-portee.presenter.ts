@@ -11,7 +11,7 @@ const APPARENCE: Record<TypeDePortee, { libelle: string; classe: string }> = {
 export type BadgeDePortee = {
   readonly libelle: string
   readonly classe: string
-  readonly infobulle: string | null
+  readonly precision: string | null
 }
 
 export const badgeDePortee = (
@@ -20,10 +20,10 @@ export const badgeDePortee = (
 ): BadgeDePortee => {
   const { libelle, classe } = APPARENCE[portee]
   return equipe === null
-    ? { libelle, classe, infobulle: null }
+    ? { libelle, classe, precision: null }
     : {
         libelle: `${libelle} ${equipe.numero}`,
         classe,
-        infobulle: `Équipe ${equipe.numero} - Coordonnée par ${equipe.coordonneePar}`,
+        precision: `Équipe ${equipe.numero} - Coordonnée par ${equipe.coordonneePar}`,
       }
 }

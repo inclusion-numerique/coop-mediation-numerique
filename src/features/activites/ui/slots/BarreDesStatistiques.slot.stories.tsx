@@ -103,7 +103,7 @@ const tagTrouve: Decorator = (Story) => (
         badge: {
           libelle: 'Tag personnel',
           classe: 'fr-text-mention--grey',
-          infobulle: null,
+          precision: null,
         },
       },
     ])}
