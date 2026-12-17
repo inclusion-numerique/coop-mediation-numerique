@@ -76,13 +76,11 @@ const PrendreRendezVousAvecBeneficiaireButton = ({
   if (departEnAttente !== null) {
     return (
       <div className="fr-width-full">
-        <div role="status">
-          <Alert
-            severity="warning"
-            small
-            description={departEnAttente.avertissement}
-          />
-        </div>
+        <Alert
+          severity="warning"
+          small
+          description={departEnAttente.avertissement}
+        />
         <Button
           className="fr-mt-4v"
           size="small"
