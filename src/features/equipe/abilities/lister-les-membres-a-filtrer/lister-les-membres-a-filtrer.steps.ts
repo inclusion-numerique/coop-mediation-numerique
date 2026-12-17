@@ -106,7 +106,7 @@ When('je liste les membres à filtrer de {string}', async (nom: string) => {
     demandeur: MediateurId(demandeur.mediateurId),
     recherche: null,
   })
-  etat.listes = membres.data
+  etat.listes = membres.data.membres
 })
 
 Then('les membres à filtrer sont {string}', (attendus: string) => {

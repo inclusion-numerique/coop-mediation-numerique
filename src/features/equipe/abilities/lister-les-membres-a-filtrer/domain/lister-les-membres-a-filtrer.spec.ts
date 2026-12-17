@@ -232,12 +232,15 @@ describe('lister les membres à filtrer', () => {
       }),
     ).toEqual({
       success: true,
-      data: [
-        { ...demandeur, situation: 'Demandeur' },
-        { ...katherine.membre, situation: 'Membre' },
-        { ...ada.membre, situation: 'Membre' },
-        { ...grace.membre, situation: 'AncienMembre' },
-      ],
+      data: {
+        membres: [
+          { ...demandeur, situation: 'Demandeur' },
+          { ...katherine.membre, situation: 'Membre' },
+          { ...ada.membre, situation: 'Membre' },
+          { ...grace.membre, situation: 'AncienMembre' },
+        ],
+        total: 4,
+      },
     })
   })
 
@@ -250,10 +253,13 @@ describe('lister les membres à filtrer', () => {
       }),
     ).toEqual({
       success: true,
-      data: [
-        { ...anonyme.membre, situation: 'Membre' },
-        { ...helene.membre, situation: 'Membre' },
-      ],
+      data: {
+        membres: [
+          { ...anonyme.membre, situation: 'Membre' },
+          { ...helene.membre, situation: 'Membre' },
+        ],
+        total: 2,
+      },
     })
   })
 
@@ -266,10 +272,13 @@ describe('lister les membres à filtrer', () => {
       }),
     ).toEqual({
       success: true,
-      data: [
-        { ...adaHopper.membre, situation: 'Membre' },
-        { ...graceHopper.membre, situation: 'Membre' },
-      ],
+      data: {
+        membres: [
+          { ...adaHopper.membre, situation: 'Membre' },
+          { ...graceHopper.membre, situation: 'Membre' },
+        ],
+        total: 2,
+      },
     })
   })
 
@@ -280,7 +289,7 @@ describe('lister les membres à filtrer', () => {
         demandeur: demandeur.mediateurId,
         recherche: null,
       }),
-    ).toEqual({ success: true, data: [] })
+    ).toEqual({ success: true, data: { membres: [], total: 0 } })
   })
 
   it('trouve un membre par son nom, sans tenir compte des accents', async () => {
@@ -292,7 +301,7 @@ describe('lister les membres à filtrer', () => {
       }),
     ).toEqual({
       success: true,
-      data: [{ ...helene.membre, situation: 'Membre' }],
+      data: { membres: [{ ...helene.membre, situation: 'Membre' }], total: 1 },
     })
   })
 
@@ -305,14 +314,17 @@ describe('lister les membres à filtrer', () => {
       }),
     ).toEqual({
       success: true,
-      data: [
-        { ...helene.membre, situation: 'Membre' },
-        { ...dupreGrace.membre, situation: 'Membre' },
-      ],
+      data: {
+        membres: [
+          { ...helene.membre, situation: 'Membre' },
+          { ...dupreGrace.membre, situation: 'Membre' },
+        ],
+        total: 2,
+      },
     })
   })
 
-  it('ne rend que les dix premiers membres trouvés', async () => {
+  it('ne rend que les dix premiers membres trouvés, et dit combien le sont', async () => {
     expect(
       await listerParmi(onze)({
         equipe,
@@ -321,18 +333,21 @@ describe('lister les membres à filtrer', () => {
       }),
     ).toEqual({
       success: true,
-      data: [
-        { ...mediateurCinq.membre, situation: 'Membre' },
-        { ...mediateurDeux.membre, situation: 'Membre' },
-        { ...mediateurDix.membre, situation: 'Membre' },
-        { ...mediateurHuit.membre, situation: 'Membre' },
-        { ...mediateurNeuf.membre, situation: 'Membre' },
-        { ...mediateurOnze.membre, situation: 'Membre' },
-        { ...mediateurQuatre.membre, situation: 'Membre' },
-        { ...mediateurSept.membre, situation: 'Membre' },
-        { ...mediateurSix.membre, situation: 'Membre' },
-        { ...mediateurTrois.membre, situation: 'Membre' },
-      ],
+      data: {
+        membres: [
+          { ...mediateurCinq.membre, situation: 'Membre' },
+          { ...mediateurDeux.membre, situation: 'Membre' },
+          { ...mediateurDix.membre, situation: 'Membre' },
+          { ...mediateurHuit.membre, situation: 'Membre' },
+          { ...mediateurNeuf.membre, situation: 'Membre' },
+          { ...mediateurOnze.membre, situation: 'Membre' },
+          { ...mediateurQuatre.membre, situation: 'Membre' },
+          { ...mediateurSept.membre, situation: 'Membre' },
+          { ...mediateurSix.membre, situation: 'Membre' },
+          { ...mediateurTrois.membre, situation: 'Membre' },
+        ],
+        total: 11,
+      },
     })
   })
 })

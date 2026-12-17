@@ -31,7 +31,7 @@ const meta: Meta<typeof BarreDesStatistiques> = {
         choisies: [],
       },
       tags: aucunChoix,
-      mediateurs: aucunChoix,
+      mediateurs: { ...aucunChoix, total: 0 },
     },
     periode: {},
     coordinateur: true,
@@ -49,12 +49,15 @@ type Scenario = Parameters<NonNullable<Story['play']>>[0]
 const mediateursTrouves: Decorator = (Story) => (
   <ActionTemoin
     bind={RECHERCHER_DES_MEDIATEURS_DES_ACTIVITES_KEY}
-    reponse={ServerActionSuccess([
-      {
-        value: 'c0000000-0000-4000-8000-000000000001',
-        label: 'Camille Exemple',
-      },
-    ])}
+    reponse={ServerActionSuccess({
+      options: [
+        {
+          value: 'c0000000-0000-4000-8000-000000000001',
+          label: 'Camille Exemple',
+        },
+      ],
+      total: 5,
+    })}
   >
     {Story()}
   </ActionTemoin>
@@ -162,6 +165,19 @@ export const ParMediateur: Story = {
     await expect(donneesEnvoyees(scenario.canvas)).toContainEqual({
       recherche: 'Cam',
     })
+  },
+}
+
+export const RechercheTronquee: Story = {
+  name: 'Une recherche tronquée invite à la préciser',
+  decorators: [mediateursTrouves],
+  play: async (scenario) => {
+    await cliquer(scenario, 'Médiateur')
+    await saisirDans(scenario, 'Rechercher un médiateur', 'Cam')
+
+    await screen.findByText(
+      '4 médiateurs ne sont pas affichés, précisez votre recherche',
+    )
   },
 }
 

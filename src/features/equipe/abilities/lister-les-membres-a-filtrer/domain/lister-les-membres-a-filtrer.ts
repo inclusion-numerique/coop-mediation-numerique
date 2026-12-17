@@ -2,7 +2,7 @@ import { type Result, success } from '@/libraries/result'
 import type { MediateurId } from '../../../domain/identifiants/mediateur-id'
 import {
   type EquipeAFiltrer,
-  type MembreAFiltrer,
+  type MembresAFiltrer,
   membresDansLOrdre,
 } from './membre-a-filtrer'
 import type { ListerLesMembresAFiltrerPorts } from './ports'
@@ -21,8 +21,8 @@ export const listerLesMembresAFiltrer =
     readonly equipe: EquipeAFiltrer | null
     readonly demandeur: MediateurId | null
     readonly recherche: string | null
-  }): Promise<Result<readonly MembreAFiltrer[], never>> => {
-    if (equipe === null) return success([])
+  }): Promise<Result<MembresAFiltrer, never>> => {
+    if (equipe === null) return success({ membres: [], total: 0 })
 
     const [identiteDuDemandeur, membres] = await Promise.all([
       demandeur === null ? null : lireLeDemandeur(demandeur),
@@ -33,7 +33,7 @@ export const listerLesMembresAFiltrer =
 
     return success(
       recherche === null
-        ? dansLOrdre
+        ? { membres: dansLOrdre, total: dansLOrdre.length }
         : membresRecherches(dansLOrdre, recherche),
     )
   }

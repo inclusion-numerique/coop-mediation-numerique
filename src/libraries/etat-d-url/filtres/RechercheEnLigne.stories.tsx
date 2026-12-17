@@ -51,6 +51,37 @@ export const Ouverte: Story = {
   },
 }
 
+const lieuxNonAffiches = {
+  total: 8,
+  message: ({ nombre }: { nombre: number }) =>
+    `${nombre} lieux ne sont pas affichés, saisissez un nom`,
+}
+
+export const Tronquee: Story = {
+  name: 'Suggestions tronquées',
+  args: { troncature: lieuxNonAffiches },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole('combobox'))
+    await expect(
+      await screen.findByText('6 lieux ne sont pas affichés, saisissez un nom'),
+    ).toBeVisible()
+  },
+}
+
+export const TronqueeAnnoncee: Story = {
+  name: 'La troncature est annoncée aux lecteurs d’écran',
+  tags: ['interaction'],
+  args: { troncature: lieuxNonAffiches },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(await canvas.findByRole('combobox'))
+    await expect(
+      await canvas.findByText(
+        '2 résultats, 6 lieux ne sont pas affichés, saisissez un nom',
+      ),
+    ).toHaveAttribute('role', 'status')
+  },
+}
+
 export const SansResultat: Story = {
   name: 'Aucun résultat',
   tags: ['interaction'],

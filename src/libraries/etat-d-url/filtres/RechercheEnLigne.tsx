@@ -15,7 +15,16 @@ import {
 } from './combo-box-de-recherche'
 import { useChampDeFiltre } from './conteneur-de-filtres'
 import { FilterSelection } from './FilterSelection'
+import { suggestionsNonAffichees } from './non-affichees'
 import { useFiltre } from './use-filtre'
+
+type Troncature = {
+  readonly total: number
+  readonly message: (nonAffichees: {
+    nombre: number
+    enRecherche: boolean
+  }) => string
+}
 
 export const RechercheEnLigne = ({
   filtre,
@@ -25,6 +34,7 @@ export const RechercheEnLigne = ({
   rechercher,
   choisies: choisiesAuDepart,
   suggestions = [],
+  troncature,
   longueurMinimale = 3,
 }: {
   filtre: FiltreQuelconque & { readonly cle: string }
@@ -34,6 +44,7 @@ export const RechercheEnLigne = ({
   rechercher: Rechercher
   choisies: readonly SelectOption[]
   suggestions?: readonly SelectOption[]
+  troncature?: Troncature
   longueurMinimale?: number
 }) => {
   const [, ecrire] = useFiltre<ParserMap>(filtre.parametres)
@@ -52,6 +63,22 @@ export const RechercheEnLigne = ({
     valider: () => ecrire(enUrl(choisies)),
     effacer: () => ecrire(enUrl([])),
   })
+
+  const messageDeTroncature = (
+    saisie: string,
+    trouveesEnPlus: number,
+  ): string | undefined => {
+    if (troncature === undefined) return undefined
+    const enRecherche = saisie.trim() !== ''
+    const nombre = enRecherche
+      ? trouveesEnPlus
+      : suggestionsNonAffichees({
+          total: troncature.total,
+          suggestions,
+          choisies,
+        })
+    return nombre > 0 ? troncature.message({ nombre, enRecherche }) : undefined
+  }
 
   return (
     <>
@@ -74,32 +101,49 @@ export const RechercheEnLigne = ({
                 getToggleButtonProps: _,
                 payload,
                 ...optionsProps
-              }) => (
-                <>
-                  <div ref={champRef}>
-                    <field.Input
-                      isConnected={false}
-                      isPending={enAttente}
-                      nativeLabelProps={getLabelProps()}
-                      nativeInputProps={{ ...getInputProps(), placeholder }}
-                      label={libelle}
-                    />
-                  </div>
-                  <Options
-                    {...optionsProps}
-                    {...OptionsDeRecherche}
-                    showEmpty={payload.etat !== undefined}
-                    anchorRef={champRef}
-                    className="fr-index-2000"
-                  >
-                    {payload.etat === undefined ? null : (
-                      <span className="fr-text-mention--grey">
-                        {messageDeLaRecherche(payload.etat, longueurMinimale)}
-                      </span>
-                    )}
-                  </Options>
-                </>
-              )}
+              }) => {
+                const precision =
+                  optionsProps.items.length > 0
+                    ? messageDeTroncature(
+                        optionsProps.inputValue,
+                        payload.nonAffichees ?? 0,
+                      )
+                    : undefined
+                return (
+                  <>
+                    <div ref={champRef}>
+                      <field.Input
+                        isConnected={false}
+                        isPending={enAttente}
+                        nativeLabelProps={getLabelProps()}
+                        nativeInputProps={{ ...getInputProps(), placeholder }}
+                        label={libelle}
+                      />
+                    </div>
+                    <Options
+                      {...optionsProps}
+                      {...OptionsDeRecherche}
+                      showEmpty={payload.etat !== undefined}
+                      precision={precision}
+                      footer={
+                        precision === undefined ? null : (
+                          <span className="fr-text--sm fr-text-mention--grey">
+                            {precision}
+                          </span>
+                        )
+                      }
+                      anchorRef={champRef}
+                      className="fr-index-2000"
+                    >
+                      {payload.etat === undefined ? null : (
+                        <span className="fr-text-mention--grey">
+                          {messageDeLaRecherche(payload.etat, longueurMinimale)}
+                        </span>
+                      )}
+                    </Options>
+                  </>
+                )
+              }}
             </field.ComboBox>
           )}
         </form.AppField>

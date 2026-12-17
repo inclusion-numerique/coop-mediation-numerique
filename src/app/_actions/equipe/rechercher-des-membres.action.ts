@@ -20,5 +20,8 @@ export const rechercherDesMembresAction = actionBuilder()
       lireLeDemandeur,
       lireLesMembresAFiltrer,
     })({ ...demandeurDuFiltre(user), recherche })
-    return membres.data.map(optionDeMembre)
+    return {
+      options: membres.data.membres.map(optionDeMembre),
+      total: membres.data.total,
+    }
   })

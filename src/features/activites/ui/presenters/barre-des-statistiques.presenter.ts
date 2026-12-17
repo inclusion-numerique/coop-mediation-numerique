@@ -10,6 +10,8 @@ type Recherche = {
   readonly choisies: readonly SelectOption[]
 }
 
+type RechercheComptee = Recherche & { readonly total: number }
+
 type Lieux = {
   readonly suggestions: {
     readonly lieux: readonly SelectOption[]
@@ -39,7 +41,7 @@ const barreDesStatistiques = ({
   lieux: Lieux
   employeuses: Recherche
   tags: Recherche
-  mediateurs: Recherche
+  mediateurs: RechercheComptee
 }) => {
   const etiquettes = filtresDesStatistiques.etiquettes(adresse, valeurs, {
     lieux: libelles(lieux.choisies.lieux),
@@ -129,6 +131,7 @@ export const barreDesStatistiquesAvec =
       mediateurs: {
         suggestions: mediateurs.slice(0, SUGGESTIONS),
         choisies: parmi(mediateurs, valeurs.mediateurs),
+        total: mediateurs.length,
       },
     })
   }
