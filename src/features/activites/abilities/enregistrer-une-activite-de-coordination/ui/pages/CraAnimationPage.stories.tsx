@@ -39,7 +39,7 @@ const tagDuCra: TagDuCra = {
   badge: {
     libelle: 'Tag personnel',
     classe: 'fr-text-mention--grey',
-    infobulle: null,
+    precision: null,
   },
 }
 

@@ -26,7 +26,7 @@ describe('tagsDeLaListe', () => {
           badge: {
             libelle: 'Tag d’équipe',
             classe: 'fr-badge--brown-caramel',
-            infobulle: null,
+            precision: null,
           },
         },
         utilisations: 4,
