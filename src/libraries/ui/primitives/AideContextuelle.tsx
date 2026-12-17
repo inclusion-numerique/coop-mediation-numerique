@@ -40,7 +40,7 @@ export const AideContextuelle = ({
           Plus d’information&nbsp;: {libelle}
         </button>
       </HoverCard.Trigger>
-      <div ref={setConteneur} id={id} role="tooltip">
+      <div ref={setConteneur} id={id} role={ouverte ? 'tooltip' : undefined}>
         <HoverCard.Portal container={conteneur}>
           <HoverCard.Content
             side="top"

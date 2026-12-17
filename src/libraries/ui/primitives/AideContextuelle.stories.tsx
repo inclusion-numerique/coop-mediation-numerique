@@ -67,9 +67,18 @@ export const Conteneur: Story = {
   name: 'Le conteneur relié au bouton reste dans la page quand l’aide est fermée',
   tags: ['interaction'],
   play: async (scenario) => {
-    await expect(scenario.canvas.getByRole('tooltip')).toHaveAttribute(
-      'id',
-      bouton(scenario).getAttribute('aria-describedby'),
+    const id = bouton(scenario).getAttribute('aria-describedby') ?? ''
+    await expect(document.getElementById(id)).toBeInTheDocument()
+  },
+}
+
+export const Role: Story = {
+  name: 'L’aide ouverte est annoncée comme une infobulle',
+  tags: ['interaction'],
+  play: async (scenario) => {
+    await scenario.userEvent.tab()
+    await expect(await scenario.canvas.findByRole('tooltip')).toHaveTextContent(
+      AIDE,
     )
   },
 }
