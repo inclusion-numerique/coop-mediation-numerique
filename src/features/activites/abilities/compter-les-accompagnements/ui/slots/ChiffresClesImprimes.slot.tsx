@@ -56,8 +56,9 @@ export const ChiffresClesImprimes = ({
         )}
       </strong>{' '}
       au total
-      <br />
-      <small role="note" className="fr-mb-6v fr-display-block">
+    </p>
+    <p className="fr-mb-6v">
+      <small>
         *Les ateliers collectifs comptent pour 1 accompagnement par
         participation.
         <br />

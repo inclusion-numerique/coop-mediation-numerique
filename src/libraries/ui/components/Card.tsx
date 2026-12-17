@@ -2,6 +2,20 @@ import classNames from 'classnames'
 import type { Route } from 'next'
 import Link from 'next/link'
 import { ReactNode } from 'react'
+import { estDuTexte } from './est-du-texte'
+
+const Description = ({
+  className,
+  children,
+}: {
+  className: string
+  children: ReactNode
+}) =>
+  estDuTexte(children) ? (
+    <p className={className}>{children}</p>
+  ) : (
+    <div className={className}>{children}</div>
+  )
 
 const Card = <T extends string>({
   id,
@@ -74,9 +88,9 @@ const Card = <T extends string>({
                 )}
               </CardTitle>
               {description && (
-                <div className="fr-card__desc fr-my-0 fr-text-mention--grey">
+                <Description className="fr-card__desc fr-my-0 fr-text-mention--grey">
                   {description}
-                </div>
+                </Description>
               )}
             </div>
             {action && <div>{action}</div>}

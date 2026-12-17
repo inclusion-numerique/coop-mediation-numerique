@@ -13,8 +13,8 @@ type Story = StoryObj<typeof RedAsterisk>
 export const Nominal: Story = {
   name: 'Après un libellé',
   render: (args) => (
-    <span>
+    <p>
       Nom <RedAsterisk {...args} />
-    </span>
+    </p>
   ),
 }

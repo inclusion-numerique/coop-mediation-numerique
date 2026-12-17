@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { StatistiquesPartageesPage } from './StatistiquesPartageesPage'
 
 const Emplacement = ({ nom }: { nom: string }) => (
-  <div className="fr-p-8v fr-background-alt--grey fr-border-radius--8">
+  <p className="fr-p-8v fr-background-alt--grey fr-border-radius--8 fr-mb-0">
     {nom}
-  </div>
+  </p>
 )
 
 const meta: Meta<typeof StatistiquesPartageesPage> = {

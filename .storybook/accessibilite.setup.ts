@@ -1,6 +1,8 @@
 import axe from 'axe-core'
 import { page, userEvent } from 'vitest/browser'
+import { defautsDesTableaux, textesSansBalise } from '../e2e/support/balisage'
 import { apresChaqueStory } from './apres-chaque-story'
+import { defautDuContour, defile } from './contour-du-focus'
 
 const LARGEUR_REDUITE = 320
 const MARGES_D_UNE_PAGE =
@@ -128,10 +130,6 @@ const coupuresDuTexteEspace = async (): Promise<readonly string[]> => {
   )
 }
 
-const defile = (element: Element) =>
-  element.scrollWidth > element.clientWidth ||
-  element.scrollHeight > element.clientHeight
-
 const sansNomOuSansRole = (element: Element) => {
   axe.setup(document.body)
   const role = axe.commons.aria.getRoleType(element)
@@ -140,44 +138,59 @@ const sansNomOuSansRole = (element: Element) => {
   return nom === '' || (role === null && !element.matches('iframe'))
 }
 
-const arretsDeTabulation = async (
-  parcourus: readonly Element[] = [],
-): Promise<readonly Element[]> => {
-  await userEvent.tab()
-  const { activeElement } = document
-  if (activeElement === null || activeElement === document.body)
-    return parcourus
-  if (activeElement === parcourus.at(-1) && parcourus.length < ARRETS_MAXIMUM)
-    return arretsDeTabulation([...parcourus, activeElement])
-  if (parcourus.includes(activeElement) || parcourus.length >= ARRETS_MAXIMUM)
-    return parcourus
-  return arretsDeTabulation([...parcourus, activeElement])
+type Arret = { readonly element: Element; readonly defaut: string | undefined }
+
+const defautDeLArret = (element: Element): string | undefined => {
+  if (element.matches('iframe') || defile(element)) return undefined
+  return sansNomOuSansRole(element)
+    ? 'sans nom ou sans rôle'
+    : defautDuContour(element)
 }
 
-const arretsInutiles = async (): Promise<readonly string[]> => {
+const arretsDeTabulation = async (
+  parcourus: readonly Arret[] = [],
+): Promise<readonly Arret[]> => {
+  await userEvent.tab()
+  const { activeElement: element } = document
+  if (
+    element === null ||
+    element === document.body ||
+    parcourus.length >= ARRETS_MAXIMUM
+  )
+    return parcourus
+  if (element === parcourus.at(-1)?.element)
+    return arretsDeTabulation([...parcourus, { element, defaut: undefined }])
+  if (parcourus.some((arret) => arret.element === element)) return parcourus
+  return arretsDeTabulation([
+    ...parcourus,
+    { element, defaut: defautDeLArret(element) },
+  ])
+}
+
+const arretsEnDefaut = async (): Promise<readonly string[]> => {
   const { activeElement } = document
   if (
     activeElement instanceof HTMLElement &&
     activeElement.closest('[role="dialog"]') === null
   )
     activeElement.blur()
-  return [...new Set(await arretsDeTabulation())]
-    .filter((element) => element.isConnected && !defile(element))
-    .filter(sansNomOuSansRole)
-    .map(
-      (element) =>
-        `arrêt de tabulation sans nom ou sans rôle : ${decrire(element)}`,
-    )
+  return (await arretsDeTabulation()).flatMap(({ element, defaut }) =>
+    defaut === undefined
+      ? []
+      : [`arrêt de tabulation ${defaut} : ${decrire(element)}`],
+  )
 }
 
 apresChaqueStory(async ({ file }) => {
   if (EN_DEROGATION.some((fin) => file.name.endsWith(fin))) return
 
   const defauts = [
+    ...textesSansBalise(document.body),
+    ...defautsDesTableaux(document.body),
     ...(await contrastesEnThemeSombre()),
     ...(await debordementsSurPetitEcran()),
     ...(await coupuresDuTexteEspace()),
-    ...(await arretsInutiles()),
+    ...(await arretsEnDefaut()),
   ]
   if (defauts.length > 0)
     throw new Error(`Accessibilité\n${defauts.join('\n')}`)

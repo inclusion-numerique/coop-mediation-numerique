@@ -98,11 +98,12 @@ export const LienPose: Story = {
       screen.getByRole('button', { name: 'Ajouter' }),
     )
 
-    await waitFor(() =>
-      expect(document.querySelector('.texte-riche__saisie a')).toHaveAttribute(
-        'href',
-        'https://coop-numerique.anct.gouv.fr',
-      ),
+    await waitFor(
+      () =>
+        expect(
+          document.querySelector('.texte-riche__saisie a'),
+        ).toHaveAttribute('href', 'https://coop-numerique.anct.gouv.fr'),
+      { timeout: 5000 },
     )
   },
 }

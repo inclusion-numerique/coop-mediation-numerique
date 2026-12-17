@@ -437,6 +437,24 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  stories-safari:
+    name: Stories (Safari)
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-stories-safari
+      cancel-in-progress: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Create env file
+        run: cp .env.example .env
+      - name: Install WebKit
+        run: pnpm exec playwright install --with-deps webkit
+      - name: Run stories in WebKit
+        run: pnpm --silent test:stories:safari
+
   storybook:
     name: Storybook
     runs-on: ubuntu-latest

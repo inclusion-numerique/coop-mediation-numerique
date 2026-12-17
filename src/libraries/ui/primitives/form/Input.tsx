@@ -266,11 +266,11 @@ export const Input = memo(
             >
               {hasAddonStart && addonStart}
               {hasAddinStart && (
-                <span className="fr-input--addin-start">{addinStart}</span>
+                <div className="fr-input--addin-start">{addinStart}</div>
               )}
               {nativeInputOrTextArea}
               {hasAddinEnd && (
-                <span className="fr-input--addin-end fr-mr-2v">{addinEnd}</span>
+                <div className="fr-input--addin-end fr-mr-2v">{addinEnd}</div>
               )}
               {hasAddonEnd && addonEnd}
               {hasAction && action}
@@ -307,9 +307,9 @@ export const Input = memo(
           )}
         </div>
         {info && (
-          <span id={infoId} className="fr-hint-text fr-mt-1v fr-mb-0">
+          <p id={infoId} className="fr-hint-text fr-mt-1v fr-mb-0">
             {info}
-          </span>
+          </p>
         )}
       </div>
     )

@@ -45,13 +45,16 @@ export const ProfilImprime = ({
   return (
     <>
       <h3 className="fr-h5 fr-mb-2v fr-mt-6v">Genres</h3>
-      <small role="note" className="fr-mb-6v fr-display-block">
-        Les statistiques prennent en compte les bénéficiaires suivis et anonymes
-        dont le genre a été complété.
-        <br />
-        Total des bénéficiaires dont le genre a été complété&nbsp;:{' '}
-        {totalWithGenre}/{beneficiaires.total} bénéficiaires suivis ou anonymes
-      </small>
+      <p className="fr-mb-6v">
+        <small>
+          Les statistiques prennent en compte les bénéficiaires suivis et
+          anonymes dont le genre a été complété.
+          <br />
+          Total des bénéficiaires dont le genre a été complété&nbsp;:{' '}
+          {totalWithGenre}/{beneficiaires.total} bénéficiaires suivis ou
+          anonymes
+        </small>
+      </p>
       <div className="fr-flex fr-direction-column fr-direction-sm-row fr-align-items-center">
         <AccompagnementPieChart
           size={128}
@@ -66,14 +69,17 @@ export const ProfilImprime = ({
         />
       </div>
       <h3 className="fr-h5 fr-mb-2v fr-mt-6v">Tranches d’âge</h3>
-      <small role="note" className="fr-mb-6v fr-display-block">
-        Les statistiques prennent en compte les bénéficiaires suivis et anonymes
-        dont l’année de naissance ou la tranche d’âge a été complétée.
-        <br />
-        Total des bénéficiaires dont la tranche d’âge a été complétée&nbsp;:{' '}
-        {totalWithTrancheAge}/{beneficiaires.total} bénéficiaires suivis ou
-        anonymes
-      </small>
+      <p className="fr-mb-6v">
+        <small>
+          Les statistiques prennent en compte les bénéficiaires suivis et
+          anonymes dont l’année de naissance ou la tranche d’âge a été
+          complétée.
+          <br />
+          Total des bénéficiaires dont la tranche d’âge a été complétée&nbsp;:{' '}
+          {totalWithTrancheAge}/{beneficiaires.total} bénéficiaires suivis ou
+          anonymes
+        </small>
+      </p>
 
       <div>
         <div className="fr-mr-3w fr-mb-2w">
@@ -90,13 +96,16 @@ export const ProfilImprime = ({
       </div>
 
       <h3 className="fr-h5 fr-mb-2v fr-mt-6v">Statuts</h3>
-      <small role="note" className="fr-mb-6v fr-display-block">
-        Les statistiques prennent en compte les bénéficiaires suivis et anonymes
-        dont le statut a été complété.
-        <br />
-        Total des bénéficiaires dont le statut a été complété&nbsp;:{' '}
-        {totalWithStatut}/{beneficiaires.total} bénéficiaires suivis ou anonymes
-      </small>
+      <p className="fr-mb-6v">
+        <small>
+          Les statistiques prennent en compte les bénéficiaires suivis et
+          anonymes dont le statut a été complété.
+          <br />
+          Total des bénéficiaires dont le statut a été complété&nbsp;:{' '}
+          {totalWithStatut}/{beneficiaires.total} bénéficiaires suivis ou
+          anonymes
+        </small>
+      </p>
       <div className="fr-mr-3w fr-mb-2w">
         <ProgressBar
           size="large"

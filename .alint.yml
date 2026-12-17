@@ -556,6 +556,17 @@ rules:
       - "!src/app/coop/(full-width-layout)/mes-activites/cra/{animation,evenement,partenariat}/*/dupliquer/page.tsx"
     pattern: '(?s)export const (generateMetadata\b|metadata\b[^=]*=\s*\{.*?\btitle:)'
 
+  - id: exemple-dans-les-messages-d-erreur
+    kind: file_content_forbidden
+    level: error
+    message: "Un message qui refuse un format donne un exemple de saisie (RGAA 11.11) : « … valide. Exemple : 31/01/2026 »"
+    paths:
+      - "src/features/**/*.{ts,tsx}"
+      - "src/libraries/**/*.{ts,tsx}"
+      - "!src/**/*.{spec,steps,integration}.ts"
+      - "!src/**/*.stories.tsx"
+    pattern: '(?:(?:Veuillez|Merci)[^''"`]*\bvalides?|doit comporter \d+ \w+|au format [A-Z:]+)[''"`]'
+
   - id: pas-de-fichier-blanc
     kind: file_content_matches
     level: error

@@ -133,12 +133,12 @@ const CraAnimationForm = ({
                           <field.Input
                             isPending={isPending}
                             addinEnd={
-                              <span
-                                className="fr-mr-4v"
+                              <p
+                                className="fr-mr-4v fr-mb-0"
                                 style={{ lineHeight: '56px' }}
                               >
                                 h
-                              </span>
+                              </p>
                             }
                             classes={{
                               nativeInputOrTextArea: 'fr-input--tall',
@@ -164,12 +164,12 @@ const CraAnimationForm = ({
                           <field.Input
                             isPending={isPending}
                             addinEnd={
-                              <span
-                                className="fr-mr-2v"
+                              <p
+                                className="fr-mr-2v fr-mb-0"
                                 style={{ lineHeight: '56px' }}
                               >
                                 min
-                              </span>
+                              </p>
                             }
                             classes={{
                               nativeInputOrTextArea: 'fr-input--tall',

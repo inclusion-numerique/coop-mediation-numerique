@@ -13,6 +13,7 @@ const depuisIci = (chemin: string) =>
 export default defineConfig(({ mode }) => {
   const captures = mode === 'captures'
   const interactions = mode === 'interactions'
+  const safari = mode === 'safari'
   const validationDuHtml = validiteDuHtml({
     bilan: depuisIci('./bilan-stories'),
     javaObligatoire: Boolean(process.env.CI),
@@ -23,7 +24,7 @@ export default defineConfig(({ mode }) => {
       storybookTest({
         configDir: depuisIci('./.storybook'),
         ...(interactions ? { tags: { include: ['interaction'] } } : {}),
-        ...(captures ? { tags: { exclude: ['interaction'] } } : {}),
+        ...(captures || safari ? { tags: { exclude: ['interaction'] } } : {}),
       }),
     ],
     server: { fs: { allow: [depuisIci('.')] } },
@@ -32,7 +33,7 @@ export default defineConfig(({ mode }) => {
       include: ['@codegouvfr/react-dsfr/dsfr/dsfr.module'],
     },
     test: {
-      name: captures || interactions ? mode : 'stories',
+      name: captures || interactions || safari ? mode : 'stories',
       maxWorkers: '100%',
       isolate: !interactions,
       setupFiles: [
@@ -53,7 +54,7 @@ export default defineConfig(({ mode }) => {
             timezoneId: 'Europe/Paris',
           },
         }),
-        instances: [{ browser: 'chromium' }],
+        instances: [{ browser: safari ? 'webkit' : 'chromium' }],
         screenshotFailures: false,
         expect: {
           toMatchScreenshot: {

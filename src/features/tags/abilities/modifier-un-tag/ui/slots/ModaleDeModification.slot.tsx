@@ -36,17 +36,17 @@ const VisibiliteDuTag = ({ tag }: { tag: TagAffiche }) => {
 
   return (
     <div className="fr-px-4v fr-my-8v fr-border-radius--8 fr-border">
-      <span className="fr-flex fr-align-items-center fr-flex-gap-4v">
-        <span className="fr-flex-grow-1">
-          <span className="fr-text--bold">
+      <div className="fr-flex fr-align-items-center fr-flex-gap-4v">
+        <div className="fr-flex-grow-1">
+          <p className="fr-text--bold fr-mb-0">
             {tag.equipe === null
               ? apparence.libelle
               : `${apparence.libelle} (${tag.equipe.coordonneePar})`}
-          </span>
-          <span className="fr-hint-text">{apparence.aide}</span>
-        </span>
+          </p>
+          <p className="fr-hint-text fr-mb-0">{apparence.aide}</p>
+        </div>
         {apparence.illustration}
-      </span>
+      </div>
     </div>
   )
 }
@@ -121,7 +121,7 @@ const FormulaireDeModification = ({ tag }: { tag: TagAffiche }) => {
               }
             />
           )}
-          <RequiredFieldsDisclaimer as="p" className="fr-mb-4v" />
+          <RequiredFieldsDisclaimer className="fr-mb-4v" />
           <form.AppField name="nom">
             {(field) => (
               <field.Input

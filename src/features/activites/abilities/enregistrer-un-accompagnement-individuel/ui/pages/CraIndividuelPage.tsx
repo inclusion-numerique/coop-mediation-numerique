@@ -50,7 +50,6 @@ const CraIndividuelPage = ({
         Accompagnement individuel
       </h1>
       <RequiredFieldsDisclaimer
-        as="p"
         className="fr-mb-12v"
         helpLink={{
           href: 'https://docs.numerique.gouv.fr/docs/71878018-757b-4d89-a918-f29c8cf21bfb/',

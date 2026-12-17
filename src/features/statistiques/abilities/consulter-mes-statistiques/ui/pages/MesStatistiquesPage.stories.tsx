@@ -12,9 +12,9 @@ import { provide } from '@/libraries/nextjs/injection'
 import { MesStatistiquesPage } from './MesStatistiquesPage'
 
 const Emplacement = ({ nom }: { nom: string }) => (
-  <div className="fr-p-4v fr-background-alt--grey fr-border-radius--8">
+  <p className="fr-p-4v fr-background-alt--grey fr-border-radius--8 fr-mb-0">
     {nom}
-  </div>
+  </p>
 )
 
 const emplacement = (nom: string) => <Emplacement nom={nom} />

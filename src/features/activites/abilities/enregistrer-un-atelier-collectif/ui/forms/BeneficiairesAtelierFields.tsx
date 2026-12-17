@@ -48,8 +48,8 @@ const NonCommuniqueCount = ({
 }) => (
   <div className={className}>
     <div className="fr-mt-2v fr-p-4v  fr-border-radius--4 fr-flex fr-justify-content-space-between fr-border-default--grey">
-      <span className="fr-text--sm fr-mb-0 fr-text--medium">{label}</span>
-      {Math.max(count, 0)}
+      <p className="fr-text--sm fr-mb-0 fr-text--medium">{label}</p>
+      <p className="fr-mb-0">{Math.max(count, 0)}</p>
     </div>
   </div>
 )

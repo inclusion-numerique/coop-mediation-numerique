@@ -75,9 +75,9 @@ export const Nominal: Story = {
       mergeCommon: champsCommuns(source, cible),
     },
     choixDuLieu: (
-      <div className="fr-border fr-border-radius--8 fr-p-8v fr-mb-6v">
+      <p className="fr-border fr-border-radius--8 fr-p-8v fr-mb-6v">
         Lieu choisi : Espace numérique Exemple
-      </div>
+      </p>
     ),
     validation: (
       <button type="button" className="fr-btn">

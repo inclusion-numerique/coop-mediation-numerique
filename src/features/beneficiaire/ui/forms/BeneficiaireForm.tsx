@@ -222,10 +222,8 @@ const BeneficiaireForm = <TCode extends string = never>({
   return (
     <form.AppForm>
       <form noValidate onSubmit={handleSubmit(form)}>
-        <FormSection
-          title="Identité du bénéficiaire"
-          description={<RequiredFieldsDisclaimer />}
-        >
+        <FormSection title="Identité du bénéficiaire">
+          <RequiredFieldsDisclaimer className="fr-mb-4v" />
           <div className="fr-grid-row fr-grid-row--gutters">
             <div className="fr-col-12 fr-col-md-6">
               <form.AppField name="prenom">

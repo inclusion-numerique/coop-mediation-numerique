@@ -101,7 +101,7 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
           </p>
         </div>
         <form onSubmit={handleSubmit(form)}>
-          <RequiredFieldsDisclaimer as="p" className="fr-mb-4v" />
+          <RequiredFieldsDisclaimer className="fr-mb-4v" />
           <form.AppField name="role">
             {(field) => (
               <field.RadioButtons

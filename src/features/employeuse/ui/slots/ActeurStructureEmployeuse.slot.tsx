@@ -72,14 +72,16 @@ const ActeurStructureEmployeuse = ({
           telephoneReferent={telephoneReferent}
         />
         {showReferentStructureConseillerNumeriqueSupportNotice && (
-          <em className="fr-text--xs fr-text-mention--grey fr-mb-0 fr-mt-6v">
-            Si vous constatez une erreur sur les informations concernant cette
-            structure, veuillez contacter le support du dispositif conseiller
-            numérique&nbsp;:&nbsp;
-            <Link href="mailto:conseiller-numerique@anct.gouv.fr">
-              conseiller-numerique@anct.gouv.fr
-            </Link>
-          </em>
+          <p className="fr-text--xs fr-text-mention--grey fr-mb-0 fr-mt-6v">
+            <em>
+              Si vous constatez une erreur sur les informations concernant cette
+              structure, veuillez contacter le support du dispositif conseiller
+              numérique&nbsp;:&nbsp;
+              <Link href="mailto:conseiller-numerique@anct.gouv.fr">
+                conseiller-numerique@anct.gouv.fr
+              </Link>
+            </em>
+          </p>
         )}
       </>
     )}

@@ -50,7 +50,6 @@ const CraCollectifPage = ({
         Atelier collectif
       </h1>
       <RequiredFieldsDisclaimer
-        as="p"
         className="fr-mb-12v"
         helpLink={{
           href: 'https://docs.numerique.gouv.fr/docs/c37dbaa4-f234-470c-8638-c91252784164/',

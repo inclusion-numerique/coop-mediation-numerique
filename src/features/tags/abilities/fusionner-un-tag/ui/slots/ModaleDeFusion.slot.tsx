@@ -256,16 +256,16 @@ const Fusion = ({ source }: { source: TagAFusionner }) => {
             )}
             {destination === null && destinationsPossibles !== undefined && (
               <div className="fr-mt-4v fr-background-alt--blue-france fr-px-6v fr-py-4v fr-border-radius--8">
-                <div className="fr-mb-3v fr-text--sm">
+                <p className="fr-mb-3v fr-text--sm">
                   {destinationsPossibles.titre}&nbsp;:
-                </div>
+                </p>
                 <div className="fr-flex fr-flex-gap-2v">
                   {destinationsPossibles.portees.map((portee) => {
                     const { libelle, classe } = badgeDePortee(portee, null)
                     return (
                       <Badge
                         key={portee}
-                        as="span"
+                        as="p"
                         noIcon
                         small
                         className={`fr-text--nowrap ${classe}`}
@@ -296,13 +296,13 @@ const Fusion = ({ source }: { source: TagAFusionner }) => {
                 small
               />
             </div>
-            <span className="fr-flex fr-flex-gap-2v fr-align-items-center fr-justify-content-center">
+            <div className="fr-flex fr-flex-gap-2v fr-align-items-center fr-justify-content-center">
               <span
                 className="ri-arrow-down-line fr-text-label--blue-france fr-text--center"
                 aria-hidden
               />
               <Badge
-                as="span"
+                as="p"
                 severity="info"
                 noIcon
                 className="fr-text-label--blue-france"
@@ -317,7 +317,7 @@ const Fusion = ({ source }: { source: TagAFusionner }) => {
                   'accompagnements',
                 )}
               </Badge>
-            </span>
+            </div>
             <div className="fr-px-4v fr-py-6v fr-border fr-border-radius--8">
               {destinationEnLigne({ item: destination })}
             </div>

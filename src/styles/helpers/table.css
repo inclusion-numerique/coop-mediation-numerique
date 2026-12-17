@@ -59,6 +59,7 @@
   }
 }
 
-.fr-table__container {
+.fr-table__container,
+.fr-table > table {
   position: relative;
 }

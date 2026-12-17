@@ -27,7 +27,7 @@ const ConseillerNumeriqueRoleNotice = ({
         Vous avez été identifié en tant que{' '}
         {profilInscriptionLabels[conseillerNumeriqueRole].toLowerCase()}
       </p>
-      <div className="fr-text--xs fr-mb-0 fr-text-mention--grey">
+      <p className="fr-text--xs fr-mb-0 fr-text-mention--grey">
         Source&nbsp;:{' '}
         <Link
           href="https://conseiller-numerique.gouv.fr"
@@ -36,7 +36,7 @@ const ConseillerNumeriqueRoleNotice = ({
         >
           conseiller-numerique.gouv.fr
         </Link>
-      </div>
+      </p>
     </div>
   </div>
 )

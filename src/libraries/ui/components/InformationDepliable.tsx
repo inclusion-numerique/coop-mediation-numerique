@@ -9,6 +9,7 @@ import {
   useId,
   useState,
 } from 'react'
+import { estDuTexte } from './est-du-texte'
 
 type EtatDeLInformation = {
   readonly id: string
@@ -78,9 +79,10 @@ export const TexteDInformation = ({
   children,
 }: PropsWithChildren<{ className?: string }>) => {
   const { id, ouverte } = useInformation()
+  const Balise = estDuTexte(children) ? 'p' : 'div'
 
   return (
-    <div
+    <Balise
       id={id}
       hidden={!ouverte}
       className={classNames(
@@ -89,6 +91,6 @@ export const TexteDInformation = ({
       )}
     >
       {children}
-    </div>
+    </Balise>
   )
 }

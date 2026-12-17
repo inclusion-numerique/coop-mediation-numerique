@@ -36,7 +36,7 @@ const meta: Meta<typeof CoopSideMenu> = {
     <>
       <CoopSideMenu {...args} />
       <saisie.Component title="Enregistrer une activité">
-        Choix de l’activité
+        <p>Choix de l’activité</p>
       </saisie.Component>
     </>
   ),

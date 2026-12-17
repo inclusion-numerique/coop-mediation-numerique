@@ -41,10 +41,12 @@ export const SectionActivitesImprimee = ({
       <h3 className="fr-h5 fr-mb-2v fr-mt-6v">
         Thématiques des accompagnements de médiation numérique
       </h3>
-      <small role="note" className="fr-mb-6v fr-display-block">
-        Thématiques et tags sélectionnées lors de l’enregistrement d’une
-        activité. À noter : une activité peut avoir plusieurs thématiques.
-      </small>
+      <p className="fr-mb-6v">
+        <small>
+          Thématiques et tags sélectionnées lors de l’enregistrement d’une
+          activité. À noter : une activité peut avoir plusieurs thématiques.
+        </small>
+      </p>
       {accompagnementCategories.map(({ category, title, contenu }) => (
         <Fragment key={category}>
           <h4 className="fr-h6 fr-mb-2v fr-mt-6v">{title}</h4>

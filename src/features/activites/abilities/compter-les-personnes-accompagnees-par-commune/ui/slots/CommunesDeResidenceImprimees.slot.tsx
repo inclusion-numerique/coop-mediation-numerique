@@ -19,14 +19,16 @@ export const CommunesDeResidenceImprimees = ({
       <h3 className="fr-h5 fr-mb-2v fr-mt-6v">
         Commune de résidence des bénéficiaires
       </h3>
-      <small role="note" className="fr-mb-6v fr-display-block">
-        Les statistiques prennent en compte les bénéficiaires suivis et anonymes
-        dont la commune de résidence a été complétée.
-        <br />
-        Total des bénéficiaires dont la commune de résidence a été
-        complétée&nbsp;: {totalWithCommune}/{total} bénéficiaires suivis ou
-        anonymes
-      </small>
+      <p className="fr-mb-6v">
+        <small>
+          Les statistiques prennent en compte les bénéficiaires suivis et
+          anonymes dont la commune de résidence a été complétée.
+          <br />
+          Total des bénéficiaires dont la commune de résidence a été
+          complétée&nbsp;: {totalWithCommune}/{total} bénéficiaires suivis ou
+          anonymes
+        </small>
+      </p>
       <QuantifiedShareList
         order="desc"
         quantifiedShares={communes}

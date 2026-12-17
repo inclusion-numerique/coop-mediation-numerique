@@ -6,6 +6,10 @@
     margin-right: 0;
   }
 
+  .fr-sidemenu__link {
+    outline-offset: -2px;
+  }
+
   .fr-sidemenu__inner {
     box-shadow: none;
     padding-right: 0;

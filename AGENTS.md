@@ -49,8 +49,9 @@ pnpm test path/to/file.spec.ts                   # Single unit test file (no `--
 pnpm test:integration                            # Integration tests: hit DATABASE_URL, run them on a throwaway database
 pnpm test:integration path/to/file.integration.ts  # Single integration test
 pnpm test:cucumber                               # BDD scenarios: same database caveat as integration tests
-pnpm test:stories                                # Renders every Storybook story in Chromium and runs its play function; an accessibility violation found by axe fails the story, as do a poor contrast in dark theme, a horizontal overflow at 320 px (with and without wider text spacing), text clipped by wider spacing and a tab stop without accessible name or role (`.storybook/accessibilite.setup.ts`), and invalid HTML found by the W3C validator (needs Java) fails the run
+pnpm test:stories                                # Renders every Storybook story in Chromium and runs its play function; an accessibility violation found by axe fails the story, as do a poor contrast in dark theme, a horizontal overflow at 320 px (with and without wider text spacing), text clipped by wider spacing, text outside any paragraph, list or heading, a table without name, and a tab stop without accessible name, role or complete focus outline (`.storybook/accessibilite.setup.ts`), and invalid HTML found by the W3C validator (needs Java) fails the run
 pnpm test:stories:captures                       # Same without the interaction stories, and compares screenshots with captures/ (git-ignored; add --update to rewrite them)
+pnpm test:stories:safari                         # Same in WebKit, Safari's engine, without the interaction stories (needs `pnpm exec playwright install webkit`)
 pnpm test:interactions                           # Plays only the stories tagged `interaction`, which test a page or a slot by using it; add --coverage to measure them
 pnpm test:e2e                                    # E2E tests with Cypress, interactive
 pnpm cy run                                      # E2E tests with Cypress, headless
@@ -100,7 +101,7 @@ Architecture decisions and their rationale are recorded in `docs/decisions/`; th
 
 - **src**: the Next.js full-stack application (App Router, React Server Components), imported through the `@/` alias
 - **prisma**: Prisma schemas and migrations
-- **e2e**: Cypress tooling (support files, tasks, fixtures, simulated ProConnect, timings); `cypress.config.ts` sits at the root. `e2e/accessibilite.e2e.ts` scans the RGAA sample pages with axe (single `h1`, no heading gap, named navigations, no overflow at 320 px): add a page with a new template to it. Journeys across several pages live in `e2e/*.e2e.ts`, tests of a single page or route next to it in `src/app` as `page.test.ts` or `route.test.ts`; components are tested in their stories
+- **e2e**: Cypress tooling (support files, tasks, fixtures, simulated ProConnect, timings); `cypress.config.ts` sits at the root. `e2e/accessibilite.e2e.ts` scans every page with axe (single `h1` and `main`, no heading gap, named navigations, explicit landmark roles, skip links, named tables, no bare text, no overflow at 320 px): pages of the site map are added by themselves, the others in `e2e/support/pages-controlees.ts`; a route missing from both fails the run. Journeys across several pages live in `e2e/*.e2e.ts`, tests of a single page or route next to it in `src/app` as `page.test.ts` or `route.test.ts`; components are tested in their stories
 - **.storybook**: Storybook configuration; stories live next to their components in `src`
 - **infrastructure**: Infrastructure as code (HCL / OpenTofu for Scaleway)
 - **docker**: images of the application and of PostgreSQL
