@@ -7,7 +7,7 @@ import { StatutSocial } from '@/features/beneficiaire/domain/statut-social'
 import type { BeneficiaireAModifier } from '../domain/beneficiaire-a-modifier'
 
 export const ModifierBeneficiaireValidation = beneficiaireFormShape
-  .extend({ id: z.string().nullish().pipe(BeneficiaireId.schema) })
+  .extend({ id: z.guid().nullish().pipe(BeneficiaireId.schema) })
   .transform(
     ({ id, ...form }): BeneficiaireAModifier => ({
       id,

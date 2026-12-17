@@ -361,6 +361,20 @@ describe('analyse des saisies de la feuille d’import', () => {
     ).toMatchObject([{ parsed: { genre } }])
   })
 
+  it('refuse des notes trop longues', () => {
+    expect(
+      analyser(
+        blaziert,
+        feuilleDepuisLignes([
+          [...ligneDExemple.slice(0, 9), 'a'.repeat(10_001)],
+        ]),
+      ).rows[0]?.errors,
+    ).toEqual({
+      notesSupplementaires:
+        'Les notes ne doivent pas dépasser 10 000 caractères',
+    })
+  })
+
   it('refuse un genre inconnu', () => {
     expect(
       analyser(

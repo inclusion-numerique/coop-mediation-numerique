@@ -317,10 +317,7 @@
   "nodemailer": ["authentification/implementations/email"],
   "p-throttle": ["utilisateurs/implementations/brevo"],
   "radix-ui": ["navigation/ui/components"],
-  "react": [
-    "authentification/middlewares",
-    "outils/abilities/consulter-un-outil/ui/presenters"
-  ],
+  "react": ["outils/abilities/consulter-un-outil/ui/presenters"],
   "react-dom": [
     "equipe/abilities/lister-les-membres/ui/components",
     "equipe/abilities/retirer-un-membre/ui/slots",
@@ -333,7 +330,6 @@
     "activites/ui/components",
     "legal/abilities/consulter-les-statistiques-publiques/ui/components"
   ],
-  "server-only": ["authentification/middlewares"],
   "usehooks-ts": ["navigation/ui/components"],
   "uuid": [
     "activites/abilities/enregistrer-une-activite-de-coordination/implementations/prisma",

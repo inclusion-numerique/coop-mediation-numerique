@@ -9,14 +9,15 @@ import { Notes } from '@/features/beneficiaire/domain/notes'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
 import { statutsSociaux } from '@/features/beneficiaire/domain/statut-social'
 import { TrancheAge } from '@/features/beneficiaire/domain/tranche-age'
+import { TexteCourt } from '@/libraries/saisie'
 import { Telephone } from '@/libraries/telephone'
 
 const CommuneResidenceForm = z
   .object({
-    commune: z.string(),
-    codePostal: z.string(),
-    codeInsee: z.string(),
-    adresse: optional(z.string()),
+    commune: TexteCourt,
+    codePostal: TexteCourt,
+    codeInsee: TexteCourt,
+    adresse: optional(TexteCourt),
   })
   .transform((fields) =>
     fields.commune && fields.codePostal && fields.codeInsee

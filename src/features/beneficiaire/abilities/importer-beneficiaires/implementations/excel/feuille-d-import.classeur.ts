@@ -1,8 +1,12 @@
 import { Readable } from 'node:stream'
-import type { Cell, CellValue, Row } from 'exceljs'
+import type { CellValue, Row } from 'exceljs'
 import Excel from 'exceljs'
-import { importBeneficiaireWorksheetName } from '../../domain/analyse-de-l-import'
+import {
+  importBeneficiaireWorksheetName,
+  NOMBRE_DE_COLONNES_IMPORTEES,
+} from '../../domain/analyse-de-l-import'
 import type { FeuilleImport, ValeurCellule } from '../../domain/feuille-import'
+import { archiveSansPiege } from './archive-sans-piege.classeur'
 
 type ValeurStructuree = Exclude<
   CellValue,
@@ -42,28 +46,41 @@ const normaliserValeurCellule = (valeur: CellValue): ValeurCellule => {
   return valeur
 }
 
-const estMasqueeParUneFusion = (cellule: Cell): boolean =>
-  cellule.isMerged && cellule.master !== cellule
+const LIGNES_LUES_MAXIMUM = 100_000
 
-const lireCellule = (cellule: Cell): ValeurCellule =>
-  estMasqueeParUneFusion(cellule)
-    ? null
-    : normaliserValeurCellule(cellule.value)
+const OPTIONS_DE_LECTURE = {
+  maxRows: LIGNES_LUES_MAXIMUM,
+  ignoreNodes: [
+    'cols',
+    'conditionalFormatting',
+    'dataValidations',
+    'hyperlinks',
+    'mergeCells',
+  ],
+}
 
 const lireLigne = (ligne: Row): ValeurCellule[] =>
-  Array.from({ length: ligne.cellCount }, (_, indexColonne) =>
-    lireCellule(ligne.getCell(indexColonne + 1)),
+  Array.from(
+    { length: Math.min(ligne.cellCount, NOMBRE_DE_COLONNES_IMPORTEES) },
+    (_, indexColonne) =>
+      normaliserValeurCellule(ligne.getCell(indexColonne + 1).value),
   )
 
 export const getBeneficiaireImportSheet = async (
   data: Buffer,
 ): Promise<FeuilleImport> => {
-  const classeur = await new Excel.Workbook().xlsx.read(Readable.from([data]))
+  const classeur = await new Excel.Workbook().xlsx.read(
+    Readable.from([await archiveSansPiege(data)]),
+    OPTIONS_DE_LECTURE,
+  )
   const feuille = classeur.getWorksheet(importBeneficiaireWorksheetName)
   if (!feuille) {
     throw new Error(
       `Le fichier n'a pas de feuille "${importBeneficiaireWorksheetName}"`,
     )
+  }
+  if (feuille.rowCount > LIGNES_LUES_MAXIMUM) {
+    throw new Error(`La feuille dépasse ${LIGNES_LUES_MAXIMUM} lignes`)
   }
 
   return Array.from({ length: feuille.rowCount }, (_, indexLigne) => {

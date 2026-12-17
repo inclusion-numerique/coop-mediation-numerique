@@ -7,7 +7,10 @@ import type {
   AnalyseResponse,
   Analysis,
 } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/analyse-de-l-import'
-import { analyserLaFeuille } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/analyse-de-l-import'
+import {
+  analyserLaFeuille,
+  LIGNES_IMPORTEES_MAXIMUM,
+} from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/analyse-de-l-import'
 import type { FeuilleImport } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/feuille-import'
 import { clientDesCommunes } from '@/features/beneficiaire/abilities/importer-beneficiaires/implementations/decoupage-administratif/communes.query'
 import { getBeneficiaireImportSheet } from '@/features/beneficiaire/abilities/importer-beneficiaires/implementations/excel/feuille-d-import.classeur'
@@ -58,6 +61,13 @@ export const POST = async (request: NextRequest) => {
       return new Response(null, {
         status: 400,
         statusText: 'Fichier invalide ou vide',
+      })
+    }
+
+    if (analysis.rows.length > LIGNES_IMPORTEES_MAXIMUM) {
+      return new Response(null, {
+        status: 413,
+        statusText: `Le fichier contient plus de ${LIGNES_IMPORTEES_MAXIMUM} bénéficiaires`,
       })
     }
 

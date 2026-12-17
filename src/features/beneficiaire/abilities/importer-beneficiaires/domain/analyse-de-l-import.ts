@@ -5,6 +5,10 @@ import {
 } from '@/features/beneficiaire/domain/annee-naissance'
 import type { Genre } from '@/features/beneficiaire/domain/genre'
 import { genres as genreValues } from '@/features/beneficiaire/domain/genre'
+import {
+  LONGUEUR_MAXIMALE_DES_NOTES,
+  NOTES_TROP_LONGUES,
+} from '@/features/beneficiaire/domain/notes'
 import { type FeuilleImport, valeurCellule } from './feuille-import'
 
 type Commune = {
@@ -59,8 +63,10 @@ const ParsedBeneficiaireRowSchema = z.object({
 
 export type ParsedBeneficiaireRow = z.infer<typeof ParsedBeneficiaireRowSchema>
 
+export const LIGNES_IMPORTEES_MAXIMUM = 5_000
+
 export const AnalysisSchema = z.object({
-  rows: z.array(ParsedBeneficiaireRowSchema),
+  rows: z.array(ParsedBeneficiaireRowSchema).max(LIGNES_IMPORTEES_MAXIMUM),
   status: z.enum(['ok', 'error']),
 })
 
@@ -128,10 +134,10 @@ const getCellValueAsNumber = (
   return valeur !== null && !Number.isNaN(nombre) ? nombre : null
 }
 
-const nombreDeColonnesImportees = 10
+export const NOMBRE_DE_COLONNES_IMPORTEES = 10
 
 const rowIsEmpty = (feuille: FeuilleImport, rowNumber: number): boolean =>
-  Array.from({ length: nombreDeColonnesImportees }, (_, index) =>
+  Array.from({ length: NOMBRE_DE_COLONNES_IMPORTEES }, (_, index) =>
     getCellValueAsString(feuille, rowNumber, index + 1),
   ).every((valeur) => !valeur)
 
@@ -204,6 +210,9 @@ const parseBeneficiaireRow = (
     ...(parsedGenre.error ? { genre: parsedGenre.error } : {}),
     ...(parsedAnneeNaissance.error
       ? { anneeNaissance: parsedAnneeNaissance.error }
+      : {}),
+    ...((notesSupplementaires?.length ?? 0) > LONGUEUR_MAXIMALE_DES_NOTES
+      ? { notesSupplementaires: NOTES_TROP_LONGUES }
       : {}),
   }
 

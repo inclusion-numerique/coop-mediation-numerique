@@ -9,5 +9,6 @@ export const FusionnerBeneficiairesValidation = z.object({
         destinationId: BeneficiaireId.schema,
       }),
     )
-    .min(1),
+    .min(1)
+    .max(10_000),
 })

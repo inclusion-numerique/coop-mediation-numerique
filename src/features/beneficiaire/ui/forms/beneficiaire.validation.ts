@@ -1,6 +1,10 @@
 import z from 'zod'
 import { anneeNaissanceValidation } from '@/features/beneficiaire/domain/annee-naissance'
 import { genres as genreValues } from '@/features/beneficiaire/domain/genre'
+import {
+  LONGUEUR_MAXIMALE_DES_NOTES,
+  NOTES_TROP_LONGUES,
+} from '@/features/beneficiaire/domain/notes'
 import { statutsSociaux as statutSocialValues } from '@/features/beneficiaire/domain/statut-social'
 import { tranchesAge as trancheAgeValues } from '@/features/beneficiaire/domain/tranche-age'
 import { AdresseBanValidation } from '@/libraries/adresse'
@@ -57,7 +61,10 @@ export const BeneficiaireValidation = z.object({
   genre: z.enum(genreValues).nullish(),
   trancheAge: z.enum(trancheAgeValues).nullish(),
   statutSocial: z.enum(statutSocialValues).nullish(),
-  notes: z.string().nullish(),
+  notes: z
+    .string()
+    .max(LONGUEUR_MAXIMALE_DES_NOTES, NOTES_TROP_LONGUES)
+    .nullish(),
 })
 
 export type BeneficiaireData = z.infer<typeof BeneficiaireValidation>

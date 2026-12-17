@@ -1,6 +1,7 @@
 import { z } from 'zod'
+import { TexteDeRecherche } from '@/libraries/saisie'
 
 export const RechercherDesCommunesDuReseauValidation = z.object({
   departement: z.string().max(3),
-  recherche: z.string().max(100),
+  recherche: TexteDeRecherche,
 })

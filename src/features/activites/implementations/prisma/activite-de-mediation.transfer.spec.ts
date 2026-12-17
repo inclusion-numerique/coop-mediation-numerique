@@ -266,14 +266,14 @@ describe('transfer de l’activité de médiation', () => {
       { ...atelier, participants: { ...atelier.participants, suivis: [] } },
     ],
     [
-      'un atelier de 10 000 anonymes',
+      'un atelier de 5 000 anonymes',
       {
         ...atelier,
         participants: {
           suivis: [],
           anonymes: anonymesDe({
             ...aucuneParticipationAnonyme,
-            total: Effectif(10_000),
+            total: Effectif(5_000),
           }),
         },
       },

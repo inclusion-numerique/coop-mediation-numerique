@@ -1,0 +1,17 @@
+language js
+
+or {
+  `z.string()` as $x where {
+    $x <: not within or {
+      `$_.max($...)`,
+      `$_.length($...)`,
+      `$_.regex($...)`
+    },
+    register_diagnostic(span=$x, message="AB-14 : un texte reçu du navigateur a une longueur maximale : TexteCourt, TexteDeRecherche (@/libraries/saisie) ou .max().")
+  },
+  `z.array($contenu)` as $x where {
+    $contenu <: not `z.enum($_)`,
+    $x <: not within `$_.max($...)`,
+    register_diagnostic(span=$x, message="AB-14 : une liste reçue du navigateur a une longueur maximale : .max().")
+  }
+}
