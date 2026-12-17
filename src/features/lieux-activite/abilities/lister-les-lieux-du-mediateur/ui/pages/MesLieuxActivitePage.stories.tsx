@@ -1,5 +1,6 @@
 import { Adresse, Nom } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { IdentifiantCartographie } from '@/features/lieux-activite/domain/cartographie-nationale/ids-cartographie-nationale'
 import { VisibiliteCartographie } from '@/features/lieux-activite/domain/cartographie-nationale/visibilite-cartographie'
 import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
@@ -90,4 +91,18 @@ export const AvecLieux: Story = {
 export const Vide: Story = {
   name: 'Sans lieu',
   args: { ...AvecLieux.args, lieux: [] },
+}
+
+export const EtatExplique: Story = {
+  ...AvecLieux,
+  name: 'L’état d’un lieu sur la cartographie s’explique sans quitter la liste',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: /cartographie de Espace numérique Exemple$/,
+      }),
+    )
+    await expect(canvas.getByText(/^Pour rendre visible ce lieu/)).toBeVisible()
+  },
 }

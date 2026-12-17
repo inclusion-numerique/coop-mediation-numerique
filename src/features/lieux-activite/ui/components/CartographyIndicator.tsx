@@ -1,25 +1,53 @@
 import classNames from 'classnames'
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import { lienDuLieuDansLaCartographie } from '@/features/lieux-activite/ui/presenters/liens-de-la-cartographie.presenter'
-import { TooltipIcon } from '@/libraries/ui/components'
-
+import {
+  BoutonDInformation,
+  InformationDepliable,
+  TexteDInformation,
+} from '@/libraries/ui/components'
 import type { StatutCartographie } from '../presenters/statut-cartographie.presenter'
+
+const EtatExplique = ({
+  nom,
+  explication,
+  children,
+}: {
+  nom: string
+  explication: ReactNode
+  children: ReactNode
+}) => (
+  <InformationDepliable>
+    <span className="fr-flex fr-align-items-center">
+      {children}
+      <BoutonDInformation
+        icone="question"
+        className="fr-lieu-activite-card__au-dessus fr-my-n1v"
+        libelle={
+          <>
+            Plus d’information à propos de l’état sur la cartographie de {nom}
+          </>
+        }
+      />
+    </span>
+    <TexteDInformation className="fr-lieu-activite-card__explication">
+      {explication}
+    </TexteDInformation>
+  </InformationDepliable>
+)
 
 const CartographyIndicator = ({
   nom,
   status,
   structureCartographieNationaleId,
-  structureId,
   className,
 }: {
   nom: string
   status: StatutCartographie
   structureCartographieNationaleId?: string | null
-  structureId: string
   className?: string
 }) => {
-  const tooltipId = `tooltip-carto-${structureId}`
-
   if (status === 'visible' && structureCartographieNationaleId) {
     return (
       <Link
@@ -46,33 +74,35 @@ const CartographyIndicator = ({
 
   if (status === 'pending') {
     return (
-      <span className="fr-flex fr-align-items-center">
-        <span
-          className={classNames(
-            'fr-tag fr-tag--sm',
-            'fr-tag--carto-en-attente',
-          )}
-        >
+      <EtatExplique
+        nom={nom}
+        explication={
+          <>
+            Ce lieu d'activité sera visible sur la cartographie nationale dans
+            un délai de 24h.
+          </>
+        }
+      >
+        <span className="fr-tag fr-tag--sm fr-tag--carto-en-attente">
           <span className="ri-loader-2-line fr-mr-1v" aria-hidden />
           En cours d'ajout sur la cartographie
-          <TooltipIcon tooltipId={tooltipId} />
         </span>
-        <span
-          className="fr-tooltip fr-placement"
-          id={tooltipId}
-          role="tooltip"
-          aria-hidden
-        >
-          Ce lieu d'activité sera visible sur la cartographie nationale dans un
-          délai de 24h.
-        </span>
-      </span>
+      </EtatExplique>
     )
   }
 
   if (status === 'updating' && structureCartographieNationaleId) {
     return (
-      <span className="fr-flex fr-align-items-center">
+      <EtatExplique
+        nom={nom}
+        explication={
+          <>
+            Les informations du lieu sont en cours de mise à jour, les dernières
+            modifications seront visibles sur la cartographie nationale dans un
+            délai de 24h.
+          </>
+        }
+      >
         <Link
           className={classNames(
             'fr-tag fr-tag--sm',
@@ -88,43 +118,30 @@ const CartographyIndicator = ({
           <span className="ri-loader-2-line fr-mr-1v" aria-hidden />
           Infos en cours de mise à jour sur la cartographie
           <span className="fr-sr-only">&nbsp;: {nom}</span>
-          <TooltipIcon tooltipId={tooltipId} />
         </Link>
-        <span
-          className="fr-tooltip fr-placement"
-          id={tooltipId}
-          role="tooltip"
-          aria-hidden
-        >
-          Les informations du lieu sont en cours de mise à jour, les dernières
-          modifications seront visibles sur la cartographie nationale dans un
-          délai de 24h.
-        </span>
-      </span>
+      </EtatExplique>
     )
   }
 
   return (
-    <span className="fr-flex fr-align-items-center">
-      <span className={classNames('fr-tag fr-tag--sm', 'fr-tag--carto-absent')}>
+    <EtatExplique
+      nom={nom}
+      explication={
+        <>
+          Pour rendre visible ce lieu sur la cartographie nationale, activez la
+          visibilité du lieu via le formulaire accessible en cliquant sur le
+          bouton <strong>Modifier</strong>
+        </>
+      }
+    >
+      <span className="fr-tag fr-tag--sm fr-tag--carto-absent">
         <span
           className="fr-icon-france-line fr-icon--sm fr-mr-1v"
           aria-hidden
         />
         Non répertorié sur la cartographie
-        <TooltipIcon tooltipId={tooltipId} />
       </span>
-      <span
-        className="fr-tooltip fr-placement"
-        id={tooltipId}
-        role="tooltip"
-        aria-hidden
-      >
-        Pour rendre visible ce lieu sur la cartographie nationale, activez la
-        visibilité du lieu via le formulaire accessible en cliquant sur le
-        bouton <strong>Modifier</strong>
-      </span>
-    </span>
+    </EtatExplique>
   )
 }
 

@@ -320,3 +320,19 @@ export const RetraitRefuse: Story = {
     )
   },
 }
+
+export const InactiviteExpliquee: Story = {
+  ...HorsEquipe,
+  name: 'L’inactivité d’un acteur s’explique dans sa fiche',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: 'Plus d’information à propos du statut inactif',
+      }),
+    )
+    await expect(
+      canvas.getByText(/^Un utilisateur est comptabilisé comme inactif/),
+    ).toBeVisible()
+  },
+}

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import {
   Courriel,
   type LigneEquipe,
@@ -148,4 +149,20 @@ export const AvecMembres: Story = {
 export const Vide: Story = {
   name: 'Sans membre ni téléphone du coordinateur',
   args: { membres: equipeVide, enTete, liste: liste(equipeVide) },
+}
+
+export const InactiviteExpliquee: Story = {
+  ...AvecMembres,
+  name: 'L’inactivité d’un membre s’explique sans ouvrir son profil',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', {
+        name: 'Plus d’information à propos du statut inactif',
+      }),
+    )
+    await expect(
+      canvas.getByText(/^Un utilisateur est comptabilisé comme inactif/),
+    ).toBeVisible()
+  },
 }

@@ -3,7 +3,11 @@ import classNames from 'classnames'
 import type { ReactNode } from 'react'
 import { libelleDeTypologie } from '@/features/lieux-activite/ui/labels/typologie.labels'
 import { addresseFromParts } from '@/libraries/adresse'
-import { AideContextuelle } from '@/libraries/ui/primitives'
+import {
+  BoutonDInformation,
+  InformationDepliable,
+  TexteDInformation,
+} from '@/libraries/ui/components'
 
 export type LieuSaisi = {
   readonly nom: string
@@ -49,13 +53,23 @@ export const SaisieDuLieuCard = ({
       )}
 
       {!!typologies && typologies.length > 0 && (
-        <p className="fr-mt-1v fr-text--sm fr-text-mention--grey fr-mb-0 fr-flex fr-align-items-center">
-          <span className="fr-icon-government-line fr-icon--sm fr-mr-1w" />
-          {typologies.join(', ')}
-          <AideContextuelle libelle={`typologies de ${nom}`}>
-            {libelles(typologies)}
-          </AideContextuelle>
-        </p>
+        <InformationDepliable>
+          <div className="fr-mt-1v fr-flex fr-align-items-center">
+            <p className="fr-text--sm fr-text-mention--grey fr-mb-0">
+              <span
+                className="fr-icon-government-line fr-icon--sm fr-mr-1w"
+                aria-hidden
+              />
+              {typologies.join(', ')}
+            </p>
+            <BoutonDInformation
+              icone="question"
+              className="fr-my-n1v"
+              libelle={`Plus d’information à propos des typologies de ${nom}`}
+            />
+          </div>
+          <TexteDInformation>{libelles(typologies)}</TexteDInformation>
+        </InformationDepliable>
       )}
 
       {siret && (
