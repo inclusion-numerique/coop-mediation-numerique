@@ -169,9 +169,7 @@ const ImportBeneficiairesAnalyseContent = ({
                     <tr>
                       {analysisTableHeaders.map((header, index) => (
                         <th
-                          scope={
-                            communeHeaderIndex === index ? 'colgroup' : 'col'
-                          }
+                          scope="col"
                           key={header}
                           colSpan={communeHeaderIndex === index ? 3 : undefined}
                         >
