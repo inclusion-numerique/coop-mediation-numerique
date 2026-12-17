@@ -15,7 +15,9 @@ export const LigneDuTableauDeMesActivites = ({
     </td>
     <td className="fr-cell--data">{ligne.jour}</td>
     <td className="fr-cell--data">{ligne.duree}</td>
-    <td className="fr-cell--data tableau-des-activites__lieu">{ligne.lieu}</td>
+    <td className="fr-cell--data fr-cell--wrap tableau-des-activites__lieu">
+      {ligne.lieu}
+    </td>
     <td className="fr-cell--data">{ligne.enregistreeLe}</td>
     <td className="fr-table-cell--link">
       <OuvrirLeDetailDeLaLigne row={ligne} />

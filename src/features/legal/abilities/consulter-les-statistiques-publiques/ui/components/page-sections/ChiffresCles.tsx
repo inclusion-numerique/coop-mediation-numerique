@@ -18,7 +18,7 @@ export const ChiffresCles = ({
   return (
     <>
       <InformationDepliable>
-        <div className="fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-4v">
+        <div className="fr-flex fr-flex-wrap fr-flex-nowrap-md fr-align-items-center fr-flex-gap-4v">
           <h2 className="fr-h3 fr-mb-0">
             Chiffres clés pour suivre l’usage de la plateforme
           </h2>

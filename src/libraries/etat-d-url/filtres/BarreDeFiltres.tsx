@@ -34,7 +34,7 @@ export const BarreDeFiltres = ({
       </div>
       {etiquettes.length > 0 && (
         <>
-          <div className="fr-flex fr-justify-content-space-between fr-mb-2v">
+          <div className="fr-flex fr-direction-column fr-direction-sm-row fr-justify-content-space-between fr-align-items-start fr-mb-2v">
             <ul className="fr-tags-group">
               {etiquettes.map(({ titre, prefixe, libelle, href }) => (
                 <li className="fr-line-height-1" key={`${titre}-${libelle}`}>

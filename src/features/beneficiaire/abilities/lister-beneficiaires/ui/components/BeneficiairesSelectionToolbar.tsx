@@ -11,7 +11,7 @@ export const BeneficiairesSelectionToolbar = ({
   totalItems: number
   selectedCount: number
 }) => (
-  <div className="fr-flex fr-justify-content-space-between fr-align-items-center fr-my-5v">
+  <div className="fr-flex fr-flex-wrap fr-justify-content-space-between fr-align-items-center fr-my-5v">
     <p className="fr-mb-0 fr-py-2v">
       <span className="fr-text--bold fr-text--lg">
         {totalItems} {pluriel(totalItems, 'bénéficiaire', 'bénéficiaires')}

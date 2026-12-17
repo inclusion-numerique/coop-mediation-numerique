@@ -1,3 +1,11 @@
 .fr-tag--sm {
   line-height: 1rem;
 }
+
+.fr-tags-group > li {
+  max-width: 100%;
+}
+
+.fr-tag {
+  overflow-wrap: anywhere;
+}

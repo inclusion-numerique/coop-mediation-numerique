@@ -44,7 +44,7 @@ export const CreerBeneficiairePage = ({
     />
     <ContenuPrincipal>
       <BackButton />
-      <div className="fr-flex fr-flex-gap-6v fr-align-items-start fr-mb-12v">
+      <div className="fr-flex fr-direction-column fr-direction-sm-row fr-flex-gap-6v fr-align-items-start fr-mb-12v">
         <IconInSquare iconId="fr-icon-user-add-line" size="large" />
         <div className="fr-flex-grow-1">
           <h1 className="fr-text-title--blue-france fr-mb-2v">

@@ -38,7 +38,7 @@ export const VueServicesEtAccompagnement = ({
             return (
               <li
                 key={modaliteAccompagnement}
-                className="fr-background-alt--blue-france fr-pr-6v fr-py-2v fr-border-radius--8 fr-flex fr-align-items-center"
+                className="fr-background-alt--blue-france fr-pr-6v fr-py-2v fr-border-radius--8 fr-flex fr-align-items-center fr-text--break-anywhere"
               >
                 <span className="fr-flex fr-px-4v">
                   <Icon width={32} height={32} />

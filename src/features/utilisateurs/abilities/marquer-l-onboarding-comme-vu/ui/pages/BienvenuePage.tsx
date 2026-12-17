@@ -8,7 +8,7 @@ export const BienvenuePage = ({ pageSuivante }: { pageSuivante: string }) => (
   <div className="fr-layout fr-background-alt--blue-france">
     <ContenuPrincipal className="fr-layout__inner">
       <div className=" fr-container--narrow fr-m-auto">
-        <div className="fr-background-default--grey fr-p-6w fr-border-radius--16 fr-mx-md-3w fr-text--center ">
+        <div className="fr-background-default--grey fr-p-3w fr-p-md-6w fr-border-radius--16 fr-mx-md-3w fr-text--center ">
           <LogoCoop className="fr-mb-6w" />
           <div className="fr-mb-6w">
             <h1 className="fr-h3 fr-mb-1w fr-text-title--blue-france">

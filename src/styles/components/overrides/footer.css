@@ -1,0 +1,15 @@
+.fr-footer__brand {
+  min-width: 0;
+
+  .fr-logo {
+    flex-shrink: 0;
+  }
+
+  .fr-footer__brand-link {
+    min-width: 0;
+  }
+
+  .fr-footer__logo {
+    width: 100%;
+  }
+}
