@@ -227,6 +227,7 @@ export const Input = memo(
                 classes.nativeInputOrTextArea,
               )}
               disabled={disabled || undefined}
+              aria-invalid={state === 'error' || undefined}
               aria-describedby={
                 [
                   state !== 'default' ? messageId : undefined,

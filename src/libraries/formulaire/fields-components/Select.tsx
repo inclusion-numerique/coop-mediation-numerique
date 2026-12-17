@@ -41,6 +41,7 @@ export const Select = ({
       disabled={isPending}
       nativeSelectProps={{
         name,
+        'aria-invalid': hasErrors || undefined,
         value: state.value,
         onBlur: handleBlur,
         onChange: (e: ChangeEvent<HTMLSelectElement>) =>

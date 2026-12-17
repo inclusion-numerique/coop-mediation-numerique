@@ -130,3 +130,25 @@ export const Refus: Story = {
     ).toBeChecked()
   },
 }
+
+export const AcceptationAuClavier: Story = {
+  name: 'Accepter les conditions au clavier après une erreur garde le focus',
+  tags: ['interaction'],
+  args: { save: enregistrer },
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await choisirLeRole(scenario, /Coordinateur/)
+    await continuer(scenario)
+    await waitFor(() =>
+      expect(scenario.canvas.getByRole('checkbox')).toHaveFocus(),
+    )
+    await scenario.userEvent.keyboard(' ')
+
+    await waitFor(() =>
+      expect(
+        scenario.canvas.queryByText(/vous devez accepter/),
+      ).not.toBeInTheDocument(),
+    )
+    await expect(scenario.canvas.getByRole('checkbox')).toHaveFocus()
+  },
+}

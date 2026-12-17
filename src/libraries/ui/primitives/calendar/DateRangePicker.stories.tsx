@@ -61,3 +61,22 @@ export const ChoixDuMois: Story = {
     ).toHaveLength(2)
   },
 }
+
+export const PremierMoisAuClavier: Story = {
+  name: 'Arriver au premier mois garde le focus sur le bouton',
+  tags: ['interaction'],
+  args: {
+    ...Nominal.args,
+    minDate: new Date('2025-12-01T12:00:00.000Z'),
+  },
+  play: async ({ canvas, userEvent }) => {
+    const precedent = canvas.getByRole('button', { name: 'Mois précédent' })
+    precedent.focus()
+    await userEvent.keyboard('{Enter}')
+
+    await expect(
+      canvas.getByRole('grid', { name: 'décembre 2025' }),
+    ).toBeVisible()
+    await expect(precedent).toHaveFocus()
+  },
+}

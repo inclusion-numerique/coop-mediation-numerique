@@ -117,6 +117,7 @@ const Case = <T,>({
   isTiled,
   small,
   className,
+  erreur,
   inputProps,
 }: {
   id: string
@@ -124,6 +125,7 @@ const Case = <T,>({
   isTiled: boolean
   small: boolean
   className?: string | undefined
+  erreur?: string | undefined
   inputProps: DetailedHTMLProps<
     InputHTMLAttributes<HTMLInputElement>,
     HTMLInputElement
@@ -133,10 +135,18 @@ const Case = <T,>({
     className={classNames(
       'fr-checkbox-group',
       small && 'fr-checkbox-group--sm',
+      erreur !== undefined && 'fr-checkbox-group--error',
       className,
     )}
   >
-    <input type="checkbox" id={id} {...inputProps} />
+    <input
+      type="checkbox"
+      id={id}
+      {...(erreur === undefined
+        ? {}
+        : { 'aria-invalid': true, 'aria-describedby': `${id}-message` })}
+      {...inputProps}
+    />
     <label className="fr-label" htmlFor={id}>
       <span className="fr-flex fr-justify-content-space-between fr-align-items-center fr-flex-gap-4v fr-width-full fr-height-full">
         <span className="fr-flex fr-direction-column">
@@ -154,6 +164,17 @@ const Case = <T,>({
       )}
     </label>
     {isTiled && <Aide option={option} />}
+    {erreur !== undefined && (
+      <div className="fr-messages-group">
+        <p
+          id={`${id}-message`}
+          role="alert"
+          className="fr-message fr-message--error"
+        >
+          {erreur}
+        </p>
+      </div>
+    )}
   </div>
 )
 
@@ -198,9 +219,14 @@ export const Checkbox = <T,>({
     },
   }))
 
-  if (!legend && message === undefined && isSingleCheckbox)
+  if (!legend && isSingleCheckbox)
     return cases.map((proprietes) => (
-      <Case key={proprietes.id} {...proprietes} className={classe} />
+      <Case
+        key={proprietes.id}
+        {...proprietes}
+        className={classe}
+        erreur={message}
+      />
     ))
 
   return (
