@@ -47,7 +47,6 @@ const CraPartenariatPage = ({
         des collaborations et renforcer le maillage et les synergies locales.
       </p>
       <RequiredFieldsDisclaimer
-        as="p"
         className="fr-mb-12v"
         helpLink={{
           href: 'https://docs.numerique.gouv.fr/docs/94c9fa9c-32db-499f-bfed-3645ca8b4246/',

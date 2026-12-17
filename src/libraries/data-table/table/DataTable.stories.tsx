@@ -5,6 +5,7 @@ const meta: Meta<typeof DataTable> = {
   title: 'Librairies/data-table/DataTable',
   component: DataTable,
   args: {
+    titre: 'Lieux d’activité',
     children: (
       <>
         <thead>

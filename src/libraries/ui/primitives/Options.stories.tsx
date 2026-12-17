@@ -33,12 +33,12 @@ export const Ouverte: Story = {
 
 export const SansResultat: Story = {
   name: 'Sans résultat',
-  args: { items: [], showEmpty: true, children: 'Aucune commune trouvée' },
+  args: { items: [], showEmpty: true, children: <p>Aucune commune trouvée</p> },
 }
 
 export const AvecPied: Story = {
   name: 'Avec une issue sous les résultats',
-  args: { footer: 'Ajouter une commune' },
+  args: { footer: <p>Ajouter une commune</p> },
 }
 
 export const OptionActive: Story = {

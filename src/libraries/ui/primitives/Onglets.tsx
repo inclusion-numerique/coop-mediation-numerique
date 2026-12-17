@@ -2,7 +2,7 @@
 
 import classNames from 'classnames'
 import { Tabs } from 'radix-ui'
-import type { ReactNode } from 'react'
+import type { FocusEvent, ReactNode } from 'react'
 
 export type Onglet<T extends string> = { valeur: T; libelle: ReactNode }
 
@@ -32,6 +32,16 @@ export const Onglets = <T extends string>({
   </Tabs.Root>
 )
 
+const rejoindreLOngletActif = ({
+  target,
+  currentTarget,
+}: FocusEvent<HTMLDivElement>) => {
+  if (target !== currentTarget) return
+  currentTarget
+    .querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')
+    ?.focus()
+}
+
 export const ListeDOnglets = <T extends string>({
   libelle,
   onglets,
@@ -44,6 +54,7 @@ export const ListeDOnglets = <T extends string>({
   className?: string | undefined
 }) => (
   <Tabs.List
+    onFocus={rejoindreLOngletActif}
     aria-label={libelle}
     className={classNames(
       'onglets__liste',

@@ -11,7 +11,7 @@ const meta: Meta<typeof SkipLinksPortal> = {
       <div id="emplacement-des-liens" />
       <SkipLinksPortal {...args} />
       <main id="contenu" className="fr-pt-10w">
-        Contenu de la page
+        <p>Contenu de la page</p>
       </main>
     </>
   ),

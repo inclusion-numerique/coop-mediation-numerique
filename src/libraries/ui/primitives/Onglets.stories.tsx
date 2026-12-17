@@ -70,3 +70,16 @@ export const UnSeulArret: Story = {
     await expect(canvas.getByRole('tabpanel')).toHaveFocus()
   },
 }
+
+export const RetourApresUnClic: Story = {
+  name: 'Après un clic, la tabulation revient sur l’onglet choisi',
+  tags: ['interaction'],
+  play: async ({ canvas, userEvent }) => {
+    const onglet = canvas.getByRole('tab', { name: 'Par jour' })
+    await userEvent.click(onglet)
+    await userEvent.tab({ shift: true })
+    await userEvent.tab()
+
+    await expect(onglet).toHaveFocus()
+  },
+}

@@ -4,6 +4,13 @@ import { TruncateText } from './TruncatedText'
 const meta: Meta<typeof TruncateText> = {
   title: 'Librairies/ui/Primitives/TruncatedText',
   component: TruncateText,
+  decorators: [
+    (Story) => (
+      <p>
+        <Story />
+      </p>
+    ),
+  ],
 }
 
 export default meta

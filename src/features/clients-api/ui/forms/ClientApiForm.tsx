@@ -68,7 +68,7 @@ export const ClientApiForm = <TCode extends string>({
   return (
     <form.AppForm>
       <form noValidate onSubmit={handleSubmit(form)}>
-        <RequiredFieldsDisclaimer as="p" className="fr-mb-6v" />
+        <RequiredFieldsDisclaimer className="fr-mb-6v" />
         <form.AppField name="nom">
           {(field) => (
             <field.Input

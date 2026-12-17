@@ -6,9 +6,9 @@ const meta: Meta<typeof CoopPageContainer> = {
   component: CoopPageContainer,
   args: {
     children: (
-      <div className="fr-background-alt--blue-france fr-p-4w">
+      <p className="fr-background-alt--blue-france fr-p-4w">
         Contenu de la page
-      </div>
+      </p>
     ),
   },
 }

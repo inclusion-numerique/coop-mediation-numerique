@@ -11,10 +11,10 @@ export const FilterSelection = ({
 }) => (
   <>
     <hr className="fr-separator-1px fr-my-6v fr-mx-n8v" />
-    <span className="fr-text--bold">
+    <p className="fr-text--bold fr-mb-0">
       {options.length}&nbsp;
       {options.length > 1 ? label.plural : label.singular}
-    </span>
+    </p>
     <ul className="fr-list-group fr-flex fr-flex-wrap fr-flex-gap-1v fr-mt-2v">
       {options.map((option) => (
         <li key={option.value} className="fr-pb-0">

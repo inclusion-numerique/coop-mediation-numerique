@@ -31,7 +31,7 @@ const Template = () => (
         },
       ]}
     >
-      Hello
+      <p>Hello</p>
     </BaseModal>
   </>
 )

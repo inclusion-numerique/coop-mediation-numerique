@@ -103,7 +103,7 @@ const meta: Meta<typeof UtilisateursPage> = {
   args: {
     barreDeFiltres: (decompte) => (
       <div className="fr-flex fr-justify-content-space-between fr-mb-4v">
-        <span>Barre de filtres</span>
+        <p>Barre de filtres</p>
         {decompte}
       </div>
     ),

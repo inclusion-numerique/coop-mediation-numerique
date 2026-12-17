@@ -4,6 +4,13 @@ import { Label } from './Label'
 const meta: Meta<typeof Label> = {
   title: 'Librairies/formulaire/Label',
   component: Label,
+  decorators: [
+    (Story) => (
+      <p>
+        <Story />
+      </p>
+    ),
+  ],
   args: { children: 'Prénom' },
 }
 

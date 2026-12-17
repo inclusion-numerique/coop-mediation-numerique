@@ -88,9 +88,12 @@ export const CarteMediationNumerique = ({ active }: { active: boolean }) => {
               },
             ]}
           >
-            En activant ces fonctionnalités, elles vont venir s’ajouter à votre
-            espace coordinateur actuel. Vous ne pourrez plus les désactiver par
-            la suite. Êtes-vous sûr de vouloir activer ces fonctionnalités ?
+            <p>
+              En activant ces fonctionnalités, elles vont venir s’ajouter à
+              votre espace coordinateur actuel. Vous ne pourrez plus les
+              désactiver par la suite. Êtes-vous sûr de vouloir activer ces
+              fonctionnalités ?
+            </p>
           </ActivationModal.Component>
         </>
       }

@@ -11,9 +11,11 @@ export const LieuxImprimes = ({
     <h3 className="fr-h5 fr-mb-2v fr-mt-6v">
       Nombre d’accompagnements par lieux
     </h3>
-    <small role="note" className="fr-mb-6v fr-display-block">
-      Répartition des accompagnements enregistrées par lieu d’activité.
-    </small>
+    <p className="fr-mb-6v">
+      <small>
+        Répartition des accompagnements enregistrées par lieu d’activité.
+      </small>
+    </p>
     <QuantifiedShareList
       order="desc"
       quantifiedShares={structures}

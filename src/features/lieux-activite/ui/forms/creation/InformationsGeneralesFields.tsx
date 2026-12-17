@@ -21,7 +21,7 @@ export const InformationsGeneralesFields = withForm({
   props: proprietes,
   render: ({ form, isPending, className }) => (
     <div className={className}>
-      <RequiredFieldsDisclaimer as="p" className="fr-mb-4v" />
+      <RequiredFieldsDisclaimer className="fr-mb-4v" />
 
       <form.AppField name="nom">
         {(field) => (

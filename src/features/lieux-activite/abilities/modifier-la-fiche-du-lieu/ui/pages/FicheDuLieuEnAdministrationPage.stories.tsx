@@ -19,9 +19,9 @@ export const Nominal: Story = {
     ...Complete.args,
     lieuId: LieuId('00000000-0000-0000-0000-000000000001'),
     mediateurs: (
-      <div className="fr-border fr-border-radius--8 fr-p-8v">
+      <p className="fr-border fr-border-radius--8 fr-p-8v">
         Médiateurs du lieu
-      </div>
+      </p>
     ),
   },
 }

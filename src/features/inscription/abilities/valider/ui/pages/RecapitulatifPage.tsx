@@ -91,14 +91,14 @@ const RecapitulatifPage = ({
                   alt=""
                   src="/images/iconographie/profil-conseiller-numerique.svg"
                 />
-                <div className="fr-h2 fr-mb-0">{mediateursCoordonnesCount}</div>
-                <div>
+                <p className="fr-h2 fr-mb-0">{mediateursCoordonnesCount}</p>
+                <p className="fr-mb-0">
                   {pluriel(
                     mediateursCoordonnesCount,
                     'Conseiller numérique identifié',
                     'Conseillers numériques identifiés',
                   )}
-                </div>
+                </p>
               </div>
               <Notice
                 className="fr-notice--flex"
@@ -114,8 +114,8 @@ const RecapitulatifPage = ({
           ) : (
             <>
               <div className="fr-width-full fr-border-radius--8 fr-p-6v fr-border fr-my-6v fr-flex fr-align-items-center fr-flex-gap-3v">
-                <div className="fr-h2 fr-mb-0">0</div>
-                <div>Membres identifiés</div>
+                <p className="fr-h2 fr-mb-0">0</p>
+                <p className="fr-mb-0">Membres identifiés</p>
               </div>
               <Notice
                 className="fr-notice--flex"

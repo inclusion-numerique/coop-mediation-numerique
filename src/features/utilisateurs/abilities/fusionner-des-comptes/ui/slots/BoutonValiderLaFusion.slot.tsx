@@ -79,7 +79,9 @@ export const BoutonValiderLaFusion = ({
           },
         ]}
       >
-        Êtes-vous sûr de vouloir fusionner les utilisateurs suivants&nbsp;?
+        <p className="fr-mb-0">
+          Êtes-vous sûr de vouloir fusionner les utilisateurs suivants&nbsp;?
+        </p>
         <ul className="fr-mb-8v">
           <li>
             {source.nom} - <strong>{source.courriel}</strong>

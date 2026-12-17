@@ -16,9 +16,7 @@ export const Nominal: Story = {
     children: (
       <div>
         <EnteteDuLieuDuReseau departement="69" nom="Médiathèque fictive" />
-        <div className="fr-border fr-border-radius--16 fr-p-8v">
-          Fiche du lieu
-        </div>
+        <p className="fr-border fr-border-radius--16 fr-p-8v">Fiche du lieu</p>
       </div>
     ),
   },

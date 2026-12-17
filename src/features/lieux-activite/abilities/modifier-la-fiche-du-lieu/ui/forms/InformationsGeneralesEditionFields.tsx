@@ -309,11 +309,11 @@ export const InformationsGeneralesEditionFields = withForm({
         ) : (
           siretSearch && (
             <div className="fr-mb-4v">
-              <span className="fr-text-mention--grey">Adresse</span>
-              <div className="fr-text--medium">
+              <p className="fr-text-mention--grey fr-mb-0">Adresse</p>
+              <p className="fr-text--medium fr-mb-0">
                 {siretSearch.adresse}, {siretSearch.codePostal}{' '}
                 {siretSearch.commune}
-              </div>
+              </p>
             </div>
           )
         )}

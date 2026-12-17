@@ -1,14 +1,12 @@
 import classNames from 'classnames'
 import { Fragment, ReactNode } from 'react'
 import { onlyDefinedAndNotNull } from '@/libraries/collections'
+import { estDuTexte } from '../est-du-texte'
 
 export type LabelAndValue = {
   label: ReactNode
   value: ReactNode
 }
-
-const estUnTexte = (valeur: ReactNode): valeur is string | number =>
-  typeof valeur === 'string' || typeof valeur === 'number'
 
 const AdministrationInlineLabelsValues = ({
   items,
@@ -28,7 +26,7 @@ const AdministrationInlineLabelsValues = ({
         <p className="fr-text--sm fr-mb-0">
           <strong>{label}&nbsp;:</strong>
         </p>
-        {estUnTexte(value) ? (
+        {estDuTexte(value) ? (
           <p className="fr-mb-0 fr-min-width-0 fr-text--break-anywhere">
             {value}
           </p>

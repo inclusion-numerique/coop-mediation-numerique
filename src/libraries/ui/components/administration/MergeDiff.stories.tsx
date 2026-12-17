@@ -4,6 +4,13 @@ import { MergeDiff } from './MergeDiff'
 const meta: Meta<typeof MergeDiff> = {
   title: 'Librairies/ui/Administration/MergeDiff',
   component: MergeDiff,
+  decorators: [
+    (Story) => (
+      <p>
+        <Story />
+      </p>
+    ),
+  ],
 }
 
 export default meta

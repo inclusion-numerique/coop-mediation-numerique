@@ -4,15 +4,13 @@ import Link from 'next/link'
 import RedAsterisk from '@/libraries/ui/form/RedAsterisk'
 
 const RequiredFieldsDisclaimer = <T extends string>({
-  as: Balise = 'span',
   className,
   helpLink,
 }: {
-  as?: 'p' | 'span'
   className?: string
   helpLink?: { href: Route<T>; text: string }
 }) => (
-  <Balise className={classNames('fr-text--sm fr-hint-text', className)}>
+  <p className={classNames('fr-text--sm fr-hint-text', className)}>
     Les champs avec <RedAsterisk /> sont obligatoires.
     {helpLink && (
       <>
@@ -27,7 +25,7 @@ const RequiredFieldsDisclaimer = <T extends string>({
         </Link>
       </>
     )}
-  </Balise>
+  </p>
 )
 
 export default RequiredFieldsDisclaimer

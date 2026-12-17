@@ -42,10 +42,10 @@ const DemiJournee = withForm({
 
     return (
       <>
-        <div className="fr-text--center fr-text-mention--grey fr-text--sm fr-mb-1w">
+        <p className="fr-text--center fr-text-mention--grey fr-text--sm fr-mb-1w">
           <span style={{ textTransform: 'capitalize' }}>{daysTexts[day]}</span>{' '}
           {periodsTexts[period]}
-        </div>
+        </p>
         <div
           className={`fr-border fr-border-radius--4 ${
             isOpen ? '' : 'fr-background-alt--grey'

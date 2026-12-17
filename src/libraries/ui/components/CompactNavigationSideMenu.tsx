@@ -84,12 +84,12 @@ const CompactNavigationSideMenu = memo(
           </button>
           <div className={classNames('fr-collapse')} id={collapseId}>
             {title !== undefined && (
-              <div
+              <p
                 className={classNames('fr-sidemenu__title', classes.title)}
                 id={titleId}
               >
                 {title}
-              </div>
+              </p>
             )}
             <ul className={classNames('fr-sidemenu__list', classes.list)}>
               {items.map((rootItem, index) => {

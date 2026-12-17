@@ -12,7 +12,7 @@ const meta: Meta<typeof EnTeteTriable> = {
   decorators: [
     (Story) => (
       <div className="fr-table">
-        <table>
+        <table aria-label="Lieux d’activité">
           <thead>
             <tr>
               <Story />

@@ -170,7 +170,7 @@ export const ModaleDeCreationDeTag = ({
               En savoir plus sur les tags
             </a>
           </p>
-          <RequiredFieldsDisclaimer as="p" className="fr-mb-4v" />
+          <RequiredFieldsDisclaimer className="fr-mb-4v" />
           <form.AppField name="nom">
             {(field) => (
               <field.Input

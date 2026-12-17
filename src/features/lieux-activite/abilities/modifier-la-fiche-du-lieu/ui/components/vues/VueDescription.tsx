@@ -28,14 +28,15 @@ export const VueDescription = ({
         className="fr-text--medium"
         data-testid="description-presentation-detail"
       >
-        {presentationDetail ? (
+        {presentationDetail?.includes('<') && (
           <div
             dangerouslySetInnerHTML={{
               __html: presentationDetail,
             }}
           />
-        ) : (
-          <p className="fr-mb-0">Non renseigné</p>
+        )}
+        {!presentationDetail?.includes('<') && (
+          <p className="fr-mb-0">{presentationDetail || 'Non renseigné'}</p>
         )}
       </div>
     </div>

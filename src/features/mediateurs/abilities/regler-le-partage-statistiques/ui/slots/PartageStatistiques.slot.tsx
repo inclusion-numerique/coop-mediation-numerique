@@ -90,7 +90,7 @@ const LigneDePartage = ({
               <span className="ri-earth-fill fr-line-height-1 fr-text-default--success" />
             </div>
             <div>
-              Lien de partage public activé
+              <p className="fr-mb-0">Lien de partage public activé</p>
               <p className="fr-text--xs fr-text-mention--grey fr-mb-0">
                 Tous les internautes disposant du lien peuvent consulter ces
                 statistiques et utiliser les filtres et les exports
@@ -106,7 +106,7 @@ const LigneDePartage = ({
               <span className="ri-link-unlink fr-line-height-1 fr-text-disabled-grey" />
             </div>
             <div className="fr-flex-1">
-              Lien de partage public désactivé
+              <p className="fr-mb-0">Lien de partage public désactivé</p>
               <p className="fr-text--xs fr-text-mention--grey fr-mb-0">
                 Ces statistiques ne sont pas consultables par lien
               </p>

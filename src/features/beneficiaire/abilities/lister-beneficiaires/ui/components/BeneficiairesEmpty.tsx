@@ -7,12 +7,12 @@ export const BeneficiairesEmpty = () => (
       <h2 className="fr-h6 fr-mb-2v fr-text--center">
         Vous n’avez pas enregistré de bénéficiaire
       </h2>
-      <p className="fr-text--center fr-mb-8v">
+      <p className="fr-text--center fr-mb-6v">
         Vous pouvez créer un·e bénéficiaire afin de réaliser un suivi de ses
         accompagnements. Vous retrouverez la liste de vos bénéficiaires sur
         cette page.
-        <br />
-        <br />
+      </p>
+      <p className="fr-text--center fr-mb-8v">
         Vous pouvez également importer une liste de bénéficiaires au format
         Excel.
       </p>
@@ -26,7 +26,7 @@ export const BeneficiairesEmpty = () => (
             Importer des bénéficiaires
           </Button>
         </div>
-        OU
+        <p className="fr-mb-0">OU</p>
         <div>
           <Button
             iconId="fr-icon-user-add-line"
