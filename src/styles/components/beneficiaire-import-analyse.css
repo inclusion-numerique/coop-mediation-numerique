@@ -3,6 +3,7 @@
 .fr-beneficiaire-import-table {
   max-height: 480px; /* 10 lignes + en-tête (~43px) en montrant un bout de la suivante */
   overflow-y: auto;
+  margin-right: min(0px, calc((792px - 100vw) / 2));
   position: relative;
 }
 

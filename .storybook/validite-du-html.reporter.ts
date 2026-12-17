@@ -33,11 +33,6 @@ const ECARTS_DES_DEPENDANCES = [
     balisage: /selecteur-de-periode__|rdp-/,
   },
   {
-    dependance: 'react-calendar',
-    motif: /^The “aria-label” attribute must not be specified on any “abbr”/,
-    balisage: /<abbr aria-label="(\d{1,2} \p{L}+ \d{4}|\p{L}+" title=)/u,
-  },
-  {
     dependance: 'downshift',
     motif: /^Bad value “” for attribute “aria-activedescendant”/,
     balisage: /role="combobox"|aria-autocomplete/,

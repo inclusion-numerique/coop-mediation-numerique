@@ -4,13 +4,7 @@ import Button from '@codegouvfr/react-dsfr/Button'
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import classNames from 'classnames'
 import { useRouter } from 'next/navigation'
-import {
-  PropsWithChildren,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { PropsWithChildren, useEffect, useState } from 'react'
 import type { AnalyseResponse } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/analyse-de-l-import'
 import { useAnalyseDeLImport } from '@/features/beneficiaire/abilities/importer-beneficiaires/ui/hooks/use-analyse-de-l-import'
 import {
@@ -86,19 +80,6 @@ const ImportBeneficiairesAnalyseContent = ({
     }
   }, [analysisResponse, router.push])
 
-  const tableContainerRef = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    if (!tableContainerRef.current) return
-
-    if (tableContainerRef.current.style.marginRight) return
-
-    const emptySpace = window.innerWidth - 792
-
-    const distanceToWindowRight = emptySpace / 2
-
-    tableContainerRef.current.style.marginRight = `-${distanceToWindowRight}px`
-  }, [])
-
   const [pending, setPending] = useState(false)
 
   if (!analysisResponse || analysisResponse.analysis.rows.length === 0) {
@@ -168,7 +149,6 @@ const ImportBeneficiairesAnalyseContent = ({
         </div>
       )}
       <section
-        ref={tableContainerRef}
         aria-label="Bénéficiaires du fichier"
         tabIndex={0}
         className={classNames('fr-beneficiaire-import-table', 'fr-mt-6v')}

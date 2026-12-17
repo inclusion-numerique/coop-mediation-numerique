@@ -58,14 +58,14 @@ export const RenouvelerLeSecret = ({
         className="fr-notice--warning fr-mb-4v"
         title="Ce secret est unique, vous ne pourrez pas le consulter à nouveau après avoir quitté la page."
       />
-      <pre className="fr-text--sm fr-p-4v fr-border-radius--8 fr-background-alt--blue-ecume">
+      <pre className="fr-text--pre-wrap fr-text--break-anywhere fr-text--sm fr-p-4v fr-border-radius--8 fr-background-alt--blue-ecume">
         {secret}
       </pre>
       <p className="fr-text---sm fr-mb-4v">
         Vous pouvez maintenant utiliser ce secret pour authentifier les requêtes
         vers l’API avec le header &quot;Authorization&quot;&nbsp;:
       </p>
-      <pre className="fr-text--sm fr-p-4v fr-border-radius--8 fr-background-alt--blue-ecume">
+      <pre className="fr-text--pre-wrap fr-text--break-anywhere fr-text--sm fr-p-4v fr-border-radius--8 fr-background-alt--blue-ecume">
         Bearer {clientApiId}:{secret}
       </pre>
       <Button

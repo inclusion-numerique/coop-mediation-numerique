@@ -5,12 +5,6 @@ import { lazy, type ReactNode } from 'react'
 import { type ComboBoxProps, SelectedItemProps } from '../fields-components'
 import { fieldContext, formContext } from '../form-context'
 
-const Calendar = lazy(() =>
-  import('../fields-components/Calendar').then((module) => ({
-    default: module.Calendar,
-  })),
-)
-
 const Checkbox = lazy(() =>
   import('../fields-components/Checkbox').then((module) => ({
     default: module.Checkbox,
@@ -89,7 +83,6 @@ export const { useAppForm, withForm, withFieldGroup } = createFormHook({
   fieldContext,
   formContext,
   fieldComponents: {
-    Calendar,
     Checkbox,
     ComboBox,
     File,

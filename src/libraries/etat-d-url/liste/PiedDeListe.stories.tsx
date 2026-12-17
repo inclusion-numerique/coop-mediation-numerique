@@ -64,7 +64,7 @@ export const NombreusesPages: Story = {
 const dansUneLargeurDe =
   (largeur: number): NonNullable<Story['render']> =>
   (args) => (
-    <div style={{ width: largeur }}>
+    <div style={{ maxWidth: largeur }}>
       <PiedDeListe {...args} />
     </div>
   )
