@@ -20,6 +20,17 @@ describe('statut des options', () => {
     ).toBe('12 résultats')
   })
 
+  it('précise que la liste est incomplète', () => {
+    expect(
+      statutDesOptions({
+        ouverte: true,
+        nombre: 10,
+        messageSiVide: false,
+        precision: '6 lieux ne sont pas affichés',
+      }),
+    ).toBe('10 résultats, 6 lieux ne sont pas affichés')
+  })
+
   it('annonce l’absence de résultat', () => {
     expect(
       statutDesOptions({ ouverte: true, nombre: 0, messageSiVide: false }),

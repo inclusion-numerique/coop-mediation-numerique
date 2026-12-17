@@ -2,14 +2,22 @@ import type { ComboBoxData } from '@/libraries/formulaire/fields-components'
 import type { ServerActionResult } from '@/libraries/nextjs'
 import type { SelectOption } from '@/libraries/ui'
 import type { OptionsData } from '@/libraries/ui/primitives'
+import {
+  type OptionsTrouvees,
+  optionsDe,
+  trouveesNonAffichees,
+} from './non-affichees'
 
 export type Rechercher = (input: {
   recherche: string
-}) => Promise<ServerActionResult<readonly SelectOption[], string>>
+}) => Promise<ServerActionResult<OptionsTrouvees, string>>
 
 export type EtatDeLaRecherche = 'TropCourte' | 'SansResultat' | 'Indisponible'
 
-export type SuiviDeLaRecherche = { etat?: EtatDeLaRecherche }
+export type SuiviDeLaRecherche = {
+  etat?: EtatDeLaRecherche
+  nonAffichees?: number
+}
 
 const cleDe = ({ value }: SelectOption): string => value
 
@@ -39,9 +47,13 @@ const chargerLesSuggestions =
     const resultat = await rechercher({ recherche })
     if (!resultat.success) return sansSuggestion('Indisponible')
 
-    const items = resultat.data.filter((option) => !choisies.has(cleDe(option)))
+    const items = optionsDe(resultat.data).filter(
+      (option) => !choisies.has(cleDe(option)),
+    )
 
-    return items.length === 0 ? sansSuggestion('SansResultat') : { items }
+    return items.length === 0
+      ? sansSuggestion('SansResultat')
+      : { items, nonAffichees: trouveesNonAffichees(resultat.data) }
   }
 
 export const comboBoxDeRecherche = (

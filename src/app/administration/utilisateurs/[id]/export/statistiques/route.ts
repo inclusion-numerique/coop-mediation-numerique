@@ -138,7 +138,7 @@ const optionsDesMembres = async (
     lireLeDemandeur,
     lireLesMembresAFiltrer,
   })({ ...demandeurDuFiltre(user), recherche: null })
-  return membres.data.map(optionDeMembre)
+  return membres.data.membres.map(optionDeMembre)
 }
 
 export const dynamic = 'force-dynamic'

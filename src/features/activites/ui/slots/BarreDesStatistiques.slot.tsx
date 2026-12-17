@@ -34,6 +34,7 @@ export const BarreDesStatistiques = ({
       <FiltreDesMediateurs
         suggestions={barre.mediateurs.suggestions}
         choisies={barre.mediateurs.choisies}
+        total={barre.mediateurs.total}
       />
     )}
     <PeriodeEnPopover

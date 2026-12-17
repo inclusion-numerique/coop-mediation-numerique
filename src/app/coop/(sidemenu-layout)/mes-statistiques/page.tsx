@@ -101,7 +101,7 @@ const optionsDesMembres = async (
     lireLeDemandeur,
     lireLesMembresAFiltrer,
   })({ ...demandeurDuFiltre(user), recherche: null })
-  return membres.data.map(optionDeMembre)
+  return membres.data.membres.map(optionDeMembre)
 }
 
 const statistiquesDesActivites = statistiquesAvec({

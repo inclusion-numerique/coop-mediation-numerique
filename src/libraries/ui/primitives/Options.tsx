@@ -33,6 +33,7 @@ export const Options = <T,>({
   renderItem,
   children,
   footer,
+  precision,
   anchorRef,
   className,
 }: {
@@ -50,6 +51,7 @@ export const Options = <T,>({
    * bonheur dans la liste sans lui retirer la liste.
    */
   footer?: ReactNode
+  precision?: string | undefined
   anchorRef?: RefObject<HTMLElement | null>
   className?: string
 } & OptionsData<T>) => {
@@ -154,6 +156,7 @@ export const Options = <T,>({
     ouverte: isOpen,
     nombre: items.length,
     messageSiVide: children != null,
+    precision,
   })
 
   return (

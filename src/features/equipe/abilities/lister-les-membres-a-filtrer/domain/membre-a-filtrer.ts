@@ -14,6 +14,11 @@ export type MembreAFiltrer = {
   readonly situation: SituationDuMembre
 }
 
+export type MembresAFiltrer = {
+  readonly membres: readonly MembreAFiltrer[]
+  readonly total: number
+}
+
 export type IdentiteDuMembre = Omit<MembreAFiltrer, 'situation'>
 
 export type MembreLu = {
