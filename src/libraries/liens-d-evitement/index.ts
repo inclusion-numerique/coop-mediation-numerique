@@ -1,1 +1,1 @@
-export { contentId } from './skip-links'
+export { contentId, defaultSkipLinks } from './skip-links'
