@@ -39,7 +39,7 @@ export const MigrationPage = () => (
               adaptées à la pratique de la médiation numérique.
             </p>
             <Button
-              title="Accueil de la Coop de la médiation numérique"
+              title="Voir le site de La Coop de la médiation numérique"
               size="large"
               linkProps={{ href: '/' }}
             >

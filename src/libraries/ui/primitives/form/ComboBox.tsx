@@ -12,6 +12,7 @@ import {
   type Dispatch,
   type ReactNode,
   type SetStateAction,
+  useId,
   useState,
 } from 'react'
 import {
@@ -19,6 +20,8 @@ import {
   reponseRecue,
   saisieEnCours,
 } from '../../suggestions'
+import { champDecrit } from './champ-decrit'
+import { descriptionDeLaListe } from './description-de-la-liste'
 
 const SELECTIONS_PAR_L_UTILISATEUR: ReadonlySet<UseComboboxStateChangeTypes> =
   new Set([
@@ -69,6 +72,7 @@ export type ComboBoxProps<TItem, TPayload extends object> = {
     inputValue: UseComboboxReturnValue<TItem>['inputValue']
     setInputValue: UseComboboxReturnValue<TItem>['setInputValue']
     isOpen: boolean
+    fermer: () => void
     selectedItem: TItem | null
     highlightedItem: TItem | null
     items: TItem[]
@@ -93,6 +97,7 @@ export const ComboBox = <TItem, TPayload extends object>({
   >({ saisie: '', items: defaultItems, payload: {} as TPayload })
 
   const items = suggestions.filter(proposable)
+  const descriptionId = useId()
 
   const setItems: Dispatch<SetStateAction<TItem[]>> = (action) =>
     setEtat((etat) => ({
@@ -109,6 +114,7 @@ export const ComboBox = <TItem, TPayload extends object>({
     setInputValue,
     inputValue,
     isOpen,
+    closeMenu,
     selectedItem,
     highlightedIndex,
   } = useCombobox({
@@ -143,19 +149,27 @@ export const ComboBox = <TItem, TPayload extends object>({
     defaultInputValue: itemToString((defaultValue as TItem) ?? null),
   })
 
-  return children({
-    getLabelProps,
-    getInputProps,
-    getMenuProps,
-    getToggleButtonProps,
-    getItemProps,
-    setInputValue,
-    inputValue,
-    isOpen,
-    selectedItem,
-    highlightedItem: items[highlightedIndex] ?? null,
-    items,
-    setItems,
-    payload,
-  })
+  return (
+    <>
+      {children({
+        getLabelProps,
+        getInputProps: champDecrit(getInputProps, descriptionId),
+        getMenuProps,
+        getToggleButtonProps,
+        getItemProps,
+        setInputValue,
+        inputValue,
+        isOpen,
+        fermer: closeMenu,
+        selectedItem,
+        highlightedItem: items[highlightedIndex] ?? null,
+        items,
+        setItems,
+        payload,
+      })}
+      <p id={descriptionId} className="fr-sr-only">
+        {descriptionDeLaListe(defaultItems.length > 0)}
+      </p>
+    </>
+  )
 }

@@ -8,6 +8,8 @@ import { contactEmail } from '@/configuration/projet'
 import { hrefDesStatistiquesDeLaPeriode } from '@/features/navigation/ui/presenters/liens.presenter'
 import type { UtilisateurDeLaNavigation } from '../components/en-tete/LiensDuCompte'
 
+const ROLE_DE_NAVIGATION = { role: 'navigation' }
+
 const onlyFor =
   (user: UtilisateurDeLaNavigation) =>
   ({ mediateurOnly }: { mediateurOnly?: true }) =>
@@ -150,6 +152,7 @@ const CoopSideMenu = ({
       text: 'Enregistrer une activité',
       linkProps: {
         href: '#',
+        target: undefined,
         onClick: () =>
           createModal({
             id: saisieDUneActivite,
@@ -173,12 +176,13 @@ const CoopSideMenu = ({
 
   return (
     <SideMenu
+      {...ROLE_DE_NAVIGATION}
       classes={{
         item: 'menu-lateral-coop__element menu-lateral-coop__element--en-bas',
         root: 'menu-lateral-coop',
       }}
       items={items.filter(onlyFor(user))}
-      burgerMenuButtonText="Rubriques"
+      burgerMenuButtonText="Menu de navigation"
       aria-label="Rubriques de la Coop"
       sticky
       fullHeight

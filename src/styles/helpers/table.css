@@ -35,6 +35,14 @@
   th {
     background-color: transparent !important;
   }
+
+  &:is(.fr-enlarge-link, .fr-enlarge-button) td > :is(a, button) {
+    scroll-margin-inline-start: 200rem;
+
+    &::before {
+      outline-offset: -3px;
+    }
+  }
 }
 
 .fr-table-cell--link {
@@ -49,4 +57,8 @@
     padding: 16px;
     background: none;
   }
+}
+
+.fr-table__container {
+  position: relative;
 }

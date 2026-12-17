@@ -20,7 +20,9 @@ export const LieuxTableHead = ({
         libelle="Médiateurs en activité"
         lien={colonnes.mediateursEnActivite}
       />
-      <th className="fr-sr-only">Modifier le lieu</th>
+      <th scope="col" className="fr-sr-only">
+        Modifier le lieu
+      </th>
     </tr>
   </thead>
 )

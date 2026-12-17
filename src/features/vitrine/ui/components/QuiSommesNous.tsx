@@ -56,7 +56,7 @@ export const QuiSommesNous = () => (
           href="https://beta.gouv.fr"
           target="_blank"
           rel="noreferrer"
-          title="Beta gouv - nouvel onglet"
+          title="beta.gouv.fr - nouvel onglet"
         >
           beta.gouv.fr
         </Link>{' '}

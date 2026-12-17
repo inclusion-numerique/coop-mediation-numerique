@@ -18,7 +18,7 @@ export const VueTypesDePublicsAccueillis = ({
       className="fr-mt-1w fr-mb-2w"
       data-testid="types-de-pubic-accueillis-prise-en-charge"
     >
-      <div>Précisez les publics accueillis dans ce lieu</div>
+      <p className="fr-mb-0">Précisez les publics accueillis dans ce lieu</p>
       {!toutPublic && publicsSpecifiquementAdresses.length > 0 && (
         <ul className="fr-tags-group fr-mt-3v fr-mt-1v">
           {publicsSpecifiquementAdresses.map((publicSpecifiquementAdresse) => (
@@ -29,13 +29,13 @@ export const VueTypesDePublicsAccueillis = ({
         </ul>
       )}
       {!toutPublic && publicsSpecifiquementAdresses.length === 0 && (
-        <div className="fr-text--medium fr-mt-2w">Non renseigné</div>
+        <p className="fr-text--medium fr-mt-2w fr-mb-0">Non renseigné</p>
       )}
       {toutPublic && <Tag className="fr-my-3v">Tout public</Tag>}
     </div>
     <div data-testid="types-de-pubic-accueillis-public-specifiquement-adresse">
       <div className="fr-mb-1w">
-        Prise en charge spécifique
+        <p className="fr-mb-0">Prise en charge spécifique</p>
         <p className="fr-text--sm fr-mb-0 fr-text-mention--grey">
           Indiquez si le lieu est en mesure d’accompagner et soutenir des
           publics ayant des besoins particuliers.
@@ -50,7 +50,7 @@ export const VueTypesDePublicsAccueillis = ({
           ))}
         </ul>
       ) : (
-        <div className="fr-text--medium">Non renseigné</div>
+        <p className="fr-text--medium fr-mb-0">Non renseigné</p>
       )}
     </div>
   </>

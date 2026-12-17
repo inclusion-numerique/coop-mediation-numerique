@@ -1,3 +1,7 @@
+import {
+  ContenuPrincipal,
+  SkipLinksPortal,
+} from '@/libraries/liens-d-evitement/composants'
 import { BackButton, CoopBreadcrumbs } from '@/libraries/ui/components'
 import ImportBeneficiairesAnalyseContent, {
   type ImporterBeneficiaires,
@@ -11,6 +15,7 @@ export const ImporterBeneficiairesAnalysePage = ({
   importer: ImporterBeneficiaires
 }) => (
   <div className="fr-container fr-container--medium fr-mb-32v">
+    <SkipLinksPortal />
     <CoopBreadcrumbs
       parents={[
         {
@@ -24,17 +29,19 @@ export const ImporterBeneficiairesAnalysePage = ({
       ]}
       currentPage="Analyse"
     />
-    <BackButton />
-    <h1 className="fr-h3 fr-text-title--blue-france fr-mb-2v">
-      Analyse du fichier à importer
-    </h1>
-    <p className="fr-text-mention--grey fr-mb-12v">
-      Veuillez vérifier que la liste des bénéficiaires analysée correspond bien
-      à votre fichier.
-    </p>
-    <ImportBeneficiairesAnalyseContent
-      analysisId={analysisId}
-      importer={importer}
-    />
+    <ContenuPrincipal>
+      <BackButton />
+      <h1 className="fr-h3 fr-text-title--blue-france fr-mb-2v">
+        Analyse du fichier à importer
+      </h1>
+      <p className="fr-text-mention--grey fr-mb-12v">
+        Veuillez vérifier que la liste des bénéficiaires analysée correspond
+        bien à votre fichier.
+      </p>
+      <ImportBeneficiairesAnalyseContent
+        analysisId={analysisId}
+        importer={importer}
+      />
+    </ContenuPrincipal>
   </div>
 )

@@ -12,11 +12,11 @@ export const BadgeDeStatut = ({
   statut: StatutAffiche
 }) => (
   <>
-    <span
+    <p
       className={`fr-badge fr-badge--no-icon fr-badge--${severite} fr-badge--sm`}
     >
       {libelle}
-    </span>
+    </p>
     {explique && (
       <InformationDepliable>
         <BoutonDInformation

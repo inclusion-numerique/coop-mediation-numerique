@@ -43,7 +43,10 @@ export const UsurpationPage = ({
           <div className="fr-table__wrapper">
             <div className="fr-table__container">
               <div className="fr-table__content">
-                <table data-fr-js-table-element="true">
+                <table
+                  aria-label="Utilisateurs à usurper"
+                  data-fr-js-table-element="true"
+                >
                   <thead>
                     <tr>
                       <th scope="col">Utilisateur</th>

@@ -18,7 +18,9 @@ export const UtilisateursTableHead = ({
           </th>
         ),
       )}
-      <th className="fr-sr-only">Fiche utilisateur</th>
+      <th scope="col" className="fr-sr-only">
+        Fiche utilisateur
+      </th>
     </tr>
   </thead>
 )

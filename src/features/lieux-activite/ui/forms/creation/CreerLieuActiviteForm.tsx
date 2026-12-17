@@ -64,7 +64,7 @@ const CreerLieuActiviteForm = ({
 
   return (
     <form.AppForm>
-      <form onSubmit={handleSubmit(form)}>
+      <form noValidate onSubmit={handleSubmit(form)}>
         <div className="fr-border fr-border-radius--8">
           <h2
             id="informations-generales"

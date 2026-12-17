@@ -196,6 +196,8 @@ const choisirLaMediatheque = async (scenario: Scenario) => {
   await choisir(scenario, /Médiathèque du Port/)
 }
 
+const HORS_ANNONCE = { ignore: '[role="status"]' }
+
 const cliquerSur = async ({ canvas, userEvent }: Scenario, bouton: string) =>
   userEvent.click(
     await canvas.findByRole('button', { name: bouton }, { timeout: 5000 }),
@@ -234,7 +236,7 @@ export const LieuTrouve: Story = {
   decorators: [ajoutReussi, rechercheQuiTrouve([mediatheque])],
   play: async (scenario) => {
     await choisirLaMediatheque(scenario)
-    await scenario.canvas.findByRole('button', { name: 'Retirer' })
+    await scenario.canvas.findByRole('button', { name: /^Retirer/ })
     await cliquerSur(scenario, 'Ajouter')
 
     await scenario.canvas.findByText('Le lieu d’activité a bien été ajouté')
@@ -277,7 +279,7 @@ export const PanierCompleteApresCoup: Story = {
       'Veuillez sélectionner au moins un lieu d’activité',
     )
     await choisirLaMediatheque(scenario)
-    await scenario.canvas.findByRole('button', { name: 'Retirer' })
+    await scenario.canvas.findByRole('button', { name: /^Retirer/ })
     await cliquerSur(scenario, 'Ajouter')
 
     await scenario.canvas.findByText('Le lieu d’activité a bien été ajouté')
@@ -291,14 +293,14 @@ export const Doublon: Story = {
   decorators: [rechercheQuiTrouve([mediatheque])],
   play: async (scenario) => {
     await choisirLaMediatheque(scenario)
-    await scenario.canvas.findByRole('button', { name: 'Retirer' })
+    await scenario.canvas.findByRole('button', { name: /^Retirer/ })
     await choisirLaMediatheque(scenario)
 
     await scenario.canvas.findByText(
       'Médiathèque du Port fait déjà partie de votre sélection.',
     )
     await expect(
-      scenario.canvas.getAllByRole('button', { name: 'Retirer' }),
+      scenario.canvas.getAllByRole('button', { name: /^Retirer/ }),
     ).toHaveLength(1)
   },
 }
@@ -311,7 +313,7 @@ export const Retrait: Story = {
   play: async (scenario) => {
     const [premier] = await scenario.canvas.findAllByRole(
       'button',
-      { name: 'Retirer' },
+      { name: /^Retirer/ },
       { timeout: 5000 },
     )
     await scenario.userEvent.click(premier as HTMLElement)
@@ -341,7 +343,7 @@ export const RefusDeLAjout: Story = {
   ],
   play: async (scenario) => {
     await choisirLaMediatheque(scenario)
-    await scenario.canvas.findByRole('button', { name: 'Retirer' })
+    await scenario.canvas.findByRole('button', { name: /^Retirer/ })
     await cliquerSur(scenario, 'Ajouter')
 
     await scenario.canvas.findByText(
@@ -374,12 +376,52 @@ export const RechercheEnEchec: Story = {
 
     await scenario.canvas.findByText(
       'La recherche n’a pas abouti, veuillez réessayer.',
+      HORS_ANNONCE,
     )
     await expect(
       scenario.canvas.queryByRole('button', {
         name: 'Créer un lieu d’activité',
       }),
     ).not.toBeInTheDocument()
+  },
+}
+
+export const CreationAuClavier: Story = {
+  name: 'Au clavier, on atteint la création d’un lieu introuvable',
+  tags: ['interaction'],
+  args: ajout,
+  decorators: [rechercheQuiTrouve([])],
+  play: async (scenario) => {
+    await rechercher(scenario, 'Tiers-lieu')
+    const creation = await scenario.canvas.findByRole(
+      'button',
+      { name: 'Créer un lieu d’activité' },
+      { timeout: 5000 },
+    )
+    await scenario.userEvent.tab()
+
+    await expect(creation).toHaveFocus()
+  },
+}
+
+export const EchapDepuisLaCreation: Story = {
+  name: 'Échap referme les propositions et rend le focus au champ',
+  tags: ['interaction'],
+  args: ajout,
+  decorators: [rechercheQuiTrouve([])],
+  play: async (scenario) => {
+    await rechercher(scenario, 'Tiers-lieu')
+    await scenario.canvas.findByRole(
+      'button',
+      { name: 'Créer un lieu d’activité' },
+      { timeout: 5000 },
+    )
+    await scenario.userEvent.tab()
+    await scenario.userEvent.keyboard('{Escape}')
+
+    await expect(
+      scenario.canvas.getByRole('combobox', { expanded: false }),
+    ).toHaveFocus()
   },
 }
 

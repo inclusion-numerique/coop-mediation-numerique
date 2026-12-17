@@ -42,7 +42,9 @@ export const EmailInvalideQuitte: Story = {
     await quitterLeChamp(scenario)
 
     await expect(
-      await scenario.canvas.findByText('Merci de renseigner un email valide'),
+      await scenario.canvas.findByText(
+        'Merci de renseigner un email valide. Exemple : prenom.nom@domaine.fr',
+      ),
     ).toBeVisible()
   },
 }
@@ -53,7 +55,9 @@ export const SaisieEnCours: Story = {
     await scenario.userEvent.type(await champEmail(scenario), 'marc')
 
     await expect(
-      scenario.canvas.queryByText('Merci de renseigner un email valide'),
+      scenario.canvas.queryByText(
+        'Merci de renseigner un email valide. Exemple : prenom.nom@domaine.fr',
+      ),
     ).not.toBeInTheDocument()
   },
 }
@@ -76,7 +80,9 @@ export const CorrectionApresRefus: Story = {
     await scenario.userEvent.type(await champEmail(scenario), 'marc')
 
     await expect(
-      await scenario.canvas.findByText('Merci de renseigner un email valide'),
+      await scenario.canvas.findByText(
+        'Merci de renseigner un email valide. Exemple : prenom.nom@domaine.fr',
+      ),
     ).toBeVisible()
   },
 }

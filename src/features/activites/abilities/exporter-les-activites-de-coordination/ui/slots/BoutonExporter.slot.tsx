@@ -4,7 +4,7 @@ import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import Tag from '@codegouvfr/react-dsfr/Tag'
 import Image from 'next/image'
-import { download } from '@/libraries/navigateur'
+import { routeConstruite } from '@/libraries/nextjs'
 import { numberToString } from '@/libraries/nombre'
 import { createToast } from '@/libraries/ui/toast'
 
@@ -12,6 +12,8 @@ const ExportActiviteModal = createModal({
   id: 'export-activites',
   isOpenedByDefault: false,
 })
+
+const CHEMIN_DE_L_EXPORT = '/coop/mes-coordinations/export'
 
 export const BoutonExporter = ({
   libelles,
@@ -22,10 +24,7 @@ export const BoutonExporter = ({
   requete: string
   activitesCount: number
 }) => {
-  const onExportActivitesXlsx = () => {
-    const exportPath = '/coop/mes-coordinations/export'
-
-    download(requete.length > 0 ? `${exportPath}?${requete}` : exportPath)
+  const confirmerLExport = () => {
     ExportActiviteModal.close()
     createToast({
       priority: 'success',
@@ -81,18 +80,27 @@ export const BoutonExporter = ({
             />
           </div>
           <div>
-            <div className="fr-flex fr-align-items-center fr-justify-content-start fr-text--medium fr-mb-0 fr-flex-grow-1">
+            <p className="fr-flex fr-align-items-center fr-justify-content-start fr-text--medium fr-mb-0 fr-flex-grow-1">
               Mes activités de coordination
-            </div>
-            <span className="fr-text-mention--grey fr-text--xs fr-mb-0">
+            </p>
+            <p className="fr-text-mention--grey fr-text--xs fr-mb-0">
               Données brutes
-            </span>
+            </p>
           </div>
           <Button
             priority="tertiary no outline"
             iconId="fr-icon-download-line"
             iconPosition="right"
-            onClick={onExportActivitesXlsx}
+            linkProps={{
+              href: routeConstruite(
+                requete.length > 0
+                  ? `${CHEMIN_DE_L_EXPORT}?${requete}`
+                  : CHEMIN_DE_L_EXPORT,
+              ),
+              download: true,
+              prefetch: false,
+              onClick: confirmerLExport,
+            }}
           >
             Tableur (xlsx)
             <span className="fr-sr-only">

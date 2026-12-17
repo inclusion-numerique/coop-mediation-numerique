@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { type MouseEvent as ReactMouseEvent, useEffect, useRef } from 'react'
 import { hrefDeLExportDesBeneficiaires } from '@/features/beneficiaire/ui/presenters/liens.presenter'
-import { download } from '@/libraries/navigateur'
+import { routeConstruite } from '@/libraries/nextjs'
 import { createToast } from '@/libraries/ui/toast'
 
 export const BeneficiairesMoreOptionsButton = () => {
@@ -36,11 +36,6 @@ export const BeneficiairesMoreOptionsButton = () => {
       document.removeEventListener('touchstart', fermerAuClicExterieur)
     }
   }, [])
-
-  const exportXlsx = (exportPath: string, message: string) => {
-    download(exportPath)
-    createToast({ priority: 'success', message })
-  }
 
   return (
     <div className="fr-menu-anchor">
@@ -75,14 +70,19 @@ export const BeneficiairesMoreOptionsButton = () => {
             </Link>
           </li>
           <li>
-            <Button
-              priority="tertiary no outline"
+            <Link
               className="fr-nav__link fr-display-block"
+              href={routeConstruite(
+                hrefDeLExportDesBeneficiaires(params.toString()),
+              )}
+              download
+              prefetch={false}
               onClick={() =>
-                exportXlsx(
-                  hrefDeLExportDesBeneficiaires(params.toString()),
-                  'Le téléchargement de vos bénéficiaires est en cours.',
-                )
+                createToast({
+                  priority: 'success',
+                  message:
+                    'Le téléchargement de vos bénéficiaires est en cours.',
+                })
               }
             >
               <span
@@ -90,7 +90,7 @@ export const BeneficiairesMoreOptionsButton = () => {
                 aria-hidden
               />
               Exporter mes bénéficiaires
-            </Button>
+            </Link>
           </li>
           <li>
             <Link

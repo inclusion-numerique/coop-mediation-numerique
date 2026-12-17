@@ -4,6 +4,8 @@ import type { SideMenuProps } from '@codegouvfr/react-dsfr/SideMenu'
 import SideMenu from '@codegouvfr/react-dsfr/SideMenu'
 import { usePathname } from 'next/navigation'
 
+const ROLE_DE_NAVIGATION = { role: 'navigation' }
+
 const AdministrationSideMenu = () => {
   const pathname = usePathname()
 
@@ -157,6 +159,7 @@ const AdministrationSideMenu = () => {
 
   return (
     <SideMenu
+      {...ROLE_DE_NAVIGATION}
       title={
         <p className="fr-text-title--blue-france fr-h5 fr-mb-0">
           Administration

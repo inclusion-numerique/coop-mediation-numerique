@@ -37,8 +37,7 @@ const ProConnectSigninButton = ({
       >
         <img src="/images/services/pro-connect-logo.svg" alt="" />
         <span className="fr-ml-1v fr-text--left">
-          S’identifier avec
-          <br />
+          S’identifier avec <br />
           <strong>ProConnect</strong>
         </span>
       </Button>

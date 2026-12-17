@@ -188,7 +188,10 @@ export const AdministrationRdvspUserPage = ({
                 <div className="fr-table__wrapper">
                   <div className="fr-table__container">
                     <div className="fr-table__content">
-                      <table data-fr-js-table-element="true">
+                      <table
+                        aria-label="Rendez-vous"
+                        data-fr-js-table-element="true"
+                      >
                         <thead>
                           <tr>
                             <th scope="col">Modèle</th>
@@ -290,9 +293,9 @@ export const AdministrationRdvspUserPage = ({
               </pre>
             </>
           ) : (
-            <span className="fr-text--error fr-text--xs fr-mb-0">
+            <p className="fr-text--error fr-text--xs fr-mb-0">
               Aucune synchronisation
-            </span>
+            </p>
           )}
         </AdministrationInfoCard>
       </ContenuPrincipal>

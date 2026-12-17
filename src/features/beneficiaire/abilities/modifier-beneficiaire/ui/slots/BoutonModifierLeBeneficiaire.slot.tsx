@@ -15,6 +15,6 @@ export const BoutonModifierLeBeneficiaire = ({
       href: hrefDeModificationDuBeneficiaire(beneficiaireId),
     }}
   >
-    Modifier
+    Modifier<span className="fr-sr-only"> le bénéficiaire</span>
   </Button>
 )

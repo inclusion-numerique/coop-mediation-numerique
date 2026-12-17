@@ -20,7 +20,7 @@ const Webinaire = () => (
             href="https://tally.so/r/nWDMXv"
             target="_blank"
             rel="noreferrer"
-            title="Accéder à l'inscription au prochain webinaire - nouvel onglet"
+            title="S’inscrire au prochain webinaire - nouvel onglet"
             className="fr-btn fr-btn--responsive-sm"
           >
             S’inscrire au prochain webinaire

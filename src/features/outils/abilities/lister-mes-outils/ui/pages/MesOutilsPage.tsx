@@ -55,7 +55,7 @@ export const MesOutilsPage = ({
               isNew={rdvServicePublic.integrationDisponible}
               topRight={rdvServicePublic.etiquette}
               actionButton={{
-                title: 'Intégration à RDV Service Public',
+                title: 'Paramétrer l’intégration à RDV Service Public',
                 children: 'Paramétrer l’intégration',
                 iconId: 'fr-icon-settings-5-line',
               }}

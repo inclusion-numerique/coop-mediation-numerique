@@ -69,7 +69,7 @@ export const Edition: Story = {
   render: () => <Demonstration />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
-      await canvas.findByRole('button', { name: 'Modifier' }),
+      await canvas.findByRole('button', { name: /^Modifier/ }),
     )
     const champ = await canvas.findByRole(
       'textbox',
@@ -96,7 +96,9 @@ const decrire = async (
   { canvas, userEvent }: Scenario,
   description: string,
 ) => {
-  await userEvent.click(await canvas.findByRole('button', { name: 'Modifier' }))
+  await userEvent.click(
+    await canvas.findByRole('button', { name: /^Modifier/ }),
+  )
   const champ = await canvas.findByRole('textbox', { name: 'Description' })
   await userEvent.clear(champ)
   await userEvent.type(champ, description)
@@ -137,7 +139,7 @@ export const Annulation: Story = {
     ).toBeVisible()
     await waitFor(() =>
       expect(
-        scenario.canvas.getByRole('button', { name: 'Modifier' }),
+        scenario.canvas.getByRole('button', { name: /^Modifier/ }),
       ).toHaveFocus(),
     )
   },

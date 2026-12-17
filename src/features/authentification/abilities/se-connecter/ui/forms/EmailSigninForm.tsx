@@ -12,7 +12,11 @@ const SigninFormValidation = z.object({
   email: z
     .string({ error: 'Veuillez renseigner votre email' })
     .min(1, 'Veuillez renseigner votre email')
-    .pipe(z.email('Merci de renseigner un email valide')),
+    .pipe(
+      z.email(
+        'Merci de renseigner un email valide. Exemple : prenom.nom@domaine.fr',
+      ),
+    ),
 })
 
 export const EmailSigninForm = ({ callbackUrl }: { callbackUrl: Route }) => {
@@ -36,7 +40,7 @@ export const EmailSigninForm = ({ callbackUrl }: { callbackUrl: Route }) => {
 
   return (
     <form.AppForm>
-      <form id="signin-with-email" onSubmit={handleSubmit(form)}>
+      <form noValidate id="signin-with-email" onSubmit={handleSubmit(form)}>
         <form.AppField name="email">
           {(field) => (
             <field.Input

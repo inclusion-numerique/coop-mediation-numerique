@@ -25,6 +25,7 @@ export const PanierDeLieux = ({
             onClick={() => onRetirer(lieux.length - 1 - rang)}
           >
             Retirer
+            <span className="fr-sr-only">&nbsp;: {lieu.nom}</span>
           </Button>
         }
       />

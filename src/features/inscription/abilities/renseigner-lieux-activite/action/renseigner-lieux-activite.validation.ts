@@ -7,7 +7,10 @@ const LieuActiviteInputValidation = z.object({
   nom: TexteCourt.min(1, 'Veuillez renseigner le nom du lieu'),
   siret: z
     .string()
-    .regex(/^\d{14}$/, 'Le SIRET doit comporter 14 chiffres')
+    .regex(
+      /^\d{14}$/,
+      'Le SIRET doit comporter 14 chiffres. Exemple : 13002603200016',
+    )
     .nullish(),
   adresse: TexteCourt.min(1, 'Veuillez renseigner une adresse'),
   commune: TexteCourt.min(1),

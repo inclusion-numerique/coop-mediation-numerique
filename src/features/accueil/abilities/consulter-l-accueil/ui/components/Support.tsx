@@ -18,7 +18,7 @@ export const Support = () => (
         href="https://tally.so/r/nWDMXv"
         target="_blank"
         rel="noreferrer"
-        title="Accéder à l'inscription au prochain webinaire - nouvelle fenêtre"
+        title="S’inscrire au prochain webinaire - nouvelle fenêtre"
         className="fr-btn"
       >
         S’inscrire au prochain webinaire

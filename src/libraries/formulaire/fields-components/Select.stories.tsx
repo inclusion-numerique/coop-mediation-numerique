@@ -7,6 +7,11 @@ const options = [
   { value: '', label: 'Sélectionnez une option' },
   { value: 'mediateur', label: 'Médiateur numérique' },
   { value: 'coordinateur', label: 'Coordinateur' },
+  {
+    value: 'animation',
+    label:
+      'Réunion de coordination (coordinateurs, médiateurs et conseillers numériques)',
+  },
 ]
 
 const Demonstration = ({
@@ -54,6 +59,18 @@ type Story = StoryObj<typeof Select>
 export const Vide: Story = {
   name: 'Vide',
   render: () => <Demonstration valeur="" />,
+}
+
+export const ChoixLongSurMobile: Story = {
+  name: 'Sur mobile, un choix long se lit en entier sous la liste',
+  tags: ['interaction'],
+  globals: { viewport: { value: 'mobile1' } },
+  render: () => <Demonstration valeur="animation" />,
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByText(/^Réunion de coordination/, { selector: 'p' }),
+    ).toBeVisible()
+  },
 }
 
 export const Rempli: Story = {

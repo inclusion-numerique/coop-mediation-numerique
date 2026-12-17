@@ -3,6 +3,7 @@ const AdditionDiff = ({ diff }: { diff: number }) =>
     <span className="fr-text--bold fr-text-label--green-bourgeon fr-mb-0">
       &nbsp;
       <span className="ri-add-line" aria-hidden />
+      <span className="fr-sr-only">plus </span>
       {diff}
     </span>
   )
@@ -12,6 +13,7 @@ const SubtractionDiff = ({ sourceIds }: { sourceIds: readonly string[] }) =>
     <span className="fr-text--bold fr-text-label--red-marianne fr-mb-0">
       &nbsp;
       <span className="ri-subtract-line" aria-hidden />
+      <span className="fr-sr-only">moins </span>
       {sourceIds.length}
     </span>
   )

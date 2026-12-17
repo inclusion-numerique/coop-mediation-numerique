@@ -42,9 +42,9 @@ export const ActivitesDeCoordination = ({
       ) : (
         <div className="fr-flex fr-flex-gap-6v fr-direction-lg-row fr-direction-column">
           {periode.compteurs.map(({ libelle, nombre }) => (
-            <div
+            <p
               key={libelle}
-              className="fr-flex fr-flex-1 fr-direction-column fr-background-alt--blue-france fr-px-6v fr-py-4v fr-border-radius--16"
+              className="fr-mb-0 fr-flex fr-flex-1 fr-direction-column fr-background-alt--blue-france fr-px-6v fr-py-4v fr-border-radius--16"
             >
               <span className="fr-text--uppercase fr-text--xs fr-text--bold fr-mb-0 fr-text-default--grey">
                 {libelle}
@@ -52,7 +52,7 @@ export const ActivitesDeCoordination = ({
               <span className="fr-text--lg fr-text--bold fr-mb-0">
                 {nombre}
               </span>
-            </div>
+            </p>
           ))}
         </div>
       )}

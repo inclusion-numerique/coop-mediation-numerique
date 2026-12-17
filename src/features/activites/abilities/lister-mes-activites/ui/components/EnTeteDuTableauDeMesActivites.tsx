@@ -22,7 +22,9 @@ export const EnTeteDuTableauDeMesActivites = ({
       <th scope="col">Durée</th>
       <th scope="col">Lieu d’activité</th>
       <th scope="col">Enregistrée le</th>
-      <th className="fr-sr-only">Détail de l’activité</th>
+      <th scope="col" className="fr-sr-only">
+        Détail de l’activité
+      </th>
     </tr>
   </thead>
 )

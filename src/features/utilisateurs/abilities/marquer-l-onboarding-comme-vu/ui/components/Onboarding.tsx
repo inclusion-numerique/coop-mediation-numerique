@@ -35,9 +35,9 @@ const Onboarding = ({
           >
             <div>
               {label != null && (
-                <span className="fr-text--xl fr-text--bold fr-text-label--blue-france fr-background-alt--blue-france fr-border-radius--8 fr-p-4v fr-mb-0 fr-inline-flex fr-align-items-center">
+                <p className="fr-text--xl fr-text--bold fr-text-label--blue-france fr-background-alt--blue-france fr-border-radius--8 fr-p-4v fr-mb-0 fr-inline-flex fr-align-items-center">
                   {label}
-                </span>
+                </p>
               )}
               {stepIndex && totalSteps && (
                 <p className="fr-text-mention--grey fr-text--bold fr-mt-8v fr-mt-md-10v fr-mb-0">

@@ -112,7 +112,9 @@ export const AucunResultat: Story = {
   play: async (scenario) => {
     await rechercher(scenario, 'Introuvable')
 
-    await screen.findByText('Aucun lieu ne correspond à votre recherche.')
+    await screen.findByText('Aucun lieu ne correspond à votre recherche.', {
+      ignore: '[role="status"]',
+    })
   },
 }
 

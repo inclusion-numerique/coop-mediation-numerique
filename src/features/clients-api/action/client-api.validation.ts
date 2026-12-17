@@ -9,7 +9,7 @@ import {
 import { TexteCourt } from '@/libraries/saisie'
 
 const date = z.iso
-  .date('Veuillez renseigner une date valide')
+  .date('Veuillez renseigner une date valide. Exemple : 31/01/2026')
   .transform((jour) => new Date(jour))
 
 export const champsDuClientApi = z.object({

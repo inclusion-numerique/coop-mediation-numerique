@@ -14,7 +14,9 @@ export const VueServicesEtAccompagnement = ({
   <div className="fr-flex fr-direction-column fr-flex-gap-4v">
     <div data-testid="services-et-accompagnement-services">
       <div className="fr-mb-3v">
-        Thématiques des services d’inclusion numérique
+        <p className="fr-mb-0">
+          Thématiques des services d’inclusion numérique
+        </p>
         <p className="fr-text--sm fr-mb-0 fr-text-mention--grey">
           Renseignez ici les services proposés dans ce lieu.
         </p>
@@ -26,11 +28,11 @@ export const VueServicesEtAccompagnement = ({
           ))}
         </ul>
       ) : (
-        <div className="fr-text--medium">Non renseigné</div>
+        <p className="fr-text--medium fr-mb-0">Non renseigné</p>
       )}
     </div>
     <div data-testid="services-et-accompagnement-modalite-accompagnements">
-      <div className="fr-mb-3v">Types d’accompagnements proposés</div>
+      <p className="fr-mb-3v">Types d’accompagnements proposés</p>
       {modalitesAccompagnement.length > 0 ? (
         <ul className="fr-list-group fr-flex fr-flex-wrap fr-flex-gap-3v">
           {modalitesAccompagnement.map((modaliteAccompagnement) => {
@@ -49,7 +51,7 @@ export const VueServicesEtAccompagnement = ({
           })}
         </ul>
       ) : (
-        <div className="fr-text--medium">Non renseigné</div>
+        <p className="fr-text--medium fr-mb-0">Non renseigné</p>
       )}
     </div>
   </div>

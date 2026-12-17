@@ -144,7 +144,7 @@ export const BeneficiaireFields = withForm({
                       </>
                     )}
                   </field.ComboBox>
-                  <div>
+                  <p className="fr-mb-0">
                     Ou{' '}
                     <button
                       type="button"
@@ -153,7 +153,7 @@ export const BeneficiaireFields = withForm({
                     >
                       Créer un bénéficiaire
                     </button>
-                  </div>
+                  </p>
                 </>
               )}
               {isBeneficiaire(field) && (

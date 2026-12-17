@@ -93,7 +93,7 @@ const MultiSelect = ({
             itemToKey={cle}
             renderItem={({ item }) => libelleDe(item)}
           >
-            <span className="fr-text-mention--grey">Aucun résultat</span>
+            <p className="fr-text-mention--grey fr-mb-0">Aucun résultat</p>
           </Options>
         </div>
       )}

@@ -26,57 +26,62 @@ export const VueInformationsGenerales = ({
 }) => (
   <div className="fr-flex fr-direction-column fr-flex-gap-6v">
     <div>
-      <span className="fr-text-mention--grey">
+      <p className="fr-text-mention--grey fr-mb-0">
         {siret ? 'Raison sociale' : 'Nom de la structure'}
-      </span>
-      <div className="fr-text--medium" data-testid="informations-generales-nom">
+      </p>
+      <p
+        className="fr-text--medium fr-mb-0"
+        data-testid="informations-generales-nom"
+      >
         {nom}
-      </div>
+      </p>
     </div>
     {nomUsage && nomUsage !== nom && (
       <div>
-        <span className="fr-text-mention--grey">Nom d'usage</span>
-        <div
-          className="fr-text--medium"
+        <p className="fr-text-mention--grey fr-mb-0">Nom d'usage</p>
+        <p
+          className="fr-text--medium fr-mb-0"
           data-testid="informations-generales-nom-usage"
         >
           {nomUsage}
-        </div>
+        </p>
       </div>
     )}
     <div>
-      <span className="fr-text-mention--grey">Adresse</span>
-      <div
-        className="fr-text--medium"
+      <p className="fr-text-mention--grey fr-mb-0">Adresse</p>
+      <p
+        className="fr-text--medium fr-mb-0"
         data-testid="informations-generales-adresse"
       >
         {adresse}, {codePostal} {commune}
-      </div>
+      </p>
     </div>
     {lieuItinerant && (
       <div data-testid="informations-generales-lieu-itinerant">
-        <span
-          className="fr-icon-bus-line fr-text-label--blue-france fr-mr-1w"
-          aria-hidden
-        />
-        <span className="fr-text-mention--grey">Lieu itinérant</span>
+        <p className="fr-text-mention--grey fr-mb-0">
+          <span
+            className="fr-icon-bus-line fr-text-label--blue-france fr-mr-1w"
+            aria-hidden
+          />
+          Lieu itinérant
+        </p>
       </div>
     )}
     <div>
-      <span className="fr-text-mention--grey">Complément d’adresse</span>
-      <div
-        className="fr-text--medium"
+      <p className="fr-text-mention--grey fr-mb-0">Complément d’adresse</p>
+      <p
+        className="fr-text--medium fr-mb-0"
         data-testid="informations-generales-complement-adresse"
       >
         {(complementAdresse?.length ?? 0) > 0
           ? complementAdresse
           : 'Non renseigné'}
-      </div>
+      </p>
     </div>
     <div>
-      <span className="fr-text-mention--grey">
+      <p className="fr-text-mention--grey fr-mb-0">
         {pluriel(typologies?.length ?? 0, 'Typologie', 'Typologies')}
-      </span>
+      </p>
       {(typologies?.length ?? 0) > 0 ? (
         <ul className="fr-tags-group fr-mt-3v">
           {typologies?.map((typologie) => (
@@ -86,17 +91,17 @@ export const VueInformationsGenerales = ({
           ))}
         </ul>
       ) : (
-        <div className="fr-text--medium">Non renseigné</div>
+        <p className="fr-text--medium fr-mb-0">Non renseigné</p>
       )}
     </div>
     <div>
-      <span className="fr-text-mention--grey">SIRET structure</span>
-      <div
-        className="fr-text--medium"
+      <p className="fr-text-mention--grey fr-mb-0">SIRET structure</p>
+      <p
+        className="fr-text--medium fr-mb-0"
         data-testid="informations-generales-pivot"
       >
         {(siret?.length ?? 0) > 0 ? siret : 'Non renseigné'}
-      </div>
+      </p>
     </div>
   </div>
 )

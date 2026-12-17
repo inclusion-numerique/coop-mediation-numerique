@@ -285,7 +285,9 @@ export const RechercheTropCourte: Story = {
     await ouvrir(scenario, 'Employeuse')
     await rechercher(scenario, 'Filtrer par structure employeuse', 'Mé')
 
-    await screen.findByText('Saisissez au moins 3 caractères')
+    await screen.findByText('Saisissez au moins 3 caractères', {
+      ignore: '[role="status"]',
+    })
     await expect(donneesEnvoyees(scenario.canvas, EMPLOYEUSES)).toEqual([])
   },
 }
@@ -297,7 +299,9 @@ export const RechercheIndisponible: Story = {
     await ouvrir(scenario, 'Employeuse')
     await rechercher(scenario, 'Filtrer par structure employeuse', 'Médiat')
 
-    await screen.findByText('La recherche est indisponible, réessayez')
+    await screen.findByText('La recherche est indisponible, réessayez', {
+      ignore: '[role="status"]',
+    })
     await expect(
       screen.getByRole('combobox', {
         name: 'Filtrer par structure employeuse',

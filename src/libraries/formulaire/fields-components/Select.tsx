@@ -14,6 +14,8 @@ type SelectProps = Omit<DsfrSelectProps<Option<string>[]>, 'name'> & {
   isPending: boolean
 }
 
+const LONGUEUR_LISIBLE_SUR_MOBILE = 20
+
 const sansExtra = ({
   extra: _,
   ...option
@@ -30,25 +32,38 @@ export const Select = ({
   const hasErrors = errors.length > 0 && state.meta.isTouched
   const message = hasErrors ? errors[0]?.message : undefined
 
+  const choisie = options.find(({ value }) => value === state.value)?.label
+
   return (
-    <DsfrSelect
-      {...(hasErrors ? { state: 'error' as const } : {})}
-      {...(message === undefined
-        ? {}
-        : { stateRelatedMessage: <span role="alert">{message}</span> })}
-      label={<Label hasErrors={hasErrors}>{label}</Label>}
-      options={options.map(sansExtra)}
-      disabled={isPending}
-      nativeSelectProps={{
-        name,
-        'aria-invalid': hasErrors || undefined,
-        value: state.value,
-        onBlur: handleBlur,
-        onChange: (e: ChangeEvent<HTMLSelectElement>) =>
-          handleChange(e.target.value),
-        className: classNames('fr-select--white', props.className),
-      }}
-      {...props}
-    />
+    <>
+      <DsfrSelect
+        {...(hasErrors ? { state: 'error' as const } : {})}
+        {...(message === undefined
+          ? {}
+          : { stateRelatedMessage: <span role="alert">{message}</span> })}
+        label={<Label hasErrors={hasErrors}>{label}</Label>}
+        options={options.map(sansExtra)}
+        disabled={isPending}
+        nativeSelectProps={{
+          name,
+          'aria-invalid': hasErrors || undefined,
+          value: state.value,
+          onBlur: handleBlur,
+          onChange: (e: ChangeEvent<HTMLSelectElement>) =>
+            handleChange(e.target.value),
+          className: classNames('fr-select--white', props.className),
+        }}
+        {...props}
+      />
+      {typeof choisie === 'string' &&
+        choisie.length > LONGUEUR_LISIBLE_SUR_MOBILE && (
+          <p
+            aria-hidden
+            className="fr-hidden-sm fr-text--sm fr-text-mention--grey fr-mt-n4v fr-mb-6v"
+          >
+            {choisie}
+          </p>
+        )}
+    </>
   )
 }

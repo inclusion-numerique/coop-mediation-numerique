@@ -99,7 +99,7 @@ export const Contexte = () => (
               href="https://cartographie.societenumerique.gouv.fr/cartographie"
               target="_blank"
               rel="noreferrer"
-              title="Répartition des structures sur le territoire français - nouvel onglet"
+              title="Répartition des structures sur tout le territoire français - nouvel onglet"
             >
               tout le territoire français
             </Link>

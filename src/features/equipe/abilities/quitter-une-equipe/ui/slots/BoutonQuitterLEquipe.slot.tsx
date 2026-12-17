@@ -47,11 +47,13 @@ const BoutonQuitterLEquipe = ({
           { children: 'Quitter l’équipe', onClick: quitter },
         ]}
       >
-        <span className="fr-display-block fr-mb-6v">
+        <p className="fr-mb-6v">
           Êtes-vous sûr de vouloir quitter votre équipe&nbsp;?
-        </span>
-        En quittant cette équipe, votre coordinateur n’aura plus accès à vos
-        statistiques et vous ne serez plus référencé comme membre de l’équipe.
+        </p>
+        <p className="fr-mb-0">
+          En quittant cette équipe, votre coordinateur n’aura plus accès à vos
+          statistiques et vous ne serez plus référencé comme membre de l’équipe.
+        </p>
       </modale.Component>
       <Button priority="secondary" {...modale.buttonProps}>
         Quitter l’équipe

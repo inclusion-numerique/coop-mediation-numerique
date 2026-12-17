@@ -60,7 +60,7 @@ export const ComplementAdresseSaisi = reconnu(
 
 export const SiteWebSaisi = reconnu(
   sontDesUrls,
-  'Veuillez renseigner une URL valide, ou plusieurs séparées par « | »',
+  'Veuillez renseigner une URL valide, ou plusieurs séparées par « | ». Exemple : https://www.exemple.fr',
 )
 
 export const FicheAccesLibreSaisie = reconnu(
@@ -70,7 +70,7 @@ export const FicheAccesLibreSaisie = reconnu(
 
 export const PriseRdvSaisie = reconnu(
   estUneUrl,
-  'Veuillez renseigner une URL de prise de rendez-vous valide',
+  'Veuillez renseigner une URL de prise de rendez-vous valide. Exemple : https://www.exemple.fr/rendez-vous',
 )
 
 export const NumeroTelephoneSaisi = reconnu(
@@ -82,7 +82,8 @@ export const AdresseMailSaisie = z
   .string()
   .trim()
   .refine((valeur) => Courriel.safe(valeur) != null, {
-    message: 'Veuillez renseigner une adresse email valide',
+    message:
+      'Veuillez renseigner une adresse email valide. Exemple : prenom.nom@domaine.fr',
   })
   .nullish()
 

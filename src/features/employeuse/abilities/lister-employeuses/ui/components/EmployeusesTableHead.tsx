@@ -18,7 +18,9 @@ export const EmployeusesTableHead = ({
           </th>
         ),
       )}
-      <th className="fr-sr-only">Fiche structure employeuse</th>
+      <th scope="col" className="fr-sr-only">
+        Fiche structure employeuse
+      </th>
     </tr>
   </thead>
 )

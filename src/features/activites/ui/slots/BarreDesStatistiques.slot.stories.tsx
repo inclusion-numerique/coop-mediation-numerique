@@ -188,7 +188,9 @@ export const RechercheEnPanne: Story = {
     await cliquer(scenario, 'Médiateur')
     await saisirDans(scenario, 'Rechercher un médiateur', 'Cam')
 
-    await screen.findByText('La recherche est indisponible, réessayez')
+    await screen.findByText('La recherche est indisponible, réessayez', {
+      ignore: '[role="status"]',
+    })
   },
 }
 

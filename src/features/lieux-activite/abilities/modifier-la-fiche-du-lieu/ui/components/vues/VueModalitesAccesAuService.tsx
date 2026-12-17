@@ -18,7 +18,7 @@ export const VueModalitesAccesAuService = ({
 }) => (
   <div className="fr-flex fr-direction-column fr-flex-gap-4v">
     <div data-testid="modalites-acces">
-      Modalités d’accès
+      <p className="fr-mb-0">Modalités d’accès</p>
       <p className="fr-text--sm fr-text-mention--grey fr-mb-1w">
         Indiquez comment bénéficier de ses services. Sélectionnez un ou
         plusieurs choix.
@@ -44,31 +44,33 @@ export const VueModalitesAccesAuService = ({
           )}
         </ul>
       ) : (
-        <div className="fr-text--medium">Non renseigné</div>
+        <p className="fr-text--medium fr-mb-0">Non renseigné</p>
       )}
     </div>
     {modalitesAcces?.numeroTelephone && (
       <div data-testid="modalites-acces-numero-de-telephone">
-        <div className="fr-text-mention--grey">Téléphone de contact</div>
-        <div className="fr-text--medium">
+        <p className="fr-text-mention--grey fr-mb-0">Téléphone de contact</p>
+        <p className="fr-text--medium fr-mb-0">
           {telephoneDisplayString(modalitesAcces.numeroTelephone)}
-        </div>
+        </p>
       </div>
     )}
     {modalitesAcces?.adresseMail && (
       <div data-testid="modalites-acces-adresse-mail">
-        <div className="fr-text-mention--grey">Adresse mail de contact</div>
-        <Link
-          className="fr-link"
-          href={`mailto:${modalitesAcces?.adresseMail}`}
-        >
-          {modalitesAcces?.adresseMail}
-        </Link>
+        <p className="fr-text-mention--grey fr-mb-0">Adresse mail de contact</p>
+        <p className="fr-mb-0">
+          <Link
+            className="fr-link"
+            href={`mailto:${modalitesAcces?.adresseMail}`}
+          >
+            {modalitesAcces?.adresseMail}
+          </Link>
+        </p>
       </div>
     )}
     <div data-testid="modalites-acces-frais-a-charge">
       <div className="fr-mb-1w">
-        Frais à charge
+        <p className="fr-mb-0">Frais à charge</p>
         <p className="fr-text--sm fr-mb-0 fr-text-mention--grey">
           Indiquez les types d’accompagnements proposés dans ce lieu.
         </p>
@@ -82,7 +84,7 @@ export const VueModalitesAccesAuService = ({
           ))}
         </ul>
       ) : (
-        <div className="fr-text--medium">Non renseigné</div>
+        <p className="fr-text--medium fr-mb-0">Non renseigné</p>
       )}
     </div>
   </div>
