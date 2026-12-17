@@ -43,6 +43,7 @@ export default {
     },
   }),
   docs: {},
+  features: { docgenServer: false },
   env: (config) => ({
     ...config,
     ...dotenvVariables(),
