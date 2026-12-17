@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
 import {
   typeLieuLabels,
   typeLieuValues,
@@ -23,4 +24,19 @@ type Story = StoryObj<typeof CanauxImprimes>
 export const Imprime: Story = {
   name: 'Imprimé',
   render: () => <CanauxImprimes typeLieu={typeLieu} />,
+}
+
+export const AnneauEntier: Story = {
+  name: 'La légende ne rogne pas l’anneau',
+  tags: ['interaction'],
+  render: () => <CanauxImprimes typeLieu={typeLieu} />,
+  play: async ({ canvasElement }) => {
+    await waitFor(() =>
+      expect(
+        canvasElement
+          .querySelector('.recharts-surface')
+          ?.getBoundingClientRect().width,
+      ).toBe(128),
+    )
+  },
 }

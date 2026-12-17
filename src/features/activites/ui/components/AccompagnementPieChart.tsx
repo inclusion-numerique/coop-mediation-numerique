@@ -55,7 +55,11 @@ export const AccompagnementPieChart = ({
     <div
       aria-hidden
       className={className}
-      style={{ width: size, height: half ? size / 2 + 10 : size }}
+      style={{
+        flexShrink: 0,
+        width: size,
+        height: half ? size / 2 + 10 : size,
+      }}
     >
       <PieChart
         accessibilityLayer={false}
