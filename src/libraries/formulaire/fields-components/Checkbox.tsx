@@ -97,18 +97,22 @@ const Illustration = ({
 
 const Aide = <T,>({ option: { label, extra } }: { option: OptionDeCase<T> }) =>
   extra?.tooltips && (
-    <span
-      className="fr-position-absolute fr-no-hover-bg-content"
+    <div
+      className="fr-checkbox-group__aide fr-position-absolute"
       style={{ top: 1, right: 1 }}
     >
       <AideContextuelle libelle={label}>
-        {extra.tooltips.map((tooltip) => (
-          <span key={tooltip} className="fr-display-block">
-            {tooltip}
-          </span>
-        ))}
+        {extra.tooltips.length === 1 ? (
+          <p>{extra.tooltips[0]}</p>
+        ) : (
+          <ul className="fr-raw-list">
+            {extra.tooltips.map((tooltip) => (
+              <li key={tooltip}>{tooltip}</li>
+            ))}
+          </ul>
+        )}
       </AideContextuelle>
-    </span>
+    </div>
   )
 
 const Case = <T,>({

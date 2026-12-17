@@ -53,3 +53,8 @@
   background-position: center;
   background-repeat: no-repeat;
 }
+
+.fr-checkbox-group__aide > .fr-btn--tooltip {
+  --hover: transparent;
+  --active: transparent;
+}

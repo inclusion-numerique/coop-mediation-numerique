@@ -223,7 +223,7 @@ const CraAnimationForm = ({
                       label="Médiateur·ice·s numérique·s"
                       aide={
                         <AideContextuelle libelle="Médiateur·ice·s numérique·s">
-                          Médiateurs numériques et conseillers numériques
+                          <p>Médiateurs numériques et conseillers numériques</p>
                         </AideContextuelle>
                       }
                       addTitle="Ajouter un médiateur ou une médiatrice numérique"
@@ -248,8 +248,10 @@ const CraAnimationForm = ({
                       label="Structure·s"
                       aide={
                         <AideContextuelle libelle="Structure·s">
-                          Collectivités, organismes publics, associations,
-                          entreprises...
+                          <p>
+                            Collectivités, organismes publics, associations,
+                            entreprises...
+                          </p>
                         </AideContextuelle>
                       }
                       addTitle="Ajouter une structure"
@@ -274,7 +276,7 @@ const CraAnimationForm = ({
                       label="Autres acteur.trice.s (Réseau d’inclusion numérique)"
                       aide={
                         <AideContextuelle libelle="Autres acteur.trice.s (Réseau d’inclusion numérique)">
-                          Aidants, travailleurs sociaux...
+                          <p>Aidants, travailleurs sociaux...</p>
                         </AideContextuelle>
                       }
                       addTitle="Ajouter un autre acteur ou actrice"
