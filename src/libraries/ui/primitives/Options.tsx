@@ -128,7 +128,8 @@ export const Options = <T,>({
                   key={itemToKey(item)}
                   className={classNames(
                     'fr-menu-options__item',
-                    isHighlighted(item) && 'fr-background-alt--grey',
+                    isHighlighted(item) &&
+                      'fr-menu-options__item--active fr-background-alt--grey',
                     isSelected(item) && 'fr-text-label--blue-france',
                   )}
                 >

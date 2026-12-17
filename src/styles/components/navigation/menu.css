@@ -47,6 +47,11 @@
   }
 }
 
+.fr-menu-options__item--active {
+  outline: 2px solid var(--border-active-blue-france);
+  outline-offset: -2px;
+}
+
 /* Conteneur ancre d'un menu déroulant */
 .fr-menu-anchor {
   position: relative;
