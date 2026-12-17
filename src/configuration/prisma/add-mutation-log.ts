@@ -17,7 +17,7 @@ export const addMutationLog = (data: Prisma.MutationUncheckedCreateInput) => {
   addMutationLogAsync(data).catch((error) =>
     errorReporter.captureException({
       error: error instanceof Error ? error : new Error(String(error)),
-      attributes: { addMutationData: JSON.stringify(data) },
+      attributes: { mutation: data.nom },
     }),
   )
 }

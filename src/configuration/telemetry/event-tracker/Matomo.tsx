@@ -1,15 +1,46 @@
+'use client'
+
 import Script from 'next/script'
+import { useEffect } from 'react'
 import { environnementClient } from '@/configuration/environnement'
 import { estMain } from '@/configuration/projet'
+import { adresseMesuree } from './adresse-mesuree'
 
-// The Next <Script> tag expect a nonce as Next directly inject the code from the script file in an inline <script> tag
-export const Matomo = ({ nonce }: { nonce?: string }) =>
-  estMain() &&
-  environnementClient().NODE_ENV === 'production' &&
-  environnementClient().NEXT_PUBLIC_MATOMO_HOST ? (
-    <Script
-      id="matomo"
-      nonce={nonce}
-      strategy="lazyOnload"
-    >{`var _paq = window._paq = window._paq || [];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function() {var u="//${environnementClient().NEXT_PUBLIC_MATOMO_HOST}/";_paq.push(['setTrackerUrl', u+'matomo.php']);_paq.push(['setSiteId', '${environnementClient().NEXT_PUBLIC_MATOMO_SITE_ID ?? ''}']);var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);})();`}</Script>
+declare global {
+  interface Window {
+    _paq?: Pick<string[][], 'push'>
+  }
+}
+
+const commandes = (hote: string, site: string): string[][] => [
+  ['setCustomUrl', adresseMesuree(window.location.href)],
+  ['setReferrerUrl', adresseMesuree(document.referrer)],
+  ['trackPageView'],
+  ['enableLinkTracking'],
+  ['setTrackerUrl', `//${hote}/matomo.php`],
+  ['setSiteId', site],
+]
+
+const MesureDAudience = ({ hote, site }: { hote: string; site: string }) => {
+  useEffect(() => {
+    const file: NonNullable<Window['_paq']> = window._paq ?? []
+    window._paq = file
+    file.push(...commandes(hote, site))
+  }, [hote, site])
+
+  return (
+    <Script id="matomo" strategy="lazyOnload" src={`//${hote}/matomo.js`} />
+  )
+}
+
+export const Matomo = () => {
+  const { NODE_ENV, NEXT_PUBLIC_MATOMO_HOST, NEXT_PUBLIC_MATOMO_SITE_ID } =
+    environnementClient()
+
+  return estMain() && NODE_ENV === 'production' && NEXT_PUBLIC_MATOMO_HOST ? (
+    <MesureDAudience
+      hote={NEXT_PUBLIC_MATOMO_HOST}
+      site={NEXT_PUBLIC_MATOMO_SITE_ID ?? ''}
+    />
   ) : null
+}
