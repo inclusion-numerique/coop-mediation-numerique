@@ -25,7 +25,7 @@ const querySessionUser = async (sessionToken: string) =>
     },
   })
 
-export const utilisateurDuJetonDeSession = async (
+export const utilisateurDeLaSessionOuverte = async (
   sessionToken: string | null,
 ): Promise<UtilisateurDeLaSession | null> => {
   if (!sessionToken) {

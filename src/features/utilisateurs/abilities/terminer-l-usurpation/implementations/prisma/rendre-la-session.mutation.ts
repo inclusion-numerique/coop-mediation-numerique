@@ -7,14 +7,14 @@ import {
 import { identiteToDomain } from '@/features/utilisateurs/implementations/prisma/identite.transfer'
 
 export const rendreLaSession = async ({
-  jeton,
+  empreinte,
   usurpateurId,
 }: {
-  readonly jeton: string
+  readonly empreinte: string
   readonly usurpateurId: UtilisateurId
 }): Promise<NomAffiche> => {
   const session = await prismaClient.session.update({
-    where: { sessionToken: jeton },
+    where: { sessionToken: empreinte },
     data: { userId: usurpateurId, usurperId: null },
     select: {
       user: {

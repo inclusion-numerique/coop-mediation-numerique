@@ -78,8 +78,21 @@ const decrireLUtilisateur = (reponse: ServerResponse) => {
 const terminerLaSession = (
   parametres: URLSearchParams,
   reponse: ServerResponse,
-) =>
-  rediriger(reponse, new URL(parametres.get('post_logout_redirect_uri') ?? ''))
+) => {
+  const state = parametres.get('state') ?? ''
+  const estIdentifiee =
+    parametres.has('id_token_hint') || parametres.has('client_id')
+
+  if (state.length < 32 || !estIdentifiee) {
+    reponse.writeHead(400)
+    reponse.end()
+    return
+  }
+
+  const retour = new URL(parametres.get('post_logout_redirect_uri') ?? '')
+  retour.searchParams.set('state', state)
+  rediriger(reponse, retour)
+}
 
 const repondre = (requete: IncomingMessage, reponse: ServerResponse) => {
   const url = new URL(requete.url ?? '/', issuer)

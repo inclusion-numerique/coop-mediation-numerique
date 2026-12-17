@@ -15,13 +15,13 @@ const terminerAvec = (session: SessionCourante | null) =>
   terminerLUsurpation({
     lireLaSession: async () => session,
     rendreLaSession: async () => nom,
-  })({ jeton: 'jeton' })
+  })({ empreinte: 'empreinte' })
 
 describe('terminer une usurpation', () => {
   it('rend la session à l’administrateur usurpateur', async () => {
     expect(
       await terminerAvec({
-        jeton: 'jeton',
+        empreinte: 'empreinte',
         usurpation: {
           _tag: 'EnCours',
           usurpateurId: administrateur,
@@ -30,7 +30,7 @@ describe('terminer une usurpation', () => {
       }),
     ).toEqual({
       success: true,
-      data: { jeton: 'jeton', usurpateurId: administrateur, nom },
+      data: { empreinte: 'empreinte', usurpateurId: administrateur, nom },
     })
   })
 
@@ -42,13 +42,13 @@ describe('terminer une usurpation', () => {
     },
     {
       cas: 'refuse sans usurpation en cours',
-      session: { jeton: 'jeton', usurpation: { _tag: 'Aucune' } },
+      session: { empreinte: 'empreinte', usurpation: { _tag: 'Aucune' } },
       erreur: 'AucuneUsurpationEnCours',
     },
     {
       cas: 'refuse si l’usurpateur n’est plus administrateur',
       session: {
-        jeton: 'jeton',
+        empreinte: 'empreinte',
         usurpation: {
           _tag: 'EnCours',
           usurpateurId: administrateur,

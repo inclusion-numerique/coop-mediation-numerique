@@ -15,7 +15,7 @@ const terminerLUsurpation = terminer({
 const fin: {
   usurpateurId?: string
   cibleId?: string
-  jeton?: string
+  empreinte?: string
   resultat?: Awaited<ReturnType<typeof terminerLUsurpation>>
 } = {}
 
@@ -46,10 +46,10 @@ const semer = async ({
     inscritLe: new Date('2026-01-02'),
     mediateur: { derniereActivite: null, dernierBeneficiaire: null },
   })
-  fin.jeton = v4()
+  fin.empreinte = v4()
   await prismaClient.session.create({
     data: {
-      sessionToken: fin.jeton,
+      sessionToken: fin.empreinte,
       userId: usurpee ? fin.cibleId : fin.usurpateurId,
       usurperId: usurpee ? fin.usurpateurId : null,
       expires: new Date(Date.now() + 86_400_000),
@@ -70,7 +70,7 @@ Given('une session sans usurpation', async () => {
 })
 
 When("l'usurpation de cette session est terminée", async () => {
-  fin.resultat = await terminerLUsurpation({ jeton: exiger(fin.jeton) })
+  fin.resultat = await terminerLUsurpation({ empreinte: exiger(fin.empreinte) })
 })
 
 Then("la fin de l'usurpation aboutit", () => {
@@ -89,7 +89,7 @@ Then(
 Then("la session est rendue à l'administrateur", async () => {
   assert.deepStrictEqual(
     await prismaClient.session.findUniqueOrThrow({
-      where: { sessionToken: exiger(fin.jeton) },
+      where: { sessionToken: exiger(fin.empreinte) },
       select: { userId: true, usurperId: true },
     }),
     { userId: fin.usurpateurId, usurperId: null },

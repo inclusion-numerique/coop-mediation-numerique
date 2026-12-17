@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server'
-import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { utilisateurDeLaSessionOuverte } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
+import { empreinteDeSessionDesCookies } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { nomDeLEmployeuse } from '@/features/employeuse/abilities/consulter-employeuse/implementations/prisma/nom-de-l-employeuse.query'
 import { communesDesEmployeuses } from '@/features/employeuse/abilities/rechercher-employeuse/implementations/prisma/communes-des-employeuses.query'
 import { optionsDesCommunes } from '@/features/employeuse/abilities/rechercher-employeuse/ui/presenters/option-de-la-commune.presenter'
@@ -24,8 +24,8 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export const GET = async (request: NextRequest) => {
-  const auteur = await utilisateurDuJetonDeSession(
-    jetonDeSessionDesCookies(request.cookies),
+  const auteur = await utilisateurDeLaSessionOuverte(
+    empreinteDeSessionDesCookies(request.cookies),
   )
 
   if (auteur?.role !== 'Admin') return new Response(null, { status: 403 })

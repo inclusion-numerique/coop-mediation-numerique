@@ -4,17 +4,17 @@ import { roleLu } from '@/features/utilisateurs/implementations/prisma/role.tran
 import type { SessionCourante } from '../../domain'
 
 export const sessionCourante = async (
-  jeton: string,
+  empreinte: string,
 ): Promise<SessionCourante | null> => {
   const session = await prismaClient.session.findUnique({
-    where: { sessionToken: jeton },
+    where: { sessionToken: empreinte },
     select: { usurper: { select: { id: true, role: true } } },
   })
 
   if (session === null) return null
 
   return {
-    jeton,
+    empreinte,
     usurpation:
       session.usurper === null
         ? { _tag: 'Aucune' }

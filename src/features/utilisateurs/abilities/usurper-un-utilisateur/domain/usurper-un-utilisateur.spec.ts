@@ -37,7 +37,7 @@ const usurper = (cibleLue: CibleUsurpation | null, portee: PorteeUsurpation) =>
   usurpation(cibleLue)({
     utilisateurId,
     usurpateurId,
-    jetonDeSession: 'jeton',
+    empreinteDeSession: 'empreinte',
     portee,
   })
 
@@ -47,14 +47,14 @@ describe('usurper un utilisateur', () => {
       await usurper(fixture, PorteeUsurpation('FixturesSeulement')),
     ).toEqual({
       success: true,
-      data: { jetonDeSession: 'jeton', cible: fixture, usurpateurId },
+      data: { empreinteDeSession: 'empreinte', cible: fixture, usurpateurId },
     })
   })
 
   it('ouvre l’usurpation d’un compte réel quand la portée couvre tous les comptes', async () => {
     expect(await usurper(reel, PorteeUsurpation('TousLesComptes'))).toEqual({
       success: true,
-      data: { jetonDeSession: 'jeton', cible: reel, usurpateurId },
+      data: { empreinteDeSession: 'empreinte', cible: reel, usurpateurId },
     })
   })
 
@@ -70,7 +70,7 @@ describe('usurper un utilisateur', () => {
       await usurpation(fixture)({
         utilisateurId: null,
         usurpateurId,
-        jetonDeSession: 'jeton',
+        empreinteDeSession: 'empreinte',
         portee: PorteeUsurpation('TousLesComptes'),
       }),
     ).toEqual({

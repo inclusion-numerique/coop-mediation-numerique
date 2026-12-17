@@ -40,8 +40,8 @@ import { perimetreDeLUtilisateur } from '@/features/activites/implementations/se
 import { criteresDesStatistiquesDesFiltres } from '@/features/activites/ui/filtres/activites.filtre'
 import { filtresDesStatistiques } from '@/features/activites/ui/filtres/statistiques.filtre'
 import { barreDesStatistiquesAvec } from '@/features/activites/ui/presenters/barre-des-statistiques.presenter'
-import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { utilisateurDeLaSessionOuverte } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
+import { empreinteDeSessionDesCookies } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { listerLesMembresAFiltrer } from '@/features/equipe/abilities/lister-les-membres-a-filtrer/domain/lister-les-membres-a-filtrer'
 import {
   lireLeDemandeur,
@@ -148,8 +148,8 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export const GET = async (request: NextRequest) => {
-  const sessionToken = jetonDeSessionDesCookies(request.cookies)
-  const user = await utilisateurDuJetonDeSession(sessionToken)
+  const empreinte = empreinteDeSessionDesCookies(request.cookies)
+  const user = await utilisateurDeLaSessionOuverte(empreinte)
 
   if (!user) {
     return new Response('Unauthorized', { status: 401 })

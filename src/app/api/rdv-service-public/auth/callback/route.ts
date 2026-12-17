@@ -2,8 +2,8 @@ import { type NextRequest, NextResponse } from 'next/server'
 import { environnementServeur } from '@/configuration/environnement/serveur'
 import { estMain } from '@/configuration/projet'
 import { signaler } from '@/configuration/telemetry/serveur'
-import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { utilisateurDeLaSessionOuverte } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
+import { empreinteDeSessionDesCookies } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { creerOuFusionnerDepuisUsagerExterne } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/domain/creer-ou-fusionner-depuis-usager-externe'
 import { communeDeLAdresse } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/ban/commune-de-l-adresse.query'
 import { lireLeBeneficiaireLie } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/prisma/beneficiaire-lie.query'
@@ -149,10 +149,10 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export const GET = async (request: NextRequest) => {
-  const sessionToken = jetonDeSessionDesCookies(request.cookies)
-  const user = await utilisateurDuJetonDeSession(sessionToken)
+  const empreinte = empreinteDeSessionDesCookies(request.cookies)
+  const user = await utilisateurDeLaSessionOuverte(empreinte)
 
-  if (!sessionToken || !user) {
+  if (!empreinte || !user) {
     return new Response('Unauthorized', { status: 401 })
   }
 

@@ -1,9 +1,15 @@
+import { cookies } from 'next/headers'
 import type { NextRequest } from 'next/server'
 import NextAuth from 'next-auth'
 import { geocoder } from '@/configuration/ban'
 import { connexionParProConnect } from '@/configuration/projet/serveur'
+import { empreinteDuJeton } from '@/features/authentification/implementations/crypto/empreinte-du-jeton.adapter'
 import { moyenDeConnexionParCourriel } from '@/features/authentification/implementations/email/moyen-de-connexion-par-courriel.client'
 import { nextAuthOptions } from '@/features/authentification/implementations/next-auth/next-auth.client'
+import {
+  cookieDeLIdToken,
+  ID_TOKEN,
+} from '@/features/authentification/implementations/proconnect/cookie-de-deconnexion.params'
 import { moyenDeConnexionProConnect } from '@/features/authentification/implementations/proconnect/moyen-de-connexion-proconnect.client'
 import { rattacherAUneEmployeuse } from '@/features/employeuse/abilities/rattacher-a-une-employeuse/domain/rattacher-a-une-employeuse'
 import { etablissementDepuisSiret } from '@/features/employeuse/abilities/rattacher-a-une-employeuse/implementations/api-entreprise/etablissement-depuis-siret.query'
@@ -66,6 +72,10 @@ const options = nextAuthOptions({
         })
   },
   synchroniserLaPersonne: synchroniserPersonne,
+  empreinteDuJeton,
+  garderLIdToken: async (idToken) => {
+    ;(await cookies()).set(ID_TOKEN, idToken, cookieDeLIdToken())
+  },
 })
 
 const handler = (

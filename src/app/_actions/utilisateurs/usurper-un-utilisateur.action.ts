@@ -7,7 +7,7 @@ import { estMain } from '@/configuration/projet'
 import { signaler } from '@/configuration/telemetry/serveur'
 import { adresseDeRetourApresConnexion } from '@/features/authentification/domain/page-d-accueil'
 import { RoleDeLaSession } from '@/features/authentification/domain/role-de-la-session'
-import { getAuthenticatedSessionToken } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { exigerLEmpreinteDeSession } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { creerOuFusionnerDepuisUsagerExterne } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/domain/creer-ou-fusionner-depuis-usager-externe'
 import { communeDeLAdresse } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/ban/commune-de-l-adresse.query'
 import { lireLeBeneficiaireLie } from '@/features/beneficiaire/abilities/creer-ou-fusionner-depuis-usager-externe/implementations/prisma/beneficiaire-lie.query'
@@ -173,7 +173,7 @@ export const usurperUnUtilisateurAction = actionBuilder()
       const resultat = await usurperUnUtilisateur({
         utilisateurId: UtilisateurId.safe(input.utilisateurId),
         usurpateurId: UtilisateurId(user.id),
-        jetonDeSession: await getAuthenticatedSessionToken(),
+        empreinteDeSession: await exigerLEmpreinteDeSession(),
         portee: PorteeUsurpation(
           environnementServeur().SUDO_USURPATION
             ? 'TousLesComptes'

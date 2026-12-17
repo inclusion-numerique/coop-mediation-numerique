@@ -5,11 +5,6 @@ const facultatif = z
   .nullish()
   .transform((valeur) => valeur ?? null)
 
-const jeton = z
-  .string()
-  .nullish()
-  .transform((valeur) => valeur ?? undefined)
-
 const ConnexionProConnect = z.object({
   user: z.object({
     id: z.string(),
@@ -27,14 +22,7 @@ const ConnexionProConnect = z.object({
   account: z
     .object({
       provider: z.string(),
-      access_token: jeton,
-      refresh_token: jeton,
-      expires_at: z
-        .number()
-        .nullish()
-        .transform((valeur) => valeur ?? undefined),
-      id_token: jeton,
-      scope: jeton,
+      id_token: facultatif,
     })
     .nullish()
     .transform((valeur) => valeur ?? null),

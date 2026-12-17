@@ -1,70 +1,66 @@
-import type { NextRequest } from 'next/server'
-import { v4 } from 'uuid'
+import { type NextRequest, NextResponse } from 'next/server'
 import {
   connexionParProConnect,
   getServerUrl,
 } from '@/configuration/projet/serveur'
-import { seDeconnecter } from '@/features/authentification/abilities/se-deconnecter/domain/se-deconnecter'
-import { UtilisateurId } from '@/features/authentification/abilities/se-deconnecter/domain/utilisateur-id'
-import { lireLesJetonsDuFournisseur } from '@/features/authentification/abilities/se-deconnecter/implementations/prisma'
-import { rafraichirLIdTokenProConnect } from '@/features/authentification/abilities/se-deconnecter/implementations/proconnect/id-token-rafraichi.query'
-import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { proConnectProviderId } from '@/features/authentification/implementations/proconnect/proconnect.client'
-import type { ProconnectSignoutState } from '@/features/authentification/implementations/proconnect/proconnect-signout.transfer'
+import { supprimerSession } from '@/features/authentification/abilities/se-deconnecter/implementations/prisma'
+import { stateAleatoire } from '@/features/authentification/implementations/crypto/state-aleatoire.adapter'
+import {
+  cookieDeLaDeconnexion,
+  cookieDeLIdToken,
+  DECONNEXION_EN_COURS,
+  ID_TOKEN,
+} from '@/features/authentification/implementations/proconnect/cookie-de-deconnexion.params'
+import { deconnexionEnCours } from '@/features/authentification/implementations/proconnect/deconnexion-en-cours.transfer'
 import { generateProconnectSignoutUrl } from '@/features/authentification/implementations/proconnect/proconnect-signout.transfer'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import {
+  empreinteDeSessionDesCookies,
+  secureSessionCookie,
+  sessionCookie,
+} from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { cheminInterne } from '@/libraries/chemin-interne'
-import { encodeSerializableState } from '@/libraries/etat-encode'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-const redirectionVers = (location: string) =>
-  new Response('OK', { status: 303, headers: { location } })
+const redirectionVers = (adresse: string) =>
+  NextResponse.redirect(adresse, { status: 303 })
 
-const idTokenHintDeProConnect = async (
-  utilisateurId: string,
-): Promise<string | null> => {
-  const deconnexion = await seDeconnecter({
-    lireLesJetonsProconnect: lireLesJetonsDuFournisseur(proConnectProviderId),
-    rafraichirLIdToken: rafraichirLIdTokenProConnect,
-  })({ utilisateurId: UtilisateurId(utilisateurId), maintenant: new Date() })
-  return deconnexion.data._tag === 'AupresDeProConnect'
-    ? deconnexion.data.idTokenHint
-    : null
+const fermerLaSessionDuNavigateur = (reponse: NextResponse) => {
+  reponse.cookies.set(secureSessionCookie, '', { maxAge: 0, secure: true })
+  reponse.cookies.set(sessionCookie, '', { maxAge: 0 })
+  reponse.cookies.set(ID_TOKEN, '', { ...cookieDeLIdToken(), maxAge: 0 })
+  return reponse
 }
 
 export const GET = async (request: NextRequest) => {
-  const callbackUrl = getServerUrl(
-    cheminInterne(request.nextUrl.searchParams.get('callbackUrl')),
-    { absolutePath: true },
+  const destination = cheminInterne(
+    request.nextUrl.searchParams.get('callbackUrl'),
   )
+  const retour = getServerUrl(destination, { absolutePath: true })
 
-  const sessionToken = jetonDeSessionDesCookies(request.cookies)
-  const user = sessionToken
-    ? await utilisateurDuJetonDeSession(sessionToken)
-    : null
+  const empreinte = empreinteDeSessionDesCookies(request.cookies)
 
-  if (!user) return redirectionVers(callbackUrl)
+  if (!empreinte) return redirectionVers(retour)
 
-  const idTokenHint = connexionParProConnect()
-    ? await idTokenHintDeProConnect(user.id)
-    : null
+  await supprimerSession(empreinte)
 
-  if (idTokenHint) {
-    return redirectionVers(
-      generateProconnectSignoutUrl({ callbackUrl, idTokenHint }),
-    )
-  }
+  if (!connexionParProConnect())
+    return fermerLaSessionDuNavigateur(redirectionVers(retour))
 
-  const state = encodeSerializableState<ProconnectSignoutState>({
-    callbackUrl,
-    nonce: v4(),
-  })
-
-  return redirectionVers(
-    getServerUrl(`/deconnexion/callback?state=${encodeURIComponent(state)}`, {
-      absolutePath: true,
-    }),
+  const state = stateAleatoire()
+  const reponse = fermerLaSessionDuNavigateur(
+    redirectionVers(
+      generateProconnectSignoutUrl({
+        idTokenHint: request.cookies.get(ID_TOKEN)?.value ?? null,
+        state,
+      }),
+    ),
   )
+  reponse.cookies.set(
+    DECONNEXION_EN_COURS,
+    deconnexionEnCours({ state, destination }),
+    cookieDeLaDeconnexion(),
+  )
+  return reponse
 }

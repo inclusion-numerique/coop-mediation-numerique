@@ -61,10 +61,7 @@
     "lieux-activite/ui/forms"
   ],
   "@scalar/api-reference-react": ["clients-api/ui/pages"],
-  "axios": [
-    "authentification/abilities/se-deconnecter/implementations/proconnect",
-    "authentification/implementations/proconnect"
-  ],
+  "axios": ["authentification/implementations/proconnect"],
   "change-case": [
     "activites/abilities/compter-les-thematiques-abordees/implementations/prisma",
     "activites/implementations/prisma"
@@ -118,8 +115,8 @@
     "registre-des-personnes/implementations/prisma",
     "utilisateurs/implementations/brevo"
   ],
-  "features/authentification/implementations/prisma/account-tokens.mutation.ts": [
-    "authentification/implementations/next-auth"
+  "features/authentification/implementations/crypto/empreinte-du-jeton.adapter.ts": [
+    "authentification/implementations/session"
   ],
   "features/authentification/implementations/prisma/derniere-connexion.mutation.ts": [
     "authentification/implementations/next-auth"

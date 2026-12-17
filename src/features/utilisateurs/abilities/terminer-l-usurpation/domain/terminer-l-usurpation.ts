@@ -9,18 +9,18 @@ import { type SessionRendue, usurpateurARetrouver } from './session-courante'
 export const terminerLUsurpation =
   ({ lireLaSession, rendreLaSession }: TerminerLUsurpationPorts) =>
   async ({
-    jeton,
+    empreinte,
   }: {
-    readonly jeton: string
+    readonly empreinte: string
   }): Promise<Result<SessionRendue, EchecDeTerminerLUsurpation>> => {
-    const session = await lireLaSession(jeton)
+    const session = await lireLaSession(empreinte)
     if (session === null) return failure(AucuneUsurpationEnCours())
 
     const usurpateur = usurpateurARetrouver(session)
     if (!usurpateur.success) return usurpateur
 
     const usurpateurId = usurpateur.data
-    const nom = await rendreLaSession({ jeton, usurpateurId })
+    const nom = await rendreLaSession({ empreinte, usurpateurId })
 
-    return success({ jeton, usurpateurId, nom })
+    return success({ empreinte, usurpateurId, nom })
   }
