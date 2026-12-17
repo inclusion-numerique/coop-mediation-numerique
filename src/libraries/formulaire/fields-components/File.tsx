@@ -34,6 +34,7 @@ export const File = ({
       {...props}
       nativeInputProps={{
         name,
+        'aria-invalid': hasErrors || undefined,
         accept,
         onBlur: handleBlur,
         onChange: (event: ChangeEvent<HTMLInputElement>) =>

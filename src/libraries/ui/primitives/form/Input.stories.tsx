@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect } from 'storybook/test'
 import { Input } from './Input'
 
 const meta: Meta<typeof Input> = {
@@ -49,5 +50,16 @@ export const ZoneDeTexte: Story = {
     textArea: true,
     disabled: true,
     nativeTextAreaProps: { defaultValue: 'Notes non modifiables', rows: 4 },
+  },
+}
+
+export const ErreurSignalee: Story = {
+  name: 'Une erreur marque le champ comme invalide',
+  tags: ['interaction'],
+  args: Erreur.args ?? {},
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('textbox', { name: 'Adresse e-mail' }),
+    ).toBeInvalid()
   },
 }

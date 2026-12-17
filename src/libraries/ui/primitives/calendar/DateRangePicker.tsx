@@ -29,16 +29,6 @@ const CustomNav = ({ selected, minDate, defaultEndDate }: CustomNavProps) => {
   const targetStart = selected?.from ?? minDate
   const targetEnd = selected?.to ?? defaultEndDate
 
-  const goToSelectionStart = () => {
-    if (!targetStart) return
-    goToMonth(startOfMonth(targetStart))
-  }
-
-  const goToSelectionEnd = () => {
-    if (!targetEnd) return
-    goToMonth(premierMoisAffichant(targetEnd))
-  }
-
   const canGoToStart =
     targetStart &&
     firstDisplayedMonth &&
@@ -49,6 +39,16 @@ const CustomNav = ({ selected, minDate, defaultEndDate }: CustomNavProps) => {
     lastDisplayedMonth &&
     startOfMonth(lastDisplayedMonth) < startOfMonth(targetEnd)
 
+  const goToSelectionStart = () => {
+    if (!targetStart || !canGoToStart) return
+    goToMonth(startOfMonth(targetStart))
+  }
+
+  const goToSelectionEnd = () => {
+    if (!targetEnd || !canGoToEnd) return
+    goToMonth(premierMoisAffichant(targetEnd))
+  }
+
   return (
     <nav
       className="fr-flex fr-justify-content-space-between fr-width-full fr-position-absolute fr-text-label--blue-france"
@@ -57,18 +57,18 @@ const CustomNav = ({ selected, minDate, defaultEndDate }: CustomNavProps) => {
       <div style={{ pointerEvents: 'auto' }}>
         <button
           type="button"
-          className="fr-px-1v"
+          className="selecteur-de-periode__navigation fr-px-1v"
           onClick={goToSelectionStart}
-          disabled={!canGoToStart}
+          aria-disabled={!canGoToStart}
           aria-label="Aller au début de la sélection"
         >
           <span className="ri-arrow-left-double-line" />
         </button>
         <button
           type="button"
-          className="fr-px-1v"
+          className="selecteur-de-periode__navigation fr-px-1v"
           onClick={() => previousMonth && goToMonth(previousMonth)}
-          disabled={!previousMonth}
+          aria-disabled={!previousMonth}
           aria-label="Mois précédent"
         >
           <span className="ri-arrow-left-s-line" />
@@ -77,18 +77,18 @@ const CustomNav = ({ selected, minDate, defaultEndDate }: CustomNavProps) => {
       <div style={{ pointerEvents: 'auto' }}>
         <button
           type="button"
-          className="fr-px-1v"
+          className="selecteur-de-periode__navigation fr-px-1v"
           onClick={() => nextMonth && goToMonth(nextMonth)}
-          disabled={!nextMonth}
+          aria-disabled={!nextMonth}
           aria-label="Mois suivant"
         >
           <span className="ri-arrow-right-s-line" />
         </button>
         <button
           type="button"
-          className="fr-px-1v"
+          className="selecteur-de-periode__navigation fr-px-1v"
           onClick={goToSelectionEnd}
-          disabled={!canGoToEnd}
+          aria-disabled={!canGoToEnd}
           aria-label="Aller à la fin de la sélection"
         >
           <span className="ri-arrow-right-double-line" />

@@ -100,3 +100,12 @@
     background: transparent;
   }
 }
+
+.selecteur-de-periode__navigation[aria-disabled="true"] {
+  color: var(--text-disabled-grey);
+  cursor: not-allowed;
+
+  &:hover {
+    background-color: transparent;
+  }
+}

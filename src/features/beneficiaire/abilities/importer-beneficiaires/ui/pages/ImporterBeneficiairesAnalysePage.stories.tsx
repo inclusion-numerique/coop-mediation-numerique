@@ -153,3 +153,16 @@ export const Refus: Story = {
     )
   },
 }
+
+export const ErreursLisibles: Story = {
+  name: 'Chaque erreur se lit dans sa cellule, sans survol',
+  tags: ['interaction'],
+  args: { analysisId: 'erreurs-lisibles' },
+  beforeEach: analyseEnregistree('erreurs-lisibles', lignesInvalides),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('row', { name: /^Erreur Exemple Le prénom est/ }),
+    ).toBeVisible()
+    await expect(canvas.getByText('Le prénom est obligatoire')).toBeVisible()
+  },
+}

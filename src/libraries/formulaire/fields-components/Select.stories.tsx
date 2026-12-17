@@ -82,3 +82,14 @@ export const Choix: Story = {
     await expect(champ).toHaveDisplayValue('Coordinateur')
   },
 }
+
+export const ErreurSignalee: Story = {
+  name: 'Une erreur marque le champ comme invalide',
+  tags: ['interaction'],
+  render: () => <Demonstration valeur="" erreur="Veuillez choisir un rôle" />,
+  play: async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole('combobox', { name: 'Votre rôle' }),
+    ).toBeInvalid()
+  },
+}

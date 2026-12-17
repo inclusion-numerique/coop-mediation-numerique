@@ -36,24 +36,27 @@ const communeHeaderIndex = 4
 const AnalysisTableCell = ({
   error,
   children,
-  id,
-}: PropsWithChildren<{ error?: string | null | undefined; id: string }>) => (
-  <td
-    className={classNames(!!error && 'fr-beneficiaire-import-cell-error')}
-    aria-describedby={error ? `tooltip-cell-error-${id}` : undefined}
-  >
+}: PropsWithChildren<{ error?: string | null | undefined }>) => (
+  <td className={classNames(!!error && 'fr-beneficiaire-import-cell-error')}>
     {children}
     {!!error && (
-      <span
-        className="fr-tooltip fr-placement"
-        id={`tooltip-cell-error-${id}`}
-        role="tooltip"
-        aria-hidden
-      >
+      <span className="fr-display-block fr-text--xs fr-text--regular fr-mb-0">
         {error}
       </span>
     )}
   </td>
+)
+
+const StatutDeLaLigne = ({ enErreur }: { enErreur: boolean }) => (
+  <span
+    className={classNames(
+      'fr-badge',
+      enErreur ? 'fr-badge--error' : 'fr-badge--success',
+    )}
+    style={{ width: 28 }}
+  >
+    <span className="fr-sr-only">{enErreur ? 'Erreur' : 'Valide'}</span>
+  </span>
 )
 
 const ImportBeneficiairesAnalyseContent = ({
@@ -137,8 +140,12 @@ const ImportBeneficiairesAnalyseContent = ({
             <div className="fr-notice__body ">
               <p className="fr-notice__title fr-text--lg fr-text--bold fr-mb-1v ">
                 {errorsCount}{' '}
-                {pluriel(errorsCount, 'bénéficiaire', 'bénéficiaires')}{' '}
-                contiennent des erreurs
+                {pluriel(
+                  errorsCount,
+                  'bénéficiaire contient',
+                  'bénéficiaires contiennent',
+                )}{' '}
+                des erreurs
               </p>
               <p className="fr-text--sm fr-mb-0 ">
                 Nous vous conseillons d’annuler l’import, de les corriger dans
@@ -175,68 +182,35 @@ const ImportBeneficiairesAnalyseContent = ({
                     {rows.map((row, index) => (
                       <tr key={index}>
                         <td>
-                          {row.errors ? (
-                            <span
-                              className="fr-badge fr-badge--error"
-                              style={{ width: 28 }}
-                            />
-                          ) : (
-                            <span
-                              className="fr-badge fr-badge--success"
-                              style={{ width: 28 }}
-                            />
-                          )}
+                          <StatutDeLaLigne enErreur={Boolean(row.errors)} />
                         </td>
-                        <AnalysisTableCell
-                          id={`${index}-nom`}
-                          error={row.errors?.nom}
-                        >
+                        <AnalysisTableCell error={row.errors?.nom}>
                           {row.values.nom}
                         </AnalysisTableCell>
-                        <AnalysisTableCell
-                          id={`${index}-prenom`}
-                          error={row.errors?.prenom}
-                        >
+                        <AnalysisTableCell error={row.errors?.prenom}>
                           {row.values.prenom}
                         </AnalysisTableCell>
-                        <AnalysisTableCell
-                          id={`${index}-anneeNaissance`}
-                          error={row.errors?.anneeNaissance}
-                        >
+                        <AnalysisTableCell error={row.errors?.anneeNaissance}>
                           {row.values.anneeNaissance}
                         </AnalysisTableCell>
-                        <AnalysisTableCell
-                          id={`${index}-communeCodeInsee`}
-                          error={row.errors?.communeCodeInsee}
-                        >
+                        <AnalysisTableCell error={row.errors?.communeCodeInsee}>
                           {row.values.communeCodeInsee}
                         </AnalysisTableCell>
-                        <AnalysisTableCell
-                          id={`${index}-communeNom`}
-                          error={row.errors?.communeNom}
-                        >
+                        <AnalysisTableCell error={row.errors?.communeNom}>
                           {row.values.communeNom}
                         </AnalysisTableCell>
                         <AnalysisTableCell
-                          id={`${index}-communeCodePostal`}
                           error={row.errors?.communeCodePostal}
                         >
                           {row.values.communeCodePostal}
                         </AnalysisTableCell>
-                        <AnalysisTableCell
-                          id={`${index}-email`}
-                          error={row.errors?.email}
-                        >
+                        <AnalysisTableCell error={row.errors?.email}>
                           {row.values.email}
                         </AnalysisTableCell>
-                        <AnalysisTableCell
-                          id={`${index}-genre`}
-                          error={row.errors?.genre}
-                        >
+                        <AnalysisTableCell error={row.errors?.genre}>
                           {row.values.genre}
                         </AnalysisTableCell>
                         <AnalysisTableCell
-                          id={`${index}-notesSupplementaires`}
                           error={row.errors?.notesSupplementaires}
                         >
                           {row.values.notesSupplementaires}
