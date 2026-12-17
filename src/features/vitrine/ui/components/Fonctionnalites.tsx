@@ -30,7 +30,7 @@ export const Fonctionnalites = () => (
         <Image
           className="fr-responsive-img"
           src="/images/illustrations/landing-page/fonctionnalites/mes-activites.svg"
-          alt="Aperçu des statistiques d’activité : nombre d’accompagnements et de bénéficiaires, graphique des accompagnements par mois, export en PDF ou en tableur."
+          alt=""
           width={558}
           height={420}
         />
@@ -59,7 +59,7 @@ export const Fonctionnalites = () => (
         <Image
           className="fr-responsive-img"
           src="/images/illustrations/landing-page/fonctionnalites/mes-beneficiaires.svg"
-          alt="Aperçu de l’historique d’un bénéficiaire : ses accompagnements individuels et ateliers collectifs, chacun avec un niveau d’autonomie sur trois étoiles."
+          alt=""
           width={558}
           height={420}
         />
@@ -84,7 +84,7 @@ export const Fonctionnalites = () => (
         <Image
           className="fr-responsive-img"
           src="/images/illustrations/landing-page/fonctionnalites/mes-outils.svg"
-          alt="Logos d’outils intégrés à La Coop, dont la Cartographie Nationale, Aidants Connect et Pix."
+          alt=""
           width={558}
           height={420}
         />

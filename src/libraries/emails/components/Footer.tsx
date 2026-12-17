@@ -36,7 +36,7 @@ const Footer = ({
           align="left"
           width={200}
           src={emailAssetUrl(urlDeBase, '/email/logo_anct.svg')}
-          alt="Logo ANCT"
+          alt="Agence nationale de la cohésion des territoires"
         />
       </MjmlColumn>
     </MjmlSection>

@@ -46,7 +46,7 @@ const StatistiquesPubliquesPage = ({
           <div className="fr-flex fr-align-items-center fr-flex-gap-4v">
             <img
               src="/images/services/conseillers-numerique-logo.svg"
-              alt="Logo Conseillers numériques"
+              alt="Conseillers numériques"
             />
             <h2 className="fr-h6 fr-mb-0 fr-flex-grow-1 fr-text-title--blue-france">
               Message important&nbsp;!

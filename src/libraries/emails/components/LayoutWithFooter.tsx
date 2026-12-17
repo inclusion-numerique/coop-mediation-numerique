@@ -64,7 +64,7 @@ const LayoutWithFooter = ({
                 padding="0 10px 0 32px"
                 align="left"
                 src={emailAssetUrl(urlDeBase, '/email/coop.svg')}
-                alt="Logo Coop de la médiation numérique"
+                alt="La Coop de la médiation numérique"
               />
             </MjmlColumn>
             <MjmlColumn width="65%" verticalAlign="middle">
