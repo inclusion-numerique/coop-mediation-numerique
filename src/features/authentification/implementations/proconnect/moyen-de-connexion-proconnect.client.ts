@@ -27,7 +27,7 @@ export const moyenDeConnexionProConnect = {
       garantirLeRoleCoordinateur,
       importerLEmployeuseProConnect,
       enregistrerLesDonneesDeLUtilisateur,
-      mettreAJourLesJetons,
+      garderLIdToken,
       enregistrerLaDerniereConnexion,
     }: {
       garantirLeRoleCoordinateur: (userId: string) => Promise<unknown>
@@ -42,17 +42,7 @@ export const moyenDeConnexionProConnect = {
         phone: string | null
         siret: string | null
       }) => Promise<void>
-      mettreAJourLesJetons: (jetons: {
-        userId: string
-        provider: string
-        tokens: {
-          access_token?: string | undefined
-          refresh_token?: string | undefined
-          expires_in?: number | undefined
-          id_token?: string | undefined
-          scope?: string | undefined
-        }
-      }) => Promise<void>
+      garderLIdToken: (idToken: string) => Promise<void>
       enregistrerLaDerniereConnexion: (connexion: {
         userId: string
       }) => Promise<void>
@@ -66,18 +56,8 @@ export const moyenDeConnexionProConnect = {
 
       const { user, profile, account } = lu.data
 
-      if (account?.provider === proConnectProviderId && account.access_token) {
-        mettreAJourLesJetons({
-          userId: user.id,
-          provider: proConnectProviderId,
-          tokens: {
-            access_token: account.access_token,
-            refresh_token: account.refresh_token,
-            expires_in: account.expires_at,
-            id_token: account.id_token,
-            scope: account.scope,
-          },
-        }).catch((error) => {
+      if (account?.provider === proConnectProviderId && account.id_token) {
+        await garderLIdToken(account.id_token).catch((error) => {
           signaler(error)
         })
       }

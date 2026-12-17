@@ -6,7 +6,7 @@ type LireLaCible = (
 ) => Promise<CibleUsurpation | null>
 
 type OuvrirLUsurpation = (usurpation: {
-  readonly jetonDeSession: string
+  readonly empreinteDeSession: string
   readonly cibleId: UtilisateurId
   readonly usurpateurId: UtilisateurId
 }) => Promise<void>

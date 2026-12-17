@@ -1,7 +1,7 @@
 # Fonctionnalité: Se déconnecter
 
 > Se déconnecter ferme la session de la coop sur l'appareil où l'on se trouve.
-> La déconnexion auprès de ProConnect, qui la précède, n'est pas décrite ici.
+> La déconnexion auprès de ProConnect, qui la suit, n'est pas décrite ici.
 
 ## Règle: La déconnexion ferme la session de l'appareil, et elle seule
 

@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server'
 import { estMediateur } from '@/features/authentification/domain/profils-d-utilisateur'
-import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { utilisateurDeLaSessionOuverte } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
+import { empreinteDeSessionDesCookies } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { ExportBeneficiairesFilterValidations } from '@/features/beneficiaire/abilities/exporter-beneficiaires/action/filtres-de-l-export.validation'
 import { exporterBeneficiaires } from '@/features/beneficiaire/abilities/exporter-beneficiaires/domain/exporter-beneficiaires'
 import type { ListerLesBeneficiairesAExporter } from '@/features/beneficiaire/abilities/exporter-beneficiaires/domain/ports'
@@ -20,8 +20,8 @@ const exporterBeneficiairesAvec = (
   })
 
 export const GET = async (request: NextRequest) => {
-  const sessionToken = jetonDeSessionDesCookies(request.cookies)
-  const user = await utilisateurDuJetonDeSession(sessionToken)
+  const empreinte = empreinteDeSessionDesCookies(request.cookies)
+  const user = await utilisateurDeLaSessionOuverte(empreinte)
 
   if (!user) {
     return new Response('Unauthorized', { status: 401 })

@@ -1,10 +1,10 @@
 import type { NomAffiche, UtilisateurId } from '@/features/utilisateurs/domain'
 import type { SessionCourante } from './session-courante'
 
-type LireLaSession = (jeton: string) => Promise<SessionCourante | null>
+type LireLaSession = (empreinte: string) => Promise<SessionCourante | null>
 
 type RendreLaSession = (session: {
-  readonly jeton: string
+  readonly empreinte: string
   readonly usurpateurId: UtilisateurId
 }) => Promise<NomAffiche>
 

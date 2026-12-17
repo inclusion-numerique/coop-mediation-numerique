@@ -20,6 +20,7 @@
     ],
     "generated/plan-du-site.ts": ["app/(public)/plan-du-site/page.tsx"],
     "libraries/chemin-interne": [
+      "app/(public)/(authentication)/deconnexion/callback/route.ts",
       "app/(public)/(authentication)/deconnexion/start/route.ts"
     ],
     "libraries/departement": [
@@ -43,7 +44,6 @@
     "nuqs": ["app/layout.tsx"],
     "styles/app.css": ["app/layout.tsx"],
     "uuid": [
-      "app/(public)/(authentication)/deconnexion/start/route.ts",
       "app/coop/(full-width-layout)/mes-beneficiaires/importer/analyse/route.ts"
     ]
   },

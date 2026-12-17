@@ -1,5 +1,4 @@
 import type { AuthOptions, CallbacksOptions } from 'next-auth'
-import { updateAccountTokens } from '@/features/authentification/implementations/prisma/account-tokens.mutation'
 import { enregistrerLaDerniereConnexion } from '@/features/authentification/implementations/prisma/derniere-connexion.mutation'
 import { enregistrerLesDonneesDeLUtilisateur } from '@/features/authentification/implementations/prisma/donnees-de-l-utilisateur.mutation'
 import { nextAuthAdapter } from '@/features/authentification/implementations/prisma/next-auth.adapter'
@@ -15,7 +14,7 @@ type ServicesDeLaConnexion = {
   enregistrerLesDonneesDeLUtilisateur: ReturnType<
     typeof enregistrerLesDonneesDeLUtilisateur
   >
-  mettreAJourLesJetons: typeof updateAccountTokens
+  garderLIdToken: (idToken: string) => Promise<void>
   enregistrerLaDerniereConnexion: typeof enregistrerLaDerniereConnexion
 }
 
@@ -31,6 +30,8 @@ export const nextAuthOptions = ({
   garantirLeRoleCoordinateur,
   importerLEmployeuseProConnect,
   synchroniserLaPersonne,
+  empreinteDuJeton,
+  garderLIdToken,
 }: {
   moyenDeConnexion: MoyenDeConnexion
   garantirLeRoleCoordinateur: (userId: string) => Promise<unknown>
@@ -39,10 +40,13 @@ export const nextAuthOptions = ({
     siret: string | null | undefined
   }) => Promise<unknown>
   synchroniserLaPersonne: SynchroniserLaPersonne
+  empreinteDuJeton: (jeton: string) => string
+  garderLIdToken: (idToken: string) => Promise<void>
 }): AuthOptions => ({
   adapter: nextAuthAdapter({
     synchroniserLaPersonne,
     fournisseurQuiVerifieLAdresse: proConnectProviderId,
+    empreinteDuJeton,
   }),
   pages: {
     signIn: '/connexion',
@@ -58,7 +62,7 @@ export const nextAuthOptions = ({
       enregistrerLesDonneesDeLUtilisateur: enregistrerLesDonneesDeLUtilisateur(
         synchroniserLaPersonne,
       ),
-      mettreAJourLesJetons: updateAccountTokens,
+      garderLIdToken,
       enregistrerLaDerniereConnexion,
     }),
     session: ({ session, user }) => {

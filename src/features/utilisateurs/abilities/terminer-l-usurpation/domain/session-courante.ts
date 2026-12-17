@@ -11,7 +11,7 @@ import {
 } from './errors'
 
 export type SessionCourante = {
-  readonly jeton: string
+  readonly empreinte: string
   readonly usurpation:
     | { readonly _tag: 'Aucune' }
     | {
@@ -22,7 +22,7 @@ export type SessionCourante = {
 }
 
 export type SessionRendue = {
-  readonly jeton: string
+  readonly empreinte: string
   readonly usurpateurId: UtilisateurId
   readonly nom: NomAffiche
 }

@@ -41,10 +41,10 @@ import { criteresDesStatistiquesDesFiltres } from '@/features/activites/ui/filtr
 import { filtresDesStatistiques } from '@/features/activites/ui/filtres/statistiques.filtre'
 import { barreDesStatistiquesAvec } from '@/features/activites/ui/presenters/barre-des-statistiques.presenter'
 import {
+  utilisateurDeLaSessionOuverte,
   utilisateurDeLaSessionParId,
-  utilisateurDuJetonDeSession,
 } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { empreinteDeSessionDesCookies } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { listerLesMembresAFiltrer } from '@/features/equipe/abilities/lister-les-membres-a-filtrer/domain/lister-les-membres-a-filtrer'
 import {
   lireLeDemandeur,
@@ -149,8 +149,8 @@ export const GET = async (
   { params }: { params: Promise<{ id: string }> },
 ) => {
   const maintenant = new Date()
-  const administrateur = await utilisateurDuJetonDeSession(
-    jetonDeSessionDesCookies(request.cookies),
+  const administrateur = await utilisateurDeLaSessionOuverte(
+    empreinteDeSessionDesCookies(request.cookies),
   )
 
   if (!administrateur) return new Response('Unauthorized', { status: 401 })

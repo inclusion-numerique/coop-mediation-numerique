@@ -17,7 +17,7 @@ const usurperUnUtilisateur = usurperAvec({
 const usurpation: {
   administrateurId?: string
   cibleId?: string
-  jeton?: string
+  empreinte?: string
   resultat?: Awaited<ReturnType<typeof usurperUnUtilisateur>>
 } = {}
 
@@ -46,10 +46,10 @@ const semer = async (fixture: boolean) => {
     where: { id: usurpation.cibleId },
     data: { isFixture: fixture },
   })
-  usurpation.jeton = v4()
+  usurpation.empreinte = v4()
   await prismaClient.session.create({
     data: {
-      sessionToken: usurpation.jeton,
+      sessionToken: usurpation.empreinte,
       userId: usurpation.administrateurId,
       expires: new Date(Date.now() + 86_400_000),
     },
@@ -60,14 +60,14 @@ const usurper = async (portee: PorteeUsurpation) => {
   usurpation.resultat = await usurperUnUtilisateur({
     utilisateurId: UtilisateurId.safe(exiger(usurpation.cibleId)),
     usurpateurId: UtilisateurId(exiger(usurpation.administrateurId)),
-    jetonDeSession: exiger(usurpation.jeton),
+    empreinteDeSession: exiger(usurpation.empreinte),
     portee,
   })
 }
 
 const session = () =>
   prismaClient.session.findUniqueOrThrow({
-    where: { sessionToken: exiger(usurpation.jeton) },
+    where: { sessionToken: exiger(usurpation.empreinte) },
     select: { userId: true, usurperId: true },
   })
 

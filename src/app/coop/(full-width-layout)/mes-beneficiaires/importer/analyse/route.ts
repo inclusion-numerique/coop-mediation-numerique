@@ -1,8 +1,8 @@
 import type { NextRequest } from 'next/server'
 import { v4 } from 'uuid'
 import { signaler } from '@/configuration/telemetry/serveur'
-import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { utilisateurDeLaSessionOuverte } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
+import { empreinteDeSessionDesCookies } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import type {
   AnalyseResponse,
   Analysis,
@@ -24,8 +24,8 @@ const analyseImportBeneficiairesExcel = (feuille: FeuilleImport): Analysis =>
 const tailleMaximaleDuFichier = 5 * 1024 * 1024
 
 export const POST = async (request: NextRequest) => {
-  const user = await utilisateurDuJetonDeSession(
-    jetonDeSessionDesCookies(request.cookies),
+  const user = await utilisateurDeLaSessionOuverte(
+    empreinteDeSessionDesCookies(request.cookies),
   )
   if (!user) return new Response(null, { status: 401 })
   if (!user.mediateur) return new Response(null, { status: 403 })

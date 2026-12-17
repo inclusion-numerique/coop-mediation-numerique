@@ -11,8 +11,8 @@ import {
   filtresDesCoordinations,
 } from '@/features/activites/ui/filtres/coordinations.filtre'
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
-import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { utilisateurDeLaSessionOuverte } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
+import { empreinteDeSessionDesCookies } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { tagsVisiblesPar } from '@/features/tags/abilities/lire-les-tags-visibles/implementations/prisma/tags-visibles-par.query'
 import { acteurDe } from '@/features/tags/implementations/session/acteur.transfer'
 import { auteurDeLExport } from '@/features/utilisateurs/ui/presenters/auteur-de-l-export.presenter'
@@ -21,8 +21,8 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 export const GET = async (request: NextRequest) => {
-  const user = await utilisateurDuJetonDeSession(
-    jetonDeSessionDesCookies(request.cookies),
+  const user = await utilisateurDeLaSessionOuverte(
+    empreinteDeSessionDesCookies(request.cookies),
   )
   if (!user?.coordinateur) return new Response('Unauthorized', { status: 401 })
 

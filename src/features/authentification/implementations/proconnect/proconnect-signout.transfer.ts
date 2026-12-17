@@ -1,26 +1,22 @@
 import { getServerUrl } from '@/configuration/projet/serveur'
-import { proConnectHostname } from './proconnect.client'
+import { proConnectClientId, proConnectHostname } from './proconnect.client'
 
 const proconnectSignoutRedirectPath = '/deconnexion/callback'
 
-export type ProconnectSignoutState = {
-  callbackUrl: string
-  nonce: string
-}
-
 export const generateProconnectSignoutUrl = ({
-  callbackUrl: _callbackUrl,
   idTokenHint,
+  state,
 }: {
-  idTokenHint: string
-  callbackUrl: string
+  idTokenHint: string | null
+  state: string
 }) => {
-  const postLogoutRedirectUri = getServerUrl(proconnectSignoutRedirectPath, {
-    absolutePath: true,
-  })
   const queryParams = new URLSearchParams({
-    post_logout_redirect_uri: postLogoutRedirectUri,
-    id_token_hint: idTokenHint,
+    post_logout_redirect_uri: getServerUrl(proconnectSignoutRedirectPath, {
+      absolutePath: true,
+    }),
+    client_id: proConnectClientId,
+    state,
+    ...(idTokenHint === null ? {} : { id_token_hint: idTokenHint }),
   })
 
   return `https://${proConnectHostname}/api/v2/session/end?${queryParams.toString()}`

@@ -20,8 +20,8 @@ import { dansLaPeriodeDAppartenance } from '@/features/activites/implementations
 import { criteresDesFiltres } from '@/features/activites/ui/filtres/activites.filtre'
 import { filtresDeToutesLesActivites } from '@/features/activites/ui/filtres/toutes-les-activites.filtre'
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
-import { utilisateurDuJetonDeSession } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { utilisateurDeLaSessionOuverte } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
+import { empreinteDeSessionDesCookies } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { beneficiairesProposes } from '@/features/beneficiaire/abilities/rechercher-beneficiaires/implementations/prisma/rechercher-beneficiaires.query'
 import { optionsDesBeneficiairesInitiaux } from '@/features/beneficiaire/abilities/rechercher-beneficiaires/ui/presenters/options-des-beneficiaires-initiaux.presenter'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
@@ -38,8 +38,8 @@ export const revalidate = 0
 export const maxDuration = 300
 
 export const GET = async (request: NextRequest) => {
-  const user = await utilisateurDuJetonDeSession(
-    jetonDeSessionDesCookies(request.cookies),
+  const user = await utilisateurDeLaSessionOuverte(
+    empreinteDeSessionDesCookies(request.cookies),
   )
 
   if (!user) return new Response('Unauthorized', { status: 401 })

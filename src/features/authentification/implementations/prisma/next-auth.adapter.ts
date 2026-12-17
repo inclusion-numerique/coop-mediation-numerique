@@ -1,24 +1,47 @@
 import { PrismaAdapter } from '@auth/prisma-adapter'
-import type { Adapter, AdapterAccount, AdapterUser } from 'next-auth/adapters'
+import type {
+  Adapter,
+  AdapterAccount,
+  AdapterSession,
+  AdapterUser,
+} from 'next-auth/adapters'
 import { v4 } from 'uuid'
 import { extendedPrismaClient, prismaClient } from '@/configuration/prisma'
 import type { SynchroniserLaPersonne } from '@/features/authentification/implementations/prisma/synchroniser-la-personne.mutation'
 
 const adapterAvecLesMethodesRequises = (): Adapter & {
   createUser: Exclude<Adapter['createUser'], undefined>
+  createSession: Exclude<Adapter['createSession'], undefined>
+  getSessionAndUser: Exclude<Adapter['getSessionAndUser'], undefined>
+  updateSession: Exclude<Adapter['updateSession'], undefined>
   deleteSession: Exclude<Adapter['deleteSession'], undefined>
 } => {
   const prismaAdapter = PrismaAdapter(extendedPrismaClient)
 
-  const { createUser, deleteSession } = prismaAdapter
+  const {
+    createUser,
+    createSession,
+    getSessionAndUser,
+    updateSession,
+    deleteSession,
+  } = prismaAdapter
 
   if (!createUser) throw new Error('prismaAdapter.createUser is undefined')
+  if (!createSession)
+    throw new Error('prismaAdapter.createSession is undefined')
+  if (!getSessionAndUser)
+    throw new Error('prismaAdapter.getSessionAndUser is undefined')
+  if (!updateSession)
+    throw new Error('prismaAdapter.updateSession is undefined')
   if (!deleteSession)
     throw new Error('prismaAdapter.deleteSession is undefined')
 
   return {
     ...prismaAdapter,
     createUser,
+    createSession,
+    getSessionAndUser,
+    updateSession,
     deleteSession,
   }
 }
@@ -39,14 +62,12 @@ const compteALier = (account: AdapterAccount) => ({
   type: account.type,
   provider: account.provider,
   providerAccountId: account.providerAccountId,
-  refresh_token: account.refresh_token ?? null,
-  access_token: account.access_token ?? null,
-  expires_at: account.expires_at ?? null,
-  token_type: account.token_type ?? null,
-  scope: account.scope ?? null,
-  id_token: account.id_token ?? null,
-  session_state: account.session_state ?? null,
 })
+
+const avecLeJeton = <T extends AdapterSession>(
+  session: T,
+  sessionToken: string,
+): T => ({ ...session, sessionToken })
 
 const ENREGISTREMENT_INTROUVABLE = 'P2025'
 
@@ -59,9 +80,11 @@ const estUneSessionDejaSupprimee = (error: unknown): boolean =>
 export const nextAuthAdapter = ({
   synchroniserLaPersonne,
   fournisseurQuiVerifieLAdresse,
+  empreinteDuJeton,
 }: {
   synchroniserLaPersonne: SynchroniserLaPersonne
   fournisseurQuiVerifieLAdresse: string
+  empreinteDuJeton: (jeton: string) => string
 }) =>
   ({
     ...prismaAdapter,
@@ -81,9 +104,32 @@ export const nextAuthAdapter = ({
       }
       return creerLeCompte(synchroniserLaPersonne)(info)
     },
+    createSession: async (session) =>
+      avecLeJeton(
+        await prismaAdapter.createSession({
+          ...session,
+          sessionToken: empreinteDuJeton(session.sessionToken),
+        }),
+        session.sessionToken,
+      ),
+    getSessionAndUser: async (sessionToken) => {
+      const trouvee = await prismaAdapter.getSessionAndUser(
+        empreinteDuJeton(sessionToken),
+      )
+      return trouvee
+        ? { ...trouvee, session: avecLeJeton(trouvee.session, sessionToken) }
+        : null
+    },
+    updateSession: async (session) => {
+      const modifiee = await prismaAdapter.updateSession({
+        ...session,
+        sessionToken: empreinteDuJeton(session.sessionToken),
+      })
+      return modifiee ? avecLeJeton(modifiee, session.sessionToken) : null
+    },
     deleteSession: async (sessionToken) => {
       try {
-        await prismaAdapter.deleteSession(sessionToken)
+        await prismaAdapter.deleteSession(empreinteDuJeton(sessionToken))
       } catch (error) {
         if (estUneSessionDejaSupprimee(error)) return
         throw error

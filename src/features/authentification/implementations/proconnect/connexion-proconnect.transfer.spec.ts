@@ -14,7 +14,11 @@ describe('connexion par ProConnect', () => {
       lireLaConnexionProConnect({
         user: { id: 'u1', firstName: 'Léa', lastName: 'Martin' },
         profile,
-        account: { provider: 'proconnect', access_token: 'jeton' },
+        account: {
+          provider: 'proconnect',
+          access_token: 'jeton-d-acces',
+          id_token: 'jeton-d-identite',
+        },
       }).data,
     ).toEqual({
       user: {
@@ -27,11 +31,7 @@ describe('connexion par ProConnect', () => {
       profile,
       account: {
         provider: 'proconnect',
-        access_token: 'jeton',
-        refresh_token: undefined,
-        expires_at: undefined,
-        id_token: undefined,
-        scope: undefined,
+        id_token: 'jeton-d-identite',
       },
     })
   })

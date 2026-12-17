@@ -21,10 +21,10 @@ import { criteresDesFiltres } from '@/features/activites/ui/filtres/activites.fi
 import { filtresDeToutesLesActivites } from '@/features/activites/ui/filtres/toutes-les-activites.filtre'
 import { profilDeLaSession } from '@/features/authentification/domain/profil-de-la-session'
 import {
+  utilisateurDeLaSessionOuverte,
   utilisateurDeLaSessionParId,
-  utilisateurDuJetonDeSession,
 } from '@/features/authentification/implementations/prisma/utilisateur-de-la-session.query'
-import { jetonDeSessionDesCookies } from '@/features/authentification/implementations/session/session-token-from-cookies.query'
+import { empreinteDeSessionDesCookies } from '@/features/authentification/implementations/session/empreinte-de-session.query'
 import { beneficiairesProposes } from '@/features/beneficiaire/abilities/rechercher-beneficiaires/implementations/prisma/rechercher-beneficiaires.query'
 import { optionsDesBeneficiairesInitiaux } from '@/features/beneficiaire/abilities/rechercher-beneficiaires/ui/presenters/options-des-beneficiaires-initiaux.presenter'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
@@ -45,8 +45,8 @@ export const GET = async (
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) => {
-  const administrateur = await utilisateurDuJetonDeSession(
-    jetonDeSessionDesCookies(request.cookies),
+  const administrateur = await utilisateurDeLaSessionOuverte(
+    empreinteDeSessionDesCookies(request.cookies),
   )
 
   if (!administrateur) return new Response('Unauthorized', { status: 401 })

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { getServerBaseUrl } from '@/configuration/projet/serveur'
-import { proConnectHostname } from './proconnect.client'
+import { proConnectClientId, proConnectHostname } from './proconnect.client'
 import { generateProconnectSignoutUrl } from './proconnect-signout.transfer'
 
 const adresse = new URL(
   generateProconnectSignoutUrl({
     idTokenHint: 'jeton-d-identite',
-    callbackUrl: '/coop/mes-activites',
+    state: 'etat-de-la-demande',
   }),
 )
 
@@ -29,10 +29,24 @@ describe('generateProconnectSignoutUrl', () => {
     )
   })
 
-  it('ne transmet ni état ni adresse de retour demandée', () => {
-    expect([...adresse.searchParams.keys()]).toEqual([
-      'post_logout_redirect_uri',
-      'id_token_hint',
-    ])
+  it('transmet l’état à vérifier au retour', () => {
+    expect(adresse.searchParams.get('state')).toBe('etat-de-la-demande')
+  })
+
+  it('identifie l’application quand le jeton d’identité manque', () => {
+    expect(
+      Object.fromEntries(
+        new URL(
+          generateProconnectSignoutUrl({
+            idTokenHint: null,
+            state: 'etat-de-la-demande',
+          }),
+        ).searchParams,
+      ),
+    ).toEqual({
+      post_logout_redirect_uri: `${getServerBaseUrl({ absolutePath: true })}/deconnexion/callback`,
+      client_id: proConnectClientId,
+      state: 'etat-de-la-demande',
+    })
   })
 })

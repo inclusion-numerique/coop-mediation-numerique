@@ -16,12 +16,12 @@ export const usurperUnUtilisateur =
   async ({
     utilisateurId,
     usurpateurId,
-    jetonDeSession,
+    empreinteDeSession,
     portee,
   }: {
     readonly utilisateurId: UtilisateurId | null
     readonly usurpateurId: UtilisateurId
-    readonly jetonDeSession: string
+    readonly empreinteDeSession: string
     readonly portee: PorteeUsurpation
   }): Promise<Result<UsurpationOuverte, EchecDUsurperUnUtilisateur>> => {
     if (utilisateurId === null) return failure(UtilisateurIntrouvable())
@@ -32,7 +32,11 @@ export const usurperUnUtilisateur =
     const autorisation = autoriserUsurpation(cible, portee)
     if (!autorisation.success) return autorisation
 
-    await ouvrirLUsurpation({ jetonDeSession, cibleId: cible.id, usurpateurId })
+    await ouvrirLUsurpation({
+      empreinteDeSession,
+      cibleId: cible.id,
+      usurpateurId,
+    })
 
-    return success({ jetonDeSession, cible, usurpateurId })
+    return success({ empreinteDeSession, cible, usurpateurId })
   }

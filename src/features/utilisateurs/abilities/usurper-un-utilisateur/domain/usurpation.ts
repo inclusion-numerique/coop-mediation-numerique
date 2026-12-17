@@ -32,7 +32,7 @@ export type CompteDeTest = {
 }
 
 export type UsurpationOuverte = {
-  readonly jetonDeSession: string
+  readonly empreinteDeSession: string
   readonly cible: CibleUsurpation
   readonly usurpateurId: UtilisateurId
 }
