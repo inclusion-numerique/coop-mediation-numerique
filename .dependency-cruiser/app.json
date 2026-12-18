@@ -11,6 +11,7 @@
       "app/administration/error.tsx",
       "app/administration/outils/page.tsx",
       "app/coop/error.tsx",
+      "app/coop/layout.tsx",
       "app/error.tsx",
       "app/global-error.tsx",
       "app/layout.tsx"

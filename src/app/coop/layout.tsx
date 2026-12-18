@@ -3,6 +3,7 @@ import type { PropsWithChildren } from 'react'
 import { confirmerLEmployeuseApresRuptureAction } from '@/app/_actions/employeuse/confirmer-l-employeuse-apres-rupture.action'
 import { choisirLaVisibiliteApresRuptureAction } from '@/app/_actions/mediateurs/choisir-la-visibilite-apres-rupture.action'
 import { authenticateUser } from '@/configuration/authentification/serveur'
+import { MesureDuProfil, profilMesure } from '@/configuration/telemetry'
 import { LierLaDeconnexion } from '@/features/authentification/abilities/se-deconnecter/ui/slots/LierLaDeconnexion.slot'
 import {
   aTermineSonInscription,
@@ -153,7 +154,7 @@ const Layout = async ({ children }: PropsWithChildren) => {
         ) : null
       }
     >
-      {children}
+      <MesureDuProfil profil={profilMesure(user)}>{children}</MesureDuProfil>
     </CoopShellLayout>
   )
 }
