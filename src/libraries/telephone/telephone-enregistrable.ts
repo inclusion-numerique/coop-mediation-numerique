@@ -2,13 +2,13 @@ import { telephoneCanonique } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { z } from 'zod'
 import { defineModel, type Model } from '@/libraries/model'
 
-const TelephoneCanonique = z
-  .string()
-  .transform((saisi) => telephoneCanonique(saisi))
-  .pipe(z.string())
-
-// Stryker disable next-line StringLiteral: la marque n'existe qu'au typage
-export const Telephone = defineModel(TelephoneCanonique.brand('Telephone'))
+export const Telephone = defineModel(
+  z
+    .string()
+    .transform((saisi) => telephoneCanonique(saisi))
+    .pipe(z.string())
+    .brand('Telephone'),
+)
 
 export type Telephone = Model.TypeOf<typeof Telephone>
 
