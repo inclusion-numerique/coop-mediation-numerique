@@ -16,31 +16,31 @@ export type AuthentifierLaRequete = ReturnType<typeof authentifierUnClientApi>
 
 export const isAuthenticatedApiClientRequest =
   (authentifier: AuthentifierLaRequete) =>
-  async (
+  (
     request: NextRequest,
     scopes: PorteeApi[],
   ): Promise<Result<ClientApiAuthentifie, EchecDAuthentifierUnClientApi>> => {
     const authorizationString = request.headers.get(apiV1AuthorizationHeader)
 
     if (!authorizationString) {
-      return failure(NonAuthentifie())
+      return Promise.resolve(failure(NonAuthentifie()))
     }
 
     const [scheme, value] = authorizationString.split(' ')
 
     if (scheme !== apiV1AuthorizationScheme) {
-      return failure(NonAuthentifie())
+      return Promise.resolve(failure(NonAuthentifie()))
     }
 
     if (!value) {
-      return failure(NonAuthentifie())
+      return Promise.resolve(failure(NonAuthentifie()))
     }
 
     const [clientId, clientSecret] = value.split(':')
 
     // Stryker disable next-line ConditionalExpression,LogicalOperator,BlockStatement: l'authentification refuse aussi un identifiant ou un secret vide, ce refus anticipé lui évite seulement une lecture
     if (!(clientId && clientSecret)) {
-      return failure(NonAuthentifie())
+      return Promise.resolve(failure(NonAuthentifie()))
     }
 
     return authentifier({

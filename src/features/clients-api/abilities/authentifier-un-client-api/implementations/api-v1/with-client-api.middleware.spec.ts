@@ -17,9 +17,8 @@ const authentifier = authentifierUnClientApi({
 })
 
 const enPanne = authentifierUnClientApi({
-  lireLeClientApiAAuthentifier: async () => {
-    throw new Error('base injoignable')
-  },
+  lireLeClientApiAAuthentifier: () =>
+    Promise.reject(new Error('base injoignable')),
   verifierUnSecret: () => true,
 })
 

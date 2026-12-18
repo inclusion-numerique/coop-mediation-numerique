@@ -38,16 +38,16 @@ const examiner = async (simuler: boolean) => {
   const resultat = await anonymiserLesComptesInactifs({
     lireLesComptesAExaminer,
     noterLAvertissement,
-    avertirDeLaSuppression: async ({ courriel, dateDeSuppression }) => {
+    avertirDeLaSuppression: ({ courriel, dateDeSuppression }) => {
       etat.avertissements = [
         ...etat.avertissements,
         { courriel, dateDeSuppression },
       ]
-      return success(undefined)
+      return Promise.resolve(success(undefined))
     },
-    supprimerLeCompte: async ({ utilisateurId }) => {
+    supprimerLeCompte: ({ utilisateurId }) => {
       etat.suppressions = [...etat.suppressions, utilisateurId]
-      return success({ id: utilisateurId })
+      return Promise.resolve(success({ id: utilisateurId }))
     },
   })({ maintenant, simuler })
   etat.examines = resultat.data

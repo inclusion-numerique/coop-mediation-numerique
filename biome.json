@@ -228,7 +228,7 @@
         "noSparseArray": "error",
         "noThenProperty": "error",
         "noUnsafeNegation": "error",
-        "useAwait": "off",
+        "useAwait": "error",
         "useDefaultSwitchClauseLast": "error",
         "useErrorMessage": "error",
         "useGetterReturn": "error",

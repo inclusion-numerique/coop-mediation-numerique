@@ -94,7 +94,7 @@ export const nextAuthAdapter = ({
 }) =>
   ({
     ...prismaAdapter,
-    createUser: async (user: Omit<AdapterUser, 'id'>) => {
+    createUser: (user: Omit<AdapterUser, 'id'>) => {
       const {
         provider,
         ...rest

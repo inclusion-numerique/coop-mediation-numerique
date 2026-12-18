@@ -40,7 +40,7 @@ const situationConservee =
 // et reste comptée pour le dispositif.
 export const situationDeLaSaisie =
   ({ situationDeLaDate, communeDeLEmployeuse }: SituationDeLaSaisiePorts) =>
-  async ({
+  ({
     enregistrement,
     date,
   }: {

@@ -26,9 +26,9 @@ const envois: string[] = []
 
 const transport: NonNullable<Parameters<typeof Sentry.init>[0]>['transport'] =
   () => ({
-    send: async (enveloppe: unknown) => {
+    send: (enveloppe: unknown) => {
       envois.push(JSON.stringify(enveloppe))
-      return {}
+      return Promise.resolve({})
     },
     flush: async () => true,
   })
@@ -43,7 +43,7 @@ beforeAll(async () => {
     transport,
   })
 
-  await Sentry.withIsolationScope(async (portee) => {
+  await Sentry.withIsolationScope((portee) => {
     portee.setSDKProcessingMetadata({
       normalizedRequest: requete,
       ipAddress: '203.0.113.7',

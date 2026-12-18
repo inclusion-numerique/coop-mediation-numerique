@@ -6,7 +6,7 @@ const destinationsAutorisees: ReadonlySet<string> = new Set([
   'https://identite-sandbox.proconnect.gouv.fr/manage-organizations',
 ])
 
-export const GET = async (request: NextRequest) => {
+export const GET = (request: NextRequest) => {
   const url = request.nextUrl.searchParams.get('url')
 
   return url !== null && destinationsAutorisees.has(url)

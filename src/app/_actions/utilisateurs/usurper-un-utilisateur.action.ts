@@ -145,17 +145,14 @@ const suivreLUsurpationDansRdv = suivreLUsurpation({
   compteTenuPar,
   tientUnCompte,
   rattacher,
-  demanderLaSynchronisation: async ({
-    usurpateurId,
-    utilisateurId,
-    maintenant,
-  }) => {
+  demanderLaSynchronisation: ({ usurpateurId, utilisateurId, maintenant }) => {
     declencher({
       demandeur: { id: usurpateurId, role: 'Admin' },
       utilisateurId,
       seulementSansWebhook: false,
       maintenant,
     }).catch(signaler)
+    return Promise.resolve()
   },
 })
 

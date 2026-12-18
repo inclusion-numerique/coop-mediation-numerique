@@ -11,9 +11,8 @@ const maintenant = new Date('2026-11-26T08:00:00.000Z')
 
 const auteurId = AuteurId('a1b2c3d4-0000-4000-8000-000000000001')
 
-const ecritureInattendue = async () => {
-  throw new Error('écriture inattendue')
-}
+const ecritureInattendue = () =>
+  Promise.reject(new Error('écriture inattendue'))
 
 const ecritureAttendue = async () => undefined
 

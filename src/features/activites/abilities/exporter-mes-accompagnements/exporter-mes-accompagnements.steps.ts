@@ -57,9 +57,9 @@ const rattacherALEmployeuse = async (
 
 const recherche =
   <T>(fournisseur: string, resultat: T) =>
-  async () => {
+  () => {
     contexte.recherches = [...contexte.recherches, fournisseur]
-    return resultat
+    return Promise.resolve(resultat)
   }
 
 const exporterAvec = async (

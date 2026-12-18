@@ -52,7 +52,7 @@ const changer = async ({
   assert.ok(resultat.success, 'La mise à jour des fiches liées a échoué')
 }
 
-const ficheLiee = async () => {
+const ficheLiee = () => {
   assert.ok(contexte.ficheId, 'Aucune fiche liée')
   return prismaClient.beneficiaire.findUniqueOrThrow({
     where: { id: contexte.ficheId },

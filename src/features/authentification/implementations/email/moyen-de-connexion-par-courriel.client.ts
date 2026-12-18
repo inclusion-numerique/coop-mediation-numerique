@@ -37,7 +37,7 @@ export const moyenDeConnexionParCourriel = {
         siret: string | null
       }) => Promise<void>
     }): CallbacksOptions['signIn'] =>
-    async (params) => {
+    (params) => {
       if (params.email?.verificationRequest) {
         return true
       }

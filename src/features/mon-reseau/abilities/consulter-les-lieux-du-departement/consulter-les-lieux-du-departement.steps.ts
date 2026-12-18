@@ -12,13 +12,13 @@ const etat: {
   consultation?: Awaited<ReturnType<typeof consulterLesLieux>>
 } = {}
 
-const annuaireVide = async ({
+const annuaireVide = ({
   criteres,
 }: {
   criteres: { readonly communes: readonly string[] }
 }) => {
   etat.communesDemandees = criteres.communes
-  return { items: [], totalItems: 0 }
+  return Promise.resolve({ items: [], totalItems: 0 })
 }
 
 const aucuneCommune = async () => []

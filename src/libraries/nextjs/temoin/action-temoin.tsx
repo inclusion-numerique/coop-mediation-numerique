@@ -17,9 +17,9 @@ export const ActionTemoin = <TSaisie, TReponse>({
 }) => {
   const [saisies, setSaisies] = useState<readonly TSaisie[]>([])
 
-  provide(bind, async (saisie) => {
+  provide(bind, (saisie) => {
     setSaisies((precedentes) => [...precedentes, saisie])
-    return reponse
+    return Promise.resolve(reponse)
   })
 
   return (

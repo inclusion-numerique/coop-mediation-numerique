@@ -6,9 +6,9 @@ const envois: string[] = []
 
 const transport: NonNullable<Parameters<typeof Sentry.init>[0]>['transport'] =
   () => ({
-    send: async (enveloppe: unknown) => {
+    send: (enveloppe: unknown) => {
       envois.push(JSON.stringify(enveloppe))
-      return {}
+      return Promise.resolve({})
     },
     flush: async () => true,
   })
