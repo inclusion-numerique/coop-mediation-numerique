@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-11
+date: 2026-12-18
 decision-makers:
   - Marc Gavanier
 ---
@@ -31,6 +31,7 @@ couverture V8 la faisait en 274 s.
 - Un test unitaire et un scénario pour chaque ability
 - Des scénarios BDD sur une base en mémoire
 - Garder les mocks et accélérer Jest
+- Juger les tests unitaires par leur seule couverture
 
 ## Decision Outcome
 
@@ -108,6 +109,34 @@ passe de 274 s à 25 s, couverture comprise.
 Les tests se répartissent en deux projets, unitaire et intégration.
 L'intégration tourne en série, puisque ses fichiers partagent la base.
 
+### Des tests unitaires jugés par leurs mutants
+
+Une ligne couverte n'est pas une ligne vérifiée : un test qui exécute un
+calcul sans regarder son résultat la couvre. Le code pur qui a un test
+unitaire à côté de lui (domaine, contrats d'action, implémentations,
+logique d'interface et librairies) est donc muté : chaque mutant, une
+condition inversée, une constante changée, une branche vidée, doit faire
+échouer au moins un test.
+
+Seuls les tests unitaires jugent les mutants, jamais l'intégration ni les
+scénarios : ils sont rapides, ils ne touchent pas la base, et c'est d'eux
+que la logique pure attend sa vérification. Sur une branche, seuls les
+fichiers qu'elle modifie sont mutés, et un score sous 90 % fait échouer la
+CI. Une passe complète tourne chaque semaine et publie les mutants
+survivants : un fichier ancien sous le seuil n'est pas une raison de
+baisser la barre, il se corrige quand on le touche.
+
+### Des seuils de couverture qui ne descendent pas
+
+La logique pure se couvre entièrement par ses seuls tests unitaires,
+fichier par fichier : le domaine, les presenters, les validations et les
+transferts des contrats d'action. Un fichier déjà sous le seuil à
+l'arrivée de cette règle est listé dans une table d'exceptions, qui ne
+fait que rétrécir ; un fichier nouveau n'y entre pas.
+
+Des seuils globaux, posés sous la couverture unitaire mesurée, empêchent
+qu'elle baisse. Ils montent avec elle et ne descendent jamais.
+
 ### Intégration et Cucumber sur une base jetable
 
 L'intégration et Cucumber écrivent dans la base et la vident. Ils tournent sur
@@ -120,6 +149,9 @@ local.
 - Good, because un refactoring qui garde le comportement ne casse plus de test.
 - Good, because l'injection explicite a rendu pures des fonctions qui
   dépendaient de services extérieurs.
+- Good, because un test qui exécute du code sans le vérifier se voit : ses
+  mutants survivent.
+- Good, because la couverture de la logique pure ne peut plus que monter.
 
 - Bad, because une doublure écrite à la main est du code à maintenir, et elle
   peut s'écarter du service réel.
@@ -133,6 +165,12 @@ local.
 - Bad, because un test qui sème une valeur calculée par la base doit semer les
   vraies lignes qui la produisent.
 - Bad, because sans fixture, des tests unitaires répètent les mêmes valeurs.
+- Bad, because muter allonge la CI d'une branche qui touche du code pur,
+  et une passe complète demande bien plus longtemps qu'une suite de tests.
+- Bad, because certains mutants sont équivalents au code d'origine : aucun
+  test ne peut les tuer, et ils pèsent sur le score.
+- Bad, because la table des fichiers sous le seuil est une dette visible,
+  qu'il faut résorber fichier par fichier.
 
 ## Pros and Cons of the Options
 
@@ -150,6 +188,12 @@ triggers. Le scénario n'aurait plus rien d'un test d'intégration.
 
 Ajouter des workers ne règle pas le coût de la couverture. Et garder les mocks
 impose l'isolation, qui est justement ce qui coûte.
+
+### Juger les tests unitaires par leur seule couverture
+
+La couverture dit quelles lignes un test exécute, pas ce qu'il vérifie. Un
+test sans assertion utile atteint 100 % ; seul un mutant qui survit le
+révèle.
 
 ## More Information
 
@@ -180,3 +224,5 @@ normatives sur les tests sont dans la section 7 des
   ceux de son unité, sans fixture, et tests de composition limités à leur
   feature.
 - 2026-12-11, Marc Gavanier : révision, tests d'interaction des écrans.
+- 2026-12-18, Marc Gavanier : révision, tests unitaires jugés par leurs
+  mutants et seuils de couverture de la logique pure.
