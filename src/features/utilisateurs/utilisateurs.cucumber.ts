@@ -442,6 +442,15 @@ export const semerUnLieu = async (nom: string): Promise<string> => {
   return id
 }
 
+const suppressionAnnonceeDuCompte = (compte: CompteDeListe): Date | null => {
+  if (compte.suppressionAnnonceeLe !== undefined) {
+    return compte.suppressionAnnonceeLe
+  }
+  return compte.relance === 'warning_j90_sent'
+    ? new Date(Date.now() - 24 * 60 * 60 * 1000)
+    : null
+}
+
 export const semerUnCompteDeListe = async (
   compte: CompteDeListe,
 ): Promise<string> => {
@@ -456,12 +465,7 @@ export const semerUnCompteDeListe = async (
     deleted: compte.supprimeLe ?? null,
     lastSeen: compte.derniereVisite ?? null,
     onboardingStatus: compte.relance ?? null,
-    suppressionAnnonceeLe:
-      compte.suppressionAnnonceeLe === undefined
-        ? compte.relance === 'warning_j90_sent'
-          ? new Date(Date.now() - 24 * 60 * 60 * 1000)
-          : null
-        : compte.suppressionAnnonceeLe,
+    suppressionAnnonceeLe: suppressionAnnonceeDuCompte(compte),
     isFixture: compte.fixture ?? false,
     phone: compte.telephone ?? null,
   })

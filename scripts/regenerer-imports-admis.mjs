@@ -26,15 +26,20 @@ const paquet = (cible) => {
     : segments[0]
 }
 
-const nomDeLaCible = (cible, configurationExacte) =>
-  cible.includes('node_modules/')
-    ? paquet(cible)
-    : /^src\/(?:features|styles)\//.test(cible) ||
-        (configurationExacte && cible.startsWith('src/configuration/'))
-      ? cible.slice(4)
-      : /^src\/(?:libraries|configuration|generated)\//.test(cible)
-        ? cible.split('/').slice(1, 3).join('/')
-        : `node:${cible.replace(/^node:/, '')}`
+const nomDeLaCible = (cible, configurationExacte) => {
+  if (cible.includes('node_modules/')) {
+    return paquet(cible)
+  }
+  if (
+    /^src\/(?:features|styles)\//.test(cible) ||
+    (configurationExacte && cible.startsWith('src/configuration/'))
+  ) {
+    return cible.slice(4)
+  }
+  return /^src\/(?:libraries|configuration|generated)\//.test(cible)
+    ? cible.split('/').slice(1, 3).join('/')
+    : `node:${cible.replace(/^node:/, '')}`
+}
 
 const dossierDeLaCouche = (source) =>
   source.match(

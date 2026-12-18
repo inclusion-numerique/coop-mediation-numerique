@@ -161,6 +161,25 @@ const memesCodesPostaux = (
 ): boolean =>
   saisie != null && codesPostauxTries(saisie) === codesPostauxTries(codePostal)
 
+const erreursDeLaCommuneTrouvee = (
+  commune: Commune | null,
+  communeCodePostal: string | null,
+  communeNom: string | null,
+) =>
+  commune
+    ? {
+        ...(memesCodesPostaux(communeCodePostal, commune)
+          ? {}
+          : {
+              communeCodePostal:
+                'Le code postal de la commune ne correspond pas',
+            }),
+        ...(designeLaCommune(communeNom, commune)
+          ? {}
+          : { communeNom: 'Le nom de la commune ne correspond pas' }),
+      }
+    : { communeCodeInsee: 'Code commune non trouvé' }
+
 const parseBeneficiaireRow = (
   feuille: FeuilleImport,
   rowNumber: number,
@@ -182,21 +201,9 @@ const parseBeneficiaireRow = (
     ? communesClient.findCommuneByInsee(communeCodeInsee)
     : null
 
-  const erreursDeCommune = !communeCodeInsee
-    ? {}
-    : commune
-      ? {
-          ...(memesCodesPostaux(communeCodePostal, commune)
-            ? {}
-            : {
-                communeCodePostal:
-                  'Le code postal de la commune ne correspond pas',
-              }),
-          ...(designeLaCommune(communeNom, commune)
-            ? {}
-            : { communeNom: 'Le nom de la commune ne correspond pas' }),
-        }
-      : { communeCodeInsee: 'Code commune non trouvé' }
+  const erreursDeCommune = communeCodeInsee
+    ? erreursDeLaCommuneTrouvee(commune, communeCodePostal, communeNom)
+    : {}
 
   const parsedGenre = parseGenre(genre)
 

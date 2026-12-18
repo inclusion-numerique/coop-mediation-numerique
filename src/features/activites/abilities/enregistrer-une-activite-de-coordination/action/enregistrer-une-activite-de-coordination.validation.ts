@@ -304,12 +304,13 @@ export const EnregistrerUneActiviteDeCoordinationValidation = z
     PartenariatSaisi,
   ])
   .transform((saisie, contexte): SaisieDeCoordination => {
+    if (saisie.type === 'Animation') {
+      return animationSaisie(saisie, contexte) ?? z.NEVER
+    }
     const resultat =
-      saisie.type === 'Animation'
-        ? animationSaisie(saisie, contexte)
-        : saisie.type === 'Evenement'
-          ? evenementSaisi(saisie, contexte)
-          : partenariatSaisi(saisie, contexte)
+      saisie.type === 'Evenement'
+        ? evenementSaisi(saisie, contexte)
+        : partenariatSaisi(saisie, contexte)
     return resultat ?? z.NEVER
   })
 

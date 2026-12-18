@@ -12,16 +12,18 @@ const pages = (texte: string) =>
         },
   )
 
+const numeroAffiche = ({
+  numero,
+  courante,
+}: {
+  numero: number
+  courante: boolean
+}): string => (courante ? `[${numero}]` : `${numero}`)
+
 const affichees = (texte: string, place: 'etroite' | 'large') =>
   pagesSelonLaPlace(pages(texte))
     .filter(({ quand }) => quand === 'toujours' || quand === place)
-    .map(({ page }) =>
-      'ellipse' in page
-        ? '…'
-        : page.courante
-          ? `[${page.numero}]`
-          : `${page.numero}`,
-    )
+    .map(({ page }) => ('ellipse' in page ? '…' : numeroAffiche(page)))
     .join(' ')
 
 describe('pages affichées selon la place disponible', () => {

@@ -25,12 +25,14 @@ export type CarteDuLieu = {
   readonly mediateurs: string
 }
 
-const parQui = (modification: ModificationEnListe): string =>
-  modification._tag === 'ParUtilisateur'
-    ? ` par ${modification.auteur}`
-    : modification._tag === 'ParSource'
-      ? ` par ${libelleDeLaSource(modification.source)}`
-      : ''
+const parQui = (modification: ModificationEnListe): string => {
+  if (modification._tag === 'ParUtilisateur') {
+    return ` par ${modification.auteur}`
+  }
+  return modification._tag === 'ParSource'
+    ? ` par ${libelleDeLaSource(modification.source)}`
+    : ''
+}
 
 const miseAJour = (
   modification: ModificationEnListe,

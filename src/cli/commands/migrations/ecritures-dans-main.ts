@@ -66,12 +66,12 @@ const mentionInterdite = (noeud: Noeud, chemin: Chemin): boolean =>
 
 const enfants = (
   noeud: Noeud,
-): readonly (readonly [string | number, Noeud])[] =>
-  Array.isArray(noeud)
-    ? noeud.map((enfant, rang) => [rang, enfant] as const)
-    : estObjet(noeud)
-      ? Object.entries(noeud)
-      : []
+): readonly (readonly [string | number, Noeud])[] => {
+  if (Array.isArray(noeud)) {
+    return noeud.map((enfant, rang) => [rang, enfant] as const)
+  }
+  return estObjet(noeud) ? Object.entries(noeud) : []
+}
 
 const contientUneMentionInterdite = (noeud: Noeud, chemin: Chemin): boolean =>
   mentionInterdite(noeud, chemin) ||

@@ -1,9 +1,18 @@
 import { z } from 'zod'
 
+const identifiantsSaisis = (
+  saisie: string | string[] | undefined,
+): readonly string[] => {
+  if (Array.isArray(saisie)) {
+    return saisie
+  }
+  return saisie ? saisie.split(',') : []
+}
+
 export const IdsValidation = z
   .union([z.string(), z.array(z.string())])
   .optional()
-  .transform((v) => (Array.isArray(v) ? v : v ? v.split(',') : []))
+  .transform(identifiantsSaisis)
   .transform((arr) => arr.map((s) => s.trim()).filter(Boolean))
   .transform((arr) => Array.from(new Set(arr)))
   .pipe(z.array(z.guid()).max(100))

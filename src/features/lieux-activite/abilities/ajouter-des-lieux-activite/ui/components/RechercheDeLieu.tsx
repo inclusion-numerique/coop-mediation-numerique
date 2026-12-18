@@ -13,6 +13,13 @@ type RenduDuComboBox = Parameters<
   ComboBoxProps<SuggestionAffichee, RechercheLieuAAjouter>['children']
 >[0]
 
+const echecDeLaRecherche = (enEchec: boolean) =>
+  enEchec ? (
+    <p className="fr-text--sm fr-text-default--error fr-mb-0">
+      La recherche n’a pas abouti, veuillez réessayer.
+    </p>
+  ) : null
+
 export const RechercheDeLieu = ({
   isPending,
   onCreer,
@@ -70,11 +77,9 @@ export const RechercheDeLieu = ({
       </p>
       {boutonCreer}
     </div>
-  ) : rechercheEnEchec ? (
-    <p className="fr-text--sm fr-text-default--error fr-mb-0">
-      La recherche n’a pas abouti, veuillez réessayer.
-    </p>
-  ) : null
+  ) : (
+    echecDeLaRecherche(rechercheEnEchec)
+  )
 
   return (
     <>

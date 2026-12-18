@@ -20,15 +20,15 @@ export const perimetreDuDemandeur = ({
   readonly mediateur: MediateurId | null
   readonly coordinateur: CoordinateurId | null
   readonly equipe: readonly MediateurId[]
-}): PerimetreDesStatistiques | null =>
-  coordinateur !== null
-    ? {
-        type: 'Equipe',
-        coordinateur,
-        membres: [
-          ...new Set([...(mediateur === null ? [] : [mediateur]), ...equipe]),
-        ],
-      }
-    : mediateur !== null
-      ? { type: 'Mediateur', mediateur }
-      : null
+}): PerimetreDesStatistiques | null => {
+  if (coordinateur !== null) {
+    return {
+      type: 'Equipe',
+      coordinateur,
+      membres: [
+        ...new Set([...(mediateur === null ? [] : [mediateur]), ...equipe]),
+      ],
+    }
+  }
+  return mediateur === null ? null : { type: 'Mediateur', mediateur }
+}

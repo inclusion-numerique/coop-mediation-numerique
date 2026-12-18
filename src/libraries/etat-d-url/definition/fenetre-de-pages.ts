@@ -22,6 +22,25 @@ const range =
   (length: number): number[] =>
     Array.from({ length }, (_, index) => index + start)
 
+const debutDeLaFenetreApresLeDebut = ({
+  isInEndBoundary,
+  lastPage,
+  boundaryCount,
+  windowSize,
+  currentPageNumber,
+  siblingCount,
+}: {
+  isInEndBoundary: boolean
+  lastPage: number
+  boundaryCount: number
+  windowSize: number
+  currentPageNumber: number
+  siblingCount: number
+}): number =>
+  isInEndBoundary
+    ? lastPage - boundaryCount - windowSize
+    : currentPageNumber - siblingCount
+
 export const paginate = ({
   itemsCount,
   pageSize,
@@ -72,9 +91,14 @@ export const paginate = ({
 
   const startIndex = isInStartBoundary
     ? 1
-    : isInEndBoundary
-      ? lastPage - boundaryCount - windowSize
-      : currentPageNumber - siblingCount
+    : debutDeLaFenetreApresLeDebut({
+        isInEndBoundary,
+        lastPage,
+        boundaryCount,
+        windowSize,
+        currentPageNumber,
+        siblingCount,
+      })
 
   const windowPages = range(startIndex)(
     windowSize + (isInStartBoundary || isInEndBoundary ? boundaryCount + 1 : 0),

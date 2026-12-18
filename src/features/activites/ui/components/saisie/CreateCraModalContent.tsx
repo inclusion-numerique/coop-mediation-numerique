@@ -63,13 +63,12 @@ const CreateCraModalContent = ({
   const navigateTo = (path: string) => {
     push(
       routeConstruite(
-        craDefaultValues
-          ? `${path}?v=${encodeSerializableState(craDefaultValues)}${
-              retour ? `&retour=${encodeURIComponent(retour)}` : ''
-            }`
-          : retour
-            ? `${path}?retour=${encodeURIComponent(retour)}`
-            : path,
+        `${path}${parametresDuLien(
+          craDefaultValues
+            ? [`v=${encodeSerializableState(craDefaultValues)}`]
+            : [],
+          retour,
+        )}`,
       ),
     )
     onClose()
@@ -159,6 +158,16 @@ const CreateCraModalContent = ({
       )}
     </>
   )
+}
+
+const parametresDuLien = (
+  parametres: readonly string[],
+  retour: string | undefined,
+): string => {
+  const tous = retour
+    ? [...parametres, `retour=${encodeURIComponent(retour)}`]
+    : parametres
+  return tous.length > 0 ? `?${tous.join('&')}` : ''
 }
 
 export default CreateCraModalContent

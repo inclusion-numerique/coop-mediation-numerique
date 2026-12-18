@@ -10,12 +10,12 @@ const statutDUnLieuVisible = ({
 }: {
   structureCartographieNationaleId: string | null
   hasRecentModification: boolean
-}): StatutCartographie =>
-  structureCartographieNationaleId == null
-    ? 'pending'
-    : hasRecentModification
-      ? 'updating'
-      : 'visible'
+}): StatutCartographie => {
+  if (structureCartographieNationaleId == null) {
+    return 'pending'
+  }
+  return hasRecentModification ? 'updating' : 'visible'
+}
 
 export const statutCartographie = ({
   visiblePourCartographieNationale,

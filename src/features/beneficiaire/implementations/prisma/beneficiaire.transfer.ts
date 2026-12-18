@@ -20,12 +20,14 @@ import { TrancheAge } from '../../domain/tranche-age'
 
 const toContactTelephone = (
   row: Pick<PrismaBeneficiaire, 'telephone' | 'pasDeTelephone'>,
-): ContactTelephone =>
-  row.telephone
-    ? { _tag: 'disponible', numero: Telephone(row.telephone) }
-    : row.pasDeTelephone
-      ? { _tag: 'pasDeTelephone' }
-      : { _tag: 'nonRenseigne' }
+): ContactTelephone => {
+  if (row.telephone) {
+    return { _tag: 'disponible', numero: Telephone(row.telephone) }
+  }
+  return row.pasDeTelephone
+    ? { _tag: 'pasDeTelephone' }
+    : { _tag: 'nonRenseigne' }
+}
 
 const toCommuneResidence = (
   row: Pick<

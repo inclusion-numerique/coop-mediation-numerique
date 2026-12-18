@@ -3,16 +3,22 @@ import { appendEnvVariablesToDotEnvFile } from '@/cli/dot-env-file'
 import { output } from '@/libraries/console'
 import { variablesDeSentry } from './variables-de-sentry'
 
+const cibleDuDeploiement = (
+  local: boolean,
+  namespace: string,
+): 'local' | 'main' | 'preview' => {
+  if (local) {
+    return 'local'
+  }
+  return namespace === 'main' ? 'main' : 'preview'
+}
+
 export const addNextPublicVariablesToDotEnv = new Command()
   .command('dotenv:add-next-public')
   .addArgument(new Argument('<namespace>', 'deployment namespace'))
   .addOption(new Option('--local', 'local deployment target'))
   .action(async (namespace, { local }) => {
-    const targetEnv: 'local' | 'main' | 'preview' = local
-      ? 'local'
-      : namespace === 'main'
-        ? 'main'
-        : 'preview'
+    const targetEnv = cibleDuDeploiement(local === true, namespace)
 
     output(`Adding next public variables to .env for "${targetEnv}" target`)
 
