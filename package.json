@@ -165,6 +165,7 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@cucumber/cucumber": "13.3.0",
+    "@cypress/grep": "7.0.0",
     "@panzoom/panzoom": "4.6.2",
     "@storybook/addon-a11y": "11.0.1",
     "@storybook/addon-links": "11.0.1",

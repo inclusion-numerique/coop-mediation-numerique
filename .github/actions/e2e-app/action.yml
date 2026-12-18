@@ -1,0 +1,51 @@
+name: "E2E application"
+description: "Build the application with the E2E variables, then start it with the simulated ProConnect"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Add e2e variables to env file
+      shell: bash
+      run: |
+        cat >> .env <<'DOTENV'
+        IS_E2E=true
+        NEXT_PUBLIC_PROCONNECT_HOSTNAME=localhost:8443
+        NEXT_PUBLIC_PROCONNECT_CLIENT_ID=coop-e2e
+        PROCONNECT_CLIENT_SECRET=proconnect-simule
+        DOTENV
+    - name: Start simulated ProConnect
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/proconnect-simule"
+        openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=localhost" \
+          -addext "subjectAltName=DNS:localhost" \
+          -keyout "$RUNNER_TEMP/proconnect-simule/cle.pem" \
+          -out "$RUNNER_TEMP/proconnect-simule/certificat.pem"
+        PROCONNECT_SIMULE_PORT=8443 \
+        PROCONNECT_SIMULE_CERTIFICAT="$RUNNER_TEMP/proconnect-simule/certificat.pem" \
+        PROCONNECT_SIMULE_CLE="$RUNNER_TEMP/proconnect-simule/cle.pem" \
+          nohup node e2e/proconnect-simule/serveur.ts > "$GITHUB_WORKSPACE/proconnect-simule.log" 2>&1 &
+    - name: Build cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .next/cache
+        key: ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**/*.ts', 'src/**/*.tsx') }}
+        restore-keys: ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-
+    - name: Build next app
+      shell: bash
+      run: |
+        set -a
+        source .env
+        set +a
+        pnpm --silent build
+    - name: Start standalone server
+      shell: bash
+      run: |
+        mv .next/standalone ~/dist
+        mv public ~/dist/public
+        mv .next/static ~/dist/.next/static
+        set -a
+        source .env
+        set +a
+        cd ~/dist
+        NODE_TLS_REJECT_UNAUTHORIZED=0 HOSTNAME=localhost nohup node server.js > "$GITHUB_WORKSPACE/server.log" 2>&1 &

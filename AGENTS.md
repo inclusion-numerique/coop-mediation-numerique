@@ -61,6 +61,13 @@ pnpm cy run                                      # E2E tests with Cypress, headl
 
 E2E tests need the web server running with `IS_E2E=true` (`IS_E2E=true pnpm dev`): it replaces the Recherche d'entreprises API with a reproducible double (`src/configuration/recherche-entreprises`), because sign-up resolves the user's SIRET to find their employer and the real API returns nothing when it is slow or down, and it turns ProConnect sign-in on whatever the deployment. The sign-in test also needs the simulated ProConnect server (`e2e/proconnect-simule/serveur.ts`) and the matching `NEXT_PUBLIC_PROCONNECT_*` variables; `.github/workflows/ci.yml` shows the full setup.
 
+Rules that keep E2E tests stable:
+
+- After a click that changes page, wait for the new address (`cy.appUrlShouldBe`, or `cy.location('pathname').should(…)`) before any assertion on the page: on a loaded runner the old page stays displayed for several seconds, and its elements answer in place of the new page's.
+- Look for a link or a button inside its landmark (`cy.findByRole('navigation', { name }).within(…)`, breadcrumb, list), not in the whole page: the header, the side menu and the breadcrumb carry the same labels.
+- Interact once the DSFR has started (`cy.dsfrShouldBeStarted()`), and a modal once it is bound (`cy.dsfrModalsShouldBeBound()`): before that, a click on a DSFR control does nothing.
+- On a branch, the Burn-in E2E job plays ten times, without retry (`@cypress/grep`, `burn=10`), the E2E tests the branch changes or whose imports it changes (`.github/scripts/tests-e2e-touches.sh`, with dependency-cruiser): an unstable test fails there before reaching `main`.
+
 ### Documentation
 
 ```bash
