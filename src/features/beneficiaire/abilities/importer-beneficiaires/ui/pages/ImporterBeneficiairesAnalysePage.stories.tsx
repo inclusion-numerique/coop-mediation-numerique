@@ -13,7 +13,7 @@ import {
   analyserLaFeuille,
 } from '../../domain/analyse-de-l-import'
 import type { FeuilleImport } from '../../domain/feuille-import'
-import type { ImporterBeneficiaires } from '../components/ImportBeneficiairesAnalyseContent'
+import type { ImporterBeneficiaires } from '../hooks/use-confirmation-de-l-import'
 import { ImporterBeneficiairesAnalysePage } from './ImporterBeneficiairesAnalysePage'
 
 const enTetes: FeuilleImport = [

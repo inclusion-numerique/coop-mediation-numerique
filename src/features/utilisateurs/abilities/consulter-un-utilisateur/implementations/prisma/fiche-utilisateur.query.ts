@@ -94,6 +94,80 @@ const ficheSelect = {
 
 type FicheRow = Prisma.UserGetPayload<{ select: typeof ficheSelect }>
 
+const activiteDe = (
+  row: FicheRow,
+  derniereVisite: ReturnType<typeof jalon>,
+) => ({
+  rattachements: rattachements(
+    row.mediateur === null
+      ? null
+      : {
+          derniereActivite: jalon(row.mediateur.derniereCreationActivite),
+          dernierBeneficiaire: jalon(
+            row.mediateur.derniereCreationBeneficiaire,
+          ),
+        },
+    row.coordinateur === null
+      ? null
+      : {
+          aUneEquipe: row.coordinateur._count.mediateursCoordonnes > 0,
+          aCoordonne: row.coordinateur.derniereCreationActivite !== null,
+        },
+  ),
+  derniereVisite,
+})
+
+const rattachementDuMediateur = (mediateur: FicheRow['mediateur']) =>
+  mediateur === null
+    ? null
+    : {
+        id: MediateurId(mediateur.id),
+        creeLe: mediateur.creation,
+        modifieLe: mediateur.modification,
+        beneficiaires: mediateur.beneficiairesCount,
+        activites: mediateur.activitesCount,
+        lieuxActivite: mediateur._count.enActivite,
+        visible: mediateur.isVisible,
+        retirable: mediateurEstVierge({
+          activites: mediateur._count.activites > 0,
+          beneficiaires: mediateur._count.beneficiaires > 0,
+        }),
+        coordinations: mediateur.coordinations.map(({ coordinateur }) => ({
+          coordinateurUtilisateurId: UtilisateurId(coordinateur.user.id),
+          nom: nomAffiche(identiteToDomain(coordinateur.user)),
+        })),
+      }
+
+const rattachementDuCoordinateur = (coordinateur: FicheRow['coordinateur']) =>
+  coordinateur === null
+    ? null
+    : {
+        id: CoordinateurId(coordinateur.id),
+        creeLe: coordinateur.creation,
+        modifieLe: coordinateur.modification,
+        mediateursCoordonnes: coordinateur._count.mediateursCoordonnes,
+        retirable: coordinateurEstVierge({
+          equipe: coordinateur._count.mediateursCoordonnes > 0,
+          activitesCoordination: coordinateur._count.ActiviteCoordination > 0,
+          invitationsEnAttente: coordinateur._count.invitations > 0,
+        }),
+      }
+
+const historiqueDe = (row: FicheRow) => ({
+  liaisons: row.accounts.map(({ provider, providerAccountId }) => ({
+    fournisseur: provider,
+    identifiant: providerAccountId,
+  })),
+  sessions: row.sessions.map(({ expires }) => ({
+    libelle: 'Session',
+    le: expires,
+  })),
+  mutations: row.mutations.map(({ nom, timestamp }) => ({
+    libelle: nom,
+    le: timestamp,
+  })),
+})
+
 const versFiche = (row: FicheRow, maintenant: Date): FicheUtilisateur => {
   const role = roleLu(row.role)
   const derniereVisite = jalon(row.lastSeen)
@@ -122,80 +196,15 @@ const versFiche = (row: FicheRow, maintenant: Date): FicheUtilisateur => {
       {
         role,
         cycle,
-        activite: {
-          rattachements: rattachements(
-            row.mediateur === null
-              ? null
-              : {
-                  derniereActivite: jalon(
-                    row.mediateur.derniereCreationActivite,
-                  ),
-                  dernierBeneficiaire: jalon(
-                    row.mediateur.derniereCreationBeneficiaire,
-                  ),
-                },
-            row.coordinateur === null
-              ? null
-              : {
-                  aUneEquipe: row.coordinateur._count.mediateursCoordonnes > 0,
-                  aCoordonne:
-                    row.coordinateur.derniereCreationActivite !== null,
-                },
-          ),
-          derniereVisite,
-        },
+        activite: activiteDe(row, derniereVisite),
       },
       maintenant,
     ),
     rattachements: rattachements(
-      row.mediateur === null
-        ? null
-        : {
-            id: MediateurId(row.mediateur.id),
-            creeLe: row.mediateur.creation,
-            modifieLe: row.mediateur.modification,
-            beneficiaires: row.mediateur.beneficiairesCount,
-            activites: row.mediateur.activitesCount,
-            lieuxActivite: row.mediateur._count.enActivite,
-            visible: row.mediateur.isVisible,
-            retirable: mediateurEstVierge({
-              activites: row.mediateur._count.activites > 0,
-              beneficiaires: row.mediateur._count.beneficiaires > 0,
-            }),
-            coordinations: row.mediateur.coordinations.map(
-              ({ coordinateur }) => ({
-                coordinateurUtilisateurId: UtilisateurId(coordinateur.user.id),
-                nom: nomAffiche(identiteToDomain(coordinateur.user)),
-              }),
-            ),
-          },
-      row.coordinateur === null
-        ? null
-        : {
-            id: CoordinateurId(row.coordinateur.id),
-            creeLe: row.coordinateur.creation,
-            modifieLe: row.coordinateur.modification,
-            mediateursCoordonnes: row.coordinateur._count.mediateursCoordonnes,
-            retirable: coordinateurEstVierge({
-              equipe: row.coordinateur._count.mediateursCoordonnes > 0,
-              activitesCoordination:
-                row.coordinateur._count.ActiviteCoordination > 0,
-              invitationsEnAttente: row.coordinateur._count.invitations > 0,
-            }),
-          },
+      rattachementDuMediateur(row.mediateur),
+      rattachementDuCoordinateur(row.coordinateur),
     ),
-    liaisons: row.accounts.map(({ provider, providerAccountId }) => ({
-      fournisseur: provider,
-      identifiant: providerAccountId,
-    })),
-    sessions: row.sessions.map(({ expires }) => ({
-      libelle: 'Session',
-      le: expires,
-    })),
-    mutations: row.mutations.map(({ nom, timestamp }) => ({
-      libelle: nom,
-      le: timestamp,
-    })),
+    ...historiqueDe(row),
   }
 }
 

@@ -24,6 +24,24 @@ const optionsDesPortees = porteesApi.map((portee) => ({
   value: portee,
 }))
 
+const LIBELLE_DU_NOM = (
+  <>
+    Nom <RedAsterisk />
+  </>
+)
+
+const LIBELLE_DU_DEBUT = (
+  <>
+    Début de validité <RedAsterisk />
+  </>
+)
+
+const LEGENDE_DES_PERMISSIONS = (
+  <>
+    Permissions <RedAsterisk />
+  </>
+)
+
 export const ClientApiForm = <TCode extends string>({
   valeursInitiales,
   enregistrer,
@@ -71,25 +89,14 @@ export const ClientApiForm = <TCode extends string>({
         <RequiredFieldsDisclaimer className="fr-mb-6v" />
         <form.AppField name="nom">
           {(field) => (
-            <field.Input
-              isPending={isPending}
-              label={
-                <>
-                  Nom <RedAsterisk />
-                </>
-              }
-            />
+            <field.Input isPending={isPending} label={LIBELLE_DU_NOM} />
           )}
         </form.AppField>
         <form.AppField name="debut">
           {(field) => (
             <field.Input
               isPending={isPending}
-              label={
-                <>
-                  Début de validité <RedAsterisk />
-                </>
-              }
+              label={LIBELLE_DU_DEBUT}
               nativeInputProps={{ type: 'date' }}
             />
           )}
@@ -108,11 +115,7 @@ export const ClientApiForm = <TCode extends string>({
             <field.Checkbox
               isPending={isPending}
               isTiled={false}
-              legend={
-                <>
-                  Permissions <RedAsterisk />
-                </>
-              }
+              legend={LEGENDE_DES_PERMISSIONS}
               options={optionsDesPortees}
             />
           )}

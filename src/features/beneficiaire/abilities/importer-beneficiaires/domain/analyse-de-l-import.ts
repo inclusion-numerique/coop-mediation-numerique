@@ -191,46 +191,44 @@ const erreursDeLaCommuneTrouvee = (
       }
     : { communeCodeInsee: 'Code commune non trouvé' }
 
+const valeursDeLaLigne = (feuille: FeuilleImport, rowNumber: number) => {
+  const texte = (colonne: number) =>
+    getCellValueAsString(feuille, rowNumber, colonne)
+  return {
+    nom: texte(COLONNE.nom),
+    prenom: texte(COLONNE.prenom),
+    anneeNaissance: getCellValueAsNumber(
+      feuille,
+      rowNumber,
+      COLONNE.anneeNaissance,
+    ),
+    numeroTelephone: texte(COLONNE.numeroTelephone),
+    communeCodeInsee: texte(COLONNE.communeCodeInsee),
+    communeNom: texte(COLONNE.communeNom),
+    communeCodePostal: texte(COLONNE.communeCodePostal),
+    email: texte(COLONNE.email),
+    genre: texte(COLONNE.genre),
+    notesSupplementaires: texte(COLONNE.notesSupplementaires),
+  }
+}
+
 const parseBeneficiaireRow = (
   feuille: FeuilleImport,
   rowNumber: number,
   communesClient: CommunesClient,
   maintenant: Date,
 ) => {
-  const nom = getCellValueAsString(feuille, rowNumber, COLONNE.nom)
-  const prenom = getCellValueAsString(feuille, rowNumber, COLONNE.prenom)
-  const anneeNaissance = getCellValueAsNumber(
-    feuille,
-    rowNumber,
-    COLONNE.anneeNaissance,
-  )
-  const communeNom = getCellValueAsString(
-    feuille,
-    rowNumber,
-    COLONNE.communeNom,
-  )
-  const communeCodeInsee = getCellValueAsString(
-    feuille,
-    rowNumber,
-    COLONNE.communeCodeInsee,
-  )
-  const communeCodePostal = getCellValueAsString(
-    feuille,
-    rowNumber,
-    COLONNE.communeCodePostal,
-  )
-  const numeroTelephone = getCellValueAsString(
-    feuille,
-    rowNumber,
-    COLONNE.numeroTelephone,
-  )
-  const email = getCellValueAsString(feuille, rowNumber, COLONNE.email)
-  const genre = getCellValueAsString(feuille, rowNumber, COLONNE.genre)
-  const notesSupplementaires = getCellValueAsString(
-    feuille,
-    rowNumber,
-    COLONNE.notesSupplementaires,
-  )
+  const values = valeursDeLaLigne(feuille, rowNumber)
+  const {
+    nom,
+    prenom,
+    anneeNaissance,
+    communeNom,
+    communeCodeInsee,
+    communeCodePostal,
+    genre,
+    notesSupplementaires,
+  } = values
 
   const commune = communeCodeInsee
     ? communesClient.findCommuneByInsee(communeCodeInsee)
@@ -258,18 +256,7 @@ const parseBeneficiaireRow = (
   }
 
   return {
-    values: {
-      nom,
-      prenom,
-      anneeNaissance,
-      numeroTelephone,
-      communeCodeInsee,
-      communeNom,
-      communeCodePostal,
-      email,
-      genre,
-      notesSupplementaires,
-    },
+    values,
     parsed: {
       genre: parsedGenre.value ?? null,
       commune,

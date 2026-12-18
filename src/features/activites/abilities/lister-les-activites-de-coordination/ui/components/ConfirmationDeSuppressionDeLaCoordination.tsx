@@ -1,0 +1,11 @@
+export const ConfirmationDeSuppressionDeLaCoordination = () => (
+  <div className="fr-mb-8v">
+    <p className="fr-text--bold fr-mb-4v">
+      Êtes-vous sûr·e de vouloir supprimer cette activité&nbsp;?
+    </p>
+    <ul className="fr-text--sm">
+      <li>Elle sera supprimée de votre historique.</li>
+      <li>La suppression d’une activité est irréversible.</li>
+    </ul>
+  </div>
+)

@@ -21,6 +21,19 @@ const identifiantsCarto = <Adresse>(
       : [structureCartographieNationaleId],
   )
 
+type DemandeDeRenseignement<Adresse> = {
+  readonly command: {
+    readonly userId: UtilisateurId
+    readonly lieuxActivite: readonly LieuSoumis<Adresse>[]
+  }
+  readonly maintenant: Date
+}
+
+type Issue<Adresse, Destination> = Result<
+  LieuxActiviteRenseignes<Adresse, Destination>,
+  EchecDeRenseignerLieuxActivite
+>
+
 export const renseignerLieuxActivite =
   <Adresse extends object, StructuresCarto, Destination>({
     lireLEtat,
@@ -32,18 +45,7 @@ export const renseignerLieuxActivite =
   async ({
     command: { userId, lieuxActivite },
     maintenant,
-  }: {
-    readonly command: {
-      readonly userId: UtilisateurId
-      readonly lieuxActivite: readonly LieuSoumis<Adresse>[]
-    }
-    readonly maintenant: Date
-  }): Promise<
-    Result<
-      LieuxActiviteRenseignes<Adresse, Destination>,
-      EchecDeRenseignerLieuxActivite
-    >
-  > => {
+  }: DemandeDeRenseignement<Adresse>): Promise<Issue<Adresse, Destination>> => {
     const desires = lieuxDesires(lieuxActivite)
 
     if (!desires.success) {

@@ -451,36 +451,10 @@ const suppressionAnnonceeDuCompte = (compte: CompteDeListe): Date | null => {
     : null
 }
 
-export const semerUnCompteDeListe = async (
+const semerLeCoordinateurDeListe = async (
   compte: CompteDeListe,
-): Promise<string> => {
-  const userId = await semerUnUtilisateurBrut({
-    email: `liste-${v4()}@example.com`,
-    firstName: compte.prenom,
-    lastName: compte.marqueur,
-    name: `${compte.prenom} ${compte.marqueur}`,
-    role: compte.role ?? 'User',
-    created: compte.creeLe,
-    inscriptionValidee: compte.inscritLe,
-    deleted: compte.supprimeLe ?? null,
-    lastSeen: compte.derniereVisite ?? null,
-    onboardingStatus: compte.relance ?? null,
-    suppressionAnnonceeLe: suppressionAnnonceeDuCompte(compte),
-    isFixture: compte.fixture ?? false,
-    phone: compte.telephone ?? null,
-  })
-
-  const mediateur = compte.mediateur
-    ? await prismaClient.mediateur.create({
-        data: {
-          userId,
-          derniereCreationActivite: compte.mediateur.derniereActivite,
-          derniereCreationBeneficiaire: compte.mediateur.dernierBeneficiaire,
-        },
-        select: { id: true },
-      })
-    : null
-
+  userId: string,
+): Promise<void> => {
   if (compte.coordinateur) {
     const coordinateur = await prismaClient.coordinateur.create({
       data: {
@@ -495,7 +469,12 @@ export const semerUnCompteDeListe = async (
       await semerUnMediateurCoordonne(coordinateur.id, compte.marqueur)
     }
   }
+}
 
+const semerLaPersonneDeListe = async (
+  compte: CompteDeListe,
+  userId: string,
+): Promise<void> => {
   const avecEmploi = compte.employeuseId != null || compte.conseillerNumerique
 
   const avecContrats = (compte.contrats?.length ?? 0) > 0
@@ -536,17 +515,16 @@ export const semerUnCompteDeListe = async (
       })),
     })
   }
+}
 
-  if (compte.avecUnBeneficiaire && mediateur) {
-    await prismaClient.beneficiaire.create({
-      data: { mediateurId: mediateur.id, prenom: 'Paul', nom: 'Durand' },
-    })
-  }
-
-  if (compte.avecUneActiviteSupprimee && mediateur) {
+const semerLesActivitesDeListe = async (
+  compte: CompteDeListe,
+  mediateurId: string,
+): Promise<void> => {
+  if (compte.avecUneActiviteSupprimee) {
     await prismaClient.activite.create({
       data: {
-        mediateurId: mediateur.id,
+        mediateurId,
         structureEmployeuseMainId: await semerUneEmployeuse(
           `Employeuse de l’activité supprimée de ${compte.marqueur}`,
         ),
@@ -559,18 +537,15 @@ export const semerUnCompteDeListe = async (
     })
   }
 
-  const employeuseDesActivites =
-    compte.activites && mediateur
-      ? await semerUneEmployeuse(
-          `Employeuse des activités de ${compte.marqueur}`,
-        )
-      : null
+  const employeuseDesActivites = compte.activites
+    ? await semerUneEmployeuse(`Employeuse des activités de ${compte.marqueur}`)
+    : null
 
-  if (compte.activites && mediateur && employeuseDesActivites !== null) {
+  if (compte.activites && employeuseDesActivites !== null) {
     await prismaClient.activite.createMany({
       data: compte.activites.map(
         ({ date, supprimeeLe, conseillerNumerique = false }) => ({
-          mediateurId: mediateur.id,
+          mediateurId,
           structureEmployeuseMainId: employeuseDesActivites,
           type: 'Individuel',
           typeLieu: 'Autre',
@@ -582,15 +557,66 @@ export const semerUnCompteDeListe = async (
       ),
     })
   }
+}
 
-  if (compte.lieuId && mediateur) {
+const semerLaProductionDeListe = async (
+  compte: CompteDeListe,
+  mediateurId: string,
+): Promise<void> => {
+  if (compte.avecUnBeneficiaire) {
+    await prismaClient.beneficiaire.create({
+      data: { mediateurId, prenom: 'Paul', nom: 'Durand' },
+    })
+  }
+
+  await semerLesActivitesDeListe(compte, mediateurId)
+
+  if (compte.lieuId) {
     await prismaClient.mediateurEnActivite.create({
       data: {
-        mediateurId: mediateur.id,
+        mediateurId,
         structureId: compte.lieuId,
         debut: new Date('2026-01-01'),
       },
     })
+  }
+}
+
+export const semerUnCompteDeListe = async (
+  compte: CompteDeListe,
+): Promise<string> => {
+  const userId = await semerUnUtilisateurBrut({
+    email: `liste-${v4()}@example.com`,
+    firstName: compte.prenom,
+    lastName: compte.marqueur,
+    name: `${compte.prenom} ${compte.marqueur}`,
+    role: compte.role ?? 'User',
+    created: compte.creeLe,
+    inscriptionValidee: compte.inscritLe,
+    deleted: compte.supprimeLe ?? null,
+    lastSeen: compte.derniereVisite ?? null,
+    onboardingStatus: compte.relance ?? null,
+    suppressionAnnonceeLe: suppressionAnnonceeDuCompte(compte),
+    isFixture: compte.fixture ?? false,
+    phone: compte.telephone ?? null,
+  })
+
+  const mediateur = compte.mediateur
+    ? await prismaClient.mediateur.create({
+        data: {
+          userId,
+          derniereCreationActivite: compte.mediateur.derniereActivite,
+          derniereCreationBeneficiaire: compte.mediateur.dernierBeneficiaire,
+        },
+        select: { id: true },
+      })
+    : null
+
+  await semerLeCoordinateurDeListe(compte, userId)
+  await semerLaPersonneDeListe(compte, userId)
+
+  if (mediateur) {
+    await semerLaProductionDeListe(compte, mediateur.id)
   }
 
   return userId

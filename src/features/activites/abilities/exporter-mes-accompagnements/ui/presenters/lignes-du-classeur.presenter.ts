@@ -133,60 +133,90 @@ const SOURCE_AFFICHEE = {
   Coop: 'La Coop de la médiation numérique (V2)',
 } as const
 
+const horodatagesDe = (
+  activite: ActiviteExportee,
+  fuseau: string,
+): readonly Cellule[] => [
+  jourDe(activite.date),
+  horodatage(fuseau)(activite.creation),
+  isEqual(activite.creation, activite.modification)
+    ? ''
+    : horodatage(fuseau)(activite.modification),
+]
+
+const cellulesDuMediateur = ({
+  mediateur,
+}: ActiviteExportee): readonly Cellule[] => [
+  mediateur.prenom ?? '',
+  mediateur.nom ?? '',
+  mediateur.conseillerNumerique ? 'Conseiller Numérique' : 'Médiateur',
+  mediateur.conseillerNumerique,
+]
+
+const cellulesDuLieu = (activite: ActiviteExportee): readonly Cellule[] => [
+  valeurDe(typeLieuLabels)(activite.typeDeLieu),
+  activite.lieu.nom ?? '',
+  activite.lieu.adresse ?? '',
+  activite.lieu.commune ?? '',
+  activite.lieu.codesPostaux ?? '',
+  activite.lieu.codeInsee ?? '',
+]
+
+const cellulesDeLaMediation = (
+  activite: ActiviteExportee,
+): readonly Cellule[] => {
+  const orientation = orientationDe(activite)
+  return [
+    activite.duree,
+    activite._tag === 'Collectif' ? (activite.titre ?? '') : '',
+    equipementAffiche(activite.equipement),
+    activite.thematiques
+      .map((thematique) => valeurDe(thematiqueLabels)(thematique))
+      .join(SAUT_DE_LIGNE),
+    activite.tags.join(SAUT_DE_LIGNE),
+    activite.precisionDeDemarche ?? '',
+    niveauAffiche(activite),
+    reorienteAffiche(orientation),
+    redirectionAffichee(orientation),
+  ]
+}
+
+const cellulesDuBeneficiaire = ({
+  residence,
+  genre,
+  trancheDAge,
+  statutSocial,
+  premierAccompagnement,
+}: AccompagnementExporte): readonly Cellule[] => [
+  residence.commune ?? '',
+  residence.codesPostaux ?? '',
+  residence.codeInsee ?? '',
+  valeurDe(genreLabels)(genre),
+  valeurDe(trancheAgeLabels)(trancheDAge),
+  valeurDe(statutSocialLabels)(statutSocial),
+  booleanToYesNoLabel(premierAccompagnement),
+]
+
+const rangAffiche = (rang: number, total: number): Cellule =>
+  total === 1 ? 1 : `${rang + 1}/${total}`
+
 const ligneDe =
   (activite: ActiviteExportee, colonnes: ColonnesDeLExport, fuseau: string) =>
-  (accompagnement: AccompagnementExporte, rang: number): readonly Cellule[] => {
-    const { mediateur, lieu, accompagnements } = activite
-    const { residence } = accompagnement
-    const orientation = orientationDe(activite)
-    return [
-      jourDe(activite.date),
-      horodatage(fuseau)(activite.creation),
-      isEqual(activite.creation, activite.modification)
-        ? ''
-        : horodatage(fuseau)(activite.modification),
-      ...si<Cellule>(!colonnes.personnel, [
-        mediateur.prenom ?? '',
-        mediateur.nom ?? '',
-        mediateur.conseillerNumerique ? 'Conseiller Numérique' : 'Médiateur',
-        mediateur.conseillerNumerique,
-      ]),
-      typeActiviteLabels[activite._tag],
-      accompagnements.length === 1
-        ? 1
-        : `${rang + 1}/${accompagnements.length}`,
-      ...si(colonnes.personnel, [nomAffiche(accompagnement.beneficiaire)]),
-      valeurDe(typeLieuLabels)(activite.typeDeLieu),
-      lieu.nom ?? '',
-      lieu.adresse ?? '',
-      lieu.commune ?? '',
-      lieu.codesPostaux ?? '',
-      lieu.codeInsee ?? '',
-      activite.duree,
-      activite._tag === 'Collectif' ? (activite.titre ?? '') : '',
-      equipementAffiche(activite.equipement),
-      activite.thematiques
-        .map((thematique) => valeurDe(thematiqueLabels)(thematique))
-        .join(SAUT_DE_LIGNE),
-      activite.tags.join(SAUT_DE_LIGNE),
-      activite.precisionDeDemarche ?? '',
-      niveauAffiche(activite),
-      reorienteAffiche(orientation),
-      redirectionAffichee(orientation),
-      residence.commune ?? '',
-      residence.codesPostaux ?? '',
-      residence.codeInsee ?? '',
-      valeurDe(genreLabels)(accompagnement.genre),
-      valeurDe(trancheAgeLabels)(accompagnement.trancheDAge),
-      valeurDe(statutSocialLabels)(accompagnement.statutSocial),
-      booleanToYesNoLabel(accompagnement.premierAccompagnement),
-      ...si(colonnes.personnel, [
-        activite.notes !== null && rang === 0 ? htmlToText(activite.notes) : '',
-      ]),
-      ...si(colonnes.source, [valeurDe(SOURCE_AFFICHEE)(activite.source)]),
-      activite.id,
-    ]
-  }
+  (accompagnement: AccompagnementExporte, rang: number): readonly Cellule[] => [
+    ...horodatagesDe(activite, fuseau),
+    ...si<Cellule>(!colonnes.personnel, cellulesDuMediateur(activite)),
+    typeActiviteLabels[activite._tag],
+    rangAffiche(rang, activite.accompagnements.length),
+    ...si(colonnes.personnel, [nomAffiche(accompagnement.beneficiaire)]),
+    ...cellulesDuLieu(activite),
+    ...cellulesDeLaMediation(activite),
+    ...cellulesDuBeneficiaire(accompagnement),
+    ...si(colonnes.personnel, [
+      activite.notes !== null && rang === 0 ? htmlToText(activite.notes) : '',
+    ]),
+    ...si(colonnes.source, [valeurDe(SOURCE_AFFICHEE)(activite.source)]),
+    activite.id,
+  ]
 
 export const lignesDuClasseur = (
   activites: readonly ActiviteExportee[],

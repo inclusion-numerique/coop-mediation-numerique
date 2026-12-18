@@ -12,7 +12,7 @@ import { Notes } from '@/features/beneficiaire/domain/notes'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
 import { StatutSocial } from '@/features/beneficiaire/domain/statut-social'
 import { TrancheAge } from '@/features/beneficiaire/domain/tranche-age'
-import type { EnregistrerBeneficiaire } from '@/features/beneficiaire/ui/forms/BeneficiaireForm'
+import type { EnregistrerBeneficiaire } from '@/features/beneficiaire/ui/hooks/use-formulaire-du-beneficiaire'
 import {
   ServerActionError,
   type ServerActionResult,
