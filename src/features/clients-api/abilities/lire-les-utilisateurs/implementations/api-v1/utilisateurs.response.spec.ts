@@ -33,7 +33,7 @@ describe('réponse des utilisateurs', () => {
   })
 
   it('fait pointer le lien de la page vers l’API des utilisateurs', () => {
-    expect(reponse(undefined).links.self.href).toMatch(
+    expect(reponse(undefined).links.self?.href).toMatch(
       /\/api\/v1\/utilisateurs$/,
     )
   })

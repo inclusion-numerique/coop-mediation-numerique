@@ -18,7 +18,7 @@ describe('réponse des statistiques', () => {
   it('fait pointer le lien vers les statistiques sans requête quand il n’y a pas de filtre', () => {
     expect(
       reponseDesStatistiques({ attributes: {}, queryParams: {} }).links.self
-        .href,
+        ?.href,
     ).toMatch(/\/api\/v1\/statistiques$/)
   })
 
@@ -27,7 +27,7 @@ describe('réponse des statistiques', () => {
       reponseDesStatistiques({
         attributes: {},
         queryParams: { filter: { du: '2026-01-01' } },
-      }).links.self.href,
+      }).links.self?.href,
     ).toMatch(/\/api\/v1\/statistiques\?filter\[du\]=2026-01-01$/)
   })
 })

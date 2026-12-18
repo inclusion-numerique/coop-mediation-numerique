@@ -29,7 +29,7 @@ describe('réponse des CRA de la v1', () => {
   })
 
   it('fait pointer le lien de la page vers l’archive des CRA', () => {
-    expect(reponse(cras).links.self.href).toMatch(
+    expect(reponse(cras).links.self?.href).toMatch(
       /\/api\/v1\/archives-v1\/cras$/,
     )
   })

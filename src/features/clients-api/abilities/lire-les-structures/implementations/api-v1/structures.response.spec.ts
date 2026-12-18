@@ -82,14 +82,14 @@ describe('réponse des structures', () => {
   })
 
   it('garde dans le lien de la page les identifiants et les filtres de date', () => {
-    expect(requeteDuLien(reponse({}).links.self.href)).toEqual({
+    expect(requeteDuLien(reponse({}).links.self?.href)).toEqual({
       ids: 's1',
       'filter[modification][depuis]': '2025-10-01T00:00:00Z',
     })
   })
 
   it('fait pointer le lien de la page vers l’API des structures', () => {
-    expect(reponse({}).links.self.href).toMatch(/\/api\/v1\/structures\?/)
+    expect(reponse({}).links.self?.href).toMatch(/\/api\/v1\/structures\?/)
   })
 
   it('mène à la page suivante après le dernier lieu d’une page pleine', () => {

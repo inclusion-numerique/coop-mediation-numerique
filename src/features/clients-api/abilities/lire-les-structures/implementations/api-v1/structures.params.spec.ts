@@ -44,7 +44,7 @@ describe('critères des structures', () => {
     expect(
       criteresDesStructures(
         sansFiltre,
-        { take: -20, skip: 1, cursor: 'curseur' },
+        { isBefore: true, take: -20, skip: 1, cursor: 'curseur' },
         ['2026-01-01T00:00:00.000Z', identifiant],
       ),
     ).toStrictEqual({

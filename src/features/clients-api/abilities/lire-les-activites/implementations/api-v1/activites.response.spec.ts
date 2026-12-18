@@ -76,14 +76,16 @@ describe('réponse des activités', () => {
   })
 
   it('garde dans le lien de la page la taille et les filtres de date', () => {
-    expect(requeteDuLien(reponse(undefined).links.self.href)).toEqual({
+    expect(requeteDuLien(reponse(undefined).links.self?.href)).toEqual({
       'page[size]': '3',
       'filter[creation][depuis]': '2025-09-01T00:00:00Z',
     })
   })
 
   it('fait pointer le lien de la page vers l’API des activités', () => {
-    expect(reponse(undefined).links.self.href).toMatch(/\/api\/v1\/activites\?/)
+    expect(reponse(undefined).links.self?.href).toMatch(
+      /\/api\/v1\/activites\?/,
+    )
   })
 
   it('mène à la page suivante après la dernière activité', () => {
