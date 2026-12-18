@@ -35,5 +35,15 @@ const options: sanitizeHtml.IOptions = {
   },
 }
 
+const sansLienInerte: sanitizeHtml.IOptions = {
+  ...options,
+  transformTags: {
+    a: (tagName, attribs) =>
+      attribs['href'] === undefined
+        ? { tagName: 'span', attribs: {} }
+        : { tagName, attribs },
+  },
+}
+
 export const assainirLeTexteRiche = (html: string): string =>
-  sanitizeHtml(html, options)
+  sanitizeHtml(sanitizeHtml(html, options), sansLienInerte)

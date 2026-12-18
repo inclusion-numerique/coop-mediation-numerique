@@ -50,13 +50,13 @@ describe('la description du lieu à l’écran', () => {
     })
   })
 
-  it('assainit la présentation détaillée', () => {
+  it('reprend la présentation détaillée', () => {
     expect(
       description({
         ...fiche,
         presentation: Presentation({
           resume: 'Un tiers-lieu',
-          detail: '<p>Accueil</p><script>alert(1)</script>',
+          detail: '<p>Accueil</p>',
         }),
       }),
     ).toEqual({

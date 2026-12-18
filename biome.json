@@ -86,6 +86,7 @@
         "useValidTypeof": "error"
       },
       "security": {
+        "noDangerouslySetInnerHtml": "error",
         "noGlobalEval": "error"
       },
       "style": {
@@ -226,6 +227,16 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["src/libraries/texte-riche/composants/TexteRiche.tsx"],
+      "linter": {
+        "rules": {
+          "security": {
+            "noDangerouslySetInnerHtml": "off"
+          }
+        }
+      }
+    },
     {
       "includes": [
         "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ImportBeneficiairesAnalyseContent.tsx"
