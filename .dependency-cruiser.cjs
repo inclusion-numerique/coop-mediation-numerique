@@ -1,3 +1,12 @@
+const DOSSIER_PARTAGE_DE_SRC =
+  /^(?:libraries|configuration|features|generated|styles)\//
+const EXTENSION_FINALE = /[.][a-z]+$/
+const BARRE_FINALE = /\/$/
+const FICHIER_TYPESCRIPT = /[.]tsx?$/
+const DIRECTIVE_USE_CLIENT = /^\s*['"]use client['"]/
+const EMPLACEMENT_DANS_UNE_FEATURE =
+  /^([^/]+)\/(?:abilities\/([^/]+)\/)?(domain|action|middlewares|implementations|ui)(?:\/([^/]+))?$/
+
 const FICHIER_DE_TEST =
   '[.](?:spec|integration|stories|steps|cucumber|test)[.]tsx?$|/fixtures/'
 
@@ -61,7 +70,7 @@ const cheminExact = (chemin) =>
   `^${chemin.replace(/[.()[\]$^+?*{}|\\]/g, (caractere) => (caractere === ']' ? '\\]' : `[${caractere}]`))}$`
 
 const cibleDansSrc = (nom) =>
-  /[.][a-z]+$/.test(nom) ? cheminExact(`src/${nom}`) : `^src/${nom}/`
+  EXTENSION_FINALE.test(nom) ? cheminExact(`src/${nom}`) : `^src/${nom}/`
 
 const PREFIXE_DES_MODULES_DE_NODE = 'node:'
 
@@ -69,7 +78,7 @@ const cible = (nom) => {
   if (nom.startsWith(PREFIXE_DES_MODULES_DE_NODE)) {
     return `^(?:node:)?${nom.slice(PREFIXE_DES_MODULES_DE_NODE.length)}$`
   }
-  return /^(?:libraries|configuration|features|generated|styles)\//.test(nom)
+  return DOSSIER_PARTAGE_DE_SRC.test(nom)
     ? cibleDansSrc(nom)
     : `node_modules/${nom}/`
 }
@@ -576,7 +585,7 @@ const DOSSIERS_ADMIS = inverser(IMPORTS_ADMIS)
 
 const emplacementDe = (dossier) => {
   const [, feature, ability, couche, sous] = dossier.match(
-    /^([^/]+)\/(?:abilities\/([^/]+)\/)?(domain|action|middlewares|implementations|ui)(?:\/([^/]+))?$/,
+    EMPLACEMENT_DANS_UNE_FEATURE,
   )
   return { feature, ability, couche, sous }
 }
@@ -706,7 +715,7 @@ const zoneDeModules = ({
         pathNot: metierAdmis.map((module) => `^src/${racine}/${module}/`),
       },
       to: {
-        path: `^src/(?:${interdits.map((zone) => zone.replace(/\/$/, '')).join('|')})/`,
+        path: `^src/(?:${interdits.map((zone) => zone.replace(BARRE_FINALE, '')).join('|')})/`,
       },
     },
     ...sousDossiers(`src/${racine}`).map((module) => ({
@@ -843,12 +852,11 @@ const MODULES_CLIENT = require('node:fs')
   .readdirSync('src', { recursive: true })
   .map((chemin) => `src/${chemin}`)
   .filter(
-    (chemin) => /[.]tsx?$/.test(chemin) && !chemin.startsWith('src/generated/'),
+    (chemin) =>
+      FICHIER_TYPESCRIPT.test(chemin) && !chemin.startsWith('src/generated/'),
   )
   .filter((chemin) =>
-    /^\s*['"]use client['"]/.test(
-      require('node:fs').readFileSync(chemin, 'utf8'),
-    ),
+    DIRECTIVE_USE_CLIENT.test(require('node:fs').readFileSync(chemin, 'utf8')),
   )
 
 const ENVIRONNEMENTS = [

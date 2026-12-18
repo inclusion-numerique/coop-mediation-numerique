@@ -22,6 +22,12 @@ const ATTENTE_ENTRE_DEUX_VERIFICATIONS_DE_L_EXPORT_EN_MS = 3000
 const INTERVALLE_D_AFFICHAGE_DE_LA_PROGRESSION_EN_MS = 500
 const SORTIE_MAXIMALE_DE_PG_RESTORE_EN_MIO = 10
 
+const DEBUT_D_UNE_ERREUR_DE_PG_RESTORE = /(?=pg_restore: error: )/
+const SCHEMA_ABSENT = /schema "([^"]+)" does not exist/
+const RELATION_D_UN_SCHEMA_ABSENT = /relation "([^".]+)\.[^"]+" does not exist/
+const MENTION_DE_PROD = /prod/i
+const SSL_EXIGE = /[?&]sslmode=require\b/i
+
 const exec = promisify(callbackExec)
 
 // Depuis la bascule de la prod sur la base de l'Entrepôt, le schéma `coop` cohabite avec les
@@ -47,7 +53,7 @@ const entrepotSchemas = ['coop', 'admin', 'main', 'reference', 'audit']
 // celles-là.
 const restoreErrorBlocks = (stderr: string): readonly string[] =>
   stderr
-    .split(/(?=pg_restore: error: )/)
+    .split(DEBUT_D_UNE_ERREUR_DE_PG_RESTORE)
     .filter((block) => block.startsWith('pg_restore: error: '))
     .map((block) => block.trim())
 
@@ -56,8 +62,8 @@ const restoreErrorBlocks = (stderr: string): readonly string[] =>
 // à un tour précédent, ou créé par ailleurs) mais pas la table. Les deux formes désignent le même
 // cas, il faut donc reconnaître les deux.
 const missingSchema = (block: string): string | null =>
-  block.match(/schema "([^"]+)" does not exist/)?.[1] ??
-  block.match(/relation "([^".]+)\.[^"]+" does not exist/)?.[1] ??
+  block.match(SCHEMA_ABSENT)?.[1] ??
+  block.match(RELATION_D_UN_SCHEMA_ABSENT)?.[1] ??
   null
 
 const classifyRestoreErrors = (
@@ -404,8 +410,8 @@ const targetLooksLikeProduction = (
   const production = productionDatabaseName.trim().toLowerCase()
   return (
     (production !== '' && target === production) ||
-    /prod/i.test(target) ||
-    /[?&]sslmode=require\b/i.test(databaseUrl)
+    MENTION_DE_PROD.test(target) ||
+    SSL_EXIGE.test(databaseUrl)
   )
 }
 

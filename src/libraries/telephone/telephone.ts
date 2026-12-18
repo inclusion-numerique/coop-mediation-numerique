@@ -1,5 +1,7 @@
 import { parsePhoneNumberFromString } from 'libphonenumber-js'
 
+const NUMERO_NATIONAL = /^0\d{9}$/
+
 // Indicatifs dont les numéros se recomposent en format national français
 // (0 + 9 chiffres) : métropole et outre-mer.
 const INDICATIF_NATIONAL = /^\+(?:33|262|590|594|596)(\d{9})$/
@@ -25,7 +27,7 @@ export const telephoneDisplayString = (telephone: string): string => {
   if (national) {
     return parPaires(`0${national[1]}`)
   }
-  if (/^0\d{9}$/.test(compact)) {
+  if (NUMERO_NATIONAL.test(compact)) {
     return parPaires(compact)
   }
   const parsed = parsePhoneNumberFromString(compact)

@@ -7,6 +7,12 @@ import { createInterface } from 'node:readline'
 import { Readable } from 'node:stream'
 import { promisify } from 'node:util'
 
+const PREFIXE_GHERKIN = /^Fonctionnalité\s*:\s*/
+const EXTENSION_MARKDOWN = /\.md$/
+const PROLOGUE_AVANT_LE_SVG = /^[\s\S]*?(?=<svg)/
+const FICHIER_DE_L_INFRASTRUCTURE =
+  /\.tf$|^\.terraform\.lock\.hcl$|^alertes-sentry\.json$/
+
 const CONTENU = 'docs/site/src/content/docs'
 const ANNEXES = 'docs/site/annexes'
 const DEPOT =
@@ -72,8 +78,7 @@ const reecrireLesLiens = ({ corps, source, slugs }) =>
       (_, debut, cible) => `${debut}${resoudre({ cible, source, slugs })}`,
     )
 
-const sansPrefixeGherkin = (titre) =>
-  titre.replace(/^Fonctionnalité\s*:\s*/, '')
+const sansPrefixeGherkin = (titre) => titre.replace(PREFIXE_GHERKIN, '')
 
 const decisions = readdirSync('docs/decisions')
   .filter((fichier) => fichier.endsWith('.md') && fichier !== 'adr-template.md')
@@ -83,7 +88,7 @@ const decisions = readdirSync('docs/decisions')
     slug:
       fichier === 'README.md'
         ? 'decisions'
-        : `decisions/${fichier.replace(/\.md$/, '')}`,
+        : `decisions/${fichier.replace(EXTENSION_MARKDOWN, '')}`,
     titreParDefaut: "Décisions d'architecture",
   }))
 
@@ -92,7 +97,7 @@ const guidesDExploitation = readdirSync('docs/exploitation')
   .sort()
   .map((fichier) => ({
     source: `docs/exploitation/${fichier}`,
-    slug: `exploitation/${fichier.replace(/\.md$/, '')}`,
+    slug: `exploitation/${fichier.replace(EXTENSION_MARKDOWN, '')}`,
     titreParDefaut: 'Exploitation',
   }))
 
@@ -155,7 +160,7 @@ const grapheDeLaFeature = (feature) =>
 
 const enSvg = (dot) =>
   spawnSync('dot', ['-Tsvg'], { input: dot, encoding: 'utf8' })
-    .stdout.replace(/^[\s\S]*?(?=<svg)/, '')
+    .stdout.replace(PROLOGUE_AVANT_LE_SVG, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .split('\n')
     .filter((ligne) => ligne.trim() !== '')
@@ -380,9 +385,7 @@ const grapheBrutDeLInfrastructure = async () => {
   const copie = await mkdtemp(join(tmpdir(), 'infrastructure-'))
   await Promise.all(
     readdirSync(INFRASTRUCTURE)
-      .filter((fichier) =>
-        /\.tf$|^\.terraform\.lock\.hcl$|^alertes-sentry\.json$/.test(fichier),
-      )
+      .filter((fichier) => FICHIER_DE_L_INFRASTRUCTURE.test(fichier))
       .map((fichier) =>
         cp(join(INFRASTRUCTURE, fichier), join(copie, fichier)),
       ),

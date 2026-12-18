@@ -31,7 +31,8 @@
         "noImgElement": "off",
         "noDelete": "error",
         "noAccumulatingSpread": "error",
-        "noNamespaceImport": "error"
+        "noNamespaceImport": "error",
+        "useTopLevelRegex": "error"
       },
       "complexity": {
         "noExtraBooleanCast": "error",

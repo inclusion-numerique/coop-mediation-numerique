@@ -1,3 +1,5 @@
+const SEPARATEURS_DE_MOTS = /(\s+|['()*[\]’-])/
+
 // List of words to keep in lowercase unless they start the string
 const lowercaseWords = new Set([
   'des',
@@ -26,7 +28,7 @@ export const toTitleCase = (
   options?: ToTitleCaseOptions,
 ): string => {
   // Split the input into words and process each one
-  const words = input.split(/(\s+|['()*[\]’-])/) // Include whitespace, special characters, and brackets in the split array to preserve them
+  const words = input.split(SEPARATEURS_DE_MOTS) // Include whitespace, special characters, and brackets in the split array to preserve them
 
   return words
     .map((word, index) => {

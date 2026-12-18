@@ -1,3 +1,5 @@
+const GROUPE_DE_ROUTES = /^\(.*\)$/
+
 type AccesDeLaPage =
   | 'Public'
   | 'Anonyme'
@@ -50,7 +52,7 @@ const cheminDeLaPage = (fichier: string): string =>
   `/${fichier
     .split('/')
     .slice(0, -1)
-    .filter((segment) => !/^\(.*\)$/.test(segment))
+    .filter((segment) => !GROUPE_DE_ROUTES.test(segment))
     .join('/')}`
 
 const estSousLeChemin = (parent: string) => (chemin: string) =>
