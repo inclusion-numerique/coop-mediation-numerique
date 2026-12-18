@@ -9,7 +9,12 @@ const source = {
   commune: 'Paris',
 }
 
-const trouvee = (score: number): Feature => ({
+const trouvee = (
+  score: number,
+  identifiantBan: { readonly banId?: string } = {
+    banId: 'dc034231-bc6b-4504-8ab8-c7f73880240b',
+  },
+): Feature => ({
   type: 'Feature',
   geometry: { type: 'Point', coordinates: [2.38603, 48.888467] },
   properties: {
@@ -17,7 +22,7 @@ const trouvee = (score: number): Feature => ({
     score,
     housenumber: '21',
     id: '75119_0427_00021',
-    banId: 'dc034231-bc6b-4504-8ab8-c7f73880240b',
+    ...identifiantBan,
     name: '21 Rue des Ardennes',
     postcode: '75019',
     citycode: '75119',
@@ -67,12 +72,7 @@ describe('adresseMainDepuis — adresse retrouvée par la BAN', () => {
   })
 
   it('laisse le code BAN vide quand la BAN n’en donne pas', () => {
-    expect(
-      adresseMainDepuis(source, {
-        ...trouvee(0.95),
-        properties: { ...trouvee(0.95).properties, banId: undefined },
-      }).codeBan,
-    ).toBeNull()
+    expect(adresseMainDepuis(source, trouvee(0.95, {})).codeBan).toBeNull()
   })
 
   it('vide un code INSEE de la BAN qui n’en est pas un', () => {

@@ -45,13 +45,11 @@ const toAdresse = (row: EmployeuseRow): AdresseEmployeuse | null =>
 export const employeuseToDomain = (row: EmployeuseRow): Employeuse => ({
   id: EmployeuseId(row.id),
   denomination:
-    DenominationEmployeuse.safe(row.denominationAntenne ?? '') ??
-    DenominationEmployeuse.safe(row.denominationSirene ?? ''),
-  denominationSirene: DenominationEmployeuse.safe(row.denominationSirene ?? ''),
-  // Stryker disable next-line StringLiteral: toute chaîne qui n'est pas un SIRET est écartée comme la chaîne vide
-  siret: Siret.safe(row.siret ?? ''),
-  // Stryker disable next-line StringLiteral: toute chaîne qui n'est pas un RNA est écartée comme la chaîne vide
-  rna: Rna.safe(row.rna ?? ''),
+    DenominationEmployeuse.safe(row.denominationAntenne) ??
+    DenominationEmployeuse.safe(row.denominationSirene),
+  denominationSirene: DenominationEmployeuse.safe(row.denominationSirene),
+  siret: Siret.safe(row.siret),
+  rna: Rna.safe(row.rna),
   adresse: toAdresse(row),
   contactReferent: ContactReferent(row.contact),
   creation: row.createdAt,

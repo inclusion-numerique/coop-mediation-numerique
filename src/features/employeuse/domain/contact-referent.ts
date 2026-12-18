@@ -27,8 +27,8 @@ const courrielReferent = (
     courriels?.['referent_hierarchique'],
     ...Object.values(courriels ?? {}),
   ]
-    .map((candidat) => lu(CourrielReferent.schema, candidat))
-    .find((courriel) => courriel !== undefined) ?? null
+    .map((candidat) => CourrielReferent.safe(candidat))
+    .find((courriel) => courriel !== null) ?? null
 
 export const ContactReferent = (contact: unknown): ContactReferent => {
   const champs = champsDuContact(contact)
