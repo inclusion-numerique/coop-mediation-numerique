@@ -45,7 +45,7 @@ const basculer = (scenario: Scenario) =>
 export const Apparaitre: Story = {
   name: 'Activer rend visible le profil de ce médiateur',
   args: { mediateurId, visible: false },
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await basculer(scenario)
 
@@ -61,7 +61,7 @@ export const Apparaitre: Story = {
 export const Disparaitre: Story = {
   name: 'Désactiver masque le profil de ce médiateur',
   args: { mediateurId, visible: true },
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await basculer(scenario)
 

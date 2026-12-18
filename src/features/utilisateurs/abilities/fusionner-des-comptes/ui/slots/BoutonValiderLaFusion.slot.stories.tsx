@@ -40,7 +40,7 @@ const quiRepond =
     </ActionTemoin>
   )
 
-const fusionReussie = quiRepond(ServerActionSuccess())
+const fusionReussie = quiRepond(ServerActionSuccess(undefined))
 
 const meta: Meta<typeof BoutonValiderLaFusion> = {
   title: 'Slots/Utilisateurs/Valider la fusion de comptes',

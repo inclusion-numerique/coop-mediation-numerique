@@ -19,8 +19,8 @@ export const ServerActionError = <TCode extends string = never>(
 })
 
 export const ServerActionSuccess = <T = void>(
-  data?: T,
+  data: T,
 ): ServerActionSuccess<T> => ({
   success: true,
-  data: (data ?? undefined) as T,
+  data,
 })
