@@ -34,7 +34,10 @@ export const FiltreStatut = defineModel(
 
 export type FiltreStatut = Model.TypeOf<typeof FiltreStatut>
 
-type StatutFiltrable = Exclude<StatutCompte, { _tag: 'Administrateur' }>
+type StatutFiltrable = Exclude<
+  StatutCompte,
+  { readonly _tag: 'Administrateur' }
+>
 
 const statutParFiltre: Record<(typeof filtresStatut)[number], StatutFiltrable> =
   {

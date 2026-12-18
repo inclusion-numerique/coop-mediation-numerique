@@ -99,9 +99,9 @@ export const courrielsSaisis = (
 ): readonly Courriel[] => (coche ? courrielsValides([adresse]) : [])
 
 export const modalitesAccesSaisies = (saisie: {
-  surPlace?: Coche
-  parTelephone?: Coche
-  parMail?: Coche
+  readonly surPlace?: Coche
+  readonly parTelephone?: Coche
+  readonly parMail?: Coche
 }): ModaliteAcces[] => [
   ...(saisie.surPlace ? [ModaliteAcces.SePresenter] : []),
   ...(saisie.parTelephone ? [ModaliteAcces.Telephoner] : []),
@@ -109,12 +109,12 @@ export const modalitesAccesSaisies = (saisie: {
 ]
 
 export type AdresseSaisie = {
-  nom: string
-  commune: string
-  codePostal: string
-  codeInsee: string
-  latitude: number
-  longitude: number
+  readonly nom: string
+  readonly commune: string
+  readonly codePostal: string
+  readonly codeInsee: string
+  readonly latitude: number
+  readonly longitude: number
 }
 
 export const complementAdresseSaisi = siNonVide(ComplementAdresse.safe)

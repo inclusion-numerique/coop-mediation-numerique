@@ -85,10 +85,10 @@ export const planifier = ({
   existant,
   maintenant,
 }: {
-  coordinateurId: CoordinateurId
-  candidats: readonly Courriel[]
-  existant: Existant
-  maintenant: Date
+  readonly coordinateurId: CoordinateurId
+  readonly candidats: readonly Courriel[]
+  readonly existant: Existant
+  readonly maintenant: Date
 }): Result<
   Planification,
   AucuneInvitationAEnvoyer | PlafondDInvitationsAtteint

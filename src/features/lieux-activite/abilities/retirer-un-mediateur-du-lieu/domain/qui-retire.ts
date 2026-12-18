@@ -12,10 +12,10 @@ export const quiRetire = ({
   estAdministrateur,
   coordonneLeMediateurRetire,
 }: {
-  mediateurRetire: MediateurId
-  mediateurDeLAuteur: MediateurId | null
-  estAdministrateur: boolean
-  coordonneLeMediateurRetire: boolean
+  readonly mediateurRetire: MediateurId
+  readonly mediateurDeLAuteur: MediateurId | null
+  readonly estAdministrateur: boolean
+  readonly coordonneLeMediateurRetire: boolean
 }): QuiRetire => {
   if (mediateurDeLAuteur === mediateurRetire)
     return { _tag: 'LeMediateurLuiMeme' }

@@ -47,8 +47,8 @@ export const nomAfficheDepuisLIdentite = ({
   prenom,
   nom,
 }: {
-  prenom?: string | null
-  nom?: string | null
+  readonly prenom?: string | null
+  readonly nom?: string | null
 }): string => [prenom, nom].filter(Boolean).join(' ') || 'Bénéficiaire anonyme'
 
 export const nomAfficheDuBeneficiaire = (beneficiaire: Beneficiaire) =>
@@ -86,10 +86,10 @@ export const toBeneficiaireIdentifie = (
     creation,
     modification,
   }: {
-    id: BeneficiaireId
-    mediateurId: MediateurId
-    creation: Date
-    modification: Date
+    readonly id: BeneficiaireId
+    readonly mediateurId: MediateurId
+    readonly creation: Date
+    readonly modification: Date
   },
 ): BeneficiaireIdentifie => ({
   id,

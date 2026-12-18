@@ -47,10 +47,10 @@ export const ContactReferent = (contact: unknown): ContactReferent => {
 export const referentAffichage = (
   contact: ContactReferent,
 ): {
-  aUnReferent: boolean
-  nomReferent: string | null
-  courrielReferent: string | null
-  telephoneReferent: string | null
+  readonly aUnReferent: boolean
+  readonly nomReferent: string | null
+  readonly courrielReferent: string | null
+  readonly telephoneReferent: string | null
 } =>
   contact._tag === 'renseigne'
     ? {

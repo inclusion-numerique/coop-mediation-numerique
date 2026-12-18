@@ -4,75 +4,84 @@ import type { ProfilDInscription } from './profil-d-inscription'
 import type { RoleDeLaSession } from './role-de-la-session'
 
 export type UtilisateurDeLaSession = {
-  id: CompteDeLaSessionId
-  firstName: string | null
-  lastName: string | null
-  name: string | null
-  email: CourrielDeLaSession
-  phone: string | null
-  siret: string | null
-  role: RoleDeLaSession
-  isFixture: boolean
-  profilInscription: ProfilDInscription | null
-  acceptationCgu: Date | null
-  timezone: string
-  isConseillerNumerique: boolean
-  emailVerified: string | null
-  created: string | null
-  updated: string | null
-  hasSeenOnboarding: string | null
-  inscriptionValidee: string | null
-  lieuxActiviteRenseignes: string | null
-  usurper: { id: string } | null
-  emplois: {
-    id: string
-    structure: { nom: string | null; codeInsee: string | null }
+  readonly id: CompteDeLaSessionId
+  readonly firstName: string | null
+  readonly lastName: string | null
+  readonly name: string | null
+  readonly email: CourrielDeLaSession
+  readonly phone: string | null
+  readonly siret: string | null
+  readonly role: RoleDeLaSession
+  readonly isFixture: boolean
+  readonly profilInscription: ProfilDInscription | null
+  readonly acceptationCgu: Date | null
+  readonly timezone: string
+  readonly isConseillerNumerique: boolean
+  readonly emailVerified: string | null
+  readonly created: string | null
+  readonly updated: string | null
+  readonly hasSeenOnboarding: string | null
+  readonly inscriptionValidee: string | null
+  readonly lieuxActiviteRenseignes: string | null
+  readonly usurper: { readonly id: string } | null
+  readonly emplois: {
+    readonly id: string
+    readonly structure: {
+      readonly nom: string | null
+      readonly codeInsee: string | null
+    }
   }[]
-  mediateur:
-    | ({ id: string; isVisible: boolean } & {
-        coordinations: {
-          coordinateur: {
-            id: string
-            user: { name: string | null }
-            mediateursCoordonnes: {
-              id: string
-              mediateurId: string
-              suppression: Date | null
+  readonly mediateur:
+    | ({ readonly id: string; readonly isVisible: boolean } & {
+        readonly coordinations: {
+          readonly coordinateur: {
+            readonly id: string
+            readonly user: { readonly name: string | null }
+            readonly mediateursCoordonnes: {
+              readonly id: string
+              readonly mediateurId: string
+              readonly suppression: Date | null
             }[]
           }
         }[]
-        _count: { enActivite: number }
+        readonly _count: { readonly enActivite: number }
       })
     | null
-  coordinateur:
-    | ({ id: string } & {
-        mediateursCoordonnes: { mediateurId: string }[]
-        ancienMediateursCoordonnes: { mediateurId: string }[]
+  readonly coordinateur:
+    | ({ readonly id: string } & {
+        readonly mediateursCoordonnes: { readonly mediateurId: string }[]
+        readonly ancienMediateursCoordonnes: { readonly mediateurId: string }[]
       })
     | null
-  rdvAccount:
+  readonly rdvAccount:
     | ({
-        id: number
-        error: string | null
-        includeRdvsInActivitesList: boolean
-        invalidWebhookOrganisationIds: number[]
+        readonly id: number
+        readonly error: string | null
+        readonly includeRdvsInActivitesList: boolean
+        readonly invalidWebhookOrganisationIds: number[]
       } & {
-        hasOauthTokens: boolean
-        deconnexion: string | null
-        jetonDAcces: boolean
-        created: string | null
-        updated: string | null
-        lastSynced: string | null
-        syncFrom: string | null
-        organisations: { id: number; name: string; email: string | null }[]
+        readonly hasOauthTokens: boolean
+        readonly deconnexion: string | null
+        readonly jetonDAcces: boolean
+        readonly created: string | null
+        readonly updated: string | null
+        readonly lastSynced: string | null
+        readonly syncFrom: string | null
+        readonly organisations: {
+          readonly id: number
+          readonly name: string
+          readonly email: string | null
+        }[]
       })
     | null
 }
 
-export const aUneStructureEmployeuse = <T extends { emplois: unknown[] }>(
+export const aUneStructureEmployeuse = <
+  T extends { readonly emplois: unknown[] },
+>(
   user: T,
 ): user is T & {
-  emplois: [T['emplois'][number], ...T['emplois'][number][]]
+  readonly emplois: [T['emplois'][number], ...T['emplois'][number][]]
 } => {
   return user.emplois.length > 0
 }

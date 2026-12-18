@@ -29,7 +29,7 @@ export type DerniereModification =
 export const ModifieParUtilisateur = (
   date: Date,
   par: UtilisateurId,
-): Extract<DerniereModification, { _tag: 'ParUtilisateur' }> => ({
+): Extract<DerniereModification, { readonly _tag: 'ParUtilisateur' }> => ({
   _tag: 'ParUtilisateur',
   date,
   par,
@@ -38,7 +38,7 @@ export const ModifieParUtilisateur = (
 export const ModifieParSource = (
   date: Date,
   source: SourceCartographie,
-): Extract<DerniereModification, { _tag: 'ParSource' }> => ({
+): Extract<DerniereModification, { readonly _tag: 'ParSource' }> => ({
   _tag: 'ParSource',
   date,
   source,
@@ -46,7 +46,7 @@ export const ModifieParSource = (
 
 export const ModificationInconnue = (
   date: Date,
-): Extract<DerniereModification, { _tag: 'Inconnue' }> => ({
+): Extract<DerniereModification, { readonly _tag: 'Inconnue' }> => ({
   _tag: 'Inconnue',
   date,
 })

@@ -29,8 +29,8 @@ export const profilDuMediateur = ({
   estCoordinateur,
   estConseillerNumerique,
 }: {
-  estCoordinateur: boolean
-  estConseillerNumerique: boolean
+  readonly estCoordinateur: boolean
+  readonly estConseillerNumerique: boolean
 }): ProfilDuMediateur =>
   ProfilDuMediateur(
     (estCoordinateur ? profilDuCoordinateur : profilDeMediation)(

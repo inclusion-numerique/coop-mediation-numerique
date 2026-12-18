@@ -3,7 +3,7 @@ import type { UtilisateurDeLaSession } from '@/features/authentification/domain/
 export type UtilisateurMediateur<
   T extends Pick<UtilisateurDeLaSession, 'mediateur'> = UtilisateurDeLaSession,
 > = T & {
-  mediateur: Exclude<T['mediateur'], null>
+  readonly mediateur: Exclude<T['mediateur'], null>
 }
 
 export type UtilisateurCoordinateur<
@@ -12,7 +12,7 @@ export type UtilisateurCoordinateur<
     'coordinateur'
   > = UtilisateurDeLaSession,
 > = T & {
-  coordinateur: Exclude<T['coordinateur'], null>
+  readonly coordinateur: Exclude<T['coordinateur'], null>
 }
 
 export type UtilisateurConseillerNumerique<
@@ -21,7 +21,7 @@ export type UtilisateurConseillerNumerique<
     'isConseillerNumerique'
   > = UtilisateurDeLaSession,
 > = T & {
-  isConseillerNumerique: true
+  readonly isConseillerNumerique: true
 }
 
 export const estMediateur = <

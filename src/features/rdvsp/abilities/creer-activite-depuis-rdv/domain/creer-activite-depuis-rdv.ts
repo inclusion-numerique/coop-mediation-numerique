@@ -31,9 +31,9 @@ const verifierRdv = ({
   compte,
   rdvId,
 }: {
-  rdv: RdvPourActivite | null
-  compte: CompteRdv | null
-  rdvId: RdvId
+  readonly rdv: RdvPourActivite | null
+  readonly compte: CompteRdv | null
+  readonly rdvId: RdvId
 }): Result<RdvPourActivite, EchecDeCreerActiviteDepuisRdv> => {
   if (compte === null) {
     return failure(CompteNonLie(null))

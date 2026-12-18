@@ -21,10 +21,10 @@ export const PeriodeEmploi = ({
   rupture,
   maintenant,
 }: {
-  debut: Date | null
-  fin: Date | null
-  rupture: Date | null
-  maintenant: Date
+  readonly debut: Date | null
+  readonly fin: Date | null
+  readonly rupture: Date | null
+  readonly maintenant: Date
 }): PeriodeEmploi => {
   if (rupture && rupture < maintenant) {
     return { _tag: 'terminee', debut, fin: rupture }

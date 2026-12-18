@@ -72,5 +72,5 @@ export type ModificationLieu =
 
 export type Modification<Section extends SectionDeLaFiche['_tag']> = Extract<
   ModificationLieu,
-  { _tag: Section }
+  { readonly _tag: Section }
 >

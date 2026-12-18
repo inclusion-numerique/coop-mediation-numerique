@@ -12,7 +12,7 @@ export type LienDEquipe =
   | { readonly _tag: 'AncienMembre'; readonly depuis: Date; readonly fin: Date }
   | { readonly _tag: 'Membre' }
 
-type Terminee = Extract<AdhesionLue, { _tag: 'Terminee' }>
+type Terminee = Extract<AdhesionLue, { readonly _tag: 'Terminee' }>
 
 const plusRecente = (
   derniere: Terminee | null,
@@ -29,10 +29,10 @@ export const lienDEquipe = ({
   adhesions,
   invitationEnCours,
 }: {
-  lecteur: Extract<Lecteur, { _tag: 'Coordinateur' }>
-  acteur: Acteur
-  adhesions: readonly AdhesionLue[]
-  invitationEnCours: Date | null
+  readonly lecteur: Extract<Lecteur, { readonly _tag: 'Coordinateur' }>
+  readonly acteur: Acteur
+  readonly adhesions: readonly AdhesionLue[]
+  readonly invitationEnCours: Date | null
 }): LienDEquipe => {
   if (acteur.acteurId === lecteur.acteurId) return { _tag: 'NonCoordonnable' }
   if (adhesions.some(({ _tag }) => _tag === 'EnCours'))

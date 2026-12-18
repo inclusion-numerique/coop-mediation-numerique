@@ -18,23 +18,20 @@ export const planifierModele = <T, Id>({
   aIgnorer,
   importInitial,
 }: {
-  recus: readonly T[]
-  connus: ReadonlyMap<Id, T>
-  cle: (element: T) => Id
-  modifie: (connu: T, recu: T) => boolean
-  dejaTraites: ReadonlySet<Id>
-  aIgnorer: ReadonlySet<Id>
-  importInitial: (element: T) => boolean
+  readonly recus: readonly T[]
+  readonly connus: ReadonlyMap<Id, T>
+  readonly cle: (element: T) => Id
+  readonly modifie: (connu: T, recu: T) => boolean
+  readonly dejaTraites: ReadonlySet<Id>
+  readonly aIgnorer: ReadonlySet<Id>
+  readonly importInitial: (element: T) => boolean
 }): PlanModele<T> => {
   const tous = [
-    ...recus
-      .reduce((accumulateur, element) => {
-        const identifiant = cle(element)
-        return dejaTraites.has(identifiant)
-          ? accumulateur
-          : accumulateur.set(identifiant, element)
-      }, new Map<Id, T>())
-      .values(),
+    ...new Map(
+      recus
+        .filter((element) => !dejaTraites.has(cle(element)))
+        .map((element): readonly [Id, T] => [cle(element), element]),
+    ).values(),
   ]
   const uniques = tous.filter((element) => !aIgnorer.has(cle(element)))
   const aCreer = uniques.filter((element) => !connus.has(cle(element)))

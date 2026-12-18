@@ -119,8 +119,8 @@ export const PresentationDetailSaisi = z
 export const CaseCochee = z.boolean().nullish()
 
 export const adresseReconnue: [
-  (data: { adresseBan?: AdresseSaisie }) => boolean,
-  { message: string; path: (string | number)[] },
+  (data: { readonly adresseBan?: AdresseSaisie }) => boolean,
+  { readonly message: string; readonly path: (string | number)[] },
 ] = [
   ({ adresseBan }) =>
     adresseBan == null || adresseSaisie(adresseBan, null) != null,
@@ -133,10 +133,10 @@ export const adresseReconnue: [
 
 export const commentaireAdosseAUnCreneau: [
   (data: {
-    openingHours?: Schedule | undefined
-    horairesComment?: string | null | undefined
+    readonly openingHours?: Schedule | undefined
+    readonly horairesComment?: string | null | undefined
   }) => boolean,
-  { message: string; path: (string | number)[] },
+  { readonly message: string; readonly path: (string | number)[] },
 ] = [
   ({ openingHours, horairesComment }) =>
     nonVide(horairesComment) == null ||

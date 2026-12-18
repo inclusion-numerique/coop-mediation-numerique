@@ -10,7 +10,7 @@ export type StatistiquesSur30Jours = {
 }
 
 export type RelationDEquipe =
-  | Exclude<LienDEquipe, { _tag: 'Membre' }>
+  | Exclude<LienDEquipe, { readonly _tag: 'Membre' }>
   | {
       readonly _tag: 'Membre'
       readonly statistiques: StatistiquesSur30Jours

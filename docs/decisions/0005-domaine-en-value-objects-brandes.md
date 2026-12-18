@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-11-17
+date: 2026-12-18
 decision-makers:
   - Marc Gavanier
 ---
@@ -65,10 +65,19 @@ son entrée et rend la valeur brandée, ou lève une exception.
 
 - Un booléen qui conditionne d'autres champs devient une union discriminée.
 - Deux champs qui codent un seul état deviennent une union.
-- Un `null` qui cache un état devient une union. Un `null` qui est une valeur
-  d'enum devient cette valeur.
+- Le domaine ne connaît pas `null`. Une absence qui cache un état devient une
+  union discriminée ; une absence réelle, une propriété facultative ; un
+  `null` qui était une valeur d'enum devient cette valeur. Un `null`, même
+  réservé aux absences réelles, se confond avec « non renseigné » ou « non
+  communiqué » dès qu'il traverse une couche : la règle sans exception ne
+  demande pas de juger chaque cas.
 - Des champs toujours utilisés ensemble forment un value object composite.
-- Tous les champs d'une entité sont `readonly`.
+- Toute propriété d'un type du domaine est `readonly`, et le domaine ne
+  modifie aucune valeur : il en rend une nouvelle.
+
+Le linter vérifie ces trois points sur le domaine. Des fichiers du domaine
+portent encore des `null` : ils sont exclus de la règle sur `null`. Retirer ces
+`null` et leurs exclusions : cible à atteindre, ticket à ouvrir.
 
 ### Le domaine est pur
 
@@ -90,6 +99,8 @@ Le dossier `db` de la feature traduit entre Prisma et le domaine :
 ### Consequences
 
 - Good, because une valeur du domaine a été validée, par construction.
+- Good, because une absence a une seule forme dans le domaine, que le
+  compilateur oblige à traiter.
 - Good, because le compilateur refuse de passer un identifiant de médiateur là
   où un identifiant de bénéficiaire est attendu.
 - Good, because les combinaisons de colonnes incohérentes n'ont plus de
@@ -104,6 +115,9 @@ Le dossier `db` de la feature traduit entre Prisma et le domaine :
   tolérante du smart constructor pour les lectures qui doivent le rester.
 - Bad, because plus de code : un fichier par value object, un transfert et son
   test par entité.
+- Bad, because la traduction de `null` vers une union ou une propriété
+  facultative s'écrit dans chaque transfert, et le domaine existant doit
+  être repris feature par feature.
 - Bad, because indexer une table par une valeur brandée ne compile pas
   directement. Les enums de la feature bénéficiaire ont perdu leur brand pour
   cette raison ; les features plus récentes gardent le brand et lisent leurs
@@ -153,3 +167,5 @@ transfert et tests aller-retour) sont dans la section 2 des
 
 - 2026-11-17, Marc Gavanier : rédaction de l'ADR a posteriori, d'après
   l'historique git.
+- 2026-12-18, Marc Gavanier : révision, plus aucun `null` dans le domaine,
+  propriétés `readonly` et absence de mutation vérifiées par le linter.

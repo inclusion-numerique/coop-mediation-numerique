@@ -168,12 +168,11 @@ A failed action returns only a code, never a text (ADR 0028): the domain error's
 
 ### Entity Types
 
-- All fields `readonly`
-- No `string | null` — use branded value objects
+- All properties `readonly`, and no mutation in the domain (Biome, `domaine-immuable.grit`)
+- No `null` in the domain: a discriminated union when the absence hides a state, an optional property for a genuine absence (Biome, `domaine-sans-null.grit`; files still carrying `null` are listed as exceptions in its override)
 - If a boolean partitions fields → discriminated union (e.g. `anonyme: true/false`)
 - If two fields encode one state → discriminated union (e.g. `ContactTelephone`)
-- If null = an enum value → use the enum default, not null (e.g. `Genre('NonCommunique')`)
-- `| null` only for genuine absence with no hidden semantics
+- If an absence is an enum value → use the enum default (e.g. `Genre('NonCommunique')`)
 
 ### Domain Functions
 

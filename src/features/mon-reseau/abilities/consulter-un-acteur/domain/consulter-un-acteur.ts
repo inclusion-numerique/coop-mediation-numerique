@@ -19,7 +19,7 @@ import { lienDEquipe } from './relation-d-equipe'
 import { statutDActivitePublic } from './statut-d-activite-public'
 
 const relationAvec = async (
-  lecteur: Extract<Lecteur, { _tag: 'Coordinateur' }>,
+  lecteur: Extract<Lecteur, { readonly _tag: 'Coordinateur' }>,
   acteur: Acteur,
   maintenant: Date,
   { lireLesLiensDEquipe, lireLesStatistiquesSur30Jours }: LecturesDuRegard,
