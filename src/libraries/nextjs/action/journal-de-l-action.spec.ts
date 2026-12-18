@@ -13,8 +13,9 @@ describe('journalDeLAction', () => {
 
   it('journalise un succès au niveau info', () => {
     expect(
-      journalDeLAction('activites:creer-une-activite')(ServerActionSuccess())
-        .level,
+      journalDeLAction('activites:creer-une-activite')(
+        ServerActionSuccess(undefined),
+      ).level,
     ).toBe('info')
   })
 
