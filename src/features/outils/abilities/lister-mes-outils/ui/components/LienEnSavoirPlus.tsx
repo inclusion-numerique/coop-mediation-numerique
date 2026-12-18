@@ -36,12 +36,13 @@ export const LienEnSavoirPlus = ({
       onClick: () => mesurerLesOutils(mesureDuLienEnSavoirPlus(slug)),
     }}
     iconId="fr-icon-information-line"
-    children={
+    {...actionButton}
+  >
+    {actionButton?.children ?? (
       <>
         En savoir plus
         <span className="fr-sr-only"> à propos de {title}</span>
       </>
-    }
-    {...actionButton}
-  />
+    )}
+  </Button>
 )

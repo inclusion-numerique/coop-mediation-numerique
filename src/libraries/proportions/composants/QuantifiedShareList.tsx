@@ -68,8 +68,7 @@ export const QuantifiedShareList = ({
   const maxProportion = useMemo(
     () =>
       quantifiedShares.reduce(
-        (max, quantifiedShare) =>
-          quantifiedShare.proportion > max ? quantifiedShare.proportion : max,
+        (max, quantifiedShare) => Math.max(quantifiedShare.proportion, max),
         0,
       ),
     [quantifiedShares],

@@ -27,7 +27,10 @@ type CustomNavProps = {
   defaultEndDate?: Date | undefined
 }
 
-const CustomNav = ({ selected, minDate, defaultEndDate }: CustomNavProps) => {
+const BornesDeLaNavigation = createContext<CustomNavProps>({})
+
+const CustomNav = () => {
+  const { selected, minDate, defaultEndDate } = useContext(BornesDeLaNavigation)
   const { goToMonth, previousMonth, nextMonth, months } = useDayPicker()
 
   const firstDisplayedMonth = months[0]?.date
@@ -198,63 +201,60 @@ export const DateRangePicker = ({
   maxDate,
   defaultEndDate,
 }: DateRangePickerProps) => (
-  <DayPicker
-    className="fr-position-relative"
-    mode="range"
-    {...(value === undefined ? {} : { selected: value })}
-    {...(onChange === undefined ? {} : { onSelect: onChange })}
-    numberOfMonths={2}
-    locale={francais}
-    {...moisAffichePourLaFin(value?.to ?? defaultEndDate)}
-    captionLayout="dropdown"
-    {...(minDate === undefined ? {} : { startMonth: minDate })}
-    {...(maxDate === undefined ? {} : { endMonth: maxDate })}
-    disabled={[
-      ...(minDate ? [{ before: minDate }] : []),
-      ...(maxDate ? [{ after: maxDate }] : []),
-    ]}
-    showOutsideDays={false}
-    formatters={{ formatWeekdayName }}
-    labels={{
-      labelDayButton: annonceDuJour,
-    }}
-    components={{
-      MonthCaption: EnTeteDuMois,
-      MonthsDropdown: ListeDesMois,
-      YearsDropdown: ListeDesAnnees,
-      Weekdays: EnTetesDesJours,
-      Weekday: EnTeteDuJour,
-      Day: CaseDuJour,
-      Nav: () => (
-        <CustomNav
-          selected={value}
-          minDate={minDate}
-          defaultEndDate={defaultEndDate}
-        />
-      ),
-    }}
-    classNames={{
-      root: 'selecteur-de-periode',
-      months: 'fr-flex fr-direction-column fr-direction-md-row fr-flex-gap-6v',
-      month: 'fr-flex fr-direction-column fr-flex-gap-1v',
-      month_caption: 'fr-flex fr-justify-content-center',
-      caption_label: 'fr-display-none',
-      dropdowns: 'fr-flex fr-flex-gap-1v fr-align-items-center',
-      dropdown: 'selecteur-de-periode__liste-deroulante',
-      weekdays: 'fr-flex',
-      weekday:
-        'fr-flex fr-align-items-center fr-justify-content-center fr-text--bold fr-text--uppercase selecteur-de-periode__jour-de-la-semaine',
-      weeks: 'fr-flex fr-direction-column',
-      week: 'fr-flex',
-      day: 'fr-flex fr-align-items-center fr-justify-content-center selecteur-de-periode__jour',
-      day_button: 'selecteur-de-periode__bouton-du-jour',
-      selected: 'selecteur-de-periode__jour--selectionne',
-      range_start: 'selecteur-de-periode__jour--debut',
-      range_end: 'selecteur-de-periode__jour--fin',
-      range_middle: 'selecteur-de-periode__jour--milieu',
-      today: 'selecteur-de-periode__jour--aujourd-hui',
-      outside: 'selecteur-de-periode__jour--hors-du-mois',
-      disabled: 'selecteur-de-periode__jour--desactive',
-    }}
-  />
+  <BornesDeLaNavigation value={{ selected: value, minDate, defaultEndDate }}>
+    <DayPicker
+      className="fr-position-relative"
+      mode="range"
+      {...(value === undefined ? {} : { selected: value })}
+      {...(onChange === undefined ? {} : { onSelect: onChange })}
+      numberOfMonths={2}
+      locale={francais}
+      {...moisAffichePourLaFin(value?.to ?? defaultEndDate)}
+      captionLayout="dropdown"
+      {...(minDate === undefined ? {} : { startMonth: minDate })}
+      {...(maxDate === undefined ? {} : { endMonth: maxDate })}
+      disabled={[
+        ...(minDate ? [{ before: minDate }] : []),
+        ...(maxDate ? [{ after: maxDate }] : []),
+      ]}
+      showOutsideDays={false}
+      formatters={{ formatWeekdayName }}
+      labels={{
+        labelDayButton: annonceDuJour,
+      }}
+      components={{
+        MonthCaption: EnTeteDuMois,
+        MonthsDropdown: ListeDesMois,
+        YearsDropdown: ListeDesAnnees,
+        Weekdays: EnTetesDesJours,
+        Weekday: EnTeteDuJour,
+        Day: CaseDuJour,
+        Nav: CustomNav,
+      }}
+      classNames={{
+        root: 'selecteur-de-periode',
+        months:
+          'fr-flex fr-direction-column fr-direction-md-row fr-flex-gap-6v',
+        month: 'fr-flex fr-direction-column fr-flex-gap-1v',
+        month_caption: 'fr-flex fr-justify-content-center',
+        caption_label: 'fr-display-none',
+        dropdowns: 'fr-flex fr-flex-gap-1v fr-align-items-center',
+        dropdown: 'selecteur-de-periode__liste-deroulante',
+        weekdays: 'fr-flex',
+        weekday:
+          'fr-flex fr-align-items-center fr-justify-content-center fr-text--bold fr-text--uppercase selecteur-de-periode__jour-de-la-semaine',
+        weeks: 'fr-flex fr-direction-column',
+        week: 'fr-flex',
+        day: 'fr-flex fr-align-items-center fr-justify-content-center selecteur-de-periode__jour',
+        day_button: 'selecteur-de-periode__bouton-du-jour',
+        selected: 'selecteur-de-periode__jour--selectionne',
+        range_start: 'selecteur-de-periode__jour--debut',
+        range_end: 'selecteur-de-periode__jour--fin',
+        range_middle: 'selecteur-de-periode__jour--milieu',
+        today: 'selecteur-de-periode__jour--aujourd-hui',
+        outside: 'selecteur-de-periode__jour--hors-du-mois',
+        disabled: 'selecteur-de-periode__jour--desactive',
+      }}
+    />
+  </BornesDeLaNavigation>
 )

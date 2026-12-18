@@ -7,7 +7,7 @@ import {
 } from '@/libraries/ui/primitives'
 import { useFieldContext } from '../form-context'
 
-export type ComboBoxData<TItem, TPayload = {}> = ComboBoxBaseData<
+export type ComboBoxData<TItem, TPayload = object> = ComboBoxBaseData<
   TItem,
   TPayload
 > & {

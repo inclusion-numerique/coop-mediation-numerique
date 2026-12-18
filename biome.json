@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -21,13 +21,14 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "none",
+      "preset": "recommended",
       "a11y": {
         "recommended": true,
         "noRedundantRoles": "off"
       },
       "performance": {
-        "noReExportAll": "error"
+        "noReExportAll": "error",
+        "noImgElement": "off"
       },
       "complexity": {
         "noExtraBooleanCast": "error",
@@ -258,6 +259,73 @@
           "a11y": {
             "noInteractiveElementToNoninteractiveRole": "off",
             "useAriaPropsSupportedByRole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/app/coop/(sidemenu-layout)/(accueil-coop)/page.tsx",
+        "src/features/utilisateurs/abilities/fusionner-des-comptes/implementations/prisma/fusionner.mutation.ts",
+        "src/libraries/ui/components/modal/create-dynamic-modal.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noComponentHookFactories": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/features/activites/abilities/lister-les-activites-de-coordination/ui/components/DetailDeCoordinationModale.tsx",
+        "src/features/activites/ui/components/DetailDeLActiviteModale.tsx",
+        "src/features/beneficiaire/abilities/consulter-beneficiaire/ui/components/BeneficiaireNotes.tsx",
+        "src/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/components/vues/VueDescription.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "security": {
+            "noDangerouslySetInnerHtml": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/forms/CraPartenariatForm.tsx",
+        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ImportBeneficiairesAnalyseContent.tsx",
+        "src/libraries/ui/components/Stars.tsx",
+        "src/libraries/ui/components/administration/AdministrationInlineLabelsValues.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noArrayIndexKey": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/styles/components/graphique.css"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnknownProperty": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/styles/**/*.css", "docs/documentation.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
           }
         }
       }

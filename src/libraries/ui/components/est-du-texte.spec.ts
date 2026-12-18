@@ -12,6 +12,8 @@ describe('contenu fait de texte', () => {
   })
 
   it('ne reconnaît pas un élément', () => {
-    expect(estDuTexte(['Bonjour', createElement('strong')])).toBe(false)
+    expect(
+      estDuTexte(['Bonjour', createElement('strong', { key: 'gras' })]),
+    ).toBe(false)
   })
 })
