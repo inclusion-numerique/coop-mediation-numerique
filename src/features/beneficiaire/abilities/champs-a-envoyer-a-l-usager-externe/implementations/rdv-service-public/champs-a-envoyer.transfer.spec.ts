@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
+import { Email } from '@/features/beneficiaire/domain/email'
 import { Nom } from '@/features/beneficiaire/domain/nom'
+import { Prenom } from '@/features/beneficiaire/domain/prenom'
 import { Telephone } from '@/libraries/telephone'
 import { champsAEnvoyerBruts } from './champs-a-envoyer.transfer'
 
@@ -34,5 +36,14 @@ describe('champs à envoyer, en valeurs simples', () => {
         residence: { adresse: Adresse('3 rue des Lilas'), commune: null },
       }),
     ).toStrictEqual({ adresse: Adresse('3 rue des Lilas') })
+  })
+
+  it('rend le prénom et le courriel, sans résidence quand elle ne change pas', () => {
+    expect(
+      champsAEnvoyerBruts({
+        prenom: Prenom('Léa'),
+        email: Email('lea@example.fr'),
+      }),
+    ).toStrictEqual({ prenom: 'Léa', email: 'lea@example.fr' })
   })
 })

@@ -19,11 +19,6 @@ export type BeneficiaireFusionneLu = {
   readonly invalides: readonly string[]
 }
 
-const decode = <Brut, Decode>(
-  brut: Brut | null,
-  safe: (valeur: Brut) => Decode | null,
-): Decode | null => (brut === null ? null : safe(brut))
-
 const invalide = (brut: unknown, decode: unknown): boolean =>
   brut !== null && decode === null
 
@@ -33,16 +28,13 @@ export const versBeneficiaireFusionne = (
 ): BeneficiaireFusionneLu => {
   const beneficiaire: MergedBeneficiaire = {
     id: BeneficiaireId(ligne.id),
-    nom: decode(ligne.nom, Nom.safe),
-    prenom: decode(ligne.prenom, Prenom.safe),
-    email: decode(ligne.email, Email.safe),
-    telephone: decode(ligne.telephone, Telephone.safe),
+    nom: Nom.safe(ligne.nom),
+    prenom: Prenom.safe(ligne.prenom),
+    email: Email.safe(ligne.email),
+    telephone: Telephone.safe(ligne.telephone),
     mediateurId: MediateurId(ligne.mediateurId),
-    adresse: ligne.adresse === null ? null : Adresse.safe(ligne.adresse),
-    anneeNaissance: decode(
-      ligne.anneeNaissance,
-      AnneeNaissance(maintenant).safe,
-    ),
+    adresse: Adresse.safe(ligne.adresse),
+    anneeNaissance: AnneeNaissance(maintenant).safe(ligne.anneeNaissance),
     commune: ligne.commune,
   }
   return {

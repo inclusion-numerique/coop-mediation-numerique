@@ -1,30 +1,11 @@
 import { prismaClient } from '@/configuration/prisma'
-import type {
-  DonneesDeLaFiche,
-  FicheMiseAJour,
-} from '@/features/beneficiaire/domain/champs-partages'
+import type { FicheMiseAJour } from '@/features/beneficiaire/domain/champs-partages'
 import {
   attraperEnEchecTechnique,
   type EchecTechnique,
   type Result,
 } from '@/libraries/result'
-
-export const colonnesDeLaFiche = ({
-  residence,
-  telephone,
-  ...donnees
-}: DonneesDeLaFiche) => ({
-  ...donnees,
-  ...(telephone === undefined ? {} : { telephone, pasDeTelephone: false }),
-  ...(residence === undefined ? {} : { adresse: residence.adresse }),
-  ...(residence?.commune == null
-    ? {}
-    : {
-        commune: residence.commune.commune,
-        communeCodePostal: residence.commune.codePostal,
-        communeCodeInsee: residence.commune.codeInsee,
-      }),
-})
+import { colonnesDeLaFiche } from './fiche-liee.transfer'
 
 export const mettreAJourLaFicheLiee: (
   miseAJour: FicheMiseAJour & { readonly maintenant: Date },

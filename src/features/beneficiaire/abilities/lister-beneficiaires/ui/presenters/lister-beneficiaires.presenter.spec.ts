@@ -101,7 +101,31 @@ describe('presentMesBeneficiaires', () => {
   })
 })
 
+describe('pages de la liste des bénéficiaires', () => {
+  it('ne pagine pas une liste qui tient sur une page', () => {
+    expect(
+      presentMesBeneficiaires(paginated([beneficiaireListItem()], 20, 1, 20)),
+    ).toMatchObject({ pagination: { totalPages: 1, hasMultiplePages: false } })
+  })
+})
+
 describe('resumeDeLaListe', () => {
+  it('annonce au singulier un seul bénéficiaire', () => {
+    expect(
+      resumeDeLaListe({
+        tag: 'results',
+        rows: [],
+        pagination: {
+          currentPage: 1,
+          pageSize: 50,
+          totalItems: 1,
+          totalPages: 1,
+          hasMultiplePages: false,
+        },
+      }),
+    ).toBe('1 bénéficiaire dans la liste')
+  })
+
   it('annonce le nombre de bénéficiaires trouvés', () => {
     expect(
       resumeDeLaListe({

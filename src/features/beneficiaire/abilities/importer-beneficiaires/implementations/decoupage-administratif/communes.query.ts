@@ -54,7 +54,7 @@ export const communesDeResidence = (): readonly Commune[] =>
     versCommune(commune, commune.codesPostaux),
   )
 
-const chargerLesCommunes = once((): ReadonlyMap<string, Commune> => {
+export const communesParCode = (): ReadonlyMap<string, Commune> => {
   const parCode = new Map(
     residencesDuDecoupage().map((commune) => [commune.code, commune]),
   )
@@ -65,7 +65,9 @@ const chargerLesCommunes = once((): ReadonlyMap<string, Commune> => {
       versCommune(commune, parCode.get(commune.chefLieu ?? '')?.codesPostaux),
     )
   return new Map([...anciennes, ...communesDeResidence()].map(avecSonCode))
-})
+}
+
+const chargerLesCommunes = once(communesParCode)
 
 export const clientDesCommunes = () => {
   const communes = chargerLesCommunes()

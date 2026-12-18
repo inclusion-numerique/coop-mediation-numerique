@@ -23,6 +23,9 @@ describe('e-mail générique', () => {
     'aucun@aucun.fr',
     'x@no.fr',
     'xx@xx.fr',
+    'noemeail@gmail.com',
+    'prenom.nom@gmail.com',
+    'contact@courriel.fr',
   ])('tient pour générique %s', (email) => {
     expect(estUnEmailGenerique(Email(email))).toBe(true)
   })

@@ -85,4 +85,12 @@ describe('ImporterBeneficiairesValidation', () => {
     })
     expect(beneficiaire?.genre).toBe('Masculin')
   })
+
+  it('reprend l’année de naissance déjà analysée', () => {
+    expect(
+      importe([
+        row({ prenom: 'Jean', nom: 'Dupont' }, { anneeNaissance: 1970 }),
+      ]).map(({ anneeNaissance }) => anneeNaissance),
+    ).toEqual([1970])
+  })
 })

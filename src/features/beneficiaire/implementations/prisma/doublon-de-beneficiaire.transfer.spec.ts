@@ -82,6 +82,45 @@ describe('doublon lu en base', () => {
     })
   })
 
+  it('ne relève pas les champs vides en base', () => {
+    expect(
+      doublonLu(
+        {
+          ...ligne,
+          nom: null,
+          prenom: null,
+          telephone: null,
+          email: null,
+          anneeNaissance: null,
+        },
+        maintenant,
+      ).invalides,
+    ).toEqual([])
+  })
+
+  it.each(['commune', 'communeCodePostal', 'communeCodeInsee'])(
+    'ne lit pas de résidence quand %s manque',
+    (colonne) => {
+      expect(
+        doublonLu({ ...ligne, [colonne]: null }, maintenant).doublon
+          ?.communeResidence,
+      ).toBeNull()
+    },
+  )
+
+  it('lit une résidence sans adresse', () => {
+    expect(
+      doublonLu({ ...ligne, adresse: null }, maintenant).doublon
+        ?.communeResidence,
+    ).toStrictEqual(
+      CommuneResidence({
+        commune: 'Évreux',
+        codePostal: '27000',
+        codeInsee: '27229',
+      }),
+    )
+  })
+
   it('écarte un candidat à l’identifiant illisible et le relève', () => {
     expect(doublonLu({ ...ligne, id: 'invalide' }, maintenant)).toEqual({
       doublon: null,

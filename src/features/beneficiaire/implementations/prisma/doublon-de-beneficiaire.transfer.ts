@@ -26,12 +26,8 @@ export type DoublonLu = {
   readonly invalides: readonly string[]
 }
 
-const decode = <Brut, Decode>(
-  brut: Brut | null,
-  safe: (valeur: Brut) => Decode | null,
-): Decode | null => (brut === null ? null : safe(brut))
-
 const communeResidence = (ligne: LigneDeDoublon): CommuneResidence | null =>
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: le modèle refuse aussi une commune incomplète, ce test ne sert qu'au typage
   ligne.commune && ligne.communeCodePostal && ligne.communeCodeInsee
     ? CommuneResidence.safe({
         commune: ligne.commune,
@@ -49,15 +45,12 @@ export const doublonLu = (
   if (id === null) return { doublon: null, invalides: ['id'] }
   const doublon: DuplicateBeneficiaire = {
     id,
-    nom: decode(ligne.nom, Nom.safe),
-    prenom: decode(ligne.prenom, Prenom.safe),
-    telephone: decode(ligne.telephone, Telephone.safe),
-    email: decode(ligne.email, Email.safe),
+    nom: Nom.safe(ligne.nom),
+    prenom: Prenom.safe(ligne.prenom),
+    telephone: Telephone.safe(ligne.telephone),
+    email: Email.safe(ligne.email),
     creation: ligne.creation,
-    anneeNaissance: decode(
-      ligne.anneeNaissance,
-      AnneeNaissance(maintenant).safe,
-    ),
+    anneeNaissance: AnneeNaissance(maintenant).safe(ligne.anneeNaissance),
     communeResidence: communeResidence(ligne),
   }
   return {

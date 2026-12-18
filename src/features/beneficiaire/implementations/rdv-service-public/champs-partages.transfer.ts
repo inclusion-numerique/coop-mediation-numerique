@@ -33,12 +33,13 @@ const tronque = (valeur: string, longueurMax: number): string =>
   valeur.trim().slice(0, longueurMax)
 
 const residence = ({ adresse, commune }: ChampsBruts): Residence | null => {
-  const adresseValide = adresse === null ? null : Adresse.safe(adresse)
+  const adresseValide = Adresse.safe(adresse)
   return adresseValide === null
     ? null
     : {
         adresse: adresseValide,
         commune:
+          // Stryker disable next-line ConditionalExpression,LogicalOperator: le modèle refuse aussi une commune sans nom, ce test ne sert qu'au typage
           commune?.codePostal == null || commune.nom === null
             ? null
             : CommuneResidence.safe({
@@ -59,8 +60,7 @@ export const champsPartages =
     telephone: champs.telephone ? Telephone.safe(champs.telephone) : null,
     email: champs.email ? Email.safe(champs.email) : null,
     anneeNaissance:
-      champs.anneeNaissance === null ||
-      champs.anneeNaissance <= ANNEE_DE_NAISSANCE_ABSENTE_DE_RDVSP
+      champs.anneeNaissance === ANNEE_DE_NAISSANCE_ABSENTE_DE_RDVSP
         ? null
         : AnneeNaissance(maintenant).safe(champs.anneeNaissance),
     residence: residence(champs),
