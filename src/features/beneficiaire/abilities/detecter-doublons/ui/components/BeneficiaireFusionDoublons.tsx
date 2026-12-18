@@ -7,7 +7,12 @@ import { useMemo, useState } from 'react'
 import type { BeneficiaireDoublon } from '@/features/beneficiaire/abilities/detecter-doublons/domain/beneficiaire-doublon'
 import type { DetecterDoublons } from '@/features/beneficiaire/abilities/detecter-doublons/domain/ports'
 import { hrefDuBeneficiaire } from '@/features/beneficiaire/ui/presenters/liens.presenter'
+import {
+  type MesureDesBeneficiaires,
+  mesureDeLaFusion,
+} from '@/features/beneficiaire/ui/presenters/mesures-des-beneficiaires.presenter'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { numberToString } from '@/libraries/nombre'
 import { pluriel } from '@/libraries/pluriel'
 import { telephoneDisplayString } from '@/libraries/telephone'
@@ -26,6 +31,8 @@ type FusionItemState = {
 }
 
 type FusionItemsState = Map<string, FusionItemState>
+
+const mesurerLesBeneficiaires: Mesurer<MesureDesBeneficiaires> = mesurer
 
 const fusionDataFromFusionItems = ({
   duplicates,
@@ -145,6 +152,7 @@ const BeneficiaireFusionDoublons = ({
       return
     }
 
+    mesurerLesBeneficiaires(mesureDeLaFusion(fusionData.length))
     createToast({
       priority: 'success',
       message: `${fusionData.length} ${pluriel(fusionData.length, 'doublon fusionné', 'doublons fusionnés')}`,

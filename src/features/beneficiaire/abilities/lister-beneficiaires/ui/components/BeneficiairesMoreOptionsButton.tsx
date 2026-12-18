@@ -6,8 +6,15 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { type MouseEvent as ReactMouseEvent, useEffect, useRef } from 'react'
 import { hrefDeLExportDesBeneficiaires } from '@/features/beneficiaire/ui/presenters/liens.presenter'
+import {
+  MESURE_DE_L_EXPORT,
+  type MesureDesBeneficiaires,
+} from '@/features/beneficiaire/ui/presenters/mesures-des-beneficiaires.presenter'
 import { routeConstruite } from '@/libraries/nextjs'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { createToast } from '@/libraries/ui/toast'
+
+const mesurerLesBeneficiaires: Mesurer<MesureDesBeneficiaires> = mesurer
 
 export const BeneficiairesMoreOptionsButton = () => {
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -77,13 +84,14 @@ export const BeneficiairesMoreOptionsButton = () => {
               )}
               download
               prefetch={false}
-              onClick={() =>
+              onClick={() => {
+                mesurerLesBeneficiaires(MESURE_DE_L_EXPORT)
                 createToast({
                   priority: 'success',
                   message:
                     'Le téléchargement de vos bénéficiaires est en cours.',
                 })
-              }
+              }}
             >
               <span
                 className="fr-icon-download-line fr-icon--sm fr-mr-1w fr-text-label--blue-france"

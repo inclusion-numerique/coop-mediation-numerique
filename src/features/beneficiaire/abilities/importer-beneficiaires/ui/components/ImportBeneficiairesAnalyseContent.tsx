@@ -8,10 +8,15 @@ import { type PropsWithChildren, useEffect, useState } from 'react'
 import type { AnalyseResponse } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/analyse-de-l-import'
 import { useAnalyseDeLImport } from '@/features/beneficiaire/abilities/importer-beneficiaires/ui/hooks/use-analyse-de-l-import'
 import {
+  type MesureDesBeneficiaires,
+  mesuresDeLImport,
+} from '@/features/beneficiaire/ui/presenters/mesures-des-beneficiaires.presenter'
+import {
   avecRepliReseau,
   ECHECS_TRANSVERSES,
   type ServerActionResult,
 } from '@/libraries/nextjs'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { pluriel } from '@/libraries/pluriel'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
@@ -58,6 +63,8 @@ const StatutDeLaLigne = ({ enErreur }: { enErreur: boolean }) => (
     <span className="fr-sr-only">{enErreur ? 'Erreur' : 'Valide'}</span>
   </span>
 )
+
+const mesurerLesBeneficiaires: Mesurer<MesureDesBeneficiaires> = mesurer
 
 const ImportBeneficiairesAnalyseContent = ({
   analysisId,
@@ -106,6 +113,10 @@ const ImportBeneficiairesAnalyseContent = ({
       return
     }
 
+    mesuresDeLImport({
+      lignes: rows.length,
+      refusees: rows.filter((row) => row.errors).length,
+    }).forEach(mesurerLesBeneficiaires)
     createToast({
       priority: 'success',
       message: `${result.data.importes} ${pluriel(
