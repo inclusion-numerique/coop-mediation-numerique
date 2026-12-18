@@ -34,18 +34,31 @@ describe('toTitleCase', () => {
     expect(toTitleCase("o'reilly")).toBe("O'Reilly")
   })
 
-  it('handles strings with non-alphabetic characters correctly', () => {
+  it('laisse les chiffres tels quels', () => {
     expect(toTitleCase('1234')).toBe('1234')
-    expect(toTitleCase('foo-bar baz')).toBe('Foo-Bar Baz')
   })
 
-  it('handles special connecting words correctly', () => {
-    expect(toTitleCase('foo de bar')).toBe('Foo de Bar')
-    expect(toTitleCase('foo des bar')).toBe('Foo des Bar')
-    expect(toTitleCase('foo d’bar')).toBe('Foo d’Bar')
-    expect(toTitleCase("foo l'bar")).toBe("Foo l'Bar")
+  it('met une majuscule après chaque séparateur', () => {
+    expect(toTitleCase('a*b(c)e[f]g’h i\tj')).toBe('A*B(C)E[F]G’H I\tJ')
+  })
+
+  it('garde en minuscule les mots de liaison après le premier mot', () => {
+    expect(toTitleCase('A DES DE LA LE DU L D LES ET SUR BIS TER QUATER')).toBe(
+      'A des de la le du l d les et sur bis ter quater',
+    )
+  })
+
+  it('met une majuscule à un mot de liaison placé en premier', () => {
+    expect(toTitleCase('de la tour')).toBe('De la Tour')
+  })
+
+  it('garde les mots de liaison après une apostrophe', () => {
     expect(toTitleCase('JEAN-JACQUES DE LA BOURRE DE L’OUEST')).toBe(
       'Jean-Jacques de la Bourre de l’Ouest',
     )
+  })
+
+  it('met en minuscule sans ajouter de majuscule quand on le demande', () => {
+    expect(toTitleCase('jean DUPONT', { noUpper: true })).toBe('jean Dupont')
   })
 })

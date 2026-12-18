@@ -60,6 +60,14 @@ describe('composition de filtres', () => {
     ).toStrictEqual(['individuel', 'collectif'])
   })
 
+  it('ignore les éléments vides même quand le schéma les accepterait', () => {
+    expect(
+      composerLEtat(
+        filtreDeRecherche({ titre: 'mots', cle: 'mots', schema: z.string() }),
+      ).charger({ mots: ' a, ,b,' }).mots,
+    ).toStrictEqual(['a', 'b'])
+  })
+
   it('écarte une valeur hors de la liste d’un choix multiple', () => {
     expect(filtres.charger('?types=individuel,inconnu').types).toStrictEqual([
       'individuel',
@@ -170,6 +178,25 @@ describe('composition de filtres', () => {
         page({ types: 'individuel', lignes: '20', page: '2' }),
       ),
     ).toBe('/activites?lignes=20')
+  })
+
+  it('rend le seul chemin quand il ne reste aucun paramètre', () => {
+    expect(filtres.sansFiltres(page({ types: 'individuel', page: '2' }))).toBe(
+      '/activites',
+    )
+  })
+
+  it('ignore un paramètre absent en retirant les filtres', () => {
+    expect(
+      filtres.sansFiltres({
+        chemin: '/activites',
+        parametres: { lignes: undefined, autre: '1' },
+      }),
+    ).toBe('/activites?autre=1')
+  })
+
+  it('lit un paramètre absent comme sa valeur par défaut', () => {
+    expect(filtres.charger({ types: undefined }).types).toStrictEqual([])
   })
 
   it('rend la requête des seuls filtres', () => {
@@ -350,6 +377,14 @@ describe('liens de tri', () => {
     })
   })
 
+  it('inverse en ascendant le sens d’une colonne active descendante', () => {
+    const descendant = { tri: 'creation', ordre: 'desc' }
+    expect(
+      liste.tri.lien(adresse(descendant), liste.charger(descendant), 'creation')
+        .ordre,
+    ).toBe('asc')
+  })
+
   it('trie une autre colonne en ascendant', () => {
     expect(
       liste.tri.lien(adresse(parametres), liste.charger(parametres), 'nom')
@@ -404,6 +439,31 @@ describe('liens de pagination', () => {
       depuisLaPremiere.premiere,
       depuisLaPremiere.precedente,
     ]).toStrictEqual([null, null])
+  })
+})
+
+describe('liens de pagination depuis la dernière page', () => {
+  const depuisLaDerniere = liste.pagination.liens(adresse({}), {
+    totalItems: 55,
+    currentPage: 3,
+    pageSize: 20,
+  })
+
+  it('n’a ni page suivante ni dernière page depuis la dernière', () => {
+    expect([
+      depuisLaDerniere.suivante,
+      depuisLaDerniere.derniere,
+    ]).toStrictEqual([null, null])
+  })
+})
+
+describe('liens de pagination d’une longue liste', () => {
+  it('remplace par des ellipses les pages éloignées', () => {
+    expect(
+      liste.pagination
+        .liens(adresse({}), { totalItems: 200, currentPage: 10, pageSize: 10 })
+        .pages.filter((page) => 'ellipse' in page),
+    ).toStrictEqual([{ ellipse: 'spacer-start' }, { ellipse: 'spacer-end' }])
   })
 })
 

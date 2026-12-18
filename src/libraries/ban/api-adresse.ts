@@ -112,12 +112,13 @@ export const lireLaReponse = async (response: Response): Promise<Feature[]> => {
 export const searchAdresses = async (
   adresse: string,
   options?: SearchAdresseOptions,
+  recuperer: typeof fetch = fetch,
 ): Promise<Feature[]> => {
   const requete = adresse.trim()
 
   if (!requeteGeocodable(requete)) return []
 
-  const response = await fetch(urlDeRecherche(requete, options)).catch(
+  const response = await recuperer(urlDeRecherche(requete, options)).catch(
     (erreur: unknown) =>
       Promise.reject(new AdresseIndisponible(String(erreur))),
   )
@@ -125,8 +126,10 @@ export const searchAdresses = async (
   return lireLaReponse(response)
 }
 
-export const searchAdresse = (adresse: string): Promise<Feature | null> =>
-  searchAdresses(adresse, {
-    autocomplete: false,
-    limit: 1,
-  }).then((features) => features[0] ?? null)
+export const searchAdresse = (
+  adresse: string,
+  recuperer: typeof fetch = fetch,
+): Promise<Feature | null> =>
+  searchAdresses(adresse, { autocomplete: false, limit: 1 }, recuperer).then(
+    (features) => features[0] ?? null,
+  )

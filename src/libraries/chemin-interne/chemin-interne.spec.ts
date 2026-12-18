@@ -33,4 +33,18 @@ describe('chemin interne', () => {
       '/connexion/suivant',
     )
   })
+
+  it('remplace une adresse d’un autre site par le repli choisi', () => {
+    expect(cheminInterne('//autre.example/page', '/connexion/suivant')).toBe(
+      '/connexion/suivant',
+    )
+  })
+
+  it('remplace une adresse illisible par le repli choisi', () => {
+    expect(cheminInterne('//', '/connexion/suivant')).toBe('/connexion/suivant')
+  })
+
+  it('garde un chemin de l’application plutôt que le repli choisi', () => {
+    expect(cheminInterne('/page', '/connexion/suivant')).toBe('/page')
+  })
 })

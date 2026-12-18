@@ -1,5 +1,9 @@
-import { describe, expect, test } from 'vitest'
-import { numberToPercentage } from '@/libraries/nombre/format-number'
+import { describe, expect, it, test } from 'vitest'
+import {
+  numberToPercentage,
+  numberToString,
+  optionalNumberToString,
+} from '@/libraries/nombre/format-number'
 
 describe('formatNumber', () => {
   describe('numberToPercentage', () => {
@@ -18,5 +22,29 @@ describe('formatNumber', () => {
         expect(numberToPercentage(value)).toEqual(expected)
       },
     )
+  })
+
+  describe('numberToString', () => {
+    it('sépare les milliers et les décimales à la française', () => {
+      expect(numberToString(1234.5)).toBe('1\u202f234,5')
+    })
+  })
+
+  describe('optionalNumberToString', () => {
+    it('formate un nombre présent', () => {
+      expect(optionalNumberToString(1234)).toBe('1\u202f234')
+    })
+
+    it('formate zéro plutôt que de rendre la valeur par défaut', () => {
+      expect(optionalNumberToString(0, '-')).toBe('0')
+    })
+
+    it('rend la valeur par défaut quand le nombre est absent', () => {
+      expect(optionalNumberToString(null, '-')).toBe('-')
+    })
+
+    it('rend une chaîne vide quand le nombre et la valeur par défaut sont absents', () => {
+      expect(optionalNumberToString(undefined)).toBe('')
+    })
   })
 })

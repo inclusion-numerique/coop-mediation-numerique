@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { assainirLeTexteRiche } from './assainir-le-texte-riche'
 
+const TOUTES_LES_BALISES_PERMISES =
+  '<p>a<br />b</p><b>b</b><i>i</i><u>u</u><s>s</s><pre><code>c</code></pre><blockquote>q</blockquote><h1>1</h1><h2>2</h2><h3>3</h3><h4>4</h4><h5>5</h5><h6>6</h6><ol><li>o</li></ol><hr />'
+
 describe('assainir un texte riche', () => {
   it('garde la mise en forme de l’éditeur', () => {
     expect(
@@ -41,6 +44,32 @@ describe('assainir un texte riche', () => {
   it('garde un lien web en l’ouvrant sans transmettre la page d’origine', () => {
     expect(assainirLeTexteRiche('<a href="https://exemple.fr">a</a>')).toBe(
       '<a href="https://exemple.fr" rel="noopener noreferrer nofollow">a</a>',
+    )
+  })
+
+  it('garde chaque balise de mise en forme permise', () => {
+    expect(assainirLeTexteRiche(TOUTES_LES_BALISES_PERMISES)).toBe(
+      TOUTES_LES_BALISES_PERMISES,
+    )
+  })
+
+  it('garde un lien web non chiffré et sa cible', () => {
+    expect(
+      assainirLeTexteRiche('<a href="http://exemple.fr" target="_blank">a</a>'),
+    ).toBe(
+      '<a href="http://exemple.fr" target="_blank" rel="noopener noreferrer nofollow">a</a>',
+    )
+  })
+
+  it('garde un lien vers une adresse électronique', () => {
+    expect(assainirLeTexteRiche('<a href="mailto:a@exemple.fr">a</a>')).toBe(
+      '<a href="mailto:a@exemple.fr" rel="noopener noreferrer nofollow">a</a>',
+    )
+  })
+
+  it('retire un lien relatif au protocole', () => {
+    expect(assainirLeTexteRiche('<a href="//exemple.fr">a</a>')).toBe(
+      '<a rel="noopener noreferrer nofollow">a</a>',
     )
   })
 })

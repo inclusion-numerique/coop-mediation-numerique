@@ -27,6 +27,8 @@ const expectIsUrlSafe = (value: string) => {
   expect(isUrlSafe(value)).toBe(true)
 }
 
+const VALEUR_AVEC_PLUS_BARRE_ET_REMPLISSAGE = 'valeur-128730-1019412870-é'
+
 describe('encodeSerializableState and decodeSerializableState', () => {
   const testFormState: TestFormState = {
     date: '2024-07-09',
@@ -87,5 +89,20 @@ describe('encodeSerializableState and decodeSerializableState', () => {
     const decodedState = decodeSerializableState(encodedState, null)
 
     expect(decodedState).toEqual(nonLatinString)
+  })
+
+  it('n’écrit que des caractères sûrs dans une adresse, sans remplissage', () => {
+    expect(
+      encodeSerializableState(VALEUR_AVEC_PLUS_BARRE_ET_REMPLISSAGE),
+    ).toMatch(/^[\w-]+$/)
+  })
+
+  it('relit un état dont l’encodage contenait des caractères remplacés', () => {
+    expect(
+      decodeSerializableState(
+        encodeSerializableState(VALEUR_AVEC_PLUS_BARRE_ET_REMPLISSAGE),
+        '',
+      ),
+    ).toBe(VALEUR_AVEC_PLUS_BARRE_ET_REMPLISSAGE)
   })
 })

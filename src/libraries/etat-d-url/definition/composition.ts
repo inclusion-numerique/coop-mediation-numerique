@@ -284,10 +284,7 @@ export const composerLEtat = <const Fs extends readonly PieceQuelconque[]>(
     { chemin, parametres: bruts }: AdresseCourante,
     effacees: readonly string[],
   ): string => {
-    const requete = requeteSans(bruts, [
-      ...CLES_REMISES_A_ZERO,
-      ...effacees,
-    ]).toString()
+    const requete = requeteSans(bruts, effacees).toString()
     return requete === '' ? chemin : `${chemin}?${requete}`
   }
 
@@ -295,7 +292,7 @@ export const composerLEtat = <const Fs extends readonly PieceQuelconque[]>(
     Object.assign({}, ...liste.map((piece) => ecrite(piece, valeurs)))
 
   const adresse = (courante: AdresseCourante, valeurs: object): string =>
-    serialiser(base(courante, []), enBrutes(valeurs) as never)
+    serialiser(base(courante, CLES_REMISES_A_ZERO), enBrutes(valeurs) as never)
 
   const charger = (lus: ParametresBruts | URLSearchParams | string) => {
     const brutes = lire(enListes(enParametresBruts(lus), textes))
@@ -360,7 +357,7 @@ export const composerLEtat = <const Fs extends readonly PieceQuelconque[]>(
         new URLSearchParams(serialiser(enBrutes(valeurs) as never)),
       ),
     sansFiltres: (courante: AdresseCourante): string =>
-      base(courante, clesEffacees),
+      base(courante, [...CLES_REMISES_A_ZERO, ...clesEffacees]),
     etiquettes: (
       courante: AdresseCourante,
       valeurs: object,
