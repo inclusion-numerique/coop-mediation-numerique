@@ -2,7 +2,7 @@ import { defineConfig, mergeConfig } from 'vitest/config'
 import {
   fichiersCouvertsParFichier,
   fichiersEnDessousAdmis,
-} from './scripts/couverture/couverts-par-fichier.mjs'
+} from './scripts/couverture/couverts-par-fichier'
 import base from './vitest.config'
 
 const ENTIEREMENT_COUVERT = { 100: true, perFile: true } as const
