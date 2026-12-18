@@ -133,4 +133,27 @@ describe('les informations générales du lieu à l’écran', () => {
         .lieuItinerant,
     ).toBe(coche)
   })
+
+  it('préparent une adresse BAN vide pour un lieu sans adresse', () => {
+    expect(informationsGenerales(lieu({})).adresseBan).toMatchObject({
+      nom: '',
+      commune: '',
+      codePostal: '',
+    })
+  })
+
+  it('reprennent le complément d’adresse du lieu', () => {
+    expect(
+      informationsGenerales(
+        lieu({
+          adresse: Adresse({
+            voie: '12 rue de la Paix',
+            commune: 'Reims',
+            code_postal: '51100',
+            complement_adresse: 'Bâtiment B',
+          }),
+        }),
+      ).complementAdresse,
+    ).toBe('Bâtiment B')
+  })
 })
