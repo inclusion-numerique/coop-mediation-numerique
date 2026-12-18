@@ -33,6 +33,14 @@ describe('où mène l’ajout, une fois fait', () => {
     expect(destination([lieu(), lieu()], ['un'], RETOUR)).toBe(RETOUR)
   })
 
+  it('revient d’où l’on vient quand un lieu en a rejoint plusieurs', () => {
+    expect(destination([lieu()], ['un', 'deux'], RETOUR)).toBe(RETOUR)
+  })
+
+  it('revient d’où l’on vient quand le panier est vide', () => {
+    expect(destination([], ['un'], RETOUR)).toBe(RETOUR)
+  })
+
   it('revient d’où l’on vient quand rien n’a été rejoint', () => {
     expect(destination([lieu()], [], RETOUR)).toBe(RETOUR)
   })
