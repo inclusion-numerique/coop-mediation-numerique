@@ -167,7 +167,8 @@
     "inscription/abilities/ajouter-structure-employeuse-en-lieu/domain"
   ],
   "libraries/collections": [
-    "lieux-activite/abilities/ajouter-des-lieux-activite/domain"
+    "lieux-activite/abilities/ajouter-des-lieux-activite/domain",
+    "lieux-activite/domain"
   ],
   "libraries/date": [
     "activites/domain",

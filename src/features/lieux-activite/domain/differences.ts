@@ -1,3 +1,4 @@
+import { egaliteStructurelle } from '@/libraries/collections'
 import type { VisibiliteCartographie } from './cartographie-nationale/visibilite-cartographie'
 import type { Fiche } from './fiche'
 import type { Lieu } from './lieu'
@@ -129,9 +130,6 @@ export type Difference = {
   readonly registre: ValeurComparee
 }
 
-const memeValeur = (une: unknown, autre: unknown): boolean =>
-  JSON.stringify(une) === JSON.stringify(autre)
-
 type Egalite<C extends ChampCompare> = (
   une: ValeurComparee<C>,
   autre: ValeurComparee<C>,
@@ -148,7 +146,7 @@ const egales = <C extends ChampCompare>(
 ): boolean => {
   const egalite: Egalite<C> | undefined = EGALITES[champ]
 
-  return egalite == null ? memeValeur(une, autre) : egalite(une, autre)
+  return egalite == null ? egaliteStructurelle(une, autre) : egalite(une, autre)
 }
 
 export const differences = (
