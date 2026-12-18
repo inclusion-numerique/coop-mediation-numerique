@@ -130,7 +130,7 @@ const maximal: Lieu = {
       code_insee: '51454',
       complement_adresse: 'Le patio du bois de l’Aulne',
     }),
-    localisation: Localisation({ latitude: 43.52609, longitude: 5.41423 }),
+    localisation: Localisation({ latitude: 43.526_09, longitude: 5.414_23 }),
     typologies: Typologies([Typologie.BIB, Typologie.CCAS]),
     contact: Contact({
       telephone: '+33180059880',

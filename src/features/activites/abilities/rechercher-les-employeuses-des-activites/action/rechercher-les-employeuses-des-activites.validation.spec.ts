@@ -18,7 +18,7 @@ describe('validation de la recherche d’employeuses des activités', () => {
 
   it.each([
     ['un identifiant à dix chiffres', ['1234567890']],
-    ['mille exclusions', Array.from({ length: 1_000 }, () => '1')],
+    ['mille exclusions', Array.from({ length: 1000 }, () => '1')],
   ])('accepte %s', (_, exclues) => {
     expect(estValide({ ...recherche, exclues })).toBe(true)
   })
@@ -28,7 +28,7 @@ describe('validation de la recherche d’employeuses des activités', () => {
     ['un identifiant à onze chiffres', ['12345678901']],
     ['un identifiant qui commence par une lettre', ['a12']],
     ['un identifiant qui finit par une lettre', ['12a']],
-    ['plus de mille exclusions', Array.from({ length: 1_001 }, () => '1')],
+    ['plus de mille exclusions', Array.from({ length: 1001 }, () => '1')],
   ])('refuse %s', (_, exclues) => {
     expect(estValide({ ...recherche, exclues })).toBe(false)
   })

@@ -4,5 +4,5 @@ import { TexteDeRecherche } from '@/libraries/saisie'
 
 export const RechercherBeneficiairesValidation = z.object({
   query: TexteDeRecherche,
-  excludeIds: z.array(BeneficiaireId.schema).max(1_000).default([]),
+  excludeIds: z.array(BeneficiaireId.schema).max(1000).default([]),
 })

@@ -63,7 +63,7 @@ const ParsedBeneficiaireRowSchema = z.object({
 
 export type ParsedBeneficiaireRow = z.infer<typeof ParsedBeneficiaireRowSchema>
 
-export const LIGNES_IMPORTEES_MAXIMUM = 5_000
+export const LIGNES_IMPORTEES_MAXIMUM = 5000
 
 export const AnalysisSchema = z.object({
   rows: z.array(ParsedBeneficiaireRowSchema).max(LIGNES_IMPORTEES_MAXIMUM),
@@ -243,7 +243,7 @@ const premiereLigneBeneficiaires = 4
 
 const numerosLignesBeneficiaires = (
   feuille: FeuilleImport,
-): ReadonlyArray<number> => {
+): readonly number[] => {
   // Stryker disable next-line MethodExpression: les lignes d'en-tête comptées en trop finissent vides, et la lecture s'arrête à la première ligne vide
   const numerosLignes = feuille
     .slice(premiereLigneBeneficiaires - 1)

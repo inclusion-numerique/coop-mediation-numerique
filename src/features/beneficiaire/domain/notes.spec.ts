@@ -15,7 +15,7 @@ describe('notes d’un bénéficiaire', () => {
   })
 
   it('refuse des balises dont la fermeture ferait dépasser la limite', () => {
-    expect(Notes.safe(`${'<b>'.repeat(3_000)}Suivi`)).toBeNull()
+    expect(Notes.safe(`${'<b>'.repeat(3000)}Suivi`)).toBeNull()
   })
 
   it('relit une note déjà assainie à la longueur maximale', () => {

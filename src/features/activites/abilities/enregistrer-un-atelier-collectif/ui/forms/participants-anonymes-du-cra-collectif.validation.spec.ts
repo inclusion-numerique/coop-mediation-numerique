@@ -100,7 +100,7 @@ describe('validation des participants anonymes d’un atelier', () => {
   it.each(Object.keys(participantsAnonymesDefault))(
     'explique le maximum de %s',
     (champ) => {
-      expect(messageDuChamp(champ, 5_001)).toMatch(
+      expect(messageDuChamp(champ, 5001)).toMatch(
         /^Le nombre .+ ne doit pas dépasser 5\s000$/u,
       )
     },

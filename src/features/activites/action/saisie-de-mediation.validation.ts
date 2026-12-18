@@ -38,7 +38,7 @@ export const saisieDeMediation = {
   lieuActiviteId: z.guid().nullish(),
   lieuCommune: CommuneSaisie.nullish(),
   thematiques: z.array(TexteCourt).max(100),
-  precisionsDemarche: z.string().max(5_000).nullish(),
+  precisionsDemarche: z.string().max(5000).nullish(),
   materiel: z
     .array(z.union([Materiel.schema, z.literal('Aucun')]))
     .max(100)

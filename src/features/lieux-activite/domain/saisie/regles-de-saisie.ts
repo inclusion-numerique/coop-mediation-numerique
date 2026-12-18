@@ -24,7 +24,7 @@ export const RESUME_MAX_LENGTH = RESUME_LONGUEUR_MAXIMALE
 
 const DETAIL_MAX_LENGTH = DETAIL_LONGUEUR_MAXIMALE
 
-export const texteFacultatif = z.string().trim().max(2_000).nullish()
+export const texteFacultatif = z.string().trim().max(2000).nullish()
 
 const reconnu = (estReconnue: (valeur: string) => boolean, message: string) =>
   texteFacultatif.refine(

@@ -33,7 +33,7 @@ export const EnregistrerUnAtelierCollectifValidation = z
     ...saisieDeMediation,
     titreAtelier: TexteCourt.nullish(),
     niveau: NiveauDAtelier.schema.nullish(),
-    participants: z.array(z.guid()).max(1_000).default([]),
+    participants: z.array(z.guid()).max(1000).default([]),
     participantsAnonymes: z.object({
       total: nombre,
       dejaAccompagnes: nombre,

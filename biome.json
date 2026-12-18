@@ -51,7 +51,8 @@
         "noAdjacentSpacesInRegex": "error",
         "noArguments": "error",
         "noCommaOperator": "error",
-        "useNumericLiterals": "error"
+        "useNumericLiterals": "error",
+        "noUselessUndefined": "error"
       },
       "correctness": {
         "noConstAssign": "error",
@@ -181,7 +182,17 @@
         "useTemplate": "error",
         "useThrowNewError": "error",
         "useArrayLiterals": "error",
-        "noProcessEnv": "error"
+        "noProcessEnv": "error",
+        "useConsistentArrayType": "error",
+        "useNumericSeparators": "error",
+        "noInferrableTypes": "error",
+        "useAtIndex": "error",
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": {
+            "style": "type"
+          }
+        }
       },
       "suspicious": {
         "noAsyncPromiseExecutor": "error",
@@ -326,6 +337,19 @@
           },
           "style": {
             "noDescendingSpecificity": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/configuration/dsfr/react-dsfr.d.ts",
+        "src/configuration/telemetry/event-tracker/Matomo.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConsistentTypeDefinitions": "off"
           }
         }
       }

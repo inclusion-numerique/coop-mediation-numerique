@@ -5,7 +5,7 @@ import {
   encodeSerializableState,
 } from './encode-serializable-state'
 
-interface TestFormState {
+type TestFormState = {
   date: string
   mediateurId: string
   beneficiaire: {

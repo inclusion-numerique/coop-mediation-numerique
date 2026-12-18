@@ -36,7 +36,7 @@ import type { ThematiqueAdministrative } from './thematique-administrative'
 import type { ThematiqueDeMediation } from './thematique-de-mediation'
 import type { TitreDAtelier } from './titre-d-atelier'
 
-export const PARTICIPANTS_ANONYMES_MAXIMUM = 5_000
+export const PARTICIPANTS_ANONYMES_MAXIMUM = 5000
 
 export type Lieu =
   | { readonly _tag: 'LieuActivite'; readonly lieuActiviteId: LieuActiviteId }
