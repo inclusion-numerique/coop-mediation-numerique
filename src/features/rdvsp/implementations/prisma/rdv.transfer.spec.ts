@@ -7,8 +7,12 @@ import { RdvId } from '../../domain/identifiants/rdv-id'
 import { RdvUuid } from '../../domain/identifiants/rdv-uuid'
 import { UsagerId } from '../../domain/identifiants/usager-id'
 import {
+  AdresseExterne,
+  CaisseAffiliationExterne,
+  ComplementAdresseExterne,
   EmailExterne,
   NomExterne,
+  NumeroAllocataireExterne,
   PrenomExterne,
   TelephoneExterne,
 } from '../../domain/identite'
@@ -273,6 +277,14 @@ describe('transfer rendez-vous', () => {
               telephone: TelephoneExterne('0600000000'),
               telephoneFormate: TelephoneExterne('06 00 00 00 00'),
               responsableId: UsagerId(199),
+              coordonnees: {
+                adresse: AdresseExterne('3 rue des Lilas'),
+                complementAdresse: ComplementAdresseExterne('Bâtiment B'),
+                numeroAllocataire: NumeroAllocataireExterne('1234567'),
+                caisseAffiliation: CaisseAffiliationExterne('caf'),
+                nomNaissance: NomExterne('Martin'),
+                commune: null,
+              },
             },
           },
         ],

@@ -171,6 +171,12 @@ describe('rdvToDomain, pour un atelier collectif', () => {
     ).toMatchObject({ collectif: true, nom: null, participantsMax: null })
   })
 
+  it('tient pour individuel un rendez-vous qui n’est pas collectif', () => {
+    expect(
+      rdvToDomain(rdvPayload.parse(payloadComplet), agentId).collectif,
+    ).toBe(false)
+  })
+
   it('ne donne ni nom ni jauge à un rendez-vous individuel', () => {
     expect(
       Object.keys(rdvToDomain(rdvPayload.parse(payloadComplet), agentId)),

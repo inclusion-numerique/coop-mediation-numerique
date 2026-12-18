@@ -54,9 +54,7 @@ describe('lireNotificationWebhook', () => {
 
   it('ignore une date qui n’est pas un texte', () => {
     expect(
-      lireNotificationWebhook(
-        enveloppe({ payload_computed_at: 1764496800000 }),
-      ),
+      lireNotificationWebhook(enveloppe({ payload_computed_at: 2026 })),
     ).toStrictEqual({ _tag: 'nonDatee', modele: 'Rdv' })
   })
 
