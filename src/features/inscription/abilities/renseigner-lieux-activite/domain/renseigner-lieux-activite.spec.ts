@@ -340,4 +340,26 @@ describe('renseigner les lieux d’activité', () => {
       }),
     ).toEqual(failure({ _tag: 'LieuIntrouvable', lieuId: lieuIntrouvable }))
   })
+
+  it('cherche dans la cartographie seulement les lieux à créer qui en viennent', async () => {
+    const resultat = await renseignerLieuxActivite<
+      AdresseDeTest,
+      readonly IdentifiantCartographie[],
+      IdentifiantCartographie
+    >({
+      ...ports,
+      trouverStructuresCarto: async (identifiants) => identifiants,
+      planifierLesRattachements: async ({ structuresCarto }) =>
+        success(structuresCarto),
+      enregistrerReconciliation: async () => ({ _tag: 'Enregistree' }),
+    })({
+      command: {
+        userId,
+        lieuxActivite: [cartoSoumis(carto1), nouveauSoumis('Hors carto')],
+      },
+      maintenant,
+    })
+
+    expect(resultat).toMatchObject(success({ destinations: [carto1] }))
+  })
 })

@@ -14,6 +14,7 @@ export const employeuseLue = <
         employeuse: {
           ...consultee.employeuse,
           denomination:
+            // Stryker disable next-line ConditionalExpression: le constructeur sûr rend déjà null pour une dénomination absente
             consultee.employeuse.denomination === null
               ? null
               : Nom.safe(consultee.employeuse.denomination),
