@@ -1,1 +1,2 @@
-export { ActionTemoin, donneesEnvoyees } from './action-temoin'
+export { ActionTemoin } from './action-temoin'
+export { donneesEnvoyees } from './donnees-envoyees'

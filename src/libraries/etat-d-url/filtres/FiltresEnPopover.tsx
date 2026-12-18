@@ -3,8 +3,9 @@
 import { type ReactNode, useState } from 'react'
 import { Popover } from '@/libraries/ui/primitives'
 import type { FiltreQuelconque } from '../definition'
-import { ChampsDeFiltres, useRegistreDeFiltres } from './conteneur-de-filtres'
+import { ChampsDeFiltres } from './conteneur-de-filtres'
 import { FilterFooter } from './FilterFooter'
+import { useRegistreDeFiltres } from './registre-de-filtres'
 import TriggerButton from './TriggerButton'
 import { useEtiquettesActives } from './use-etiquettes-actives'
 

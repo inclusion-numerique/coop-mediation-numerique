@@ -1,8 +1,6 @@
 import type { Editor } from '@tiptap/react'
-import {
-  type RichTextLink,
-  RichTextLinkModal,
-} from '@/libraries/ui/form/rich-text/RichTextLinkModalForm'
+import type { RichTextLink } from '@/libraries/ui/form/rich-text/RichTextLinkModalForm'
+import { RichTextLinkModal } from '@/libraries/ui/form/rich-text/rich-text-link-modal'
 
 export type EditLinkOptions = {
   url?: string | undefined

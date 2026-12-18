@@ -1,6 +1,6 @@
 import { headerFooterDisplayItem } from '@codegouvfr/react-dsfr/Display'
 import { FooterBottomItem } from '@codegouvfr/react-dsfr/Footer'
-import { publicFooterProps } from '@/features/navigation/ui/slots/PublicFooter.slot'
+import { publicFooterProps } from '@/features/navigation/ui/labels/pied-de-page.labels'
 
 const MinimalFooter = () => {
   return (

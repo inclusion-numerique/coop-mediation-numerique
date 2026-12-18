@@ -1,16 +1,12 @@
 'use client'
 
-import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import { type FormEvent, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import z from 'zod'
 import { useModalVisibility } from '@/libraries/ui/hooks'
 import { Input } from '@/libraries/ui/primitives/form/Input'
 
-export const RichTextLinkModal = createModal({
-  id: 'rich-input-form-link-config',
-  isOpenedByDefault: false,
-})
+import { RichTextLinkModal } from './rich-text-link-modal'
 
 const RichTextLinkValidation = z.object({
   url: z

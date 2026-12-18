@@ -1,7 +1,7 @@
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing'
 import { type ReactNode, useState } from 'react'
 
-const ADRESSES_ECRITES = 'Adresses écrites'
+import { ADRESSES_ECRITES } from './adresses-ecrites'
 
 export const AdresseTemoin = ({
   adresse = '',
@@ -32,7 +32,3 @@ export const AdresseTemoin = ({
     </>
   )
 }
-
-export const adressesEcrites = (page: {
-  getByLabelText: (libelle: string) => HTMLElement
-}): unknown => JSON.parse(page.getByLabelText(ADRESSES_ECRITES).textContent)

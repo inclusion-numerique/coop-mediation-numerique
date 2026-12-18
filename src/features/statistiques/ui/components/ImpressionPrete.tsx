@@ -1,18 +1,13 @@
 'use client'
 
 import {
-  createContext,
   type ReactNode,
   useCallback,
   useContext,
   useEffect,
   useState,
 } from 'react'
-
-const ImpressionPreteContext = createContext<{
-  readonly prete: boolean
-  readonly signaler: () => void
-}>({ prete: true, signaler: () => undefined })
+import { ImpressionPreteContext } from '../hooks/use-impression-prete'
 
 export const ImpressionPreteProvider = ({
   requete,
@@ -36,6 +31,3 @@ export const ImpressionPrete = () => {
   useEffect(() => signaler(), [signaler])
   return null
 }
-
-export const useImpressionPrete = (): boolean =>
-  useContext(ImpressionPreteContext).prete

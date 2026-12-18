@@ -1,11 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
-import {
-  ImpressionPrete,
-  ImpressionPreteProvider,
-  useImpressionPrete,
-} from './ImpressionPrete'
+import { useImpressionPrete } from '../hooks/use-impression-prete'
+import { ImpressionPrete, ImpressionPreteProvider } from './ImpressionPrete'
 
 const Etat = () => (
   <p role="status">

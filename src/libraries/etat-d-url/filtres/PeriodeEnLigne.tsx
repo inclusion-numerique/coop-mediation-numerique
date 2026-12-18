@@ -8,7 +8,7 @@ import {
   jourLocal,
   jourUtc,
 } from '../definition'
-import { useChampDeFiltre } from './conteneur-de-filtres'
+import { useChampDeFiltre } from './registre-de-filtres'
 import { useFiltre } from './use-filtre'
 
 const plageLue = ({

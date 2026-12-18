@@ -11,7 +11,7 @@ import {
 import { routeConstruite } from '@/libraries/nextjs'
 import { numberToString } from '@/libraries/nombre'
 import { createToast } from '@/libraries/ui/toast'
-import { useImpressionPrete } from './ImpressionPrete'
+import { useImpressionPrete } from '../hooks/use-impression-prete'
 
 const ExportStatistiquesModal = createModal({
   id: 'export-statistiques',

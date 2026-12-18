@@ -1,8 +1,7 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import { formOptions, useSelector } from '@tanstack/react-form'
-import classNames from 'classnames'
 import { useRouter } from 'next/navigation'
-import { Fragment, type ReactNode, useCallback, useId } from 'react'
+import { Fragment, useCallback, useId } from 'react'
 import type { CraCollectifData } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/ui/forms/cra-collectif.validation'
 import {
   nombreDeGenresNonCommuniques,
@@ -30,79 +29,15 @@ import { withForm } from '@/libraries/formulaire/hooks'
 import { pluriel } from '@/libraries/pluriel'
 import { IconInSquare } from '@/libraries/ui/components'
 import { Options } from '@/libraries/ui/primitives'
+import { ErreurDeDepassement } from '../components/ErreurDeDepassement'
+import { NonCommuniqueCount } from '../components/NonCommuniqueCount'
+import { Serie } from '../components/Serie'
 
 const valeursDuFormulaire: DefaultValues<CraCollectifData> = {}
 
 const options = formOptions({
   defaultValues: valeursDuFormulaire,
 })
-
-const NonCommuniqueCount = ({
-  count,
-  label,
-  className,
-}: {
-  label: string
-  count: number
-  className?: string
-}) => (
-  <div className={className}>
-    <div className="fr-mt-2v fr-p-4v  fr-border-radius--4 fr-flex fr-justify-content-space-between fr-border-default--grey">
-      <p className="fr-text--sm fr-mb-0 fr-text--medium">{label}</p>
-      <p className="fr-mb-0">{Math.max(count, 0)}</p>
-    </div>
-  </div>
-)
-
-const ErreurDeDepassement = ({
-  id,
-  visible,
-  children,
-}: {
-  id: string
-  visible: boolean
-  children: ReactNode
-}) => (
-  <div id={id} role="alert">
-    {visible && <p className="fr-error-text fr-mt-4v fr-mb-0">{children}</p>}
-  </div>
-)
-
-const Serie = ({
-  titre,
-  className,
-  depassement,
-  erreur,
-  children,
-}: {
-  titre: string
-  className?: string
-  depassement: boolean
-  erreur: string
-  children: ReactNode
-}) => {
-  const erreurId = useId()
-
-  return (
-    <fieldset
-      className={classNames('fr-fieldset--neutre fr-mt-6v', className)}
-      aria-describedby={erreurId}
-    >
-      <legend
-        className={classNames(
-          'fr-text--medium fr-mb-1v',
-          depassement && 'fr-text-default--error',
-        )}
-      >
-        {titre}
-      </legend>
-      <div className="fr-display-flow-root">{children}</div>
-      <ErreurDeDepassement id={erreurId} visible={depassement}>
-        {erreur}
-      </ErreurDeDepassement>
-    </fieldset>
-  )
-}
 
 export const BeneficiairesAtelierFields = withForm({
   ...options,
