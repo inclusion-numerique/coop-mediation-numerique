@@ -42,6 +42,7 @@ export const PeriodeEmploi = ({
 }
 
 export const couvre = (periode: PeriodeEmploi, date: Date): boolean => {
+  // Stryker disable next-line ConditionalExpression,StringLiteral: sans début ni fin, la comparaison des dates rend aussi faux
   if (periode._tag === 'inconnue') return false
 
   if (periode._tag === 'enCours') {

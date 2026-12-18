@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { adresseCompleteAffichage } from './employeuse-emploi.presenter'
+import { AdresseEmployeuse } from '../../domain/adresse-employeuse'
+import { ContactReferent } from '../../domain/contact-referent'
+import { DenominationEmployeuse } from '../../domain/denomination-employeuse'
+import { EmployeuseId } from '../../domain/employeuse-id'
+import {
+  adresseCompleteAffichage,
+  emploiEmployeuseAffichage,
+} from './employeuse-emploi.presenter'
 
 describe('adresseCompleteAffichage', () => {
   it('compose voie, code postal et commune', () => {
@@ -55,5 +62,44 @@ describe('adresseCompleteAffichage', () => {
         commune: null,
       }),
     ).toBeNull()
+  })
+})
+
+describe('emploiEmployeuseAffichage', () => {
+  it('ajoute l’adresse complète, sans complément, à l’affichage de l’employeuse', () => {
+    expect(
+      emploiEmployeuseAffichage({
+        id: EmployeuseId(4),
+        denomination: DenominationEmployeuse('Mairie de Thuir'),
+        denominationSirene: null,
+        siret: null,
+        rna: null,
+        adresse: AdresseEmployeuse({
+          voie: 'Place de la République',
+          codePostal: '66300',
+          codeInsee: '66210',
+          commune: 'Thuir',
+        }),
+        contactReferent: ContactReferent(null),
+        creation: null,
+        modification: null,
+        suppression: null,
+      }),
+    ).toEqual({
+      id: 4,
+      nom: 'Mairie de Thuir',
+      adresse: 'Place de la République',
+      commune: 'Thuir',
+      codePostal: '66300',
+      codeInsee: '66210',
+      siret: null,
+      rna: null,
+      aUnReferent: false,
+      nomReferent: null,
+      courrielReferent: null,
+      telephoneReferent: null,
+      complementAdresse: null,
+      adresseComplete: 'Place de la République, 66300 Thuir',
+    })
   })
 })

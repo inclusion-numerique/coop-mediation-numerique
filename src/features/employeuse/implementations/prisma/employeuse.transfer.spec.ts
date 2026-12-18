@@ -91,6 +91,29 @@ describe('employeuseToDomain', () => {
     ).toBe('ASSOCIATION DES TESTS')
   })
 
+  it('compose la voie des seules parties renseignées', () => {
+    expect(
+      employeuseToDomain({
+        ...ligneComplete,
+        adresse: { ...ligneComplete.adresse, repetition: '' },
+      }).adresse?.voie,
+    ).toBe('12 rue des Tests')
+  })
+
+  it('n’a pas de voie quand aucune de ses parties n’est renseignée', () => {
+    expect(
+      employeuseToDomain({
+        ...ligneComplete,
+        adresse: {
+          ...ligneComplete.adresse,
+          numeroVoie: null,
+          repetition: null,
+          nomVoie: null,
+        },
+      }).adresse?.voie,
+    ).toBeNull()
+  })
+
   it('écarte un SIRET hors format sans perdre le reste', () => {
     const employeuse = employeuseToDomain({
       ...ligneComplete,

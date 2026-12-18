@@ -84,6 +84,22 @@ describe('AdresseEmployeuse', () => {
     })
   })
 
+  it('retire les espaces autour de la voie et de la commune', () => {
+    expect(
+      AdresseEmployeuse({
+        ...adresseComplete,
+        voie: ' 12 rue des Tests ',
+        commune: ' Nantes ',
+      }),
+    ).toEqual(adresseComplete)
+  })
+
+  it('écarte une commune faite d’espaces', () => {
+    expect(
+      AdresseEmployeuse.safe({ ...adresseComplete, commune: '   ' }),
+    ).toBeNull()
+  })
+
   it('exige une commune', () => {
     expect(
       AdresseEmployeuse.safe({ ...adresseComplete, commune: '' }),

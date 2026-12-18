@@ -23,9 +23,13 @@ type AffectationRow = PersonneEmployeusePayload['affectationsEmploi'][number]
 
 type ContratRow = PersonneEmployeusePayload['contrats'][number]
 
-const voie = (adresse: EmployeuseRow['adresse']): string | null =>
-  [adresse?.numeroVoie, adresse?.repetition, adresse?.nomVoie]
-    .filter((part) => part !== null && part !== undefined && `${part}` !== '')
+const voie = ({
+  numeroVoie,
+  repetition,
+  nomVoie,
+}: NonNullable<EmployeuseRow['adresse']>): string | null =>
+  [numeroVoie, repetition, nomVoie]
+    .filter((part) => part !== null && part !== '')
     .join(' ') || null
 
 const toAdresse = (row: EmployeuseRow): AdresseEmployeuse | null =>
@@ -44,7 +48,9 @@ export const employeuseToDomain = (row: EmployeuseRow): Employeuse => ({
     DenominationEmployeuse.safe(row.denominationAntenne ?? '') ??
     DenominationEmployeuse.safe(row.denominationSirene ?? ''),
   denominationSirene: DenominationEmployeuse.safe(row.denominationSirene ?? ''),
+  // Stryker disable next-line StringLiteral: toute chaîne qui n'est pas un SIRET est écartée comme la chaîne vide
   siret: Siret.safe(row.siret ?? ''),
+  // Stryker disable next-line StringLiteral: toute chaîne qui n'est pas un RNA est écartée comme la chaîne vide
   rna: Rna.safe(row.rna ?? ''),
   adresse: toAdresse(row),
   contactReferent: ContactReferent(row.contact),

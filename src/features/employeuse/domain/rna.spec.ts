@@ -18,6 +18,7 @@ describe('Rna', () => {
     { cas: 'W suivi de huit chiffres', saisie: 'W12345678' },
     { cas: 'W suivi de dix chiffres', saisie: 'W1234567890' },
     { cas: 'une chaîne vide', saisie: '' },
+    { cas: 'un RNA précédé d’une lettre', saisie: 'XW123456789' },
   ])('écarte $cas, qui n’est pas un RNA', ({ saisie }) => {
     expect(Rna.safe(saisie)).toBeNull()
   })

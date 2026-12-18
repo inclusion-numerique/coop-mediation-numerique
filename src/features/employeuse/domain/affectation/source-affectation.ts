@@ -16,6 +16,7 @@ export const SourceAffectation = defineModel(
     .nullish()
     .transform(
       (value): SourceConnue =>
+        // Stryker disable next-line StringLiteral: une source absente et une source inconnue valent toutes deux autre
         sourcesConnues.get((value ?? '').trim().toLowerCase()) ?? 'autre',
     ),
 )
