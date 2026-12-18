@@ -87,10 +87,17 @@ const defile = (element: Element) =>
   element === element.ownerDocument.documentElement ||
   ['auto', 'scroll'].includes(getComputedStyle(element).overflowX)
 
+const HORS_TABLEAUX_ET_CODE = 'body :not(:has(table, pre))'
+
+const horsTableauxEtCode = (element: Element) =>
+  element.closest('table, pre') === null
+
 const debordements = (document: Document): readonly string[] =>
   [
     document.documentElement,
-    ...document.querySelectorAll('body :not(pre, :has(table))'),
+    ...[...document.querySelectorAll(HORS_TABLEAUX_ET_CODE)].filter(
+      horsTableauxEtCode,
+    ),
   ]
     .filter(
       (element) =>
