@@ -85,7 +85,7 @@ const attendreLaFinDuChargement = (win: Window) =>
   })
 
 Cypress.Commands.add('dsfrShouldBeStarted', () => {
-  cy.get('html', { timeout: 15000 }).should('have.attr', 'data-fr-js', 'true')
+  cy.get('html', { timeout: 15_000 }).should('have.attr', 'data-fr-js', 'true')
   cy.window({ log: false }).then(attendreLaFinDuChargement)
 })
 

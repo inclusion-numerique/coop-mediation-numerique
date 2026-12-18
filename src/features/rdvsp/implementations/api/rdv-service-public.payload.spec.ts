@@ -18,7 +18,7 @@ import { rdvToDomain } from './rdv-service-public.transfer'
 
 const payloadsRdvCaptures = [
   {
-    id: 36944,
+    id: 36_944,
     lieu: {
       id: 1461,
       name: 'Lieu d’exemple 1',
@@ -57,9 +57,9 @@ const payloadsRdvCaptures = [
     created_by_id: 2732,
     participations: [
       {
-        id: 37515,
+        id: 37_515,
         user: {
-          id: 10231,
+          id: 10_231,
           email: 'usager1@example.org',
           address: null,
           last_name: 'EXEMPLE',
@@ -88,7 +88,7 @@ const payloadsRdvCaptures = [
     max_participants_count: null,
   },
   {
-    id: 36945,
+    id: 36_945,
     lieu: {
       id: 1461,
       name: 'Lieu d’exemple 1',
@@ -127,9 +127,9 @@ const payloadsRdvCaptures = [
     created_by_id: 2732,
     participations: [
       {
-        id: 37517,
+        id: 37_517,
         user: {
-          id: 10231,
+          id: 10_231,
           email: 'usager1@example.org',
           address: null,
           last_name: 'EXEMPLE',
@@ -153,9 +153,9 @@ const payloadsRdvCaptures = [
         send_lifecycle_notifications: true,
       },
       {
-        id: 37516,
+        id: 37_516,
         user: {
-          id: 10232,
+          id: 10_232,
           email: 'usager2@example.org',
           address: null,
           last_name: 'EXEMPLE',
@@ -184,7 +184,7 @@ const payloadsRdvCaptures = [
     max_participants_count: null,
   },
   {
-    id: 36946,
+    id: 36_946,
     lieu: {
       id: 1461,
       name: 'Lieu d’exemple 1',
@@ -223,9 +223,9 @@ const payloadsRdvCaptures = [
     created_by_id: 2732,
     participations: [
       {
-        id: 37518,
+        id: 37_518,
         user: {
-          id: 10231,
+          id: 10_231,
           email: 'usager1@example.org',
           address: null,
           last_name: 'EXEMPLE',
@@ -254,7 +254,7 @@ const payloadsRdvCaptures = [
     max_participants_count: null,
   },
   {
-    id: 36947,
+    id: 36_947,
     lieu: {
       id: 1461,
       name: 'Lieu d’exemple 1',
@@ -293,9 +293,9 @@ const payloadsRdvCaptures = [
     created_by_id: 2732,
     participations: [
       {
-        id: 37519,
+        id: 37_519,
         user: {
-          id: 10231,
+          id: 10_231,
           email: 'usager1@example.org',
           address: null,
           last_name: 'EXEMPLE',
@@ -324,7 +324,7 @@ const payloadsRdvCaptures = [
     max_participants_count: null,
   },
   {
-    id: 36948,
+    id: 36_948,
     lieu: {
       id: 1461,
       name: 'Lieu d’exemple 1',
@@ -363,9 +363,9 @@ const payloadsRdvCaptures = [
     created_by_id: 2732,
     participations: [
       {
-        id: 37520,
+        id: 37_520,
         user: {
-          id: 10232,
+          id: 10_232,
           email: 'usager2@example.org',
           address: null,
           last_name: 'EXEMPLE',

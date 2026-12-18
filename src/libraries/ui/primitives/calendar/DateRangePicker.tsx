@@ -34,7 +34,7 @@ const CustomNav = () => {
   const { goToMonth, previousMonth, nextMonth, months } = useDayPicker()
 
   const firstDisplayedMonth = months[0]?.date
-  const lastDisplayedMonth = months[months.length - 1]?.date
+  const lastDisplayedMonth = months.at(-1)?.date
 
   const targetStart = selected?.from ?? minDate
   const targetEnd = selected?.to ?? defaultEndDate

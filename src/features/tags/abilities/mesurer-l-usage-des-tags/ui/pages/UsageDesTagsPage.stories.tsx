@@ -16,7 +16,7 @@ export const Nominal: Story = {
   name: 'Tags utilisés',
   args: {
     createursDeTagsUtilises: proportion(Effectif(420), Effectif(1200)),
-    activitesAvecUnTag: proportion(Effectif(12850), Effectif(98000)),
+    activitesAvecUnTag: proportion(Effectif(12_850), Effectif(98_000)),
     tagsLesPlusUtilises: [
       {
         id: TagId('00000000-0000-4000-8000-000000000011'),

@@ -26,7 +26,7 @@ describe('RechercherDesTagsValidation', () => {
       RechercherDesTagsValidation.safeParse({
         recherche: 'paren',
         exclus: Array.from(
-          { length: 1_001 },
+          { length: 1001 },
           () => '00000000-0000-4000-8000-000000000001',
         ),
       }).success,

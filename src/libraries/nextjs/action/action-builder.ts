@@ -44,7 +44,7 @@ type ActionFunction<TInput, TResult, TError extends string> = [TInput] extends [
   ? () => Promise<ServerActionResult<TResult, TError>>
   : (input: TInput) => Promise<ServerActionResult<TResult, TError>>
 
-interface ActionBuilder<TCtx extends object, TInput = undefined> {
+type ActionBuilder<TCtx extends object, TInput = undefined> = {
   use<TCtxOut extends object, TIn = TInput>(
     middleware: PipeMiddleware<TCtx, TCtxOut, unknown, never> & {
       readonly [actionInput]?: TIn

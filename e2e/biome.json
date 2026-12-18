@@ -21,6 +21,16 @@
           "it"
         ]
       }
+    },
+    {
+      "includes": ["support/commands.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConsistentTypeDefinitions": "off"
+          }
+        }
+      }
     }
   ],
   "linter": {

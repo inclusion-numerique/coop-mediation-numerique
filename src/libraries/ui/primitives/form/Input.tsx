@@ -161,7 +161,7 @@ export const Input = memo(
                 case 'success':
                   return 'fr-input-group--valid'
                 default:
-                  return undefined
+                  return
               }
             })(),
           ),
@@ -198,7 +198,7 @@ export const Input = memo(
                     case 'success':
                       return 'fr-input--valid'
                     default:
-                      return undefined
+                      return
                   }
                 })(),
               ),
@@ -212,7 +212,7 @@ export const Input = memo(
                   case 'x-large':
                     return 'fr-input--xl'
                   default:
-                    return undefined
+                    return
                 }
               })(),
               classes.nativeInputOrTextArea,
@@ -292,7 +292,7 @@ export const Input = memo(
                       case 'info':
                         return 'fr-info-text'
                       default:
-                        return undefined
+                        return
                     }
                   })(),
                 ),

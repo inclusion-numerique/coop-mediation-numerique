@@ -71,7 +71,7 @@ const toCoordinationFor =
 export const reinitialiserUnUtilisateur = async (
   { id }: { id: string },
   demonstration: DonneesDeDemonstration,
-  processCoordinations: boolean = true,
+  processCoordinations = true,
 ) => {
   const userId = id
 

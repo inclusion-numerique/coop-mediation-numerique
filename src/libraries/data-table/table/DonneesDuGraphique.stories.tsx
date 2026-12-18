@@ -11,8 +11,8 @@ const meta: Meta<typeof DonneesDuGraphique> = {
     periode: 'Mois',
     series: ['Médiateurs numériques', 'Conseillers numériques'],
     lignes: [
-      { libelle: 'Janv.', valeurs: [30000, 60000] },
-      { libelle: 'Févr.', valeurs: [35000, 0] },
+      { libelle: 'Janv.', valeurs: [30_000, 60_000] },
+      { libelle: 'Févr.', valeurs: [35_000, 0] },
     ],
   },
 }

@@ -177,7 +177,7 @@ describe('participants anonymes', () => {
 
   it('refuse plus de 5 000 participants anonymes', () => {
     expect(
-      participantsAnonymesDe({ ...saisie, total: Effectif(5_001) }),
+      participantsAnonymesDe({ ...saisie, total: Effectif(5001) }),
     ).toEqual(failure(TropDeParticipantsAnonymes()))
   })
 })

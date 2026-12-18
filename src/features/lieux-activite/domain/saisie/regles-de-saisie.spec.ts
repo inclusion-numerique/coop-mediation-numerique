@@ -119,7 +119,7 @@ describe('texte facultatif', () => {
   })
 
   it('refuse un texte de plus de deux mille caractères', () => {
-    expect(texteFacultatif.safeParse('a'.repeat(2_001)).success).toBe(false)
+    expect(texteFacultatif.safeParse('a'.repeat(2001)).success).toBe(false)
   })
 })
 

@@ -60,7 +60,7 @@ Given('un compte RDV en erreur à synchroniser', async () => {
     id: AGENT_ID,
     accessToken: 'jeton-acces',
     error: 'Impossible de récupérer les données du compte RDV Service Public',
-    invalidWebhookOrganisationIds: [9920001],
+    invalidWebhookOrganisationIds: [9_920_001],
   })
 })
 
