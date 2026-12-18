@@ -18,6 +18,7 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
+    "noUncheckedSideEffectImports": true,
     "jsx": "react-jsx",
     "incremental": true,
     "types": ["node"],
