@@ -181,4 +181,4 @@ createServer(
     key: readFileSync(process.env['PROCONNECT_SIMULE_CLE'] ?? ''),
   },
   repondre,
-).listen(port, () => console.log(`ProConnect simulé sur ${origine}`))
+).listen(port, () => process.stdout.write(`ProConnect simulé sur ${origine}\n`))

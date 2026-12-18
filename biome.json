@@ -87,7 +87,9 @@
         "useIsNan": "error",
         "useValidForDirection": "error",
         "useYield": "error",
-        "useValidTypeof": "error"
+        "useValidTypeof": "error",
+        "noNestedComponentDefinitions": "error",
+        "noUnusedFunctionParameters": "error"
       },
       "security": {
         "noGlobalEval": "error"
@@ -200,7 +202,7 @@
         "noCatchAssign": "error",
         "noClassAssign": "error",
         "noCompareNegZero": "error",
-        "noConsole": "warn",
+        "noConsole": "error",
         "noControlCharactersInRegex": "error",
         "noDebugger": "error",
         "noDoubleEquals": "error",
@@ -229,7 +231,12 @@
         "useIsArray": "error",
         "useNumberToFixedDigitsArgument": "error",
         "noWith": "error",
-        "noVar": "error"
+        "noVar": "error",
+        "noFocusedTests": "error",
+        "noSkippedTests": "error",
+        "noConfusingVoidType": "error",
+        "noEvolvingTypes": "error",
+        "useStaticResponseMethods": "error"
       }
     }
   },
@@ -264,8 +271,18 @@
       }
     },
     {
+      "includes": ["src/app/coop/(sidemenu-layout)/(accueil-coop)/page.tsx"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noComponentHookFactories": "off",
+            "noNestedComponentDefinitions": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": [
-        "src/app/coop/(sidemenu-layout)/(accueil-coop)/page.tsx",
         "src/features/utilisateurs/abilities/fusionner-des-comptes/implementations/prisma/fusionner.mutation.ts",
         "src/libraries/ui/components/modal/create-dynamic-modal.tsx"
       ],
