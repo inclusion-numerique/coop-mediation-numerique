@@ -1,5 +1,8 @@
 import pRetry, { AbortError } from 'p-retry'
-import type { UniteLegale } from '@/libraries/recherche-entreprises/api-entreprise-api-models'
+import {
+  type RechercheApiResponse,
+  RechercheApiResponseSchema,
+} from '@/libraries/recherche-entreprises/api-entreprise-api-models'
 
 const rechercheApiEntrepriseEndpoint =
   'https://recherche-entreprises.api.gouv.fr/search'
@@ -63,35 +66,12 @@ export type RechercheApiEntrepriseQueryParams = {
   per_page?: number
 }
 
-export type RechercheApiResponse = {
-  results: UniteLegale[] // Array contenant les unités légales
-  total_results: number // Nombre total de résultats
-  page: number // Numéro de la page actuelle (par défaut : 1)
-  per_page: number // Nombre de résultats par page (limité à 25)
-  total_pages: number // Nombre total de pages
-}
-
-// TODO convert query params to url search params (booleans must be "false" or "true")
-
-const convertQueryParams = (queryParams: RechercheApiEntrepriseQueryParams) => {
-  const searchParams = new URLSearchParams()
-
-  for (const [key, value] of Object.entries(queryParams)) {
-    if (value === undefined) {
-      continue
-    }
-
-    if (typeof value === 'boolean') {
-      searchParams.append(key, value ? 'true' : 'false')
-    } else if (typeof value === 'number') {
-      searchParams.append(key, value.toString())
-    } else {
-      searchParams.append(key, value)
-    }
-  }
-
-  return searchParams
-}
+const convertQueryParams = (queryParams: RechercheApiEntrepriseQueryParams) =>
+  new URLSearchParams(
+    Object.entries(queryParams).flatMap(([cle, valeur]): [string, string][] =>
+      valeur === undefined ? [] : [[cle, String(valeur)]],
+    ),
+  )
 
 export type RechercheApiEntrepriseRetryOptions = {
   retries?: number
@@ -119,7 +99,7 @@ export const rechercheApiEntreprise = async (
       throw new Error(`Failed to fetch API: ${response.statusText}`)
     }
 
-    return response.json() as Promise<RechercheApiResponse>
+    return RechercheApiResponseSchema.parse(await response.json())
   }
 
   return pRetry(executeFetch, {
