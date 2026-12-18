@@ -1,6 +1,11 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { environnementClient } from '@/configuration/environnement'
 import { environnementServeur } from '@/configuration/environnement/serveur'
+import {
+  ENTETE_DU_NONCE,
+  pointsDeRapport,
+  politiqueEnRapport,
+  servicesDeLaPolitique,
+} from '@/configuration/nextjs/politique-de-securite'
 import {
   ENTETE_DE_L_IDENTIFIANT_DE_REQUETE,
   identifiantDeRequete,
@@ -9,24 +14,7 @@ import {
 const isCI = environnementServeur().CI
 const isProduction = environnementServeur().NODE_ENV === 'production'
 
-const contentSecurityPolicy = `
-  default-src 'self' https://matomo.incubateur.anct.gouv.fr https://sentry.incubateur.anct.gouv.fr;
-  script-src 'self' https://matomo.incubateur.anct.gouv.fr 'unsafe-inline' 'unsafe-eval';
-  script-src-attr 'none';
-  style-src 'self' https: 'unsafe-inline';
-  img-src 'self' data: *;
-  frame-src https://matomo.incubateur.anct.gouv.fr;
-  object-src 'none';
-  connect-src 'self' https://${environnementClient().NEXT_PUBLIC_PROCONNECT_HOSTNAME} https://matomo.incubateur.anct.gouv.fr https://sentry.incubateur.anct.gouv.fr https://data.geopf.fr https://dev.coop-mediation-numerique.incubateur.anct.gouv.fr https://coop-numerique.anct.gouv.fr;
-  worker-src 'self' blob:;
-  font-src 'self' https: data:;
-  frame-ancestors 'self' https://matomo.incubateur.anct.gouv.fr;
-  form-action 'self';
-  base-uri 'self';
-  ${isProduction ? 'upgrade-insecure-requests;' : ''}
-`
-  .replaceAll(/\s{2,}/g, ' ')
-  .trim()
+const nouveauNonce = () => btoa(crypto.randomUUID())
 
 const shouldRedirectToHttps = ({
   forwardedProto,
@@ -79,12 +67,28 @@ const redirectToBaseDomain = ({
   return NextResponse.redirect(redirectTo, { status: 308 })
 }
 
-const avecLIdentifiant = (entetes: Headers, identifiant: string): Headers =>
+const ENTETES_POSES_PAR_LE_PROXY = [
+  ENTETE_DE_L_IDENTIFIANT_DE_REQUETE,
+  ENTETE_DU_NONCE,
+  'content-security-policy',
+  'content-security-policy-report-only',
+]
+
+const entetesTransmis = (
+  entetes: Headers,
+  {
+    identifiant,
+    nonce,
+    politique,
+  }: { identifiant: string; nonce: string; politique: string },
+): Headers =>
   new Headers([
     ...[...entetes].filter(
-      ([nom]) => nom !== ENTETE_DE_L_IDENTIFIANT_DE_REQUETE,
+      ([nom]) => !ENTETES_POSES_PAR_LE_PROXY.includes(nom),
     ),
     [ENTETE_DE_L_IDENTIFIANT_DE_REQUETE, identifiant],
+    [ENTETE_DU_NONCE, nonce],
+    ['content-security-policy-report-only', politique],
   ])
 
 const proxy = (request: NextRequest) => {
@@ -129,8 +133,19 @@ const proxy = (request: NextRequest) => {
     () => crypto.randomUUID(),
   )
 
+  const nonce = nouveauNonce()
+  const services = servicesDeLaPolitique()
+  const enRapport = politiqueEnRapport(services, nonce)
+  const rapports = pointsDeRapport(services)
+
   const response = NextResponse.next({
-    request: { headers: avecLIdentifiant(request.headers, identifiant) },
+    request: {
+      headers: entetesTransmis(request.headers, {
+        identifiant,
+        nonce,
+        politique: enRapport,
+      }),
+    },
   })
 
   response.headers.append(ENTETE_DE_L_IDENTIFIANT_DE_REQUETE, identifiant)
@@ -150,7 +165,11 @@ const proxy = (request: NextRequest) => {
   )
   response.headers.append('Strict-Transport-Security', 'max-age=63072000')
 
-  response.headers.append('Content-Security-Policy', contentSecurityPolicy)
+  response.headers.append('Content-Security-Policy-Report-Only', enRapport)
+
+  if (rapports !== null) {
+    response.headers.append('Reporting-Endpoints', rapports)
+  }
 
   return response
 }

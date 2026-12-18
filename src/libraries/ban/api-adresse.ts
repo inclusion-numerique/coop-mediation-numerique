@@ -2,8 +2,9 @@
  * Documentation: https://adresse.data.gouv.fr/api-doc/adresse
  */
 import { z } from 'zod'
+import { ORIGINE_DU_SERVICE_D_ADRESSE } from '@/libraries/ban/service'
 
-const apiAdresseEndpoint = 'https://data.geopf.fr/geocodage/search'
+const apiAdresseEndpoint = `${ORIGINE_DU_SERVICE_D_ADRESSE}/geocodage/search`
 
 const ADRESSE_TYPES = [
   'housenumber',
