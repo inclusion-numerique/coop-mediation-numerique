@@ -26,6 +26,7 @@ const severiteParDefaut: Record<StatutCompte['_tag'], SeveriteDuStatut> = {
   InscriptionEnCours: 'new',
   Nouveau: 'info',
   Actif: 'success',
+  // Stryker disable next-line StringLiteral: un compte inactif a toujours un palier qui fixe sa sévérité
   Inactif: 'success',
 }
 
