@@ -1,10 +1,11 @@
 import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
-import { signaler } from '@/configuration/telemetry/serveur'
+import { journal, signaler } from '@/configuration/telemetry/serveur'
 import { createStopwatch } from '@/libraries/chronometre'
 import { executeAnonymiserLesComptesInactifs } from './anonymiser-les-comptes-inactifs/anonymiser-les-comptes-inactifs.execution'
 import { executeInactiveUsersReminders } from './inactive-users-reminders/inactive-users-reminders.execution'
 import type { Job, JobExecutor, JobName } from './jobs'
+import type { IssueDuJob } from './journal-du-job'
 import { executeRecalerLaSituationDesActivites } from './recaler-la-situation-des-activites/recaler-la-situation-des-activites.execution'
 import { executeRemoveOrphanBrevoContacts } from './remove-orphan-brevo-contacts/remove-orphan-brevo-contacts.execution'
 import { executeRetirerLesRolesVacants } from './retirer-les-roles-vacants/retirer-les-roles-vacants.execution'
@@ -26,7 +27,7 @@ const jobExecutors: {
   'synchroniser-les-roles-brevo': executeSynchroniserLesRolesBrevo,
 }
 
-export const executeJob = async (job: Job) => {
+export const executeJob = async (job: Job): Promise<IssueDuJob> => {
   const stopWatch = createStopwatch()
 
   const id = v4()
@@ -55,8 +56,10 @@ export const executeJob = async (job: Job) => {
       })
       .catch((error) => {
         signaler(error)
-        // biome-ignore lint/suspicious/noConsole: we need output from job executions
-        console.error(error)
+        journal.log({
+          level: 'error',
+          event: `job:${job.name}:record:failure`,
+        })
       })
 
     return {
@@ -67,8 +70,6 @@ export const executeJob = async (job: Job) => {
     }
   } catch (error) {
     signaler(error)
-    // biome-ignore lint/suspicious/noConsole: we need output from job executions
-    console.error(error)
     const { ended, duration } = stopWatch.stop()
 
     const typedError = error as {

@@ -1,9 +1,21 @@
-import { flush, register, signaler } from '@/configuration/telemetry/serveur'
+import {
+  flush,
+  journal,
+  register,
+  signaler,
+} from '@/configuration/telemetry/serveur'
 import { executeJob } from './job-executors'
 import { JobValidation } from './jobs'
-import { output } from './output'
+import {
+  debutDuJob,
+  echecDuLancement,
+  finDuJob,
+  jobInvalide,
+} from './journal-du-job'
 
-const [name, donnees] = process.argv.slice(2)
+const DELAI_D_ENVOI_DES_SIGNALEMENTS_MS = 2000
+
+const [name = 'inconnu', donnees] = process.argv.slice(2)
 
 const lancer = async (): Promise<number> => {
   const job = await JobValidation.safeParseAsync({
@@ -12,13 +24,15 @@ const lancer = async (): Promise<number> => {
   })
 
   if (!job.success) {
-    output.error(`Job invalide : ${JSON.stringify(job.error.issues)}`)
+    journal.log(jobInvalide(name))
     return 1
   }
 
+  journal.log(debutDuJob(name))
+
   const resultat = await executeJob(job.data)
 
-  output.log(JSON.stringify(resultat))
+  journal.log(finDuJob(name)(resultat))
 
   return resultat.status === 'ok' ? 0 : 1
 }
@@ -26,11 +40,11 @@ const lancer = async (): Promise<number> => {
 register()
   .then(lancer)
   .catch((error: unknown) => {
-    output.error(error)
+    journal.log(echecDuLancement(name)(error))
     signaler(error)
     return 1
   })
   .then(async (code) => {
-    await flush(2000)
+    await flush(DELAI_D_ENVOI_DES_SIGNALEMENTS_MS)
     process.exit(code)
   })
