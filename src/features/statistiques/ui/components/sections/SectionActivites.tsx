@@ -230,7 +230,7 @@ export const SectionActivites = ({
         <div className="fr-flex fr-flex-wrap fr-flex-gap-16v">
           {canauxEtDurees}
         </div>
-        {(!!lieux || !!communes) && (
+        {(Boolean(lieux) || Boolean(communes)) && (
           <Onglets
             valeur={structuresCategory}
             onglets={ONGLETS_DES_LIEUX}

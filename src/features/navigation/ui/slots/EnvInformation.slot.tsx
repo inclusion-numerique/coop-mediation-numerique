@@ -9,7 +9,7 @@ import {
 
 export const EnvInformation = () => {
   // Only display something on preview env and dev env
-  if (!estPreview() && !estDev()) {
+  if (!(estPreview() || estDev())) {
     return null
   }
 

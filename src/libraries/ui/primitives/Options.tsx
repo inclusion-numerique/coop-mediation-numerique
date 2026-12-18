@@ -90,7 +90,7 @@ export const Options = <T,>({
   )
 
   useEffect(() => {
-    if (!anchorRef?.current || !isOpen) {
+    if (!(anchorRef?.current && isOpen)) {
       setPosition(null)
       return
     }

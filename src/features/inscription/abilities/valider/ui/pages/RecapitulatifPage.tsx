@@ -60,7 +60,7 @@ const RecapitulatifPage = ({
           }),
         )}
       />
-      {!!user.name && (
+      {Boolean(user.name) && (
         <InfoLabelValue
           labelClassName="fr-mt-4v"
           label="Nom"
@@ -73,7 +73,7 @@ const RecapitulatifPage = ({
         value={user.email}
       />
     </div>
-    {!!conseillerNumeriqueRole &&
+    {Boolean(conseillerNumeriqueRole) &&
       mediateursCoordonnesCount != null &&
       user.isConseillerNumerique && (
         <>
@@ -132,7 +132,7 @@ const RecapitulatifPage = ({
           )}
         </>
       )}
-    {!!carteEmployeuse && (
+    {Boolean(carteEmployeuse) && (
       <>
         <hr className="fr-separator-12v" />
         <div className="fr-flex fr-align-items-center fr-flex-gap-3v fr-mt-12v fr-mb-6v">

@@ -60,9 +60,9 @@ export const serializePrismaSessionUser = (
   rdvAccount: prismaSessionUser.rdvAccount
     ? {
         id: prismaSessionUser.rdvAccount.id,
-        hasOauthTokens: !!(
+        hasOauthTokens: Boolean(
           prismaSessionUser.rdvAccount.accessToken &&
-          prismaSessionUser.rdvAccount.refreshToken
+            prismaSessionUser.rdvAccount.refreshToken,
         ),
         error: prismaSessionUser.rdvAccount.error ?? null,
         deconnexion:

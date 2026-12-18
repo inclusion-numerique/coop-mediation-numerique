@@ -63,7 +63,7 @@ export const moyenDeConnexionParCourriel = {
       const fallbackLastName = nomDeLAdresse || '-'
       const fallbackSiret = previewBranchAuthFallbacks.anctSiret
 
-      if (!user.firstName || !user.lastName || !user.siret) {
+      if (!(user.firstName && user.lastName && user.siret)) {
         enregistrerLesDonneesDeLUtilisateur({
           userId: user.id,
           firstName: user.firstName || fallbackFirstName,

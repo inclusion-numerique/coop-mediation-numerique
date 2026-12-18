@@ -348,7 +348,7 @@ const formatDisplayName = (
   nom?: string | null,
   prenom?: string | null,
 ): string => {
-  if (!nom && !prenom) {
+  if (!(nom || prenom)) {
     return 'Nom non renseigné'
   }
 

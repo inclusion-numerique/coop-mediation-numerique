@@ -13,7 +13,7 @@ export const useDsfrModalIsBound = (
 ) => {
   const [bound, setBound] = useState(
     isBrowser
-      ? !!document.getElementById(dialogId)?.dataset['frJsModal']
+      ? Boolean(document.getElementById(dialogId)?.dataset['frJsModal'])
       : false,
   )
 

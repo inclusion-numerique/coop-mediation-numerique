@@ -25,8 +25,8 @@ export const CraDureeValidation = z
   .refine(
     (data) =>
       data.duree !== dureeAccompagnementPersonnaliseeValue ||
-      !!data.dureePersonnaliseeMinutes ||
-      !!data.dureePersonnaliseeHeures,
+      Boolean(data.dureePersonnaliseeMinutes) ||
+      Boolean(data.dureePersonnaliseeHeures),
     {
       message: 'Veuillez renseigner une durée personnalisée',
       path: ['duree'],

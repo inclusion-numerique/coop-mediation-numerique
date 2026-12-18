@@ -28,7 +28,7 @@ const Template = ({
   <BeneficiaireConsultationLayout
     beneficiaire={data.beneficiaire}
     hasDuplicates={false}
-    hasRdvIntegration={!!rdvIntegration}
+    hasRdvIntegration={Boolean(rdvIntegration)}
   >
     <ViewBeneficiaireInformationsPage data={data} />
   </BeneficiaireConsultationLayout>

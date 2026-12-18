@@ -39,7 +39,7 @@ export const isAuthenticatedApiClientRequest =
     const [clientId, clientSecret] = value.split(':')
 
     // Stryker disable next-line ConditionalExpression,LogicalOperator,BlockStatement: l'authentification refuse aussi un identifiant ou un secret vide, ce refus anticipé lui évite seulement une lecture
-    if (!clientId || !clientSecret) {
+    if (!(clientId && clientSecret)) {
       return failure(NonAuthentifie())
     }
 

@@ -99,16 +99,16 @@ const AdministrationRdvspPage = ({
                                 lastSync.started,
                                 timezone,
                               )}{' '}
-                              {!!lastSync.ended &&
+                              {Boolean(lastSync.ended) &&
                                 typeof lastSync.duration === 'number' &&
                                 `(${numberToString(lastSync.duration)}s)`}
                               <br />
-                              {!lastSync.error && !!lastSync.drift && (
+                              {!lastSync.error && Boolean(lastSync.drift) && (
                                 <span className="fr-text--error fr-text--xs fr-mb-0">
                                   🚨 {numberToString(lastSync.drift)} drift
                                 </span>
                               )}
-                              {!lastSync.error && !lastSync.drift && (
+                              {!(lastSync.error || lastSync.drift) && (
                                 <span className="fr-text--xs fr-mb-0">
                                   <span className="fr-icon fr-icon--sm fr-icon-check-line fr-text--success" />{' '}
                                   Pas de drift

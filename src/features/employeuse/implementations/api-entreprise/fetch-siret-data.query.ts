@@ -98,7 +98,7 @@ export const fetchSiretApiData = async (
       (matchingEtablissement) => matchingEtablissement.siret === siret,
     )
 
-    if (!uniteLegale || !etablissement) {
+    if (!(uniteLegale && etablissement)) {
       return {
         error: {
           statusCode: 404,

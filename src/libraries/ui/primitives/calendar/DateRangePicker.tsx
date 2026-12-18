@@ -50,14 +50,14 @@ const CustomNav = () => {
     startOfMonth(lastDisplayedMonth) < startOfMonth(targetEnd)
 
   const goToSelectionStart = () => {
-    if (!targetStart || !canGoToStart) {
+    if (!(targetStart && canGoToStart)) {
       return
     }
     goToMonth(startOfMonth(targetStart))
   }
 
   const goToSelectionEnd = () => {
-    if (!targetEnd || !canGoToEnd) {
+    if (!(targetEnd && canGoToEnd)) {
       return
     }
     goToMonth(premierMoisAffichant(targetEnd))

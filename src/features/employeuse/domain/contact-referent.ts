@@ -40,7 +40,7 @@ export const ContactReferent = (contact: unknown): ContactReferent => {
   )
   const telephone = texte(lu(z.string(), champs['telephone']))
 
-  if (!nom && !courriel && !telephone) {
+  if (!(nom || courriel || telephone)) {
     return { _tag: 'nonRenseigne' }
   }
   return { _tag: 'renseigne', nom, courriel, telephone }

@@ -45,7 +45,7 @@ const shouldRedirectToBaseDomain = ({
 }: {
   requestHost: string | null
   baseUrl: string | undefined
-}) => !!baseUrl && requestHost !== baseUrl
+}) => Boolean(baseUrl) && requestHost !== baseUrl
 
 const redirectToBaseDomain = ({
   httpsBase,
