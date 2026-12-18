@@ -75,7 +75,11 @@ describe('pagination par curseur', () => {
 
     it('refuse un curseur suivant illisible en désignant le paramètre', () => {
       expect(() =>
-        prismaCursorPagination({ page: { size: 10, after: 'illisible' } }),
+        prismaCursorPagination(
+          JsonApiCursorPaginationQueryParamsValidation.parse({
+            page: { size: 10, after: 'illisible' },
+          }),
+        ),
       ).toThrow(
         expect.objectContaining({
           issues: [
@@ -91,7 +95,11 @@ describe('pagination par curseur', () => {
 
     it('refuse un curseur précédent illisible en désignant le paramètre', () => {
       expect(() =>
-        prismaCursorPagination({ page: { size: 10, before: 'illisible' } }),
+        prismaCursorPagination(
+          JsonApiCursorPaginationQueryParamsValidation.parse({
+            page: { size: 10, before: 'illisible' },
+          }),
+        ),
       ).toThrow(
         expect.objectContaining({
           issues: [expect.objectContaining({ path: ['page', 'before'] })],
