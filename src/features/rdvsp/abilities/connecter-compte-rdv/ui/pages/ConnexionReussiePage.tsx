@@ -1,6 +1,7 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import Link from 'next/link'
+import { MesureDeLaConnexion } from '@/features/rdvsp/ui/components/MesureDeLaConnexion'
 import {
   lienDeMonAgendaRdv,
   rdvIntegrationEnSavoirPlusLink,
@@ -21,6 +22,7 @@ const ConnexionReussiePage = ({
 
   return (
     <div className="fr-mb-32v fr-mt-10v">
+      <MesureDeLaConnexion />
       <RdvServicePublicConnexionCard header={false} title="">
         <div className="fr-grid-row fr-grid-row--center">
           <IconInSquare

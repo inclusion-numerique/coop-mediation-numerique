@@ -8,13 +8,20 @@ import {
   type CompteDeLaSession,
   statutDuCompteDeLaSession,
 } from '@/features/rdvsp/domain/compte/sante-compte'
+import {
+  MESURE_DE_LA_PRISE_DE_RENDEZ_VOUS,
+  type MesureDeRdvsp,
+} from '@/features/rdvsp/ui/presenters/mesures-de-rdvsp.presenter'
 import { routeConstruite } from '@/libraries/nextjs'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { PRENDRE_RENDEZ_VOUS_ACTION_KEY } from '../../action/prendre-rendez-vous.key'
 import { PRENDRE_RENDEZ_VOUS_ECHECS } from '../labels/prendre-rendez-vous-echecs.labels'
 import { avertissementDesRefus } from '../presenters/refus-de-mise-a-jour.presenter'
+
+const mesurerRdvsp: Mesurer<MesureDeRdvsp> = mesurer
 
 type DepartEnAttente = {
   readonly url: string
@@ -62,6 +69,7 @@ const PrendreRendezVousAvecBeneficiaireButton = ({
       return
     }
 
+    mesurerRdvsp(MESURE_DE_LA_PRISE_DE_RENDEZ_VOUS)
     const avertissement = avertissementDesRefus(result.data.refus)
 
     if (avertissement === null) {

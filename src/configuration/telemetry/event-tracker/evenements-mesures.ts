@@ -31,7 +31,11 @@ export const EVENEMENTS_MESURES = {
     'members_exported',
   ],
   Locations: ['location_added', 'location_updated', 'visibility_set'],
-  Rdvsp: ['account_connected', 'account_disconnected', 'appointment_booked'],
+  Rdvsp: [
+    'account_connected',
+    'account_disconnected',
+    'appointment_booking_started',
+  ],
   Tools: [
     'tool_viewed',
     'learn_more_clicked',
