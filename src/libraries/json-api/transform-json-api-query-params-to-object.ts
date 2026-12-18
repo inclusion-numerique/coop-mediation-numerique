@@ -14,20 +14,12 @@ import { set } from 'lodash-es'
 
 export const transformJsonApiQueryParamsToObject = (
   params: URLSearchParams,
-): Record<string, unknown> => {
-  const result: Record<string, unknown> = {}
-
-  for (const [rawKey, rawValue] of params.entries()) {
-    // split rawKey into nested keys: e.g. "page[size]" -> ["page", "size"]
-    const keys = rawKey.match(/[^[\]]+/g) || []
-
-    // handle multiple values by splitting on comma
-    const values = rawValue.includes(',') ? rawValue.split(',') : [rawValue]
-
-    const finalValue = values.length === 1 ? values[0] : values
-
-    set(result, keys, finalValue)
-  }
-
-  return result
-}
+): Record<string, unknown> =>
+  [...params.entries()].reduce<Record<string, unknown>>(
+    (result, [rawKey, rawValue]) => {
+      const keys = rawKey.match(/[^[\]]+/g) || []
+      const values = rawValue.includes(',') ? rawValue.split(',') : [rawValue]
+      return set(result, keys, values.length === 1 ? values[0] : values)
+    },
+    {},
+  )

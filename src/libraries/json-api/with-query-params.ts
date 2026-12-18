@@ -1,14 +1,18 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import type { z } from 'zod'
-import type { ApiV1QueryParamsSchema } from '@/libraries/json-api/api-v1-query-params'
-import { getApiRequestParams } from '@/libraries/json-api/get-api-request-params'
+import type { ZodObject, ZodRawShape } from 'zod'
+import {
+  getApiRequestParams,
+  type ParametresDeRequete,
+} from '@/libraries/json-api/get-api-request-params'
 
 export const withQueryParams =
-  <Schema extends ApiV1QueryParamsSchema>(schema: Schema) =>
+  <Shape extends ZodRawShape>(schema: ZodObject<Shape>) =>
   async (
     _ctx: object,
     request: NextRequest,
-  ): Promise<{ ctx: { queryParams: z.infer<Schema> } } | NextResponse> => {
+  ): Promise<
+    { ctx: { queryParams: ParametresDeRequete<Shape> } } | NextResponse
+  > => {
     const parsed = getApiRequestParams(request, schema)
 
     return parsed.success

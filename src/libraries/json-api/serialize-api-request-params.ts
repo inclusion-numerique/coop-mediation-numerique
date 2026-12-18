@@ -36,9 +36,7 @@ export const serializeApiRequestParams = (
     return [`${keyPrefix}=${encodeURIComponent(String(value))}`]
   }
 
-  const result: string[] = []
-  for (const [key, value] of Object.entries(input)) {
-    result.push(...buildQueryParams(value, key))
-  }
-  return result.join('&')
+  return Object.entries(input)
+    .flatMap(([key, value]) => buildQueryParams(value, key))
+    .join('&')
 }

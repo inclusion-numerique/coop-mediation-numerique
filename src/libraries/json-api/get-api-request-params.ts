@@ -1,15 +1,16 @@
 import type { NextRequest } from 'next/server'
-import type { ZodError, infer as ZodInfer } from 'zod'
-import type { ApiV1QueryParamsSchema } from '@/libraries/json-api/api-v1-query-params'
+import type { ZodError, ZodObject, ZodRawShape, z } from 'zod'
 import { transformJsonApiQueryParamsToObject } from '@/libraries/json-api/transform-json-api-query-params-to-object'
 
-export const getApiRequestParams = <
-  QueryParamsSchema extends ApiV1QueryParamsSchema = ApiV1QueryParamsSchema,
->(
+export type ParametresDeRequete<Shape extends ZodRawShape> = z.output<
+  ZodObject<Shape, z.core.$strict>
+>
+
+export const getApiRequestParams = <Shape extends ZodRawShape>(
   request: NextRequest,
-  queryParamsValidation: QueryParamsSchema,
+  queryParamsValidation: ZodObject<Shape>,
 ):
-  | { success: true; params: ZodInfer<QueryParamsSchema>; error?: undefined }
+  | { success: true; params: ParametresDeRequete<Shape>; error?: undefined }
   | {
       success: false
       error: ZodError
@@ -19,7 +20,7 @@ export const getApiRequestParams = <
 
   const queryParams = transformJsonApiQueryParamsToObject(searchParams)
 
-  const parsed = queryParamsValidation.strict().safeParse(queryParams || {})
+  const parsed = queryParamsValidation.strict().safeParse(queryParams)
 
   if (!parsed.success) {
     return {
@@ -30,6 +31,6 @@ export const getApiRequestParams = <
 
   return {
     success: true,
-    params: parsed.data as unknown as ZodInfer<QueryParamsSchema>,
+    params: parsed.data,
   }
 }

@@ -93,6 +93,7 @@
     "code-postal",
     "departement",
     "etat-d-url",
+    "etat-encode",
     "insee",
     "json-api",
     "model",
