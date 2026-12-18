@@ -5,7 +5,7 @@ import {
   TagComboBox,
   TagOptions,
   TagSelectedItems,
-} from '@/features/activites/ui/forms/saisie/TagsComboBox'
+} from '@/features/activites/ui/forms/saisie/TagComboBox'
 import type { Tag } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { withFieldGroup } from '@/libraries/formulaire/hooks'

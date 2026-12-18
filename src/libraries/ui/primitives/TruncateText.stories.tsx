@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { TruncateText } from './TruncatedText'
+import { TruncateText } from './TruncateText'
 
 const meta: Meta<typeof TruncateText> = {
-  title: 'Librairies/ui/Primitives/TruncatedText',
+  title: 'Librairies/ui/Primitives/TruncateText',
   component: TruncateText,
   decorators: [
     (Story) => (

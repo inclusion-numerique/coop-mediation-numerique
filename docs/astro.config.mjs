@@ -16,7 +16,7 @@ export default defineConfig({
       description:
         'Décisions, spécifications exécutables, architecture et rapports de la Coop de la médiation numérique',
       customCss: ['../documentation.css'],
-      components: { Head: '../composants/Tete.astro' },
+      components: { Head: '../composants/tete.astro' },
       plugins: [
         starlightOpenAPI([
           {

@@ -5,9 +5,9 @@ import { useAppForm, useHydrated } from '@/libraries/formulaire/hooks'
 import { pluriel } from '@/libraries/pluriel'
 import { Options } from '@/libraries/ui/primitives'
 import {
+  LieuAFusionnerComboBox,
   LieuAFusionnerOptions,
   type LieuChoisi,
-  lieuAFusionnerComboBox,
   rechercheMinimum,
 } from '../forms/LieuAFusionnerComboBox'
 
@@ -35,7 +35,7 @@ const RechercheDUnLieu = ({
           <field.ComboBox
             isPending={isPending}
             onSelect={onSelect}
-            {...lieuAFusionnerComboBox(excludeStructureIds)}
+            {...LieuAFusionnerComboBox(excludeStructureIds)}
           >
             {({
               getLabelProps,

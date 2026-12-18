@@ -13,7 +13,7 @@ import {
   DESCRIPTION_DU_TAG_LONGUEUR_MAX,
   NOM_DU_TAG_LONGUEUR_MAX,
 } from '../../../../domain'
-import { APPARENCE_DE_VISIBILITE } from '../../../../ui/components/ApparenceDeVisibilite'
+import { APPARENCE_DE_VISIBILITE } from '../../../../ui/labels/apparence-de-visibilite.labels'
 import { CREER_UN_TAG_ACTION_KEY } from '../../action/creer-un-tag.key'
 import {
   CreerUnTagValidation,

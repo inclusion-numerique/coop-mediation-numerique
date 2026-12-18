@@ -18,7 +18,7 @@ import { INVITER_DES_MEMBRES_ACTION_KEY } from '../../action/inviter-des-membres
 import { RechercheDePersonne } from '../components/RechercheDePersonne'
 import { INVITER_DES_MEMBRES_ECHECS } from '../labels/inviter-des-membres-echecs.labels'
 import { issueDeLInvitation } from '../presenters/mediateurs-a-inviter.presenter'
-import { personneAInviterComboBox } from './PersonneAInviterComboBox'
+import { PersonneAInviterComboBox } from './PersonneAInviterComboBox'
 import {
   ajouter,
   cleDe,
@@ -101,7 +101,7 @@ const InviterMembreForm = () => {
                   )
                   queueMicrotask(() => form.setFieldValue('recherche', null))
                 }}
-                {...personneAInviterComboBox(() =>
+                {...PersonneAInviterComboBox(() =>
                   form.getFieldValue('membres'),
                 )}
               >
