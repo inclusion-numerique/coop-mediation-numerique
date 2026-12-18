@@ -1,5 +1,6 @@
 import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
+import { prismaClient } from '@/configuration/prisma'
 import { relancerUneInvitation as relancerUneInvitationAvec } from '@/features/equipe/abilities/relancer-une-invitation/domain/relancer-une-invitation'
 import { enregistrerLaRelance } from '@/features/equipe/abilities/relancer-une-invitation/implementations/prisma/enregistrer-la-relance.mutation'
 import {
@@ -113,3 +114,18 @@ Then("l'invitation porte la date de sa relance", async () => {
   })
   assert.ok(invitation?.renvoyee)
 })
+
+Then(
+  "la relance compte parmi les envois d'invitations du coordinateur",
+  async () => {
+    assert.strictEqual(
+      await prismaClient.envoiInvitationEquipe.count({
+        where: {
+          coordinateurId: coordinateur().coordinateurId,
+          email: emailInvite(),
+        },
+      }),
+      1,
+    )
+  },
+)

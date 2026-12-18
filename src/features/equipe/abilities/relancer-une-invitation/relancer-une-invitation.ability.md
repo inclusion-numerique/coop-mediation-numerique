@@ -8,6 +8,7 @@
 * Quand le coordinateur relance cette invitation
 * Alors la relance réussit
 * Et l'invitation porte la date de sa relance
+* Et la relance compte parmi les envois d'invitations du coordinateur
 
 ### Scénario: Une invitation tout juste envoyée ne se relance pas
 

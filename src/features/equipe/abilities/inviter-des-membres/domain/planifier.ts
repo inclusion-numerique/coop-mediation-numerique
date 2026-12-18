@@ -8,13 +8,23 @@ import {
   ReferenceInvitation,
 } from '../../../domain'
 import { type Ecart } from './ecart'
-import { AucuneInvitationAEnvoyer } from './errors'
+import { AucuneInvitationAEnvoyer, PlafondDInvitationsAtteint } from './errors'
 import { RaisonDEcart } from './raison-d-ecart'
+
+const PLAFOND_D_ENVOIS_EN_VINGT_QUATRE_HEURES = 200
+
+const DELAI_ENTRE_DEUX_ENVOIS_EN_MS = 60 * 60 * 1000
+
+type EnvoisRecents = {
+  readonly depuisVingtQuatreHeures: number
+  readonly derniers: ReadonlyMap<Courriel, Date>
+}
 
 export type Existant = {
   readonly invitations: readonly Invitation[]
   readonly membresActifs: ReadonlySet<Courriel>
   readonly mediateursConnus: ReadonlyMap<Courriel, MediateurId>
+  readonly envois: EnvoisRecents
 }
 
 export type Planification = {
@@ -22,16 +32,30 @@ export type Planification = {
   readonly ecartes: readonly Ecart[]
 }
 
+const envoyeIlYAMoinsDUneHeure =
+  ({ derniers }: EnvoisRecents, maintenant: Date) =>
+  (email: Courriel): boolean => {
+    const dernier = derniers.get(email)
+    return (
+      dernier !== undefined &&
+      maintenant.getTime() - dernier.getTime() < DELAI_ENTRE_DEUX_ENVOIS_EN_MS
+    )
+  }
+
 const raisonDEcart =
-  ({ invitations, membresActifs }: Existant) =>
+  ({ invitations, membresActifs, envois }: Existant, maintenant: Date) =>
   (email: Courriel): RaisonDEcart | null => {
     if (membresActifs.has(email)) return RaisonDEcart('DejaMembre')
-    return invitations.some(
-      (invitation) =>
-        invitation.reference.email === email &&
-        invitation.statut === 'EnAttente',
+    if (
+      invitations.some(
+        (invitation) =>
+          invitation.reference.email === email &&
+          invitation.statut === 'EnAttente',
+      )
     )
-      ? RaisonDEcart('DejaInvitee')
+      return RaisonDEcart('DejaInvitee')
+    return envoyeIlYAMoinsDUneHeure(envois, maintenant)(email)
+      ? RaisonDEcart('EnvoiTropRecent')
       : null
   }
 
@@ -65,9 +89,12 @@ export const planifier = ({
   candidats: readonly Courriel[]
   existant: Existant
   maintenant: Date
-}): Result<Planification, AucuneInvitationAEnvoyer> => {
+}): Result<
+  Planification,
+  AucuneInvitationAEnvoyer | PlafondDInvitationsAtteint
+> => {
   const uniques = [...new Set(candidats)]
-  const ecarter = raisonDEcart(existant)
+  const ecarter = raisonDEcart(existant, maintenant)
 
   const ecartes = uniques.flatMap((email): Ecart[] => {
     const raison = ecarter(email)
@@ -78,7 +105,10 @@ export const planifier = ({
     .filter((email) => ecarter(email) === null)
     .map(nouvelleInvitation(coordinateurId, existant, maintenant))
 
-  return aEnvoyer.length === 0
-    ? failure(AucuneInvitationAEnvoyer(ecartes))
+  if (aEnvoyer.length === 0) return failure(AucuneInvitationAEnvoyer(ecartes))
+
+  return existant.envois.depuisVingtQuatreHeures + aEnvoyer.length >
+    PLAFOND_D_ENVOIS_EN_VINGT_QUATRE_HEURES
+    ? failure(PlafondDInvitationsAtteint())
     : success({ aEnvoyer, ecartes })
 }

@@ -10,6 +10,7 @@ import type { Existant } from './planifier'
 export type LireLExistant<Cles> = (lecture: {
   readonly coordinateurId: CoordinateurId
   readonly candidats: readonly Courriel[]
+  readonly maintenant: Date
 }) => Promise<{ readonly existant: Existant; readonly cles: Cles }>
 
 export type EnregistrerLesInvitations<Cles> = (
