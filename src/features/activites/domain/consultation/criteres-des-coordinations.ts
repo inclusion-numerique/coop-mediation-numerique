@@ -2,7 +2,7 @@ import type { TypeDActiviteDeCoordination } from '../coordination/type-d-activit
 import type { TagId } from '../identifiants/tag-id'
 import type { Periode } from './periode'
 
-export type { Periode }
+export type { Periode } from './periode'
 
 export type CriteresDesCoordinations = {
   readonly periode: Periode | null
