@@ -64,11 +64,8 @@ export const organisationToDomain = (
 ): Organisation => ({
   id: OrganisationId(payload.id),
   nom: NomOrganisation(payload.name),
-  email: payload.email === null ? null : EmailExterne.safe(payload.email),
-  telephone:
-    payload.phone_number === null
-      ? null
-      : TelephoneExterne.safe(payload.phone_number),
+  email: EmailExterne.safe(payload.email),
+  telephone: TelephoneExterne.safe(payload.phone_number),
   verticale: payload.verticale,
 })
 
@@ -76,15 +73,9 @@ export const usagerToDomain = (payload: UsagerPayload): Usager => ({
   id: UsagerId(payload.id),
   prenom: PrenomExterne(payload.first_name),
   nom: NomExterne(payload.last_name),
-  email: payload.email === null ? null : EmailExterne.safe(payload.email),
-  telephone:
-    payload.phone_number === null
-      ? null
-      : TelephoneExterne.safe(payload.phone_number),
-  telephoneFormate:
-    payload.phone_number_formatted === null
-      ? null
-      : TelephoneExterne.safe(payload.phone_number_formatted),
+  email: EmailExterne.safe(payload.email),
+  telephone: TelephoneExterne.safe(payload.phone_number),
+  telephoneFormate: TelephoneExterne.safe(payload.phone_number_formatted),
   dateNaissance: payload.birth_date,
   creation: payload.created_at,
   invitationCreee: payload.invitation_created_at,
@@ -139,13 +130,9 @@ const lieuToDomain = (payload: RdvPayload['lieu']): Lieu | null =>
     : {
         id: LieuId(payload.id),
         nom: NomLieu(payload.name),
-        adresse:
-          payload.address === null ? null : AdresseRdv.safe(payload.address),
+        adresse: AdresseRdv.safe(payload.address),
         organisationId: OrganisationId(payload.organisation_id),
-        telephone:
-          payload.phone_number === null
-            ? null
-            : TelephoneExterne.safe(payload.phone_number),
+        telephone: TelephoneExterne.safe(payload.phone_number),
         usageUnique: payload.single_use,
       }
 
@@ -155,7 +142,7 @@ export const rdvToDomain = (payload: RdvPayload, agentId: RdvAgentId): Rdv => {
     uuid: RdvUuid(payload.uuid),
     agentId,
     organisationId: OrganisationId(payload.organisation.id),
-    adresse: payload.address === null ? null : AdresseRdv.safe(payload.address),
+    adresse: AdresseRdv.safe(payload.address),
     debut: payload.starts_at,
     fin: payload.ends_at,
     duree: DureeEnMinutes(payload.duration_in_min),
@@ -177,11 +164,8 @@ export const rdvToDomain = (payload: RdvPayload, agentId: RdvAgentId): Rdv => {
   return {
     ...base,
     collectif: true,
-    nom: payload.name === null ? null : NomAtelier.safe(payload.name),
-    participantsMax:
-      payload.max_participants_count === null
-        ? null
-        : NombreParticipantsMax.safe(payload.max_participants_count),
+    nom: NomAtelier.safe(payload.name),
+    participantsMax: NombreParticipantsMax.safe(payload.max_participants_count),
   }
 }
 

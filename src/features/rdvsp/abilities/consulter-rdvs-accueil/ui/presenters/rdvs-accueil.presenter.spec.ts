@@ -30,6 +30,26 @@ describe('phraseRdv', () => {
     ).toBe(`Prochain le ${creneau} avec anonyme`)
   })
 
+  it('nomme le bénéficiaire dont seul le nom est connu', () => {
+    expect(
+      phraseRdv(
+        'Prochain',
+        rdv({ premierParticipant: { prenom: '', nom: 'Dupont' } }),
+        'Europe/Paris',
+      ),
+    ).toBe(`Prochain le ${creneau} avec Dupont`)
+  })
+
+  it('dit « anonyme » quand le prénom et le nom sont vides', () => {
+    expect(
+      phraseRdv(
+        'Prochain',
+        rdv({ premierParticipant: { prenom: '', nom: '' } }),
+        'Europe/Paris',
+      ),
+    ).toBe(`Prochain le ${creneau} avec anonyme`)
+  })
+
   it('compte les participants d’un atelier collectif', () => {
     expect(
       phraseRdv(

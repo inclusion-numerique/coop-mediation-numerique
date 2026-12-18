@@ -78,9 +78,11 @@ export const consulterUnActeur =
     readonly acteurId: ActeurId | null
     readonly maintenant: Date
   }): Promise<Result<FicheActeur, EchecDeConsulterUnActeur>> => {
-    const lu = acteurId === null ? null : await lireLActeur(acteurId)
+    if (acteurId === null) return failure(ActeurIntrouvable())
 
-    if (acteurId === null || lu === null) return failure(ActeurIntrouvable())
+    const lu = await lireLActeur(acteurId)
+
+    if (lu === null) return failure(ActeurIntrouvable())
 
     const acteur = situerLesCoordinateurs(lu.acteur)
 

@@ -241,6 +241,47 @@ describe('prendre rendez-vous pour un bénéficiaire', () => {
       )
     })
 
+    it('ne tient pour un refus de l’e-mail que le refus 422', async () => {
+      expect(
+        await rattacheEtModifie({
+          champsAEnvoyer: async () =>
+            success({ email: EmailExterne('nouveau@example.com') }),
+          modifierUsager: async () =>
+            failure(ApiIndisponible(503, 'maintenance')),
+        }),
+      ).toMatchObject(
+        success({
+          miseAJourDeLUsager: { envoye: {}, refus: ['rdvIndisponible'] },
+        }),
+      )
+    })
+
+    it('n’envoie aucun e-mail quand seul le téléphone a changé', async () => {
+      expect(
+        await rattacheEtModifie({
+          champsAEnvoyer: async () =>
+            success({ telephone: TelephoneExterne('+33611111111') }),
+        }),
+      ).toStrictEqual(
+        success({
+          demande: {
+            usager: { _tag: 'existant', id: UsagerId(9001) },
+            urlRetour: urlDossier,
+            urlDossier,
+          },
+          creee,
+          liaison: {
+            beneficiaire: beneficiaireRattache,
+            usagerId: UsagerId(9001),
+          },
+          miseAJourDeLUsager: {
+            envoye: { telephone: TelephoneExterne('+33611111111') },
+            refus: [],
+          },
+        }),
+      )
+    })
+
     it('ne tient pas un refus 422 sur les autres champs pour un refus de l’e-mail', async () => {
       expect(
         await rattacheEtModifie({

@@ -24,32 +24,29 @@ export type ChampsAEnvoyerSimples = {
   }
 }
 
-const valeur = <T>(
-  brute: string | undefined,
-  construire: (valeur: string) => T | null,
-): T | null => (brute === undefined ? null : construire(brute))
-
 const communeExterne = (
   commune: ChampsAEnvoyerSimples['commune'],
 ): CommuneUsager | null => {
-  const codeInsee = valeur(commune?.codeInsee, CodeInseeExterne.safe)
+  if (commune === undefined) return null
+
+  const codeInsee = CodeInseeExterne.safe(commune.codeInsee)
   return codeInsee === null
     ? null
     : {
         codeInsee,
-        codePostal: valeur(commune?.codePostal, CodePostalExterne.safe),
-        nom: valeur(commune?.nom, NomDeCommuneExterne.safe),
+        codePostal: CodePostalExterne.safe(commune.codePostal),
+        nom: NomDeCommuneExterne.safe(commune.nom),
       }
 }
 
 export const champsAEnvoyerExternes = (
   champs: ChampsAEnvoyerSimples,
 ): ChampsAEnvoyer => {
-  const prenom = valeur(champs.prenom, PrenomExterne.safe)
-  const nom = valeur(champs.nom, NomExterne.safe)
-  const telephone = valeur(champs.telephone, TelephoneExterne.safe)
-  const email = valeur(champs.email, EmailExterne.safe)
-  const adresse = valeur(champs.adresse, AdresseExterne.safe)
+  const prenom = PrenomExterne.safe(champs.prenom)
+  const nom = NomExterne.safe(champs.nom)
+  const telephone = TelephoneExterne.safe(champs.telephone)
+  const email = EmailExterne.safe(champs.email)
+  const adresse = AdresseExterne.safe(champs.adresse)
   const commune = communeExterne(champs.commune)
 
   return {

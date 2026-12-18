@@ -19,4 +19,26 @@ describe('champs à envoyer à RDV Service Public', () => {
   it('écarte un e-mail que RDV Service Public refuserait', () => {
     expect(champsAEnvoyerExternes({ email: 'pas un e-mail' })).toStrictEqual({})
   })
+
+  it('envoie le prénom, le téléphone et l’e-mail renseignés', () => {
+    expect(
+      champsAEnvoyerExternes({
+        prenom: 'Jean',
+        telephone: '0600000000',
+        email: 'Jean.Durand@example.com',
+      }),
+    ).toStrictEqual({
+      prenom: 'Jean',
+      telephone: '0600000000',
+      email: 'jean.durand@example.com',
+    })
+  })
+
+  it('n’envoie pas une commune sans code INSEE lisible', () => {
+    expect(
+      champsAEnvoyerExternes({
+        commune: { codeInsee: ' ', codePostal: '44000', nom: 'Nantes' },
+      }),
+    ).toStrictEqual({})
+  })
 })

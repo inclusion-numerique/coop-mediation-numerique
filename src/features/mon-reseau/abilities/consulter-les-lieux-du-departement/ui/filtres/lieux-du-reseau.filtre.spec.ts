@@ -1,7 +1,10 @@
 import { Page, PageSize, Search, Sort } from '@arckit/resultset'
 import { describe, expect, it } from 'vitest'
 import { estFiltre } from '../../domain'
-import { criteresDesLieuxDuReseau } from './lieux-du-reseau.filtre'
+import {
+  criteresDesLieuxDuReseau,
+  pagesDesLieuxDuReseau,
+} from './lieux-du-reseau.filtre'
 
 describe('critères de l’annuaire des lieux', () => {
   it('garde la recherche, les communes valides, le tri et la page', () => {
@@ -52,5 +55,17 @@ describe('critères de l’annuaire des lieux', () => {
         tri: ['inconnu'],
       }),
     ).toMatchObject({ recherche: 'médiathèque', tri: Sort('nom', 'asc') })
+  })
+
+  it('pagine en gardant la recherche dans l’adresse', () => {
+    expect(
+      pagesDesLieuxDuReseau(
+        {
+          chemin: '/coop/mon-reseau/15/lieux',
+          parametres: { recherche: 'martin' },
+        },
+        { totalItems: 45, currentPage: 2, pageSize: 20 },
+      ).suivante,
+    ).toBe('/coop/mon-reseau/15/lieux?recherche=martin&page=3')
   })
 })

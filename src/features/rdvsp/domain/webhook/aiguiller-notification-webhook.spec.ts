@@ -4,8 +4,14 @@ import { EvenementWebhook } from './evenement-webhook'
 
 const etatDu = new Date('2026-11-30T10:00:00.000Z')
 
-const aiguiller = aiguillerNotificationWebhook({
+const aiguillerSansUsager = aiguillerNotificationWebhook<unknown>({
   traiterRdv: async (notification) => notification,
+  traiterUsager: async () => 'usager',
+  journaliser: () => undefined,
+})
+
+const aiguillerSansRdv = aiguillerNotificationWebhook<unknown>({
+  traiterRdv: async () => 'rendez-vous',
   traiterUsager: async (notification) => notification,
   journaliser: () => undefined,
 })
@@ -13,7 +19,7 @@ const aiguiller = aiguillerNotificationWebhook({
 describe('aiguillerNotificationWebhook', () => {
   it('confie une notification de rendez-vous au traitement des rendez-vous', async () => {
     expect(
-      await aiguiller({
+      await aiguillerSansUsager({
         _tag: 'rdv',
         evenement: EvenementWebhook('created'),
         donnees: { modele: 'rdv' },
@@ -30,7 +36,7 @@ describe('aiguillerNotificationWebhook', () => {
 
   it('confie une notification d’usager au traitement des usagers', async () => {
     expect(
-      await aiguiller({
+      await aiguillerSansRdv({
         _tag: 'usager',
         evenement: EvenementWebhook('updated'),
         donnees: { modele: 'usager' },
@@ -46,10 +52,14 @@ describe('aiguillerNotificationWebhook', () => {
   })
 
   it('ne confie une notification ignorée à aucun traitement', async () => {
-    expect(await aiguiller({ _tag: 'ignoree', modele: 'agent' })).toBeNull()
+    expect(
+      await aiguillerSansRdv({ _tag: 'ignoree', modele: 'agent' }),
+    ).toBeNull()
   })
 
   it('ne confie une notification sans date à aucun traitement', async () => {
-    expect(await aiguiller({ _tag: 'nonDatee', modele: 'Rdv' })).toBeNull()
+    expect(
+      await aiguillerSansRdv({ _tag: 'nonDatee', modele: 'Rdv' }),
+    ).toBeNull()
   })
 })

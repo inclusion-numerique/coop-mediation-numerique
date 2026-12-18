@@ -8,7 +8,7 @@ export interface Model<S extends z.ZodType> {
   // Forme totale du smart constructor : même schéma, même brand, mais rend
   // `null` au lieu de jeter. Réservée aux frontières de transfert / ingestion
   // de données non fiables (legacy en base, API externe) — voir libraries/model.
-  safe(input: z.input<S>): z.output<S> | null
+  safe(input: z.input<S> | null | undefined): z.output<S> | null
 }
 
 export namespace Model {
@@ -31,7 +31,7 @@ export namespace Model {
  * et elle survit à la composition.
  */
 export const defineModel = <S extends z.ZodType>(schema: S): Model<S> => {
-  const safe = (input: z.input<S>): z.output<S> | null => {
+  const safe = (input: z.input<S> | null | undefined): z.output<S> | null => {
     try {
       const result = schema.safeParse(input)
       return result.success ? result.data : null

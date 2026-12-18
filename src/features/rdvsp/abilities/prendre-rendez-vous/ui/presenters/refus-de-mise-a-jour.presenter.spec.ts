@@ -11,4 +11,12 @@ describe('avertissement des refus de mise à jour', () => {
       'Le rendez-vous est demandé. Les informations du bénéficiaire n’ont pas pu être mises à jour chez RDV Service Public pour le moment.',
     )
   })
+
+  it('sépare d’une espace les messages de plusieurs refus', () => {
+    expect(
+      avertissementDesRefus(['emailDejaConfirme', 'rdvIndisponible']),
+    ).toBe(
+      'Le rendez-vous est demandé. L’e-mail n’a pas pu être mis à jour chez RDV Service Public : l’usager s’est déjà connecté avec le sien. Les informations du bénéficiaire n’ont pas pu être mises à jour chez RDV Service Public pour le moment.',
+    )
+  })
 })
