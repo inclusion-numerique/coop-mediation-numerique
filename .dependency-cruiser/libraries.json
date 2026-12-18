@@ -39,7 +39,7 @@
     "telephone"
   ],
   "libraries/navigateur": ["ui"],
-  "libraries/nextjs": ["etat-d-url"],
+  "libraries/nextjs": ["chemin-interne", "etat-d-url"],
   "libraries/nombre": ["data-table", "proportions"],
   "libraries/pictograms": ["formulaire"],
   "libraries/pluriel": ["ui"],

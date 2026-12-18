@@ -2,6 +2,7 @@ import type { Route } from 'next'
 import { environnementServeur } from '@/configuration/environnement/serveur'
 import { cheminInterne } from '@/libraries/chemin-interne'
 import { isBrowser } from '@/libraries/navigateur'
+import { routeConstruite } from '@/libraries/nextjs/route'
 
 export type GetServerUrlOptions = {
   absolutePath?: boolean // Force absolute path including protocol and hostname instead of relative path
@@ -23,4 +24,5 @@ export const getServerBaseUrl = (options?: GetServerUrlOptions) => {
 export const getServerUrl = (
   path: string,
   options?: GetServerUrlOptions,
-): Route => `${getServerBaseUrl(options)}${cheminInterne(path)}` as Route
+): Route =>
+  routeConstruite(`${getServerBaseUrl(options)}${cheminInterne(path)}`)

@@ -23,7 +23,7 @@
   "libraries/ban": ["ban"],
   "libraries/chemin-interne": ["projet"],
   "libraries/navigateur": ["projet"],
-  "libraries/nextjs": ["nextjs", "telemetry"],
+  "libraries/nextjs": ["nextjs", "projet", "telemetry"],
   "libraries/recherche-entreprises": ["recherche-entreprises"],
   "next": ["authentification", "dsfr", "projet", "telemetry"],
   "nodemailer": ["smtp"],
