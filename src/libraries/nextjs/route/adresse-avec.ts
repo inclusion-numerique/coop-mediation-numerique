@@ -12,6 +12,7 @@ export const adresseAvec = (
   adresse: string,
   parametres: Changements,
 ): string => {
+  // Stryker disable next-line StringLiteral: split rend toujours un premier élément
   const [chemin = '', requete = ''] = adresse.split('?')
   const chaine = fusionnee(requete, parametres)
   return chaine === '' ? chemin : `${chemin}?${chaine}`

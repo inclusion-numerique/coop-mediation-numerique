@@ -45,4 +45,18 @@ describe('recherche de départements', () => {
   it('ne rend rien pour une recherche sans correspondance', () => {
     expect(rechercherDesDepartements('zzz')).toStrictEqual([])
   })
+
+  it('trouve un département par son code saisi entre des blancs', () => {
+    expect(correspondALaRecherche(' 69 ')(rhone)).toBe(true)
+  })
+
+  it('trouve un département par son nom saisi entre des blancs', () => {
+    expect(correspondALaRecherche(' rhone ')(rhone)).toBe(true)
+  })
+
+  it('trouve un département composé saisi avec plusieurs séparateurs', () => {
+    expect(rechercherDesDepartements('seine -  saint denis')).toStrictEqual([
+      { code: '93', nom: 'Seine-Saint-Denis' },
+    ])
+  })
 })

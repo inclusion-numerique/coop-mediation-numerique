@@ -49,6 +49,7 @@ describe('téléphone enregistrable', () => {
     [null, null],
     [undefined, null],
     ['', null],
+    ['   ', null],
     ['1234', null],
     ['06 12 34 56 78', '+33612345678'],
   ])('%s devient %s', (saisi, attendu) => {

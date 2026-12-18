@@ -10,6 +10,7 @@ describe('premier code postal', () => {
     ['01130, 01460', '01130'],
     ['04350,04510', '04350'],
     ['27420, 27630, 27510', '27420'],
+    [' 01130 , 01460', '01130'],
   ])('garde le premier code de %s', (codes, attendu) => {
     expect(premierCodePostal(codes)).toBe(attendu)
   })

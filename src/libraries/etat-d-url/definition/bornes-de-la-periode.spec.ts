@@ -11,35 +11,35 @@ describe('bornes de la période', () => {
     expect(
       bornesDeLaPeriode({ debut, derniere: avantAujourdhui, aujourdhui })
         .maxDate,
-    ).toBe(aujourdhui)
+    ).toStrictEqual(aujourdhui)
   })
 
   it('laisse choisir jusqu’à la dernière donnée quand elle est à venir', () => {
     expect(
       bornesDeLaPeriode({ debut, derniere: apresAujourdhui, aujourdhui })
         .maxDate,
-    ).toBe(apresAujourdhui)
+    ).toStrictEqual(apresAujourdhui)
   })
 
   it('ouvre le calendrier sur la dernière donnée quand elle est passée', () => {
     expect(
       bornesDeLaPeriode({ debut, derniere: avantAujourdhui, aujourdhui })
         .defaultEndDate,
-    ).toBe(avantAujourdhui)
+    ).toStrictEqual(avantAujourdhui)
   })
 
   it('ouvre le calendrier sur aujourd’hui quand la dernière donnée est à venir', () => {
     expect(
       bornesDeLaPeriode({ debut, derniere: apresAujourdhui, aujourdhui })
         .defaultEndDate,
-    ).toBe(aujourdhui)
+    ).toStrictEqual(aujourdhui)
   })
 
   it('laisse choisir à partir du début donné', () => {
     expect(
       bornesDeLaPeriode({ debut, derniere: avantAujourdhui, aujourdhui })
         .minDate,
-    ).toBe(debut)
+    ).toStrictEqual(debut)
   })
 
   it('ne borne pas la fin sans donnée', () => {
@@ -52,6 +52,6 @@ describe('bornes de la période', () => {
     expect(
       bornesDeLaPeriode({ debut, derniere: undefined, aujourdhui })
         .defaultEndDate,
-    ).toBe(aujourdhui)
+    ).toStrictEqual(aujourdhui)
   })
 })

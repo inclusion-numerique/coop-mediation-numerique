@@ -54,4 +54,12 @@ describe('pages affichées selon la place disponible', () => {
 
     expect(new Set(cles).size).toBe(cles.length)
   })
+
+  it('nomme les repères et les ellipses gardés quand la place manque', () => {
+    expect(
+      pagesSelonLaPlace(pages('1 2 3 [4] 5 6 7 … 19'))
+        .filter(({ quand }) => quand !== 'large')
+        .map(({ cle }) => cle),
+    ).toStrictEqual(['page-1', 'abrege-0', 'page-4', 'ellipse-7', 'page-19'])
+  })
 })

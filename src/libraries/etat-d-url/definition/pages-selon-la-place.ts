@@ -7,7 +7,7 @@ type PageAffichee = {
 }
 
 const estUneEllipse = (page: LienDePage | undefined): boolean =>
-  page !== undefined && 'ellipse' in page
+  'ellipse' in (page ?? {})
 
 const estUnRepere = (
   page: LienDePage,
@@ -52,6 +52,6 @@ export const pagesSelonLaPlace = (
 
   return reperes.flatMap(({ page, rang }, index): readonly PageAffichee[] => [
     { cle: cleDe(page), page, quand: 'toujours' },
-    ...entreDeuxReperes(pages, rang, reperes[index + 1]?.rang ?? rang + 1),
+    ...entreDeuxReperes(pages, rang, reperes[index + 1]?.rang ?? rang),
   ])
 }
