@@ -36,7 +36,7 @@ Ne te contente pas de recopier le schéma Prisma : le modèle Prisma est plat et
 
 Pour le modèle, prends et **justifie** explicitement chaque décision :
 - **DM-1** : lister tout primitif métier → un value object `defineModel + .brand()` (enums inclus). Aucun `string`/`number` nu dans l'entité.
-- **DM-3/DM-4/DM-5/DM-6** : pour chaque `| null` et chaque booléen/paire de champs existants, décider : union discriminée ? défaut d'enum ? absence légitime ? — et dire **pourquoi**.
+- **DM-3/DM-4/DM-5/DM-6** : pour chaque `| null` et chaque booléen/paire de champs existants, décider : union discriminée ? défaut d'enum ? propriété facultative ? (jamais `null` dans le domaine) — et dire **pourquoi**.
 - **DM-7** : champs toujours ensemble → value object composite.
 - **DM-8** : définir les fonctions de domaine (signatures) prenant des types validés, pures.
 - **DM-2/DM-10** : plan du transfer layer (`implementations/prisma/`) — smart constructors Prisma→domaine, assignation naturelle en sortie, mapping `null ↔ NonCommunique`, round-trip min+max. Zéro `as`/`!`.
@@ -67,7 +67,7 @@ et LE DISCRIMINANT (ex. `anonyme: true | false`, `ContactTelephone` à N variant
 DM qui la justifie.>
 
 ### Décisions de modélisation (traçabilité DM)
-- DM-3 `<champ>`: <null légitime | → union | → défaut enum> — <pourquoi>
+- DM-3 `<champ>`: <→ propriété facultative | → union | → défaut enum> — <pourquoi>
 - DM-5 `<champ a>+<champ b>`: → union discriminée `<Nom>` — <pourquoi>
 - … (une ligne par décision non triviale, citant la règle)
 

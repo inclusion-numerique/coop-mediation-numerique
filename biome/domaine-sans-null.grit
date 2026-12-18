@@ -1,0 +1,5 @@
+language js
+
+TsNullLiteralType() as $x where {
+  register_diagnostic(span=$x, message="DM-3 : un null cache un état : une union discriminée ou une propriété facultative.")
+}

@@ -34,7 +34,7 @@ Tu ne notes **que le code modifié** (lignes ajoutées/changées). Tu ne relis p
 
 1. **Lire** le référentiel + le diff (`git diff [range]`), et la liste des fichiers touchés (`git diff --name-only [range]`).
 2. Pour chaque règle pertinente au type de fichiers touchés, lancer son **signal de détection** (`rg` de la colonne *Détection*), **scopé aux fichiers du changeset** — pas tout le repo.
-3. **Confirmer chaque candidat en le lisant** : un signal qui matche est un *candidat*, pas une certitude (§0 du référentiel). Lis la ligne et son contexte avant de conclure. Élimine les faux positifs (ex. `as const`, `import type`, un `\| null` justifié, une divergence §9).
+3. **Confirmer chaque candidat en le lisant** : un signal qui matche est un *candidat*, pas une certitude (§0 du référentiel). Lis la ligne et son contexte avant de conclure. Élimine les faux positifs (ex. `as const`, `import type`, une divergence §9).
 4. **Classer** par sévérité (`BLOCKER` / `WARN` / `INFO`) telle que définie par la règle.
 5. Pour les règles **non détectables statiquement** (process §8 surtout) : ne les évalue que si le diff en porte une trace observable (ex. PR-3 sur une suppression de fichier ; AB-1 sur l'emplacement d'un `validation.ts`). N'invente pas de violation de process.
 
