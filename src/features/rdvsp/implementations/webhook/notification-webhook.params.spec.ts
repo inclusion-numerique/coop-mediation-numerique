@@ -51,4 +51,38 @@ describe('lireNotificationWebhook', () => {
       lireNotificationWebhook(enveloppe({ payload_computed_at: 'hier' })),
     ).toStrictEqual({ _tag: 'nonDatee', modele: 'Rdv' })
   })
+
+  it('ignore une date qui n’est pas un texte', () => {
+    expect(
+      lireNotificationWebhook(
+        enveloppe({ payload_computed_at: 1764496800000 }),
+      ),
+    ).toStrictEqual({ _tag: 'nonDatee', modele: 'Rdv' })
+  })
+
+  it('confie une notification d’usager au traitement des usagers', () => {
+    expect(
+      lireNotificationWebhook({
+        data: { id: 2 },
+        meta: {
+          model: 'User',
+          event: 'created',
+          timestamp: '2026-11-30T10:00:00.000Z',
+        },
+      })?._tag,
+    ).toBe('usager')
+  })
+
+  it('ignore une notification d’un modèle non traité', () => {
+    expect(
+      lireNotificationWebhook({
+        data: { id: 3 },
+        meta: { model: 'Agent', event: 'updated' },
+      }),
+    ).toStrictEqual({ _tag: 'ignoree', modele: 'Agent' })
+  })
+
+  it('ne lit pas un corps qui n’est pas une notification', () => {
+    expect(lireNotificationWebhook({ data: { id: 1 } })).toBeNull()
+  })
 })
