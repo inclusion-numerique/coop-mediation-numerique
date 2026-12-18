@@ -83,7 +83,7 @@ export const reinitialiserUnUtilisateur = async (
   })
 
   const userFixture = personas.find((u) => u.id === userId)
-  if (!userFixture || (!!user && !user.isFixture)) {
+  if (!userFixture || (user !== null && !user.isFixture)) {
     throw new Error(`User with id ${id} is not a fixture user`)
   }
 

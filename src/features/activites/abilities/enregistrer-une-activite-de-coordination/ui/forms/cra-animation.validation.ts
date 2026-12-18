@@ -51,7 +51,7 @@ export const CraAnimationValidation = z
     const hasStructures = (data.structures ?? 0) > 0
     const hasAutresActeurs = (data.autresActeurs ?? 0) > 0
 
-    if (!hasMediateurs && !hasStructures && !hasAutresActeurs) {
+    if (!(hasMediateurs || hasStructures || hasAutresActeurs)) {
       ctx.addIssue({
         code: 'custom',
         path: ['mediateurs'],

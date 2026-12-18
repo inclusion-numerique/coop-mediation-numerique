@@ -114,7 +114,7 @@ const Page = async ({ params }: Parametres) => {
     maintenant,
   })
 
-  if (!departement.success || !consultation.success) {
+  if (!(departement.success && consultation.success)) {
     return notFound()
   }
 

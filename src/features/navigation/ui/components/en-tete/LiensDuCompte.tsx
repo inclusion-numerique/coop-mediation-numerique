@@ -68,7 +68,7 @@ export const LiensDuCompte = ({
     <ul className="fr-menu__list">
       <li>
         <span className="fr-nav__link fr-display-block fr-pt-4v fr-pb-2v">
-          {!!user.name && (
+          {Boolean(user.name) && (
             <span className="fr-text--medium fr-text--sm fr-display-block">
               {user.name}
             </span>
@@ -129,8 +129,7 @@ export const LiensDuCompte = ({
           </Link>
         </li>
       )}
-      {!restricted &&
-        !user.coordinateur &&
+      {!(restricted || user.coordinateur) &&
         coordinationUnique !== undefined &&
         autresCoordinations.length === 0 && (
           <li>
@@ -164,8 +163,7 @@ export const LiensDuCompte = ({
           </Link>
         </li>
       )}
-      {!restricted &&
-        !user.coordinateur &&
+      {!(restricted || user.coordinateur) &&
         (mediateurCoordinations?.length ?? 0) > 1 && (
           <li className="fr-border--top">
             <span className="fr-nav__link fr-display-block fr-pb-0 fr-text-mention--grey fr-text--medium fr-text--sm">

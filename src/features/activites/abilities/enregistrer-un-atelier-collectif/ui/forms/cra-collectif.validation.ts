@@ -13,7 +13,8 @@ export const CraCollectifValidation = CraValidation.extend({
   niveau: z.enum(niveauAtelierValues).nullish(),
 })
   .refine(
-    (data) => (data.typeLieu === 'LieuActivite' ? !!data.structure?.id : true),
+    (data) =>
+      data.typeLieu === 'LieuActivite' ? Boolean(data.structure?.id) : true,
     {
       message: 'Veuillez renseigner le lieu d’activité',
       path: ['structure'],
@@ -22,7 +23,7 @@ export const CraCollectifValidation = CraValidation.extend({
   .refine(
     (data) =>
       (data.typeLieu !== 'Autre' && data.typeLieu !== 'Domicile') ||
-      !!data.lieuCommuneData,
+      Boolean(data.lieuCommuneData),
     {
       message: 'Veuillez renseigner la commune',
       path: ['lieuCommuneData'],

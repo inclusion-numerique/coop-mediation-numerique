@@ -54,7 +54,7 @@ const BeneficiaireLayout = async (
     nom: beneficiaire.nom ?? '',
   }
 
-  const hasRdvIntegration = !!user.rdvAccount?.hasOauthTokens
+  const hasRdvIntegration = Boolean(user.rdvAccount?.hasOauthTokens)
 
   return (
     <BeneficiaireConsultationLayout

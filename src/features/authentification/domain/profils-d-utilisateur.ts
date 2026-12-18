@@ -31,7 +31,7 @@ export const estMediateur = <
   > = UtilisateurDeLaSession,
 >(
   user: T,
-): user is UtilisateurMediateur<T> => !!user.mediateur
+): user is UtilisateurMediateur<T> => Boolean(user.mediateur)
 
 export const estConseillerNumerique = <
   T extends Pick<
@@ -40,7 +40,8 @@ export const estConseillerNumerique = <
   > = UtilisateurDeLaSession,
 >(
   user: T | null,
-): user is UtilisateurConseillerNumerique<T> => !!user?.isConseillerNumerique
+): user is UtilisateurConseillerNumerique<T> =>
+  Boolean(user?.isConseillerNumerique)
 
 export const estCoordinateur = <
   T extends Pick<
@@ -49,4 +50,4 @@ export const estCoordinateur = <
   > = UtilisateurDeLaSession,
 >(
   user: T,
-): user is UtilisateurCoordinateur<T> => !!user.coordinateur
+): user is UtilisateurCoordinateur<T> => Boolean(user.coordinateur)

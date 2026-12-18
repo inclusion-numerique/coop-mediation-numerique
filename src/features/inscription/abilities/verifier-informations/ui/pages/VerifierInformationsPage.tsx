@@ -28,7 +28,7 @@ const VerifierInformationsPage = ({
     </div>
     <div className="fr-width-full fr-border-radius--8 fr-p-6v fr-p-md-8v fr-border fr-mt-6v">
       <InfoLabelValue label="Profession" value={profilLabel} />
-      {!!name && (
+      {Boolean(name) && (
         <InfoLabelValue
           labelClassName="fr-mt-4v"
           label="Nom Prénom"
@@ -41,7 +41,7 @@ const VerifierInformationsPage = ({
         value={email}
       />
     </div>
-    {!!carteEmployeuse && (
+    {Boolean(carteEmployeuse) && (
       <>
         <hr className="fr-separator-12v" />
 

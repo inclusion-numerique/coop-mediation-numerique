@@ -60,7 +60,7 @@ export const useNavigationSideMenu = ({
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: we want the effect to run when contentEllement or navigaleItemsMemoKey change
   useEffect(() => {
-    const hasIOSupport = !!window.IntersectionObserver
+    const hasIOSupport = Boolean(window.IntersectionObserver)
 
     if (!hasIOSupport) {
       return

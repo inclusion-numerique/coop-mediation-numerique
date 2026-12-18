@@ -152,7 +152,7 @@ export const GET = async (request: NextRequest) => {
   const empreinte = empreinteDeSessionDesCookies(request.cookies)
   const user = await utilisateurDeLaSessionOuverte(empreinte)
 
-  if (!empreinte || !user) {
+  if (!(empreinte && user)) {
     return new Response('Unauthorized', { status: 401 })
   }
 

@@ -31,9 +31,9 @@ const StructureAdministrativeCard = ({
     >
       <div className="fr-width-full fr-flex fr-justify-content-space-between fr-align-items-start">
         <p className="fr-h6 fr-mb-0">{nom ?? 'Structure sans dénomination'}</p>
-        {!!topRight && <div>{topRight}</div>}
+        {Boolean(topRight) && <div>{topRight}</div>}
       </div>
-      {!!adresseAffichee && (
+      {Boolean(adresseAffichee) && (
         <p className="fr-text--sm fr-mt-1v fr-text-mention--grey fr-mb-0">
           <span className="fr-icon-map-pin-2-line fr-icon--sm fr-mr-1w" />
           {adresseAffichee}

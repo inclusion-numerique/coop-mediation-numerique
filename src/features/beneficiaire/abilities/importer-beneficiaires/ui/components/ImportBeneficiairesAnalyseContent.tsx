@@ -42,9 +42,13 @@ const AnalysisTableCell = ({
   error,
   children,
 }: PropsWithChildren<{ error?: string | null | undefined }>) => (
-  <td className={classNames(!!error && 'fr-beneficiaire-import-cell-error')}>
+  <td
+    className={classNames(
+      Boolean(error) && 'fr-beneficiaire-import-cell-error',
+    )}
+  >
     {children}
-    {!!error && (
+    {Boolean(error) && (
       <span className="fr-display-block fr-text--xs fr-text--regular fr-mb-0">
         {error}
       </span>

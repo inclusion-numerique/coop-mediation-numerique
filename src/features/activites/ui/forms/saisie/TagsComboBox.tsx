@@ -30,7 +30,7 @@ const renderItem = ({ item }: { item: Tag }) => (
   <div className="fr-flex fr-direction-row fr-align-items-center fr-justify-content-space-between">
     <div className="fr-flex fr-direction-column">
       {item.nom}
-      {!!item.description && (
+      {Boolean(item.description) && (
         <span className="fr-text--xs fr-text-mention--grey fr-mb-0">
           {item.description}
         </span>

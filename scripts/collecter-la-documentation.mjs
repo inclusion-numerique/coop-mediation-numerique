@@ -403,7 +403,7 @@ const ressourcesAtteintes = (successeurs, libelles, depart) => {
       return atteintes
     }
     const suivants = (successeurs.get(noeud) ?? []).filter(
-      (suivant) => !vus.has(suivant) && !suivant.includes('provider['),
+      (suivant) => !(vus.has(suivant) || suivant.includes('provider[')),
     )
     const nouveauxVus = new Set([...vus, ...suivants])
     const ressources = suivants.filter((suivant) =>

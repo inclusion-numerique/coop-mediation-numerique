@@ -23,7 +23,7 @@ export const GET = async (
     `/connexion?suivant=/coop/lieux-activite/registre/${identifiant}`,
   )
 
-  if (!estMediateur(user) && !estCoordinateur(user)) {
+  if (!(estMediateur(user) || estCoordinateur(user))) {
     redirect('/coop')
   }
 

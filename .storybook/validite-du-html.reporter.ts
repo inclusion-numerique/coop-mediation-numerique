@@ -114,7 +114,7 @@ export const validiteDuHtml = ({
       if (!existsSync(dossier)) {
         return
       }
-      if (!javaObligatoire && !javaEstInstalle()) {
+      if (!(javaObligatoire || javaEstInstalle())) {
         process.stdout.write('\nHTML non validé : java est introuvable\n')
         return
       }

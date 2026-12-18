@@ -134,7 +134,7 @@ Cypress.Commands.add(
 
       expect(height).to.be.a('number', 'Window height not available')
       expect(width).to.be.a('number', 'Window width not available')
-      if (!height || !width) {
+      if (!(height && width)) {
         return
       }
 

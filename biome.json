@@ -52,7 +52,9 @@
         "noArguments": "error",
         "noCommaOperator": "error",
         "useNumericLiterals": "error",
-        "noUselessUndefined": "error"
+        "noUselessUndefined": "error",
+        "noImplicitCoercions": "error",
+        "useSimplifiedLogicExpression": "error"
       },
       "correctness": {
         "noConstAssign": "error",

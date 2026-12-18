@@ -100,7 +100,7 @@ export const compteRdvDetaille = async ({
 
   const rdvAccount = user?.rdvAccount
 
-  if (!user || !rdvAccount) {
+  if (!(user && rdvAccount)) {
     return null
   }
 

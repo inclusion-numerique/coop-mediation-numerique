@@ -46,7 +46,7 @@ const RichTextFormLinkTooltip = ({
     })
   })
 
-  if (!tooltipInfo || (!element && !isHover)) {
+  if (!(tooltipInfo && (element || isHover))) {
     return null
   }
   const { url, top, left, right } = tooltipInfo

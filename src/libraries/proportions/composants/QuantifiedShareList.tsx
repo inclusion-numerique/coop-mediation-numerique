@@ -63,7 +63,9 @@ export const QuantifiedShareList = ({
     | undefined
 }) => {
   const listShouldBeTruncacted =
-    !!limit?.count && quantifiedShares.length > limit.count
+    limit !== undefined &&
+    limit.count > 0 &&
+    quantifiedShares.length > limit.count
 
   const [displayFullList, setdisplayFullList] = useState(false)
 
