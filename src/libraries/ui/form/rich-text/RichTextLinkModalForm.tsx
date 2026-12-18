@@ -68,7 +68,7 @@ const RichTextLinkModalForm = ({
   }
 
   return createPortal(
-    <form onSubmit={soumettre}>
+    <form noValidate onSubmit={soumettre}>
       <RichTextLinkModal.Component
         title={title}
         buttons={[

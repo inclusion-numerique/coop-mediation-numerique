@@ -406,7 +406,13 @@ describe('analyse des saisies de la feuille d’import', () => {
         ]),
       ).rows,
     ).toMatchObject([
-      { parsed: { genre: null }, errors: { genre: 'Genre invalide' } },
+      {
+        parsed: { genre: null },
+        errors: {
+          genre:
+            'Genre invalide. Exemple : Féminin, Masculin ou Non communiqué',
+        },
+      },
     ])
   })
 

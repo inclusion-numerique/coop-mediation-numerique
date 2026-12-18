@@ -575,7 +575,18 @@ rules:
       - "src/libraries/**/*.{ts,tsx}"
       - "!src/**/*.{spec,steps,integration}.ts"
       - "!src/**/*.stories.tsx"
-    pattern: '(?:(?:Veuillez|Merci)[^''"`]*\bvalides?|doit comporter \d+ \w+|au format [A-Z:]+)[''"`]'
+      - "!src/features/**/implementations/**"
+    pattern: '(?:(?:Veuillez|Merci)[^''"`]*\bvalides?|\bin(?:valide|correcte?)s?\.?|doit comporter \d+ \w+|au format [A-Z:/]+)[''"`]'
+
+  - id: formulaire-sans-validation-du-navigateur
+    kind: file_content_forbidden
+    level: error
+    message: "Un formulaire porte noValidate, en premier attribut : le schéma Zod le valide, et ses messages, reliés au champ, suivent la langue du site ; ceux du navigateur, non (UI-3)"
+    paths:
+      - "src/features/**/*.tsx"
+      - "src/libraries/**/*.tsx"
+      - "!src/**/*.stories.tsx"
+    pattern: '<form(?:>|\s+(?:[^n\s]|n[^o]|no[^V]))'
 
   - id: pas-de-fichier-blanc
     kind: file_content_matches

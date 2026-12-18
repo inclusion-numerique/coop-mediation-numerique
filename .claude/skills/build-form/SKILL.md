@@ -23,7 +23,7 @@ ADR-009 (`docs/decisions/`) pour le pourquoi.
 - **Validation** : `validators: { onSubmit }` (pas `onChange` : `field.Input` n'attend pas
   `isTouched`, les erreurs apparaîtraient trop tôt).
 - **Soumission** : la server action arrive par injection (`inject(KEY)`, ADR-006) ;
-  `<form.AppForm><form onSubmit={handleSubmit(form)}>…` ; bouton `form.Submit` avec `isPending`
+  `<form.AppForm><form noValidate onSubmit={handleSubmit(form)}>…` (`noValidate` en premier : le schéma valide, pas le navigateur) ; bouton `form.Submit` avec `isPending`
   (`useStore(form.store, (s) => s.isSubmitting)`).
 - **Mise en forme** domaine → valeurs par défaut dans un **presenter pur** (UI-4), pas dans le
   composant ni la route.

@@ -100,7 +100,7 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
             besoins.
           </p>
         </div>
-        <form onSubmit={handleSubmit(form)}>
+        <form noValidate onSubmit={handleSubmit(form)}>
           <RequiredFieldsDisclaimer className="fr-mb-4v" />
           <form.AppField name="role">
             {(field) => (

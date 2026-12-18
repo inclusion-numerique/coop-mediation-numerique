@@ -68,6 +68,7 @@ export const FiltresEnPopover = ({
     >
       <ChampsDeFiltres registre={registre}>
         <form
+          noValidate
           style={
             largeur === undefined
               ? undefined

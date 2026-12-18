@@ -139,7 +139,7 @@ export const ModaleDeCreationDeTag = ({
 
   return (
     <form.AppForm>
-      <form onSubmit={handleSubmit(form)}>
+      <form noValidate onSubmit={handleSubmit(form)}>
         <CreationDeTagDuCra.Component
           title="Créer un tag"
           buttons={[
