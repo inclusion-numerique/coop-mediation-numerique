@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { environnementClient } from '@/configuration/environnement'
 import { environnementServeur } from '@/configuration/environnement/serveur'
+import {
+  ENTETE_DE_L_IDENTIFIANT_DE_REQUETE,
+  identifiantDeRequete,
+} from '@/configuration/telemetry/requete'
 
 const isCI = environnementServeur().CI
 const isProduction = environnementServeur().NODE_ENV === 'production'
@@ -75,6 +79,14 @@ const redirectToBaseDomain = ({
   return NextResponse.redirect(redirectTo, { status: 308 })
 }
 
+const avecLIdentifiant = (entetes: Headers, identifiant: string): Headers =>
+  new Headers([
+    ...[...entetes].filter(
+      ([nom]) => nom !== ENTETE_DE_L_IDENTIFIANT_DE_REQUETE,
+    ),
+    [ENTETE_DE_L_IDENTIFIANT_DE_REQUETE, identifiant],
+  ])
+
 const proxy = (request: NextRequest) => {
   const forwardedProto = request.headers.get('X-Forwarded-Proto')
   const requestHost = request.headers.get('host')
@@ -112,7 +124,16 @@ const proxy = (request: NextRequest) => {
     })
   }
 
-  const response = NextResponse.next()
+  const identifiant = identifiantDeRequete(
+    request.headers.get(ENTETE_DE_L_IDENTIFIANT_DE_REQUETE),
+    () => crypto.randomUUID(),
+  )
+
+  const response = NextResponse.next({
+    request: { headers: avecLIdentifiant(request.headers, identifiant) },
+  })
+
+  response.headers.append(ENTETE_DE_L_IDENTIFIANT_DE_REQUETE, identifiant)
 
   if (environnementServeur().NODE_ENV === 'development') {
     response.headers.append('Access-Control-Allow-Headers', '*')
