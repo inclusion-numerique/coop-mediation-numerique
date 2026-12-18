@@ -39,7 +39,7 @@ export const formulaireDeLAnimation = (
   animation: Animation,
 ): DefaultValues<CraAnimationData> => ({
   ...communDe(animation),
-  duree: dureeDepuisLesMinutes(animation.duree) ?? {},
+  duree: dureeDepuisLesMinutes(animation.duree),
   typeAnimation: valeurDuChoix(animation.typeDAnimation),
   typeAnimationAutre: precisionDuChoix(animation.typeDAnimation),
   thematiquesAnimation: valeursDesChoix(animation.thematiques),

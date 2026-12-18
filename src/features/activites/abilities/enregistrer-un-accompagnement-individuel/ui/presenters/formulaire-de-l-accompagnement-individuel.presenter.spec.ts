@@ -116,6 +116,18 @@ describe('formulaire d’un accompagnement individuel', () => {
     })
   })
 
+  it('rouvre une orientation sans structure précisée', () => {
+    const { orienteVersStructure, structureDeRedirection } =
+      formulaireDeLAccompagnementIndividuel(
+        { ...accompagnement, orientation: { _tag: 'Oriente', vers: null } },
+        affichage,
+      )
+    expect({ orienteVersStructure, structureDeRedirection }).toEqual({
+      orienteVersStructure: 'yes',
+      structureDeRedirection: undefined,
+    })
+  })
+
   it('rouvre une orientation non renseignée sans réponse', () => {
     expect(
       formulaireDeLAccompagnementIndividuel(

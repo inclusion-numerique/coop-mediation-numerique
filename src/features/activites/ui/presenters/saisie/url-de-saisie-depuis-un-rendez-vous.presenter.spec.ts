@@ -34,7 +34,7 @@ describe('saisie depuis un rendez-vous', () => {
     ).toBe(
       `/coop/mes-activites/cra/individuel?v=${encodeSerializableState({
         date: '2026-11-10',
-        duree: dureeDepuisLesMinutes(60) ?? undefined,
+        duree: dureeDepuisLesMinutes(60),
         rdvServicePublicId: 4242,
         beneficiaire: camille,
       })}`,
@@ -69,7 +69,7 @@ describe('saisie depuis un rendez-vous', () => {
     ).toBe(
       `/coop/mes-activites/cra/individuel?v=${encodeSerializableState({
         date: '2026-11-10',
-        duree: dureeDepuisLesMinutes(60) ?? undefined,
+        duree: dureeDepuisLesMinutes(60),
         rdvServicePublicId: 4242,
         beneficiaire: undefined,
       })}`,
@@ -86,9 +86,27 @@ describe('saisie depuis un rendez-vous', () => {
     ).toBe(
       `/coop/mes-activites/cra/individuel?v=${encodeSerializableState({
         date: '2026-11-10',
-        duree: dureeDepuisLesMinutes(75) ?? undefined,
+        duree: dureeDepuisLesMinutes(75),
         rdvServicePublicId: 4242,
         beneficiaire: camille,
+      })}`,
+    )
+  })
+
+  it('laisse le titre à saisir pour un atelier sans titre', () => {
+    expect(
+      cheminDeSaisieDepuisUnRendezVous({
+        rendezVous: { ...rendezVous, collectif: true, titre: null },
+        participants: [],
+        dureesProposees: [{ value: '60' }],
+      }),
+    ).toBe(
+      `/coop/mes-activites/cra/collectif?v=${encodeSerializableState({
+        date: '2026-11-10',
+        duree: dureeDepuisLesMinutes(60),
+        rdvServicePublicId: 4242,
+        titreAtelier: undefined,
+        participants: [],
       })}`,
     )
   })

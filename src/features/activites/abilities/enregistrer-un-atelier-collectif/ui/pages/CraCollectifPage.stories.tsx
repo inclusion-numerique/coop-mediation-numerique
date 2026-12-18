@@ -128,7 +128,7 @@ export const Modification: Story = {
     defaultValues: {
       id: 'b0000000-0000-4000-8000-000000000001',
       date: '2026-06-10',
-      duree: dureeDepuisLesMinutes(120) ?? {},
+      duree: dureeDepuisLesMinutes(120),
       typeLieu: 'LieuActivite',
       structure: lieuDuCra(lieu),
       thematiques: ['Email'],

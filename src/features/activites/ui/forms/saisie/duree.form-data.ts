@@ -25,13 +25,7 @@ export const minutesDeLaDuree = ({
   return hours * 60 + minutes
 }
 
-export const dureeDepuisLesMinutes = (
-  minutes: number | undefined | null,
-): CraDureeData | null => {
-  if (minutes === undefined || minutes === null) {
-    return null
-  }
-
+export const dureeDepuisLesMinutes = (minutes: number): CraDureeData => {
   const absoluteMinutes = Math.abs(minutes)
 
   const minutesString = absoluteMinutes.toString()

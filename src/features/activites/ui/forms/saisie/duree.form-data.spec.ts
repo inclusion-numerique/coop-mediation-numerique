@@ -64,14 +64,6 @@ describe('minutesToCraDuree', () => {
   })
 
   describe('dureeDepuisLesMinutes Function', () => {
-    it('should return null when minutes is undefined', () => {
-      expect(dureeDepuisLesMinutes(undefined)).toBeNull()
-    })
-
-    it('should return null when minutes is null', () => {
-      expect(dureeDepuisLesMinutes(null)).toBeNull()
-    })
-
     it('should convert default minutes to duree data', () => {
       const minutes = 30
 

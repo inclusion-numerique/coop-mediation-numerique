@@ -25,7 +25,7 @@ const dureeDuRendezVous = (
   dureesProposees: readonly { readonly value: string }[],
 ) =>
   dureesProposees.some(({ value }) => value === dureeEnMinutes.toString())
-    ? (dureeDepuisLesMinutes(dureeEnMinutes) ?? undefined)
+    ? dureeDepuisLesMinutes(dureeEnMinutes)
     : dureePersonnaliseeDepuisLesMinutes(dureeEnMinutes)
 
 const participantDuFormulaire = ({
