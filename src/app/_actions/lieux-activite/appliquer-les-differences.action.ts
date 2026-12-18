@@ -14,7 +14,9 @@ import { enregistrerLesSections } from '@/features/lieux-activite/implementation
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
 import { fromResult, withInput } from '@/libraries/nextjs'
 
-export const appliquerLesDifferencesAction = actionBuilder()
+export const appliquerLesDifferencesAction = actionBuilder(
+  'lieux-activite:appliquer-les-differences',
+)
   .use(withAuth())
   .use(withActeurDeLaCoop())
   .use(withMaintenance())

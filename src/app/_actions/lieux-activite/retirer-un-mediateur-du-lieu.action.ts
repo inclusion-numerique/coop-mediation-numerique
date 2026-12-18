@@ -25,7 +25,9 @@ const nomAffiche = (user: {
     ? `${user.firstName} ${user.lastName}`
     : user.email)
 
-export const retirerUnMediateurDuLieuAction = actionBuilder()
+export const retirerUnMediateurDuLieuAction = actionBuilder(
+  'lieux-activite:retirer-un-mediateur-du-lieu',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(RetirerUnMediateurDuLieuValidation))

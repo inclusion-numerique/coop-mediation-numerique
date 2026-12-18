@@ -7,7 +7,9 @@ import { RechercherDesCommunesDuReseauValidation } from '@/features/mon-reseau/a
 import { optionsRecherchees } from '@/libraries/etat-d-url'
 import { withInput } from '@/libraries/nextjs'
 
-const rechercherDansLeDepartement = actionBuilder()
+const rechercherDansLeDepartement = actionBuilder(
+  'mon-reseau:rechercher-des-communes-du-reseau',
+)
   .use(withAuth())
   .use(withInput(RechercherDesCommunesDuReseauValidation))
   .execute(async ({ input: { departement, recherche } }) =>

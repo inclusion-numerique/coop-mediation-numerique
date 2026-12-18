@@ -11,7 +11,9 @@ import { nomDejaPris } from '@/features/clients-api/implementations/prisma/nom-d
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const modifierUnClientApiAction = actionBuilder()
+export const modifierUnClientApiAction = actionBuilder(
+  'clients-api:modifier-un-client-api',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(ModifierUnClientApiValidation))

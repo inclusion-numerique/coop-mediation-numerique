@@ -9,7 +9,9 @@ import { optionDeLieu } from '@/features/activites/abilities/rechercher-les-lieu
 import { MediateurId } from '@/features/activites/domain'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherLesLieuxDeMesActivitesAction = actionBuilder()
+export const rechercherLesLieuxDeMesActivitesAction = actionBuilder(
+  'activites:rechercher-les-lieux-de-mes-activites',
+)
   .use(withAuth())
   .use(withInput(RechercherLesLieuxDesStatistiquesValidation))
   .execute(async ({ user, input: { genre, recherche } }) =>

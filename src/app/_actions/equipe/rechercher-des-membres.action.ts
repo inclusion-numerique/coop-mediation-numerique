@@ -12,7 +12,9 @@ import { demandeurDuFiltre } from '@/features/equipe/abilities/lister-les-membre
 import { optionDeMembre } from '@/features/equipe/abilities/lister-les-membres-a-filtrer/ui/presenters/options-de-membres.presenter'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherDesMembresAction = actionBuilder()
+export const rechercherDesMembresAction = actionBuilder(
+  'equipe:rechercher-des-membres',
+)
   .use(withAuth())
   .use(withInput(RechercherDesMembresValidation))
   .execute(async ({ user, input: { recherche } }) => {

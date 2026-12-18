@@ -13,7 +13,9 @@ import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
 import { withInput } from '@/libraries/nextjs'
 
-export const importerBeneficiairesAction = actionBuilder()
+export const importerBeneficiairesAction = actionBuilder(
+  'beneficiaire:importer-beneficiaires',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withMediateur())

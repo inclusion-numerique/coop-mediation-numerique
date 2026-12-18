@@ -6,7 +6,9 @@ import { rechercherDesLieuxAChoisir } from '@/features/lieux-activite/abilities/
 import { RechercherDesLieuxValidation } from '@/features/utilisateurs/abilities/lister-les-utilisateurs/action/rechercher-des-lieux.validation'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherDesLieuxAction = actionBuilder()
+export const rechercherDesLieuxAction = actionBuilder(
+  'utilisateurs:rechercher-des-lieux',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RechercherDesLieuxValidation))

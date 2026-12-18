@@ -1,5 +1,7 @@
 import type { ErrorReporter } from '@arckit/telemetry/error-reporter'
+import type { Logger } from '@arckit/telemetry/logger'
 import { ZodError } from 'zod'
+import { journalDeLAction, type NomDeLAction } from './journal-de-l-action'
 import { ServerActionError, type ServerActionResult } from './result'
 
 type Merge<A extends object, B extends object> = Omit<A, keyof B> & B
@@ -94,9 +96,16 @@ const buildPipeline = <TResult, TError extends string>(
   return execute(0)
 }
 
+type DansLaRequete = <T>(executer: () => Promise<T>) => Promise<T>
+
 type ActionBuilderOptions = {
+  readonly nom: NomDeLAction
   readonly errorReporter: ErrorReporter
+  readonly journal: Logger
+  readonly dansLaRequete?: DansLaRequete
 }
+
+const directement: DansLaRequete = (executer) => executer()
 
 const echecDeLException = (
   erreur: unknown,
@@ -127,7 +136,7 @@ export const actionBuilder = (
         ) => Promise<ServerActionResult<TResult, TError> | TResult | undefined>,
       )
 
-      const action = async (
+      const executer = async (
         rawInput?: unknown,
       ): Promise<ServerActionResult<TResult, TError>> => {
         try {
@@ -136,12 +145,22 @@ export const actionBuilder = (
           const { isRedirectError } = await import('./action-error')
           if (isRedirectError(error)) throw error
 
-          console.error('Server action failed', error)
           options.errorReporter.captureException({ error: enErreur(error) })
 
           return ServerActionError<TError>(echecDeLException(error))
         }
       }
+
+      const journaliser = journalDeLAction(options.nom)
+
+      const action = (
+        rawInput?: unknown,
+      ): Promise<ServerActionResult<TResult, TError>> =>
+        (options.dansLaRequete ?? directement)(async () => {
+          const resultat = await executer(rawInput)
+          options.journal.log(journaliser(resultat))
+          return resultat
+        })
 
       return action as ActionFunction<TInput, TResult, TError>
     },

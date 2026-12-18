@@ -82,6 +82,15 @@ const decisions = readdirSync('docs/decisions')
     titreParDefaut: "Décisions d'architecture",
   }))
 
+const guidesDExploitation = readdirSync('docs/exploitation')
+  .filter((fichier) => fichier.endsWith('.md'))
+  .sort()
+  .map((fichier) => ({
+    source: `docs/exploitation/${fichier}`,
+    slug: `exploitation/${fichier.replace(/\.md$/, '')}`,
+    titreParDefaut: 'Exploitation',
+  }))
+
 const specifications = sousDossiers(FEATURES).flatMap((feature) => [
   ...[`${FEATURES}/${feature}/${feature}.feature.md`]
     .filter((source) => existsSync(source))
@@ -102,7 +111,7 @@ const specifications = sousDossiers(FEATURES).flatMap((feature) => [
     .filter(({ source }) => existsSync(source)),
 ])
 
-const pagesDuDepot = [...decisions, ...specifications]
+const pagesDuDepot = [...decisions, ...guidesDExploitation, ...specifications]
 
 const slugs = new Map(pagesDuDepot.map(({ source, slug }) => [source, slug]))
 

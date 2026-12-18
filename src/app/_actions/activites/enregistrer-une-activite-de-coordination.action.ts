@@ -20,7 +20,9 @@ import { acteurDe } from '@/features/tags/implementations/session/acteur.transfe
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const enregistrerUneActiviteDeCoordinationAction = actionBuilder()
+export const enregistrerUneActiviteDeCoordinationAction = actionBuilder(
+  'activites:enregistrer-une-activite-de-coordination',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(EnregistrerUneActiviteDeCoordinationValidation))

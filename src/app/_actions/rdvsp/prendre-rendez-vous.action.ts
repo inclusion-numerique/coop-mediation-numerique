@@ -31,7 +31,9 @@ import { jetonsCourants } from '@/features/rdvsp/implementations/prisma/jetons-d
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const prendreRendezVousAction = actionBuilder()
+export const prendreRendezVousAction = actionBuilder(
+  'rdvsp:prendre-rendez-vous',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withMediateur())

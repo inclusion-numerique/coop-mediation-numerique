@@ -30,7 +30,9 @@ const reattribuer = reattribuerLesActivitesALEmployeuse({
   recalerLesActivites,
 })
 
-export const confirmerLEmployeuseApresRuptureAction = actionBuilder()
+export const confirmerLEmployeuseApresRuptureAction = actionBuilder(
+  'employeuse:confirmer-l-employeuse-apres-rupture',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withMediateur())

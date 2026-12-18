@@ -29,7 +29,9 @@ const fusionnerDesComptesAvec = (
     supprimerLeContact,
   })
 
-export const fusionnerDesComptesAction = actionBuilder()
+export const fusionnerDesComptesAction = actionBuilder(
+  'utilisateurs:fusionner-des-comptes',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(FusionnerDesComptesValidation))

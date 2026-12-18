@@ -20,7 +20,9 @@ const changerLesRolesAvec = (synchroniserLaPersonne: SynchroniserLaPersonne) =>
     journaliserLeChangement,
   })
 
-export const changerLesRolesAction = actionBuilder()
+export const changerLesRolesAction = actionBuilder(
+  'utilisateurs:changer-les-roles',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(ChangerLesRolesValidation))

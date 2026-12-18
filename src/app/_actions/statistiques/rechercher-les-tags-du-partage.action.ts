@@ -14,7 +14,9 @@ import { acteurDe } from '@/features/tags/implementations/session/acteur.transfe
 import { tagAffiche } from '@/features/tags/ui/presenters/tag-affiche.presenter'
 import { withInput } from '@/libraries/nextjs'
 
-const rechercherDansLePartage = actionBuilder()
+const rechercherDansLePartage = actionBuilder(
+  'statistiques:rechercher-les-tags-du-partage',
+)
   .use(withInput(RechercherDesTagsDuPartageValidation))
   .execute(async ({ input: { partage, recherche, exclus } }) => {
     const lien = await resoudreUnLienDePartage({ lirePartage: lireLePartage })({

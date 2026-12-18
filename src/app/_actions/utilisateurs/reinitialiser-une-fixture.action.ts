@@ -40,7 +40,9 @@ const reinitialiserUneFixture = reinitialiserLaFixture({
   reinitialiser,
 })
 
-export const reinitialiserUneFixtureAction = actionBuilder()
+export const reinitialiserUneFixtureAction = actionBuilder(
+  'utilisateurs:reinitialiser-une-fixture',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(ReinitialiserUneFixtureValidation))

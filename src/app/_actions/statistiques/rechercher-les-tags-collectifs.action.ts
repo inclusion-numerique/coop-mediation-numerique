@@ -8,7 +8,9 @@ import { tagCollectifAffiche } from '@/features/tags/abilities/lire-les-tags-vis
 import { RechercherDesTagsValidation } from '@/features/tags/abilities/rechercher-des-tags/action/rechercher-des-tags.validation'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherLesTagsCollectifsAction = actionBuilder()
+export const rechercherLesTagsCollectifsAction = actionBuilder(
+  'statistiques:rechercher-les-tags-collectifs',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RechercherDesTagsValidation))

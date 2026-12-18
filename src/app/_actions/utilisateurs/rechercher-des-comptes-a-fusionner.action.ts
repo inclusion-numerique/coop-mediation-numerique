@@ -6,7 +6,9 @@ import { RechercherDesComptesAFusionnerValidation } from '@/features/utilisateur
 import { rechercherDesComptesAFusionner } from '@/features/utilisateurs/abilities/rechercher-des-comptes-a-fusionner/implementations/prisma/rechercher-des-comptes-a-fusionner.query'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherDesComptesAFusionnerAction = actionBuilder()
+export const rechercherDesComptesAFusionnerAction = actionBuilder(
+  'utilisateurs:rechercher-des-comptes-a-fusionner',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RechercherDesComptesAFusionnerValidation))

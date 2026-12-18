@@ -12,7 +12,7 @@ import { tagAffiche } from '@/features/tags/ui/presenters/tag-affiche.presenter'
 import { withInput } from '@/libraries/nextjs'
 
 const rechercherAuPlus = (limite: number) =>
-  actionBuilder()
+  actionBuilder('tags:rechercher-des-tags')
     .use(withAuth())
     .use(withInput(RechercherDesTagsValidation))
     .execute(async ({ user, input }) => {

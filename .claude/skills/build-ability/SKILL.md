@@ -79,7 +79,7 @@ Pas d'`index.ts` à la racine de l'ability (AB-6) ; nommage et catégories : ST-
 
 ### 5. Câbler
 - **Mutation** : `src/app/_actions/<feature>/<ability>.action.ts`, construite avec
-  `actionBuilder()`. Jamais de `'use server'` dans un composant.
+  `actionBuilder('<feature>:<ability>')`, qui la nomme dans le journal. Jamais de `'use server'` dans un composant.
 - **Composant client** : reçoit l'action par `inject(KEY)` ; la route la lie avec
   `<ActionBinder bind={KEY} to={action}>`. La clé déclare les codes d'échec de l'action.
 - **Échec** : l'action ne renvoie qu'un code ; la phrase de chaque code vit dans

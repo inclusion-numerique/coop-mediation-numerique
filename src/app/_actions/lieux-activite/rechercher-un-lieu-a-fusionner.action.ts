@@ -7,7 +7,9 @@ import { lieuxAFusionner } from '@/features/lieux-activite/abilities/rechercher-
 import { lieuxAFusionnerAffiches } from '@/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/ui/presenters/lieu-a-fusionner.presenter'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherUnLieuAFusionnerAction = actionBuilder()
+export const rechercherUnLieuAFusionnerAction = actionBuilder(
+  'lieux-activite:rechercher-un-lieu-a-fusionner',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RechercherUnLieuAFusionnerValidation))

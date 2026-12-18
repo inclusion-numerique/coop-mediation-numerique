@@ -10,7 +10,9 @@ import { UtilisateurId } from '@/features/utilisateurs/domain'
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const deconnecterUnUtilisateurAction = actionBuilder()
+export const deconnecterUnUtilisateurAction = actionBuilder(
+  'utilisateurs:deconnecter-un-utilisateur',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(DeconnecterUnUtilisateurValidation))

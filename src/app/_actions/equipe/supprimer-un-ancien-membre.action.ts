@@ -16,7 +16,9 @@ import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-ma
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const supprimerUnAncienMembreAction = actionBuilder()
+export const supprimerUnAncienMembreAction = actionBuilder(
+  'equipe:supprimer-un-ancien-membre',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(SupprimerUnAncienMembreValidation))

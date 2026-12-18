@@ -27,7 +27,7 @@ const visibiliteChoisie = (visibilite: Visibilite): VisibiliteChoisie =>
       }
     : visibilite
 
-export const creerUnTagAction = actionBuilder()
+export const creerUnTagAction = actionBuilder('tags:creer-un-tag')
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(CreerUnTagValidation))

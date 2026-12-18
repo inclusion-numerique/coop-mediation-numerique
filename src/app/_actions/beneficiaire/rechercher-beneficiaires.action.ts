@@ -10,7 +10,9 @@ import { rechercherBeneficiaires } from '@/features/beneficiaire/abilities/reche
 import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherBeneficiairesAction = actionBuilder()
+export const rechercherBeneficiairesAction = actionBuilder(
+  'beneficiaire:rechercher-beneficiaires',
+)
   .use(withAuth())
   .use(withMediateur())
   .use(withInput(RechercherBeneficiairesValidation))

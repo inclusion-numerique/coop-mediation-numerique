@@ -19,7 +19,9 @@ import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-ma
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const relancerUneInvitationAction = actionBuilder()
+export const relancerUneInvitationAction = actionBuilder(
+  'equipe:relancer-une-invitation',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(RelancerUneInvitationValidation))

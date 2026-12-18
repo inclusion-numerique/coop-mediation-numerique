@@ -7,7 +7,9 @@ import { rechercherDesCoordinateurs } from '@/features/utilisateurs/abilities/li
 import { optionDuCoordinateur } from '@/features/utilisateurs/abilities/lister-les-utilisateurs/ui/presenters/coordinateur-a-choisir.presenter'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherDesCoordinateursAction = actionBuilder()
+export const rechercherDesCoordinateursAction = actionBuilder(
+  'utilisateurs:rechercher-des-coordinateurs',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RechercherDesCoordinateursValidation))

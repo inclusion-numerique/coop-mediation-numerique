@@ -9,7 +9,9 @@ import { optionDeLieu } from '@/features/activites/abilities/rechercher-les-lieu
 import { perimetreDeLUtilisateur } from '@/features/activites/implementations/session/perimetre.query'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherLesLieuxDeMesStatistiquesAction = actionBuilder()
+export const rechercherLesLieuxDeMesStatistiquesAction = actionBuilder(
+  'statistiques:rechercher-les-lieux-de-mes-statistiques',
+)
   .use(withAuth())
   .use(withInput(RechercherLesLieuxDesStatistiquesValidation))
   .execute(async ({ user, input: { genre, recherche } }) => {

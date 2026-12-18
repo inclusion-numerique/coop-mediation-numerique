@@ -9,7 +9,9 @@ import { EmployeuseId } from '@/features/activites/domain/index'
 import { perimetreDesEmployeusesDe } from '@/features/activites/implementations/session/perimetre.query'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherEmployeusesDesActivitesAction = actionBuilder()
+export const rechercherEmployeusesDesActivitesAction = actionBuilder(
+  'activites:rechercher-employeuses-des-activites',
+)
   .use(withAuth())
   .use(withInput(RechercherLesEmployeusesDesActivitesValidation))
   .execute(async ({ user, input: { recherche, exclues } }) =>

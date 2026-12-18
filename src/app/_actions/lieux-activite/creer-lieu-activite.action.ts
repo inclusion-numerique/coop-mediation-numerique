@@ -14,7 +14,9 @@ import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-ma
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const creerUnLieuActiviteAction = actionBuilder()
+export const creerUnLieuActiviteAction = actionBuilder(
+  'lieux-activite:creer-lieu-activite',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(CreerLieuActiviteValidation))

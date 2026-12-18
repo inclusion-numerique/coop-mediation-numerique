@@ -13,7 +13,7 @@ import { acteurDe } from '@/features/tags/implementations/session/acteur.transfe
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const supprimerUnTagAction = actionBuilder()
+export const supprimerUnTagAction = actionBuilder('tags:supprimer-un-tag')
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(SupprimerUnTagValidation))

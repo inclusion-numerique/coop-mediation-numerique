@@ -123,7 +123,9 @@ const declencher = declencherSynchronisation({
   signaler,
 })
 
-export const declencherSynchronisationAction = actionBuilder()
+export const declencherSynchronisationAction = actionBuilder(
+  'rdvsp:declencher-synchronisation',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(DeclencherSynchronisationValidation))

@@ -36,7 +36,9 @@ const lancerLesRelancesDInscription = async (
     })({ maintenant })
   ).data
 
-export const relancerLesInscriptionsInacheveesAction = actionBuilder()
+export const relancerLesInscriptionsInacheveesAction = actionBuilder(
+  'utilisateurs:relancer-les-inscriptions-inachevees',
+)
   .use(withAuth())
   .use(withAdmin())
   .execute(async () => ({

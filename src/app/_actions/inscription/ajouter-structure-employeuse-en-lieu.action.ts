@@ -23,7 +23,9 @@ import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-ma
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const ajouterStructureEmployeuseEnLieuAction = actionBuilder()
+export const ajouterStructureEmployeuseEnLieuAction = actionBuilder(
+  'inscription:ajouter-structure-employeuse-en-lieu',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(StructureEmployeuseLieuValidation))

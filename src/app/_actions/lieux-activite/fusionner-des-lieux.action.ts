@@ -11,7 +11,9 @@ import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const fusionnerDesLieuxAction = actionBuilder()
+export const fusionnerDesLieuxAction = actionBuilder(
+  'lieux-activite:fusionner-des-lieux',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(FusionnerDesLieuxValidation))

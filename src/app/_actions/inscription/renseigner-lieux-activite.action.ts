@@ -38,7 +38,9 @@ const planifier = planifierLesRattachements({
   nouvelIdentifiantDeLieu,
 })
 
-export const renseignerLieuxActiviteAction = actionBuilder()
+export const renseignerLieuxActiviteAction = actionBuilder(
+  'inscription:renseigner-lieux-activite',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(RenseignerLieuxActiviteValidation))

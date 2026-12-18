@@ -15,7 +15,9 @@ import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-ma
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const supprimerUneActiviteDeCoordinationAction = actionBuilder()
+export const supprimerUneActiviteDeCoordinationAction = actionBuilder(
+  'activites:supprimer-une-activite-de-coordination',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(SupprimerUneActiviteDeCoordinationValidation))

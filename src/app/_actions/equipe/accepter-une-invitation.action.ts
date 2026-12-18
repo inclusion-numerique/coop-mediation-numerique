@@ -33,7 +33,9 @@ const accepteurDe = (user: UtilisateurDeLaSession): Accepteur => {
     : { type: 'InscriptionEnCours', email }
 }
 
-export const accepterUneInvitationAction = actionBuilder()
+export const accepterUneInvitationAction = actionBuilder(
+  'equipe:accepter-une-invitation',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(AccepterUneInvitationValidation))

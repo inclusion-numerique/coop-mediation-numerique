@@ -15,7 +15,9 @@ import { enregistrerLesSections } from '@/features/lieux-activite/implementation
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
 import { fromResult, withInput } from '@/libraries/nextjs'
 
-export const modifierLaFicheDuLieuAction = actionBuilder()
+export const modifierLaFicheDuLieuAction = actionBuilder(
+  'lieux-activite:modifier-la-fiche-du-lieu',
+)
   .use(withAuth())
   .use(withActeurDeLaCoop())
   .use(withMaintenance())

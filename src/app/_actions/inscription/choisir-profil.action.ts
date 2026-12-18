@@ -19,7 +19,7 @@ const choisirProfilAvec = (synchroniserLaPersonne: SynchroniserLaPersonne) =>
     enregistrerProfilChoisi: enregistrerProfilChoisi(synchroniserLaPersonne),
   })
 
-export const choisirProfilAction = actionBuilder()
+export const choisirProfilAction = actionBuilder('inscription:choisir-profil')
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(ChoisirProfilValidation))

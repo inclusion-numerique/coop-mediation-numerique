@@ -12,7 +12,9 @@ import { lireUnTagActif } from '@/features/tags/implementations/prisma/tag-actif
 import { acteurDe } from '@/features/tags/implementations/session/acteur.transfer'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherDesDestinationsAction = actionBuilder()
+export const rechercherDesDestinationsAction = actionBuilder(
+  'tags:rechercher-des-destinations',
+)
   .use(withAuth())
   .use(withInput(RechercherDesDestinationsValidation))
   .execute(async ({ user, input }) => {
