@@ -27,4 +27,22 @@ describe('notes d’une activité', () => {
   it('une note qui ne contient que du code ne donne pas de notes', () => {
     expect(notesDe('<p><script>alert(1)</script></p>')).toBeNull()
   })
+
+  it('aucune note saisie ne donne pas de notes', () => {
+    expect(notesDe(null)).toBeNull()
+  })
+
+  it('des notes faites d’espaces sont refusées', () => {
+    expect(Notes.safe('   ')).toBeNull()
+  })
+
+  it('explique le refus de notes saisies trop longues', () => {
+    expect(
+      NotesSaisies.safeParse('a'.repeat(10_001)).error?.issues[0]?.message,
+    ).toBe('Les notes ne doivent pas dépasser 10000 caractères')
+  })
+
+  it('un saut de ligne seul ne donne pas de notes', () => {
+    expect(notesDe('<p><br></p>')).toBeNull()
+  })
 })

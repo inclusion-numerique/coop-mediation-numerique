@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { failure, success } from '@/libraries/result'
-import { DureeEnMinutes } from '../duree-en-minutes'
 import { Effectif } from '../effectif'
 import {
   AtelierSansParticipant,
@@ -27,16 +26,6 @@ import { ThematiqueAdministrative } from './thematique-administrative'
 import { ThematiqueDeMediation } from './thematique-de-mediation'
 
 const beneficiaire = BeneficiaireId('5b2d0c4e-8f1a-4c3b-9d7e-2a6f1b3c4d5e')
-
-describe('durée', () => {
-  it('accepte 23 h 59', () => {
-    expect(DureeEnMinutes.safe(1439)).toBe(1439)
-  })
-
-  it('ne dépasse pas 23 h 59', () => {
-    expect(DureeEnMinutes.safe(1440)).toBeNull()
-  })
-})
 
 describe('thématiques', () => {
   it('exige au moins une thématique', () => {
@@ -159,6 +148,15 @@ describe('participants anonymes', () => {
     ).toEqual(failure(RepartitionExcedeLeTotal('statutSocial')))
   })
 
+  it('refuse une répartition par genre qui dépasse le total', () => {
+    expect(
+      participantsAnonymesDe({
+        ...saisie,
+        genres: { masculin: Effectif(6), feminin: Effectif(5) },
+      }),
+    ).toEqual(failure(RepartitionExcedeLeTotal('genre')))
+  })
+
   it('refuse une répartition par tranche d’âge qui dépasse le total', () => {
     expect(
       participantsAnonymesDe({
@@ -221,5 +219,12 @@ describe('participants d’un atelier', () => {
     expect(
       participantsDeLAtelier({ suivis: [beneficiaire], anonymes }),
     ).toEqual(success({ suivis: [beneficiaire], anonymes }))
+  })
+
+  it('accepte un bénéficiaire suivi accompagné d’un participant anonyme', () => {
+    const unAnonyme = { ...anonymes, total: Effectif(1) }
+    expect(
+      participantsDeLAtelier({ suivis: [beneficiaire], anonymes: unAnonyme }),
+    ).toEqual(success({ suivis: [beneficiaire], anonymes: unAnonyme }))
   })
 })

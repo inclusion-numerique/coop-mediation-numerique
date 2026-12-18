@@ -21,4 +21,8 @@ describe('date d’activité', () => {
       '2030-02-28',
     )
   })
+
+  it('accepte une activité du 17 novembre 2020', () => {
+    expect(DateDActivite.safe('2020-11-17')).toBe('2020-11-17')
+  })
 })
