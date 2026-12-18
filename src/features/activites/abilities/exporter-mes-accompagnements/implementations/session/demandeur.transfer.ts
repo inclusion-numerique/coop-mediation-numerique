@@ -10,9 +10,8 @@ export const demandeurDe = ({
   readonly coordinateurId: string | null
   readonly equipe: readonly string[]
 }): Demandeur => ({
-  mediateurId: mediateurId === null ? null : MediateurId.safe(mediateurId),
-  coordinateurId:
-    coordinateurId === null ? null : CoordinateurId.safe(coordinateurId),
+  mediateurId: MediateurId.schema.safeParse(mediateurId).data ?? null,
+  coordinateurId: CoordinateurId.schema.safeParse(coordinateurId).data ?? null,
   equipe: equipe.flatMap((id) => {
     const membre = MediateurId.safe(id)
     return membre === null ? [] : [membre]

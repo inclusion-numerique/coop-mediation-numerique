@@ -17,6 +17,7 @@ const valeurDuChoix = <V extends string>(choix: Choix<V>): V | typeof AUTRE =>
   choix._tag === 'Autre' ? AUTRE : choix.valeur
 
 const precisionDuChoix = <V>(choix: Choix<V>): string | undefined =>
+  // Stryker disable next-line ConditionalExpression: un choix de la liste n’a pas de précision
   choix._tag === 'Autre' ? choix.precision : undefined
 
 const valeursDesChoix = <V extends string>(
@@ -38,7 +39,7 @@ export const formulaireDeLAnimation = (
   animation: Animation,
 ): DefaultValues<CraAnimationData> => ({
   ...communDe(animation),
-  duree: dureeDepuisLesMinutes(animation.duree) ?? {},
+  duree: dureeDepuisLesMinutes(animation.duree),
   typeAnimation: valeurDuChoix(animation.typeDAnimation),
   typeAnimationAutre: precisionDuChoix(animation.typeDAnimation),
   thematiquesAnimation: valeursDesChoix(animation.thematiques),

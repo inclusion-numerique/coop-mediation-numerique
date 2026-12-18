@@ -20,6 +20,7 @@ import {
   Precision,
   TagId,
   ThematiqueDAnimation,
+  TypeDActiviteDeCoordination,
   TypeDAnimation,
   TypeDEvenement,
   TypeDeStructurePartenaire,
@@ -29,6 +30,7 @@ import {
   type ActiviteDeCoordinationRow,
   activiteDeCoordinationDe,
   activiteDeCoordinationVersLaBase,
+  filtreDesCoordinations,
 } from './activite-de-coordination.transfer'
 
 const instant = new Date('2026-11-10T09:00:00.000Z')
@@ -196,8 +198,28 @@ describe('transfer de l’activité de coordination', () => {
       ).toBeNull()
     })
 
+    it.each<[string, string]>([
+      ['vide', ''],
+      ['faite d’espaces', '  '],
+    ])('lit un nom %s comme une absence', (_, nom) => {
+      expect(activiteDeCoordinationDe(ligne(evenement, { nom }))).toEqual(
+        evenement,
+      )
+    })
+
+    it('ignore une précision de type de structure qui n’est pas un texte', () => {
+      expect(
+        activiteDeCoordinationDe(
+          ligne(partenariat, {
+            structuresPartenaires: [
+              { nom: 'Mairie', type: 'Commune', typeAutre: 5 },
+            ],
+          }),
+        ),
+      ).toEqual(partenariat)
+    })
+
     it.each<[string, ActiviteDeCoordinationRow]>([
-      ['une animation sans type', ligne(animation, { typeAnimation: null })],
       [
         'une animation sans intervenant',
         ligne(animation, {
@@ -208,42 +230,169 @@ describe('transfer de l’activité de coordination', () => {
       ],
       ['une animation sans durée', ligne(animation, { duree: null })],
       [
-        'un « autre » sans précision',
-        ligne(animation, { typeAnimation: 'Autre', typeAnimationAutre: ' ' }),
-      ],
-      [
-        'une précision sans « autre »',
-        ligne(animation, { thematiqueAnimationAutre: 'Achats' }),
-      ],
-      [
-        'un champ d’évènement sur une animation',
-        ligne(animation, { participants: 12 }),
-      ],
-      ['une durée sur un évènement', ligne(evenement, { duree: 60 })],
-      [
         'un évènement sans participants renseignés',
         ligne(evenement, { participants: null }),
       ],
       [
+        'une structure partenaire sans nom',
+        ligne(partenariat, { structuresPartenaires: [{ type: 'Commune' }] }),
+      ],
+    ])('refuse %s', (_, row) => {
+      expect(() => activiteDeCoordinationDe(row)).toThrow()
+    })
+
+    it.each<[string, ActiviteDeCoordinationRow, string]>([
+      [
+        'une animation sans type',
+        ligne(animation, { typeAnimation: null }),
+        'choix absent',
+      ],
+      [
+        'un « autre » à la précision faite d’espaces',
+        ligne(animation, { typeAnimation: 'Autre', typeAnimationAutre: ' ' }),
+        'précision « autre » absente',
+      ],
+      [
+        'un « autre » sans précision',
+        ligne(animation, { typeAnimation: 'Autre', typeAnimationAutre: null }),
+        'précision « autre » absente',
+      ],
+      [
+        'une précision de type sans « autre »',
+        ligne(animation, { typeAnimationAutre: 'Séminaire' }),
+        'précision sans « autre »',
+      ],
+      [
+        'une précision de thématique sans « autre »',
+        ligne(animation, { thematiqueAnimationAutre: 'Achats' }),
+        'précision sans « autre »',
+      ],
+      [
+        'une précision de thématique seule',
+        ligne(animation, {
+          thematiquesAnimation: [],
+          thematiqueAnimationAutre: 'Achats',
+        }),
+        'précision sans « autre »',
+      ],
+      [
+        'un champ d’évènement sur une animation',
+        ligne(animation, { participants: 12 }),
+        'participants hors de son type',
+      ],
+      [
+        'une durée sur un évènement',
+        ligne(evenement, { duree: 60 }),
+        'duree hors de son type',
+      ],
+      [
+        'une thématique d’animation sur un évènement',
+        ligne(evenement, { thematiquesAnimation: ['Reseau'] }),
+        'thematiquesAnimation hors de son type',
+      ],
+      [
+        'un champ d’animation sur un partenariat',
+        ligne(partenariat, { duree: 60 }),
+        'duree hors de son type',
+      ],
+      [
+        'un champ d’évènement sur un partenariat',
+        ligne(partenariat, { participants: 12 }),
+        'participants hors de son type',
+      ],
+      [
         'un évènement sans organisateur',
         ligne(evenement, { organisateurs: [] }),
+        'AucunChoix',
       ],
       [
         'un partenariat sans structure partenaire',
         ligne(partenariat, { structuresPartenaires: [] }),
+        'AucuneStructurePartenaire',
+      ],
+      [
+        'un partenariat aux structures partenaires illisibles',
+        ligne(partenariat, { structuresPartenaires: null }),
+        'AucuneStructurePartenaire',
       ],
       [
         'une structure partenaire sans type',
         ligne(partenariat, { structuresPartenaires: [{ nom: 'Mairie' }] }),
+        'choix absent',
       ],
-    ])('refuse %s', (_, row) => {
-      expect(() => activiteDeCoordinationDe(row)).toThrow()
+      [
+        'une structure partenaire au type qui n’est pas un texte',
+        ligne(partenariat, {
+          structuresPartenaires: [{ nom: 'Mairie', type: 3 }],
+        }),
+        'choix absent',
+      ],
+      [
+        'une structure partenaire qui n’est pas un objet',
+        ligne(partenariat, { structuresPartenaires: ['Mairie'] }),
+        'structure partenaire',
+      ],
+      [
+        'une structure partenaire nulle',
+        ligne(partenariat, { structuresPartenaires: [null] }),
+        'structure partenaire',
+      ],
+      [
+        'une structure partenaire qui est une liste',
+        ligne(partenariat, { structuresPartenaires: [['Mairie']] }),
+        'structure partenaire',
+      ],
+    ])('refuse %s', (_, row, raison) => {
+      expect(() => activiteDeCoordinationDe(row)).toThrow(
+        `Activité de coordination ${row.id} illisible : ${raison}`,
+      )
+    })
+
+    it('nomme l’erreur de lecture', () => {
+      expect(new ActiviteDeCoordinationIllisible('a', 'b').name).toBe(
+        'ActiviteDeCoordinationIllisible',
+      )
     })
 
     it('signale l’activité illisible', () => {
       expect(() =>
         activiteDeCoordinationDe(ligne(animation, { typeAnimation: null })),
       ).toThrow(ActiviteDeCoordinationIllisible)
+    })
+  })
+
+  describe('filtre des coordinations', () => {
+    const coordinateurId = commun.coordinateurId
+
+    it('garde les activités non supprimées du coordinateur sans critère', () => {
+      expect(
+        filtreDesCoordinations({
+          coordinateurId,
+          criteres: { periode: null, types: [], tags: [] },
+        }),
+      ).toEqual({ coordinateurId, suppression: null })
+    })
+
+    it('restreint aux types, aux tags et à la période choisis', () => {
+      const du = new Date('2026-01-01T00:00:00.000Z')
+      const au = new Date('2026-01-31T00:00:00.000Z')
+      const tag = TagId('f0000000-0000-4000-8000-000000000001')
+      expect(
+        filtreDesCoordinations({
+          coordinateurId,
+          criteres: {
+            periode: { du, au },
+            types: [TypeDActiviteDeCoordination('Animation')],
+            tags: [tag],
+          },
+        }),
+      ).toEqual({
+        coordinateurId,
+        suppression: null,
+        type: { in: ['Animation'] },
+        tags: { some: { tagId: { in: [tag] } } },
+        date: { gte: du, lte: au },
+      })
     })
   })
 })

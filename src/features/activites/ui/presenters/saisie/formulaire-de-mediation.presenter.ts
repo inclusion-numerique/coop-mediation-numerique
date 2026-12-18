@@ -66,7 +66,7 @@ export const formulaireCommunDeMediation = (
   id: activite.id,
   mediateurId: activite.mediateurId,
   date: activite.date,
-  duree: dureeDepuisLesMinutes(activite.duree) ?? {},
+  duree: dureeDepuisLesMinutes(activite.duree),
   typeLieu: activite.lieu._tag,
   ...lieuDuFormulaire(activite, affichage),
   thematiques: thematiquesDuFormulaire(activite.thematiques),

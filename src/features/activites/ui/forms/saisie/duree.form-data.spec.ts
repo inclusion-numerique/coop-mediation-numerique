@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { CraDureeData } from '@/features/activites/ui/forms/duree-du-cra.validation'
 import {
   dureeDepuisLesMinutes,
+  dureePersonnaliseeDepuisLesMinutes,
   minutesDeLaDuree,
 } from '@/features/activites/ui/forms/saisie/duree.form-data'
 
@@ -63,14 +64,6 @@ describe('minutesToCraDuree', () => {
   })
 
   describe('dureeDepuisLesMinutes Function', () => {
-    it('should return null when minutes is undefined', () => {
-      expect(dureeDepuisLesMinutes(undefined)).toBeNull()
-    })
-
-    it('should return null when minutes is null', () => {
-      expect(dureeDepuisLesMinutes(null)).toBeNull()
-    })
-
     it('should convert default minutes to duree data', () => {
       const minutes = 30
 
@@ -129,6 +122,16 @@ describe('minutesToCraDuree', () => {
       }
 
       expect(dureeDepuisLesMinutes(minutes)).toEqual(expected)
+    })
+  })
+})
+
+describe('durée personnalisée depuis les minutes', () => {
+  it('répartit les minutes en heures et minutes restantes', () => {
+    expect(dureePersonnaliseeDepuisLesMinutes(135)).toEqual({
+      duree: 'personnaliser',
+      dureePersonnaliseeHeures: 2,
+      dureePersonnaliseeMinutes: 15,
     })
   })
 })

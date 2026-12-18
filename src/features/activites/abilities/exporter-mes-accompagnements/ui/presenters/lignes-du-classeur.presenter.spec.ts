@@ -286,4 +286,88 @@ describe('lignes du classeur des accompagnements', () => {
       'Bénéficiaire anonyme',
     )
   })
+
+  const individuelNonRenseigne: IndividuelExporte = {
+    ...individuelExporte,
+    mediateur: { prenom: null, nom: null, conseillerNumerique: false },
+    typeDeLieu: TypeDeLieu('ADistance'),
+    lieu: {
+      nom: null,
+      adresse: null,
+      commune: null,
+      codesPostaux: null,
+      codeInsee: null,
+    },
+    equipement: { _tag: 'NonRenseigne' },
+    thematiques: [
+      ThematiqueRecherchee('Email'),
+      ThematiqueRecherchee('AideAuxDemarchesAdministratives'),
+    ],
+    tags: [],
+    precisionDeDemarche: null,
+    notes: null,
+    accompagnements: [accompagnementAnonyme],
+    autonomie: null,
+    orientation: { _tag: 'NonOriente' },
+  }
+
+  it('laisse vides les cellules non renseignées d’un accompagnement individuel', () => {
+    const [ligne] = lignesDuClasseur([individuelNonRenseigne], PERSONNEL, PARIS)
+
+    expect(ligneNommee(PERSONNEL, ligne ?? [])).toMatchObject({
+      'Nom du lieu': '',
+      Adresse: '',
+      Commune: '',
+      'Code postal': '',
+      'Code Insee': '',
+      'Nom de l’atelier': '',
+      'Matériel numérique utilisé': '',
+      'Thématique(s) d’accompagnement':
+        'E-mail\nAide aux démarches administratives',
+      Tags: '',
+      'Nom de la démarche administrative': '',
+      'Niveau d’autonomie (ou de l’atelier)': '',
+      'Bénéficiaire réorienté': 'Non',
+      'Structure de redirection': '',
+      'Commune du bénéficiaire': '',
+      'Code postal du bénéficiaire': '',
+      'Code Insee du bénéficiaire': '',
+      'Notes supplémentaires': '',
+    })
+  })
+
+  it('laisse vide l’identité d’un médiateur inconnu dans un export d’équipe', () => {
+    const [ligne] = lignesDuClasseur([individuelNonRenseigne], EQUIPE, PARIS)
+
+    expect(ligneNommee(EQUIPE, ligne ?? [])).toMatchObject({
+      'Prénom du médiateur': '',
+      'Nom du médiateur': '',
+    })
+  })
+
+  it('laisse vide la structure d’une personne orientée sans structure précisée', () => {
+    const [ligne] = lignesDuClasseur(
+      [{ ...individuelExporte, orientation: { _tag: 'Oriente', vers: null } }],
+      PERSONNEL,
+      PARIS,
+    )
+
+    expect(ligneNommee(PERSONNEL, ligne ?? [])).toMatchObject({
+      'Bénéficiaire réorienté': 'Oui',
+      'Structure de redirection': '',
+    })
+  })
+
+  it('laisse vides le nom et le niveau d’un atelier qui ne les précise pas', () => {
+    const [ligne] = lignesDuClasseur(
+      [{ ...collectifExporte, titre: null, niveau: null }],
+      PERSONNEL,
+      PARIS,
+    )
+
+    expect(ligneNommee(PERSONNEL, ligne ?? [])).toMatchObject({
+      'Nom de l’atelier': '',
+      'Niveau d’autonomie (ou de l’atelier)': '',
+    })
+  })
 })

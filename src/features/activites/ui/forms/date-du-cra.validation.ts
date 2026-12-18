@@ -1,4 +1,5 @@
 import z from 'zod'
+import { format } from '@/libraries/date'
 import {
   DateDActivite,
   derniereDateDActivite,
@@ -7,12 +8,8 @@ import {
 
 export const debutDispositifConum = PREMIERE_DATE_D_ACTIVITE
 
-const aujourdhuiDansLeFuseauDuNavigateur = (): DateDActivite => {
-  const maintenant = new Date()
-  const mois = `${maintenant.getMonth() + 1}`.padStart(2, '0')
-  const jour = `${maintenant.getDate()}`.padStart(2, '0')
-  return DateDActivite(`${maintenant.getFullYear()}-${mois}-${jour}`)
-}
+const aujourdhuiDansLeFuseauDuNavigateur = (): DateDActivite =>
+  DateDActivite(format(new Date(), 'yyyy-MM-dd'))
 
 export const derniereDateDuFormulaire = (): DateDActivite =>
   derniereDateDActivite(aujourdhuiDansLeFuseauDuNavigateur())

@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import {
+  DateDActivite,
+  derniereDateDActivite,
+} from '@/features/activites/domain'
+import {
   CraDateValidation,
   debutDispositifConum,
+  derniereDateDuFormulaire,
 } from '@/features/activites/ui/forms/date-du-cra.validation'
+import { format } from '@/libraries/date'
 
 describe('CraDateValidation', () => {
   it('accepte une date postérieure au début du dispositif', () => {
@@ -34,5 +40,23 @@ describe('CraDateValidation', () => {
   it('accepte une activité planifiée l’an prochain', () => {
     const anneeProchaine = `${new Date().getFullYear() + 1}-06-15`
     expect(CraDateValidation.parse(anneeProchaine)).toBe(anneeProchaine)
+  })
+
+  it('accepte la dernière date du formulaire', () => {
+    expect(
+      CraDateValidation.safeParse(derniereDateDuFormulaire()).success,
+    ).toBe(true)
+  })
+
+  it('arrête le formulaire deux ans après aujourd’hui dans le fuseau du navigateur', () => {
+    expect(derniereDateDuFormulaire()).toBe(
+      derniereDateDActivite(DateDActivite(format(new Date(), 'yyyy-MM-dd'))),
+    )
+  })
+
+  it('demande une date absente', () => {
+    expect(
+      CraDateValidation.safeParse(undefined).error?.issues[0]?.message,
+    ).toBe('Veuillez renseigner une date')
   })
 })

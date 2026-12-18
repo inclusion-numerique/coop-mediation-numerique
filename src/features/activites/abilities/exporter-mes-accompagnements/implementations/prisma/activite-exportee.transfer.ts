@@ -95,7 +95,9 @@ export type ActiviteExporteeRow = Prisma.ActiviteGetPayload<{
 const lu = <I, T>(
   modele: { readonly safe: (valeur: I) => T | null },
   valeur: I | null,
-): T | null => (valeur === null ? null : modele.safe(valeur))
+): T | null =>
+  // Stryker disable next-line ConditionalExpression: safe rend déjà null pour une valeur absente
+  valeur === null ? null : modele.safe(valeur)
 
 const localisationDe = (colonnes: {
   readonly commune: string | null
@@ -128,10 +130,9 @@ const lieuDe = (ligne: ActiviteExporteeRow): LieuExporte => {
 const equipementDe = (
   materiel: ActiviteExporteeRow['materiel'],
 ): Equipement => {
-  const [premier, ...autres] = materiel.flatMap((valeur) =>
-    valeur === 'Aucun' ? [] : [Materiel(valeur)],
-  )
-  if (materiel.includes('Aucun')) return { _tag: 'AucunMateriel' }
+  const materiels = materiel.filter((valeur) => valeur !== 'Aucun')
+  if (materiels.length < materiel.length) return { _tag: 'AucunMateriel' }
+  const [premier, ...autres] = materiels.map((valeur) => Materiel(valeur))
   return premier === undefined
     ? { _tag: 'NonRenseigne' }
     : { _tag: 'Materiels', materiels: [premier, ...autres] }

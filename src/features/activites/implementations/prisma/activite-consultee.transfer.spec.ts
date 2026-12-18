@@ -222,6 +222,11 @@ describe('activité consultée lue en base', () => {
 
   it.each<[string, ActiviteConsulteeRow, readonly RendezVousLieFourni[]]>([
     ['un rendez-vous non fourni', ligne, []],
+    [
+      'un rendez-vous fourni pour une autre activité',
+      ligne,
+      [{ ...rendezVous, id: 7 }],
+    ],
     ['une activité saisie', { ...ligne, rdvId: null }, [rendezVous]],
   ])('n’affiche aucun rendez-vous pour %s', (_, consultee, fournis) => {
     expect(
@@ -258,6 +263,20 @@ describe('activité consultée lue en base', () => {
         },
         [],
       ).affichage.suivis.at(0)?.prenom,
+    ).toBeNull()
+  })
+
+  it('lit un suivi sans nom, pour l’afficher par son seul prénom', () => {
+    expect(
+      activiteConsulteeDe(
+        {
+          ...ligne,
+          accompagnements: [
+            { ...suivi, beneficiaire: { ...suivi.beneficiaire, nom: null } },
+          ],
+        },
+        [],
+      ).affichage.suivis.at(0)?.nom,
     ).toBeNull()
   })
 

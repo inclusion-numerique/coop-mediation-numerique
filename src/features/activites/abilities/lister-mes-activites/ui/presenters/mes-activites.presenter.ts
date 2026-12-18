@@ -108,10 +108,7 @@ const ligneDuTableau = (
         : nomDuBeneficiaire(consultee),
     jour: dateAsDay(new Date(activite.date)),
     duree: dureeAsString(activite.duree),
-    lieu:
-      activite.lieu._tag === 'LieuActivite' && affichage.lieu !== null
-        ? affichage.lieu.nom
-        : '-',
+    lieu: affichage.lieu?.nom ?? '-',
     enregistreeLe: dateAsDayWithHourInTimezone(activite.creation, fuseau),
     detail: detailDeLActivite(consultee, fuseau),
   }

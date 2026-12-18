@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { ActiviteId, Commune, DateDActivite, EmployeuseId } from '../../domain'
+import {
+  ActiviteId,
+  type ActiviteRecalee,
+  Commune,
+  DateDActivite,
+  EmployeuseId,
+} from '../../domain'
 import {
   activiteARecalerToDomain,
   recalageFromDomain,
@@ -87,6 +93,54 @@ describe('le transfert du recalage', () => {
       employeuse: 3,
       conseillerNumerique: true,
       rattacherLaCommune: false,
+      commune: null,
+      codePostal: null,
+      codeInsee: null,
+    })
+  })
+
+  it('lit une activité saisie dans un lieu d’activité', () => {
+    expect(
+      activiteARecalerToDomain({
+        id,
+        date: new Date('2026-11-05T00:00:00.000Z'),
+        typeLieu: 'LieuActivite',
+        structureEmployeuseMainId: 7,
+        conseillerNumerique: true,
+        v1CraId: null,
+      }),
+    ).toMatchObject({ aDistance: false })
+  })
+
+  it.each<
+    [
+      string,
+      Extract<ActiviteRecalee, { _tag: 'Saisie' }>['communeADistance'],
+      boolean,
+    ]
+  >([
+    ['laisse la commune inchangée', { _tag: 'Inchangee' }, false],
+    [
+      'rattache une absence de commune',
+      { _tag: 'Rattachee', commune: null },
+      true,
+    ],
+  ])('écrit un recalage qui %s', (_, communeADistance, rattacherLaCommune) => {
+    expect(
+      recalageFromDomain({
+        _tag: 'Saisie',
+        id: ActiviteId(id),
+        date: DateDActivite('2026-11-05'),
+        avant: { employeuse: EmployeuseId(1), conseillerNumerique: true },
+        apres: { employeuse: EmployeuseId(2), conseillerNumerique: true },
+        communeADistance,
+      }),
+    ).toEqual({
+      id,
+      date: '2026-11-05',
+      employeuse: 2,
+      conseillerNumerique: true,
+      rattacherLaCommune,
       commune: null,
       codePostal: null,
       codeInsee: null,
