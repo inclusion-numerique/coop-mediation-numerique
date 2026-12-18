@@ -42,4 +42,10 @@ describe('statut des options', () => {
       statutDesOptions({ ouverte: true, nombre: 0, messageSiVide: true }),
     ).toBe('')
   })
+
+  it('annonce les résultats d’une liste qui porte un message pour l’absence de résultat', () => {
+    expect(
+      statutDesOptions({ ouverte: true, nombre: 3, messageSiVide: true }),
+    ).toBe('3 résultats')
+  })
 })
