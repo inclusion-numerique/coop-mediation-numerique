@@ -1,7 +1,6 @@
 import Tag from '@codegouvfr/react-dsfr/Tag'
 import type { ReactNode } from 'react'
 import {
-  coordinateurDe,
   type Jalon,
   type LigneUtilisateur,
   mediateurDe,
@@ -9,8 +8,9 @@ import {
 import { BadgeStatutCompte } from '@/features/utilisateurs/ui/components/BadgeStatutCompte'
 import { dateAsDayAndTime, dateAsDayAndTimeInTimeZone } from '@/libraries/date'
 import { optionalNumberToString } from '@/libraries/nombre'
-import { CopyToClipboardButton } from '@/libraries/ui/components'
 import type { ColonneTriable } from '../../domain/index'
+import { CourrielDeLUtilisateur } from '../components/CourrielDeLUtilisateur'
+import { RolesDeLUtilisateur } from '../components/RolesDeLUtilisateur'
 
 export type ColonneDesUtilisateurs = {
   readonly cle: string
@@ -28,25 +28,6 @@ const compteurDuMediateur =
   (compteur: 'accompagnements' | 'beneficiaires' | 'lieuxActivite') =>
   ({ rattachements }: LigneUtilisateur) =>
     optionalNumberToString(mediateurDe(rattachements)?.[compteur], null)
-
-const Roles = ({ role, rattachements }: LigneUtilisateur) => (
-  <div className="fr-flex fr-flex-gap-2v">
-    {role === 'Admin' && <Tag small>Administrateur</Tag>}
-    {mediateurDe(rattachements) !== null && <Tag small>Médiateur</Tag>}
-    {coordinateurDe(rattachements) !== null && <Tag small>Coordinateur</Tag>}
-  </div>
-)
-
-const Courriel = ({ courriel }: LigneUtilisateur) => (
-  <div className="fr-position-relative fr-pl-11v">
-    {courriel}
-    <CopyToClipboardButton
-      size="small"
-      value={courriel}
-      style={{ zIndex: 10, position: 'absolute', left: 0 }}
-    />
-  </div>
-)
 
 export const colonnesDesUtilisateurs: readonly ColonneDesUtilisateurs[] = [
   {
@@ -82,7 +63,7 @@ export const colonnesDesUtilisateurs: readonly ColonneDesUtilisateurs[] = [
     cle: 'courriel',
     libelle: 'Email',
     tri: 'courriel',
-    cellule: (ligne) => <Courriel {...ligne} />,
+    cellule: (ligne) => <CourrielDeLUtilisateur {...ligne} />,
   },
   {
     cle: 'accompagnements',
@@ -105,7 +86,7 @@ export const colonnesDesUtilisateurs: readonly ColonneDesUtilisateurs[] = [
   {
     cle: 'roles',
     libelle: 'Rôles',
-    cellule: (ligne) => <Roles {...ligne} />,
+    cellule: (ligne) => <RolesDeLUtilisateur {...ligne} />,
   },
   {
     cle: 'dispositif',

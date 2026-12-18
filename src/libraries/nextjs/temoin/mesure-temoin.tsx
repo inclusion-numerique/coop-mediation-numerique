@@ -1,8 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { provide } from '../injection'
 import { MESURER_KEY, type Mesure } from '../mesure/mesure'
-
-const MESURES_ENVOYEES = 'Mesures envoyées'
+import { MESURES_ENVOYEES } from './mesures-envoyees'
 
 export const MesureTemoin = ({ children }: { children: ReactNode }) => {
   const [mesures, setMesures] = useState<readonly Mesure[]>([])
@@ -23,7 +22,3 @@ export const MesureTemoin = ({ children }: { children: ReactNode }) => {
     </>
   )
 }
-
-export const mesuresEnvoyees = (page: {
-  getByLabelText: (libelle: string) => HTMLElement
-}): unknown => JSON.parse(page.getByLabelText(MESURES_ENVOYEES).textContent)

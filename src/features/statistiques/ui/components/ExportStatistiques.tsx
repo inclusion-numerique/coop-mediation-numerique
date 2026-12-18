@@ -12,12 +12,12 @@ import { routeConstruite } from '@/libraries/nextjs'
 import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { numberToString } from '@/libraries/nombre'
 import { createToast } from '@/libraries/ui/toast'
+import { useImpressionPrete } from '../hooks/use-impression-prete'
 import {
   type ExportDesStatistiques,
   type MesureDesStatistiques,
   mesureDeLExport,
 } from '../presenters/mesures-des-statistiques.presenter'
-import { useImpressionPrete } from './ImpressionPrete'
 
 const mesurerLesStatistiques: Mesurer<MesureDesStatistiques> = mesurer
 

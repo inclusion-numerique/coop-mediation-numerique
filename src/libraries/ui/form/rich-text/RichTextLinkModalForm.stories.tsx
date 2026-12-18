@@ -1,9 +1,8 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, screen, waitFor } from 'storybook/test'
-import RichTextLinkModalForm, {
-  RichTextLinkModal,
-} from './RichTextLinkModalForm'
+import RichTextLinkModalForm from './RichTextLinkModalForm'
+import { RichTextLinkModal } from './rich-text-link-modal'
 
 const ouvrirLaModale = (
   bouton: HTMLElement,

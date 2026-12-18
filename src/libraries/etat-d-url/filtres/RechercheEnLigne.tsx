@@ -13,9 +13,9 @@ import {
   OptionsDeRecherche,
   type Rechercher,
 } from './combo-box-de-recherche'
-import { useChampDeFiltre } from './conteneur-de-filtres'
 import { FilterSelection } from './FilterSelection'
 import { suggestionsNonAffichees } from './non-affichees'
+import { useChampDeFiltre } from './registre-de-filtres'
 import { useFiltre } from './use-filtre'
 
 type Troncature = {

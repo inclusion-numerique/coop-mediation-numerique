@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Attendue } from '../components/Attendue'
 import { ImpressionAutomatique } from '../components/ImpressionAutomatique'
 import { ImpressionDesStatistiques } from '../components/ImpressionDesStatistiques'
 import { ImpressionPrete } from '../components/ImpressionPrete'
@@ -11,14 +12,6 @@ import { SectionGenerale } from '../components/sections/SectionGenerale'
 import { SectionGeneraleImprimee } from '../components/sections/SectionGeneraleImprimee'
 
 type Wording = 'personnel' | 'generique'
-
-const Attendue = async <T,>({
-  donnee,
-  rendu,
-}: {
-  donnee: Promise<T>
-  rendu: (valeur: T) => ReactNode
-}) => rendu(await donnee)
 
 const enAttente = <T,>(
   donnee: T | Promise<T>,
