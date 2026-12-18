@@ -1,5 +1,6 @@
 import Tag from '@codegouvfr/react-dsfr/Tag'
 import type { FormationLabelPropose as FormationLabel } from '@/features/lieux-activite/domain/nomenclatures'
+import { TexteRiche } from '@/libraries/texte-riche/composants'
 
 export const VueDescription = ({
   presentationResume,
@@ -29,11 +30,7 @@ export const VueDescription = ({
         data-testid="description-presentation-detail"
       >
         {presentationDetail?.includes('<') && (
-          <div
-            dangerouslySetInnerHTML={{
-              __html: presentationDetail,
-            }}
-          />
+          <TexteRiche html={presentationDetail} />
         )}
         {!presentationDetail?.includes('<') && (
           <p className="fr-mb-0">{presentationDetail || 'Non renseigné'}</p>
