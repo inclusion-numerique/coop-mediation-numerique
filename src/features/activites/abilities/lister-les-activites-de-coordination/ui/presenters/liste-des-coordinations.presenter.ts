@@ -91,8 +91,8 @@ const horodatage = (date: Date, timezone: string): string =>
 const rubrique = (titre: string, elements: readonly string[]): Rubrique[] =>
   elements.length === 0 ? [] : [{ titre, elements }]
 
-const avecEffectif = (libelle: string, effectif: number | null): string[] =>
-  effectif === null || effectif === 0 ? [] : [`${libelle} · ${effectif}`]
+const avecEffectif = (libelle: string, effectif: number): string[] =>
+  effectif === 0 ? [] : [`${libelle} · ${effectif}`]
 
 const rubriquesDe = (activite: ActiviteDeCoordination): readonly Rubrique[] => [
   ...(activite._tag === 'Animation'

@@ -78,4 +78,30 @@ describe('CraDureeValidation Schema', () => {
       'Veuillez renseigner une durée',
     )
   })
+
+  const premierMessage = (saisie: Record<string, unknown>) =>
+    CraDureeValidation.safeParse(saisie).error?.issues[0]
+
+  it.each([
+    ['trop d’heures', { dureePersonnaliseeHeures: 24 }, 'De 0 à 23 heures'],
+    [
+      'des heures qui ne sont pas un nombre',
+      { dureePersonnaliseeHeures: 'x' },
+      'De 0 à 23 heures',
+    ],
+    ['trop de minutes', { dureePersonnaliseeMinutes: 60 }, 'De 0 à 59 minutes'],
+    [
+      'des minutes qui ne sont pas un nombre',
+      { dureePersonnaliseeMinutes: 'x' },
+      'De 0 à 59 minutes',
+    ],
+  ])('explique le refus de %s', (_, saisie, message) => {
+    expect(premierMessage({ duree: 'personnaliser', ...saisie })?.message).toBe(
+      message,
+    )
+  })
+
+  it('signale l’absence de durée personnalisée sur la durée', () => {
+    expect(premierMessage({ duree: 'personnaliser' })?.path).toEqual(['duree'])
+  })
 })

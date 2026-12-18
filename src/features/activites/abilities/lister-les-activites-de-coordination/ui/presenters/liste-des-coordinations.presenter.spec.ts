@@ -7,9 +7,13 @@ import {
   DureeEnMinutes,
   EchelonTerritorial,
   Effectif,
+  Initiative,
   NomDeLActivite,
   NomDeStructure,
+  NomDeTag,
+  Notes,
   Precision,
+  TagId,
   ThematiqueDAnimation,
   TypeDAnimation,
   TypeDEvenement,
@@ -163,6 +167,156 @@ describe('liste des activités de coordination', () => {
         timezone: 'Europe/Paris',
       }).titre,
     ).toBe('1 activité correspond à votre recherche')
+  })
+})
+
+const carteSeule = (activite: ActiviteDeCoordination) =>
+  listeDesCoordinations({
+    listees: { activites: [activite], total: Effectif(1), pages: Effectif(1) },
+    filtre: false,
+    timezone: 'Europe/Paris',
+  }).jours[0]?.cartes[0]
+
+const titreDeLaListe = (total: number, filtre: boolean) =>
+  listeDesCoordinations({
+    listees: { activites: [], total: Effectif(total), pages: Effectif(1) },
+    filtre,
+    timezone: 'Europe/Paris',
+  }).titre
+
+const animationComplete: ActiviteDeCoordination = {
+  ...animation,
+  _tag: 'Animation',
+  duree: DureeEnMinutes(90),
+  typeDAnimation: { _tag: 'Liste', valeur: TypeDAnimation('Webinaire') },
+  thematiques: { valeurs: [ThematiqueDAnimation('Reseau')], autre: null },
+  initiative: Initiative('Initiative'),
+  intervenants: {
+    mediateurs: Effectif(1),
+    structures: Effectif(2),
+    autresActeurs: Effectif(3),
+  },
+  tags: [
+    {
+      id: TagId('6f1c2a4e-8b3d-4c5e-9f7a-1b2c3d4e5f60'),
+      nom: NomDeTag('Été'),
+    },
+  ],
+  notes: Notes('<p>Bilan</p>'),
+}
+
+describe('carte d’une activité de coordination', () => {
+  it('titre une animation par son type', () => {
+    expect(carteSeule(animation)?.titre).toBe('Animation')
+  })
+
+  it('titre un évènement sans nom par son type', () => {
+    expect(carteSeule({ ...evenement, nom: null })?.titre).toBe('Évènement')
+  })
+
+  it('titre un partenariat par son type et son nom', () => {
+    expect(
+      carteSeule({ ...partenariat, nom: NomDeLActivite('Convention') })?.titre,
+    ).toBe('Partenariat · Convention')
+  })
+
+  it('accorde les participants au pluriel', () => {
+    expect(
+      carteSeule({ ...evenement, participants: Effectif(12) })?.infos,
+    ).toEqual(['12 participants'])
+  })
+
+  it('accorde un seul partenaire au singulier', () => {
+    expect(
+      carteSeule({
+        ...partenariat,
+        structuresPartenaires: [
+          {
+            nom: NomDeStructure('Mairie'),
+            type: {
+              _tag: 'Liste',
+              valeur: TypeDeStructurePartenaire('Commune'),
+            },
+          },
+        ],
+      })?.infos,
+    ).toEqual(['1 partenaire'])
+  })
+
+  it('détaille toutes les rubriques d’une animation', () => {
+    expect(carteSeule(animationComplete)?.detail.rubriques).toEqual([
+      {
+        titre: 'Participants à l’intervention',
+        elements: [
+          'Médiateur·ice·s numérique·s · 1',
+          'Structure·s · 2',
+          'Autres acteurs (Réseau d’inclusion numérique) · 3',
+        ],
+      },
+      {
+        titre: 'Qui est à l’initiative de cette intervention ?',
+        elements: ['Intervention à mon initiative'],
+      },
+      {
+        titre: 'Thématiques d’animation',
+        elements: ['Maillage territorial - faire réseau / créer du lien'],
+      },
+      { titre: 'Tags spécifiques', elements: ['Été'] },
+    ])
+  })
+
+  it('n’affiche ni intervenant absent ni initiative non renseignée', () => {
+    expect(
+      carteSeule({
+        ...animationComplete,
+        initiative: null,
+        intervenants: {
+          mediateurs: Effectif(0),
+          structures: Effectif(0),
+          autresActeurs: Effectif(0),
+        },
+        tags: [],
+      })?.detail.rubriques,
+    ).toEqual([
+      {
+        titre: 'Thématiques d’animation',
+        elements: ['Maillage territorial - faire réseau / créer du lien'],
+      },
+    ])
+  })
+
+  it('titre l’échelon d’un évènement', () => {
+    expect(
+      carteSeule({ ...evenement, echelon: EchelonTerritorial('Communal') })
+        ?.detail.rubriques,
+    ).toContainEqual({
+      titre: 'Échelon territorial de l’évènement',
+      elements: ['Communal'],
+    })
+  })
+
+  it('détaille le type, la durée et les notes d’une animation', () => {
+    expect(carteSeule(animationComplete)?.detail).toMatchObject({
+      segmentDeType: 'animation',
+      duree: '1h30',
+      notes: { titre: 'Notes sur l’animation', html: '<p>Bilan</p>' },
+    })
+  })
+
+  it('ne détaille pas de notes absentes', () => {
+    expect(carteSeule(animation)?.detail.notes).toBeNull()
+  })
+})
+
+describe('titre de la liste des coordinations', () => {
+  it('accorde plusieurs résultats d’une recherche', () => {
+    expect(titreDeLaListe(2, true)).toBe(
+      '2 activités correspondent à votre recherche',
+    )
+  })
+
+  it('accorde une seule activité enregistrée', () => {
+    expect(titreDeLaListe(1, false)).toBe('1 activité enregistrée')
   })
 })
 

@@ -1,4 +1,4 @@
-import { dateAsIsoDay, formatInTimeZone, fr, isEqual } from '@/libraries/date'
+import { dateAsIsoDay, formatInTimeZone, isEqual } from '@/libraries/date'
 import { htmlToText } from '@/libraries/texte'
 import type {
   ActiviteDeCoordination,
@@ -44,72 +44,72 @@ const ENTETES = [
   'ID CRA',
 ]
 
+type DuType<T extends Type> = Extract<ActiviteDeCoordination, { _tag: T }>
+
+const estParmi = <T extends Type>(
+  activite: ActiviteDeCoordination,
+  types: readonly T[],
+): activite is DuType<T> => {
+  const parmi: readonly Type[] = types
+  return parmi.includes(activite._tag)
+}
+
 const pour =
   (activite: ActiviteDeCoordination) =>
-  (types: readonly Type[], valeur: () => string | number | null) =>
-    types.includes(activite._tag) ? (valeur() ?? '') : SANS_OBJET
+  <T extends Type>(
+    types: readonly T[],
+    valeur: (activite: DuType<T>) => string | number | null,
+  ): string | number =>
+    estParmi(activite, types) ? (valeur(activite) ?? '') : SANS_OBJET
 
-const lignes = (valeurs: readonly (string | null)[]): string =>
-  valeurs.filter((valeur) => valeur !== null).join(SAUT_DE_LIGNE)
+const lignes = (valeurs: readonly string[]): string =>
+  valeurs.join(SAUT_DE_LIGNE)
 
 const horodatage =
   (fuseau: string) =>
   (date: Date): string =>
-    formatInTimeZone(date, fuseau, "dd/MM/yyyy 'à' HH:mm", { locale: fr })
+    formatInTimeZone(date, fuseau, "dd/MM/yyyy 'à' HH:mm")
 
 const ligneDe = (fuseau: string) => (activite: ActiviteDeCoordination) => {
   const seulementPour = pour(activite)
-  const animation = activite._tag === 'Animation' ? activite : null
-  const evenement = activite._tag === 'Evenement' ? activite : null
-  const partenariat = activite._tag === 'Partenariat' ? activite : null
-  const echelon = activite._tag === 'Animation' ? null : activite.echelon
-  const nom = activite._tag === 'Animation' ? null : activite.nom
 
   return [
     new Date(`${activite.date}T00:00:00.000Z`),
     libelleDuType(activite._tag),
-    seulementPour(['Animation'], () => animation?.duree ?? null),
-    seulementPour(['Evenement'], () => evenement?.participants ?? null),
+    seulementPour(['Animation'], ({ duree }) => duree),
+    seulementPour(['Evenement'], ({ participants }) => participants),
+    seulementPour(['Animation'], ({ intervenants }) => intervenants.mediateurs),
+    seulementPour(['Animation'], ({ intervenants }) => intervenants.structures),
     seulementPour(
       ['Animation'],
-      () => animation?.intervenants.mediateurs ?? null,
+      ({ intervenants }) => intervenants.autresActeurs,
     ),
-    seulementPour(
-      ['Animation'],
-      () => animation?.intervenants.structures ?? null,
-    ),
-    seulementPour(
-      ['Animation'],
-      () => animation?.intervenants.autresActeurs ?? null,
-    ),
-    seulementPour(['Evenement', 'Partenariat'], () => nom),
+    seulementPour(['Evenement', 'Partenariat'], ({ nom }) => nom),
     lignes(objetsDe(autreAvecPrecision)(activite)),
-    seulementPour(['Evenement'], () =>
-      lignes(organisateursDe(autreAvecPrecision)(activite)),
+    seulementPour(['Evenement'], (evenement) =>
+      lignes(organisateursDe(autreAvecPrecision)(evenement)),
     ),
-    seulementPour(['Partenariat'], () =>
-      lignes(partenariat?.structuresPartenaires.map(({ nom }) => nom) ?? []),
+    seulementPour(['Partenariat'], ({ structuresPartenaires }) =>
+      lignes(structuresPartenaires.map(({ nom }) => nom)),
     ),
-    seulementPour(['Partenariat'], () =>
+    seulementPour(['Partenariat'], ({ structuresPartenaires }) =>
       lignes(
-        partenariat?.structuresPartenaires.map(({ type }) =>
-          libelleDuTypeDeStructure(type),
-        ) ?? [],
+        structuresPartenaires.map(({ type }) => libelleDuTypeDeStructure(type)),
       ),
     ),
-    seulementPour(['Evenement', 'Partenariat'], () =>
+    seulementPour(['Evenement', 'Partenariat'], ({ echelon }) =>
+      // Stryker disable next-line ConditionalExpression: un libellé introuvable se rend par la valeur, ici absente
       echelon === null ? null : libelleDeLEchelon(echelon),
     ),
-    seulementPour(['Animation'], () =>
-      animation?.initiative == null
-        ? null
-        : libelleDeLInitiative(animation.initiative),
+    seulementPour(['Animation'], ({ initiative }) =>
+      // Stryker disable next-line ConditionalExpression: un libellé introuvable se rend par la valeur, ici absente
+      initiative === null ? null : libelleDeLInitiative(initiative),
     ),
-    seulementPour(['Animation'], () =>
-      lignes(thematiquesDe(autreAvecPrecision)(activite)),
+    seulementPour(['Animation'], (animation) =>
+      lignes(thematiquesDe(autreAvecPrecision)(animation)),
     ),
     lignes(activite.tags.map(({ nom }) => nom)),
-    activite.notes === null ? '' : htmlToText(activite.notes),
+    htmlToText(activite.notes ?? ''),
     horodatage(fuseau)(activite.creation),
     isEqual(activite.creation, activite.modification)
       ? ''

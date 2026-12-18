@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   nombreDeGenresNonCommuniques,
+  nombreDeStatutsSociauxNonCommuniques,
+  nombreDeTranchesDAgeNonCommuniquees,
   participantsAnonymesDefault,
 } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/ui/forms/participants-anonymes.form-data'
 import {
@@ -59,4 +61,42 @@ describe('participantsAnonymes', () => {
 
     expect(result).toEqual(2)
   })
+
+  it('laisse en tranche d’âge non communiquée ce que les tranches renseignées ne couvrent pas', () => {
+    expect(
+      nombreDeTranchesDAgeNonCommuniquees({
+        total: 100,
+        trancheAgeMoinsDeDouze: 1,
+        trancheAgeDouzeDixHuit: 2,
+        trancheAgeDixHuitVingtQuatre: 4,
+        trancheAgeVingtCinqTrenteNeuf: 8,
+        trancheAgeQuaranteCinquanteNeuf: 16,
+        trancheAgeSoixanteSoixanteNeuf: 32,
+        trancheAgeSoixanteDixPlus: 30,
+      }),
+    ).toBe(7)
+  })
+
+  it('laisse en statut social non communiqué ce que les statuts renseignés ne couvrent pas', () => {
+    expect(
+      nombreDeStatutsSociauxNonCommuniques({
+        total: 50,
+        statutSocialScolarise: 1,
+        statutSocialSansEmploi: 2,
+        statutSocialEnEmploi: 4,
+        statutSocialRetraite: 8,
+      }),
+    ).toBe(35)
+  })
+
+  it.each([
+    ['genres', nombreDeGenresNonCommuniques],
+    ['tranches d’âge', nombreDeTranchesDAgeNonCommuniquees],
+    ['statuts sociaux', nombreDeStatutsSociauxNonCommuniques],
+  ])(
+    'ne compte aucun participant aux %s non communiqués d’une saisie vide',
+    (_, nonCommuniques) => {
+      expect(nonCommuniques({})).toBe(0)
+    },
+  )
 })

@@ -9,7 +9,7 @@ import {
 import { valeursDeDepartDeMediation } from './valeurs-de-depart.presenter'
 
 const idsDesTags = (
-  tags: DefaultValues<CraData>['tags'] = [],
+  tags: NonNullable<DefaultValues<CraData>['tags']>,
 ): readonly string[] =>
   tags.map((tag) => tag?.id).filter((id): id is string => id != null)
 

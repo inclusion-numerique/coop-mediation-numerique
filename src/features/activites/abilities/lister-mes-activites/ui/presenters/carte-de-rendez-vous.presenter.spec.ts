@@ -54,4 +54,57 @@ describe('carte d’un rendez-vous', () => {
       false,
     ])
   })
+
+  const collectif = {
+    motif: { nom: NomDuMotif('Atelier'), collectif: true },
+    titre: TitreDuRendezVous('Smartphone'),
+  }
+
+  it('décrit un rendez-vous collectif sans nombre de places', () => {
+    expect(
+      carteDeRendezVous(rendezVous(collectif), 'Europe/Paris').description,
+    ).toBe('Atelier Smartphone')
+  })
+
+  it('ne reprend pas le titre d’un rendez-vous individuel', () => {
+    expect(
+      carteDeRendezVous(
+        rendezVous({ titre: TitreDuRendezVous('Smartphone') }),
+        'Europe/Paris',
+      ).description,
+    ).toBe('Aide numérique avec Camille Martin, Alex Dupont')
+  })
+
+  it('décrit un rendez-vous sans motif par ses participants', () => {
+    expect(
+      carteDeRendezVous(rendezVous({ motif: null }), 'Europe/Paris'),
+    ).toMatchObject({
+      collectif: false,
+      description: 'avec Camille Martin, Alex Dupont',
+    })
+  })
+
+  it('marque collectif un rendez-vous de motif collectif', () => {
+    expect(
+      carteDeRendezVous(rendezVous(collectif), 'Europe/Paris').collectif,
+    ).toBe(true)
+  })
+
+  it('demande de renseigner un rendez-vous honoré', () => {
+    expect(
+      carteDeRendezVous(
+        rendezVous({ statut: StatutDeRendezVous('Honore') }),
+        'Europe/Paris',
+      ).aRenseigner,
+    ).toBe(true)
+  })
+
+  it('ne demande pas de renseigner un rendez-vous annulé', () => {
+    expect(
+      carteDeRendezVous(
+        rendezVous({ statut: StatutDeRendezVous('Annule') }),
+        'Europe/Paris',
+      ).aRenseigner,
+    ).toBe(false)
+  })
 })

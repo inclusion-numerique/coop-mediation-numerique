@@ -24,10 +24,11 @@ const ligne = (jour: string) => [
 
 const feuilleDe = (
   lignes: readonly (readonly (string | Date)[])[],
+  filtresChoisis: readonly { label: string; type: string }[] = filtres,
 ): Worksheet => {
   const feuille = classeurDesAccompagnements({
     demandeur,
-    filtres,
+    filtres: filtresChoisis,
     entetes,
     lignes,
     total: lignes.length,
@@ -37,6 +38,9 @@ const feuilleDe = (
   if (!feuille) throw new Error('Onglet « Activités » absent')
   return feuille
 }
+
+const libellesDesFiltres = (feuille: Worksheet) =>
+  feuille.getRows(1, feuille.rowCount)?.map((ligne) => ligne.getCell(1).value)
 
 const ligneDEntete = (feuille: Worksheet) => {
   const ligne = feuille
@@ -95,5 +99,42 @@ describe('classeur des accompagnements', () => {
     )
     expect(premiere.getCell(1).numFmt).toBe('dd/mm/yyyy')
     expect(premiere.alignment).toEqual({ wrapText: true, vertical: 'top' })
+  })
+
+  it.each(['Bénéficiaires', 'Médiateurs'])(
+    'masque le filtre des %s quand il n’est pas choisi',
+    (type) => {
+      expect(libellesDesFiltres(feuilleDe([]))).not.toContain(type)
+    },
+  )
+
+  it.each(['Bénéficiaires', 'Médiateurs'])(
+    'montre le filtre des %s quand il est choisi',
+    (type) => {
+      expect(
+        libellesDesFiltres(feuilleDe([], [{ label: 'Quelqu’un', type }])),
+      ).toContain(type)
+    },
+  )
+
+  it('sépare les filtres du tableau par deux lignes vides', () => {
+    const feuille = feuilleDe([])
+    const entete = ligneDEntete(feuille)
+    expect([
+      feuille.getCell(entete.number - 2, 1).value,
+      feuille.getCell(entete.number - 1, 1).value,
+    ]).toEqual([null, ''])
+  })
+
+  it('ne met au format jour que la colonne des dates du tableau', () => {
+    expect(
+      feuilleDe([ligne('2026-03-09')]).getCell('A2').numFmt,
+    ).toBeUndefined()
+  })
+
+  it('élargit chaque colonne à son plus long contenu', () => {
+    expect(feuilleDe([ligne('2026-03-09')]).getColumn(2).width).toBe(
+      'Commune : Lyon 2eme · 69002'.length,
+    )
   })
 })

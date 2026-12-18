@@ -14,11 +14,23 @@ describe('options de durée', () => {
     ).toEqual(['15', '30', '45', '60', '75', '90', '120', 'personnaliser'])
   })
 
-  it('inclut la durée de l’activité modifiée', () => {
+  it('range la durée de l’activité modifiée à sa place', () => {
     expect(
       optionsDeDuree({ dureesFrequentes: [], incluse: '50' }).map(
         ({ value }) => value,
       ),
-    ).toContain('50')
+    ).toEqual(['15', '30', '45', '50', '60', '90', '120', 'personnaliser'])
+  })
+
+  it('nomme la durée de l’activité modifiée', () => {
+    expect(
+      optionsDeDuree({ dureesFrequentes: [], incluse: '50' }).at(3),
+    ).toEqual({ label: '50mn', value: '50' })
+  })
+
+  it('garde « Personnaliser » pour une activité modifiée de durée personnalisée', () => {
+    expect(
+      optionsDeDuree({ dureesFrequentes: [], incluse: 'personnaliser' }).at(-1),
+    ).toEqual({ label: 'Personnaliser', value: 'personnaliser' })
   })
 })
