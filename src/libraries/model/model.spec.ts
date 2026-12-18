@@ -48,8 +48,12 @@ describe('defineModel', () => {
       ).toBeNull()
     })
 
-    it('rend null pour une valeur absente', () => {
+    it('rend null pour une valeur nulle', () => {
       expect(Trigram.safe(null)).toBeNull()
+    })
+
+    it('rend null pour une valeur non définie', () => {
+      expect(Trigram.safe(undefined)).toBeNull()
     })
   })
 
