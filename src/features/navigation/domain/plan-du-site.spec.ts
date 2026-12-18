@@ -134,4 +134,15 @@ describe('le plan du site', () => {
       pagesPubliquesDUnCompte,
     ])
   })
+
+  it('reconnaît un visiteur à l’inscription inachevée', () => {
+    expect(
+      visiteurDuSite({
+        role: 'User',
+        inscriptionAchevee: false,
+        mediateur: true,
+        coordinateur: false,
+      }),
+    ).toEqual({ _tag: 'InscriptionInachevee' })
+  })
 })
