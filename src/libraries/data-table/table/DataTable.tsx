@@ -1,10 +1,6 @@
 import classNames from 'classnames'
 import type { ReactNode } from 'react'
 
-/**
- * Habillage DSFR d'une table (`fr-table` + wrappers). Headless : la feature
- * fournit le contenu `<thead>`/`<tbody>` via `children`.
- */
 export const DataTable = ({
   titre,
   className,
@@ -24,7 +20,7 @@ export const DataTable = ({
     data-fr-js-table="true"
   >
     <div className="fr-table__wrapper">
-      <div className="fr-table__container">
+      <section className="fr-table__container" aria-label={titre} tabIndex={0}>
         <div className="fr-table__content">
           <table
             className={tableClassName}
@@ -34,7 +30,7 @@ export const DataTable = ({
             {children}
           </table>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 )

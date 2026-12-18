@@ -23,7 +23,7 @@ export const BarreDeFiltres = ({
 
   return (
     <>
-      <div className="fr-flex fr-justify-content-space-between fr-align-items-center fr-flex-gap-4v fr-mb-6v">
+      <div className="fr-flex fr-flex-wrap fr-justify-content-space-between fr-align-items-center fr-flex-gap-4v fr-mb-6v">
         <div
           ref={filtres}
           className="fr-flex fr-align-items-start fr-flex-wrap fr-flex-gap-2v"
