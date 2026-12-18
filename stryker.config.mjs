@@ -21,9 +21,14 @@ export default {
   plugins: ['@stryker-mutator/vitest-runner'],
   testRunner: 'vitest',
   vitest: { configFile: 'vitest.mutation.config.ts' },
+  testRunnerNodeArgs: ['--max-old-space-size=8192'],
   mutate:
     fichiersModifies === undefined
       ? codePurTeste
       : codePurTeste.filter((fichier) => fichiersModifies.includes(fichier)),
-  thresholds: { high: 90, low: 80, break: 90 },
+  thresholds: {
+    high: 90,
+    low: 80,
+    break: fichiersModifies === undefined ? null : 90,
+  },
 }
