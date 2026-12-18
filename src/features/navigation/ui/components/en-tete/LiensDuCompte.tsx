@@ -1,4 +1,3 @@
-import type { Route } from 'next'
 import Link from 'next/link'
 import { Fragment, type ReactNode } from 'react'
 import { hrefDeLEquipe } from '@/features/navigation/ui/presenters/liens.presenter'
@@ -55,7 +54,7 @@ const onlyTeamsWith =
 const lienVersMonEquipe = (
   estCoordinateur: boolean,
   coordinations: readonly CoordinationDuMediateur[],
-): Route | null => {
+): '/coop/mon-equipe' | ReturnType<typeof hrefDeLEquipe> | null => {
   if (estCoordinateur) {
     return '/coop/mon-equipe'
   }

@@ -1,17 +1,16 @@
-import type { Route } from 'next'
-import Link from 'next/link'
+import Link, { type LinkProps } from 'next/link'
 import type { ReactNode } from 'react'
 
 const COULEUR_DE_L_ICONE = { color: 'var(--blue-france-sun-113-625)' }
 
-export const LienDuCompte = ({
+export const LienDuCompte = <R,>({
   className,
   href,
   icone,
   children,
 }: {
   className: string
-  href: Route
+  href: LinkProps<R>['href']
   icone: string
   children: ReactNode
 }) => (
