@@ -33,6 +33,7 @@ describe('ce que la coop verse à la cartographie nationale', () => {
       ['presentation', { resume: 'x'.repeat(281) }],
       ['typologies', ['PAS_UNE_TYPOLOGIE']],
       ['source', '   '],
+      ['autres_formations_labels', ['Label local', '   ']],
     ])('%s', (champ, valeur) => {
       expect(LieuPublieSchema.parse(lieu({ [champ]: valeur }))).toMatchObject({
         [champ]: undefined,
@@ -50,6 +51,15 @@ describe('ce que la coop verse à la cartographie nationale', () => {
     ])('%s', (champ, valeur) => {
       expect(publie({ [champ]: valeur }).success).toBe(false)
     })
+  })
+
+  it('dit pourquoi un lieu sans service est retiré', () => {
+    expect(publie({ services: [] }).error?.issues).toMatchObject([
+      {
+        path: ['services'],
+        message: 'Un lieu doit annoncer au moins un service',
+      },
+    ])
   })
 
   it('garde le contact quand plusieurs sites web sont déclarés', () => {
