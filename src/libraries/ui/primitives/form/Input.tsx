@@ -55,6 +55,12 @@ export namespace InputProps {
     addonStart?: ReactNode | undefined
     addonEnd?: ReactNode | undefined
     action?: ReactNode | undefined
+    nativeLabelProps?:
+      | DetailedHTMLProps<
+          LabelHTMLAttributes<HTMLLabelElement>,
+          HTMLLabelElement
+        >
+      | undefined
   }
 
   export type RegularInput = Common & {
@@ -62,12 +68,6 @@ export namespace InputProps {
     nativeInputProps?:
       | DetailedHTMLProps<
           InputHTMLAttributes<HTMLInputElement>,
-          HTMLInputElement
-        >
-      | undefined
-    nativeLabelProps?:
-      | DetailedHTMLProps<
-          LabelHTMLAttributes<HTMLInputElement>,
           HTMLInputElement
         >
       | undefined
@@ -80,12 +80,6 @@ export namespace InputProps {
     nativeTextAreaProps?:
       | DetailedHTMLProps<
           TextareaHTMLAttributes<HTMLTextAreaElement>,
-          HTMLTextAreaElement
-        >
-      | undefined
-    nativeLabelProps?:
-      | DetailedHTMLProps<
-          LabelHTMLAttributes<HTMLTextAreaElement>,
           HTMLTextAreaElement
         >
       | undefined
@@ -126,8 +120,6 @@ export const Input = memo(
     const nativeInputOrTextAreaProps =
       (textArea ? nativeTextAreaProps : nativeInputProps) ?? {}
 
-    const NativeInputOrTextArea = textArea ? 'textarea' : 'input'
-
     assert<Equals<keyof typeof rest, never>>()
 
     const inputId = (function useClosure() {
@@ -148,7 +140,7 @@ export const Input = memo(
           aide === undefined && classes.label,
         )}
         htmlFor={inputId}
-        {...(nativeLabelProps as {})}
+        {...nativeLabelProps}
       >
         {label}
         {hintText !== undefined && (
@@ -198,51 +190,55 @@ export const Input = memo(
           </div>
         )}
         {(() => {
-          const nativeInputOrTextArea = (
-            <NativeInputOrTextArea
-              {...(nativeInputOrTextAreaProps as {})}
-              className={cx(
-                fr.cx(
-                  'fr-input',
-                  (() => {
-                    switch (state) {
-                      case 'error':
-                        return 'fr-input--error'
-                      case 'success':
-                        return 'fr-input--valid'
-                      default:
-                        return undefined
-                    }
-                  })(),
-                ),
-                'fr-input--white',
+          const attributsCommuns = {
+            className: cx(
+              fr.cx(
+                'fr-input',
                 (() => {
-                  switch (size) {
-                    case 'small':
-                      return 'fr-input--sm'
-                    case 'large':
-                      return 'fr-input--lg'
-                    case 'x-large':
-                      return 'fr-input--xl'
+                  switch (state) {
+                    case 'error':
+                      return 'fr-input--error'
+                    case 'success':
+                      return 'fr-input--valid'
                     default:
                       return undefined
                   }
                 })(),
-                classes.nativeInputOrTextArea,
-              )}
-              disabled={disabled || undefined}
-              aria-invalid={state === 'error' || undefined}
-              aria-describedby={
-                [
-                  state !== 'default' ? messageId : undefined,
-                  info ? infoId : undefined,
-                  nativeInputOrTextAreaProps['aria-describedby'],
-                ]
-                  .filter((value) => value !== undefined)
-                  .join(' ') || undefined
-              }
-              type={textArea ? undefined : (nativeInputProps?.type ?? 'text')}
-              id={inputId}
+              ),
+              'fr-input--white',
+              (() => {
+                switch (size) {
+                  case 'small':
+                    return 'fr-input--sm'
+                  case 'large':
+                    return 'fr-input--lg'
+                  case 'x-large':
+                    return 'fr-input--xl'
+                  default:
+                    return undefined
+                }
+              })(),
+              classes.nativeInputOrTextArea,
+            ),
+            disabled: disabled || undefined,
+            'aria-invalid': state === 'error' || undefined,
+            'aria-describedby':
+              [
+                state !== 'default' ? messageId : undefined,
+                info ? infoId : undefined,
+                nativeInputOrTextAreaProps['aria-describedby'],
+              ]
+                .filter((value) => value !== undefined)
+                .join(' ') || undefined,
+            id: inputId,
+          }
+          const nativeInputOrTextArea = textArea ? (
+            <textarea {...nativeTextAreaProps} {...attributsCommuns} />
+          ) : (
+            <input
+              {...nativeInputProps}
+              {...attributsCommuns}
+              type={nativeInputProps?.type ?? 'text'}
             />
           )
 

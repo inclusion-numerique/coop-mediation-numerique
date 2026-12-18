@@ -127,7 +127,7 @@ export const RadioButtons = ({
           disabled: option.extra?.disabled,
           onBlur: handleBlur,
           onClick: (e) => {
-            if ((e.target as HTMLInputElement).value !== state.value) return
+            if (e.currentTarget.value !== state.value) return
             handleChange(undefined)
           },
           onChange: (e: ChangeEvent<HTMLInputElement>) =>

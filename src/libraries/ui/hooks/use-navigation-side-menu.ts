@@ -75,29 +75,31 @@ export const useNavigationSideMenu = ({
       return
     }
 
-    const visibleElements = new Map(navigableItemIds.map((id) => [id, false]))
+    const visibilites = {
+      courantes: new Map(navigableItemIds.map((id) => [id, false])),
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entryChange of entries) {
-          visibleElements.set(entryChange.target.id, entryChange.isIntersecting)
-        }
+        visibilites.courantes = new Map([
+          ...visibilites.courantes,
+          ...entries.map((entry): [string, boolean] => [
+            entry.target.id,
+            entry.isIntersecting,
+          ]),
+        ])
 
         // Set first visible element as active
-        for (const [id, isVisible] of visibleElements.entries()) {
-          if (isVisible) {
-            setActiveId(id)
-            break
-          }
-        }
+        const premierVisible = [...visibilites.courantes].find(
+          ([, isVisible]) => isVisible,
+        )
+        if (premierVisible) setActiveId(premierVisible[0])
       },
       {
         threshold: intersectionThreshold,
       },
     )
-    for (const element of elements) {
-      observer.observe(element)
-    }
+    elements.map((element) => observer.observe(element))
     return () => observer.disconnect()
   }, [contentElement, navigableItemsMemoKey, intersectionThreshold])
 

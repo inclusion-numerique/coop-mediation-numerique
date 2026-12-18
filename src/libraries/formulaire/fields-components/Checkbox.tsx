@@ -209,7 +209,7 @@ export const Checkbox = <T,>({
     small,
     inputProps: {
       name,
-      value: option.value as string,
+      value: String(option.value),
       checked: isChecked(option, isSingleCheckbox)(state),
       disabled: isPending || option.extra?.disabled,
       onBlur: handleBlur,

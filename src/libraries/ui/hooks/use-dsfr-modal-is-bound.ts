@@ -31,14 +31,13 @@ export const useDsfrModalIsBound = (
         if (element.dataset['frJsModal'] === 'true') {
           setBound(true)
           onBound?.(element)
-        } else {
+        }
+        if (element.dataset['frJsModal'] !== 'true') {
           const observer = new MutationObserver((records) => {
             // There should be only one record
-            const dialog = records.pop()?.target as
-              | HTMLDialogElement
-              | undefined
+            const dialog = records.at(-1)?.target
 
-            if (!dialog) {
+            if (!(dialog instanceof HTMLElement)) {
               setBound(false)
               return
             }

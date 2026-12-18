@@ -4,6 +4,7 @@ import type { SideMenuProps } from '@codegouvfr/react-dsfr/SideMenu'
 import classNames from 'classnames'
 import Link from 'next/link'
 import { Fragment, memo } from 'react'
+import { routeConstruite } from '@/libraries/nextjs/route'
 import { addActiveStateToItems } from '@/libraries/ui/components/navigation-side-menu-utils'
 import { useNavigationSideMenu } from '@/libraries/ui/hooks'
 
@@ -102,6 +103,8 @@ const CompactNavigationSideMenu = memo(
 
                   const itemId = getItemId({ key, level })
 
+                  const href = item.linkProps?.href ?? ''
+
                   return (
                     <Fragment key={key}>
                       <li
@@ -113,7 +116,11 @@ const CompactNavigationSideMenu = memo(
                       >
                         <Link
                           target="_self"
-                          {...(item.linkProps as unknown as any)}
+                          href={
+                            typeof href === 'string'
+                              ? routeConstruite(href)
+                              : href
+                          }
                           {...(item.isActive && {
                             'aria-current': 'page',
                           })}

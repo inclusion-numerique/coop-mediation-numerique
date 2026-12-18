@@ -38,7 +38,7 @@
     "telephone"
   ],
   "libraries/navigateur": ["ui"],
-  "libraries/nextjs": ["chemin-interne", "etat-d-url"],
+  "libraries/nextjs": ["chemin-interne", "etat-d-url", "ui"],
   "libraries/nombre": ["data-table", "proportions"],
   "libraries/pictograms": ["formulaire"],
   "libraries/pluriel": ["ui"],

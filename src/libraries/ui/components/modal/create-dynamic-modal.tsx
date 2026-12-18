@@ -35,20 +35,18 @@ export const createDynamicModal = <T,>({
       setState(openState)
       // Sometimes dsfr has not bound the modal yet, and open() fails.
       // We want to retry 25 times before failing, with a 200ms delay
-      let retries = 25
-      const openIfBound = () => {
+      const openIfBound = (retries: number) => {
         try {
           createModalReturn.open()
         } catch (error) {
           if (retries > 0) {
-            setTimeout(openIfBound, 200)
-            retries -= 1
+            setTimeout(() => openIfBound(retries - 1), 200)
             return
           }
           throw error
         }
       }
-      openIfBound()
+      openIfBound(25)
     }
   }
 

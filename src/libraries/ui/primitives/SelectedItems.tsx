@@ -28,39 +28,40 @@ const garderLeFocus = ({ currentTarget }: MouseEvent<HTMLButtonElement>) => {
   cible?.focus()
 }
 
+const nonVide = <T,>(values: T[]): values is [T, ...T[]] => values.length > 0
+
 export const SelectedItems = <T,>({
   values,
   itemToString,
   onClick,
   className,
-}: SelectedItemsProps<T>) =>
-  values.length > 0 && (
-    <TagsGroup
-      {...(className === undefined ? {} : { className })}
-      tags={
-        values.map((value) =>
-          onClick
-            ? {
-                children: (
-                  <>
-                    <span className="fr-sr-only">Retirer </span>
-                    {itemToString(value)} &nbsp;
-                    <span
-                      className="fr-icon-close-line fr-icon--sm"
-                      aria-hidden
-                    />
-                  </>
-                ),
-                nativeButtonProps: {
-                  onClick: (evenement: MouseEvent<HTMLButtonElement>) => {
-                    garderLeFocus(evenement)
-                    onClick(value)()
-                  },
-                  type: 'button',
-                },
-              }
-            : { children: itemToString(value) },
-        ) as [TagProps, ...TagProps[]]
-      }
-    />
+}: SelectedItemsProps<T>) => {
+  const tag = (value: T): TagProps =>
+    onClick
+      ? {
+          children: (
+            <>
+              <span className="fr-sr-only">Retirer </span>
+              {itemToString(value)} &nbsp;
+              <span className="fr-icon-close-line fr-icon--sm" aria-hidden />
+            </>
+          ),
+          nativeButtonProps: {
+            onClick: (evenement: MouseEvent<HTMLButtonElement>) => {
+              garderLeFocus(evenement)
+              onClick(value)()
+            },
+            type: 'button',
+          },
+        }
+      : { children: itemToString(value) }
+
+  return (
+    nonVide(values) && (
+      <TagsGroup
+        {...(className === undefined ? {} : { className })}
+        tags={[tag(values[0]), ...values.slice(1).map(tag)]}
+      />
+    )
   )
+}
