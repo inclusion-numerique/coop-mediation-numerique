@@ -12,16 +12,6 @@ export type MesureDesBeneficiaires =
       readonly valeur: number
     }
 
-export const MESURE_DE_LA_CREATION: MesureDesBeneficiaires = {
-  categorie: 'Beneficiaries',
-  action: 'created',
-}
-
-export const MESURE_DE_L_EXPORT: MesureDesBeneficiaires = {
-  categorie: 'Beneficiaries',
-  action: 'exported',
-}
-
 export const mesuresDeLImport = ({
   lignes,
   refusees,

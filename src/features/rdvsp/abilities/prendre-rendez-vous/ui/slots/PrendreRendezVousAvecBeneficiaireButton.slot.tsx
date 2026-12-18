@@ -8,10 +8,7 @@ import {
   type CompteDeLaSession,
   statutDuCompteDeLaSession,
 } from '@/features/rdvsp/domain/compte/sante-compte'
-import {
-  MESURE_DE_LA_PRISE_DE_RENDEZ_VOUS,
-  type MesureDeRdvsp,
-} from '@/features/rdvsp/ui/presenters/mesures-de-rdvsp.presenter'
+import type { MesureDeRdvsp } from '@/features/rdvsp/ui/presenters/mesures-de-rdvsp.presenter'
 import { routeConstruite } from '@/libraries/nextjs'
 import { inject } from '@/libraries/nextjs/injection'
 import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
@@ -69,7 +66,7 @@ const PrendreRendezVousAvecBeneficiaireButton = ({
       return
     }
 
-    mesurerRdvsp(MESURE_DE_LA_PRISE_DE_RENDEZ_VOUS)
+    mesurerRdvsp({ categorie: 'Rdvsp', action: 'appointment_booking_started' })
     const avertissement = avertissementDesRefus(result.data.refus)
 
     if (avertissement === null) {

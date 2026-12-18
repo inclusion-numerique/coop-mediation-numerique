@@ -6,10 +6,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { type MouseEvent as ReactMouseEvent, useEffect, useRef } from 'react'
 import { hrefDeLExportDesBeneficiaires } from '@/features/beneficiaire/ui/presenters/liens.presenter'
-import {
-  MESURE_DE_L_EXPORT,
-  type MesureDesBeneficiaires,
-} from '@/features/beneficiaire/ui/presenters/mesures-des-beneficiaires.presenter'
+import type { MesureDesBeneficiaires } from '@/features/beneficiaire/ui/presenters/mesures-des-beneficiaires.presenter'
 import { routeConstruite } from '@/libraries/nextjs'
 import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { createToast } from '@/libraries/ui/toast'
@@ -85,7 +82,10 @@ export const BeneficiairesMoreOptionsButton = () => {
               download
               prefetch={false}
               onClick={() => {
-                mesurerLesBeneficiaires(MESURE_DE_L_EXPORT)
+                mesurerLesBeneficiaires({
+                  categorie: 'Beneficiaries',
+                  action: 'exported',
+                })
                 createToast({
                   priority: 'success',
                   message:

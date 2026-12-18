@@ -7,11 +7,7 @@ import {
   hrefDeConnexion,
   hrefDeLEquipe,
 } from '@/features/equipe/ui/presenters/liens.presenter'
-import {
-  MESURE_DE_L_ACCEPTATION,
-  MESURE_DU_REFUS,
-  type MesureDeLEquipe,
-} from '@/features/equipe/ui/presenters/mesures-de-l-equipe.presenter'
+import type { MesureDeLEquipe } from '@/features/equipe/ui/presenters/mesures-de-l-equipe.presenter'
 import { routeConstruite } from '@/libraries/nextjs'
 import { inject } from '@/libraries/nextjs/injection'
 import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
@@ -54,7 +50,7 @@ const ReponseAInvitation = ({
       return
     }
 
-    mesurerLEquipe(MESURE_DE_L_ACCEPTATION)
+    mesurerLEquipe({ categorie: 'Team', action: 'invitation_accepted' })
     createToast({
       priority: 'success',
       message: 'Vous avez accepté l’invitation',
@@ -78,7 +74,7 @@ const ReponseAInvitation = ({
       return
     }
 
-    mesurerLEquipe(MESURE_DU_REFUS)
+    mesurerLEquipe({ categorie: 'Team', action: 'invitation_declined' })
     router.push(routeConstruite(`${lien}/refuser`))
   }
 

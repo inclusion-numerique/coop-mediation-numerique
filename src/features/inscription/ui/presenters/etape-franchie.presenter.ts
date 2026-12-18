@@ -12,12 +12,12 @@ export type MesureDeLInscription = {
   readonly nom: EtapeMesuree
 }
 
-const ETAPES_PAR_CHEMIN: readonly (readonly [string, EtapeMesuree])[] = [
+const ETAPES_PAR_CHEMIN: readonly (readonly [string, EtapeMesuree | null])[] = [
   ['/inscription/choisir-role', 'profile'],
   ['/inscription/verifier-informations', 'verification'],
   ['/inscription/renseigner-structure-employeuse', 'employer'],
   ['/inscription/lieux-activite', 'locations'],
-  ['/inscription/recapitulatif', 'summary'],
+  ['/inscription/recapitulatif', null],
 ]
 
 const rangDuChemin = (chemin: string): number =>
@@ -34,8 +34,7 @@ export const etapeFranchie = ({
 }): EtapeMesuree | null => {
   const depart = rangDuChemin(precedent)
   const arrivee = rangDuChemin(courant)
-  if (depart < 0 || arrivee <= depart) return null
-  return ETAPES_PAR_CHEMIN[depart]?.[1] ?? null
+  return arrivee > depart ? (ETAPES_PAR_CHEMIN[depart]?.[1] ?? null) : null
 }
 
 export const mesureDeLEtape = (etape: EtapeMesuree): MesureDeLInscription => ({

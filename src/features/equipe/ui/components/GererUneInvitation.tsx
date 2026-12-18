@@ -5,10 +5,7 @@ import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import {
-  MESURE_DE_LA_RELANCE,
-  type MesureDeLEquipe,
-} from '@/features/equipe/ui/presenters/mesures-de-l-equipe.presenter'
+import type { MesureDeLEquipe } from '@/features/equipe/ui/presenters/mesures-de-l-equipe.presenter'
 import { dateAsDay } from '@/libraries/date'
 import { inject } from '@/libraries/nextjs/injection'
 import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
@@ -67,7 +64,8 @@ const GererUneInvitation = ({
       return
     }
 
-    if (action === 'relance') mesurerLEquipe(MESURE_DE_LA_RELANCE)
+    if (action === 'relance')
+      mesurerLEquipe({ categorie: 'Team', action: 'invitation_resent' })
     router.refresh()
     createToast({ priority: 'success', message: succes })
   }
