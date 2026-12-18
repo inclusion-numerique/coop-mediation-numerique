@@ -33,6 +33,26 @@ const ports: InitialiserInscriptionPorts<string, string> = {
   }),
 }
 
+const mediateurConnu: DispositifPersonne = {
+  connue: true,
+  estConseillerNumerique: false,
+  estCoordinateur: false,
+}
+
+const conseillerNumerique: DispositifPersonne = {
+  connue: true,
+  estConseillerNumerique: true,
+  estCoordinateur: false,
+}
+
+const inscriptionDUnInconnu: InscriptionInitialisee<string, string> = {
+  profilEnregistre: null,
+  roleCoordinateur: { _tag: 'HorsDuDispositif' },
+  mediateurGaranti: false,
+  rattachementParSiret: { _tag: 'SansSiret' },
+  nextStep: EtapeDInscription('choisir-role'),
+}
+
 describe('initialiser l’inscription', () => {
   it.each<{
     cas: string
@@ -253,5 +273,65 @@ describe('initialiser l’inscription', () => {
         nextStep: EtapeDInscription('choisir-role'),
       }),
     )
+  })
+
+  it('enregistre le profil déduit du dispositif', async () => {
+    await expect(
+      initialiserInscription({
+        ...ports,
+        lireLeDispositif: async () => mediateurConnu,
+        enregistrerLeProfil: (entree) => Promise.reject(entree),
+      })({ userId }),
+    ).rejects.toEqual({ userId, profil: ProfilInscription('Mediateur') })
+  })
+
+  it('n’enregistre aucun profil pour une personne inconnue du dispositif', async () => {
+    await expect(
+      initialiserInscription({
+        ...ports,
+        enregistrerLeProfil: (entree) => Promise.reject(entree),
+      })({ userId }),
+    ).resolves.toEqual(success(inscriptionDUnInconnu))
+  })
+
+  it('garantit le médiateur d’un conseiller numérique', async () => {
+    await expect(
+      initialiserInscription({
+        ...ports,
+        lireLeDispositif: async () => conseillerNumerique,
+        garantirLeMediateur: (identifiant) => Promise.reject(identifiant),
+      })({ userId }),
+    ).rejects.toBe(userId)
+  })
+
+  it('ne garantit aucun médiateur hors des conseillers numériques', async () => {
+    await expect(
+      initialiserInscription({
+        ...ports,
+        garantirLeMediateur: (identifiant) => Promise.reject(identifiant),
+      })({ userId }),
+    ).resolves.toEqual(success(inscriptionDUnInconnu))
+  })
+
+  it('demande le rôle de coordinateur pour l’utilisateur', async () => {
+    await expect(
+      initialiserInscription({
+        ...ports,
+        garantirLeRoleCoordinateur: (entree) => Promise.reject(entree),
+      })({ userId }),
+    ).rejects.toEqual({ utilisateurId: userId })
+  })
+
+  it('transmet l’utilisateur et son SIRET au rattachement', async () => {
+    await expect(
+      initialiserInscription({
+        ...ports,
+        lireLeSiretARattacher: async () => ({
+          siret: Siret('13002526500013'),
+          aUneEmployeuse: false,
+        }),
+        rattacherDepuisSiret: (entree) => Promise.reject(entree),
+      })({ userId }),
+    ).rejects.toEqual({ userId, siret: Siret('13002526500013') })
   })
 })
