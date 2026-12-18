@@ -36,7 +36,7 @@ const CHANGEMENTS_PAR_SELECTION: ReadonlySet<UseComboboxStateChangeTypes> =
     useCombobox.stateChangeTypes.ControlledPropUpdatedSelectedItem,
   ])
 
-export type ComboBoxData<TItem, TPayload = {}> = {
+export type ComboBoxData<TItem, TPayload = object> = {
   itemToString: (item: TItem | null) => string
   beforeLoadSuggestions?: (inputValue: string) => Partial<TPayload>
   loadSuggestions: (

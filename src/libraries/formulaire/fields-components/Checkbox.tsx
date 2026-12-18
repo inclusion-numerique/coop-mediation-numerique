@@ -42,11 +42,11 @@ type CheckboxProps<T> = {
 }
 
 const toggleValueFor =
-  <T extends any>(option: { value: T }) =>
+  <T,>(option: { value: T }) =>
   (value: T) =>
     value !== option.value
 
-const arrayOrEmpty = <T extends any>(value: T[] | T | null) =>
+const arrayOrEmpty = <T,>(value: T[] | T | null) =>
   Array.isArray(value) ? value : []
 
 const setValue =

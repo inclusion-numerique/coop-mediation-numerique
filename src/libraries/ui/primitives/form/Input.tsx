@@ -122,12 +122,9 @@ export const Input = memo(
 
     assert<Equals<keyof typeof rest, never>>()
 
-    const inputId = (function useClosure() {
-      // biome-ignore lint/correctness/useHookAtTopLevel: XXX: this should be fixed ?
-      const id = useId()
-
-      return nativeInputOrTextAreaProps.id ?? `input-${id}`
-    })()
+    const identifiantGenere = useId()
+    const inputId =
+      nativeInputOrTextAreaProps.id ?? `input-${identifiantGenere}`
 
     const messageId = `${inputId}-desc-error`
     const infoId = `${inputId}-info`

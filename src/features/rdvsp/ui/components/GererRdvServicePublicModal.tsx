@@ -129,7 +129,7 @@ const GererRdvServicePublicModal = ({
       'Déconnecter l’intégration à RDV service Public'
     )
 
-  if (!rdvAccount || !rdvAccount.created) {
+  if (!rdvAccount?.created) {
     return null
   }
 

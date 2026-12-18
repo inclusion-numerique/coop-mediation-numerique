@@ -65,11 +65,7 @@ export const decisionPourWebhookRdv = ({
       : { _tag: 'supprimer' }
   }
 
-  if (
-    connu !== null &&
-    connu.compteRenduRegle &&
-    !webhookRdvModifie(connu.rdv, recu)
-  ) {
+  if (connu?.compteRenduRegle && !webhookRdvModifie(connu.rdv, recu)) {
     return {
       _tag: 'ignorer',
       raison: RaisonIgnore('reglageDuCompteRenduPreserve'),

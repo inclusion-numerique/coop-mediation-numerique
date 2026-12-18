@@ -41,7 +41,7 @@ export const ProgressItemList = ({
       const computedColors = couleur === undefined ? [] : [couleur]
 
       return (
-        <li key={index} className="proportions__ligne">
+        <li key={label} className="proportions__ligne">
           <span
             className={classNames(
               'fr-text--sm',

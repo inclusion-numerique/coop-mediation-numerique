@@ -78,14 +78,15 @@ export const CardOutil = ({
           title={`En savoir plus à propos de ${title}`}
           linkProps={{ href: hrefDeLOutil(slug) }}
           iconId="fr-icon-information-line"
-          children={
+          {...actionButton}
+        >
+          {actionButton?.children ?? (
             <>
               En savoir plus
               <span className="fr-sr-only"> à propos de {title}</span>
             </>
-          }
-          {...actionButton}
-        />
+          )}
+        </Button>
       )}
       <Button
         priority="tertiary no outline"
