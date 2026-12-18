@@ -5,7 +5,7 @@ import {
   fichiersCouvertsParFichier,
   fichiersEnDessousAdmis,
   TABLE_DES_FICHIERS_EN_DESSOUS,
-} from './couverts-par-fichier.mjs'
+} from './couverts-par-fichier.ts'
 
 const [couverture] = process.argv.slice(2)
 

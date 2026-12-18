@@ -17,6 +17,7 @@
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "moduleResolution": "bundler",
     "resolveJsonModule": true,

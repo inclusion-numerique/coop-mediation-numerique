@@ -12,10 +12,10 @@ export const TABLE_DES_FICHIERS_EN_DESSOUS = new URL(
   import.meta.url,
 )
 
-export const fichiersEnDessousAdmis = () =>
+export const fichiersEnDessousAdmis = (): string[] =>
   JSON.parse(readFileSync(TABLE_DES_FICHIERS_EN_DESSOUS, 'utf8'))
 
-const estExclu = (fichier) =>
+const estExclu = (fichier: string): boolean =>
   FICHIERS_EXCLUS.some((motif) => matchesGlob(fichier, motif))
 
 export const fichiersCouvertsParFichier = () =>
