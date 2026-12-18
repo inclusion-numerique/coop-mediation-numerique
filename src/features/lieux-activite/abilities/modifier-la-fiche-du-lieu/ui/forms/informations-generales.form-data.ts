@@ -35,7 +35,7 @@ export const InformationsGeneralesFormValidation = z
           'L’adresse de la structure n’a pas pu être déterminée, veuillez sélectionner à nouveau la structure',
       })
     }
-    if (data.noSiret && !data.nom?.trim()) {
+    if (data.noSiret && !data.nom.trim()) {
       ctx.addIssue({
         code: 'custom',
         path: ['nom'],
@@ -49,7 +49,7 @@ export const InformationsGeneralesFormValidation = z
         message: 'Veuillez renseigner une adresse',
       })
     }
-    if (data.typologies?.length === 0) {
+    if (data.typologies.length === 0) {
       ctx.addIssue({
         code: 'custom',
         path: ['typologies'],

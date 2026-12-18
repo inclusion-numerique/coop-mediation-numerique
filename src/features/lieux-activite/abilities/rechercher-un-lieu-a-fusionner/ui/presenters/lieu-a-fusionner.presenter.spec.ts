@@ -36,4 +36,14 @@ describe('les lieux proposés à la fusion', () => {
       ],
     })
   })
+
+  it('ne met pas de majuscule là où le nom et l’adresse n’en ont pas', () => {
+    expect(
+      lieuxAFusionnerAffiches({
+        structures: [
+          { nom: 'la MAISON du port', adresse: 'quai DU PORT', commune: 'X' },
+        ],
+      }).structures,
+    ).toMatchObject([{ nom: 'la Maison du port', adresse: 'quai du Port' }])
+  })
 })

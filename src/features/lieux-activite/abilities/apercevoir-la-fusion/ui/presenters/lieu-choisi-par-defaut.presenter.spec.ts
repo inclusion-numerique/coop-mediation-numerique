@@ -67,4 +67,20 @@ describe('le lieu proposé par défaut à la fusion', () => {
       codePostal: '',
     })
   })
+
+  it('ne met pas de majuscule là où la voie n’en a pas', () => {
+    expect(
+      lieuChoisiParDefaut(
+        apercu(
+          lieu(
+            Adresse({
+              voie: 'quai DU PORT',
+              commune: 'ROCHEFORT',
+              code_postal: '17300',
+            }),
+          ),
+        ),
+      ).adresse,
+    ).toBe('quai du Port')
+  })
 })
