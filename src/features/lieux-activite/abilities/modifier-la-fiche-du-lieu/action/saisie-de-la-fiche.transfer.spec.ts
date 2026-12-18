@@ -210,4 +210,19 @@ describe('la saisie devient un modèle du domaine', () => {
       })
     })
   })
+
+  describe('publics visés', () => {
+    it('retient les publics visés quand le lieu n’est pas tout public', () => {
+      expect(
+        depuisLaSaisie({
+          section: 'TypesDePublicsAccueillis',
+          toutPublic: false,
+          publicsSpecifiquementAdresses: [PublicSpecifiquementAdresse.Jeunes],
+          priseEnChargeSpecifique: [],
+        }),
+      ).toMatchObject({
+        publicsSpecifiquementAdresses: [PublicSpecifiquementAdresse.Jeunes],
+      })
+    })
+  })
 })

@@ -44,4 +44,10 @@ describe('où mène l’ajout, une fois fait', () => {
   it('revient d’où l’on vient quand rien n’a été rejoint', () => {
     expect(destination([lieu()], [], RETOUR)).toBe(RETOUR)
   })
+
+  it('mène sous le département par défaut quand le lieu ajouté n’a pas de commune', () => {
+    expect(
+      destination([lieu({ codeInsee: null })], ['lieu-rejoint'], RETOUR),
+    ).toBe('/coop/mon-reseau/75/lieux/lieu-rejoint')
+  })
 })

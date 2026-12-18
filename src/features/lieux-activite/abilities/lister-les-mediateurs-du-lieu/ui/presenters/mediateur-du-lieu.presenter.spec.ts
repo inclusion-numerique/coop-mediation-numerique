@@ -41,4 +41,10 @@ describe('présentation d’un médiateur du lieu', () => {
       dateDeDerniereActivite({ _tag: 'Le', date: new Date('2026-05-04') }),
     ).toEqual(new Date('2026-05-04'))
   })
+
+  it('mène à la fiche de l’acteur sans ancre', () => {
+    expect(hrefDeLActeur('15', 'acteur-1')).toBe(
+      '/coop/mon-reseau/15/acteurs/acteur-1',
+    )
+  })
 })
