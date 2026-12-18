@@ -2,8 +2,12 @@ language js
 
 or {
   TsPropertySignatureTypeMember() as $x where {
-    $x <: not r"^readonly[\s\S]*",
+    $x <: not r"^readonly\s[\s\S]*",
     register_diagnostic(span=$x, message="DM-9 : toute propriété d'un type du domaine est readonly.")
+  },
+  TsIndexSignatureTypeMember() as $x where {
+    $x <: not r"^readonly\s[\s\S]*",
+    register_diagnostic(span=$x, message="DM-9 : toute signature d'index d'un type du domaine est readonly.")
   },
   JsCallExpression() as $x where {
     $x <: `$o.$m($...)` where {
@@ -12,6 +16,12 @@ or {
     register_diagnostic(span=$x, message="DM-9 : pas de mutation dans le domaine : rendre une nouvelle valeur (toSorted, reduce, Map.groupBy).")
   },
   JsAssignmentExpression() as $x where {
+    register_diagnostic(span=$x, message="DM-9 : pas de mutation dans le domaine : rendre une nouvelle valeur.")
+  },
+  JsPreUpdateExpression() as $x where {
+    register_diagnostic(span=$x, message="DM-9 : pas de mutation dans le domaine : rendre une nouvelle valeur.")
+  },
+  JsPostUpdateExpression() as $x where {
     register_diagnostic(span=$x, message="DM-9 : pas de mutation dans le domaine : rendre une nouvelle valeur.")
   },
   `delete $o` as $x where {
