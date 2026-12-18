@@ -170,7 +170,7 @@ describe('etablissementsDepuisUniteLegale', () => {
       etablissementsDepuisUniteLegale(
         uniteLegale({ est_siege: false, liste_enseignes: ['ENSEIGNE'] }),
       ),
-    ).toMatchObject([{ nom: 'Enseigne · Raison Sociale' }])
+    ).toMatchObject([{ nom: 'Enseigne · Raison Sociale' }])
   })
 
   it('nomme un établissement secondaire sans enseigne par la raison sociale', () => {
@@ -203,7 +203,7 @@ describe('etablissementsDepuisUniteLegale', () => {
           { nom_raison_sociale: null },
         ),
       ),
-    ).toMatchObject([{ nom: 'Enseigne · Nom Complet' }])
+    ).toMatchObject([{ nom: 'Enseigne · Nom Complet' }])
   })
 
   it('donne à chaque établissement la typologie de l’unité légale', () => {

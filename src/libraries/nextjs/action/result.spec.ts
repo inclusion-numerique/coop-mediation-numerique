@@ -6,10 +6,10 @@ describe('résultat d’une action', () => {
     expect(ServerActionSuccess('Piaf')).toEqual({ success: true, data: 'Piaf' })
   })
 
-  it('ne porte aucune donnée pour un succès nul', () => {
+  it('porte telle quelle la donnée nulle d’un succès', () => {
     expect(ServerActionSuccess(null)).toStrictEqual({
       success: true,
-      data: undefined,
+      data: null,
     })
   })
 

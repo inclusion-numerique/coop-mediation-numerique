@@ -101,7 +101,9 @@ describe('apiAdresse', () => {
     })
 
     it('rend une liste vide quand la réponse n’a pas de liste d’adresses', async () => {
-      expect(await lireLaReponse(reponse({}))).toEqual([])
+      expect(
+        await lireLaReponse(reponse({ type: 'FeatureCollection' })),
+      ).toEqual([])
     })
 
     it('donne le statut HTTP comme cause de l’indisponibilité', async () => {

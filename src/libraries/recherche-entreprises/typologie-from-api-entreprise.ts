@@ -10,11 +10,14 @@ export type TypologieAnnuaire =
 
 export type CaracteristiquesDeLUniteLegale = {
   readonly nature_juridique: string
-  readonly complements?: {
-    readonly est_association: boolean
-    readonly est_ess: boolean
-    readonly est_siae: boolean
-  }
+  readonly complements?:
+    | {
+        readonly est_association?: boolean | null | undefined
+        readonly est_ess?: boolean | null | undefined
+        readonly est_siae?: boolean | null | undefined
+      }
+    | null
+    | undefined
 }
 
 const TYPOLOGIE_PAR_NATURE_JURIDIQUE = new Map<string, TypologieAnnuaire>([
