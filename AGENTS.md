@@ -77,7 +77,10 @@ pnpm test:cucumber:coverage   # Cucumber under the Node inspector: raw V8 covera
 pnpm coverage:cucumber        # Convert it with ast-v8-to-istanbul, the remapping Vitest uses, to coverage-cucumber/lcov.info
 pnpm coverage:merge <lcov…>   # Merge lcov files (lcov) and build the per-file HTML report (genhtml) in coverage-total/rapport
 pnpm coverage:badge           # Write the badge into the report and print the totals as Markdown
+pnpm coverage:exceptions      # After the unit coverage run, drop from scripts/couverture/en-dessous-du-seuil.json the presenters, validations and transfers back to 100 %; fails on one below 100 % the table does not list
 ```
+
+The unit run in the CI (`vitest.domaine.config.ts`) enforces 100 % per file on `domain/`, `ui/presenters/` and `action/**/*.{validation,transfer}.ts`, except the files that table lists, and global thresholds just under today's unit coverage.
 
 Coverage is measured the same way by Vitest and Cucumber, so their line counts can be added; the CI merges the four lcov files (unit, integration, Cucumber, interaction) and publishes the report and the README badge with the documentation.
 

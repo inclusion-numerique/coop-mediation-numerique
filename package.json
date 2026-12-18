@@ -39,6 +39,7 @@
     "test:cucumber:coverage": "rm -rf coverage-cucumber && COUVERTURE_V8=coverage-cucumber/v8 TSX_TSCONFIG_PATH=./tsconfig.node.json NODE_OPTIONS='--import ./scripts/couverture/collecter.mjs --import tsx/esm' dotenv -e ./.env -- cucumber-js",
     "coverage:cucumber": "node scripts/couverture/convertir.mjs coverage-cucumber/v8 coverage-cucumber",
     "coverage:merge": "bash scripts/couverture/fusionner.sh",
+    "coverage:exceptions": "node scripts/couverture/en-dessous-du-seuil.mjs coverage/coverage-final.json",
     "coverage:badge": "node scripts/couverture/badge.mjs coverage-total/lcov.info coverage-total/rapport/badge.svg",
     "with-env": "dotenv --",
     "with-remote-env": "dotenv -e .env.remote -e .env --",
