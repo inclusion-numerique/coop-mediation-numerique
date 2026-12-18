@@ -1,0 +1,47 @@
+export const EVENEMENTS_MESURES = {
+  Signup: ['step_completed'],
+  Activity: [
+    'entry_opened',
+    'entry_saved',
+    'entry_abandoned',
+    'entry_origin',
+    'entry_beneficiary',
+    'entry_notes',
+    'entry_tags',
+  ],
+  Beneficiaries: [
+    'created',
+    'import_rows',
+    'import_rejected_rows',
+    'duplicates_merged',
+    'exported',
+  ],
+  Statistics: [
+    'filter_applied',
+    'exported',
+    'share_link_created',
+    'share_link_revoked',
+    'shared_viewed',
+  ],
+  Team: [
+    'invitations_sent',
+    'invitation_accepted',
+    'invitation_declined',
+    'invitation_resent',
+    'members_exported',
+  ],
+  Locations: ['location_added', 'location_updated', 'visibility_set'],
+  Rdvsp: [
+    'account_connected',
+    'account_disconnected',
+    'appointment_booked',
+    'entry_from_appointment',
+  ],
+  Tools: [
+    'tool_viewed',
+    'learn_more_clicked',
+    'onboarding_viewed',
+    'onboarding_skipped',
+  ],
+  Failure: ['shown'],
+} as const satisfies Readonly<Record<string, readonly string[]>>
