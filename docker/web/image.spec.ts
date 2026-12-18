@@ -13,7 +13,14 @@ const DERRIERE_LA_TERMINAISON_TLS = { 'X-Forwarded-Proto': 'https' }
 
 const environnement = parseEnv(readFileSync('.env', 'utf8'))
 
+const avecLeJournal = (journal: readonly string[]) => (erreur: Error) => {
+  throw new Error(
+    `${erreur.message}\n--- Journal du conteneur ---\n${journal.join('')}`,
+  )
+}
+
 describe("Image de l'application", () => {
+  const journal: string[] = []
   let conteneur: StartedTestContainer
   let adresse: string
 
@@ -33,12 +40,18 @@ describe("Image de l'application", () => {
         DATABASE_URL: 'postgresql://localhost/image-test',
         ENTREPOT_DATABASE_URL: '',
         ENTREPOT_BASTION_HOST: '',
+        DATABASE_CA: '',
+        ENTREPOT_DATABASE_CA: '',
       })
       .withExposedPorts(PORT)
       .withWaitStrategy(
         Wait.forHttp('/health', PORT).withHeaders(DERRIERE_LA_TERMINAISON_TLS),
       )
+      .withLogConsumer((flux) =>
+        flux.on('data', (ligne) => journal.push(String(ligne))),
+      )
       .start()
+      .catch(avecLeJournal(journal))
 
     adresse = `http://${conteneur.getHost()}:${conteneur.getMappedPort(PORT)}`
   })
