@@ -58,6 +58,7 @@ pnpm test:mutation                               # Mutation testing (Stryker) of
 pnpm test:e2e                                    # E2E tests with Cypress, interactive
 pnpm cy run                                      # E2E tests with Cypress, headless
 pnpm test:image                                  # Builds the image of docker/web with testcontainers, starts it and checks its health route and jobs runner; needs Docker and `pnpm build && pnpm build:jobs` first
+pnpm test:storybook-publie                       # Opens every story of storybook-static/ (`pnpm build-storybook` first) with Playwright, except the interaction stories, and fails on a render error, an exception or a failed accessibility report
 ```
 
 E2E tests need the web server running with `IS_E2E=true` (`IS_E2E=true pnpm dev`): it replaces the Recherche d'entreprises API with a reproducible double (`src/configuration/recherche-entreprises`), because sign-up resolves the user's SIRET to find their employer and the real API returns nothing when it is slow or down, and it turns ProConnect sign-in on whatever the deployment. The sign-in test also needs the simulated ProConnect server (`e2e/proconnect-simule/serveur.ts`) and the matching `NEXT_PUBLIC_PROCONNECT_*` variables; `.github/workflows/ci.yml` shows the full setup.
