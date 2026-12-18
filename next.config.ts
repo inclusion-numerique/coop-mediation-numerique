@@ -6,7 +6,7 @@ import {
   verifierEnvironnementServeurWeb,
 } from './src/configuration/environnement/serveur'
 
-environnementClient()
+const client = environnementClient()
 verifierEnvironnementServeurWeb()
 
 const outillage = environnementOutillage()
@@ -34,7 +34,10 @@ export default withSentryConfig(nextConfig, {
   ...(outillage.SENTRY_CI_TOKEN === undefined
     ? {}
     : { authToken: outillage.SENTRY_CI_TOKEN }),
-  release: { create: outillage.SENTRY_ENABLE_RELEASE },
+  release: {
+    name: client.NEXT_PUBLIC_APP_VERSION,
+    create: outillage.SENTRY_ENABLE_RELEASE,
+  },
   sourcemaps: {
     disable: !outillage.SENTRY_ENABLE_RELEASE,
   },
