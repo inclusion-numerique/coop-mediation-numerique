@@ -532,6 +532,9 @@ importers:
       cypress:
         specifier: 16.5.0
         version: 16.5.0
+      cypress-axe:
+        specifier: 1.7.0
+        version: 1.7.0(axe-core@4.14.1)(cypress@16.5.0)
       cypress-file-upload:
         specifier: 5.0.8
         version: 5.0.8(cypress@16.5.0)
@@ -6724,6 +6727,13 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  cypress-axe@1.7.0:
+    resolution: {integrity: sha512-zzJpvAAjauEB3GZl0KYXb8i3w6MztWAt2WM3czYTFyNVC30alDmqCm9E7GwZ4bgkldZJlmHakaVEyu73R5St4w==}
+    engines: {node: '>=10'}
+    peerDependencies:
+      axe-core: ^3 || ^4
+      cypress: ^10 || ^11 || ^12 || ^13 || ^14 || ^15
 
   cypress-file-upload@5.0.8:
     resolution: {integrity: sha512-+8VzNabRk3zG6x8f8BWArF/xA/W0VK4IZNx3MV0jFWrJS/qKn8eHfa5nU73P9fOQAgwHFJx7zjg4lwOnljMO8g==}
@@ -19016,6 +19026,11 @@ snapshots:
       clsx: 2.1.1
     optionalDependencies:
       typescript: 7.0.2
+
+  cypress-axe@1.7.0(axe-core@4.14.1)(cypress@16.5.0):
+    dependencies:
+      axe-core: 4.14.1
+      cypress: 16.5.0
 
   cypress-file-upload@5.0.8(cypress@16.5.0):
     dependencies:
