@@ -8,7 +8,12 @@ import {
   JetonAcces,
   type JetonsOAuth,
 } from '../../../domain/compte/jetons-oauth'
-import { ApiIndisponible, JetonRevoque } from '../../../domain/errors'
+import {
+  AccesRefuse,
+  AgentSupprime,
+  ApiIndisponible,
+  JetonRevoque,
+} from '../../../domain/errors'
 import { OrganisationId } from '../../../domain/identifiants/organisation-id'
 import { RdvAgentId } from '../../../domain/identifiants/rdv-agent-id'
 import { UtilisateurCoopId } from '../../../domain/identifiants/utilisateur-coop-id'
@@ -171,6 +176,26 @@ describe('déclencher une synchronisation', () => {
       }),
     )
   })
+
+  it.each<{ cas: string; echec: AccesRefuse | AgentSupprime }>([
+    { cas: 'un accès refusé', echec: AccesRefuse('/organisations', null) },
+    { cas: 'un agent supprimé', echec: AgentSupprime('/agents/me') },
+  ])(
+    'marque le compte pour $cas, qui appelle une reconnexion',
+    async ({ echec }) => {
+      expect(
+        await declencherSynchronisation({
+          ...ports(lie),
+          synchroniser: async () => failure(echec),
+        })(pourMoi),
+      ).toEqual(
+        failure({
+          _tag: 'SynchronisationEchouee',
+          marquage: { agentId, message: MESSAGE_ECHEC, le: maintenant },
+        }),
+      )
+    },
+  )
 
   it.each<{ cas: string; echec: ApiIndisponible | EchecTechnique }>([
     {
