@@ -68,7 +68,7 @@ export const ChoixLongSurMobile: Story = {
   render: () => <Demonstration valeur="animation" />,
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByText(/^Réunion de coordination/, { selector: 'p' }),
+      await canvas.findByText(/^Réunion de coordination/, { selector: 'p' }),
     ).toBeVisible()
   },
 }
