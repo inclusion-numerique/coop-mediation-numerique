@@ -12,6 +12,7 @@ const dateLisible = (valeur: string): Date | null =>
 const dateExterneOptionnelle = z
   .string()
   .nullish()
+  // Stryker disable next-line StringLiteral: tout texte de remplacement d'une date absente est une date illisible
   .transform((valeur) => dateLisible(valeur ?? ''))
 
 const texteOptionnel = z

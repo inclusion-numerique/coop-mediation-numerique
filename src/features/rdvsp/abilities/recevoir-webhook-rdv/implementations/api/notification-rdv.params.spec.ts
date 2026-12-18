@@ -42,6 +42,13 @@ describe('lecture de la notification d’un rendez-vous', () => {
     })
   })
 
+  it('refuse une notification qui ne nomme aucun agent', () => {
+    expect(lireNotificationRdv({ ...rdv, agents: undefined })).toStrictEqual({
+      success: false,
+      error: { _tag: 'AucunAgent' },
+    })
+  })
+
   it('refuse un corps qui n’est pas un rendez-vous', () => {
     expect(lireNotificationRdv({ id: 'un' })).toStrictEqual({
       success: false,
