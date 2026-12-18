@@ -2,6 +2,11 @@ import { shouldBeOnCoopHomepage } from '@e2e/support/helpers'
 import { profilInscriptionLabels } from '@/features/inscription/domain'
 import { mediateurInscription } from '@/features/utilisateurs/fixtures/mediateurs/mediateur-inscription'
 import { executeInscriptionFlow } from './support/execute-inscription-flow'
+import {
+  ecouterLaMesureDAudience,
+  etapesDInscriptionMesurees,
+  valeursPersonnellesMesurees,
+} from './support/mesure-d-audience'
 
 describe("ETQ médiateur, je peux m'inscrire en suivant le bon parcours", () => {
   beforeEach(() => {
@@ -9,6 +14,8 @@ describe("ETQ médiateur, je peux m'inscrire en suivant le bon parcours", () => 
   })
 
   it("ETQ Médiateur, je peux m'inscrire en suivant le bon parcours", () => {
+    const commandesMesurees = ecouterLaMesureDAudience()
+
     executeInscriptionFlow({
       signin: true,
       user: mediateurInscription,
@@ -122,5 +129,20 @@ describe("ETQ médiateur, je peux m'inscrire en suivant le bon parcours", () => 
       ],
     })
     shouldBeOnCoopHomepage()
+
+    cy.wrap(null).then(() => {
+      expect(
+        etapesDInscriptionMesurees(commandesMesurees()),
+      ).to.include.members([
+        'profile',
+        'verification',
+        'locations',
+        'summary',
+        'validation',
+      ])
+      expect(
+        valeursPersonnellesMesurees(commandesMesurees(), mediateurInscription),
+      ).to.be.empty
+    })
   })
 })
