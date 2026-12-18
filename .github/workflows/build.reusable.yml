@@ -8,6 +8,14 @@ on:
         description: "Branch whose environment the image is built for"
         type: string
         required: true
+      ref:
+        description: "Git reference to build, the commit of the event when empty"
+        type: string
+        default: ""
+      version:
+        description: "Version of the application, the built commit when empty"
+        type: string
+        default: ""
     outputs:
       environnement:
         description: "Namespace of the environment of the branch"
@@ -22,6 +30,7 @@ permissions:
 env:
   WEB_APP_DOCKER_REGISTRY: rg.fr-par.scw.cloud/coop-mediation-numerique-web-app
   BRANCHE: ${{ inputs.environnement }}
+  NEXT_PUBLIC_APP_VERSION: ${{ inputs.version || inputs.ref || github.event.pull_request.head.sha || github.sha }}
 
 jobs:
   build:
@@ -35,7 +44,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ inputs.ref || github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup

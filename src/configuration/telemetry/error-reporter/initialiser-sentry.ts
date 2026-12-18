@@ -21,6 +21,7 @@ export const initialiserSentry = (): void => {
   Sentry.init({
     dsn: environnementClient().NEXT_PUBLIC_SENTRY_DSN,
     environment: environnementClient().NEXT_PUBLIC_SENTRY_ENVIRONMENT,
+    release: environnementClient().NEXT_PUBLIC_APP_VERSION,
     ...PROTECTION_DES_DONNEES,
     tracesSampler: ({ name, parentSampled }) => {
       // Toujours hériter du parent si défini

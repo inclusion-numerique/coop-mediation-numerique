@@ -30,7 +30,10 @@
     ]
   },
   "ignoreBinaries": ["java", "scw", "tofu", "dot", "terraform-docs"],
-  "ignoreDependencies": ["markdownlint-cli2"],
+  "ignoreDependencies": [
+    "conventional-changelog-conventionalcommits",
+    "markdownlint-cli2"
+  ],
   "astro": {
     "config": ["docs/astro.config.mjs"],
     "entry": ["docs/content.config.mjs", "docs/composants/*.astro"]

@@ -2,6 +2,8 @@ import { environnementClient } from '@/configuration/environnement'
 
 export const projectTitle = () => environnementClient().NEXT_PUBLIC_APP_NAME
 export const projectSlug = () => environnementClient().NEXT_PUBLIC_APP_SLUG
+export const projectVersion = () =>
+  environnementClient().NEXT_PUBLIC_APP_VERSION
 export const mainLiveUrl = () =>
   `https://${projectSlug()}.incubateur.anct.gouv.fr`
 export const repositoryUrl = () =>

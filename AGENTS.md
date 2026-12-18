@@ -229,6 +229,6 @@ Branch names can be of any length: a preview's namespace (see `src/cli/branch-na
 
 ## Important Notes
 
-- Merging to `main` triggers the release: it deploys `dev`, then production once `dev` succeeded; a change to `infrastructure/` waits for a manual approval of its plan
+- Merging to `main` triggers the release: semantic-release derives the next version from the Conventional Commits since the last tag (`feat` minor, `fix` and `perf` patch, a breaking change major, other types none) and creates the `vX.Y.Z` tag and the GitHub release, without any commit; then it deploys `dev`, then production once `dev` succeeded, from the tag when there is one; a change to `infrastructure/` waits for a manual approval of its plan. The image carries the version as `NEXT_PUBLIC_APP_VERSION` (`git describe`, e.g. `v1.2.0-3-gabc1234` between two versions), which is the Sentry release and what `/health` returns
 - Database connection string uses port 5433 locally (not 5432)
 - Local sign-in goes through the ProConnect integration environment (`PROCONNECT_LOCAL_CLIENT_SECRET`); the email magic link only exists on previews

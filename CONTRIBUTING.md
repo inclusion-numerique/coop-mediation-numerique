@@ -131,7 +131,7 @@ L'application répond sur http://localhost:3000. `pnpm storybook` lance Storyboo
 
 ### Pull requests
 
-- Une PR vise `main` et se fusionne par « Squash and merge » : son titre devient le message du commit, il suit donc lui aussi les Commits Conventionnels (check « Lint PR title »).
+- Une PR vise `main` et se fusionne par « Squash and merge » : son titre devient le message du commit, il suit donc lui aussi les Commits Conventionnels (check « Lint PR title »). Son type fixe la version suivante : `feat` une version mineure, `fix` et `perf` une version corrective, un `!` ou un pied `BREAKING CHANGE` une version majeure ; les autres types n'en produisent pas.
 - Les checks Lint, Lint commits, Lint PR title, Test web, Integration tests, Cucumber, Interactions, E2E 0, 1 et 2 et Dependency review doivent passer pour fusionner.
 - Les PR de Renovate se relisent et se fusionnent de la même façon, une fois la CI au vert ; aucune n'est fusionnée automatiquement.
 - La fusion dans `main` déploie l'environnement `dev`, puis la production si `dev` a réussi.
@@ -175,7 +175,7 @@ Les workflows GitHub Actions sont dans `.github/workflows/` :
 - **CI** : lint, tests unitaires, d'intégration, Cucumber, Cypress, stories Storybook, contrôle du bundle des tâches, revue des dépendances et, quand `infrastructure/` change, plan d'infrastructure, sur les branches préfixées et sur `main`. Sur `main`, ils publient la documentation technique, avec la couverture agrégée des tests, et tiennent à jour les captures de référence des stories. Le job Stories affiche chaque story dans Chromium ; il échoue si l'une d'elles plante, et signale sans bloquer celles dont l'apparence change. Le job Interactions joue les stories étiquetées `interaction`, seules à compter dans la couverture. Son rapport, `rapport-stories.html`, et le Storybook de la branche sont dans les artifacts du run.
 - **PR title** : vérifie que le titre d'une PR suit les Commits Conventionnels, puisqu'il devient le message du commit de fusion.
 - **Preview** : poser le label `preview` sur une PR déploie l'environnement de sa branche, et chaque push le redéploie. Retirer le label, fermer ou fusionner la PR le détruit.
-- **Release** : à chaque fusion dans `main`, construit les images et déploie `dev` puis la production. Une seule release tourne à la fois : la suivante attend la fin de la précédente, et si plusieurs attendent, seule la plus récente part, puisqu'elle contient les autres.
+- **Release** : à chaque fusion dans `main`, déduit la version suivante des Commits Conventionnels, crée son tag et sa release GitHub quand il y en a une, puis construit les images et déploie `dev` puis la production. Une seule release tourne à la fois : la suivante attend la fin de la précédente, et si plusieurs attendent, seule la plus récente part, puisqu'elle contient les autres.
 - **Remove ephemeral environment** : détruit l'environnement de preview d'une branche.
 - **Postgres CI image** : depuis `main`, publie pour la CI l'image PostgreSQL du poste local (`docker/postgres`). La CI règle par la configuration de ses services ce qui lui est propre : connexion sans mot de passe (`POSTGRES_HOST_AUTH_METHOD`) et 200 connexions (`POSTGRES_INITDB_ARGS`).
 - **Image MailDev** : le job MailDev image de la CI copie sur le registre GitHub l'image de `compose.yaml`, si elle n'y est pas encore, et les tests utilisent cette copie : Docker Hub limite les téléchargements de la CI. L'empreinte reste celle de l'image officielle, et la version ne se change que dans `compose.yaml`.

@@ -5,6 +5,7 @@ export {
   mainLiveUrl,
   projectSlug,
   projectTitle,
+  projectVersion,
   repositoryUrl,
 } from './config'
 export { branche, estDev, estMain, estPreview } from './deploiement'

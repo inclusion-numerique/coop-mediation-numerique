@@ -15,11 +15,12 @@ export const checkDeploymentStatus = new Command()
       },
     })
 
-    const statusResponse = await getAvecNouvellesTentatives<{ status: string }>(
-      client,
-      '/health',
-    )
+    const statusResponse = await getAvecNouvellesTentatives<{
+      status: string
+      version: string
+    }>(client, '/health')
     output(`Status is ${statusResponse.data.status}`)
+    output(`Version is ${statusResponse.data.version}`)
 
     const homePageResponse = await getAvecNouvellesTentatives<string>(
       client,
