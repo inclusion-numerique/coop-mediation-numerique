@@ -7,7 +7,6 @@ export type MediateurAFabriquer = {
   email: string
   id: string
   mediateurId: string
-  emploiId: string
 }
 
 export const mediateur = ({
@@ -16,7 +15,6 @@ export const mediateur = ({
   email,
   id,
   mediateurId,
-  emploiId,
 }: MediateurAFabriquer) =>
   utilisateur({
     id,

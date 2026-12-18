@@ -347,7 +347,6 @@ export const lieuFromDomain = ({
   id,
   fiche,
   visibilite,
-  idsCartographieNationale,
   banId,
   identiteSirene,
   tracabilite,

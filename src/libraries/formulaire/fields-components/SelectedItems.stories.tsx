@@ -3,13 +3,7 @@ import { expect } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { SelectedItems } from './SelectedItems'
 
-const Demonstration = ({
-  valeur,
-  enAttente = false,
-}: {
-  valeur: string[]
-  enAttente?: boolean
-}) => {
+const Demonstration = ({ valeur }: { valeur: string[] }) => {
   const form = useAppForm({ defaultValues: { champ: valeur } })
 
   return (
