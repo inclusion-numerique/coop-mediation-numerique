@@ -36,7 +36,7 @@ const chargerLesSuggestions =
     })
   }
 
-export const personneAInviterComboBox = (
+export const PersonneAInviterComboBox = (
   dejaChoisis: () => readonly PersonneAInviter[],
 ): ComboBoxData<PersonneAInviter, EtatDeLaRecherche> => ({
   itemToString: (personne) => (personne ? libelleDe(personne) : ''),

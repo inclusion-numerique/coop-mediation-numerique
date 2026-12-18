@@ -15,7 +15,7 @@ import { FicheDuLieuEnAdministrationPage } from '@/features/lieux-activite/abili
 import { ficheAffichee } from '@/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/presenters/fiche-du-lieu.presenter'
 import { RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/action/retirer-un-mediateur-du-lieu.key'
 import { default as ModaleDeRetrait } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/ui/slots/ModaleDeRetrait.slot'
-import { retraitsDesMediateurs } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/ui/slots/RetraitsDesMediateurs.slot'
+import { retraitsDesMediateurs } from '@/features/lieux-activite/abilities/retirer-un-mediateur-du-lieu/ui/slots/retraits-des-mediateurs.slot'
 import { LieuId } from '@/features/lieux-activite/domain/identifiants/lieu-id'
 import { ActionBinder } from '@/libraries/nextjs/injection'
 

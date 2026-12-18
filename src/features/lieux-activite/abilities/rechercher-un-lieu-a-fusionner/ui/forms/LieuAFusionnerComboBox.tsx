@@ -23,7 +23,7 @@ export type RechercheDeFusion = {
   nonAffiches: number
 }
 
-export const lieuAFusionnerComboBox = (
+export const LieuAFusionnerComboBox = (
   exclus: readonly string[],
 ): ComboBoxData<LieuChoisi, RechercheDeFusion> => ({
   itemToString,

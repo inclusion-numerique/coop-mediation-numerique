@@ -57,7 +57,7 @@ import {
   sectionActivites,
   sectionBeneficiaires,
   sectionGenerale,
-} from '@/features/statistiques/ui/slots/SectionsDesStatistiques.slot'
+} from '@/features/statistiques/ui/slots/sections-des-statistiques.slot'
 import { lireLesTagsCollectifs } from '@/features/tags/abilities/lire-les-tags-visibles/implementations/prisma/lire-les-tags-visibles.query'
 import { ActionBinder } from '@/libraries/nextjs/injection'
 

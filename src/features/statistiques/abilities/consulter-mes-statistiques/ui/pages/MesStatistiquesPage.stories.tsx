@@ -6,7 +6,7 @@ import {
   sectionActivites,
   sectionBeneficiaires,
   sectionGenerale,
-} from '@/features/statistiques/ui/slots/SectionsDesStatistiques.slot'
+} from '@/features/statistiques/ui/slots/sections-des-statistiques.slot'
 import { ServerActionSuccess } from '@/libraries/nextjs'
 import { provide } from '@/libraries/nextjs/injection'
 import { MesStatistiquesPage } from './MesStatistiquesPage'

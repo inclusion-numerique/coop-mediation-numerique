@@ -216,6 +216,12 @@
               "maxDuration"
             ]
           }
+        },
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case", "export"]
+          }
         }
       },
       "suspicious": {
@@ -477,11 +483,31 @@
       }
     },
     {
-      "includes": ["src/features/activites/ui/forms/saisie/TagsComboBox.tsx"],
+      "includes": [
+        "src/features/activites/ui/forms/saisie/TagComboBox.tsx",
+        "src/features/equipe/abilities/inviter-des-membres/ui/forms/PersonneAInviterComboBox.tsx",
+        "src/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/ui/forms/LieuAFusionnerComboBox.tsx"
+      ],
       "linter": {
         "rules": {
           "style": {
             "useComponentExportOnlyModules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.stories.tsx", ".storybook/preview.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "filenameCases": ["kebab-case", "PascalCase"],
+                "strictCase": false
+              }
+            }
           }
         }
       }
