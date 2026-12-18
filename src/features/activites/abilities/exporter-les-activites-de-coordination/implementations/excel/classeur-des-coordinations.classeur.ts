@@ -1,4 +1,4 @@
-import * as Excel from 'exceljs'
+import Excel from 'exceljs'
 import {
   type AuteurDExport,
   addExportMetadata,

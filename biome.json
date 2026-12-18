@@ -30,7 +30,8 @@
         "noReExportAll": "error",
         "noImgElement": "off",
         "noDelete": "error",
-        "noAccumulatingSpread": "error"
+        "noAccumulatingSpread": "error",
+        "noNamespaceImport": "error"
       },
       "complexity": {
         "noExtraBooleanCast": "error",
