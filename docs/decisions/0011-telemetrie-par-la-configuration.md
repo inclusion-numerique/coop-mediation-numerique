@@ -98,8 +98,33 @@ pas à le signaler elles-mêmes.
 Les features ne mesurent pas le temps de leurs opérations : une mesure mêlée
 au code d'une feature la couple à la télémétrie et brouille ce qu'elle fait.
 Les mesures de durée qui accompagnaient le câblage des abilities sont
-retirées. Une journalisation des opérations viendra par la composition, sans
-que les features la voient. Cible à atteindre, ticket à ouvrir.
+retirées. La durée d'un job est journalisée par son point d'entrée ; celle
+d'une server action ne l'est pas. Cible à atteindre, ticket à ouvrir.
+
+### Un journal structuré, écrit par la composition
+
+Le journal a lui aussi une implémentation par environnement : des lignes
+JSON sur la sortie standard en production, que la plateforme collecte sans
+agent, la console en développement, rien en CI.
+
+Une server action répond avec succès quel que soit son résultat : son issue
+ne se lit nulle part ailleurs que dans le journal. Le constructeur d'actions
+écrit donc l'issue de chaque action, sous un nom fait de sa feature et de son
+ability, avec le code d'échec fermé. Le point d'entrée des jobs écrit leur
+début, leur fin et leur échec. Les features n'en voient rien.
+
+Le journal ne reçoit que des noms d'événements et des attributs fermés :
+code d'échec, durée, type d'erreur. Ni saisie, ni donnée rendue, ni message
+d'exception, qui peuvent porter une donnée personnelle. Le détail d'une
+erreur reste au signaleur, qui le nettoie avant l'envoi.
+
+### Chaque requête porte un identifiant
+
+L'application n'a pas de serveur frontal à elle. C'est son point d'entrée
+réseau qui pose l'identifiant de chaque requête : il garde celui de la
+plateforme s'il est bien formé, et en génère un sinon. L'identifiant entre
+dans les lignes du journal d'une server action et en étiquette dans les
+erreurs du signaleur, pour aller de l'une à l'autre.
 
 ### Consequences
 
@@ -111,20 +136,24 @@ que les features la voient. Cible à atteindre, ticket à ouvrir.
   télémétrie.
 - Good, because Sentry ne reçoit que les erreurs des environnements construits
   depuis la branche principale : détruire une preview n'y laisse rien.
+- Good, because l'échec d'une server action laisse une trace, même quand
+  elle répond avec succès.
+- Good, because une erreur signalée se retrouve dans les journaux par
+  l'identifiant de sa requête.
 
 - Bad, because le fichier de variante n'existe pas dans un clone neuf tant que
   la génération n'a pas tourné. L'installation le fait ; une variable
   d'environnement mal positionnée au build livrerait la mauvaise variante.
-- Bad, because le module de log de la bibliothèque de télémétrie importe
-  pino d'office, alors qu'il le déclare optionnel : pino a dû rejoindre les
-  dépendances du web.
 - Bad, because retirer Sentry a privé le paquet de fixtures des types globaux
   de Next, qui lui arrivaient par Sentry : next a rejoint ses dépendances.
 - Bad, because quelques modules hors des racines de composition importent encore
   le signaleur directement au lieu de le recevoir par injection. Cible à
   atteindre, ticket à ouvrir.
-- Bad, because tant que la journalisation par la composition n'existe pas, la
-  durée des opérations n'est plus mesurée.
+- Bad, because la durée des server actions n'est plus mesurée.
+- Bad, because le nom d'une server action est écrit à la main : l'outil
+  vérifie sa feature, mais pas son ability.
+- Bad, because l'identifiant de requête n'est relié qu'aux server actions et
+  aux erreurs non rattrapées : les routes et les rendus ne journalisent rien.
 - Bad, because une erreur propre à une preview ne se voit que dans les
   journaux de son conteneur.
 
@@ -142,6 +171,8 @@ tests.
 
 Le mode d'emploi de la télémétrie, ses variantes et la façon de les
 générer sont dans la section « Telemetry » d'[`AGENTS.md`](../../AGENTS.md).
+Ce qui est capté, où le lire et comment relier les signaux est dans le
+[guide d'observabilité](../exploitation/observabilite.md).
 Les règles normatives sur l'injection et les tests sans mock sont dans les
 [conventions d'architecture des features](../../.claude/conventions/feature-architecture.md).
 
@@ -150,6 +181,7 @@ Les règles normatives sur l'injection et les tests sans mock sont dans les
 - [ADR-006 : Server actions et injection, à la place de tRPC](./0006-server-actions-et-injection.md)
 - [ADR-008 : Un scénario BDD par ability, Vitest sans isolation ni mock](./0008-strategie-de-tests.md)
 - [`AGENTS.md`](../../AGENTS.md) — section « Telemetry »
+- [Guide d'observabilité](../exploitation/observabilite.md)
 - [`.claude/conventions/feature-architecture.md`](../../.claude/conventions/feature-architecture.md)
   — conventions d'architecture des features
 
@@ -160,4 +192,5 @@ Les règles normatives sur l'injection et les tests sans mock sont dans les
 - 2026-11-25, Marc Gavanier : révision, plus de mesure de durée dans les
   features.
 - 2026-12-18, Marc Gavanier : révision, plus de signalement depuis les
-  previews.
+  previews ; journal structuré des server actions et des jobs, identifiant
+  de requête.

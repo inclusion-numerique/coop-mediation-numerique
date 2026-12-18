@@ -45,6 +45,10 @@ export default defineConfig({
           items: [{ autogenerate: { directory: 'decisions' } }],
         },
         {
+          label: 'Exploitation',
+          items: [{ autogenerate: { directory: 'exploitation' } }],
+        },
+        {
           label: 'Spécifications',
           collapsed: true,
           items: [
