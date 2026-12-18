@@ -5,7 +5,7 @@
     ":timezone(Europe/Paris)",
     ":semanticCommits"
   ],
-  "description": "Paquets npm par pnpm, actions GitHub, images Docker (Dockerfile, Compose, services de la CI), fournisseurs OpenTofu et version d'OpenTofu. Chaque semaine, montées mineures et correctives regroupées ; une version publiée depuis moins de quinze jours est écartée, comme le fait la quarantaine de pnpm (minimumReleaseAge).",
+  "description": "Paquets npm par pnpm, actions GitHub, images Docker (Dockerfile, Compose, services de la CI), fournisseurs OpenTofu et version d'OpenTofu, paquets Python du contrôle des plans d'infrastructure. Chaque semaine, montées mineures et correctives regroupées ; une version publiée depuis moins de quinze jours est écartée, comme le fait la quarantaine de pnpm (minimumReleaseAge).",
   "schedule": ["before 8am on saturday"],
   "minimumReleaseAge": "15 days",
   "internalChecksFilter": "strict",
@@ -136,6 +136,11 @@
       "description": "La contrainte de version de l'infrastructure, suivie par le manager dédié, et la version installée en CI, que le manager github-actions lit dans l'entrée tofu_version de setup-opentofu, montent ensemble dans une PR à part.",
       "matchDepNames": ["opentofu"],
       "groupName": "OpenTofu"
+    },
+    {
+      "description": "Les paquets Python du contrôle des plans sont épinglés avec leurs empreintes par uv pip compile, que le manager pip-compile relance : le manager pip_requirements, qui lirait le même fichier, ne monterait pas les dépendances indirectes.",
+      "matchManagers": ["pip_requirements"],
+      "enabled": false
     }
   ],
   "customManagers": [
@@ -150,5 +155,8 @@
       "versioningTemplate": "hashicorp",
       "extractVersionTemplate": "^v(?<version>.+)$"
     }
-  ]
+  ],
+  "pip-compile": {
+    "managerFilePatterns": ["/^\\.github/scripts/requirements\\.txt$/"]
+  }
 }
