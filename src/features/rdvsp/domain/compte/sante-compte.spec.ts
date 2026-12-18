@@ -48,6 +48,16 @@ describe('santeDuCompte', () => {
     expect(santeDuCompte(compte, maintenant)._tag).toBe('operationnel')
   })
 
+  it('tient pour expiré un jeton qui expire à l’instant même', () => {
+    const compte: CompteRdv = {
+      ...base,
+      _tag: 'lie',
+      jetons: jetons(maintenant),
+    }
+
+    expect(santeDuCompte(compte, maintenant)._tag).toBe('jetonExpire')
+  })
+
   it('signale un jeton expiré à part, sans le confondre avec une panne', () => {
     const expiration = new Date('2026-08-17T06:00:00.000Z')
     const compte: CompteRdv = {

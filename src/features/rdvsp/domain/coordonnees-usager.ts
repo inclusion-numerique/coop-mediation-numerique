@@ -22,9 +22,9 @@ export type CoordonneesBrutes = {
 }
 
 const siPresent =
-  <T>(construire: { readonly safe: (valeur: string) => T | null }) =>
+  <T>(construire: { safe(valeur: string | null): T | null }) =>
   (valeur: string | null): T | null =>
-    valeur === null ? null : construire.safe(valeur)
+    construire.safe(valeur)
 
 const communeDe = ({
   codeInsee,
