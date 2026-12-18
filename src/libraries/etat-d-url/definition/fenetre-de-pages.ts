@@ -11,11 +11,10 @@ const spacer = (name: string): PaginationSpacer => ({
 })
 
 const toPage =
-  (reverse: { end: number; offset: number } = { end: 0, offset: 0 }) =>
   (currentPageNumber: number) =>
   (pageNumber: number): PaginationPageItem => ({
-    number: reverse.end - reverse.offset + pageNumber,
-    isCurrent: pageNumber === currentPageNumber + reverse.end,
+    number: pageNumber,
+    isCurrent: pageNumber === currentPageNumber,
   })
 
 const range =
@@ -57,7 +56,7 @@ export const paginate = ({
 
   if (lastPage <= (boundaryCount + siblingCount) * 2 + 3) {
     return {
-      pages: range(1)(lastPage).map(toPage()(currentPageNumber)),
+      pages: range(1)(lastPage).map(toPage(currentPageNumber)),
       lastPage,
       previousPage,
       nextPage,
@@ -79,16 +78,16 @@ export const paginate = ({
 
   const windowPages = range(startIndex)(
     windowSize + (isInStartBoundary || isInEndBoundary ? boundaryCount + 1 : 0),
-  ).map(toPage()(currentPageNumber))
+  ).map(toPage(currentPageNumber))
 
   const startBoundaryPages: PaginationPageItem[] = isInStartBoundary
     ? []
-    : range(1)(boundaryCount).map(toPage()(currentPageNumber))
+    : range(1)(boundaryCount).map(toPage(currentPageNumber))
 
   const endBoundaryPages: PaginationPageItem[] = isInEndBoundary
     ? []
-    : range(1)(boundaryCount).map(
-        toPage({ end: lastPage, offset: boundaryCount })(currentPageNumber),
+    : range(lastPage - boundaryCount + 1)(boundaryCount).map(
+        toPage(currentPageNumber),
       )
 
   return {
