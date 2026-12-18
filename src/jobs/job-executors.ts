@@ -4,7 +4,7 @@ import { journal, signaler } from '@/configuration/telemetry/serveur'
 import { createStopwatch } from '@/libraries/chronometre'
 import { executeAnonymiserLesComptesInactifs } from './anonymiser-les-comptes-inactifs/anonymiser-les-comptes-inactifs.execution'
 import { executeInactiveUsersReminders } from './inactive-users-reminders/inactive-users-reminders.execution'
-import type { Job, JobExecutor, JobName } from './jobs'
+import type { Job, JobDe, JobExecutor, JobName } from './jobs'
 import type { IssueDuJob } from './journal-du-job'
 import { executeRecalerLaSituationDesActivites } from './recaler-la-situation-des-activites/recaler-la-situation-des-activites.execution'
 import { executeRemoveOrphanBrevoContacts } from './remove-orphan-brevo-contacts/remove-orphan-brevo-contacts.execution'
@@ -27,6 +27,15 @@ const jobExecutors: {
   'synchroniser-les-roles-brevo': executeSynchroniserLesRolesBrevo,
 }
 
+const executer = <Name extends JobName>(nom: Name, job: JobDe<Name>) =>
+  jobExecutors[nom](job)
+
+const messageDe = (error: unknown): string =>
+  (error instanceof Error && error.message) || 'Unknown error'
+
+const pileDe = (error: unknown): string | undefined =>
+  (error instanceof Error && error.stack) || undefined
+
 export const executeJob = async (job: Job): Promise<IssueDuJob> => {
   const stopWatch = createStopwatch()
 
@@ -42,15 +51,14 @@ export const executeJob = async (job: Job): Promise<IssueDuJob> => {
   })
 
   try {
-    const executor = jobExecutors[job.name] as JobExecutor<(typeof job)['name']>
-    const result = await executor(job)
+    const result = await executer(job.name, job)
     const { ended, duration } = stopWatch.stop()
 
     await prismaClient.jobExecution
       .update({
         where: { id },
         data: {
-          result: result as Record<string, string>,
+          result,
           completed: ended,
         },
       })
@@ -72,16 +80,11 @@ export const executeJob = async (job: Job): Promise<IssueDuJob> => {
     signaler(error)
     const { ended, duration } = stopWatch.stop()
 
-    const typedError = error as {
-      message?: string
-      stack?: string
-    }
-
     await prismaClient.jobExecution
       .update({
         where: { id },
         data: {
-          error: typedError.message || 'Unknown error',
+          error: messageDe(error),
           errored: ended,
         },
       })
@@ -93,8 +96,8 @@ export const executeJob = async (job: Job): Promise<IssueDuJob> => {
       status: 'error',
       duration,
       error: {
-        message: typedError.message || 'Unknown error',
-        stack: typedError.stack || undefined,
+        message: messageDe(error),
+        stack: pileDe(error),
       },
     }
   }
