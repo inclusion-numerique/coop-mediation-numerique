@@ -47,6 +47,10 @@ describe('defineModel', () => {
         ).safe('abc'),
       ).toBeNull()
     })
+
+    it('rend null pour une valeur absente', () => {
+      expect(Trigram.safe(null)).toBeNull()
+    })
   })
 
   // Le garde-fou de la règle « la normalisation vit dans le schéma ». Un
