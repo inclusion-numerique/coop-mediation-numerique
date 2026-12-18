@@ -126,6 +126,23 @@ plateforme s'il est bien formé, et en génère un sinon. L'identifiant entre
 dans les lignes du journal d'une server action et en étiquette dans les
 erreurs du signaleur, pour aller de l'une à l'autre.
 
+### Les violations de la politique de sécurité du contenu partent à Sentry
+
+Une violation de la politique de sécurité du contenu ne laissait aucune
+trace : le navigateur bloquait, et personne ne le savait. Le navigateur
+envoie désormais ses rapports au projet Sentry, à une adresse dérivée de
+son DSN, sans passer par le code de l'application. Comme les erreurs, ils
+ne partent que des environnements construits depuis la branche principale.
+
+Pour durcir la politique sans rien casser, une seconde politique, plus
+stricte, est posée en rapport seulement : elle ne bloque rien et signale ce
+que son passage en mode bloquant casserait. Elle n'admet que les scripts qui
+portent un nonce tiré à chaque requête ; un nonce impose le rendu à la
+demande de toutes les pages. Les tests de bout en bout échouent sur toute
+violation de la politique appliquée. Le passage de la politique stricte en
+mode bloquant, une fois ses rapports lus : cible à atteindre, ticket à
+ouvrir.
+
 ### Consequences
 
 - Good, because un job lancé hors de Next ne peut plus planter à cause de
@@ -140,6 +157,8 @@ erreurs du signaleur, pour aller de l'une à l'autre.
   elle répond avec succès.
 - Good, because une erreur signalée se retrouve dans les journaux par
   l'identifiant de sa requête.
+- Good, because une violation de la politique de sécurité du contenu se lit
+  dans Sentry, et ce que la politique stricte refuserait aussi.
 
 - Bad, because le fichier de variante n'existe pas dans un clone neuf tant que
   la génération n'a pas tourné. L'installation le fait ; une variable
@@ -156,6 +175,11 @@ erreurs du signaleur, pour aller de l'une à l'autre.
   aux erreurs non rattrapées : les routes et les rendus ne journalisent rien.
 - Bad, because une erreur propre à une preview ne se voit que dans les
   journaux de son conteneur.
+- Bad, because les rapports de violation échappent à la protection des
+  données de l'application : seul un réglage du projet Sentry retire
+  l'adresse IP.
+- Bad, because aucune page n'est plus rendue à l'avance : chacune l'est à
+  la demande, pour porter son nonce.
 
 ## Pros and Cons of the Options
 
@@ -194,3 +218,5 @@ Les règles normatives sur l'injection et les tests sans mock sont dans les
 - 2026-12-18, Marc Gavanier : révision, plus de signalement depuis les
   previews ; journal structuré des server actions et des jobs, identifiant
   de requête.
+- 2026-12-18, Marc Gavanier : révision, rapports de la politique de
+  sécurité du contenu et politique stricte en rapport.
