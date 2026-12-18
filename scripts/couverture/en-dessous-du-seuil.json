@@ -27,16 +27,5 @@
   "src/features/employeuse/ui/presenters/employeuse.presenter.ts",
   "src/features/inscription/abilities/verifier-informations/ui/presenters/verifier-informations.presenter.ts",
   "src/features/legal/abilities/consulter-les-statistiques-publiques/ui/presenters/lignes-du-tableau.presenter.ts",
-  "src/features/mon-reseau/abilities/consulter-le-reseau-du-departement/ui/presenters/donnees-territoriales.presenter.ts",
-  "src/features/mon-reseau/abilities/consulter-un-acteur/ui/presenters/fiche-acteur.presenter.ts",
-  "src/features/mon-reseau/action/rechercher-des-communes-du-reseau.validation.ts",
-  "src/features/rdvsp/abilities/afficher-rdvs-dans-activites/action/afficher-rdvs-dans-activites.validation.ts",
-  "src/features/rdvsp/abilities/consulter-rdvs-accueil/ui/presenters/rdvs-accueil.presenter.ts",
-  "src/features/rdvsp/abilities/creer-activite-depuis-rdv/action/creer-activite-depuis-rdv.validation.ts",
-  "src/features/rdvsp/abilities/declencher-synchronisation/action/declencher-synchronisation.validation.ts",
-  "src/features/rdvsp/abilities/mettre-a-jour-statut-rdv/action/mettre-a-jour-statut-rdv.validation.ts",
-  "src/features/rdvsp/abilities/prendre-rendez-vous/action/prendre-rendez-vous.validation.ts",
-  "src/features/statistiques/ui/presenters/entree-du-classeur.presenter.ts",
-  "src/features/statistiques/ui/presenters/statistiques-en-administration.presenter.ts",
-  "src/features/statistiques/ui/presenters/titre-des-statistiques.presenter.ts"
+  "src/features/mon-reseau/abilities/consulter-le-reseau-du-departement/ui/presenters/donnees-territoriales.presenter.ts"
 ]
