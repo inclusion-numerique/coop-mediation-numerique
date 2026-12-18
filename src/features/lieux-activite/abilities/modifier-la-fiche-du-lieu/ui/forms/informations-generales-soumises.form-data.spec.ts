@@ -98,3 +98,19 @@ describe('l’adresse', () => {
     )
   })
 })
+
+describe('la section soumise', () => {
+  it('est celle des informations générales', () => {
+    expect(informationsGeneralesSoumises(formulaire()).section).toBe(
+      'InformationsGenerales',
+    )
+  })
+
+  it('n’a pas d’immatriculation quand aucun établissement n’est choisi', () => {
+    expect(
+      informationsGeneralesSoumises(
+        formulaire({ noSiret: false, siretSearch: null }),
+      ).siret,
+    ).toBeNull()
+  })
+})

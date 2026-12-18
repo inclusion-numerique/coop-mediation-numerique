@@ -1,4 +1,5 @@
 import {
+  Adresse,
   Contact,
   Courriel,
   DispositifProgrammesNationaux,
@@ -9,13 +10,16 @@ import {
   ModalitesAccompagnement,
   Nom,
   Pivot,
+  Presentation,
   PrisesEnChargeSpecifiques,
   PublicsSpecifiquementAdresses,
+  Service,
   Services,
   Typologies,
   Url,
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { describe, expect, it } from 'vitest'
+import { IdsCartographieNationale } from '../../../domain/cartographie-nationale/ids-cartographie-nationale'
 import { VisibiliteCartographie } from '../../../domain/cartographie-nationale/visibilite-cartographie'
 import type { Fiche } from '../../../domain/fiche'
 import { LieuId } from '../../../domain/identifiants/lieu-id'
@@ -88,7 +92,7 @@ describe('le contact, que le registre range en un seul jsonb', () => {
   })
 
   it("n'y pose pas les clés absentes", () => {
-    expect(lieuVersRegistre(lieu()).contact).toEqual({})
+    expect(lieuVersRegistre(lieu()).contact).toStrictEqual({})
   })
 })
 
@@ -102,5 +106,47 @@ describe("le SIRET déclaré à l'enrichissement", () => {
 
   it('est absent quand le lieu n’a pas de pivot', () => {
     expect(lieuVersRegistre(lieu()).siretALEnrichissement).toBeNull()
+  })
+})
+
+describe('les colonnes que le registre reçoit de la fiche', () => {
+  it('portent le complément d’adresse et la présentation', () => {
+    expect(
+      lieuVersRegistre(
+        lieu({
+          adresse: Adresse({
+            voie: '12 rue Foch',
+            commune: 'Reims',
+            code_postal: '51100',
+            complement_adresse: 'Bâtiment B',
+          }),
+          presentation: Presentation({
+            resume: 'Un tiers-lieu',
+            detail: 'Ouvert à tous',
+          }),
+        }),
+      ),
+    ).toMatchObject({
+      complementAdresse: 'Bâtiment B',
+      presentationResume: 'Un tiers-lieu',
+      presentationDetail: 'Ouvert à tous',
+    })
+  })
+
+  it('traduisent les nomenclatures vers les noms stockés', () => {
+    expect(
+      lieuVersRegistre(
+        lieu({ services: Services([Service.AideAuxDemarchesAdministratives]) }),
+      ).services,
+    ).toEqual(['AideAuxDemarchesAdministratives'])
+  })
+
+  it('sérialisent les identifiants de la cartographie nationale', () => {
+    expect(
+      lieuVersRegistre({
+        ...lieu(),
+        idsCartographieNationale: IdsCartographieNationale('dora__abc'),
+      }).structureCartographieNationaleId,
+    ).toBe('dora__abc')
   })
 })

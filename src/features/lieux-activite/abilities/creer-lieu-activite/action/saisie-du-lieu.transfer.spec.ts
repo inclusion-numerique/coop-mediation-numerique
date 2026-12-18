@@ -150,6 +150,17 @@ describe('le contact', () => {
     ).toEqual(['https://deux.fr', 'https://un.fr'])
   })
 
+  it('ne retient aucun service quand la liste n’est pas saisie', () => {
+    expect(lieuDe({ services: null }).fiche.services).toEqual([])
+  })
+
+  it('ne se présente pas sur place quand la case n’est pas cochée', () => {
+    expect(
+      lieuDe({ modalitesAcces: { ...joignable, surPlace: false } }).fiche
+        .modalitesAcces,
+    ).toEqual([ModaliteAcces.ContacterParMail, ModaliteAcces.Telephoner])
+  })
+
   it('déduit les modalités d’accès des cases cochées', () => {
     expect(
       lieuDe({ modalitesAcces: { ...joignable, parMail: false } }).fiche

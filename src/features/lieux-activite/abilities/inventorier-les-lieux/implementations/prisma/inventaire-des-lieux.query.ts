@@ -2,10 +2,8 @@ import { prismaClient } from '@/configuration/prisma'
 import { estPublie } from '../../../../domain/cartographie-nationale/visibilite-cartographie'
 import { lieuToDomain } from '../../../../implementations/prisma/lieu.transfer'
 import type { LigneDuLieu } from '../../../../implementations/prisma/ligne-du-lieu.select'
-import {
-  aBougeDepuis,
-  derniereEcriture,
-} from '../../../../implementations/prisma/registre/derniere-ecriture.transfer'
+import { aBougeDepuis } from '../../../../implementations/prisma/registre/a-bouge-depuis.where'
+import { derniereEcriture } from '../../../../implementations/prisma/registre/derniere-ecriture.transfer'
 import { inscriptionPourLaFiche } from '../../../../implementations/prisma/registre/fiche-du-registre.select'
 import { avecIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiants-carto.query'
 import { avecLaPositionAuRegistre } from '../../../../implementations/prisma/registre/position-au-registre.query'

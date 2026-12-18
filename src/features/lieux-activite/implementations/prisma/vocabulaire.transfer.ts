@@ -19,6 +19,7 @@ const pont = <Standard extends string, Coop extends string>(
   const inverse = new Map<Standard, Coop>(
     Object.entries<Standard>(table).flatMap(
       ([coop, standard]): [Standard, Coop][] =>
+        // Stryker disable next-line ArrayDeclaration: Object.entries ne rend que des clés de la table
         estCoop(coop) ? [[standard, coop]] : [],
     ),
   )

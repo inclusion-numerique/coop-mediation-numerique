@@ -121,6 +121,22 @@ describe('lieu à fusionner lu en base', () => {
     )
   })
 
+  it('garde le complément d’adresse d’un lieu sans code INSEE', () => {
+    expect(
+      lieuAFusionnerToDomain(
+        { ...ligne, codeInsee: null, complementAdresse: 'Bâtiment B' },
+        sansRelation,
+      ).adresse,
+    ).toEqual(
+      Adresse({
+        voie: '12 rue de la Paix',
+        commune: 'Reims',
+        code_postal: '51100',
+        complement_adresse: 'Bâtiment B',
+      }),
+    )
+  })
+
   it('lit un lieu inscrit au registre, avec ses champs partageables', () => {
     expect(
       lieuAFusionnerToDomain(

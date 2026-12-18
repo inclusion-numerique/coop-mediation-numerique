@@ -1,6 +1,7 @@
 import {
   Adresse,
   Contact,
+  Courriel,
   DispositifProgrammeNational,
   DispositifProgrammesNationaux,
   FormationsLabels,
@@ -10,6 +11,7 @@ import {
   ModalitesAcces,
   ModalitesAccompagnement,
   Nom,
+  Presentation,
   PrisesEnChargeSpecifiques,
   PublicsSpecifiquementAdresses,
   Service,
@@ -93,6 +95,35 @@ describe('différences entre la fiche de la coop et celle du registre', () => {
     const memeContact = { ...fiche, contact: Contact({}) }
 
     expect(differences(publiee(fiche), publiee(memeContact))).toEqual([])
+  })
+
+  it('ne voit pas de différence entre deux contacts saisis dans un autre ordre', () => {
+    const contact = Contact({
+      telephone: '+33180059880',
+      courriels: [Courriel('accueil@tiers-lieu.fr')],
+    })
+    const memeContact = Contact({
+      courriels: [Courriel('accueil@tiers-lieu.fr')],
+      telephone: '+33180059880',
+    })
+
+    expect(
+      differences(
+        publiee({ ...fiche, contact }),
+        publiee({ ...fiche, contact: memeContact }),
+      ),
+    ).toEqual([])
+  })
+
+  it('signale une présentation apparue au registre', () => {
+    const presentee = {
+      ...fiche,
+      presentation: Presentation({ resume: 'Un tiers-lieu' }),
+    }
+
+    expect(differences(publiee(fiche), publiee(presentee))).toMatchObject([
+      { champ: 'presentation' },
+    ])
   })
 
   it('signale une adresse changée par l’autre source sans la proposer au choix', () => {

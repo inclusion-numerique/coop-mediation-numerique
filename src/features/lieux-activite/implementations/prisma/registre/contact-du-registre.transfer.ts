@@ -8,11 +8,12 @@ import {
   courrielsValides,
   nonVide,
   SEPARATEUR_LISTE,
+  siPresent,
   sitesWebSaisis,
 } from '../../../domain/saisie/saisie'
 
 const estObjet = (valeur: unknown): valeur is Record<string, unknown> =>
-  valeur != null && typeof valeur === 'object' && !Array.isArray(valeur)
+  valeur instanceof Object
 
 const texteDe = (
   source: Record<string, unknown>,
@@ -28,15 +29,13 @@ const courrielsDe = (contact: Record<string, unknown>): readonly Courriel[] => {
   const email = estObjet(courriels) ? courriels['email'] : null
 
   return courrielsValides(
+    // Stryker disable next-line StringLiteral: aucune chaîne de remplacement ne fait un courriel valide
     (typeof email === 'string' ? email : '').split(SEPARATEUR_LISTE),
   )
 }
 
-const telephoneDe = (contact: Record<string, unknown>): Telephone | null => {
-  const telephone = texteDe(contact, 'telephone')
-
-  return telephone == null ? null : Telephone.safe(telephone)
-}
+const telephoneDe = (contact: Record<string, unknown>): Telephone | null =>
+  siPresent(Telephone.safe)(texteDe(contact, 'telephone'))
 
 export const contactDuRegistre = (contact: Prisma.JsonValue): Contact => {
   if (!estObjet(contact)) return Contact({})
