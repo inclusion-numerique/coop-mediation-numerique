@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adresseMainDepuis } from './adresse-main.query'
+import { adresseMainDepuis } from './adresse-main.transfer'
 
 describe('adresseMainDepuis — codes non conformes des sources amont', () => {
   it('reprend l’adresse de la source quand la BAN ne rend rien', () => {
