@@ -31,6 +31,11 @@ const nomComplet = (ligne: LigneEquipe): string | null => {
   return nom === '' ? null : nom
 }
 
+const nomDeLaStructure = ({ structureEmployeuse }: LigneEquipe): string =>
+  structureEmployeuse.type === 'Connue' && structureEmployeuse.nom !== null
+    ? structureEmployeuse.nom
+    : '/'
+
 const icone = (ligne: LigneEquipe): LigneAffichee['icone'] => {
   if (ligne.statut.type === 'Invitation') return 'invitation'
   return profilDe(ligne)?.role === 'ConseillerNumerique'
@@ -67,10 +72,7 @@ export const lignesAffichees = (
         ? 'Invitation en attente'
         : libelleDuRole(profilDe(ligne)?.role ?? null),
     email: ligne.statut.type === 'ProfilSupprime' ? null : ligne.email,
-    structureEmployeuse:
-      ligne.structureEmployeuse.type === 'Connue'
-        ? (ligne.structureEmployeuse.nom ?? '/')
-        : '/',
+    structureEmployeuse: nomDeLaStructure(ligne),
     libelleStatut: libelleStatutMembre(ligne.statut),
     severite: severites.get(ligne.statut.type) ?? 'neutre',
     activite: activite(ligne),
