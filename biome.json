@@ -28,7 +28,8 @@
       },
       "performance": {
         "noReExportAll": "error",
-        "noImgElement": "off"
+        "noImgElement": "off",
+        "noDelete": "error"
       },
       "complexity": {
         "noExtraBooleanCast": "error",
@@ -382,6 +383,16 @@
           },
           "style": {
             "noMagicNumbers": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.steps.ts", "**/*.cucumber.ts"],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noDelete": "off"
           }
         }
       }
