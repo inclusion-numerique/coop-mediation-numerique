@@ -37,7 +37,9 @@ const mediateurComboBox = (
     mediateur ? `${mediateur.nom} (${mediateur.email})` : '',
   itemToKey: cleDe,
   loadSuggestions: async (recherche) => {
-    if (recherche.trim().length < 2) return { items: [] }
+    if (recherche.trim().length < 2) {
+      return { items: [] }
+    }
     const resultat = await inject(
       RECHERCHER_DES_MEDIATEURS_A_AJOUTER_ACTION_KEY,
     )({ coordinateurId, recherche })
@@ -61,7 +63,9 @@ export const AjouterUnMembre = ({
 
   const ajouter = () =>
     demarrer(async () => {
-      if (choisi === null) return
+      if (choisi === null) {
+        return
+      }
       const resultat = await inject(AJOUTER_UN_MEMBRE_ACTION_KEY)({
         utilisateurId: choisi.utilisateurId,
         coordinateurId: equipe.coordinateurId,

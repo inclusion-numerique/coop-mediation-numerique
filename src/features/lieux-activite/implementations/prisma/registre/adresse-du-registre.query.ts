@@ -10,12 +10,16 @@ export const adresseDuRegistre = async (
 ): Promise<number | null> => {
   const { adresse, localisation } = lieu.fiche
 
-  if (adresse == null) return null
+  if (adresse == null) {
+    return null
+  }
 
   const codePostal = codeAdressable(adresse.code_postal)
   const codeInsee = codeAdressable(adresse.code_insee)
 
-  if (codePostal == null || codeInsee == null) return null
+  if (codePostal == null || codeInsee == null) {
+    return null
+  }
 
   const [resolue] = await transaction.$queryRaw<{ id: number | null }[]>`
     SELECT main.trouver_ou_creer_adresse_lieu(

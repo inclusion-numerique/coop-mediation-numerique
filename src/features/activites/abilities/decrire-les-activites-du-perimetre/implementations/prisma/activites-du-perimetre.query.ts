@@ -54,7 +54,9 @@ export const decrireLesActivitesDuPerimetre = async (
   perimetreDesStatistiques: PerimetreDesStatistiques,
 ): Promise<ActivitesDuPerimetre> => {
   const perimetre = perimetreDesActivitesDe(perimetreDesStatistiques)
-  if (perimetre === null || perimetre.mediateurs.length === 0) return AUCUNE
+  if (perimetre === null || perimetre.mediateurs.length === 0) {
+    return AUCUNE
+  }
   const [desEmployeuses, desBornes] = await Promise.all([
     employeuses(perimetre),
     bornes(perimetre),

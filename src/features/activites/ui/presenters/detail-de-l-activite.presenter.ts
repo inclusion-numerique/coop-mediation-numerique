@@ -99,9 +99,15 @@ const lieuDe = (
   affichage: AffichageDeLActivite,
 ): string => {
   const { lieu } = activite
-  if (lieu._tag === 'ADistance') return 'À distance'
-  if (lieu._tag !== 'LieuActivite') return ville(lieu.commune)
-  if (affichage.lieu === null) return 'Non renseigné'
+  if (lieu._tag === 'ADistance') {
+    return 'À distance'
+  }
+  if (lieu._tag !== 'LieuActivite') {
+    return ville(lieu.commune)
+  }
+  if (affichage.lieu === null) {
+    return 'Non renseigné'
+  }
   return affichage.lieu.localite === null
     ? affichage.lieu.nom
     : `${affichage.lieu.nom} · ${affichage.lieu.localite}`
@@ -197,7 +203,9 @@ const demarcheDe = (
   activite: ActiviteDeMediation,
 ): readonly Rubrique[] | null => {
   const { demarche } = activite.thematiques
-  if (demarche === null) return null
+  if (demarche === null) {
+    return null
+  }
   const administratives = demarche.thematiques.map(thematique)
   return [
     {

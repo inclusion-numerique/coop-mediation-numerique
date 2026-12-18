@@ -25,7 +25,9 @@ const classeur = () =>
 
 const feuille = (): Worksheet => {
   const lue = classeur().getWorksheet('Activités de coordination')
-  if (!lue) throw new Error('Onglet absent')
+  if (!lue) {
+    throw new Error('Onglet absent')
+  }
   return lue
 }
 

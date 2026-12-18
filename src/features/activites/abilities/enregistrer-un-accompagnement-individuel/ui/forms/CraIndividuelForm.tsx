@@ -117,24 +117,36 @@ const CraIndividuelForm = ({
   const syncWithCommuneResidenceBeneficiaire = (item: CommuneDuCra) => {
     const communeResidence = form.getFieldValue('beneficiaire.communeResidence')
     const typeLieu = form.getFieldValue('typeLieu')
-    if (communeResidence?.id != null || typeLieu !== 'Domicile') return
+    if (communeResidence?.id != null || typeLieu !== 'Domicile') {
+      return
+    }
     form.setFieldValue('beneficiaire.communeResidence', item)
   }
 
   const syncLieuCommuneDataWithBeneficiaire = () => {
     const lieuCommuneData = form.getFieldValue('lieuCommuneData')
-    if (lieuCommuneData?.id != null) return
+    if (lieuCommuneData?.id != null) {
+      return
+    }
     const communeResidence = form.getFieldValue('beneficiaire.communeResidence')
-    if (communeResidence?.id == null) return
+    if (communeResidence?.id == null) {
+      return
+    }
     form.setFieldValue('lieuCommuneData', communeResidence)
   }
 
   const onSelectBeneficiaire = (beneficiaire: BeneficiaireDuCra) => {
     const typeLieu = form.getFieldValue('typeLieu')
-    if (typeLieu !== 'Domicile') return
+    if (typeLieu !== 'Domicile') {
+      return
+    }
     const lieuCommuneData = form.getFieldValue('lieuCommuneData')
-    if (lieuCommuneData?.id != null) return
-    if (beneficiaire.communeResidence == null) return
+    if (lieuCommuneData?.id != null) {
+      return
+    }
+    if (beneficiaire.communeResidence == null) {
+      return
+    }
     form.setFieldValue('lieuCommuneData', beneficiaire.communeResidence)
   }
 

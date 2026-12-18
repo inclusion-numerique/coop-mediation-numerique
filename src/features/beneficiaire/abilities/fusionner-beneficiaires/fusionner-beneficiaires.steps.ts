@@ -297,7 +297,9 @@ Then(
 )
 
 After(async () => {
-  if (contexte.rdvUserId === undefined) return
+  if (contexte.rdvUserId === undefined) {
+    return
+  }
   await prismaClient.beneficiaire.updateMany({
     where: { rdvUserId: contexte.rdvUserId },
     data: { rdvUserId: null },

@@ -87,8 +87,9 @@ const ajouter = async (
     maintenant: new Date(),
   })
 
-  if (dernier.ajout.success)
+  if (dernier.ajout.success) {
     lieuxDeTest.push(...dernier.ajout.data.lieuxRattaches)
+  }
 }
 
 const lieuSaisi = (partie: Partial<LieuACreer> = {}): LieuACreer => ({
@@ -590,13 +591,14 @@ When('je me détache du lieu décrit', async () => {
     lieu: lieuDecrit(etat.nom),
   })
 
-  if (correle.data !== null)
+  if (correle.data !== null) {
     await detacherDuLieu({
       utilisateurId,
       lieuId: correle.data,
       trace: { userId: utilisateurId },
       maintenant: new Date(),
     })
+  }
 })
 
 Then('je suis rattaché au lieu décrit', async () => {
@@ -685,7 +687,9 @@ After(async () => {
   etat.utilisateurs = []
   delete etat.lieuConnuId
   delete etat.commune
-  if (noms.length === 0 && utilisateurs.length === 0) return
+  if (noms.length === 0 && utilisateurs.length === 0) {
+    return
+  }
 
   const lieux = await prismaClient.lieuInclusion.findMany({
     where: { nom: { in: noms } },

@@ -81,8 +81,9 @@ export const exporterLesMembres =
   }): Promise<
     Result<readonly MembreAExporter<LigneEquipe>[], EchecDeExporterLesMembres>
   > => {
-    if (!peutConsulterLEquipe(lecteur)(coordinateurId))
+    if (!peutConsulterLEquipe(lecteur)(coordinateurId)) {
       return failure(ConsultationNonAutorisee())
+    }
 
     const lignes = await lireLesMembresAExporter({
       coordinateurId,

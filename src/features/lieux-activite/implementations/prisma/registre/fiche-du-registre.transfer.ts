@@ -38,7 +38,9 @@ export const adresseDeLInscription = (
 ): Adresse | null => {
   const { adresse, complementAdresse } = inscription
 
-  if (adresse == null) return null
+  if (adresse == null) {
+    return null
+  }
 
   const complement = complementAdresseSaisi(complementAdresse)
   const candidate = {

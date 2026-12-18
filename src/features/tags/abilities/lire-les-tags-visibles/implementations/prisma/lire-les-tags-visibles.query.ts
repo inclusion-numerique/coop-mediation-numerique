@@ -18,7 +18,9 @@ export const lireLesTagsVisibles = async ({
   readonly acteur: Acteur
   readonly tagIds: readonly TagId[]
 }): Promise<readonly Tag[]> => {
-  if (tagIds.length === 0) return []
+  if (tagIds.length === 0) {
+    return []
+  }
 
   const lignes = await prismaClient.$queryRaw<TagRow[]>`
     SELECT ${COLONNES_DU_TAG}

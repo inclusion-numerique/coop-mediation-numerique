@@ -81,7 +81,9 @@ const Illustration = ({
       }
     | undefined
 }) => {
-  if (extra?.illustration == null) return null
+  if (extra?.illustration == null) {
+    return null
+  }
   return typeof extra.illustration === 'string' ? (
     <img
       width={56}
@@ -223,7 +225,7 @@ export const Checkbox = <T,>({
     },
   }))
 
-  if (!legend && isSingleCheckbox)
+  if (!legend && isSingleCheckbox) {
     return cases.map((proprietes) => (
       <Case
         key={proprietes.id}
@@ -232,6 +234,7 @@ export const Checkbox = <T,>({
         erreur={message}
       />
     ))
+  }
 
   return (
     <fieldset

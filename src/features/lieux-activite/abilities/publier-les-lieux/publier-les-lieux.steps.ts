@@ -83,7 +83,9 @@ Given('un lieu partagé où exerce un médiateur visible', async () => {
 })
 
 const lieuSeme = (): string => {
-  if (semis.lieuId === undefined) throw new Error('Aucun lieu semé')
+  if (semis.lieuId === undefined) {
+    throw new Error('Aucun lieu semé')
+  }
   return semis.lieuId
 }
 
@@ -206,14 +208,19 @@ After(async () => {
   delete semis.mediateurId
   delete semis.userId
   delete semis.moisson
-  if (!lieuId) return
+  if (!lieuId) {
+    return
+  }
 
   await prismaClient.mediateurEnActivite.deleteMany({
     where: { structureId: lieuId },
   })
   await effacerDuRegistre([lieuId])
   await prismaClient.lieuInclusion.deleteMany({ where: { id: lieuId } })
-  if (mediateurId)
+  if (mediateurId) {
     await prismaClient.mediateur.deleteMany({ where: { id: mediateurId } })
-  if (userId) await prismaClient.user.deleteMany({ where: { id: userId } })
+  }
+  if (userId) {
+    await prismaClient.user.deleteMany({ where: { id: userId } })
+  }
 })

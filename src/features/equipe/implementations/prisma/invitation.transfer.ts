@@ -43,10 +43,12 @@ export const toInvitation = (row: InvitationRow): Invitation => {
     renvoyeeLe: row.renvoyee,
   }
 
-  if (row.acceptee != null)
+  if (row.acceptee != null) {
     return { ...socle, statut: 'Acceptee', accepteeLe: row.acceptee }
-  if (row.refusee != null)
+  }
+  if (row.refusee != null) {
     return { ...socle, statut: 'Refusee', refuseeLe: row.refusee }
+  }
   return { ...socle, statut: 'EnAttente' }
 }
 

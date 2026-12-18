@@ -78,10 +78,14 @@ const StatisticsTooltip = <T extends object>({
     cursor={{ fill: 'var(--background-alt-blue-france)' }}
     labelFormatter={(label, payload) => {
       const labelAsString = `${label}`
-      if (!tooltipLabelDataKey) return labelAsString
+      if (!tooltipLabelDataKey) {
+        return labelAsString
+      }
 
       const ligne: unknown = payload[0]?.payload
-      if (typeof ligne !== 'object' || ligne === null) return labelAsString
+      if (typeof ligne !== 'object' || ligne === null) {
+        return labelAsString
+      }
 
       return `${valeurDe(ligne, tooltipLabelDataKey)}` || null
     }}
@@ -227,7 +231,7 @@ export const MonthChart = ({
     </ChartTitle>
   )
 
-  if (runningTotal == null)
+  if (runningTotal == null) {
     return (
       <>
         <div className="fr-grid-row fr-mb-8v fr-align-items-center">
@@ -236,6 +240,7 @@ export const MonthChart = ({
         {graphique('mois')}
       </>
     )
+  }
 
   return (
     <Onglets valeur={cumul} onglets={ONGLETS} onChange={setCumul}>

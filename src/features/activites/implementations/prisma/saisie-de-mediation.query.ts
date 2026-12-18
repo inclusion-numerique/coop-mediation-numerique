@@ -49,7 +49,9 @@ export const activiteDeMediationDuMediateur: ActiviteDeMediationDuMediateur =
         },
       },
     })
-    if (activite === null) return null
+    if (activite === null) {
+      return null
+    }
 
     const orphelins = await anonymesOrphelinsDe(id)
 

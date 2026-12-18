@@ -50,7 +50,9 @@ const tagsToRemove = async (
   const image = images.find(
     ({ name }) => name === imageNameForBranch(webAppImagePrefix, branch),
   )
-  if (!image) return []
+  if (!image) {
+    return []
+  }
   const tags = await listImageTags(image.id)
   return tagsBeyondTheMostRecent(tags, kept).map((tag) => ({
     kind: 'tag',
@@ -119,7 +121,9 @@ export const pruneRegistry = new Command()
       `${orphans.length} orphan image(s), ${oldTags.length} old tag(s) of main and dev${apply ? '' : ' (dry run)'}`,
     )
 
-    if (!apply) return
+    if (!apply) {
+      return
+    }
 
     await removals.reduce<Promise<void>>(
       (previous, removal) => previous.then(() => remove(removal)),

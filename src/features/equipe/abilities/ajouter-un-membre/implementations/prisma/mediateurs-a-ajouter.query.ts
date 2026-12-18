@@ -30,7 +30,9 @@ export const mediateursAAjouter = async ({
   readonly recherche: string
 }): Promise<readonly MediateurAAjouter[]> => {
   const equipe = CoordinateurId.safe(coordinateurId)
-  if (equipe === null) return []
+  if (equipe === null) {
+    return []
+  }
 
   const trouves = await prismaClient.mediateur.findMany({
     where: {
@@ -77,7 +79,9 @@ export const equipeAComplementer = async (
   utilisateurId: string,
 ): Promise<EquipeAComplementer | null> => {
   const id = UtilisateurId.safe(utilisateurId)
-  if (id === null) return null
+  if (id === null) {
+    return null
+  }
 
   const coordinateur = await prismaClient.user.findUnique({
     where: { id },
@@ -90,7 +94,9 @@ export const equipeAComplementer = async (
     },
   })
 
-  if (coordinateur?.coordinateur == null) return null
+  if (coordinateur?.coordinateur == null) {
+    return null
+  }
 
   return {
     coordinateurId: CoordinateurId(coordinateur.coordinateur.id),

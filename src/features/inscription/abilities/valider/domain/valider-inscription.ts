@@ -61,11 +61,18 @@ export const validerInscription = ({
   readonly faits: FaitsInscription
   readonly maintenant: Date
 }): Result<ValidationAEnregistrer, EchecDeValider> => {
-  if (profil === null) return failure(ProfilNonChoisi(userId))
-  if (dejaValidee) return failure(InscriptionDejaValidee(userId))
-  if (doitRenseignerSonEmployeuse({ profil, aUneEmployeuse }))
+  if (profil === null) {
+    return failure(ProfilNonChoisi(userId))
+  }
+  if (dejaValidee) {
+    return failure(InscriptionDejaValidee(userId))
+  }
+  if (doitRenseignerSonEmployeuse({ profil, aUneEmployeuse })) {
     return failure(EmployeuseInconnue(userId))
-  if (!compteDeRoleExiste) return failure(CompteDeRoleIntrouvable(userId))
+  }
+  if (!compteDeRoleExiste) {
+    return failure(CompteDeRoleIntrouvable(userId))
+  }
 
   return success({
     userId,

@@ -116,7 +116,9 @@ const BeneficiaireFusionDoublons = ({
     const newFusionItems = new Map(fusionItems)
     const existingItem = newFusionItems.get(id)
 
-    if (!existingItem) return
+    if (!existingItem) {
+      return
+    }
 
     existingItem.selected = !existingItem.selected
     setFusionItems(newFusionItems)
@@ -126,7 +128,9 @@ const BeneficiaireFusionDoublons = ({
     const newFusionItems = new Map(fusionItems)
     const existingItem = newFusionItems.get(id)
 
-    if (!existingItem || existingItem.keep === keep) return
+    if (!existingItem || existingItem.keep === keep) {
+      return
+    }
 
     existingItem.keep = keep
     setFusionItems(newFusionItems)
@@ -198,7 +202,9 @@ const BeneficiaireFusionDoublons = ({
       {duplicates.map((duplicate, rang) => {
         const fusionItem = fusionItems.get(duplicate.id)
 
-        if (!fusionItem) return null
+        if (!fusionItem) {
+          return null
+        }
 
         const { selected, keep } = fusionItem
         const checkboxId = `select-duplicate-${duplicate.id}`
@@ -351,11 +357,17 @@ const formatDisplayName = (
   nom?: string | null,
   prenom?: string | null,
 ): string => {
-  if (!nom && !prenom) return 'Nom non renseigné'
+  if (!nom && !prenom) {
+    return 'Nom non renseigné'
+  }
 
-  if (!nom) return prenom ?? 'Nom non renseigné'
+  if (!nom) {
+    return prenom ?? 'Nom non renseigné'
+  }
 
-  if (!prenom) return nom
+  if (!prenom) {
+    return nom
+  }
 
   return `${prenom} ${nom}`
 }

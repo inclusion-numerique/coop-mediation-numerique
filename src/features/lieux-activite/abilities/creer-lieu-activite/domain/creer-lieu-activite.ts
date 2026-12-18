@@ -54,7 +54,9 @@ export const creerLieuActivite =
     readonly mediateurId: MediateurId | null
     readonly maintenant: Date
   }): Promise<Result<LieuActiviteCree, EchecDeCreerLieuActivite>> => {
-    if (mediateurId == null) return failure(MediateurRequis())
+    if (mediateurId == null) {
+      return failure(MediateurRequis())
+    }
 
     const creation: LieuCree = {
       destination: await destinationDuLieu(lieuxAuMemeEndroit)(lieu),

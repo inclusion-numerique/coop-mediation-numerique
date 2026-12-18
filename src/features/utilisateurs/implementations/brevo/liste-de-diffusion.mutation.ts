@@ -48,7 +48,9 @@ export const retirerDeLaListe = brevoApiThrottle(
         { headers: enTetes() },
       )
       .catch((erreur: unknown) => {
-        if (!sontAbsentsDeLaListe(erreur)) throw erreur
+        if (!sontAbsentsDeLaListe(erreur)) {
+          throw erreur
+        }
       })
   },
 )
@@ -56,6 +58,8 @@ export const retirerDeLaListe = brevoApiThrottle(
 export const inscrireLeContactALaListe = async (
   contact: ContactAImporter,
 ): Promise<void> => {
-  if (!brevoActif()) return
+  if (!brevoActif()) {
+    return
+  }
   await importerDansLaListe([contact])
 }

@@ -134,7 +134,9 @@ After(async () => {
   etat.mediateurs = {}
   delete etat.demandeur
   delete etat.resultat
-  if (utilisateurs.length === 0) return
+  if (utilisateurs.length === 0) {
+    return
+  }
   const proprietaires = { userId: { in: [...utilisateurs] } }
   await prismaClient.mediateurCoordonne.deleteMany({
     where: {

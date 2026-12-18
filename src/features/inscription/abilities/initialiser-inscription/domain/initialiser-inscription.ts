@@ -41,8 +41,9 @@ export const initialiserInscription =
     const dispositif = await lireLeDispositif(userId)
     const profilDuDispositif = profilDepuisDispositif(dispositif)
 
-    if (profilDuDispositif !== null)
+    if (profilDuDispositif !== null) {
       await enregistrerLeProfil({ userId, profil: profilDuDispositif })
+    }
 
     const { data: roleCoordinateur } = await garantirLeRoleCoordinateur({
       utilisateurId: userId,
@@ -51,7 +52,9 @@ export const initialiserInscription =
     const mediateurGaranti =
       dispositif.estConseillerNumerique && !dispositif.estCoordinateur
 
-    if (mediateurGaranti) await garantirLeMediateur(userId)
+    if (mediateurGaranti) {
+      await garantirLeMediateur(userId)
+    }
 
     const { siret, aUneEmployeuse } = await lireLeSiretARattacher(userId)
 

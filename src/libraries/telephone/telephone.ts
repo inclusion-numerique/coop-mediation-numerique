@@ -22,8 +22,12 @@ const parPaires = (chiffres: string): string =>
 export const telephoneDisplayString = (telephone: string): string => {
   const compact = telephone.replace(/[\s()./-]/g, '')
   const national = compact.match(INDICATIF_NATIONAL)
-  if (national) return parPaires(`0${national[1]}`)
-  if (/^0\d{9}$/.test(compact)) return parPaires(compact)
+  if (national) {
+    return parPaires(`0${national[1]}`)
+  }
+  if (/^0\d{9}$/.test(compact)) {
+    return parPaires(compact)
+  }
   const parsed = parsePhoneNumberFromString(compact)
   return parsed?.isValid() ? parsed.formatInternational() : telephone
 }

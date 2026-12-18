@@ -37,7 +37,9 @@ const semes = new Map<string, ClientSeme>()
 
 export const clientSeme = (nom: string): ClientSeme => {
   const seme = semes.get(nom)
-  if (seme === undefined) throw new Error(`Aucun client API semé : ${nom}`)
+  if (seme === undefined) {
+    throw new Error(`Aucun client API semé : ${nom}`)
+  }
   return seme
 }
 
@@ -67,7 +69,9 @@ export const semerUnClientApi = async ({
       validite: { debut: jour(debut), fin: fin === null ? null : jour(fin) },
     },
   })
-  if (!creation.success) throw new Error(`Client API non semé : ${nom}`)
+  if (!creation.success) {
+    throw new Error(`Client API non semé : ${nom}`)
+  }
   const seme = { id: creation.data.client.id, secret: creation.data.secret }
   retenirLeClient(nom, seme)
   return seme

@@ -111,7 +111,9 @@ export const validiteDuHtml = ({
       mkdirSync(dossier, { recursive: true })
     },
     onTestRunEnd: () => {
-      if (!existsSync(dossier)) return
+      if (!existsSync(dossier)) {
+        return
+      }
       if (!javaObligatoire && !javaEstInstalle()) {
         process.stdout.write('\nHTML non validé : java est introuvable\n')
         return
@@ -119,7 +121,9 @@ export const validiteDuHtml = ({
 
       const defauts = defautsDuHtml(dossier)
       writeFileSync(join(bilan, 'html.txt'), defauts.join('\n'))
-      if (defauts.length === 0) return
+      if (defauts.length === 0) {
+        return
+      }
 
       process.stdout.write(
         `\n${defauts.length} erreurs HTML\n${defauts.join('\n')}\n`,

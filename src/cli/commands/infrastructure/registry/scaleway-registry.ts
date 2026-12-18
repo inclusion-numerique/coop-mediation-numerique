@@ -96,7 +96,9 @@ const ignoringAlreadyGone = (deletion: Promise<unknown>): Promise<void> =>
   deletion.then(
     () => undefined,
     (error: unknown) => {
-      if (alreadyGone(error)) return
+      if (alreadyGone(error)) {
+        return
+      }
       throw error
     },
   )

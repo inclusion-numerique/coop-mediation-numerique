@@ -48,8 +48,12 @@ const valeursInitiales: Valeurs = { membres: [], recherche: null }
 const pasDeSoumissionDepuisLaRecherche = (
   evenement: KeyboardEvent<HTMLFormElement>,
 ) => {
-  if (evenement.key === 'Enter' && evenement.target instanceof HTMLInputElement)
+  if (
+    evenement.key === 'Enter' &&
+    evenement.target instanceof HTMLInputElement
+  ) {
     evenement.preventDefault()
+  }
 }
 
 const mesurerLEquipe: Mesurer<MesureDeLEquipe> = mesurer

@@ -9,7 +9,9 @@ export const garantirLeMediateur =
       where: { userId },
       select: { id: true },
     })
-    if (existant) return
+    if (existant) {
+      return
+    }
 
     await prismaClient.$transaction(async (transaction) => {
       await transaction.mediateur.create({

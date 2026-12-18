@@ -19,7 +19,9 @@ export const recalculerLesPremiersAccompagnements = async (
   transaction: TransactionPrisma,
   beneficiaireIds: readonly string[],
 ): Promise<void> => {
-  if (beneficiaireIds.length === 0) return
+  if (beneficiaireIds.length === 0) {
+    return
+  }
 
   const [actuels, plusAnciens] = await Promise.all([
     transaction.$queryRaw<Accompagnement[]>`

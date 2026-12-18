@@ -106,7 +106,9 @@ const accompagnementSuivi = (): ActiviteConsultee => ({
 })
 
 const atelierMixte = (): ActiviteConsultee => {
-  if (!anonymes.success) throw new Error(anonymes.error._tag)
+  if (!anonymes.success) {
+    throw new Error(anonymes.error._tag)
+  }
   return {
     activite: {
       _tag: 'Collectif',

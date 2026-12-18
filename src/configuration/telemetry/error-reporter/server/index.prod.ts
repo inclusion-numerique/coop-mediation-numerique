@@ -17,8 +17,9 @@ const identifiantDuContexte = (): string | undefined => {
 const etiqueter =
   (identifiant: unknown) =>
   (scope: Sentry.Scope): void => {
-    if (typeof identifiant === 'string')
+    if (typeof identifiant === 'string') {
       scope.setTag(ETIQUETTE_DE_LA_REQUETE, identifiant)
+    }
   }
 
 const sentry = createSentryReporter({ getScope })

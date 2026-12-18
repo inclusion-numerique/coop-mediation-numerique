@@ -83,7 +83,9 @@ export const prendreRendezVousAction = actionBuilder(
         maintenant: new Date(),
       })
 
-      if (!resultat.success) return resultat
+      if (!resultat.success) {
+        return resultat
+      }
 
       const refus = resultat.data.miseAJourDeLUsager?.refus ?? []
 

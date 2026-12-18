@@ -111,7 +111,9 @@ const sectionEquipe = async (
   maintenant: Date,
 ): Promise<ReactNode> => {
   const coordinateur = coordinateurDe(fiche.rattachements)
-  if (coordinateur === null) return null
+  if (coordinateur === null) {
+    return null
+  }
 
   const administrateur = await authenticateUser()
   const membres = await listerLesMembres({
@@ -128,7 +130,9 @@ const sectionEquipe = async (
     ...requeteDeLaListe(searchParams),
   })
 
-  if (!membres.success) return null
+  if (!membres.success) {
+    return null
+  }
 
   return (
     <ListeDeLEquipe
@@ -152,7 +156,9 @@ const sectionEquipe = async (
 
 const sectionLieux = async (fiche: FicheUtilisateur): Promise<ReactNode> => {
   const mediateur = mediateurDe(fiche.rattachements)
-  if (mediateur === null) return null
+  if (mediateur === null) {
+    return null
+  }
 
   return (
     <LieuxDActiviteEnAdministration
@@ -169,7 +175,9 @@ const sectionLieux = async (fiche: FicheUtilisateur): Promise<ReactNode> => {
 const activitesDeCoordinationEnCumul = async (
   coordinateurId: string | null,
 ) => {
-  if (coordinateurId === null) return null
+  if (coordinateurId === null) {
+    return null
+  }
 
   const presentees = activitesDeCoordinationPresentees(
     (
@@ -193,7 +201,9 @@ const sectionStatistiques = async (
   const perimetre = perimetreDeLUtilisateur(
     await utilisateurDeLaSessionParId(fiche.id),
   )
-  if (perimetre === null) return null
+  if (perimetre === null) {
+    return null
+  }
 
   const coordinateur = coordinateurDe(fiche.rattachements)
   const demande = {
@@ -251,13 +261,17 @@ const Page = async (props: {
 
   const maintenant = new Date()
   const utilisateurId = UtilisateurId.safe(id)
-  if (utilisateurId === null) notFound()
+  if (utilisateurId === null) {
+    notFound()
+  }
 
   const fiche = await ficheUtilisateur({
     utilisateurId,
     maintenant,
   })
-  if (fiche === null) notFound()
+  if (fiche === null) {
+    notFound()
+  }
 
   const mediateur = mediateurDe(fiche.rattachements)
 

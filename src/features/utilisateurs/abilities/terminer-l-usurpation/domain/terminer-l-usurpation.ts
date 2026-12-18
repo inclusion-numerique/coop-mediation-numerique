@@ -14,10 +14,14 @@ export const terminerLUsurpation =
     readonly empreinte: string
   }): Promise<Result<SessionRendue, EchecDeTerminerLUsurpation>> => {
     const session = await lireLaSession(empreinte)
-    if (session === null) return failure(AucuneUsurpationEnCours())
+    if (session === null) {
+      return failure(AucuneUsurpationEnCours())
+    }
 
     const usurpateur = usurpateurARetrouver(session)
-    if (!usurpateur.success) return usurpateur
+    if (!usurpateur.success) {
+      return usurpateur
+    }
 
     const usurpateurId = usurpateur.data
     const nom = await rendreLaSession({ empreinte, usurpateurId })

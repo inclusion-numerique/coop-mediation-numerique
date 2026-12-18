@@ -19,7 +19,9 @@ const toSortField = (value: string): ColonneTriableDesBeneficiaires => {
   const field = colonnesTriablesDesBeneficiaires.find(
     (candidate) => candidate === value,
   )
-  if (!field) throw new Error(`Champ de tri inconnu : ${value}`)
+  if (!field) {
+    throw new Error(`Champ de tri inconnu : ${value}`)
+  }
   return field
 }
 

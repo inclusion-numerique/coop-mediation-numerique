@@ -143,13 +143,14 @@ export const ecrituresDansMain = async (
 ): Promise<readonly EcritureDansMain[]> => {
   const instructions = await instructionsDe(sql)
 
-  if (instructions instanceof Error)
+  if (instructions instanceof Error) {
     return [
       {
         ligne: 1,
         instruction: `illisible par PostgreSQL : ${instructions.message}`,
       },
     ]
+  }
 
   return instructions
     .filter(({ stmt }) => ecritDansMain(stmt))

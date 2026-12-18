@@ -91,18 +91,23 @@ export const nomAffiche = ({ prenom, nom }: Identite): string =>
   'Bénéficiaire anonyme'
 
 const equipementAffiche = (equipement: Equipement): string => {
-  if (equipement._tag === 'AucunMateriel') return materielLabels.Aucun
-  if (equipement._tag === 'NonRenseigne') return ''
+  if (equipement._tag === 'AucunMateriel') {
+    return materielLabels.Aucun
+  }
+  if (equipement._tag === 'NonRenseigne') {
+    return ''
+  }
   return equipement.materiels
     .map((materiel) => valeurDe(materielLabels)(materiel))
     .join(SAUT_DE_LIGNE)
 }
 
 const niveauAffiche = (activite: ActiviteExportee): string => {
-  if (activite._tag === 'Individuel')
+  if (activite._tag === 'Individuel') {
     return activite.autonomie === null
       ? ''
       : `${valeurDe(autonomieStars)(activite.autonomie)}/${autonomieValues.length}`
+  }
   return activite.niveau === null
     ? ''
     : `${valeurDe(niveauAtelierStars)(activite.niveau)}/${niveauAtelierValues.length}`

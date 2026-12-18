@@ -27,8 +27,9 @@ const pageCalme = async (echeance: number): Promise<void> => {
   const changement = prochainChangement()
   const issue = await Promise.race([pause(CALME_EN_MS), changement.promise])
   changement.arreter()
-  if (issue === 'change' && performance.now() < echeance)
+  if (issue === 'change' && performance.now() < echeance) {
     await pageCalme(echeance)
+  }
 }
 
 const imagesChargees = () =>
@@ -41,18 +42,24 @@ const pagePrete = () => pageCalme(performance.now() + ATTENTE_MAXIMALE_EN_MS)
 
 const afficherLaPageEntiere = async (): Promise<void> => {
   const hauteur = document.documentElement.scrollHeight
-  if (hauteur <= window.innerHeight) return
+  if (hauteur <= window.innerHeight) {
+    return
+  }
   await page.viewport(window.innerWidth, hauteur)
   await imagesChargees()
   await pagePrete()
 }
 
 const ignorerUneNouvelleStory = (erreur: Error) => {
-  if (!SANS_REFERENCE.test(erreur.message)) throw erreur
+  if (!SANS_REFERENCE.test(erreur.message)) {
+    throw erreur
+  }
 }
 
 afterEach(async ({ task }) => {
-  if (task.result?.state === 'fail') return
+  if (task.result?.state === 'fail') {
+    return
+  }
 
   await document.fonts.ready
   await userEvent.unhover(document.body)

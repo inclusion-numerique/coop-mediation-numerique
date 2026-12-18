@@ -68,7 +68,9 @@ export const RechercheEnLigne = ({
     saisie: string,
     trouveesEnPlus: number,
   ): string | undefined => {
-    if (troncature === undefined) return undefined
+    if (troncature === undefined) {
+      return undefined
+    }
     const enRecherche = saisie.trim() !== ''
     const nombre = enRecherche
       ? trouveesEnPlus

@@ -35,13 +35,15 @@ export const TypesDePublicsAccueillisFields = withForm({
         listeners={{
           onChange: ({ value }) => {
             const publics = form.state.values.publicsSpecifiquementAdresses
-            if (value === true)
+            if (value === true) {
               return form.setFieldValue(
                 'publicsSpecifiquementAdresses',
                 tousLesPublics,
               )
-            if (sontTousCoches(publics))
+            }
+            if (sontTousCoches(publics)) {
               form.setFieldValue('publicsSpecifiquementAdresses', [])
+            }
           },
         }}
       >
@@ -62,10 +64,12 @@ export const TypesDePublicsAccueillisFields = withForm({
         listeners={{
           onChange: ({ value }) => {
             const toutPublic = form.state.values.toutPublic === true
-            if (sontTousCoches(value) && !toutPublic)
+            if (sontTousCoches(value) && !toutPublic) {
               return form.setFieldValue('toutPublic', true)
-            if (!sontTousCoches(value) && toutPublic)
+            }
+            if (!sontTousCoches(value) && toutPublic) {
               form.setFieldValue('toutPublic', null)
+            }
           },
         }}
       >

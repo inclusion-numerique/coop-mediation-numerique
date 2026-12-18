@@ -35,14 +35,17 @@ export const listerLesMembres =
     readonly pageSize: PageSize
     readonly maintenant: Date
   }): Promise<Result<MembresDeLEquipe, EchecDeListerLesMembres>> => {
-    if (!peutConsulterLEquipe(lecteur)(coordinateurId))
+    if (!peutConsulterLEquipe(lecteur)(coordinateurId)) {
       return failure(ConsultationNonAutorisee())
+    }
 
     const [coordinateur, commune] = await Promise.all([
       lireLeCoordinateur(coordinateurId),
       lireLaCommuneDuCoordinateur(coordinateurId),
     ])
-    if (coordinateur === null) return failure(CoordinateurIntrouvable())
+    if (coordinateur === null) {
+      return failure(CoordinateurIntrouvable())
+    }
 
     const departementCode =
       commune === null

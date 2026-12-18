@@ -25,10 +25,14 @@ export const ModaleDeSuppression = () => {
 
   const texte = tag === null ? null : texteDeSuppression(tag.portee, tag.nom)
 
-  if (tag === null || texte === null) return null
+  if (tag === null || texte === null) {
+    return null
+  }
 
   const supprimer = async () => {
-    if (enCours) return
+    if (enCours) {
+      return
+    }
 
     setEnCours(true)
     const resultat = await inject(SUPPRIMER_UN_TAG_ACTION_KEY)({

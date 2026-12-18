@@ -36,9 +36,12 @@ export const fusionnerBeneficiaires =
       maintenant,
     })
 
-    if (source === null) return failure(BeneficiaireSourceIntrouvable(sourceId))
-    if (destination === null)
+    if (source === null) {
+      return failure(BeneficiaireSourceIntrouvable(sourceId))
+    }
+    if (destination === null) {
       return failure(BeneficiaireDestinationIntrouvable(destinationId))
+    }
 
     const fusion: FusionDeBeneficiaires = {
       sourceId,

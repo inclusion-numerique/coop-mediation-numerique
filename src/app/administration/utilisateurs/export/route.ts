@@ -28,7 +28,9 @@ export const GET = async (request: NextRequest) => {
     empreinteDeSessionDesCookies(request.cookies),
   )
 
-  if (auteur?.role !== 'Admin') return new Response(null, { status: 403 })
+  if (auteur?.role !== 'Admin') {
+    return new Response(null, { status: 403 })
+  }
 
   const valeurs = filtresDesUtilisateurs.charger(request.nextUrl.searchParams)
   const filtres = filtresUtilisateursDesFiltres(valeurs)

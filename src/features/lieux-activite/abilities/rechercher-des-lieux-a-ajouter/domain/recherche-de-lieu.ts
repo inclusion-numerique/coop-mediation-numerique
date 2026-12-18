@@ -14,7 +14,9 @@ const sansEspaces = (texte: string): string => texte.replace(/\s/g, '')
 const rechercheDeLieu = (texte: string): RechercheDeLieu => {
   const terme = TermeDeRecherche.safe(texte)
 
-  if (terme == null) return { _tag: 'TropCourte' }
+  if (terme == null) {
+    return { _tag: 'TropCourte' }
+  }
 
   return SIREN_OU_SIRET.test(sansEspaces(terme))
     ? {

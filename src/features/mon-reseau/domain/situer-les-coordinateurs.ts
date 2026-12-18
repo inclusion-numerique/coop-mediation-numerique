@@ -30,8 +30,9 @@ const situerLaMediation = (mediation: MediationAvecCommunes): Mediation => ({
 const situerLeProfil = (
   profil: ProfilActeur<CoordinateurAvecCommune>,
 ): ProfilActeur => {
-  if (profil._tag === 'Mediateur')
+  if (profil._tag === 'Mediateur') {
     return { ...profil, mediation: situerLaMediation(profil.mediation) }
+  }
   return {
     ...profil,
     mediation:

@@ -15,11 +15,12 @@ export const detacherDesEquipes =
     readonly compte: CompteADetacher
     readonly maintenant: Date
   }): Promise<Result<DetachementEffectue, never>> => {
-    if (compte._tag === 'SansEquipe')
+    if (compte._tag === 'SansEquipe') {
       return success({
         _tag: 'SansEquipe',
         bilan: { invitationsSupprimees: 0, appartenancesRetirees: 0 },
       })
+    }
 
     const detachement: Detachement = { compte, retireesLe: maintenant }
 

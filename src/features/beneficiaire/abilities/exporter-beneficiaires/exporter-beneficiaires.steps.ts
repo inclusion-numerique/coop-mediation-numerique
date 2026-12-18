@@ -31,7 +31,9 @@ const contexte: {
 
 const exportedNoms = (book: Workbook | undefined): string[] => {
   const worksheet = book?.getWorksheet('Bénéficiaires')
-  if (!worksheet) return []
+  if (!worksheet) {
+    return []
+  }
 
   const headerRowNumber = worksheet
     .getColumn(1)
@@ -42,9 +44,13 @@ const exportedNoms = (book: Workbook | undefined): string[] => {
 
   const noms: string[] = []
   worksheet.eachRow((row, rowNumber) => {
-    if (rowNumber <= headerRowNumber) return
+    if (rowNumber <= headerRowNumber) {
+      return
+    }
     const nom = row.getCell(1).value
-    if (nom != null && String(nom).trim() !== '') noms.push(String(nom))
+    if (nom != null && String(nom).trim() !== '') {
+      noms.push(String(nom))
+    }
   })
   return noms
 }

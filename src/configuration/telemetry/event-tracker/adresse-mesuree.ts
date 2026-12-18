@@ -21,7 +21,9 @@ const cheminMesure = ({ pathname }: URL): string =>
   masquerLesLiensPersonnels(pathname).replace(IDENTIFIANT, '[id]')
 
 export const adresseMesuree = (adresse: string): string => {
-  if (!URL.canParse(adresse)) return ''
+  if (!URL.canParse(adresse)) {
+    return ''
+  }
 
   const url = new URL(adresse)
   return `${url.origin}${cheminMesure(url)}${parametresMesures(url)}`

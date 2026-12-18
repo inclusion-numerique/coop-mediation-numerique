@@ -18,11 +18,13 @@ export const garantirLeRoleCoordinateurDuDispositif =
   }: {
     readonly utilisateurId: UtilisateurId
   }): Promise<Result<GarantieDuRoleCoordinateur, never>> => {
-    if (await aLeRoleCoordinateur(utilisateurId))
+    if (await aLeRoleCoordinateur(utilisateurId)) {
       return success({ _tag: 'DejaCoordinateur' })
+    }
 
-    if (!(await coordonneDansLeDispositif(utilisateurId)))
+    if (!(await coordonneDansLeDispositif(utilisateurId))) {
       return success({ _tag: 'HorsDuDispositif' })
+    }
 
     await creerLeRoleCoordinateur(utilisateurId)
 

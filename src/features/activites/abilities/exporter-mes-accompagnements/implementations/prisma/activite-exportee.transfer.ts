@@ -131,7 +131,9 @@ const equipementDe = (
   materiel: ActiviteExporteeRow['materiel'],
 ): Equipement => {
   const materiels = materiel.filter((valeur) => valeur !== 'Aucun')
-  if (materiels.length < materiel.length) return { _tag: 'AucunMateriel' }
+  if (materiels.length < materiel.length) {
+    return { _tag: 'AucunMateriel' }
+  }
   const [premier, ...autres] = materiels.map((valeur) => Materiel(valeur))
   return premier === undefined
     ? { _tag: 'NonRenseigne' }
@@ -139,7 +141,9 @@ const equipementDe = (
 }
 
 const orientationDe = (ligne: ActiviteExporteeRow): Orientation => {
-  if (ligne.orienteVersStructure === null) return { _tag: 'NonRenseignee' }
+  if (ligne.orienteVersStructure === null) {
+    return { _tag: 'NonRenseignee' }
+  }
   return ligne.orienteVersStructure
     ? {
         _tag: 'Oriente',

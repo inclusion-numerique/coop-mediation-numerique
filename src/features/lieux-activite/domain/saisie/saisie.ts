@@ -57,7 +57,9 @@ export const presentationSaisie = (
   const resumeSaisi = nonVide(resume)
   const detailSaisi = nonVide(detail)
 
-  if (resumeSaisi == null && detailSaisi == null) return null
+  if (resumeSaisi == null && detailSaisi == null) {
+    return null
+  }
 
   return Presentation.safe({
     ...(resumeSaisi == null ? {} : { resume: resumeSaisi }),

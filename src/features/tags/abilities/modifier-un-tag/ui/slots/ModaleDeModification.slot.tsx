@@ -30,7 +30,9 @@ export const ModificationDUnTag = createDynamicModal<TagAffiche | null>({
 })
 
 const VisibiliteDuTag = ({ tag }: { tag: TagAffiche }) => {
-  if (tag.portee === 'National') return null
+  if (tag.portee === 'National') {
+    return null
+  }
 
   const apparence = APPARENCE_DE_VISIBILITE[tag.portee]
 

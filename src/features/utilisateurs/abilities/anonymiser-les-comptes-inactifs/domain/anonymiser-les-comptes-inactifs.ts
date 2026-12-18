@@ -34,7 +34,9 @@ const avertir = async (
     prenom: compte.prenom,
     dateDeSuppression,
   })
-  if (!avertissement.success) return echec(avertissement.error.cause)
+  if (!avertissement.success) {
+    return echec(avertissement.error.cause)
+  }
 
   const note = await noterLAvertissement(compte.id, maintenant)
   return note.success ? FAIT : echec(note.error.cause)
@@ -58,9 +60,12 @@ const agir = (
   maintenant: Date,
   ports: AnonymiserLesComptesInactifsPorts,
 ): Promise<Issue> => {
-  if (etape._tag === 'aAvertir')
+  if (etape._tag === 'aAvertir') {
     return avertir(compte, etape.dateDeSuppression, maintenant, ports)
-  if (etape._tag === 'aSupprimer') return supprimer(compte, maintenant, ports)
+  }
+  if (etape._tag === 'aSupprimer') {
+    return supprimer(compte, maintenant, ports)
+  }
   return Promise.resolve(FAIT)
 }
 
@@ -77,8 +82,9 @@ const examiner =
       maintenant,
     })
 
-    if (simuler)
+    if (simuler) {
       return { utilisateurId: compte.id, etape, issue: { _tag: 'Simule' } }
+    }
 
     return {
       utilisateurId: compte.id,

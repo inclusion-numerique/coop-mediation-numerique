@@ -137,7 +137,9 @@ export const BeneficiairesAtelierFields = withForm({
     }
 
     const onGenreStepperChange = useCallback(() => {
-      if (!form.state.values.participantsAnonymes) return
+      if (!form.state.values.participantsAnonymes) {
+        return
+      }
 
       form.setFieldValue(
         'participantsAnonymes.genreNonCommunique',
@@ -146,7 +148,9 @@ export const BeneficiairesAtelierFields = withForm({
     }, [form])
 
     const onTrancheAgeStepperChange = useCallback(() => {
-      if (!form.state.values.participantsAnonymes) return
+      if (!form.state.values.participantsAnonymes) {
+        return
+      }
       form.setFieldValue(
         'participantsAnonymes.trancheAgeNonCommunique',
         nombreDeTranchesDAgeNonCommuniquees(
@@ -156,7 +160,9 @@ export const BeneficiairesAtelierFields = withForm({
     }, [form])
 
     const onStatutSocialStepperChange = useCallback(() => {
-      if (!form.state.values.participantsAnonymes) return
+      if (!form.state.values.participantsAnonymes) {
+        return
+      }
       form.setFieldValue(
         'participantsAnonymes.statutSocialNonCommunique',
         nombreDeStatutsSociauxNonCommuniques(
@@ -174,7 +180,9 @@ export const BeneficiairesAtelierFields = withForm({
           )
           return
         }
-        if (!form.state.values.participantsAnonymes) return
+        if (!form.state.values.participantsAnonymes) {
+          return
+        }
 
         form.setFieldValue(
           'participantsAnonymes.genreNonCommunique',

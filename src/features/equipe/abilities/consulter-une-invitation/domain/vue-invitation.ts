@@ -28,11 +28,15 @@ export const vueInvitation = ({
   readonly coordinateur: CoordinateurDeLEquipe | null
   readonly tailleEquipe: number
 }): VueInvitation => {
-  if (invitation === null || coordinateur === null)
+  if (invitation === null || coordinateur === null) {
     return { type: 'DejaTraitee' }
-  if (session !== null && session !== invitation.reference.email)
+  }
+  if (session !== null && session !== invitation.reference.email) {
     return { type: 'MauvaisDestinataire' }
-  if (invitation.statut !== 'EnAttente') return { type: 'DejaTraitee' }
+  }
+  if (invitation.statut !== 'EnAttente') {
+    return { type: 'DejaTraitee' }
+  }
 
   return {
     type: 'EnAttente',

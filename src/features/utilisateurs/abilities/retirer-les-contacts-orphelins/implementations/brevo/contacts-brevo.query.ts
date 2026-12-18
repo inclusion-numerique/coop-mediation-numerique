@@ -32,7 +32,9 @@ const lirePage = brevoApiThrottle(async (offset: number) => {
 })
 
 const compteDuContact = (identifiantExterne: unknown): CompteDuContact => {
-  if (typeof identifiantExterne !== 'string') return { _tag: 'Aucun' }
+  if (typeof identifiantExterne !== 'string') {
+    return { _tag: 'Aucun' }
+  }
   const utilisateurId = UtilisateurId.safe(identifiantExterne)
   return utilisateurId === null
     ? { _tag: 'Inconnu' }

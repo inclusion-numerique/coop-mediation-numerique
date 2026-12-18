@@ -35,7 +35,9 @@ export const activiteDeMediationDuMediateur: ActiviteDeMediationDuMediateur =
       where: { id, mediateurId, suppression: null },
       select: { type: true },
     })
-    if (activite === null) return null
+    if (activite === null) {
+      return null
+    }
 
     return {
       id,

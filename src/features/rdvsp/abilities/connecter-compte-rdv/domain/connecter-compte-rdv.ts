@@ -117,7 +117,9 @@ const rattachementDeLAgent = async ({
 
   const dejaLie = failure(AgentDejaLie(compte.agentId, compte.titulaire.id))
 
-  if (!recuperableParLUsurpateur(compte, liaison)) return dejaLie
+  if (!recuperableParLUsurpateur(compte, liaison)) {
+    return dejaLie
+  }
 
   const rattachement = await rattachementVers({
     compteTenuPar,
@@ -193,9 +195,13 @@ export const connecterCompteRdv =
       tientUnCompte,
     })
 
-    if (!rattachement.success) return rattachement
+    if (!rattachement.success) {
+      return rattachement
+    }
 
-    if (rattachement.data !== null) await rattacher(rattachement.data)
+    if (rattachement.data !== null) {
+      await rattacher(rattachement.data)
+    }
 
     const existant = await compteExistant({
       agentId: agent.data.id,

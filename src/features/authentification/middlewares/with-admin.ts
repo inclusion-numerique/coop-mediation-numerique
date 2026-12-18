@@ -9,6 +9,8 @@ export const withAdmin =
     unknown
   > =>
   async (ctx, _rawInput, next): Promise<ServerActionResult<unknown>> => {
-    if (ctx.user.role !== 'Admin') return ServerActionError('ActionInterdite')
+    if (ctx.user.role !== 'Admin') {
+      return ServerActionError('ActionInterdite')
+    }
     return next({ user: ctx.user })
   }

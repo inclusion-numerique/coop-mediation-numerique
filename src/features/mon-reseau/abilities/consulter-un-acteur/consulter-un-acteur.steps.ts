@@ -31,12 +31,16 @@ const etat: {
 } = {}
 
 const lActeur = (): ActeurSeme => {
-  if (etat.acteur === undefined) throw new Error('Aucun acteur semé')
+  if (etat.acteur === undefined) {
+    throw new Error('Aucun acteur semé')
+  }
   return etat.acteur
 }
 
 const leLecteur = (): ActeurSeme => {
-  if (etat.lecteur === undefined) throw new Error('Aucun lecteur semé')
+  if (etat.lecteur === undefined) {
+    throw new Error('Aucun lecteur semé')
+  }
   return etat.lecteur
 }
 
@@ -50,8 +54,9 @@ const laFiche = () => {
 
 const laRelation = () => {
   const { regard } = laFiche()
-  if (regard._tag !== 'Coordinateur')
+  if (regard._tag !== 'Coordinateur') {
     throw new Error('Aucun regard de coordinateur')
+  }
   return regard.relation
 }
 

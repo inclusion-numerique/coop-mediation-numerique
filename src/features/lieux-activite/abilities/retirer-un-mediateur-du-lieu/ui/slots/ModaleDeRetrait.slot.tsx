@@ -25,7 +25,9 @@ const ModaleDeRetrait = () => {
   const [isPending, setIsPending] = useState(false)
 
   const handleConfirm = async () => {
-    if (isPending) return
+    if (isPending) {
+      return
+    }
 
     setIsPending(true)
     const resultat = await inject(RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY)({

@@ -35,7 +35,9 @@ export const enregistrerLeChoix =
       return ecriture
     })
 
-    if (count === 0) return { enregistre: false }
+    if (count === 0) {
+      return { enregistre: false }
+    }
 
     addMutationLog({
       userId: auteurId,

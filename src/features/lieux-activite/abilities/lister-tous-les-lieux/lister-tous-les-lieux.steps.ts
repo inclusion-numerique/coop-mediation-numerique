@@ -154,7 +154,9 @@ After(async () => {
   const ids = semis.ids
   semis.ids = []
   delete semis.trouves
-  if (ids.length === 0) return
+  if (ids.length === 0) {
+    return
+  }
 
   await effacerDuRegistre(ids)
   await prismaClient.lieuInclusion.deleteMany({ where: { id: { in: ids } } })

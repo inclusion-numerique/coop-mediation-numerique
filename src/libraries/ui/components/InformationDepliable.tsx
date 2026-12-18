@@ -21,10 +21,11 @@ const InformationContext = createContext<EtatDeLInformation | null>(null)
 
 const useInformation = (): EtatDeLInformation => {
   const etat = use(InformationContext)
-  if (etat === null)
+  if (etat === null) {
     throw new Error(
       'Le bouton et le texte d’information se placent dans un InformationDepliable',
     )
+  }
   return etat
 }
 

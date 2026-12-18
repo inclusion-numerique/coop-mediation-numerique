@@ -133,8 +133,9 @@ export const exporterMesAccompagnements =
     readonly demandeur: Demandeur
     readonly criteres: CriteresDesActivites
   }): Promise<Result<ExportNomme, EchecDExporterMesAccompagnements>> => {
-    if (demandeur.mediateurId === null && demandeur.coordinateurId === null)
+    if (demandeur.mediateurId === null && demandeur.coordinateurId === null) {
       return failure(ActionNonAutorisee())
+    }
 
     const autorises = mediateursAutorises(demandeur)
     const [activites, avecImportsV1, noms] = await Promise.all([

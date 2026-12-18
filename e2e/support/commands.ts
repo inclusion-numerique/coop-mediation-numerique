@@ -127,7 +127,9 @@ Cypress.Commands.add(
       const height = Cypress.$(cy.state('window')).height()
       const width = Cypress.$(cy.state('window')).width()
       const [element] = $element.toArray()
-      if (element === undefined) throw new Error(`${testId} introuvable`)
+      if (element === undefined) {
+        throw new Error(`${testId} introuvable`)
+      }
       const rect = element.getBoundingClientRect()
 
       expect(height).to.be.a('number', 'Window height not available')

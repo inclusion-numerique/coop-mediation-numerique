@@ -8,7 +8,9 @@ export const lieuUtilisablePar =
     const mediateur =
       mediateurId === null ? null : MediateurId.safe(mediateurId)
     const lieuId = LieuId.safe(lieu)
-    if (mediateur === null || lieuId === null) return false
+    if (mediateur === null || lieuId === null) {
+      return false
+    }
     return verifierUnLieuDActivite({
       lieuId,
       mediateurId: mediateur,

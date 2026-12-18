@@ -25,7 +25,9 @@ export const CarteSupprimerMonCompte = () => {
 
   const supprimer = () =>
     demarrer(async () => {
-      if (!estConfirme) return
+      if (!estConfirme) {
+        return
+      }
 
       const resultat = await inject(SUPPRIMER_MON_COMPTE_ACTION_KEY)()
 

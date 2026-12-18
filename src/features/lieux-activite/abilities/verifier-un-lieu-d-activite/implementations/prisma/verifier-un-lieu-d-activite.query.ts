@@ -12,7 +12,9 @@ export const verifierUnLieuDActivite = async ({
   readonly mediateurId: MediateurId
   readonly lieuActuel: LieuId | null
 }): Promise<boolean> => {
-  if (lieuId === lieuActuel) return true
+  if (lieuId === lieuActuel) {
+    return true
+  }
   const lieu = await prismaClient.lieuInclusion.findFirst({
     where: {
       id: lieuId,

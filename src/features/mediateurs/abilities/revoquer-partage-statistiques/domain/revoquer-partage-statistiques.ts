@@ -24,8 +24,9 @@ export const revoquerPartageStatistiques =
       revoqueLe: maintenant,
     }
 
-    if (revocation.proprietaires.length === 0)
+    if (revocation.proprietaires.length === 0) {
       return success({ ...revocation, partagesRevoques: 0 })
+    }
 
     const { partagesRevoques } = await revoquerLesPartages(revocation)
 

@@ -70,12 +70,16 @@ export const atelierDeLaSaisie = ({
   DateTropLointaine | AtelierSansParticipant | BeneficiaireEnDouble
 > => {
   const date = dateDActiviteBornee(saisie.date, dateDActiviteDuJour(maintenant))
-  if (!date.success) return date
+  if (!date.success) {
+    return date
+  }
   const participants = participantsDeLAtelier({
     suivis: saisie.suivis,
     anonymes: saisie.anonymes,
   })
-  if (!participants.success) return participants
+  if (!participants.success) {
+    return participants
+  }
   return success({
     _tag: 'Collectif',
     id,

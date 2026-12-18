@@ -27,7 +27,9 @@ const revoquer = async (
   revoquerJetons: RevoquerJetons,
   jetons: JetonsOAuth | null,
 ): Promise<RevocationDesJetons> => {
-  if (jetons === null) return { _tag: 'sansJetons' }
+  if (jetons === null) {
+    return { _tag: 'sansJetons' }
+  }
 
   const resultat = await revoquerJetons(jetons)
 
@@ -53,15 +55,18 @@ export const effacerEmpreinteRdv =
   }): Promise<Result<EmpreinteRdvEffacee, never>> => {
     const compte = await compteAEffacer(utilisateurId)
 
-    if (compte === null) return success({ _tag: 'aucunCompte' })
+    if (compte === null) {
+      return success({ _tag: 'aucunCompte' })
+    }
 
     const revocation = await revoquer(revoquerJetons, compte.jetons)
 
-    if (revocation._tag === 'echouee')
+    if (revocation._tag === 'echouee') {
       signalerLaRevocationEchouee({
         agentId: compte.agentId,
         erreur: revocation.erreur,
       })
+    }
 
     const { rdvIds, usagerIds } = await rendezVousDuCompte(compte.agentId)
 

@@ -53,11 +53,15 @@ export const RendezVousFields = withFieldGroup({
     onSelectTypeLieuDomicile,
   }) => {
     const resetDetailsFields = ({ value }: { value?: string | undefined }) => {
-      if (shouldResetLieuCommuneData(value))
+      if (shouldResetLieuCommuneData(value)) {
         group.setFieldValue('lieuCommuneData', null)
-      if (shouldResetStructure(value))
+      }
+      if (shouldResetStructure(value)) {
         group.setFieldValue('structure', lieuLePlusUtilise(lieuxProposes))
-      if (value === 'Domicile') onSelectTypeLieuDomicile?.()
+      }
+      if (value === 'Domicile') {
+        onSelectTypeLieuDomicile?.()
+      }
     }
 
     return (

@@ -63,8 +63,9 @@ const voieSansLocalite = (
   if (
     localite === '' ||
     !valeur.toLowerCase().endsWith(` ${localite.toLowerCase()}`)
-  )
+  ) {
     return adresse
+  }
   return valeur.slice(0, valeur.length - localite.length).trim() || adresse
 }
 

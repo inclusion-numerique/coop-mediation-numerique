@@ -37,10 +37,14 @@ export const accepterUneInvitation =
     readonly maintenant: Date
   }): Promise<Result<AcceptationEnregistree, EchecDeAccepterUneInvitation>> => {
     const lue = await lireUneInvitation(reference)
-    if (lue === null) return failure(InvitationIntrouvable())
+    if (lue === null) {
+      return failure(InvitationIntrouvable())
+    }
 
     const mediateur = mediateurQuiAccepte(lue.invitation, accepteur)
-    if (!mediateur.success) return mediateur
+    if (!mediateur.success) {
+      return mediateur
+    }
 
     const paire = {
       mediateurId: mediateur.data,
@@ -72,7 +76,9 @@ export const accepterUneInvitation =
       reference,
       reponse: 'Acceptee',
     })
-    if (prevenance !== null) await prevenirLeCoordinateur(prevenance)
+    if (prevenance !== null) {
+      await prevenirLeCoordinateur(prevenance)
+    }
 
     return success({ acceptation, prevenance })
   }

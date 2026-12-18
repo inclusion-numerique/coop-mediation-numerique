@@ -122,7 +122,9 @@ export const AjouterDesLieuxActivitePage = ({
           ? await enregistrerLAjout(value.lieux, issue.retourHref)
           : await enregistrerLaSelection(value.lieux, issue.suivantHref)
 
-      if (suite == null) return
+      if (suite == null) {
+        return
+      }
 
       router.push(routeConstruite(suite))
       router.refresh()
@@ -139,7 +141,9 @@ export const AjouterDesLieuxActivitePage = ({
 
   const creer = async (valeur: CreerLieuActiviteFormData) => {
     const { adresseBan, ...donnees } = donneesDeCreation(valeur)
-    if (adresseBan == null) return
+    if (adresseBan == null) {
+      return
+    }
 
     const resultat = await inject(CREER_UN_LIEU_KEY)({ ...donnees, adresseBan })
 
@@ -161,7 +165,7 @@ export const AjouterDesLieuxActivitePage = ({
     })
   }
 
-  if (enCreation != null)
+  if (enCreation != null) {
     return (
       <CreerLieuActiviteForm
         nom={enCreation}
@@ -170,6 +174,7 @@ export const AjouterDesLieuxActivitePage = ({
         lienDePriseDeRendezVous={lienDePriseDeRendezVous}
       />
     )
+  }
 
   return (
     <form.AppForm>
@@ -196,7 +201,9 @@ export const AjouterDesLieuxActivitePage = ({
                 form.setFieldValue('recherche', null)
                 setRechercheError(issue.success ? null : issue.error)
 
-                if (issue.success) form.pushFieldValue('lieux', issue.data)
+                if (issue.success) {
+                  form.pushFieldValue('lieux', issue.data)
+                }
               }}
               {...LieuAAjouterComboBox}
             >

@@ -18,7 +18,9 @@ export type SelectedItemsProps<T> = {
 
 const garderLeFocus = ({ currentTarget }: MouseEvent<HTMLButtonElement>) => {
   const element = currentTarget.closest('li')
-  if (element?.nextElementSibling) return
+  if (element?.nextElementSibling) {
+    return
+  }
 
   const precedent =
     element?.previousElementSibling?.querySelector<HTMLElement>('button')

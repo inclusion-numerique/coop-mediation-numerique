@@ -28,7 +28,9 @@ export const Popover = ({
   const isControlled = open !== undefined
 
   const handleOpenChange = (nextOpen: boolean) => {
-    if (!isControlled) setInternalOpen(nextOpen)
+    if (!isControlled) {
+      setInternalOpen(nextOpen)
+    }
     onOpenChange?.(nextOpen)
   }
 

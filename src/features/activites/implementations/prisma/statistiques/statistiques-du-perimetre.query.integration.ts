@@ -287,7 +287,9 @@ const statistiquesDuMediateur = ({
     coordinateur: null,
     equipe: [],
   })
-  if (perimetre === null) throw new Error('Périmètre introuvable')
+  if (perimetre === null) {
+    throw new Error('Périmètre introuvable')
+  }
   return statistiquesDesActivites.rassembler(
     statistiquesDuPerimetre(
       statistiquesDesActivites.lancer,

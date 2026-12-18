@@ -40,7 +40,9 @@ export const ajouterStructureEmployeuseEnLieu =
   > => {
     const actuelle = await consulterEmployeuseActuelle({ userId })
 
-    if (actuelle === null) return failure(EmployeuseIntrouvable(userId))
+    if (actuelle === null) {
+      return failure(EmployeuseIntrouvable(userId))
+    }
 
     const { employeuse } = actuelle
     const employeuseId = employeuse.id
@@ -49,30 +51,34 @@ export const ajouterStructureEmployeuseEnLieu =
     if (!estLieuActivite) {
       const lieu = lieuALAdresseConnue({ employeuse, maintenant })
 
-      if (lieu === null)
+      if (lieu === null) {
         return success({
           _tag: 'DetacheeDesLieux',
           lieu,
           trace,
           lieuDetache: null,
         })
+      }
 
       const { data: lieuDetache } = await lieuCorreleAuLieuDecrit({ lieu })
 
-      if (lieuDetache !== null)
+      if (lieuDetache !== null) {
         await detacherDuLieu({
           utilisateurId: userId,
           lieuId: lieuDetache,
           trace,
           maintenant,
         })
+      }
 
       return success({ _tag: 'DetacheeDesLieux', lieu, trace, lieuDetache })
     }
 
     const nom = employeuse.denomination
 
-    if (nom === null) return failure(EmployeuseSansDenomination(employeuseId))
+    if (nom === null) {
+      return failure(EmployeuseSansDenomination(employeuseId))
+    }
 
     const adresse = await lireLAdresseDeLEmployeuse(employeuseId)
     const geocodage: Geocodage =
@@ -80,11 +86,13 @@ export const ajouterStructureEmployeuseEnLieu =
         ? { _tag: 'AdresseInconnue' }
         : await geocoderLAdresse(adresse)
 
-    if (geocodage._tag === 'ServiceIndisponible')
+    if (geocodage._tag === 'ServiceIndisponible') {
       return failure(ServiceAdresseIndisponible(employeuseId))
+    }
 
-    if (geocodage._tag === 'AdresseInconnue')
+    if (geocodage._tag === 'AdresseInconnue') {
       return failure(AdresseNonReconnue(employeuseId))
+    }
 
     const lieu = lieuGeocode({
       employeuse,
@@ -102,8 +110,9 @@ export const ajouterStructureEmployeuseEnLieu =
       maintenant,
     })
 
-    if (rattachement._tag === 'LieuDisparu')
+    if (rattachement._tag === 'LieuDisparu') {
       return failure(LieuIntrouvable(rattachement.lieuId))
+    }
 
     return success({ _tag: 'RattacheeCommeLieu', lieu, trace, destination })
   }

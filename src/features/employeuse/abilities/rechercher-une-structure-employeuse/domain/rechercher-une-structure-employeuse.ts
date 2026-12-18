@@ -55,13 +55,14 @@ export const rechercherUneStructureEmployeuse =
   }: {
     readonly recherche: string
   }): Promise<Result<StructuresTrouvees<Etablissement>, never>> => {
-    if (recherche.length < LONGUEUR_MINIMALE)
+    if (recherche.length < LONGUEUR_MINIMALE) {
       return success({
         structures: [],
         totalCount: 0,
         moreResults: 0,
         apiUnavailable: false,
       })
+    }
 
     const [delaCoop, delAnnuaire] = await Promise.all([
       lireLesStructuresDeLaCoop({ recherche, limite: LIMITE_DE_LA_COOP }),

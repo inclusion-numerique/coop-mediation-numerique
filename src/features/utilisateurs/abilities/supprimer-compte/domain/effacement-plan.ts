@@ -89,7 +89,9 @@ const detacherDesEquipes = pourLEquipe(
         maintenant,
       }
       const tags = await ports.retirerLesTagsDUnCompte(effacement)
-      if (!tags.success) return tags
+      if (!tags.success) {
+        return tags
+      }
       const { transferes, supprimes } = tags.data
 
       return compter(

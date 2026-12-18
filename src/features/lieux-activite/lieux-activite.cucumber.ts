@@ -143,7 +143,9 @@ export const adresseDecideeParMIN = async ({
 After(async () => {
   const ids = [...adressesSemees]
   adressesSemees.clear()
-  if (ids.length === 0) return
+  if (ids.length === 0) {
+    return
+  }
 
   await prismaClient.lieuInclusionRegistreMain.updateMany({
     where: { adresseId: { in: ids } },
@@ -161,7 +163,9 @@ type LieuxSemes = {
 const semisDeLieux: { lieux?: LieuxSemes } = {}
 
 export const lieuxSemes = (): LieuxSemes => {
-  if (!semisDeLieux.lieux) throw new Error('Aucun lieu semé')
+  if (!semisDeLieux.lieux) {
+    throw new Error('Aucun lieu semé')
+  }
   return semisDeLieux.lieux
 }
 
@@ -211,7 +215,9 @@ export const semerLieuxDActivite = async (): Promise<LieuxSemes> => {
 After(async () => {
   const semé = semisDeLieux.lieux
   delete semisDeLieux.lieux
-  if (!semé) return
+  if (!semé) {
+    return
+  }
 
   await prismaClient.mediateurEnActivite.deleteMany({
     where: { mediateurId: semé.mediateurId },
@@ -237,7 +243,9 @@ export const EMPLOYEUSE_DES_ACTIVITES_DE_LA_FICHE =
   'Employeuse des activités de la fiche du lieu'
 
 export const ficheSemee = (): FicheSemee => {
-  if (!semis.fiche) throw new Error('Aucune fiche semée')
+  if (!semis.fiche) {
+    throw new Error('Aucune fiche semée')
+  }
   return semis.fiche
 }
 
@@ -347,7 +355,9 @@ Given("ce lieu n'a pas d'adresse reconnue par la BAN", async () => {
 After(async () => {
   const semé = semis.fiche
   delete semis.fiche
-  if (!semé) return
+  if (!semé) {
+    return
+  }
 
   await prismaClient.mediateurEnActivite.deleteMany({
     where: { structureId: semé.lieuId },
@@ -379,7 +389,9 @@ export const SIRET_SECOND = '00000000000025'
 const semisSiret: { lieuxASiret?: LieuxASiretSemes } = {}
 
 export const lieuxASiretSemes = (): LieuxASiretSemes => {
-  if (!semisSiret.lieuxASiret) throw new Error('Aucun lieu à SIRET semé')
+  if (!semisSiret.lieuxASiret) {
+    throw new Error('Aucun lieu à SIRET semé')
+  }
   return semisSiret.lieuxASiret
 }
 
@@ -415,7 +427,9 @@ export const semerDesLieuxASiret = async (): Promise<LieuxASiretSemes> => {
 After(async () => {
   const semé = semisSiret.lieuxASiret
   delete semisSiret.lieuxASiret
-  if (!semé) return
+  if (!semé) {
+    return
+  }
 
   await effacerDuRegistre([semé.premierId, semé.secondId])
   await prismaClient.lieuInclusion.deleteMany({
@@ -430,14 +444,16 @@ const scenario: {
 } = { lieux: new Set() }
 
 export const utilisateurCourant = (): string => {
-  if (scenario.utilisateurId === undefined)
+  if (scenario.utilisateurId === undefined) {
     throw new Error('Aucun médiateur semé')
+  }
   return scenario.utilisateurId
 }
 
 export const mediateurCourant = (): string => {
-  if (scenario.mediateurId === undefined)
+  if (scenario.mediateurId === undefined) {
     throw new Error('Aucun médiateur semé')
+  }
   return scenario.mediateurId
 }
 
@@ -471,7 +487,9 @@ After(async () => {
   delete scenario.utilisateurId
   delete scenario.mediateurId
   scenario.lieux = new Set()
-  if (utilisateurId === undefined) return
+  if (utilisateurId === undefined) {
+    return
+  }
 
   const rattaches = await prismaClient.mediateurEnActivite.findMany({
     where: { mediateur: { userId: utilisateurId } },

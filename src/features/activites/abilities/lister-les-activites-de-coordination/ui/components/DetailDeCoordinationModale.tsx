@@ -60,7 +60,9 @@ export const DetailDeCoordinationModale = () => {
     onConceal: () => setConfirmation(false),
   })
 
-  if (detail == null) return null
+  if (detail == null) {
+    return null
+  }
 
   const retour = `?retour=${encodeURIComponent(`${cheminCourant}${recherche ? `?${recherche}` : ''}`)}`
   const lienDuCra = hrefDeLActivite(detail.segmentDeType, detail.id)

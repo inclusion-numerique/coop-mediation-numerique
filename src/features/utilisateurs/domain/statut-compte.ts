@@ -45,11 +45,12 @@ const statutDInscrit = (
 ): StatutCompte => {
   const derniere = derniereActiviteDe(activite)
 
-  if (derniere._tag === 'Jamais')
+  if (derniere._tag === 'Jamais') {
     return {
       _tag: 'Nouveau',
       palier: palierAtteint(paliersNouveau, joursDepuis(inscritLe, maintenant)),
     }
+  }
 
   const palier = palierAtteint(
     paliersInactivite,
@@ -63,9 +64,13 @@ export const statutDe = (
   { role, cycle, activite }: SituationDuCompte,
   maintenant: Date,
 ): StatutCompte => {
-  if (cycle._tag === 'Supprime') return { _tag: 'Supprime' }
-  if (role === 'Admin') return { _tag: 'Administrateur' }
-  if (cycle._tag === 'InscriptionEnCours')
+  if (cycle._tag === 'Supprime') {
+    return { _tag: 'Supprime' }
+  }
+  if (role === 'Admin') {
+    return { _tag: 'Administrateur' }
+  }
+  if (cycle._tag === 'InscriptionEnCours') {
     return {
       _tag: 'InscriptionEnCours',
       palier: palierAtteint(
@@ -73,5 +78,6 @@ export const statutDe = (
         joursDepuis(cycle.creeLe, maintenant),
       ),
     }
+  }
   return statutDInscrit(cycle.inscritLe, activite, maintenant)
 }

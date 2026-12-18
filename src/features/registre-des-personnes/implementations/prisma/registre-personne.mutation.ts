@@ -14,7 +14,9 @@ const ligneQuiPorteLeCourriel = async (
   prisma: Transaction,
 ): Promise<LigneCandidate | null> => {
   const normalise = email.trim().toLowerCase()
-  if (normalise === '') return null
+  if (normalise === '') {
+    return null
+  }
 
   const [ligne] = await prisma.$queryRaw<LigneCandidate[]>`
     SELECT
@@ -78,11 +80,15 @@ export const ensurePersonneMain = async (
     where: { coopId: coopUserId },
     select: { id: true },
   })
-  if (reliee) return reliee
+  if (reliee) {
+    return reliee
+  }
 
   const candidate = await ligneQuiPorteLeCourriel(email, prisma)
 
-  if (candidate === null) return creerLaLigne({ coopUserId, email }, prisma)
+  if (candidate === null) {
+    return creerLaLigne({ coopUserId, email }, prisma)
+  }
 
   if (candidate.occupee) {
     signalerLaLigneOccupee(coopUserId, candidate.id)
@@ -156,10 +162,14 @@ export const synchroniserPersonne = async (
     where: { id: userId },
     select: compteCoopSelect,
   })
-  if (compte === null) return
+  if (compte === null) {
+    return
+  }
 
   const personne = await personneASynchroniser(transaction, userId, compte)
-  if (personne === null) return
+  if (personne === null) {
+    return
+  }
 
   const ligne = ligneDuRegistre(
     await transaction.personneMain.findUniqueOrThrow({
@@ -169,7 +179,9 @@ export const synchroniserPersonne = async (
   )
 
   const alignement = alignementDe({ compte, ligne, maintenant })
-  if (alignement === null) return
+  if (alignement === null) {
+    return
+  }
 
   await transaction.personneMain.update({
     where: { id: ligne.id },
@@ -196,7 +208,9 @@ export const retirerDuRegistre = async (
       _count: { select: { contrats: true, postes: true } },
     },
   })
-  if (trouvee === null) return
+  if (trouvee === null) {
+    return
+  }
   const ligne = ligneDuRegistre(trouvee)
 
   if (

@@ -18,7 +18,9 @@ export const enregistrerLaConfirmation: EnregistrerLaConfirmation = async ({
     data: { employeuseConfirmeeLe: confirmeeLe },
   })
 
-  if (count === 0) return { enregistre: false }
+  if (count === 0) {
+    return { enregistre: false }
+  }
 
   addMutationLog({
     userId: utilisateurId,

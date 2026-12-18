@@ -17,16 +17,24 @@ export const apercevoirLaFusionDesComptes =
     readonly sourceId: UtilisateurId | null
     readonly cibleId: UtilisateurId | null
   }): Promise<Result<ApercuDeFusion, EchecDApercevoirLaFusionDesComptes>> => {
-    if (sourceId === null) return failure(SourceIntrouvable())
-    if (cibleId === null) return failure(CibleIntrouvable())
+    if (sourceId === null) {
+      return failure(SourceIntrouvable())
+    }
+    if (cibleId === null) {
+      return failure(CibleIntrouvable())
+    }
 
     const { source, cible } = await lireLesComptesAApercevoir({
       sourceId,
       cibleId,
     })
 
-    if (source === null) return failure(SourceIntrouvable())
-    if (cible === null) return failure(CibleIntrouvable())
+    if (source === null) {
+      return failure(SourceIntrouvable())
+    }
+    if (cible === null) {
+      return failure(CibleIntrouvable())
+    }
 
     return success({
       source,

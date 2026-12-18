@@ -34,9 +34,12 @@ export const lienDEquipe = ({
   readonly adhesions: readonly AdhesionLue[]
   readonly invitationEnCours: Date | null
 }): LienDEquipe => {
-  if (acteur.acteurId === lecteur.acteurId) return { _tag: 'NonCoordonnable' }
-  if (adhesions.some(({ _tag }) => _tag === 'EnCours'))
+  if (acteur.acteurId === lecteur.acteurId) {
+    return { _tag: 'NonCoordonnable' }
+  }
+  if (adhesions.some(({ _tag }) => _tag === 'EnCours')) {
     return { _tag: 'Membre' }
+  }
   if (invitationEnCours !== null) {
     return { _tag: 'Invite', invitationLe: invitationEnCours }
   }

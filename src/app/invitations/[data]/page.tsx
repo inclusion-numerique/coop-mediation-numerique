@@ -43,9 +43,15 @@ const InvitationPage = async (props: {
   })
   const vue = consultation.data
 
-  if (vue.type === 'Illisible') redirect('/')
-  if (vue.type === 'MauvaisDestinataire') redirect('/coop/invitation')
-  if (vue.type === 'DejaTraitee') return <InvitationPlusValide />
+  if (vue.type === 'Illisible') {
+    redirect('/')
+  }
+  if (vue.type === 'MauvaisDestinataire') {
+    redirect('/coop/invitation')
+  }
+  if (vue.type === 'DejaTraitee') {
+    return <InvitationPlusValide />
+  }
 
   return (
     <ActionBinder

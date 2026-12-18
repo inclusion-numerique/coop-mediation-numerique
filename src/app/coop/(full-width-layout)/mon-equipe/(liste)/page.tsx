@@ -52,7 +52,9 @@ const Page = async (props: { searchParams: Promise<ParametresDeLaListe> }) => {
     ...requeteDeLaListe(searchParams),
   })
 
-  if (!membres.success) redirect('/coop')
+  if (!membres.success) {
+    redirect('/coop')
+  }
 
   return (
     <ActionBinder

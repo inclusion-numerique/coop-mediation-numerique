@@ -38,7 +38,9 @@ const SaisieDuStatutDuRdv = ({
   const [miseAJourEnCours, setMiseAJourEnCours] = useState(false)
   const [preparationCraEnCours, setPreparationCraEnCours] = useState(false)
 
-  if (!rdv) return null
+  if (!rdv) {
+    return null
+  }
 
   const isCollectif = rdv.collectif
 

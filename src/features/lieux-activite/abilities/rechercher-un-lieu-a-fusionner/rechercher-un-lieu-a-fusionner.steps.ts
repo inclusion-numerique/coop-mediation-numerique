@@ -55,6 +55,7 @@ After(async () => {
   delete etat.suffixe
   delete etat.proposes
 
-  if (lieuId)
+  if (lieuId) {
     await prismaClient.lieuInclusion.deleteMany({ where: { id: lieuId } })
+  }
 })

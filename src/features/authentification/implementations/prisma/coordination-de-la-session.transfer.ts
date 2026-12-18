@@ -18,7 +18,9 @@ const isAncien = ({ suppression }: MediateurCoordonne) => suppression != null
 export const splitMediateursCoordonnes = <T extends Coordinateur>(
   coordinateur: T | null,
 ) => {
-  if (!coordinateur) return null
+  if (!coordinateur) {
+    return null
+  }
 
   const { mediateursCoordonnes, ...rest } = coordinateur
 

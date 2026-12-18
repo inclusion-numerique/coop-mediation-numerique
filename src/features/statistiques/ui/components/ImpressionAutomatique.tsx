@@ -9,7 +9,9 @@ export const ImpressionAutomatique = () => {
 
   useEffect(() => {
     const shouldPrint = searchParams.get('print') === 'true'
-    if (!shouldPrint) return
+    if (!shouldPrint) {
+      return
+    }
 
     const timer = setTimeout(() => {
       window.print()

@@ -17,7 +17,11 @@ export const demandeDAjout = ({
   },
   EchecDeAjouterDesLieuxActivite
 > => {
-  if (mediateurId == null) return failure(MediateurRequis())
-  if (demandes.length === 0) return failure(PanierVide())
+  if (mediateurId == null) {
+    return failure(MediateurRequis())
+  }
+  if (demandes.length === 0) {
+    return failure(PanierVide())
+  }
   return success({ mediateurId, demandes })
 }

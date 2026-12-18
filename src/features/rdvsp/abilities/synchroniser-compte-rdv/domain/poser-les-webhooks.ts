@@ -45,12 +45,15 @@ const poserUnWebhook =
   }): Promise<PoseDeWebhook> => {
     const existants = await listerWebhooksDeLaCoop(compte, organisationId)
 
-    if (!existants.success) return pose(organisationId, 'manquant')
+    if (!existants.success) {
+      return pose(organisationId, 'manquant')
+    }
 
     const [existant] = existants.data
 
-    if (existant !== undefined && estAJour(existant, abonnementsDeLaCoop))
+    if (existant !== undefined && estAJour(existant, abonnementsDeLaCoop)) {
       return pose(organisationId, 'inchange')
+    }
 
     if (existant !== undefined) {
       const reconfigure = await reconfigurerWebhook(
@@ -65,12 +68,15 @@ const poserUnWebhook =
         : pose(organisationId, 'manquant')
     }
 
-    if (!destinationDesWebhooksJoignable())
+    if (!destinationDesWebhooksJoignable()) {
       return pose(organisationId, 'inchange')
+    }
 
     const cree = await poserWebhook(compte, organisationId, abonnementsDeLaCoop)
 
-    if (!cree.success) return pose(organisationId, 'manquant')
+    if (!cree.success) {
+      return pose(organisationId, 'manquant')
+    }
 
     const apresPose = await relireWebhooksDeLaCoop(compte, organisationId)
 
@@ -117,12 +123,13 @@ export const poserLesWebhooks =
       importes: 0,
     }
 
-    if (portee._tag === 'organisations')
+    if (portee._tag === 'organisations') {
       return success({
         poses,
         bilan,
         organisationsSansWebhook: { _tag: 'nonRelevees' },
       })
+    }
 
     const organisationIds = poses
       .filter((une) => une._tag === 'manquant')

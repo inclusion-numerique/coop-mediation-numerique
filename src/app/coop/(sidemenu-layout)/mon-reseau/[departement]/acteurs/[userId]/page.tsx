@@ -114,7 +114,9 @@ const Page = async ({ params }: Parametres) => {
     maintenant,
   })
 
-  if (!departement.success || !consultation.success) return notFound()
+  if (!departement.success || !consultation.success) {
+    return notFound()
+  }
 
   const fiche = consultation.data
   const { acteur, regard } = fiche

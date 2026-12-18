@@ -78,7 +78,9 @@ describe('presentMesBeneficiaires', () => {
       paginated([beneficiaireListItem({ prenom: 'Ada', nom: 'Lovelace' })], 1),
     )
     expect(view.tag).toBe('results')
-    if (view.tag !== 'results') return
+    if (view.tag !== 'results') {
+      return
+    }
     expect(view.rows[0]).toMatchObject({
       prenom: 'Ada',
       nom: 'Lovelace',
@@ -90,7 +92,9 @@ describe('presentMesBeneficiaires', () => {
     const view = presentMesBeneficiaires(
       paginated([beneficiaireListItem()], 45, 2, 20),
     )
-    if (view.tag !== 'results') throw new Error('expected results')
+    if (view.tag !== 'results') {
+      throw new Error('expected results')
+    }
     expect(view.pagination).toEqual({
       currentPage: 2,
       pageSize: 20,

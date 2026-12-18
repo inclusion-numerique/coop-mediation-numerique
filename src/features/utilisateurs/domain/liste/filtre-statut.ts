@@ -100,13 +100,16 @@ export const critereDuStatut = (
 ): CritereStatut => {
   const statut = statutDuFiltre(filtre)
 
-  if (statut._tag === 'Supprime') return { _tag: 'Supprime' }
-  if (statut._tag === 'Actif')
+  if (statut._tag === 'Supprime') {
+    return { _tag: 'Supprime' }
+  }
+  if (statut._tag === 'Actif') {
     return {
       _tag: 'Actif',
       activiteApres: ilYA(PREMIER_PALIER_D_INACTIVITE, maintenant),
     }
-  if (statut._tag === 'InscriptionEnCours')
+  }
+  if (statut._tag === 'InscriptionEnCours') {
     return {
       _tag: 'InscriptionEnCours',
       creation: intervalleDuPalier<PalierInscription>(
@@ -115,7 +118,8 @@ export const critereDuStatut = (
         maintenant,
       ),
     }
-  if (statut._tag === 'Nouveau')
+  }
+  if (statut._tag === 'Nouveau') {
     return {
       _tag: 'Nouveau',
       inscription: intervalleDuPalier<PalierNouveau>(
@@ -124,6 +128,7 @@ export const critereDuStatut = (
         maintenant,
       ),
     }
+  }
   return {
     _tag: 'Inactif',
     activite: intervalleDuPalier<PalierInactivite>(

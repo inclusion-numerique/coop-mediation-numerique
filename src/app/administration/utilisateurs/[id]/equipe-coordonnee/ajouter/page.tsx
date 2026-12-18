@@ -20,7 +20,9 @@ const Page = async (props: { params: Promise<{ id: string }> }) => {
   await authenticateAdmin()
   const { id } = await props.params
   const equipe = await equipeAComplementer(id)
-  if (equipe === null) notFound()
+  if (equipe === null) {
+    notFound()
+  }
 
   return (
     <ActionBinder

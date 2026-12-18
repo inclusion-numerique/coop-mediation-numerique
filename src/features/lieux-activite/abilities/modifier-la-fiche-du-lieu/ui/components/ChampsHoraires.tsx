@@ -109,7 +109,9 @@ const DemiJournee = withForm({
                   `openingHours.${day}.${period}.isOpen`,
                   checked,
                 )
-                if (checked) return
+                if (checked) {
+                  return
+                }
                 form.setFieldValue(
                   `openingHours.${day}.${period}.startTime`,
                   '',

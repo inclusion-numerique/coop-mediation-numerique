@@ -87,7 +87,9 @@ export const champsAEnvoyerALUsagerExterne =
   }): Promise<Result<ChampsAEnvoyer, EchecTechnique>> => {
     const fiche = await lireLaFiche({ beneficiaireId, mediateurId, maintenant })
 
-    if (!fiche.success) return fiche
+    if (!fiche.success) {
+      return fiche
+    }
 
     return success(
       fiche.data === null

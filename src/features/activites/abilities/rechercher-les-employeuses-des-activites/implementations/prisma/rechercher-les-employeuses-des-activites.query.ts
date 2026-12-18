@@ -37,7 +37,9 @@ export const rechercherLesEmployeusesDesActivites = async ({
   readonly recherche: string
   readonly exclues: readonly EmployeuseId[]
 }): Promise<readonly EmployeuseDesActivites[]> => {
-  if (perimetre.mediateurs.length === 0) return []
+  if (perimetre.mediateurs.length === 0) {
+    return []
+  }
 
   const ids = await prismaClient.$queryRaw<{ id: number }[]>(
     employeusesDesActivites(perimetre),

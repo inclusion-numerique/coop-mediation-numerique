@@ -144,7 +144,9 @@ export const actionBuilder = (
           return await pipeline({}, rawInput)
         } catch (error: unknown) {
           const { isRedirectError } = await import('./action-error')
-          if (isRedirectError(error)) throw error
+          if (isRedirectError(error)) {
+            throw error
+          }
 
           options.errorReporter.captureException({ error: enErreur(error) })
 

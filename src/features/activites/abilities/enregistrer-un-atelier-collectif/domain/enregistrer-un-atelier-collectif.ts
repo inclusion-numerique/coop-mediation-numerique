@@ -33,7 +33,9 @@ const suivisVerifies =
     suivis: readonly BeneficiaireId[],
     mediateurId: MediateurId,
   ): Promise<Result<null, BeneficiaireIntrouvable>> => {
-    if (suivis.length === 0) return success(null)
+    if (suivis.length === 0) {
+      return success(null)
+    }
     const trouves = await nombreDeSuivisDuMediateur({
       ids: suivis,
       mediateurId,
@@ -69,28 +71,38 @@ export const enregistrerUnAtelierCollectif =
   }): Promise<
     Result<AtelierCollectifEnregistre, EchecDEnregistrerUnAtelierCollectif>
   > => {
-    if (mediateurId === null) return failure(ActionNonAutorisee())
+    if (mediateurId === null) {
+      return failure(ActionNonAutorisee())
+    }
 
     const enregistrement = await enregistrementDeMediation({
       activiteDuMediateur,
       nouvelIdentifiant,
     })({ id: saisie.id, type: TypeDActivite('Collectif'), mediateurId })
-    if (!enregistrement.success) return enregistrement
+    if (!enregistrement.success) {
+      return enregistrement
+    }
 
     const suivis = await suivisVerifies(nombreDeSuivisDuMediateur)(
       saisie.suivis,
       mediateurId,
     )
-    if (!suivis.success) return suivis
+    if (!suivis.success) {
+      return suivis
+    }
 
     const lieu = await lieuVerifie({ lieuUtilisable })({
       lieu: saisie.lieu,
       enregistrement: enregistrement.data,
     })
-    if (!lieu.success) return lieu
+    if (!lieu.success) {
+      return lieu
+    }
 
     const tags = tagsDeLaSaisie(saisie.tags, await tagsUtilisables(saisie.tags))
-    if (!tags.success) return tags
+    if (!tags.success) {
+      return tags
+    }
 
     const rendezVous = await rendezVousVerifie({
       rendezVousDUnAutreMediateur,
@@ -100,13 +112,17 @@ export const enregistrerUnAtelierCollectif =
       activiteId: enregistrement.data.id,
       mediateurId,
     })
-    if (!rendezVous.success) return rendezVous
+    if (!rendezVous.success) {
+      return rendezVous
+    }
 
     const situation = await situationDeLaSaisie({
       situationDeLaDate,
       communeDeLEmployeuse,
     })({ enregistrement: enregistrement.data, date: saisie.date })
-    if (!situation.success) return situation
+    if (!situation.success) {
+      return situation
+    }
 
     const { creation, identifiantV1 } = creationOuModification(
       enregistrement.data,
@@ -121,7 +137,9 @@ export const enregistrerUnAtelierCollectif =
       creation,
       maintenant,
     })
-    if (!atelier.success) return atelier
+    if (!atelier.success) {
+      return atelier
+    }
 
     const ecriture = ecritureDe(atelier.data, enregistrement.data)
     await ecrireLActiviteDeMediation({ creer, modifier })(ecriture)

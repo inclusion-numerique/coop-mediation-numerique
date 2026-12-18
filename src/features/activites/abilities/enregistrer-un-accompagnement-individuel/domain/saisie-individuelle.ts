@@ -84,7 +84,9 @@ export const accompagnementDeLaSaisie = ({
   readonly maintenant: Date
 }): Result<AccompagnementIndividuel, DateTropLointaine> => {
   const date = dateDActiviteBornee(saisie.date, dateDActiviteDuJour(maintenant))
-  if (!date.success) return date
+  if (!date.success) {
+    return date
+  }
   return success({
     _tag: 'Individuel',
     id,

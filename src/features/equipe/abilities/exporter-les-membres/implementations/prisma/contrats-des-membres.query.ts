@@ -20,7 +20,9 @@ const toLigneContrat = (row: ContratRow): LigneContrat => ({
 export const lireLesContratsDesMembres: LireLesContratsDesMembres = async (
   utilisateurIds,
 ) => {
-  if (utilisateurIds.length === 0) return new Map()
+  if (utilisateurIds.length === 0) {
+    return new Map()
+  }
 
   const personnes = await prismaClient.personneMain.findMany({
     where: { coopId: { in: [...utilisateurIds] } },

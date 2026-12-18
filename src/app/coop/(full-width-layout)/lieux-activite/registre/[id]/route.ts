@@ -15,13 +15,17 @@ export const GET = async (
   const { id } = await params
   const identifiant = IdentifiantAuRegistre.safe(id)
 
-  if (identifiant === null) notFound()
+  if (identifiant === null) {
+    notFound()
+  }
 
   const user = await authenticateUser(
     `/connexion?suivant=/coop/lieux-activite/registre/${identifiant}`,
   )
 
-  if (!estMediateur(user) && !estCoordinateur(user)) redirect('/coop')
+  if (!estMediateur(user) && !estCoordinateur(user)) {
+    redirect('/coop')
+  }
 
   const lieu = await retrouverUnLieuDuRegistre(identifiant)
 

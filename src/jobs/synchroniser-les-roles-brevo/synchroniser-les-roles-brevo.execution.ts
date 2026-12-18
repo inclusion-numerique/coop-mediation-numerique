@@ -53,11 +53,12 @@ export const executeSynchroniserLesRolesBrevo = async () => {
     `Rôles Brevo : ${bilan.inscrits} inscrits, ${bilan.importes} importés, ${bilan.retires} retirés, ${bilan.illisibles.length} illisibles, ${bilan.echecs.length} lots en échec`,
   )
 
-  if (bilan.echecs.length > 0)
+  if (bilan.echecs.length > 0) {
     errorReporter.captureMessage({
       message: `Synchronisation Brevo : ${bilan.echecs.length} lots en échec`,
       level: 'error',
     })
+  }
 
   return bilan
 }

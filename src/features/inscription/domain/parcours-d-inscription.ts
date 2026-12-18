@@ -58,8 +58,9 @@ const departDataspace = ({
   profil,
   hasLieuxActivite,
 }: InscriptionContexte): ValeurDEtapeDInscription => {
-  if (profil === 'ConseillerNumerique')
+  if (profil === 'ConseillerNumerique') {
     return hasLieuxActivite ? 'recapitulatif' : 'verifier-informations'
+  }
   return profil === 'CoordinateurConseillerNumerique'
     ? 'recapitulatif'
     : 'choisir-role'

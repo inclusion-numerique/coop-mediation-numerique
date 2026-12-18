@@ -68,7 +68,9 @@ export const communeSaisie = (
   commune == null ? null : Commune.safe(commune)
 
 const lieuSaisi = (saisie: Saisie, contexte: Contexte): LieuSaisi | null => {
-  if (saisie.typeLieu === 'ADistance') return { _tag: 'ADistance' }
+  if (saisie.typeLieu === 'ADistance') {
+    return { _tag: 'ADistance' }
+  }
   if (saisie.typeLieu === 'LieuActivite') {
     return saisie.lieuActiviteId == null
       ? signaler(

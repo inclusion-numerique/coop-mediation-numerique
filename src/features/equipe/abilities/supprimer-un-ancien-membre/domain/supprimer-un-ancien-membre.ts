@@ -30,13 +30,16 @@ export const supprimerUnAncienMembre =
   }): Promise<
     Result<SuppressionDesArchives, EchecDeSupprimerUnAncienMembre>
   > => {
-    if (!peutGererLEquipe(gestionnaire)(coordinateurId))
+    if (!peutGererLEquipe(gestionnaire)(coordinateurId)) {
       return failure(ActionNonAutorisee())
+    }
 
     const anciennes = exigerAncienMembre(
       await lireLesAdhesionsDeLaPaire({ mediateurId, coordinateurId }),
     )
-    if (!anciennes.success) return anciennes
+    if (!anciennes.success) {
+      return anciennes
+    }
 
     const suppression: SuppressionDesArchives = {
       adhesions: anciennes.data,

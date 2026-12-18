@@ -11,8 +11,12 @@ export const statutDesOptions = ({
   messageSiVide: boolean
   precision?: string | undefined
 }): string => {
-  if (!ouverte || (nombre === 0 && messageSiVide)) return ''
-  if (nombre === 0) return 'Aucun résultat'
+  if (!ouverte || (nombre === 0 && messageSiVide)) {
+    return ''
+  }
+  if (nombre === 0) {
+    return 'Aucun résultat'
+  }
   const resultats = `${nombre} ${pluriel(nombre, 'résultat', 'résultats')}`
   return precision === undefined ? resultats : `${resultats}, ${precision}`
 }

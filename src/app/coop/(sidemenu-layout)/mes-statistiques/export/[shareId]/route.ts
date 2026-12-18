@@ -136,14 +136,18 @@ export const GET = async (
   const partage = await resoudreUnLienDePartage({ lirePartage: lireLePartage })(
     { lien: LienDePartageId.safe(shareId) },
   )
-  if (!partage.success) return notFound()
+  if (!partage.success) {
+    return notFound()
+  }
 
   const user = utilisateurDuPartage(
     partage.data.proprietaire,
     await utilisateurDeLaSessionParId(partage.data.utilisateurId),
   )
   const perimetre = perimetreDeLUtilisateur(user)
-  if (perimetre === null) return notFound()
+  if (perimetre === null) {
+    return notFound()
+  }
 
   const statistiquesWorksheetInput = entreeDuClasseur({
     ...(await classeurDuPerimetre(

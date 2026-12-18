@@ -22,7 +22,9 @@ export const listerLesMembresAFiltrer =
     readonly demandeur: MediateurId | null
     readonly recherche: string | null
   }): Promise<Result<MembresAFiltrer, never>> => {
-    if (equipe === null) return success({ membres: [], total: 0 })
+    if (equipe === null) {
+      return success({ membres: [], total: 0 })
+    }
 
     const [identiteDuDemandeur, membres] = await Promise.all([
       demandeur === null ? null : lireLeDemandeur(demandeur),

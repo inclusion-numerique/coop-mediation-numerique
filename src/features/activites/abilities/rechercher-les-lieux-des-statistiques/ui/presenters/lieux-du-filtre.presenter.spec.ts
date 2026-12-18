@@ -8,7 +8,9 @@ const LIEU = 'd0000000-0000-4000-8000-000000000001'
 
 const rhone = (): LieuDesStatistiques => {
   const departement = departementDuCode('69')
-  if (!departement.success) throw new Error('département attendu')
+  if (!departement.success) {
+    throw new Error('département attendu')
+  }
   return { genre: 'Departement', departement: departement.data }
 }
 

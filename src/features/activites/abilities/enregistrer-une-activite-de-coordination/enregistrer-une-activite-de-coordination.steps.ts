@@ -61,7 +61,9 @@ const semerUnCoordinateur = async (): Promise<Coordinateur> => {
 }
 
 const semisCourant = (): Semis => {
-  if (!etat.semis) throw new Error('Aucun coordinateur semé')
+  if (!etat.semis) {
+    throw new Error('Aucun coordinateur semé')
+  }
   return etat.semis
 }
 
@@ -144,7 +146,9 @@ const semerLesCoordinateurs = async () => {
 
 const evenementSeme = (): string => {
   const { evenementId } = semisCourant()
-  if (evenementId === null) throw new Error('Aucun évènement semé')
+  if (evenementId === null) {
+    throw new Error('Aucun évènement semé')
+  }
   return evenementId
 }
 
@@ -300,7 +304,9 @@ After(async () => {
   const seme = etat.semis
   delete etat.semis
   delete etat.resultat
-  if (!seme) return
+  if (!seme) {
+    return
+  }
 
   const coordinateurIds = [
     seme.auteur.coordinateurId,

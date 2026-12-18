@@ -36,7 +36,9 @@ const rattacher = async (
     select: { id: true },
   })
 
-  if (dejaRattache) return { _tag: 'DejaRattache' }
+  if (dejaRattache) {
+    return { _tag: 'DejaRattache' }
+  }
 
   await transaction.mediateurEnActivite.create({
     data: { id: v4(), mediateurId, structureId, debut, creationParId },
@@ -74,7 +76,9 @@ export const enregistrerLieuActivite: EnregistrerLieuActivite = async ({
     async (transaction): Promise<EnregistrementDuLieu> => {
       const disparu = await lieuDisparu(transaction, [destination])
 
-      if (disparu !== null) return { _tag: 'LieuDisparu', lieuId: disparu }
+      if (disparu !== null) {
+        return { _tag: 'LieuDisparu', lieuId: disparu }
+      }
 
       await preparerLeLieu(transaction, destination, {
         maintenant: debut,

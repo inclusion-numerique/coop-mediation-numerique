@@ -21,7 +21,9 @@ export const reinitialiserLeCompteRdv =
   > => {
     const compte = await compteTenuPar(utilisateurId)
 
-    if (compte === null) return success({ _tag: 'aucunCompte' })
+    if (compte === null) {
+      return success({ _tag: 'aucunCompte' })
+    }
 
     const rendu = await restitution({ tientUnCompte })({ compte })
 

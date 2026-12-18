@@ -32,7 +32,9 @@ export const mettreAJourLesFichesLiees =
       maintenant,
     })
 
-    if (!fiches.success) return fiches
+    if (!fiches.success) {
+      return fiches
+    }
 
     const misesAJour = reunir(
       await Promise.all(
@@ -49,7 +51,9 @@ export const mettreAJourLesFichesLiees =
       ),
     )
 
-    if (!misesAJour.success) return misesAJour
+    if (!misesAJour.success) {
+      return misesAJour
+    }
 
     const aEcrire = misesAJour.data.filter(
       ({ donnees }) => Object.keys(donnees).length > 0,

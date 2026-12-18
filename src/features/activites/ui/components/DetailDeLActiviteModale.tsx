@@ -100,8 +100,10 @@ const Beneficiaire = ({
   retour: string
 }) => {
   const { beneficiaire } = detail
-  if (beneficiaire === null) return null
-  if (beneficiaire._tag === 'Suivi')
+  if (beneficiaire === null) {
+    return null
+  }
+  if (beneficiaire._tag === 'Suivi') {
     return (
       <>
         <hr className="fr-separator-6v" />
@@ -116,6 +118,7 @@ const Beneficiaire = ({
         </div>
       </>
     )
+  }
   return (
     <>
       <hr className="fr-separator-6v" />
@@ -142,7 +145,9 @@ const Participants = ({
   retour: string
 }) => {
   const { participants } = detail
-  if (participants === null) return null
+  if (participants === null) {
+    return null
+  }
   return (
     <>
       <hr className="fr-separator-6v" />
@@ -247,7 +252,9 @@ export const DetailDeLActiviteModale = () => {
     onConceal: () => setConfirmation(false),
   })
 
-  if (detail === undefined) return null
+  if (detail === undefined) {
+    return null
+  }
 
   const retour = `${cheminCourant}${recherche ? `?${recherche}` : ''}`
   const lienDuCra = hrefDeLActivite(detail.segmentDeType, detail.id)

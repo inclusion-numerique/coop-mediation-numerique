@@ -76,7 +76,9 @@ const usagerDeLaDemande = (
 const STATUT_DU_REFUS_DE_L_EMAIL = 422
 
 const refusDe = (erreur: ErreurRdvApi, email: boolean): RefusDeMiseAJour => {
-  if (erreur._tag === 'AccesRefuse') return RefusDeMiseAJour('accesRefuse')
+  if (erreur._tag === 'AccesRefuse') {
+    return RefusDeMiseAJour('accesRefuse')
+  }
   return RefusDeMiseAJour(
     email &&
       // Stryker disable next-line ConditionalExpression: seule l'indisponibilité de l'API porte un statut HTTP
@@ -103,7 +105,9 @@ const envoyer = async ({
   readonly champs: ChampsAEnvoyer
   readonly email: boolean
 }): Promise<MiseAJourDeLUsager> => {
-  if (Object.keys(champs).length === 0) return { envoye: {}, refus: [] }
+  if (Object.keys(champs).length === 0) {
+    return { envoye: {}, refus: [] }
+  }
 
   const envoi = await modifierUsager(compte, usagerId, champs)
 
@@ -139,7 +143,9 @@ const mettreAJourLUsager = async ({
 }): Promise<MiseAJourDeLUsager> => {
   const reference = await usagerDeReference(usagerId)
 
-  if (reference === null) return { envoye: {}, refus: [] }
+  if (reference === null) {
+    return { envoye: {}, refus: [] }
+  }
 
   const champs = await champsAEnvoyer({
     beneficiaireId: beneficiaire.id,
@@ -148,8 +154,9 @@ const mettreAJourLUsager = async ({
     maintenant,
   })
 
-  if (!champs.success)
+  if (!champs.success) {
     return { envoye: {}, refus: [RefusDeMiseAJour('ficheIllisible')] }
+  }
 
   const sansLEmail = await envoyer({
     modifierUsager,
@@ -159,7 +166,9 @@ const mettreAJourLUsager = async ({
     email: false,
   })
 
-  if (sansLEmail.refus.length > 0) return sansLEmail
+  if (sansLEmail.refus.length > 0) {
+    return sansLEmail
+  }
 
   const avecLEmail = await envoyer({
     modifierUsager,

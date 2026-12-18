@@ -107,7 +107,9 @@ export const AccompagnementBarChart = ({
               }}
               formatter={(label) => {
                 const count = typeof label === 'number' ? label : Number(label)
-                if (!count) return ''
+                if (!count) {
+                  return ''
+                }
                 if (count >= 1000) {
                   return `${(count / 1000).toFixed(1)}k`
                 }

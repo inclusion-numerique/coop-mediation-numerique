@@ -28,7 +28,9 @@ const Contenu = async ({
   const { decompte, jours, total, lignesParPage, aucuneActivite } =
     await contenu
 
-  if (aucuneActivite && basculeDesRendezVous === null) return <AucuneActivite />
+  if (aucuneActivite && basculeDesRendezVous === null) {
+    return <AucuneActivite />
+  }
 
   return (
     <>

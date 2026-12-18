@@ -45,12 +45,16 @@ const sortirDeLaListe = brevoApiThrottle((courriel: string) =>
 )
 
 export const supprimerLeContact: SupprimerLeContact = async (courriel) => {
-  if (!brevoActif()) return success(undefined)
+  if (!brevoActif()) {
+    return success(undefined)
+  }
   try {
     await effacerLeContact(courriel)
     return success(undefined)
   } catch (erreur) {
-    if (estIntrouvable(erreur)) return success(undefined)
+    if (estIntrouvable(erreur)) {
+      return success(undefined)
+    }
     signaler(erreur)
     return failure(enEchecTechnique(erreur))
   }
@@ -59,12 +63,16 @@ export const supprimerLeContact: SupprimerLeContact = async (courriel) => {
 export const retirerLeContactDeLaListe: RetirerLeContactDeLaListe = async (
   courriel,
 ) => {
-  if (!brevoActif()) return success({ _tag: 'DejaAbsent' })
+  if (!brevoActif()) {
+    return success({ _tag: 'DejaAbsent' })
+  }
   try {
     await sortirDeLaListe(courriel)
     return success({ _tag: 'Retire' })
   } catch (erreur) {
-    if (estAbsentDeLaListe(erreur)) return success({ _tag: 'DejaAbsent' })
+    if (estAbsentDeLaListe(erreur)) {
+      return success({ _tag: 'DejaAbsent' })
+    }
     signaler(erreur)
     return failure(enEchecTechnique(erreur))
   }

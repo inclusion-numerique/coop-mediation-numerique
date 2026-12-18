@@ -28,12 +28,15 @@ export const appliquerLesDifferences =
   }): Promise<Result<DifferencesAppliquees, EchecDAppliquerLesDifferences>> => {
     const fiche = await consulter(id)
 
-    if (fiche == null) return failure(FicheIntrouvable(id))
+    if (fiche == null) {
+      return failure(FicheIntrouvable(id))
+    }
 
     const ecarts = differences(fiche.coop, fiche.lieu)
 
-    if (ecarts.length === 0)
+    if (ecarts.length === 0) {
       return success({ _tag: 'SansEcart', lieu: fiche.lieu })
+    }
 
     const appliquees: SectionsEnregistrees = {
       _tag: 'Enregistree',

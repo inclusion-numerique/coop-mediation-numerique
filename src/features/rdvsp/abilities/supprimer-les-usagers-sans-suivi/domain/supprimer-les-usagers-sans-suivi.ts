@@ -28,7 +28,9 @@ export const supprimerLesUsagersSansSuivi =
     const relusAvant = subDays(maintenant, JOURS_AVANT_SUPPRESSION)
     const usagerIds = await lireLesUsagersSansSuivi(relusAvant)
 
-    if (simuler) return success({ _tag: 'Simules', usagerIds })
+    if (simuler) {
+      return success({ _tag: 'Simules', usagerIds })
+    }
 
     const suppression = { usagerIds, relusAvant }
     await supprimerLesCopiesSansSuivi(suppression)

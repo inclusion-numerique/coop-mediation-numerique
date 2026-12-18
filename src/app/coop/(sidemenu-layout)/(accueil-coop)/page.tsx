@@ -49,7 +49,9 @@ const Page = async () => {
   const consultation = await consulterLAccueil({ lireLeVisiteur })({
     utilisateurId: UtilisateurId(user.id),
   })
-  if (!consultation.success) notFound()
+  if (!consultation.success) {
+    notFound()
+  }
 
   const accueil = consultation.data
 

@@ -5,18 +5,31 @@ export type SeveriteDuStatut = 'new' | 'info' | 'success' | 'warning' | 'error'
 const suffixe = (palier: number): string => (palier === 0 ? '' : ` J+${palier}`)
 
 export const libelleDuStatut = (statut: StatutCompte): string => {
-  if (statut._tag === 'Supprime') return 'Supprimé'
-  if (statut._tag === 'Administrateur') return 'Admin'
-  if (statut._tag === 'InscriptionEnCours')
+  if (statut._tag === 'Supprime') {
+    return 'Supprimé'
+  }
+  if (statut._tag === 'Administrateur') {
+    return 'Admin'
+  }
+  if (statut._tag === 'InscriptionEnCours') {
     return `Inscription en cours${suffixe(statut.palier)}`
-  if (statut._tag === 'Nouveau') return `Nouveau${suffixe(statut.palier)}`
-  if (statut._tag === 'Actif') return 'Actif'
+  }
+  if (statut._tag === 'Nouveau') {
+    return `Nouveau${suffixe(statut.palier)}`
+  }
+  if (statut._tag === 'Actif') {
+    return 'Actif'
+  }
   return `Inactif${suffixe(statut.palier)}`
 }
 
 const severiteDuPalier = (palier: number): SeveriteDuStatut | null => {
-  if (palier >= 90) return 'error'
-  if (palier >= 30) return 'warning'
+  if (palier >= 90) {
+    return 'error'
+  }
+  if (palier >= 30) {
+    return 'warning'
+  }
   return null
 }
 

@@ -11,10 +11,17 @@ export const profilDepuisDispositif = ({
   estConseillerNumerique,
   estCoordinateur,
 }: DispositifPersonne): ProfilInscription | null => {
-  if (!connue) return null
-  if (estCoordinateur && estConseillerNumerique)
+  if (!connue) {
+    return null
+  }
+  if (estCoordinateur && estConseillerNumerique) {
     return ProfilInscription('CoordinateurConseillerNumerique')
-  if (estCoordinateur) return ProfilInscription('Coordinateur')
-  if (estConseillerNumerique) return ProfilInscription('ConseillerNumerique')
+  }
+  if (estCoordinateur) {
+    return ProfilInscription('Coordinateur')
+  }
+  if (estConseillerNumerique) {
+    return ProfilInscription('ConseillerNumerique')
+  }
   return ProfilInscription('Mediateur')
 }

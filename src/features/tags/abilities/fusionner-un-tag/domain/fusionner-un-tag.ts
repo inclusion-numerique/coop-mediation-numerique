@@ -28,11 +28,15 @@ export const fusionnerUnTag =
       destinationId,
     })
 
-    if (source === null || destination === null)
+    if (source === null || destination === null) {
       return failure(TagIntrouvable())
-    if (!peutGerer(acteur)(source.portee)) return failure(ActionNonAutorisee())
-    if (!peutFusionnerVers(acteur)(source, destination))
+    }
+    if (!peutGerer(acteur)(source.portee)) {
+      return failure(ActionNonAutorisee())
+    }
+    if (!peutFusionnerVers(acteur)(source, destination)) {
       return failure(DestinationNonAutorisee())
+    }
 
     await reporter({ sourceId: source.id, destinationId: destination.id })
 

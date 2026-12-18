@@ -24,7 +24,9 @@ const isPreciseMatchIn =
 export const geocoderPrecisement = async (
   structure: AdresseAGeocoder,
 ): Promise<AdresseBanData | null> => {
-  if (!structure.codeInsee) return null
+  if (!structure.codeInsee) {
+    return null
+  }
 
   const banFeatures = await searchAdresses(
     `${structure.adresse} ${structure.codePostal} ${structure.commune}`,

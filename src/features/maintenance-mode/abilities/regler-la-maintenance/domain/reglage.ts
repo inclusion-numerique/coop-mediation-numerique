@@ -45,10 +45,11 @@ export const reglageDeLaMaintenance = ({
   readonly auteurId: AuteurId
   readonly maintenant: Date
 }): Reglage => {
-  if (demande._tag === 'Desactiver')
+  if (demande._tag === 'Desactiver') {
     return periodeEnCours === null
       ? { _tag: 'RienAFaire' }
       : { _tag: 'Clore', periodeId: periodeEnCours.id, fin: maintenant }
+  }
 
   return periodeEnCours === null
     ? { _tag: 'Ouvrir', message: demande.message, auteurId, debut: maintenant }

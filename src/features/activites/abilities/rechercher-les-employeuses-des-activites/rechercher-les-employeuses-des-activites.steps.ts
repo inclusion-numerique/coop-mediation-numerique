@@ -79,7 +79,9 @@ const semerUneActivite = async ({
 
 const mediateurCourant = (): string => {
   const mediateurId = etat.semis.mediateurIds[0]
-  if (mediateurId === undefined) throw new Error('Aucun médiateur semé')
+  if (mediateurId === undefined) {
+    throw new Error('Aucun médiateur semé')
+  }
   return mediateurId
 }
 
@@ -151,7 +153,9 @@ After(async () => {
   const seme = etat.semis
   etat.semis = { userIds: [], mediateurIds: [], employeuses: {} }
   etat.trouvees = []
-  if (seme.mediateurIds.length === 0) return
+  if (seme.mediateurIds.length === 0) {
+    return
+  }
   await prismaClient.activite.deleteMany({
     where: { mediateurId: { in: [...seme.mediateurIds] } },
   })

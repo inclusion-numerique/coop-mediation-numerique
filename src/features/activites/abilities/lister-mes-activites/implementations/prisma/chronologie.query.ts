@@ -166,12 +166,14 @@ export const listerMesActivites = async ({
     const rdv = rendezVousDeLaPage.find(
       (candidat) => String(candidat.id) === id,
     )
-    if (nature === 'Activite' && ligne !== undefined)
+    if (nature === 'Activite' && ligne !== undefined) {
       return [{ _tag: 'Activite', activite: activiteConsulteeDe(ligne, lies) }]
-    if (nature === 'RendezVous' && rdv !== undefined)
+    }
+    if (nature === 'RendezVous' && rdv !== undefined) {
       return [
         { _tag: 'RendezVous', rendezVous: rendezVousDeLaChronologie(rdv) },
       ]
+    }
     return []
   }
 

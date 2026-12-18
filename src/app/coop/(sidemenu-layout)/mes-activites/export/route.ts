@@ -42,7 +42,9 @@ export const GET = async (request: NextRequest) => {
     empreinteDeSessionDesCookies(request.cookies),
   )
 
-  if (!user) return new Response('Unauthorized', { status: 401 })
+  if (!user) {
+    return new Response('Unauthorized', { status: 401 })
+  }
 
   const valeurs = filtresDeToutesLesActivites.charger(
     request.nextUrl.searchParams,
@@ -83,7 +85,9 @@ export const GET = async (request: NextRequest) => {
         ),
       ),
   })({ demandeur, criteres })
-  if (!exporte.success) return new Response('Unauthorized', { status: 401 })
+  if (!exporte.success) {
+    return new Response('Unauthorized', { status: 401 })
+  }
   const { exportDes, noms } = exporte.data
   const maintenant = new Date()
   const classeur = classeurDeMesAccompagnements({

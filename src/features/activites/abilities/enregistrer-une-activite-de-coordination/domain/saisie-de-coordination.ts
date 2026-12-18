@@ -46,7 +46,9 @@ export const activiteDeLaSaisie = ({
   readonly maintenant: Date
 }): Result<ActiviteDeCoordination, DateTropLointaine> => {
   const date = dateDActiviteBornee(saisie.date, dateDActiviteDuJour(maintenant))
-  if (!date.success) return date
+  if (!date.success) {
+    return date
+  }
   return success({
     ...saisie,
     id,

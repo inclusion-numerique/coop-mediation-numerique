@@ -28,8 +28,12 @@ export const linkCommandHandler =
         onSubmit: (data) => {
           RichTextLinkModal.close()
 
-          if (data.url) setLinkUrl(data.url)
-          if (!data.url) removeLink()
+          if (data.url) {
+            setLinkUrl(data.url)
+          }
+          if (!data.url) {
+            removeLink()
+          }
 
           command.run()
         },

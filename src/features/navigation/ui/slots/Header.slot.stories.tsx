@@ -106,7 +106,9 @@ export const MenuAuClavier: Story = {
 
 const menuMobile = ({ canvasElement }: Scenario) => {
   const menu = canvasElement.querySelector<HTMLElement>('#modal-menu-mobile')
-  if (menu === null) throw new Error('Le menu mobile est absent')
+  if (menu === null) {
+    throw new Error('Le menu mobile est absent')
+  }
   return within(menu)
 }
 

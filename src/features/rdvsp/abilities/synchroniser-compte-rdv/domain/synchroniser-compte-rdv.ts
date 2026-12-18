@@ -128,7 +128,9 @@ export const synchroniserCompteRdv =
         > => {
           const dejaReussie = await aDejaReussiUnePasse(compte.agentId)
 
-          if (!dejaReussie.success) return dejaReussie
+          if (!dejaReussie.success) {
+            return dejaReussie
+          }
 
           const ouverture = await ouvrirJournal({
             compte,
@@ -136,7 +138,9 @@ export const synchroniserCompteRdv =
             ouvertLe: maintenant,
           })
 
-          if (!ouverture.success) return ouverture
+          if (!ouverture.success) {
+            return ouverture
+          }
 
           const { journalId } = ouverture.data
 
@@ -165,8 +169,9 @@ export const synchroniserCompteRdv =
             compte,
           )
 
-          if (!organisations.success)
+          if (!organisations.success) {
             return echouer(organisations.error, traceOrganisations)
+          }
 
           const traceRdvs = [
             ...traceOrganisations,
@@ -183,7 +188,9 @@ export const synchroniserCompteRdv =
             organisations.data.organisationIdsRattachees,
           )
 
-          if (!rdvs.success) return echouer(rdvs.error, traceRdvs)
+          if (!rdvs.success) {
+            return echouer(rdvs.error, traceRdvs)
+          }
 
           const { organisationIdsInaccessibles } = rdvs.data
 
@@ -205,8 +212,9 @@ export const synchroniserCompteRdv =
                 })
               : success(undefined)
 
-          if (!detachement.success)
+          if (!detachement.success) {
             return echouer(detachement.error, traceDetachement)
+          }
 
           const traceWebhooks = [
             ...traceDetachement,
@@ -228,7 +236,9 @@ export const synchroniserCompteRdv =
             portee: porteeAccessible(portee, organisationIdsInaccessibles),
           })
 
-          if (!webhooks.success) return echouer(webhooks.error, traceWebhooks)
+          if (!webhooks.success) {
+            return echouer(webhooks.error, traceWebhooks)
+          }
 
           const traceCloture = [...traceWebhooks, 'webhooks installés']
 
@@ -256,7 +266,9 @@ export const synchroniserCompteRdv =
             journal,
           })
 
-          if (!cloture.success) return echouer(cloture.error, traceCloture)
+          if (!cloture.success) {
+            return echouer(cloture.error, traceCloture)
+          }
 
           return success({
             _tag: 'synchronise',
@@ -269,7 +281,9 @@ export const synchroniserCompteRdv =
           })
         })()
 
-    if (!synchronisation.success) return synchronisation
+    if (!synchronisation.success) {
+      return synchronisation
+    }
 
     const reussite = await noterLaSynchronisationReussie({
       agentId: compte.agentId,

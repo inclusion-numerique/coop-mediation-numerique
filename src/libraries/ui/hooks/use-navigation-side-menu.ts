@@ -93,7 +93,9 @@ export const useNavigationSideMenu = ({
         const premierVisible = [...visibilites.courantes].find(
           ([, isVisible]) => isVisible,
         )
-        if (premierVisible) setActiveId(premierVisible[0])
+        if (premierVisible) {
+          setActiveId(premierVisible[0])
+        }
       },
       {
         threshold: intersectionThreshold,

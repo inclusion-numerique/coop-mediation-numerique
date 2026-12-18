@@ -34,11 +34,15 @@ export const authentifierUnClientApi =
         ? null
         : await lireLeClientApiAAuthentifier(clientApiId)
 
-    if (client === null || !verifierUnSecret(secret, client.secretHash))
+    if (client === null || !verifierUnSecret(secret, client.secretHash)) {
       return failure(NonAuthentifie())
-    if (!estValideLe(client.validite, maintenant))
+    }
+    if (!estValideLe(client.validite, maintenant)) {
       return failure(NonAuthentifie())
-    if (!couvre(client, portees)) return failure(NonAutorise())
+    }
+    if (!couvre(client, portees)) {
+      return failure(NonAutorise())
+    }
 
     return success({ clientApiId: client.id })
   }

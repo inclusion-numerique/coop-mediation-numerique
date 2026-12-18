@@ -46,7 +46,9 @@ export const renseignerLieuxActivite =
   > => {
     const desires = lieuxDesires(lieuxActivite)
 
-    if (!desires.success) return desires
+    if (!desires.success) {
+      return desires
+    }
 
     const etatFranchi = deciderLesLieux({
       etat: await lireLEtat(userId),
@@ -54,7 +56,9 @@ export const renseignerLieuxActivite =
       maintenant,
     })
 
-    if (!etatFranchi.success) return etatFranchi
+    if (!etatFranchi.success) {
+      return etatFranchi
+    }
 
     const { aCloturer, aCreer } = reconcilierLieuxActivite(
       await lireLieuxActiviteExistants(userId),
@@ -67,7 +71,9 @@ export const renseignerLieuxActivite =
       maintenant,
     })
 
-    if (!destinations.success) return destinations
+    if (!destinations.success) {
+      return destinations
+    }
 
     const enregistrement = await enregistrerReconciliation({
       etatFranchi: etatFranchi.data,
@@ -77,8 +83,9 @@ export const renseignerLieuxActivite =
       maintenant,
     })
 
-    if (enregistrement._tag === 'LieuDisparu')
+    if (enregistrement._tag === 'LieuDisparu') {
       return failure(LieuIntrouvable(enregistrement.lieuId))
+    }
 
     return success({
       etatFranchi: etatFranchi.data,

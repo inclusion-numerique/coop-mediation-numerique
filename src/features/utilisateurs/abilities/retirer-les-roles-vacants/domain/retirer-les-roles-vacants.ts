@@ -33,10 +33,14 @@ const retirer =
   ) =>
   async (utilisateurId: UtilisateurId): Promise<RolesChanges | null> => {
     const compte = await lireLeCompteAReaffecter(utilisateurId)
-    if (compte === null) return null
+    if (compte === null) {
+      return null
+    }
 
     const plan = planDeChangement(compte, demande)
-    if (!plan.success) return null
+    if (!plan.success) {
+      return null
+    }
 
     const changement: RolesChanges = {
       utilisateurId: compte.id,
