@@ -4,7 +4,10 @@ import {
   dureeDepuisLesMinutes,
   dureePersonnaliseeDepuisLesMinutes,
 } from '../../forms/saisie/duree.form-data'
-import { cheminDeSaisieDepuisUnRendezVous } from './url-de-saisie-depuis-un-rendez-vous.presenter'
+import {
+  cheminDeSaisieDepuisUnRendezVous,
+  cheminDeSaisieSelonLesDureesFrequentes,
+} from './url-de-saisie-depuis-un-rendez-vous.presenter'
 
 const rendezVous = {
   id: 4242,
@@ -52,6 +55,40 @@ describe('saisie depuis un rendez-vous', () => {
         rdvServicePublicId: 4242,
         titreAtelier: 'Atelier e-mail',
         participants: [camille],
+      })}`,
+    )
+  })
+
+  it('laisse le bénéficiaire à choisir pour un rendez-vous sans participant', () => {
+    expect(
+      cheminDeSaisieDepuisUnRendezVous({
+        rendezVous,
+        participants: [],
+        dureesProposees: [{ value: '60' }],
+      }),
+    ).toBe(
+      `/coop/mes-activites/cra/individuel?v=${encodeSerializableState({
+        date: '2026-11-10',
+        duree: dureeDepuisLesMinutes(60) ?? undefined,
+        rdvServicePublicId: 4242,
+        beneficiaire: undefined,
+      })}`,
+    )
+  })
+
+  it('propose les durées fréquentes du médiateur', () => {
+    expect(
+      cheminDeSaisieSelonLesDureesFrequentes({
+        rendezVous: { ...rendezVous, dureeEnMinutes: 75 },
+        participants: [camille],
+        dureesFrequentes: [75],
+      }),
+    ).toBe(
+      `/coop/mes-activites/cra/individuel?v=${encodeSerializableState({
+        date: '2026-11-10',
+        duree: dureeDepuisLesMinutes(75) ?? undefined,
+        rdvServicePublicId: 4242,
+        beneficiaire: camille,
       })}`,
     )
   })

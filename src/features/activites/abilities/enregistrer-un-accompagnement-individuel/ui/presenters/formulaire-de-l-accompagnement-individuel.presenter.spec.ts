@@ -3,15 +3,19 @@ import {
   type AccompagnementIndividuel,
   ActiviteId,
   Autonomie,
+  BeneficiaireId,
   Commune,
   DateDActivite,
   DureeEnMinutes,
+  Effectif,
   EmployeuseId,
   Genre,
   Materiel,
   MediateurId,
+  NomDeFamille,
   Notes,
   PrecisionDeDemarche,
+  Prenom,
   StatutSocial,
   StructureDeRedirection,
   ThematiqueAdministrative,
@@ -98,5 +102,96 @@ describe('formulaire d’un accompagnement individuel', () => {
       autonomie: accompagnement.autonomie,
       orientation: accompagnement.orientation,
     })
+  })
+
+  it('rouvre une personne non orientée', () => {
+    const { orienteVersStructure, structureDeRedirection } =
+      formulaireDeLAccompagnementIndividuel(
+        { ...accompagnement, orientation: { _tag: 'NonOriente' } },
+        affichage,
+      )
+    expect({ orienteVersStructure, structureDeRedirection }).toEqual({
+      orienteVersStructure: 'no',
+      structureDeRedirection: undefined,
+    })
+  })
+
+  it('rouvre une orientation non renseignée sans réponse', () => {
+    expect(
+      formulaireDeLAccompagnementIndividuel(
+        { ...accompagnement, orientation: { _tag: 'NonRenseignee' } },
+        affichage,
+      ).orienteVersStructure,
+    ).toBeUndefined()
+  })
+
+  it('rouvre un bénéficiaire anonyme sans résidence', () => {
+    expect(
+      formulaireDeLAccompagnementIndividuel(
+        {
+          ...accompagnement,
+          beneficiaire: {
+            _tag: 'Anonyme',
+            dejaAccompagne: false,
+            profil: {
+              genre: Genre('NonCommunique'),
+              trancheDAge: TrancheDAge('NonCommunique'),
+              statutSocial: StatutSocial('NonCommunique'),
+              residence: null,
+            },
+          },
+        },
+        affichage,
+      ).beneficiaire,
+    ).toEqual({
+      dejaAccompagne: false,
+      genre: 'NonCommunique',
+      trancheAge: 'NonCommunique',
+      statutSocial: 'NonCommunique',
+      communeResidence: undefined,
+    })
+  })
+
+  const suivi = BeneficiaireId('e0000000-0000-4000-8000-000000000001')
+
+  it('rouvre un bénéficiaire suivi avec son nom', () => {
+    expect(
+      formulaireDeLAccompagnementIndividuel(
+        { ...accompagnement, beneficiaire: { _tag: 'Suivi', id: suivi } },
+        {
+          ...affichage,
+          suivis: [
+            {
+              id: BeneficiaireId('e0000000-0000-4000-8000-000000000002'),
+              prenom: Prenom('Alex'),
+              nom: NomDeFamille('Durand'),
+              residence: null,
+              nombreDActivites: Effectif(1),
+            },
+            {
+              id: suivi,
+              prenom: Prenom('Camille'),
+              nom: NomDeFamille('Martin'),
+              residence: null,
+              nombreDActivites: Effectif(2),
+            },
+          ],
+        },
+      ).beneficiaire,
+    ).toEqual({
+      id: suivi,
+      prenom: 'Camille',
+      nom: 'Martin',
+      communeResidence: null,
+    })
+  })
+
+  it('rouvre un bénéficiaire suivi qui n’est plus affiché par son seul identifiant', () => {
+    expect(
+      formulaireDeLAccompagnementIndividuel(
+        { ...accompagnement, beneficiaire: { _tag: 'Suivi', id: suivi } },
+        affichage,
+      ).beneficiaire,
+    ).toEqual({ id: suivi })
   })
 })

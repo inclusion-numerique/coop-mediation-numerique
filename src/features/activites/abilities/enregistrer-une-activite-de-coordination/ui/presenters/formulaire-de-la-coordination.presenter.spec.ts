@@ -138,4 +138,22 @@ describe('formulaire d’une activité de coordination', () => {
     )
     expect(saisie).toEqual(sansIdentite(partenariat))
   })
+
+  it('rouvre un partenariat nommé, de nature libre et situé, et le réenregistre à l’identique', () => {
+    const complet: Partenariat = {
+      ...partenariat,
+      nom: NomDeLActivite('Convention'),
+      natures: {
+        valeurs: [NatureDePartenariat('RDVElu')],
+        autre: Precision('Mutualisation'),
+      },
+      echelon: EchelonTerritorial('Communal'),
+    }
+    const saisie = EnregistrerUneActiviteDeCoordinationValidation.parse(
+      saisieDuPartenariat(
+        CraPartenariatValidation.parse(formulaireDuPartenariat(complet)),
+      ),
+    )
+    expect(saisie).toEqual(sansIdentite(complet))
+  })
 })

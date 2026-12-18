@@ -20,3 +20,43 @@ describe('validation du matériel de la saisie', () => {
     )
   })
 })
+
+describe('validation de la saisie commune', () => {
+  const premierMessage = (
+    champ: 'typeLieu' | 'thematiques',
+    valeur: unknown,
+  ): string | undefined =>
+    CraValidation.shape[champ].safeParse(valeur).error?.issues[0]?.message
+
+  it('demande un lieu d’accompagnement', () => {
+    expect(premierMessage('typeLieu', undefined)).toBe(
+      'Veuillez renseigner un lieu d’accompagnement',
+    )
+  })
+
+  it('demande des thématiques absentes', () => {
+    expect(premierMessage('thematiques', undefined)).toBe(
+      'Veuillez renseigner au moins une thématique',
+    )
+  })
+
+  it('demande au moins une thématique', () => {
+    expect(premierMessage('thematiques', [])).toBe(
+      'Veuillez renseigner au moins une thématique',
+    )
+  })
+
+  it('ne retient aucun tag par défaut', () => {
+    expect(CraValidation.shape.tags.parse(undefined)).toEqual([])
+  })
+
+  it('ne retient aucun matériel par défaut', () => {
+    expect(materiel.parse(undefined)).toEqual([])
+  })
+
+  it('refuse un tag sans identifiant valide', () => {
+    expect(CraValidation.shape.tags.safeParse([{ id: 'x' }]).success).toBe(
+      false,
+    )
+  })
+})
