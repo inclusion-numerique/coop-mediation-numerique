@@ -73,7 +73,6 @@ describe('peutGerer', () => {
     ],
     ['un tag de son équipe', mediateur, equipe(monCoordinateur), true],
     ['un tag d’une autre équipe', mediateur, equipe(autreCoordinateur), false],
-    ['un tag d’une autre équipe', mediateur, equipe(autreCoordinateur), false],
     [
       'un tag départemental en médiateur',
       mediateur,
@@ -124,6 +123,7 @@ describe('peutVoir', () => {
     ['un tag d’un autre département', mediateur, departemental('01'), false],
     ['un tag national', mediateur, national, true],
     ['un tag de son équipe', mediateur, equipe(monCoordinateur), true],
+    ['un tag d’une autre équipe', mediateur, equipe(autreCoordinateur), false],
     [
       'le tag personnel d’un autre',
       mediateur,
