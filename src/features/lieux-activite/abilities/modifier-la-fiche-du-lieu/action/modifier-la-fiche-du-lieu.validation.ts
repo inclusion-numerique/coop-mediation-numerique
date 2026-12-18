@@ -107,33 +107,15 @@ export const ModalitesAccesAuServiceFormValidation =
 
 export const ModifierLaFicheDuLieuValidation = z.object({
   id: z.guid(),
-  modification: z
-    .discriminatedUnion('section', [
-      InformationsGeneralesSaisie,
-      VisibiliteCartographieSaisie,
-      InformationsPratiquesSaisie,
-      DescriptionSaisie,
-      ServicesEtAccompagnementSaisie,
-      ModalitesAccesAuServiceSaisie,
-      TypesDePublicsAccueillisSaisie,
-    ])
-    .superRefine((saisie, contexte) => {
-      if (saisie.section !== 'ModalitesAccesAuService') return
-
-      if (saisie.parTelephone && !saisie.numeroTelephone)
-        contexte.addIssue({
-          code: 'custom',
-          message: 'Le numéro de téléphone est obligatoire.',
-          path: ['numeroTelephone'],
-        })
-
-      if (saisie.parMail && !saisie.adresseMail)
-        contexte.addIssue({
-          code: 'custom',
-          message: "L'adresse email est obligatoire.",
-          path: ['adresseMail'],
-        })
-    }),
+  modification: z.discriminatedUnion('section', [
+    InformationsGeneralesSaisie,
+    VisibiliteCartographieSaisie,
+    InformationsPratiquesSaisie,
+    DescriptionSaisie,
+    ServicesEtAccompagnementSaisie,
+    ModalitesAccesAuServiceFormValidation,
+    TypesDePublicsAccueillisSaisie,
+  ]),
 })
 
 export type ModifierLaFicheDuLieuSaisie = z.infer<
