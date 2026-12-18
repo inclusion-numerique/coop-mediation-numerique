@@ -53,6 +53,7 @@ export const inviterDesMembres =
     const { existant, cles } = await lireLExistant({
       coordinateurId,
       candidats,
+      maintenant,
     })
 
     const planification = planifier({

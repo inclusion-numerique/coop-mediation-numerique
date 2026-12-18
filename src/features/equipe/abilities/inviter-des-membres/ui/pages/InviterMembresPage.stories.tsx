@@ -225,7 +225,7 @@ export const Refus: Story = {
     await inviter(scenario)
 
     await scenario.canvas.findByText(
-      'Aucune invitation envoyée : chaque personne choisie est déjà membre de votre équipe ou attend déjà votre invitation',
+      'Aucune invitation envoyée : chaque personne choisie est déjà membre de votre équipe, attend déjà votre invitation ou en a reçu une il y a moins d’une heure',
     )
     await expect(
       scenario.canvas.getByRole('button', { name: /Camille Martin/ }),

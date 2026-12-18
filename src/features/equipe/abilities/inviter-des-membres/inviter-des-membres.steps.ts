@@ -106,6 +106,50 @@ Given('un médiateur déjà membre de cette équipe', async () => {
   })
 })
 
+Given(
+  "un coordinateur qui a invité puis annulé l'invitation de {string}",
+  async (email: string) => {
+    contexte.coordinateur = await semerUnCoordinateur()
+    await inviter([unique(email)])
+    await prismaClient.invitationEquipe.delete({
+      where: {
+        email_coordinateurId: {
+          email: unique(email),
+          coordinateurId: coordinateur().coordinateurId,
+        },
+      },
+    })
+  },
+)
+
+Given(
+  'un coordinateur qui a envoyé {int} invitations depuis vingt-quatre heures',
+  async (nombre: number) => {
+    contexte.coordinateur = await semerUnCoordinateur()
+    await prismaClient.envoiInvitationEquipe.createMany({
+      data: Array.from({ length: nombre }, (_, rang) => ({
+        coordinateurId: coordinateur().coordinateurId,
+        email: unique(`envoi-${rang}@example.com`),
+        envoyeLe: new Date(Date.now() - 23 * 60 * 60 * 1000),
+      })),
+    })
+  },
+)
+
+Given(
+  'un coordinateur qui a envoyé une invitation il y a plus de vingt-quatre heures',
+  async () => {
+    contexte.coordinateur = await semerUnCoordinateur()
+    await prismaClient.envoiInvitationEquipe.create({
+      data: {
+        coordinateurId: coordinateur().coordinateurId,
+        email: unique('ancien-envoi@example.com'),
+        envoyeLe: new Date(Date.now() - 25 * 60 * 60 * 1000),
+      },
+    })
+  },
+)
+
 When('le coordinateur invite {string}', async (email: string) => {
   await inviter([unique(email)])
 })
@@ -124,6 +168,35 @@ Then('{int} invitation est envoyée', (nombre: number) => {
 
 Then("aucune invitation n'est envoyée", () => {
   assert.strictEqual(contexte.issue?.success, false)
+})
+
+Then(
+  "{string} est écartée : elle a été invitée il y a moins d'une heure",
+  (email: string) => {
+    assert.deepStrictEqual(contexte.issue, {
+      success: false,
+      error: {
+        _tag: 'AucuneInvitationAEnvoyer',
+        ecartes: [{ email: unique(email), raison: 'EnvoiTropRecent' }],
+      },
+    })
+  },
+)
+
+Then("l'invitation est refusée : le plafond d'invitations est atteint", () => {
+  assert.deepStrictEqual(contexte.issue, {
+    success: false,
+    error: { _tag: 'PlafondDInvitationsAtteint' },
+  })
+})
+
+Then("l'envoi de plus de vingt-quatre heures est effacé", async () => {
+  assert.strictEqual(
+    await prismaClient.envoiInvitationEquipe.count({
+      where: { email: unique('ancien-envoi@example.com') },
+    }),
+    0,
+  )
 })
 
 Then('{string} attend une réponse', async (email: string) => {

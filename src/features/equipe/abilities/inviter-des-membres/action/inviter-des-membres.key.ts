@@ -13,6 +13,7 @@ export const INVITER_DES_MEMBRES_ACTION_KEY = keyFor<
       | 'ActionNonAutorisee'
       | 'AucuneInvitationAEnvoyer'
       | 'CoordinateurIntrouvable'
+      | 'PlafondDInvitationsAtteint'
     >
   >
 >('inviter-des-membres.action')

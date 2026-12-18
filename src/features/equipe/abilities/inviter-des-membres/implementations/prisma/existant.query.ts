@@ -9,36 +9,57 @@ import type { LireLExistant } from '../../domain/ports'
 
 export type EmailsStockes = ReadonlyMap<Courriel, string>
 
+export const VINGT_QUATRE_HEURES_EN_MS = 24 * 60 * 60 * 1000
+
 export const lireLExistant: LireLExistant<EmailsStockes> = async ({
   coordinateurId,
   candidats,
+  maintenant,
 }) => {
-  const [invitations, membres, mediateurs] = await Promise.all([
-    prismaClient.invitationEquipe.findMany({
-      where: {
-        coordinateurId,
-        email: { in: [...candidats], mode: 'insensitive' },
-      },
-      select: invitationSelect,
-    }),
-    prismaClient.mediateurCoordonne.findMany({
-      where: {
-        coordinateurId,
-        suppression: null,
-        mediateur: {
-          user: { email: { in: [...candidats], mode: 'insensitive' } },
+  const envoyesDepuis = {
+    coordinateurId,
+    envoyeLe: {
+      gt: new Date(maintenant.getTime() - VINGT_QUATRE_HEURES_EN_MS),
+    },
+  }
+  const [invitations, membres, mediateurs, envois, derniersEnvois] =
+    await Promise.all([
+      prismaClient.invitationEquipe.findMany({
+        where: {
+          coordinateurId,
+          email: { in: [...candidats], mode: 'insensitive' },
         },
-      },
-      select: { mediateur: { select: { user: { select: { email: true } } } } },
-    }),
-    prismaClient.user.findMany({
-      where: {
-        email: { in: [...candidats], mode: 'insensitive' },
-        mediateur: { isNot: null },
-      },
-      select: { email: true, mediateur: { select: { id: true } } },
-    }),
-  ])
+        select: invitationSelect,
+      }),
+      prismaClient.mediateurCoordonne.findMany({
+        where: {
+          coordinateurId,
+          suppression: null,
+          mediateur: {
+            user: { email: { in: [...candidats], mode: 'insensitive' } },
+          },
+        },
+        select: {
+          mediateur: { select: { user: { select: { email: true } } } },
+        },
+      }),
+      prismaClient.user.findMany({
+        where: {
+          email: { in: [...candidats], mode: 'insensitive' },
+          mediateur: { isNot: null },
+        },
+        select: { email: true, mediateur: { select: { id: true } } },
+      }),
+      prismaClient.envoiInvitationEquipe.count({ where: envoyesDepuis }),
+      prismaClient.envoiInvitationEquipe.groupBy({
+        by: ['email'],
+        where: {
+          ...envoyesDepuis,
+          email: { in: [...candidats], mode: 'insensitive' },
+        },
+        _max: { envoyeLe: true },
+      }),
+    ])
 
   const lues = invitations.map((ligne) => ({
     invitation: toInvitation(ligne),
@@ -57,6 +78,16 @@ export const lireLExistant: LireLExistant<EmailsStockes> = async ({
           : [[Courriel(email), MediateurId(mediateur.id)] as const],
       ),
     ),
+    envois: {
+      depuisVingtQuatreHeures: envois,
+      derniers: new Map(
+        derniersEnvois.flatMap(({ email, _max }) =>
+          _max.envoyeLe === null
+            ? []
+            : [[Courriel(email), _max.envoyeLe] as const],
+        ),
+      ),
+    },
   }
 
   return {

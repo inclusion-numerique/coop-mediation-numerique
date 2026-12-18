@@ -48,6 +48,31 @@
 * Alors 1 invitation est envoyée
 * Et "a-refuse@example.com" attend une réponse
 
+## Règle: Une même personne ne reçoit pas deux invitations dans l'heure
+
+> Le délai vaut aussi après l'annulation de l'invitation : annuler puis inviter
+> de nouveau n'envoie pas un second courriel dans l'heure.
+
+### Scénario: Annuler puis inviter de nouveau dans l'heure n'envoie rien
+
+* Étant donné un coordinateur qui a invité puis annulé l'invitation de "annulee@example.com"
+* Quand le coordinateur invite "annulee@example.com"
+* Alors "annulee@example.com" est écartée : elle a été invitée il y a moins d'une heure
+
+## Règle: Un coordinateur envoie au plus 200 invitations en vingt-quatre heures
+
+### Scénario: L'invitation qui dépasse le plafond est refusée
+
+* Étant donné un coordinateur qui a envoyé 200 invitations depuis vingt-quatre heures
+* Quand le coordinateur invite "nouvelle-personne@example.com"
+* Alors l'invitation est refusée : le plafond d'invitations est atteint
+
+### Scénario: Les envois de plus de vingt-quatre heures ne sont pas gardés
+
+* Étant donné un coordinateur qui a envoyé une invitation il y a plus de vingt-quatre heures
+* Quand le coordinateur invite "nouvelle-personne@example.com"
+* Alors l'envoi de plus de vingt-quatre heures est effacé
+
 ## Règle: Le coordinateur trouve les médiateurs à inviter par leur nom, prénom ou email
 
 ### Scénario: Un médiateur est trouvé par son nom

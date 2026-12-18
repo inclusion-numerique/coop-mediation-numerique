@@ -57,7 +57,16 @@ const personne: Existant = {
   invitations: [],
   membresActifs: new Set<Courriel>(),
   mediateursConnus: new Map<Courriel, MediateurId>(),
+  envois: { depuisVingtQuatreHeures: 0, derniers: new Map<Courriel, Date>() },
 }
+
+const inviterAvec = (existant: Existant) =>
+  inviterDesMembres({
+    lireLeCoordinateur: async () => coordinateur,
+    lireLExistant: async () => ({ existant, cles: 1 }),
+    enregistrerLesInvitations: async () => undefined,
+    envoyerUneInvitation: async () => success(undefined),
+  })
 
 describe('inviter des membres', () => {
   it('invite chaque adresse une seule fois, même saisie deux fois', async () => {
@@ -292,5 +301,69 @@ describe('inviter des membres', () => {
     expect(
       await inviter({ inviteur, candidats: [nouveau], auteurId, maintenant }),
     ).toEqual({ success: false, error: { _tag: 'CoordinateurIntrouvable' } })
+  })
+
+  it('n’invite pas de nouveau dans l’heure une personne déjà invitée, même si l’invitation a été annulée', async () => {
+    const inviter = inviterAvec({
+      ...personne,
+      envois: {
+        depuisVingtQuatreHeures: 1,
+        derniers: new Map([[nouveau, new Date('2026-10-14T08:30:00Z')]]),
+      },
+    })
+
+    expect(
+      await inviter({ inviteur, candidats: [nouveau], auteurId, maintenant }),
+    ).toEqual({
+      success: false,
+      error: {
+        _tag: 'AucuneInvitationAEnvoyer',
+        ecartes: [{ email: nouveau, raison: 'EnvoiTropRecent' }],
+      },
+    })
+  })
+
+  it('invite de nouveau une personne dont le dernier envoi date d’une heure', async () => {
+    const inviter = inviterAvec({
+      ...personne,
+      envois: {
+        depuisVingtQuatreHeures: 1,
+        derniers: new Map([[nouveau, new Date('2026-10-14T08:00:00Z')]]),
+      },
+    })
+
+    expect(
+      await inviter({ inviteur, candidats: [nouveau], auteurId, maintenant }),
+    ).toMatchObject({ success: true, data: { envoyees: [nouveau] } })
+  })
+
+  it('refuse d’envoyer plus de 200 invitations en vingt-quatre heures', async () => {
+    const inviter = inviterAvec({
+      ...personne,
+      envois: { depuisVingtQuatreHeures: 199, derniers: new Map() },
+    })
+
+    expect(
+      await inviter({
+        inviteur,
+        candidats: [nouveau, invite],
+        auteurId,
+        maintenant,
+      }),
+    ).toEqual({
+      success: false,
+      error: { _tag: 'PlafondDInvitationsAtteint' },
+    })
+  })
+
+  it('envoie la 200e invitation des vingt-quatre heures', async () => {
+    const inviter = inviterAvec({
+      ...personne,
+      envois: { depuisVingtQuatreHeures: 199, derniers: new Map() },
+    })
+
+    expect(
+      await inviter({ inviteur, candidats: [nouveau], auteurId, maintenant }),
+    ).toMatchObject({ success: true, data: { envoyees: [nouveau] } })
   })
 })

@@ -10,6 +10,7 @@ export const INVITER_L_ACTEUR_DANS_L_EQUIPE_KEY = keyFor<
       | 'ActionNonAutorisee'
       | 'AucuneInvitationAEnvoyer'
       | 'CoordinateurIntrouvable'
+      | 'PlafondDInvitationsAtteint'
     >
   >
 >('mon-reseau.inviter-l-acteur-dans-l-equipe')
