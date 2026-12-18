@@ -1,5 +1,5 @@
 'use client'
-import { createModal, type ModalProps } from '@codegouvfr/react-dsfr/Modal'
+import type { ModalProps } from '@codegouvfr/react-dsfr/Modal'
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import classNames from 'classnames'
 import { useState } from 'react'
@@ -7,12 +7,8 @@ import { useModalVisibility } from '@/libraries/ui/hooks'
 import type { CompteDeLaSession } from '../../domain/compte/sante-compte'
 import { useDeconnexionDuCompte } from '../hooks/use-deconnexion-du-compte'
 import { useSynchronisationDuCompte } from '../hooks/use-synchronisation-du-compte'
+import { GererRdvServicePublicModalInstance } from '../modales/gerer-rdv-service-public.modale'
 import { EtatDeLIntegration } from './EtatDeLIntegration'
-
-export const GererRdvServicePublicModalInstance = createModal({
-  id: 'gerer-rdv-service-public',
-  isOpenedByDefault: false,
-})
 
 const boutonsDeLaModale = (
   state: 'gerer' | 'deconnecter',

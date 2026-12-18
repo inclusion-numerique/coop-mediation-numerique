@@ -455,26 +455,6 @@
     },
     {
       "includes": [
-        "src/features/activites/abilities/lister-les-activites-de-coordination/ui/components/DetailDeCoordinationModale.tsx",
-        "src/features/activites/ui/components/DetailDeLActiviteModale.tsx",
-        "src/features/activites/ui/components/saisie/ModaleDeCreationDeTag.tsx",
-        "src/features/rdvsp/abilities/mettre-a-jour-statut-rdv/ui/slots/SaisieDuStatutDuRdv.slot.tsx",
-        "src/features/rdvsp/ui/components/GererRdvServicePublicModal.tsx",
-        "src/features/tags/abilities/creer-un-tag/ui/slots/ModaleDeCreation.slot.tsx",
-        "src/features/tags/abilities/fusionner-un-tag/ui/slots/ModaleDeFusion.slot.tsx",
-        "src/features/tags/abilities/modifier-un-tag/ui/slots/ModaleDeModification.slot.tsx",
-        "src/features/tags/abilities/supprimer-un-tag/ui/slots/ModaleDeSuppression.slot.tsx"
-      ],
-      "linter": {
-        "rules": {
-          "style": {
-            "useComponentExportOnlyModules": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
         "src/features/activites/ui/forms/saisie/TagComboBox.tsx",
         "src/features/equipe/abilities/inviter-des-membres/ui/forms/PersonneAInviterComboBox.tsx",
         "src/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/ui/forms/LieuAFusionnerComboBox.tsx"

@@ -2,7 +2,6 @@
 
 import type { ModalProps } from '@codegouvfr/react-dsfr/Modal'
 import { useStore } from '@tanstack/react-form'
-import { createDynamicModal } from '@/libraries/ui/components'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import type { TypeDePortee } from '../../../../domain'
 import { LigneDuTag } from '../../../../ui/components/LigneDuTag'
@@ -18,12 +17,7 @@ import {
   type TagAFusionner,
   useFormulaireDeFusion,
 } from '../hooks/use-formulaire-de-fusion'
-
-export const FusionDUnTag = createDynamicModal<TagAFusionner | null>({
-  id: 'merge-tag-modal',
-  isOpenedByDefault: false,
-  initialState: null,
-})
+import { FusionDUnTag } from '../modales/fusion-d-un-tag.modale'
 
 const DESTINATIONS_POSSIBLES: Partial<
   Record<TypeDePortee, { titre: string; portees: readonly TypeDePortee[] }>

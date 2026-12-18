@@ -5,22 +5,13 @@ import { useIsModalOpen } from '@codegouvfr/react-dsfr/Modal/useIsModalOpen'
 import classNames from 'classnames'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { hrefDeLActivite } from '@/features/activites/ui/presenters/liens.presenter'
-import { createDynamicModal } from '@/libraries/ui/components'
 import { useSuppressionDeLActivite } from '../hooks/use-suppression-de-l-activite'
-import type { DetailDActivite } from '../presenters/detail-de-l-activite.presenter'
+import { DetailDeLActiviteDynamicModal } from '../modales/detail-de-l-activite.modale'
 import { ActionsSurLActivite } from './detail/ActionsSurLActivite'
 import { ConfirmationDeSuppressionDeLActivite } from './detail/ConfirmationDeSuppressionDeLActivite'
 import { ContenuDeLActivite } from './detail/ContenuDeLActivite'
 import { EnTeteDuDetail } from './detail/EnTeteDuDetail'
 import { ResumeDeLActivite } from './detail/ResumeDeLActivite'
-
-export const DetailDeLActiviteDynamicModal = createDynamicModal<
-  DetailDActivite | undefined
->({
-  id: 'activite-details',
-  isOpenedByDefault: false,
-  initialState: undefined,
-})
 
 const boutonsDeConfirmation = ({
   enCours,

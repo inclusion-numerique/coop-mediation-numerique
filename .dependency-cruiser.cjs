@@ -482,6 +482,7 @@ const SOCLES = {
     'zod',
   ],
   'ui/labels': ['react', 'libraries/ui', 'libraries/pictograms'],
+  'ui/modales': ['@codegouvfr/react-dsfr', 'libraries/ui'],
   'ui/filtres': ['libraries/etat-d-url', '@arckit/resultset'],
   'ui/hooks': [
     'react',
@@ -683,6 +684,19 @@ const COUCHES = [
     to: {
       path: '^src/features/.+/ui/(?:pages|layouts|slots|components|forms)/.+[.]tsx$',
     },
+  },
+  {
+    name: 'modale-commandee-par-ses-composants',
+    severity: 'error',
+    comment:
+      "Une modale n'est ouverte, fermée ou affichée que par un composant, un slot, un formulaire ou un hook",
+    from: {
+      pathNot: [
+        '^src/features/.+/ui/(?:components|slots|forms|hooks)/',
+        '[.]stories[.]tsx$',
+      ],
+    },
+    to: { path: '^src/features/.+/ui/modales/' },
   },
   {
     name: 'slot-injecte-par-app',

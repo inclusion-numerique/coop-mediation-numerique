@@ -1,24 +1,13 @@
 'use client'
 
-import { createDynamicModal } from '@/libraries/ui/components'
 import { RdvCollectifAnnule } from '../components/RdvCollectifAnnule'
 import { RdvHonore } from '../components/RdvHonore'
 import { RdvNonHonore } from '../components/RdvNonHonore'
 import { useSaisieDuStatut } from '../hooks/use-saisie-du-statut'
-
-export type RdvASaisir = {
-  readonly id: number
-  readonly collectif: boolean
-}
-
-const SaisieDuStatutDuRdvDynamicModal = createDynamicModal<RdvASaisir | null>({
-  id: 'rdv-status-update',
-  isOpenedByDefault: false,
-  initialState: null,
-})
-
-export const useOuvrirLaSaisieDuStatut = (): ((rdv: RdvASaisir) => void) =>
-  SaisieDuStatutDuRdvDynamicModal.useOpen()
+import {
+  type RdvASaisir,
+  SaisieDuStatutDuRdvDynamicModal,
+} from '../modales/saisie-du-statut-du-rdv.modale'
 
 const SaisieDuStatutDuRdv = ({
   initialState,
