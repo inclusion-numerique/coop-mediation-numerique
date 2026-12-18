@@ -14,23 +14,26 @@ type EcritureTierce = {
   readonly source: SourceCartographie
 }
 
+const ecrite = (
+  date: Date | null,
+  source: SourceCartographie,
+): readonly EcritureTierce[] =>
+  // Stryker disable next-line ConditionalExpression,ArrayDeclaration: une écriture sans date ne l’emporte jamais sur la coop
+  date == null ? [] : [{ date, source }]
+
 const ecritureDeLaCarto = (
   source: string | null,
   date: Date | null,
 ): readonly EcritureTierce[] => {
   const tierce = SourceCartographie.safe(source ?? '')
 
-  return date == null ||
-    tierce == null ||
-    tierce === coopCartographieNationaleSource
+  return tierce == null || tierce === coopCartographieNationaleSource
     ? []
-    : [{ date, source: tierce }]
+    : ecrite(date, tierce)
 }
 
 const ecritureDeMIN = (date: Date | null): readonly EcritureTierce[] =>
-  date == null
-    ? []
-    : [{ date, source: SourceCartographie(minCartographieNationaleSource) }]
+  ecrite(date, SourceCartographie(minCartographieNationaleSource))
 
 const plusRecente = (
   une: EcritureTierce | null,

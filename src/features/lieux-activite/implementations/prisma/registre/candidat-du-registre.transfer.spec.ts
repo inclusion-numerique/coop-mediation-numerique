@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest'
 import {
-  candidatDuRegistre,
-  type InscriptionPourLaCorrelation,
-} from './candidat-du-registre.select'
+  CodeInsee,
+  CodePostal,
+} from '@gouvfr-anct/lieux-de-mediation-numerique'
+import { describe, expect, it } from 'vitest'
+import type { InscriptionPourLaCorrelation } from './candidat-du-registre.select'
+import { candidatDuRegistre } from './candidat-du-registre.transfer'
 
 const inscription = (
   surcharge: Partial<InscriptionPourLaCorrelation> = {},
@@ -36,5 +38,13 @@ describe('l’inscription du registre, présentée à la corrélation', () => {
 
   it('ne présente jamais de coordonnées', () => {
     expect(candidatDuRegistre(inscription())?.localisation).toBeNull()
+  })
+
+  it('présente la commune et ses codes', () => {
+    expect(candidatDuRegistre(inscription())).toMatchObject({
+      commune: 'Reims',
+      codePostal: CodePostal('51100'),
+      codeInsee: CodeInsee('51454'),
+    })
   })
 })

@@ -7,11 +7,6 @@ import type { LigneDuRegistre } from './ligne-du-registre.payload'
 
 const SEPARATEUR_LISTE = '|'
 
-const nomenclature = <Standard, Colonne>(
-  valeurs: readonly Standard[],
-  traduction: (valeur: Standard) => Colonne | null,
-): Colonne[] => [...vocabulaire.traduites(valeurs, traduction)]
-
 const contactDuRegistre = (contact: Contact) => {
   const courriels = contact.courriels ?? []
   const sitesWeb = contact.site_web ?? []
@@ -72,30 +67,39 @@ export const lieuVersRegistre = (lieu: Lieu): ColonnesDuRegistre => {
       idsCartographieNationale == null
         ? null
         : serialiserIdsCartographieNationale(idsCartographieNationale),
-    typologies: nomenclature(fiche.typologies, vocabulaire.typologie.versCoop),
-    services: nomenclature(fiche.services, vocabulaire.service.versCoop),
-    publicsSpecifiquementAdresses: nomenclature(
+    typologies: vocabulaire.traduites(
+      fiche.typologies,
+      vocabulaire.typologie.versCoop,
+    ),
+    services: vocabulaire.traduites(
+      fiche.services,
+      vocabulaire.service.versCoop,
+    ),
+    publicsSpecifiquementAdresses: vocabulaire.traduites(
       fiche.publicsSpecifiquementAdresses,
       vocabulaire.publicSpecifiquementAdresse.versCoop,
     ),
-    priseEnChargeSpecifique: nomenclature(
+    priseEnChargeSpecifique: vocabulaire.traduites(
       fiche.priseEnChargeSpecifique,
       vocabulaire.priseEnChargeSpecifique.versCoop,
     ),
-    modalitesAcces: nomenclature(
+    modalitesAcces: vocabulaire.traduites(
       fiche.modalitesAcces,
       vocabulaire.modaliteAcces.versCoop,
     ),
-    fraisACharge: nomenclature(
+    fraisACharge: vocabulaire.traduites(
       fiche.fraisACharge,
       vocabulaire.fraisACharge.versCoop,
     ),
-    itinerance: nomenclature(fiche.itinerance, vocabulaire.itinerance.versCoop),
-    formationsLabels: nomenclature(
+    itinerance: vocabulaire.traduites(
+      fiche.itinerance,
+      vocabulaire.itinerance.versCoop,
+    ),
+    formationsLabels: vocabulaire.traduites(
       fiche.formationsLabels,
       vocabulaire.formationLabel.versCoop,
     ),
-    modalitesAccompagnement: nomenclature(
+    modalitesAccompagnement: vocabulaire.traduites(
       fiche.modalitesAccompagnement,
       vocabulaire.modaliteAccompagnement.versCoop,
     ),

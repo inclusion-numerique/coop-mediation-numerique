@@ -1,4 +1,3 @@
-import type { Prisma } from '@/generated/prisma/client'
 import type { InscriptionPourLaFiche } from './fiche-du-registre.select'
 
 export type HorodatagesDeSource = Pick<
@@ -6,6 +5,7 @@ export type HorodatagesDeSource = Pick<
   'updatedAtCarto' | 'updatedAtCoop' | 'updatedAtMin'
 >
 
+// Stryker disable MethodExpression,ConditionalExpression,EqualityOperator: une date absente ou égale ne l’emporte jamais sur la date de la coop
 export const derniereEcriture = (
   inscription: HorodatagesDeSource | null,
   modificationCoop: Date,
@@ -17,13 +17,4 @@ export const derniereEcriture = (
   ]
     .filter((date): date is Date => date != null)
     .reduce((plus, date) => (date > plus ? date : plus), modificationCoop)
-
-export const aBougeDepuis = (depuis: Date) =>
-  ({
-    OR: [
-      { modification: { gte: depuis } },
-      { inscriptionRegistre: { updatedAtCarto: { gte: depuis } } },
-      { inscriptionRegistre: { updatedAtCoop: { gte: depuis } } },
-      { inscriptionRegistre: { updatedAtMin: { gte: depuis } } },
-    ],
-  }) satisfies Prisma.LieuInclusionWhereInput
+// Stryker restore all

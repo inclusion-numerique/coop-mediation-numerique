@@ -25,6 +25,24 @@ describe('la dernière main sur la fiche, quand elle n’est pas la nôtre', () 
     ).toEqual({ _tag: 'ParSource', date: apres, source: 'dora' })
   })
 
+  it('ne dit rien d’une source tierce qui a écrit au même instant que nous', () => {
+    expect(
+      derniereModificationExterne(
+        inscription({ updatedAtCarto: modificationCoop }),
+        modificationCoop,
+      ),
+    ).toBeNull()
+  })
+
+  it('nomme la carto quand MIN a écrit au même instant qu’elle', () => {
+    expect(
+      derniereModificationExterne(
+        inscription({ updatedAtMin: apres }),
+        modificationCoop,
+      ),
+    ).toEqual({ _tag: 'ParSource', date: apres, source: 'dora' })
+  })
+
   it('ne dit rien d’une source tierce qui a écrit avant nous', () => {
     expect(
       derniereModificationExterne(

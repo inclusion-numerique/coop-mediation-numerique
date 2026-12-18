@@ -12,7 +12,6 @@ import {
   ModalitesAccompagnement,
   Nom,
   Pivot,
-  Presentation,
   PrisesEnChargeSpecifiques,
   PublicsSpecifiquementAdresses,
   Services,
@@ -49,6 +48,10 @@ import {
   complementAdresseSaisi,
   horairesDeLaSource,
   labelsLibres,
+  nonVide,
+  presentationSaisie,
+  siNonVide,
+  siPresent,
 } from '../../domain/saisie/saisie'
 import type { LigneDuLieu, LigneDuLieuCoop } from './ligne-du-lieu.select'
 import {
@@ -58,22 +61,16 @@ import {
 import { derniereModificationExterne } from './registre/modification-du-registre.transfer'
 import * as vocabulaire from './vocabulaire.transfer'
 
-const nonVide = (valeur: string | null): string | null =>
-  valeur != null && valeur.trim() !== '' ? valeur : null
-
 const toSitesWeb = (siteWeb: readonly string[]): readonly Url[] =>
-  siteWeb
-    .map((adresse) => Url.safe(adresse.trim()))
-    .filter((url): url is Url => url != null)
+  siteWeb.map(Url.safe).filter((url): url is Url => url != null)
 
 const toCourriels = (courriels: readonly string[]): readonly Courriel[] =>
   courriels
-    .map((courriel) => Courriel.safe(courriel))
+    .map(Courriel.safe)
     .filter((courriel): courriel is Courriel => courriel != null)
 
 const toContact = (row: LigneDuLieuCoop): Contact => {
-  const telephone =
-    nonVide(row.telephone) == null ? null : Telephone.safe(row.telephone ?? '')
+  const telephone = siNonVide(Telephone.safe)(row.telephone)
   const sitesWeb = toSitesWeb(row.siteWeb)
   const courriels = toCourriels(row.courriels)
 
@@ -100,6 +97,7 @@ const toAdresse = (row: LigneDuLieuCoop): Adresse | null => {
 }
 
 const toLocalisation = (row: LigneDuLieuCoop): Localisation | null => {
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: Localisation.safe rend aussi null sans coordonnée
   if (row.latitude == null || row.longitude == null) return null
 
   const candidate = { latitude: row.latitude, longitude: row.longitude }
@@ -107,23 +105,8 @@ const toLocalisation = (row: LigneDuLieuCoop): Localisation | null => {
   return Localisation.safe(candidate)
 }
 
-const toPivot = (row: LigneDuLieuCoop): Pivot | null => {
-  const siret = nonVide(row.siret)
-
-  return siret == null ? null : Pivot.safe(siret)
-}
-
-const toPresentation = (row: LigneDuLieuCoop): Presentation | null => {
-  const resume = nonVide(row.presentationResume)
-  const detail = nonVide(row.presentationDetail)
-
-  if (resume == null && detail == null) return null
-
-  return Presentation.safe({
-    ...(resume == null ? {} : { resume }),
-    ...(detail == null ? {} : { detail }),
-  })
-}
+const toPivot = (row: LigneDuLieuCoop): Pivot | null =>
+  siNonVide(Pivot.safe)(row.siret)
 
 const toDerniereModificationCoop = (
   row: LigneDuLieuCoop,
@@ -166,7 +149,10 @@ const toFiche = (row: LigneDuLieuCoop): Fiche => ({
   ),
   contact: toContact(row),
   horaires: horairesDeLaSource(row.horaires),
-  presentation: toPresentation(row),
+  presentation: presentationSaisie(
+    row.presentationResume,
+    row.presentationDetail,
+  ),
   services: Services(
     vocabulaire.traduites(row.services, vocabulaire.service.versStandard),
   ),
@@ -216,8 +202,8 @@ const toFiche = (row: LigneDuLieuCoop): Fiche => ({
       vocabulaire.modaliteAccompagnement.versStandard,
     ),
   ),
-  ficheAccesLibre: FicheAccesLibre.safe(row.ficheAccesLibre ?? ''),
-  priseRdv: Url.safe(row.priseRdv ?? ''),
+  ficheAccesLibre: siPresent(FicheAccesLibre.safe)(row.ficheAccesLibre),
+  priseRdv: siPresent(Url.safe)(row.priseRdv),
 })
 
 const reperageCoop = (row: LigneDuLieuCoop): Reperage => ({
@@ -310,14 +296,6 @@ export const lieuToDomain = (row: LigneDuLieu): Lieu => {
   }
 }
 
-const versPrisma = <Standard, Prisma>(
-  valeurs: readonly Standard[],
-  traduction: (valeur: Standard) => Prisma | null,
-): Prisma[] =>
-  valeurs
-    .map(traduction)
-    .filter((valeur): valeur is NonNullable<Prisma> => valeur != null)
-
 const fromPivot = (pivot: Pivot | null) => ({
   siret: pivot,
 })
@@ -368,34 +346,40 @@ export const lieuFromDomain = ({
   ficheAccesLibre: fiche.ficheAccesLibre,
   priseRdv: fiche.priseRdv,
   autresFormationsLabels: [...fiche.autresFormationsLabels],
-  typologies: versPrisma(fiche.typologies, vocabulaire.typologie.versCoop),
-  services: versPrisma(fiche.services, vocabulaire.service.versCoop),
-  publicsSpecifiquementAdresses: versPrisma(
+  typologies: vocabulaire.traduites(
+    fiche.typologies,
+    vocabulaire.typologie.versCoop,
+  ),
+  services: vocabulaire.traduites(fiche.services, vocabulaire.service.versCoop),
+  publicsSpecifiquementAdresses: vocabulaire.traduites(
     fiche.publicsSpecifiquementAdresses,
     vocabulaire.publicSpecifiquementAdresse.versCoop,
   ),
-  priseEnChargeSpecifique: versPrisma(
+  priseEnChargeSpecifique: vocabulaire.traduites(
     fiche.priseEnChargeSpecifique,
     vocabulaire.priseEnChargeSpecifique.versCoop,
   ),
-  modalitesAcces: versPrisma(
+  modalitesAcces: vocabulaire.traduites(
     fiche.modalitesAcces,
     vocabulaire.modaliteAcces.versCoop,
   ),
-  fraisACharge: versPrisma(
+  fraisACharge: vocabulaire.traduites(
     fiche.fraisACharge,
     vocabulaire.fraisACharge.versCoop,
   ),
-  itinerance: versPrisma(fiche.itinerance, vocabulaire.itinerance.versCoop),
-  dispositifProgrammesNationaux: versPrisma(
+  itinerance: vocabulaire.traduites(
+    fiche.itinerance,
+    vocabulaire.itinerance.versCoop,
+  ),
+  dispositifProgrammesNationaux: vocabulaire.traduites(
     fiche.dispositifProgrammesNationaux,
     vocabulaire.dispositifProgrammeNational.versCoop,
   ),
-  formationsLabels: versPrisma(
+  formationsLabels: vocabulaire.traduites(
     fiche.formationsLabels,
     vocabulaire.formationLabel.versCoop,
   ),
-  modalitesAccompagnement: versPrisma(
+  modalitesAccompagnement: vocabulaire.traduites(
     fiche.modalitesAccompagnement,
     vocabulaire.modaliteAccompagnement.versCoop,
   ),

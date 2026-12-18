@@ -31,7 +31,7 @@ export const siPresent =
   (texte: string | null | undefined): T | null =>
     texte == null ? null : lire(texte)
 
-const siNonVide =
+export const siNonVide =
   <T>(lire: (texte: string) => T | null) =>
   (valeur: string | null | undefined): T | null =>
     siPresent(lire)(nonVide(valeur))

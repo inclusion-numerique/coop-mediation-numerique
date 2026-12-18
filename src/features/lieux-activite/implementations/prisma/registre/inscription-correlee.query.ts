@@ -2,10 +2,8 @@ import { correler } from '@/features/lieux-activite/domain/lieu-identite'
 import type { Prisma } from '@/generated/prisma/client'
 import { serialiserIdsCartographieNationale } from '../../../domain/cartographie-nationale/ids-cartographie-nationale'
 import type { Lieu } from '../../../domain/lieu'
-import {
-  candidatDuRegistre,
-  inscriptionPourLaCorrelation,
-} from './candidat-du-registre.select'
+import { inscriptionPourLaCorrelation } from './candidat-du-registre.select'
+import { candidatDuRegistre } from './candidat-du-registre.transfer'
 
 const auMemeEndroit = (codeInsee: string, codePostal: string) => ({
   structureCoopId: null,

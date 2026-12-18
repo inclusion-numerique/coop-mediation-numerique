@@ -22,6 +22,7 @@ import { LieuId } from '../../../domain/identifiants/lieu-id'
 import type { Lieu } from '../../../domain/lieu'
 import { ModificationInconnue } from '../../../domain/registre/tracabilite'
 import {
+  colonnesDeLEcriture,
   colonnesRapporteesParLaCartographie,
   identiteDuLieu,
   toutesLesColonnes,
@@ -98,5 +99,17 @@ describe('ce que chaque situation sait écrire au registre', () => {
     expect(colonnes.services).toEqual(toutes.services)
     expect(colonnes).not.toHaveProperty('nomUsage')
     expect(colonnes).not.toHaveProperty('siretALEnrichissement')
+  })
+})
+
+describe('les colonnes de chaque écriture au registre', () => {
+  it('sont toutes écrites pour une fiche complète', () => {
+    expect(colonnesDeLEcriture.FicheComplete(toutes)).toBe(toutes)
+  })
+
+  it('se limitent à l’identité pour une écriture d’identité seule', () => {
+    expect(colonnesDeLEcriture.IdentiteSeule(toutes)).toEqual(
+      identiteDuLieu(toutes),
+    )
   })
 })
