@@ -416,7 +416,7 @@ const SOCLES = {
     'generated/prisma',
     '@arckit/resultset',
   ],
-  'implementations/proconnect': ['next-auth', '@auth/core'],
+  'implementations/proconnect': ['next-auth', 'openid-client'],
   'implementations/recherche-entreprises': [
     'configuration/recherche-entreprises',
     'libraries/recherche-entreprises',

@@ -61,7 +61,6 @@
     "lieux-activite/ui/forms"
   ],
   "@scalar/api-reference-react": ["clients-api/ui/pages"],
-  "axios": ["authentification/implementations/proconnect"],
   "change-case": [
     "activites/abilities/compter-les-thematiques-abordees/implementations/prisma",
     "activites/implementations/prisma"
@@ -143,7 +142,6 @@
     "accueil/abilities/consulter-l-accueil/ui/components",
     "authentification/abilities/se-connecter/ui/forms"
   ],
-  "jsonwebtoken": ["authentification/implementations/proconnect"],
   "jszip": [
     "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
   ],
@@ -297,6 +295,7 @@
     "authentification/implementations/prisma"
   ],
   "node:crypto": [
+    "authentification/implementations/proconnect",
     "mediateurs/abilities/regler-le-partage-statistiques/implementations/prisma"
   ],
   "node:fs": [
@@ -305,6 +304,8 @@
   "node:fs/promises": [
     "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
   ],
+  "node:http": ["authentification/implementations/proconnect"],
+  "node:net": ["authentification/implementations/proconnect"],
   "node:path": [
     "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
   ],

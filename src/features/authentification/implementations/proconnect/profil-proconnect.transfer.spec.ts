@@ -1,22 +1,17 @@
-import jwt from 'jsonwebtoken'
 import { describe, expect, it } from 'vitest'
-import { profilProConnectDuJeton } from './profil-proconnect.transfer'
+import { profilProConnect } from './profil-proconnect.transfer'
 
-const jetonDe = (charge: object): string => jwt.sign(charge, 'secret')
-
-describe('profil ProConnect lu dans le jeton de userinfo', () => {
-  it('lit le profil porté par le jeton', () => {
+describe('profil ProConnect lu dans les revendications de userinfo', () => {
+  it('lit le profil porté par les revendications', () => {
     expect(
-      profilProConnectDuJeton(
-        jetonDe({
-          sub: 'agent-1',
-          email: 'lea.martin@example.com',
-          given_name: 'Léa',
-          usual_name: 'Martin',
-          phone_number: '0601020304',
-          siret: '13002603200016',
-        }),
-      ),
+      profilProConnect({
+        sub: 'agent-1',
+        email: 'lea.martin@example.com',
+        given_name: 'Léa',
+        usual_name: 'Martin',
+        phone_number: '0601020304',
+        siret: '13002603200016',
+      }),
     ).toMatchObject({
       sub: 'agent-1',
       email: 'lea.martin@example.com',
@@ -27,20 +22,18 @@ describe('profil ProConnect lu dans le jeton de userinfo', () => {
     })
   })
 
-  it('rend absents le téléphone et le SIRET que le jeton ne porte pas', () => {
+  it('rend absents le téléphone et le SIRET que les revendications ne portent pas', () => {
     expect(
-      profilProConnectDuJeton(
-        jetonDe({
-          sub: 'agent-1',
-          email: 'lea.martin@example.com',
-          given_name: 'Léa',
-          usual_name: 'Martin',
-        }),
-      ),
+      profilProConnect({
+        sub: 'agent-1',
+        email: 'lea.martin@example.com',
+        given_name: 'Léa',
+        usual_name: 'Martin',
+      }),
     ).toMatchObject({ phone_number: null, siret: null })
   })
 
-  it('refuse un jeton qui ne porte pas de profil', () => {
-    expect(() => profilProConnectDuJeton('pas-un-jeton')).toThrow()
+  it('refuse des revendications qui ne portent pas de profil', () => {
+    expect(() => profilProConnect({ sub: 'agent-1' })).toThrow()
   })
 })
