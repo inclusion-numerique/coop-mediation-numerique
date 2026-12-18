@@ -2,19 +2,15 @@
 
 import Button from '@codegouvfr/react-dsfr/Button'
 import { useSelector } from '@tanstack/react-form'
-import { useRouter } from 'next/navigation'
-import { useRef, useTransition } from 'react'
-import { hrefDeLEquipeDuCoordinateurEnAdministration } from '@/features/equipe/ui/presenters/liens.presenter'
+import { useRef } from 'react'
 import type { ComboBoxData } from '@/libraries/formulaire/fields-components'
 import { useAppForm, useHydrated } from '@/libraries/formulaire/hooks'
 import { inject } from '@/libraries/nextjs/injection'
 import { Options, type OptionsData } from '@/libraries/ui/primitives'
-import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
-import { AJOUTER_UN_MEMBRE_ACTION_KEY } from '../../action/ajouter-un-membre.key'
 import { RECHERCHER_DES_MEDIATEURS_A_AJOUTER_ACTION_KEY } from '../../action/rechercher-des-mediateurs-a-ajouter.key'
 import type { EquipeAComplementer, MediateurAAjouter } from '../../domain'
-import { AJOUTER_UN_MEMBRE_ECHECS } from '../labels/ajouter-un-membre-echecs.labels'
+import { useAjoutDuMembre } from '../hooks/use-ajout-du-membre'
 
 const cleDe = ({ utilisateurId }: MediateurAAjouter): string => utilisateurId
 
@@ -54,40 +50,12 @@ export const AjouterUnMembre = ({
 }: {
   equipe: EquipeAComplementer
 }) => {
-  const router = useRouter()
   const champRef = useRef<HTMLDivElement>(null)
   const enAttente = !useHydrated()
-  const [enCours, demarrer] = useTransition()
   const form = useAppForm({ defaultValues: { mediateur: aucun() } })
   const choisi = useSelector(form.store, ({ values }) => values.mediateur)
 
-  const ajouter = () =>
-    demarrer(async () => {
-      if (choisi === null) {
-        return
-      }
-      const resultat = await inject(AJOUTER_UN_MEMBRE_ACTION_KEY)({
-        utilisateurId: choisi.utilisateurId,
-        coordinateurId: equipe.coordinateurId,
-      })
-
-      if (!resultat.success) {
-        createToast({
-          priority: 'error',
-          message: AJOUTER_UN_MEMBRE_ECHECS[resultat.error.code],
-        })
-        return
-      }
-
-      createToast({
-        priority: 'success',
-        message: `L'utilisateur a été ajouté à l'équipe`,
-      })
-      router.push(
-        hrefDeLEquipeDuCoordinateurEnAdministration(equipe.utilisateurId),
-      )
-      router.refresh()
-    })
+  const { enCours, ajouter } = useAjoutDuMembre(equipe, choisi)
 
   return (
     <div className="fr-border-radius--8 fr-border fr-p-8v fr-mb-6v">

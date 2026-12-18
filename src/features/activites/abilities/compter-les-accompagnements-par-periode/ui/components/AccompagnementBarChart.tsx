@@ -28,6 +28,44 @@ const enMilliers = (nombre: number): string =>
 
 const GRADUATION = { fontSize: '0.75rem', fill: 'var(--text-mention-grey)' }
 
+const ARRONDI_DES_BARRES: [number, number, number, number] = [
+  ARRONDI_DU_HAUT_D_UNE_BARRE,
+  ARRONDI_DU_HAUT_D_UNE_BARRE,
+  0,
+  0,
+]
+
+const GRILLE = (
+  <CartesianGrid
+    horizontal
+    vertical={false}
+    strokeDasharray="3 3"
+    stroke="#ddd"
+  />
+)
+
+const largeurDesBarres = (nombre: number): number =>
+  nombre > BARRES_AU_DELA_DESQUELLES_ELLES_S_AMINCISSENT
+    ? LARGEUR_D_UNE_BARRE_AMINCIE
+    : LARGEUR_D_UNE_BARRE
+
+const styleDesValeurs = (nombre: number) => ({
+  fontSize:
+    nombre > BARRES_AU_DELA_DESQUELLES_LES_VALEURS_RAPETISSENT
+      ? TAILLE_DES_VALEURS_RAPETISSEES
+      : TAILLE_DES_VALEURS,
+  fontWeight: 'bold',
+  fill: 'var(--text-default-grey)',
+})
+
+const valeurAffichee = (label: unknown): string => {
+  const count = typeof label === 'number' ? label : Number(label)
+  if (!count) {
+    return ''
+  }
+  return enMilliers(count)
+}
+
 const CustomTooltip = ({ active, payload, label }: TooltipContentProps) =>
   active &&
   payload &&
@@ -69,18 +107,9 @@ export const AccompagnementBarChart = ({
         responsive
         data={displayData}
         margin={{ top: 15, right: 10, left: 0, bottom: 0 }}
-        barSize={
-          displayData.length > BARRES_AU_DELA_DESQUELLES_ELLES_S_AMINCISSENT
-            ? LARGEUR_D_UNE_BARRE_AMINCIE
-            : LARGEUR_D_UNE_BARRE
-        }
+        barSize={largeurDesBarres(displayData.length)}
       >
-        <CartesianGrid
-          horizontal
-          vertical={false}
-          strokeDasharray="3 3"
-          stroke="#ddd"
-        />
+        {GRILLE}
         <XAxis
           tick={GRADUATION}
           dataKey="label"
@@ -106,33 +135,14 @@ export const AccompagnementBarChart = ({
           dataKey="count"
           isAnimationActive={isAnimationActive}
           fill={isEmpty ? 'var(--blue-france-975-75)' : '#6a6af4'}
-          radius={[
-            ARRONDI_DU_HAUT_D_UNE_BARRE,
-            ARRONDI_DU_HAUT_D_UNE_BARRE,
-            0,
-            0,
-          ]}
+          radius={ARRONDI_DES_BARRES}
         >
           {!isEmpty && (
             <LabelList
               dataKey="count"
               position="top"
-              style={{
-                fontSize:
-                  displayData.length >
-                  BARRES_AU_DELA_DESQUELLES_LES_VALEURS_RAPETISSENT
-                    ? TAILLE_DES_VALEURS_RAPETISSEES
-                    : TAILLE_DES_VALEURS,
-                fontWeight: 'bold',
-                fill: 'var(--text-default-grey)',
-              }}
-              formatter={(label) => {
-                const count = typeof label === 'number' ? label : Number(label)
-                if (!count) {
-                  return ''
-                }
-                return enMilliers(count)
-              }}
+              style={styleDesValeurs(displayData.length)}
+              formatter={valeurAffichee}
             />
           )}
         </Bar>

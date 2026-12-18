@@ -58,7 +58,9 @@
         "useNumericLiterals": "error",
         "noUselessUndefined": "error",
         "noImplicitCoercions": "error",
-        "useSimplifiedLogicExpression": "error"
+        "useSimplifiedLogicExpression": "error",
+        "noExcessiveCognitiveComplexity": "error",
+        "noExcessiveLinesPerFunction": "error"
       },
       "correctness": {
         "noConstAssign": "error",
@@ -287,7 +289,7 @@
     },
     {
       "includes": [
-        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ImportBeneficiairesAnalyseContent.tsx",
+        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/TableauDeLAnalyse.tsx",
         "src/libraries/data-table/table/DataTable.tsx",
         "src/features/legal/ui/pages/ConfidentialitePage.tsx"
       ],
@@ -300,7 +302,10 @@
       }
     },
     {
-      "includes": ["src/features/navigation/ui/slots/Header.slot.tsx"],
+      "includes": [
+        "src/features/navigation/ui/slots/Header.slot.tsx",
+        "src/features/navigation/ui/components/en-tete/MenuMobile.tsx"
+      ],
       "linter": {
         "rules": {
           "a11y": {
@@ -336,23 +341,8 @@
     },
     {
       "includes": [
-        "src/features/activites/abilities/lister-les-activites-de-coordination/ui/components/DetailDeCoordinationModale.tsx",
-        "src/features/activites/ui/components/DetailDeLActiviteModale.tsx",
-        "src/features/beneficiaire/abilities/consulter-beneficiaire/ui/components/BeneficiaireNotes.tsx",
-        "src/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/components/vues/VueDescription.tsx"
-      ],
-      "linter": {
-        "rules": {
-          "security": {
-            "noDangerouslySetInnerHtml": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
-        "src/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/forms/CraPartenariatForm.tsx",
-        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ImportBeneficiairesAnalyseContent.tsx",
+        "src/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/forms/StructuresPartenairesFields.tsx",
+        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/TableauDeLAnalyse.tsx",
         "src/libraries/ui/components/Stars.tsx",
         "src/libraries/ui/components/administration/AdministrationInlineLabelsValues.tsx"
       ],

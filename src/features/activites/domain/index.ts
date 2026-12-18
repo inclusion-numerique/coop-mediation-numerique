@@ -140,6 +140,7 @@ export { AUTONOMIES, Autonomie } from './mediation/autonomie'
 export {
   creationOuModification,
   type EcritureDeMediation,
+  type EnregistrementDeMediation,
   ecrireLActiviteDeMediation,
   ecritureDe,
   enregistrementDeMediation,

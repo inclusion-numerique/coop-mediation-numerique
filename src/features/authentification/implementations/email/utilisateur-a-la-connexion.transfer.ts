@@ -14,5 +14,7 @@ const UtilisateurALaConnexion = z.object({
   siret: facultatif,
 })
 
+export type UtilisateurALaConnexion = z.infer<typeof UtilisateurALaConnexion>
+
 export const lireLUtilisateurALaConnexion = (utilisateur: unknown) =>
   UtilisateurALaConnexion.safeParse(utilisateur)

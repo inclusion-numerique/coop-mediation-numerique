@@ -1,8 +1,7 @@
 import Link from 'next/link'
 import type { VueDeModificationDuBeneficiaire } from '@/features/beneficiaire/abilities/modifier-beneficiaire/ui/presenters/modifier-beneficiaire.presenter'
-import BeneficiaireForm, {
-  type EnregistrerBeneficiaire,
-} from '@/features/beneficiaire/ui/forms/BeneficiaireForm'
+import BeneficiaireForm from '@/features/beneficiaire/ui/forms/BeneficiaireForm'
+import type { EnregistrerBeneficiaire } from '@/features/beneficiaire/ui/hooks/use-formulaire-du-beneficiaire'
 import { hrefDuBeneficiaire } from '@/features/beneficiaire/ui/presenters/liens.presenter'
 import {
   ContenuPrincipal,

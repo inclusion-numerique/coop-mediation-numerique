@@ -2,41 +2,35 @@
 
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
-import Tag from '@codegouvfr/react-dsfr/Tag'
-import type { ReactNode } from 'react'
 import { numberToString } from '@/libraries/nombre'
 import { pluriel } from '@/libraries/pluriel'
 import { createToast } from '@/libraries/ui/toast'
 import { cheminDImpressionDesStatistiques } from '../presenters/export.presenter'
 import { cheminAvecRequete } from '../search-params/requete-de-l-export.search-params'
+import { FiltresAppliques } from './FiltresAppliques'
+import { FormatDExport } from './FormatDExport'
 
 const ModaleDExport = createModal({
   id: 'export-des-accompagnements',
   isOpenedByDefault: false,
 })
 
-const FormatDExport = ({
-  icone,
-  titre,
-  children,
-}: {
-  icone: string
-  titre: string
-  children: ReactNode
-}) => (
-  <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
-    <div
-      className="fr-background-alt--blue-france fr-p-3v fr-border-radius--8 fr-flex"
-      aria-hidden="true"
-    >
-      <div className={`${icone} fr-line-height-1 fr-text-label--blue-france`} />
-    </div>
-    <p className="fr-flex fr-align-items-center fr-justify-content-start fr-text--medium fr-mb-0 fr-flex-grow-1">
-      {titre}
-    </p>
-    {children}
-  </div>
-)
+const lienDeTelechargement = (href: string, message: string) => ({
+  href,
+  download: true,
+  prefetch: false,
+  onClick: () => {
+    ModaleDExport.close()
+    createToast({ priority: 'success', message })
+  },
+})
+
+const messageDeLExport = (nombreDAccompagnements: number): string =>
+  pluriel(
+    nombreDAccompagnements,
+    'Le téléchargement de votre accompagnement est en cours.',
+    `Le téléchargement de vos ${numberToString(nombreDAccompagnements)} accompagnements est en cours.`,
+  )
 
 export const BoutonDExport = ({
   libelles,
@@ -47,27 +41,12 @@ export const BoutonDExport = ({
   requete: string
   nombreDAccompagnements: number
 }) => {
-  const lienDeTelechargement = (chemin: string, message: string) => ({
-    href: cheminAvecRequete(chemin, requete),
-    download: true,
-    prefetch: false,
-    onClick: () => {
-      ModaleDExport.close()
-      createToast({ priority: 'success', message })
-    },
-  })
-
   const exportDesAccompagnements = lienDeTelechargement(
-    '/coop/mes-activites/export',
-    pluriel(
-      nombreDAccompagnements,
-      'Le téléchargement de votre accompagnement est en cours.',
-      `Le téléchargement de vos ${numberToString(nombreDAccompagnements)} accompagnements est en cours.`,
-    ),
+    cheminAvecRequete('/coop/mes-activites/export', requete),
+    messageDeLExport(nombreDAccompagnements),
   )
-
   const exportDesStatistiques = lienDeTelechargement(
-    '/coop/mes-statistiques/export',
+    cheminAvecRequete('/coop/mes-statistiques/export', requete),
     'Le téléchargement de vos statistiques est en cours.',
   )
 
@@ -82,25 +61,7 @@ export const BoutonDExport = ({
         Exporter
       </Button>
       <ModaleDExport.Component title="Exports de mes accompagnements">
-        {libelles.length > 0 ? (
-          <div className="fr-my-6v">
-            <p className="fr-mb-2v">
-              Vous avez appliqué les filtres suivants&nbsp;:
-            </p>
-            <ul className="fr-tags-group">
-              {libelles.map((libelle) => (
-                <li className="fr-line-height-1" key={libelle}>
-                  <Tag small>{libelle}</Tag>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <p className="fr-my-6v">
-            Vous n’avez pas appliqué de filtre, tous vos accompagnements seront
-            exportés.
-          </p>
-        )}
+        <FiltresAppliques libelles={libelles} />
         <p className="fr-text-label--blue-france fr-text--sm">
           <strong>{nombreDAccompagnements}</strong>{' '}
           {pluriel(

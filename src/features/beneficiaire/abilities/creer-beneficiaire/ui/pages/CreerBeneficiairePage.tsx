@@ -1,8 +1,10 @@
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import Link from 'next/link'
-import BeneficiaireForm, {
-  type EnregistrerBeneficiaire,
-} from '@/features/beneficiaire/ui/forms/BeneficiaireForm'
+import BeneficiaireForm from '@/features/beneficiaire/ui/forms/BeneficiaireForm'
+import type {
+  EnregistrerBeneficiaire,
+  SaisieEnCours,
+} from '@/features/beneficiaire/ui/hooks/use-formulaire-du-beneficiaire'
 import type { EncodedState } from '@/libraries/etat-encode'
 import {
   ContenuPrincipal,
@@ -14,7 +16,6 @@ import {
   CoopBreadcrumbs,
   IconInSquare,
 } from '@/libraries/ui/components'
-import type { SaisieEnCours } from '../../../../ui/forms/BeneficiaireForm'
 
 export type SaisieDuCraEncodee = EncodedState<SaisieEnCours>
 

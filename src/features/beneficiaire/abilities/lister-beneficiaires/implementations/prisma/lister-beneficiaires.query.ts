@@ -83,6 +83,21 @@ const toSearchParts = (search?: Search): string[] =>
     .map((part) => part.trim())
     .filter(Boolean)
 
+const communeResidenceDe = (row: {
+  commune: string | null
+  communeCodePostal: string | null
+  communeCodeInsee: string | null
+  adresse: string | null
+}): CommuneResidence | null =>
+  row.commune && row.communeCodePostal && row.communeCodeInsee
+    ? CommuneResidence({
+        commune: row.commune,
+        codePostal: row.communeCodePostal,
+        codeInsee: row.communeCodeInsee,
+        ...(row.adresse ? { adresse: row.adresse } : {}),
+      })
+    : null
+
 const toListItem =
   (maintenant: Date) =>
   (row: {
@@ -116,15 +131,7 @@ const toListItem =
     trancheAge: TrancheAge(row.trancheAge),
     genre: Genre(row.genre),
     statutSocial: StatutSocial(row.statutSocial),
-    communeResidence:
-      row.commune && row.communeCodePostal && row.communeCodeInsee
-        ? CommuneResidence({
-            commune: row.commune,
-            codePostal: row.communeCodePostal,
-            codeInsee: row.communeCodeInsee,
-            ...(row.adresse ? { adresse: row.adresse } : {}),
-          })
-        : null,
+    communeResidence: communeResidenceDe(row),
     creation: row.creation,
     accompagnementsCount: row.accompagnementsCount,
     notes: row.notes ? Notes(row.notes) : null,

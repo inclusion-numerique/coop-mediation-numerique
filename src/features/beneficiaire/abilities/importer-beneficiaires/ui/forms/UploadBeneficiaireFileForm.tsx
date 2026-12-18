@@ -32,6 +32,40 @@ const UploadBeneficiaireFileFormValidation = z.object({
 
 const sansFichier: { readonly file: File | null } = { file: null }
 
+const envoyerLeFichier = async (
+  fichier: File,
+  router: ReturnType<typeof useRouter>,
+  enregistrerLAnalyse: ReturnType<typeof useEnregistrementDeLAnalyse>,
+) => {
+  const formData = new FormData()
+  formData.append('file', fichier)
+
+  try {
+    const response = await fetch('/coop/mes-beneficiaires/importer/analyse', {
+      method: 'POST',
+      body: formData,
+    })
+
+    if (!response.ok) {
+      router.push(hrefDeLErreurDeLImport(response.statusText))
+      return
+    }
+
+    const analysisData = AnalyseResponseSchema.safeParse(await response.json())
+
+    if (!analysisData.success) {
+      router.push(hrefDeLErreurDeLImport(response.statusText))
+      return
+    }
+
+    enregistrerLAnalyse(analysisData.data)
+
+    router.push(hrefDeLAnalyseDeLImport(analysisData.data.id))
+  } catch {
+    router.push(`/coop/mes-beneficiaires/importer/erreur`)
+  }
+}
+
 const UploadBeneficiaireFileForm = () => {
   const router = useRouter()
   const enregistrerLAnalyse = useEnregistrementDeLAnalyse()
@@ -41,40 +75,10 @@ const UploadBeneficiaireFileForm = () => {
   const form = useAppForm({
     validators: { onSubmit: UploadBeneficiaireFileFormValidation },
     defaultValues: sansFichier,
-    onSubmit: async ({ value }) => {
-      if (value.file === null) {
-        return
-      }
-      const formData = new FormData()
-      formData.append('file', value.file)
-
-      try {
-        const response = await fetch(
-          '/coop/mes-beneficiaires/importer/analyse',
-          { method: 'POST', body: formData },
-        )
-
-        if (!response.ok) {
-          router.push(hrefDeLErreurDeLImport(response.statusText))
-          return
-        }
-
-        const analysisData = AnalyseResponseSchema.safeParse(
-          await response.json(),
-        )
-
-        if (!analysisData.success) {
-          router.push(hrefDeLErreurDeLImport(response.statusText))
-          return
-        }
-
-        enregistrerLAnalyse(analysisData.data)
-
-        router.push(hrefDeLAnalyseDeLImport(analysisData.data.id))
-      } catch {
-        router.push(`/coop/mes-beneficiaires/importer/erreur`)
-      }
-    },
+    onSubmit: ({ value }) =>
+      value.file === null
+        ? Promise.resolve()
+        : envoyerLeFichier(value.file, router, enregistrerLAnalyse),
   })
 
   const isPending = useSelector(form.store, (state) => state.isSubmitting)

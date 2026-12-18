@@ -2,13 +2,9 @@
 
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
-import { useRouter } from 'next/navigation'
-import { useState, useTransition } from 'react'
-import { inject } from '@/libraries/nextjs/injection'
-import { createToast } from '@/libraries/ui/toast'
+import { useState } from 'react'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
-import { CHANGER_LES_ROLES_ACTION_KEY } from '../../action/changer-les-roles.key'
-import { CHANGER_LES_ROLES_ECHECS } from '../labels/changer-les-roles-echecs.labels'
+import { useChangementDesRoles } from '../hooks/use-changement-des-roles'
 
 const RolesModal = createModal({
   id: 'change-roles-modal',
@@ -65,34 +61,15 @@ export const BoutonChangerLesRoles = ({
   mediateur: EtatDuRole
   coordinateur: EtatDuRole
 }) => {
-  const router = useRouter()
-  const [enCours, demarrer] = useTransition()
   const [estMediateur, setEstMediateur] = useState(mediateur.actuel)
   const [estCoordinateur, setEstCoordinateur] = useState(coordinateur.actuel)
 
-  const valider = () =>
-    demarrer(async () => {
-      const resultat = await inject(CHANGER_LES_ROLES_ACTION_KEY)({
-        utilisateurId,
-        mediateur: estMediateur,
-        coordinateur: estCoordinateur,
-      })
-
-      if (!resultat.success) {
-        createToast({
-          priority: 'error',
-          message: CHANGER_LES_ROLES_ECHECS[resultat.error.code],
-        })
-        return
-      }
-
-      RolesModal.close()
-      router.refresh()
-      createToast({
-        priority: 'success',
-        message: 'Les rôles ont été mis à jour avec succès',
-      })
-    })
+  const { enCours, valider } = useChangementDesRoles({
+    utilisateurId,
+    mediateur: estMediateur,
+    coordinateur: estCoordinateur,
+    fermer: RolesModal.close,
+  })
 
   return (
     <>

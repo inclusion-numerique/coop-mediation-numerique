@@ -8,7 +8,25 @@ import {
 import { expediteur, serveurSmtp } from '@/configuration/smtp'
 import { signaler } from '@/configuration/telemetry/serveur'
 import { sendVerificationRequest } from './send-verification-request.mutation'
-import { lireLUtilisateurALaConnexion } from './utilisateur-a-la-connexion.transfer'
+import {
+  lireLUtilisateurALaConnexion,
+  type UtilisateurALaConnexion,
+} from './utilisateur-a-la-connexion.transfer'
+
+const donneesACompleter = (user: UtilisateurALaConnexion) => {
+  if (user.firstName && user.lastName && user.siret) {
+    return null
+  }
+  const [partieLocale = ''] = user.email.split('@')
+  const [prenomDeLAdresse, nomDeLAdresse] = partieLocale.split('.')
+  return {
+    userId: user.id,
+    firstName: user.firstName || prenomDeLAdresse || 'User',
+    lastName: user.lastName || nomDeLAdresse || '-',
+    phone: user.phone || null,
+    siret: user.siret || previewBranchAuthFallbacks.anctSiret,
+  }
+}
 
 const affichage: {
   readonly via: 'courriel'
@@ -53,20 +71,9 @@ export const moyenDeConnexionParCourriel = {
       }
 
       const user = lu.data
-      const [partieLocale = ''] = user.email.split('@')
-      const [prenomDeLAdresse, nomDeLAdresse] = partieLocale.split('.')
-      const fallbackFirstName = prenomDeLAdresse || 'User'
-      const fallbackLastName = nomDeLAdresse || '-'
-      const fallbackSiret = previewBranchAuthFallbacks.anctSiret
-
-      if (!(user.firstName && user.lastName && user.siret)) {
-        enregistrerLesDonneesDeLUtilisateur({
-          userId: user.id,
-          firstName: user.firstName || fallbackFirstName,
-          lastName: user.lastName || fallbackLastName,
-          phone: user.phone || null,
-          siret: user.siret || fallbackSiret,
-        }).catch((error) => {
+      const aCompleter = donneesACompleter(user)
+      if (aCompleter !== null) {
+        enregistrerLesDonneesDeLUtilisateur(aCompleter).catch((error) => {
           signaler(error)
         })
       }

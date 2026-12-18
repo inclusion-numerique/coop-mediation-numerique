@@ -208,12 +208,14 @@ A failed action returns only a code, never a text (ADR 0028): the domain error's
 
 Biome refuses `let`, `else`, every loop and `as` (but `as const`) in production code through `biome/style-declaratif.grit` (ADR 0030); a file it cannot be written without lists itself as an exclusion in `biome.json`, justified in its commit.
 
+Biome starts from its `recommended` preset and adds about fifty rules in error (ADR 0033); a rule or a file set aside is set aside in `biome.json`, with its reason in the commit that does it.
+
 - Zero `let` — all `const`
 - Zero `else` — early returns, ternaries, or pattern matching
 - Zero loop (`for`, `for...of`, `for...in`, `while`, `do`) — use `filter`, `map`, `reduce`, `find`
 - Zero mutation — spread or functional methods
 - Declarative data tables over if/else cascades
-- Extract for naming (the "what"), not for size
+- Extract for naming (the "what"); a function stays under 50 lines and a cognitive complexity of 15 (Biome `noExcessiveLinesPerFunction`, `noExcessiveCognitiveComplexity`), an extracted component lives in its own file
 - Name every number but the obvious ones Biome admits (0, 1…) by what it means, outside tests, stories, fixtures and steps (Biome `noMagicNumbers`); durations start from `@/libraries/date`
 
 ## Coding Conventions

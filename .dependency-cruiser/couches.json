@@ -211,6 +211,7 @@
     "activites/ui/presenters",
     "beneficiaire/abilities/creer-beneficiaire/ui/pages",
     "beneficiaire/ui/forms",
+    "beneficiaire/ui/hooks",
     "clients-api/abilities/lire-les-activites/implementations/api-v1",
     "equipe/implementations/email",
     "rdvsp/abilities/connecter-compte-rdv/implementations/next",

@@ -4,12 +4,44 @@ import Button from '@codegouvfr/react-dsfr/Button'
 import classNames from 'classnames'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { type MouseEvent as ReactMouseEvent, useEffect, useRef } from 'react'
+import { type MouseEvent as ReactMouseEvent, useRef } from 'react'
 import { hrefDeLExportDesBeneficiaires } from '@/features/beneficiaire/ui/presenters/liens.presenter'
 import type { MesureDesBeneficiaires } from '@/features/beneficiaire/ui/presenters/mesures-des-beneficiaires.presenter'
 import { routeConstruite } from '@/libraries/nextjs'
 import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { createToast } from '@/libraries/ui/toast'
+import { useFermetureAuClicExterieur } from '../hooks/use-fermeture-au-clic-exterieur'
+
+const LIEN_D_IMPORT = (
+  <li>
+    <Link
+      className="fr-nav__link fr-display-block"
+      href="/coop/mes-beneficiaires/importer"
+      style={{ boxShadow: 'none' }}
+    >
+      <span
+        className="fr-icon-upload-line fr-icon--sm fr-mr-1w fr-text-label--blue-france"
+        aria-hidden
+      />
+      Importer des bénéficiaires
+    </Link>
+  </li>
+)
+
+const LIEN_DES_DOUBLONS = (
+  <li>
+    <Link
+      className="fr-nav__link fr-display-block"
+      href="/coop/mes-beneficiaires/doublons"
+    >
+      <span
+        className="fr-icon-group-line fr-icon--sm fr-mr-1w fr-text-label--blue-france"
+        aria-hidden
+      />
+      Gérer les doublons
+    </Link>
+  </li>
+)
 
 const mesurerLesBeneficiaires: Mesurer<MesureDesBeneficiaires> = mesurer
 
@@ -25,29 +57,7 @@ export const BeneficiairesMoreOptionsButton = () => {
     }
   }
 
-  useEffect(() => {
-    const fermerAuClicExterieur = (event: Event) => {
-      if (!(event.target instanceof Node)) {
-        return
-      }
-      if (collapseRef.current?.contains(event.target)) {
-        return
-      }
-      if (event.target === buttonRef.current) {
-        return
-      }
-      if (buttonRef.current?.getAttribute('aria-expanded') !== 'true') {
-        return
-      }
-      buttonRef.current.click()
-    }
-    document.addEventListener('mousedown', fermerAuClicExterieur)
-    document.addEventListener('touchstart', fermerAuClicExterieur)
-    return () => {
-      document.removeEventListener('mousedown', fermerAuClicExterieur)
-      document.removeEventListener('touchstart', fermerAuClicExterieur)
-    }
-  }, [])
+  useFermetureAuClicExterieur(buttonRef, collapseRef)
 
   return (
     <div className="fr-menu-anchor">
@@ -68,19 +78,7 @@ export const BeneficiairesMoreOptionsButton = () => {
         onClickCapture={fermerAuChoixDUnLien}
       >
         <ul className="fr-menu__list">
-          <li>
-            <Link
-              className="fr-nav__link fr-display-block"
-              href="/coop/mes-beneficiaires/importer"
-              style={{ boxShadow: 'none' }}
-            >
-              <span
-                className="fr-icon-upload-line fr-icon--sm fr-mr-1w fr-text-label--blue-france"
-                aria-hidden
-              />
-              Importer des bénéficiaires
-            </Link>
-          </li>
+          {LIEN_D_IMPORT}
           <li>
             <Link
               className="fr-nav__link fr-display-block"
@@ -108,18 +106,7 @@ export const BeneficiairesMoreOptionsButton = () => {
               Exporter mes bénéficiaires
             </Link>
           </li>
-          <li>
-            <Link
-              className="fr-nav__link fr-display-block"
-              href="/coop/mes-beneficiaires/doublons"
-            >
-              <span
-                className="fr-icon-group-line fr-icon--sm fr-mr-1w fr-text-label--blue-france"
-                aria-hidden
-              />
-              Gérer les doublons
-            </Link>
-          </li>
+          {LIEN_DES_DOUBLONS}
         </ul>
       </div>
     </div>

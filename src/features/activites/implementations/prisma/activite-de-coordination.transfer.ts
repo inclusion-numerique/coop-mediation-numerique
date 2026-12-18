@@ -234,78 +234,87 @@ const ANIMATION_HISTORIQUE_SANS_THEMATIQUE: Animation['thematiques'] = {
 
 const effectifDe = (valeur: number | null): Effectif => Effectif(valeur ?? 0)
 
-export const activiteDeCoordinationDe = (
+const communDe = (row: ActiviteDeCoordinationRow) => ({
+  id: ActiviteDeCoordinationId(row.id),
+  coordinateurId: CoordinateurId(row.coordinateurId),
+  date: DateDActivite(row.date.toISOString().slice(0, 10)),
+  tags: row.tags.map(({ tag }) => ({
+    id: TagId(tag.id),
+    nom: NomDeTag(tag.nom),
+  })),
+  notes: notesDe(row.notes),
+  creation: row.creation,
+  modification: row.modification,
+})
+
+type Commun = ReturnType<typeof communDe>
+
+const animationDe = (
   row: ActiviteDeCoordinationRow,
+  commun: Commun,
 ): ActiviteDeCoordination => {
-  const commun = {
-    id: ActiviteDeCoordinationId(row.id),
-    coordinateurId: CoordinateurId(row.coordinateurId),
-    date: DateDActivite(row.date.toISOString().slice(0, 10)),
-    tags: row.tags.map(({ tag }) => ({
-      id: TagId(tag.id),
-      nom: NomDeTag(tag.nom),
-    })),
-    notes: notesDe(row.notes),
-    creation: row.creation,
-    modification: row.modification,
+  sansDonneeDe(row, [
+    ...COLONNES_D_EVENEMENT,
+    ...COLONNES_DE_PARTENARIAT,
+    ...COLONNES_D_EVENEMENT_OU_DE_PARTENARIAT,
+  ])
+  return {
+    ...commun,
+    _tag: 'Animation',
+    duree: DureeEnMinutes(row.duree ?? 0),
+    typeDAnimation: choixDe(TypeDAnimation)(
+      row.id,
+      row.typeAnimation,
+      row.typeAnimationAutre,
+    ),
+    thematiques:
+      row.thematiquesAnimation.length === 0 &&
+      renseigne(row.thematiqueAnimationAutre) === null
+        ? ANIMATION_HISTORIQUE_SANS_THEMATIQUE
+        : choixMultiplesDeLaLigne(ThematiqueDAnimation)(
+            row.id,
+            row.thematiquesAnimation,
+            row.thematiqueAnimationAutre,
+          ),
+    initiative: row.initiative === null ? null : Initiative(row.initiative),
+    intervenants: valide(row.id)(
+      intervenantsDe({
+        mediateurs: effectifDe(row.mediateurs),
+        structures: effectifDe(row.structures),
+        autresActeurs: effectifDe(row.autresActeurs),
+      }),
+    ),
   }
+}
 
-  if (row.type === 'Animation') {
-    sansDonneeDe(row, [
-      ...COLONNES_D_EVENEMENT,
-      ...COLONNES_DE_PARTENARIAT,
-      ...COLONNES_D_EVENEMENT_OU_DE_PARTENARIAT,
-    ])
-    return {
-      ...commun,
-      _tag: 'Animation',
-      duree: DureeEnMinutes(row.duree ?? 0),
-      typeDAnimation: choixDe(TypeDAnimation)(
-        row.id,
-        row.typeAnimation,
-        row.typeAnimationAutre,
-      ),
-      thematiques:
-        row.thematiquesAnimation.length === 0 &&
-        renseigne(row.thematiqueAnimationAutre) === null
-          ? ANIMATION_HISTORIQUE_SANS_THEMATIQUE
-          : choixMultiplesDeLaLigne(ThematiqueDAnimation)(
-              row.id,
-              row.thematiquesAnimation,
-              row.thematiqueAnimationAutre,
-            ),
-      initiative: row.initiative === null ? null : Initiative(row.initiative),
-      intervenants: valide(row.id)(
-        intervenantsDe({
-          mediateurs: effectifDe(row.mediateurs),
-          structures: effectifDe(row.structures),
-          autresActeurs: effectifDe(row.autresActeurs),
-        }),
-      ),
-    }
+const evenementDe = (
+  row: ActiviteDeCoordinationRow,
+  commun: Commun,
+): ActiviteDeCoordination => {
+  sansDonneeDe(row, [...COLONNES_D_ANIMATION, ...COLONNES_DE_PARTENARIAT])
+  return {
+    ...commun,
+    _tag: 'Evenement',
+    nom: nomDe(row.nom),
+    typeDEvenement: choixDe(TypeDEvenement)(
+      row.id,
+      row.typeEvenement,
+      row.typeEvenementAutre,
+    ),
+    organisateurs: choixMultiplesDeLaLigne(Organisateur)(
+      row.id,
+      row.organisateurs,
+      row.organisateurAutre,
+    ),
+    echelon: echelonDe(row.echelonTerritorial),
+    participants: Effectif(row.participants ?? -1),
   }
+}
 
-  if (row.type === 'Evenement') {
-    sansDonneeDe(row, [...COLONNES_D_ANIMATION, ...COLONNES_DE_PARTENARIAT])
-    return {
-      ...commun,
-      _tag: 'Evenement',
-      nom: nomDe(row.nom),
-      typeDEvenement: choixDe(TypeDEvenement)(
-        row.id,
-        row.typeEvenement,
-        row.typeEvenementAutre,
-      ),
-      organisateurs: choixMultiplesDeLaLigne(Organisateur)(
-        row.id,
-        row.organisateurs,
-        row.organisateurAutre,
-      ),
-      echelon: echelonDe(row.echelonTerritorial),
-      participants: Effectif(row.participants ?? -1),
-    }
-  }
-
+const partenariatDe = (
+  row: ActiviteDeCoordinationRow,
+  commun: Commun,
+): ActiviteDeCoordination => {
   sansDonneeDe(row, [...COLONNES_D_ANIMATION, ...COLONNES_D_EVENEMENT])
   return {
     ...commun,
@@ -320,6 +329,17 @@ export const activiteDeCoordinationDe = (
     echelon: echelonDe(row.echelonTerritorial),
   }
 }
+
+const CONSTRUCTEURS_PAR_TYPE = {
+  Animation: animationDe,
+  Evenement: evenementDe,
+  Partenariat: partenariatDe,
+} as const
+
+export const activiteDeCoordinationDe = (
+  row: ActiviteDeCoordinationRow,
+): ActiviteDeCoordination =>
+  CONSTRUCTEURS_PAR_TYPE[row.type](row, communDe(row))
 
 type Colonnes = Omit<
   ActiviteDeCoordinationRow,

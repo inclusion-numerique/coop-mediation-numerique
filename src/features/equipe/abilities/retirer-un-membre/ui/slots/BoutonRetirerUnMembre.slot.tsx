@@ -3,14 +3,10 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import Notice from '@codegouvfr/react-dsfr/Notice'
-import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { inject } from '@/libraries/nextjs/injection'
-import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
-import { RETIRER_UN_MEMBRE_ACTION_KEY } from '../../action/retirer-un-membre.key'
-import { RETIRER_UN_MEMBRE_ECHECS } from '../labels/retirer-un-membre-echecs.labels'
+import { useRetraitDuMembre } from '../hooks/use-retrait-du-membre'
 
 const BoutonRetirerUnMembre = ({
   mediateurId,
@@ -22,8 +18,6 @@ const BoutonRetirerUnMembre = ({
   nomAffiche: string
 }) => {
   const [estMonte, setEstMonte] = useState(false)
-  const [enCours, setEnCours] = useState(false)
-  const router = useRouter()
 
   useEffect(() => setEstMonte(true), [])
 
@@ -36,29 +30,12 @@ const BoutonRetirerUnMembre = ({
     isOpenedByDefault: false,
   })
 
-  const retirer = async () => {
-    setEnCours(true)
-    const resultat = await inject(RETIRER_UN_MEMBRE_ACTION_KEY)({
-      mediateurId,
-      coordinateurId,
-    })
-    setEnCours(false)
-    close()
-
-    if (!resultat.success) {
-      createToast({
-        priority: 'error',
-        message: RETIRER_UN_MEMBRE_ECHECS[resultat.error.code],
-      })
-      return
-    }
-
-    router.refresh()
-    createToast({
-      priority: 'success',
-      message: `${nomAffiche} a bien été retiré de votre équipe`,
-    })
-  }
+  const { enCours, retirer } = useRetraitDuMembre({
+    mediateurId,
+    coordinateurId,
+    nomAffiche,
+    fermer: close,
+  })
 
   return (
     <>
