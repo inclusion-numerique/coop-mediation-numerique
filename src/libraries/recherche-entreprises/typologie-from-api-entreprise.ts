@@ -1,5 +1,3 @@
-import type { UniteLegale } from '@/libraries/recherche-entreprises/api-entreprise-api-models'
-
 export type TypologieAnnuaire =
   | 'ACIPHC'
   | 'ASSO'
@@ -10,71 +8,43 @@ export type TypologieAnnuaire =
   | 'EPCI'
   | 'ESS'
 
-/**
- * Specs :
- *
- * ASSO
- *
- * complements.est_association
- *
- * CC
- *
- * 7346
- *
- * CD
- *
- * 7220
- *
- * CCAS
- *
- * 7361
- *
- * CIAS
- *
- * 7367
- *
- * EPCI
- *
- * 7340
- * 7341
- * 7342
- * 7343
- * 7344
- * 7345
- * 7347
- * 7348
- *
- * ESS
- *
- * plutot basé sur complements.est_ess
- *
- * ACIPHC
- *
- * complements.est_siae
- */
-export const getTypologieFromApiEntreprise = (
-  uniteLegale: Pick<UniteLegale, 'complements' | 'nature_juridique'>,
-): TypologieAnnuaire | null => {
-  if (uniteLegale.complements?.est_association) return 'ASSO'
-
-  if (uniteLegale.nature_juridique === '7346') return 'CC'
-
-  if (uniteLegale.nature_juridique === '7220') return 'CD'
-
-  if (uniteLegale.nature_juridique === '7361') return 'CCAS'
-
-  if (uniteLegale.nature_juridique === '7367') return 'CIAS'
-
-  if (
-    ['7340', '7341', '7342', '7343', '7344', '7345', '7347', '7348'].includes(
-      uniteLegale.nature_juridique,
-    )
-  )
-    return 'EPCI'
-
-  if (uniteLegale.complements?.est_ess) return 'ESS'
-
-  if (uniteLegale.complements?.est_siae) return 'ACIPHC'
-
-  return null
+export type CaracteristiquesDeLUniteLegale = {
+  readonly nature_juridique: string
+  readonly complements?:
+    | {
+        readonly est_association?: boolean | null | undefined
+        readonly est_ess?: boolean | null | undefined
+        readonly est_siae?: boolean | null | undefined
+      }
+    | null
+    | undefined
 }
+
+const TYPOLOGIE_PAR_NATURE_JURIDIQUE = new Map<string, TypologieAnnuaire>([
+  ['7220', 'CD'],
+  ['7340', 'EPCI'],
+  ['7341', 'EPCI'],
+  ['7342', 'EPCI'],
+  ['7343', 'EPCI'],
+  ['7344', 'EPCI'],
+  ['7345', 'EPCI'],
+  ['7346', 'CC'],
+  ['7347', 'EPCI'],
+  ['7348', 'EPCI'],
+  ['7361', 'CCAS'],
+  ['7367', 'CIAS'],
+])
+
+const typologieParComplement = (
+  complements: CaracteristiquesDeLUniteLegale['complements'],
+): TypologieAnnuaire | null =>
+  complements?.est_ess ? 'ESS' : complements?.est_siae ? 'ACIPHC' : null
+
+export const getTypologieFromApiEntreprise = ({
+  nature_juridique,
+  complements,
+}: CaracteristiquesDeLUniteLegale): TypologieAnnuaire | null =>
+  complements?.est_association
+    ? 'ASSO'
+    : (TYPOLOGIE_PAR_NATURE_JURIDIQUE.get(nature_juridique) ??
+      typologieParComplement(complements))

@@ -1,4 +1,4 @@
-import { formatInTimeZone, fr, isEqual } from '@/libraries/date'
+import { formatInTimeZone, isEqual } from '@/libraries/date'
 import { htmlToText } from '@/libraries/texte'
 import { booleanToYesNoLabel } from '@/libraries/ui'
 import { valeurDe } from '../../../../../../libraries/collections'
@@ -82,7 +82,7 @@ export const entetesDuClasseur = ({
 const horodatage =
   (fuseau: string) =>
   (instant: Date): string =>
-    formatInTimeZone(instant, fuseau, "dd/MM/yyyy 'à' HH:mm", { locale: fr })
+    formatInTimeZone(instant, fuseau, "dd/MM/yyyy 'à' HH:mm")
 
 const jourDe = (date: string): Date => new Date(`${date}T00:00:00.000Z`)
 

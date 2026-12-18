@@ -9,7 +9,10 @@ export const ProfilDuMediateur = defineModel(
       'CoordinateurConseillerNumerique',
       'CoordinateurHorsDispositif',
     ])
-    .brand('ProfilDuMediateur'),
+    .brand(
+      // Stryker disable next-line StringLiteral: la marque n’existe que pour le typage
+      'ProfilDuMediateur',
+    ),
 )
 
 export type ProfilDuMediateur = Model.TypeOf<typeof ProfilDuMediateur>

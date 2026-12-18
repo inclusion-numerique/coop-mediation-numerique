@@ -4,9 +4,11 @@ export type BornesDeLaPeriode = {
   readonly defaultEndDate: Date
 }
 
-const plusTard = (une: Date, autre: Date): Date => (une > autre ? une : autre)
+const plusTard = (une: Date, autre: Date): Date =>
+  new Date(Math.max(une.getTime(), autre.getTime()))
 
-const plusTot = (une: Date, autre: Date): Date => (une < autre ? une : autre)
+const plusTot = (une: Date, autre: Date): Date =>
+  new Date(Math.min(une.getTime(), autre.getTime()))
 
 export const bornesDeLaPeriode = ({
   debut,

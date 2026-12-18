@@ -47,8 +47,9 @@ import {
   ModifieParUtilisateur,
   SourceCartographie,
 } from '../../domain/registre/tracabilite'
-import { lieuCoopToDomain, lieuFromDomain } from './lieu.transfer'
-import type { LigneDuLieuCoop } from './ligne-du-lieu.select'
+import { lieuCoopToDomain, lieuFromDomain, lieuToDomain } from './lieu.transfer'
+import type { LigneDuLieu, LigneDuLieuCoop } from './ligne-du-lieu.select'
+import type { InscriptionPourLaFiche } from './registre/fiche-du-registre.select'
 
 const creation = new Date('2026-01-15T09:00:00Z')
 const modification = new Date('2026-08-20T14:30:00Z')
@@ -194,6 +195,57 @@ const maximal: Lieu = {
   },
 }
 
+const inscription: InscriptionPourLaFiche = {
+  nom: 'Espace numérique du registre',
+  nomUsage: null,
+  complementAdresse: null,
+  visiblePourCartographieNationale: true,
+  ficheAccesLibre: null,
+  priseRdv: null,
+  horaires: null,
+  presentationResume: null,
+  presentationDetail: null,
+  siretALEnrichissement: null,
+  structureCartographieNationaleId: null,
+  contact: {},
+  typologies: [],
+  services: [],
+  publicsSpecifiquementAdresses: [],
+  priseEnChargeSpecifique: [],
+  modalitesAcces: [],
+  fraisACharge: [],
+  itinerance: [],
+  dispositifProgrammesNationaux: [],
+  formationsLabels: [],
+  autresFormationsLabels: [],
+  modalitesAccompagnement: [],
+  source: null,
+  updatedAtCarto: null,
+  updatedAtCoop: null,
+  updatedAtMin: null,
+  adresse: {
+    id: 1,
+    clefInterop: '51454_3500_00012',
+    numeroVoie: 12,
+    repetition: null,
+    nomVoie: 'rue Foch',
+    nomCommune: 'Reims',
+    codePostal: '51100',
+    codeInsee: '51454',
+    codeBan: null,
+  },
+}
+
+const position = Localisation({ latitude: 49.25, longitude: 4.03 })
+
+const inscrit = (
+  lieu: Lieu,
+  surcharge: Partial<InscriptionPourLaFiche> = {},
+): LigneDuLieu => ({
+  ...ligne(lieu),
+  inscriptionRegistre: { ...inscription, ...surcharge, position },
+})
+
 describe('transfer du lieu', () => {
   it('conserve un lieu minimal', () => {
     expect(lieuCoopToDomain(ligne(minimal))).toEqual(minimal)
@@ -279,5 +331,98 @@ describe('transfer du lieu', () => {
         lieuCoopToDomain(telephoneEtranger).fiche.contact.telephone,
       ).toBeUndefined()
     })
+  })
+
+  it('écrit en base les absences d’un lieu minimal en valeurs vides', () => {
+    expect(lieuFromDomain(minimal)).toMatchObject({
+      adresse: '',
+      commune: '',
+      codePostal: '',
+      courriels: [],
+      siteWeb: [],
+      derniereModificationParId: null,
+      derniereModificationSource: null,
+      suppression: null,
+      suppressionParId: null,
+    })
+  })
+
+  it('lit une adresse sans code INSEE ni complément', () => {
+    expect(
+      lieuCoopToDomain({
+        ...ligne(maximal),
+        codeInsee: null,
+        complementAdresse: null,
+      }).fiche.adresse,
+    ).toEqual(
+      Adresse({
+        voie: '12 BIS RUE DE LECLERCQ',
+        commune: 'Reims',
+        code_postal: '51100',
+      }),
+    )
+  })
+
+  it('ne retient que les courriels que le standard reconnaît', () => {
+    expect(
+      lieuCoopToDomain({
+        ...ligne(maximal),
+        courriels: ['contact@example.fr', 'pas un courriel'],
+      }).fiche.contact.courriels,
+    ).toEqual(['contact@example.fr'])
+  })
+
+  it('conserve un lieu supprimé sans auteur connu', () => {
+    const supprime: Lieu = {
+      ...minimal,
+      tracabilite: {
+        ...minimal.tracabilite,
+        suppression: { _tag: 'Supprime', date: modification, par: null },
+      },
+    }
+
+    expect(lieuCoopToDomain(ligne(supprime))).toEqual(supprime)
+  })
+})
+
+describe('transfer du lieu lu avec son inscription au registre', () => {
+  it('lit la fiche de la coop quand le lieu n’est pas inscrit', () => {
+    expect(
+      lieuToDomain({ ...ligne(minimal), inscriptionRegistre: null }),
+    ).toEqual(minimal)
+  })
+
+  it('lit la fiche au registre, avec le SIRET de la coop et l’adresse du registre', () => {
+    expect(lieuToDomain(inscrit(maximal)).fiche).toMatchObject({
+      nom: Nom('Espace numérique du registre'),
+      pivot: Pivot('55217862900135'),
+      adresse: Adresse({
+        voie: '12 rue Foch',
+        commune: 'Reims',
+        code_postal: '51100',
+        code_insee: '51454',
+      }),
+      localisation: position,
+    })
+  })
+
+  it('prend la clef BAN de l’adresse du registre', () => {
+    expect(lieuToDomain(inscrit(maximal)).banId).toBe(BanId('51454_3500_00012'))
+  })
+
+  it('prend la visibilité choisie au registre', () => {
+    expect(lieuToDomain(inscrit(minimal)).visibilite).toBe(
+      VisibiliteCartographie('Publie'),
+    )
+  })
+
+  it('date la dernière modification de l’écriture tierce plus récente', () => {
+    const plusTard = new Date('2026-09-01T08:00:00Z')
+
+    expect(
+      lieuToDomain(
+        inscrit(minimal, { source: 'dora', updatedAtCarto: plusTard }),
+      ).tracabilite.derniereModification,
+    ).toEqual(ModifieParSource(plusTard, SourceCartographie('dora')))
   })
 })

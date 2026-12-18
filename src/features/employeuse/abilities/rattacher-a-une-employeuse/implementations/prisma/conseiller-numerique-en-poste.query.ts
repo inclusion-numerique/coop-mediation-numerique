@@ -1,8 +1,6 @@
 import { prismaClient } from '@/configuration/prisma'
-import {
-  contratsDeLaPersonne,
-  contratsDeLaPersonneSelect,
-} from '../../../../implementations/prisma/situation-apres-rupture.transfer'
+import { contratsDeLaPersonneSelect } from '../../../../implementations/prisma/situation-apres-rupture.select'
+import { contratsDeLaPersonne } from '../../../../implementations/prisma/situation-apres-rupture.transfer'
 import type { LireLeStatutDeConseillerNumerique } from '../../domain/ports'
 
 export const statutDeConseillerNumerique: LireLeStatutDeConseillerNumerique =

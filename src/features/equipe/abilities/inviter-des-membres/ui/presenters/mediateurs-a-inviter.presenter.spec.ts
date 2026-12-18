@@ -12,6 +12,13 @@ import {
   suggestionsDe,
 } from './mediateurs-a-inviter.presenter'
 
+const leo = {
+  mediateurId: MediateurId('2b3c4d5e-6f70-4819-a2b3-c4d5e6f7a8b9'),
+  nom: NomAffiche('Léo Ferré'),
+  email: Courriel('leo@ferre.com'),
+  role: RoleMembre('MediateurNumerique'),
+}
+
 const mediateur = {
   mediateurId: MediateurId('1a2b3c4d-5e6f-4708-8192-a3b4c5d6e7f8'),
   nom: NomAffiche('Edith Piaf'),
@@ -20,8 +27,11 @@ const mediateur = {
 }
 
 describe('rechercheTropCourte', () => {
-  it('exige au moins 3 caractères hors espaces', () => {
+  it('juge trop courte une recherche de moins de 3 caractères hors espaces', () => {
     expect(rechercheTropCourte(' ed ')).toBe(true)
+  })
+
+  it('accepte une recherche de 3 caractères', () => {
     expect(rechercheTropCourte('edi')).toBe(false)
   })
 })
@@ -89,6 +99,33 @@ describe('suggestionsDe', () => {
     })
   })
 
+  it('rend l’état d’une recherche aboutie', () => {
+    expect(
+      suggestionsDe({
+        recherche: 'edith',
+        trouves: { mediateurs: [mediateur, leo], total: 5 },
+        dejaChoisis: [{ _tag: 'Mediateur', ...leo }],
+      }),
+    ).toEqual({
+      items: [{ _tag: 'Mediateur', ...mediateur }],
+      recherche: 'edith',
+      enCours: false,
+      enEchec: false,
+      total: 4,
+      affiches: 1,
+    })
+  })
+
+  it('ne propose pas la saisie quand elle est déjà choisie', () => {
+    expect(
+      suggestionsDe({
+        recherche: 'leo@med.fr',
+        trouves: aucun,
+        dejaChoisis: [{ _tag: 'Email', email: Courriel('leo@med.fr') }],
+      }).items,
+    ).toEqual([])
+  })
+
   it("ne tient pas pour un échec une recherche qu'on n'a pas lancée", () => {
     expect(
       suggestionsDe({ recherche: 'le', trouves: null, dejaChoisis: [] })
@@ -134,6 +171,23 @@ describe('messagesDe', () => {
   })
 })
 
+describe('messagesDe au-delà de la page', () => {
+  it('accorde un seul médiateur non affiché au singulier', () => {
+    expect(
+      messagesDe({
+        recherche: 'edith',
+        enCours: false,
+        enEchec: false,
+        total: 11,
+        affiches: 10,
+      }),
+    ).toEqual([
+      '11 médiateurs trouvés',
+      'Veuillez préciser votre recherche - 1 médiateur n’est pas affiché',
+    ])
+  })
+})
+
 describe('issueDeLInvitation', () => {
   const sansEchec = { envoyees: [], ecartees: [], echecs: [] }
 
@@ -173,5 +227,24 @@ describe('issueDeLInvitation', () => {
       message:
         'L’invitation est enregistrée, mais l’email n’a pas pu être envoyé à edith@piaf.com : vous pourrez la relancer depuis votre équipe.',
     })
+  })
+
+  it('reste général quand personne n’est nommé', () => {
+    expect(issueDeLInvitation([], sansEchec)).toEqual({
+      priority: 'success',
+      message:
+        'Un email d’invitation a été envoyé aux membres que vous souhaitez ajouter à votre équipe',
+    })
+  })
+
+  it('énumère les emails qui ne sont pas partis', () => {
+    expect(
+      issueDeLInvitation([], {
+        ...sansEchec,
+        echecs: [Courriel('edith@piaf.com'), Courriel('leo@med.fr')],
+      }).message,
+    ).toBe(
+      'L’invitation est enregistrée, mais l’email n’a pas pu être envoyé à edith@piaf.com, leo@med.fr : vous pourrez la relancer depuis votre équipe.',
+    )
   })
 })

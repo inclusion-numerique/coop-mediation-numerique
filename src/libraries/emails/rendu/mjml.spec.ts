@@ -1,27 +1,26 @@
 import { describe, expect, it } from 'vitest'
 import { compileMjml } from '@/libraries/emails/rendu/mjml'
 
-describe('mjml', () => {
-  it('Compiles mjml templates', async () => {
-    const result = await compileMjml(`
-<mjml>
-  <mj-body>
-    <mj-section>
-      <mj-column>
-        <mj-text>
-          Hey
-        </mj-text>
-      </mj-column>
-    </mj-section>
-  </mj-body>
-</mjml>`)
+const GABARIT_VALIDE =
+  '<mjml><mj-body><mj-section><mj-column><mj-text>Bonjour</mj-text></mj-column></mj-section></mj-body></mjml>'
 
-    expect(result).toContain('<!doctype html>')
-    expect(result).toContain(
-      '<html lang="und" dir="auto" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">',
+const GABARIT_INVALIDE =
+  '<mjml><mj-body><mj-section><mj-text>Bonjour</mj-text></mj-section></mj-body></mjml>'
+
+describe('compilation d’un gabarit mjml', () => {
+  it('rend le texte du gabarit dans le HTML', async () => {
+    expect(await compileMjml(GABARIT_VALIDE)).toContain('>Bonjour</div>')
+  })
+
+  it('supprime les blancs entre les balises', async () => {
+    expect(await compileMjml(GABARIT_VALIDE)).toContain(
+      '<body style="word-spacing:normal;"><div',
     )
-    expect(result).toContain('<style type="text/css">')
-    expect(result).toContain('>Hey</div>')
-    expect(result).toContain('</body>')
+  })
+
+  it('refuse un gabarit qui enfreint la structure mjml', async () => {
+    await expect(compileMjml(GABARIT_INVALIDE)).rejects.toThrow(
+      'mj-text cannot be used inside mj-section',
+    )
   })
 })

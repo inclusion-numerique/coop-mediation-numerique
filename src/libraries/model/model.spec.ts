@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { defineModel } from './index'
+import { defineModel } from './model'
 
 const Trigram = defineModel(z.string().trim().length(3).brand('Trigram'))
 const Upper = defineModel(z.string().trim().toUpperCase().min(1).brand('Upper'))
@@ -36,6 +36,24 @@ describe('defineModel', () => {
 
     it('normalizes through the schema before validating', () => {
       expect(Upper.safe(' abc ')).toBe('ABC')
+    })
+
+    it('rend null quand une transformation du schéma lève une exception', () => {
+      expect(
+        defineModel(
+          z.string().transform((): string => {
+            throw new Error('transformation impossible')
+          }),
+        ).safe('abc'),
+      ).toBeNull()
+    })
+
+    it('rend null pour une valeur nulle', () => {
+      expect(Trigram.safe(null)).toBeNull()
+    })
+
+    it('rend null pour une valeur non définie', () => {
+      expect(Trigram.safe(undefined)).toBeNull()
     })
   })
 

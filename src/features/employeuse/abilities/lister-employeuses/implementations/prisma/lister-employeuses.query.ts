@@ -1,10 +1,8 @@
 import type { Sort } from '@arckit/resultset'
 import { prismaClient } from '@/configuration/prisma'
 import type { Prisma } from '@/generated/prisma/client'
-import {
-  employeuseSelect,
-  employeuseToDomain,
-} from '../../../../implementations/prisma/employeuse.transfer'
+import { employeuseSelect } from '../../../../implementations/prisma/employeuse.select'
+import { employeuseToDomain } from '../../../../implementations/prisma/employeuse.transfer'
 import type { ColonneDesEmployeuses } from '../../domain/employeuse-listee'
 import type { ListerEmployeuses } from '../../domain/ports'
 

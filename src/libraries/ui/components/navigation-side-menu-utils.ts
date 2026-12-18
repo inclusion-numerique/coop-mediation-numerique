@@ -1,7 +1,7 @@
 import type { SideMenuProps } from '@codegouvfr/react-dsfr/SideMenu'
 
 const isItemActive = (activeHref: string, item: SideMenuProps.Item) =>
-  'linkProps' in item && item.linkProps?.href === activeHref
+  'linkProps' in item && item.linkProps.href === activeHref
 
 export const addActiveStateToItems = (
   items: SideMenuProps.Item[],

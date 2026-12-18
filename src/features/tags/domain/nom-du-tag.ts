@@ -6,7 +6,7 @@ export const NomDuTag = defineModel(z.string().trim().min(1).brand('NomDuTag'))
 export type NomDuTag = Model.TypeOf<typeof NomDuTag>
 
 const NomDuTagCanonique = defineModel(
-  z.string().trim().toLowerCase().min(1).brand('NomDuTagCanonique'),
+  z.string().toLowerCase().min(1).brand('NomDuTagCanonique'),
 )
 
 export const memeNom = (un: NomDuTag, autre: NomDuTag): boolean =>

@@ -42,9 +42,7 @@ const departementDuReferentiel = (
 
 export const departementConnu = (code: string): Departement | null => {
   const codeDepartement = CodeDepartement.safe(code)
-  return codeDepartement === null
-    ? null
-    : departementDuReferentiel(codeDepartement)
+  return codeDepartement && departementDuReferentiel(codeDepartement)
 }
 
 export const departementDuCode = (

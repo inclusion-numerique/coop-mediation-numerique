@@ -71,6 +71,19 @@ describe('une suggestion de lieu à l’écran', () => {
     })
   })
 
+  it('rattache un lieu de la cartographie au lieu de la coop qui le porte', () => {
+    expect(
+      suggestionAffichee({
+        ...suggestion,
+        provenance: {
+          _tag: 'Cartographie',
+          identifiant: IdentifiantCartographie('carto-1'),
+          lieuCoop: LIEU,
+        },
+      }).structures,
+    ).toEqual([{ id: LIEU }])
+  })
+
   it('désigne un établissement de l’annuaire par son SIRET', () => {
     expect(
       suggestionAffichee({

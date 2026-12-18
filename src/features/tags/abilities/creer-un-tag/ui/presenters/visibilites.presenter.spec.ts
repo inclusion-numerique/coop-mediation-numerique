@@ -8,7 +8,10 @@ import {
   type Role,
   role,
 } from '../../../../domain'
-import { visibilitesProposees } from './visibilites.presenter'
+import {
+  cleDeLaVisibilite,
+  visibilitesProposees,
+} from './visibilites.presenter'
 
 const premiere = CoordinateurId('00000000-0000-4000-8000-000000000001')
 const seconde = CoordinateurId('00000000-0000-4000-8000-000000000002')
@@ -88,5 +91,27 @@ describe('visibilitesProposees', () => {
       },
       { _tag: 'Departemental' },
     ])
+  })
+
+  it('ne propose pas le tag départemental au coordinateur sans département', () => {
+    expect(
+      visibilitesProposees({
+        ...role(null, premiere),
+        equipes: [],
+        departement: null,
+      }),
+    ).toEqual([{ _tag: 'Personnel' }])
+  })
+})
+
+describe('cleDeLaVisibilite', () => {
+  it('identifie une visibilité d’équipe par son coordinateur', () => {
+    expect(
+      cleDeLaVisibilite({ _tag: 'Equipe', coordinateurId: premiere }),
+    ).toBe(`Equipe:${premiere}`)
+  })
+
+  it('identifie une autre visibilité par son type', () => {
+    expect(cleDeLaVisibilite({ _tag: 'Departemental' })).toBe('Departemental')
   })
 })

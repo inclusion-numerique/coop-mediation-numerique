@@ -21,8 +21,15 @@
   },
   "racine-du-depot-admise": {
     "^cypress[.]config[.]ts$": ["^e2e/support/task-manager[.]ts$"],
+    "^scripts/couverture/couverts-par-fichier[.]ts$": [
+      "^scripts/couverture/perimetre[.]ts$"
+    ],
     "^vitest[.]config[.]ts$": ["^scripts/couverture/perimetre[.]ts$"],
-    "^vitest[.]domaine[.]config[.]ts$": ["^vitest[.]config[.]ts$"]
+    "^vitest[.]domaine[.]config[.]ts$": [
+      "^scripts/couverture/couverts-par-fichier[.]ts$",
+      "^vitest[.]config[.]ts$"
+    ],
+    "^vitest[.]mutation[.]config[.]ts$": ["^vitest[.]config[.]ts$"]
   },
   "app-admise-dans-une-feature": {
     "^src/features/clients-api/abilities/[^/]+/[^/]+[.]steps[.]ts$": [

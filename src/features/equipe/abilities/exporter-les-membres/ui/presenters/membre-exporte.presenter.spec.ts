@@ -12,6 +12,7 @@ import {
   RoleMembre,
   UtilisateurId,
 } from '../../../../domain'
+import { Voie } from '../../../../domain/voie'
 import { TypeContrat } from '../../domain'
 import { membreExporte } from './membre-exporte.presenter'
 
@@ -75,15 +76,69 @@ describe('membre exporté', () => {
         },
         contrat,
       ),
-    ).toEqual(
-      expect.objectContaining({
-        prenom: 'Camille',
-        role: 'Conseiller numérique',
-        contrat,
-        telephone: '+33102030405',
-        structureEmployeuse: expect.objectContaining({ nom: 'Médiathèque' }),
-        statut: 'Actif',
-      }),
-    )
+    ).toEqual({
+      prenom: 'Camille',
+      nom: 'Martin',
+      role: 'Conseiller numérique',
+      contrat,
+      email: 'camille@example.com',
+      telephone: '+33102030405',
+      structureEmployeuse: {
+        nom: 'Médiathèque',
+        adresse: null,
+        commune: 'Lyon',
+        codePostal: '69001',
+        codeInsee: '69381',
+      },
+      statut: 'Actif',
+    })
+  })
+
+  it('une structure connue sans adresse connue n’exporte que son nom', () => {
+    expect(
+      membreExporte(
+        {
+          email: Courriel('invite@example.com'),
+          statut: { type: 'Invitation', envoyeeLe: depuis },
+          personne: { type: 'SansCompte' },
+          structureEmployeuse: {
+            type: 'Connue',
+            nom: NomStructure('Médiathèque'),
+            adresse: { type: 'Inconnue' },
+          },
+        },
+        null,
+      ).structureEmployeuse,
+    ).toEqual({
+      nom: 'Médiathèque',
+      adresse: null,
+      commune: null,
+      codePostal: null,
+      codeInsee: null,
+    })
+  })
+
+  it('une adresse connue exporte sa voie', () => {
+    expect(
+      membreExporte(
+        {
+          email: Courriel('invite@example.com'),
+          statut: { type: 'Invitation', envoyeeLe: depuis },
+          personne: { type: 'SansCompte' },
+          structureEmployeuse: {
+            type: 'Connue',
+            nom: null,
+            adresse: {
+              type: 'Connue',
+              voie: Voie('1 place Chapou'),
+              commune: Commune('Cahors'),
+              codePostal: CodePostal('46000'),
+              codeInsee: CodeInsee('46042'),
+            },
+          },
+        },
+        null,
+      ).structureEmployeuse?.adresse,
+    ).toBe('1 place Chapou')
   })
 })

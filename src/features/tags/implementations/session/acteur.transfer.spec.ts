@@ -4,6 +4,9 @@ import { acteurDe } from './acteur.transfer'
 
 const mediateurId = MediateurId('00000000-0000-4000-8000-000000000001')
 const coordinateurId = CoordinateurId('00000000-0000-4000-8000-000000000002')
+const autreCoordinateurId = CoordinateurId(
+  '00000000-0000-4000-8000-000000000003',
+)
 
 const profil = {
   mediateurId,
@@ -27,6 +30,21 @@ describe('acteur de la session', () => {
         ],
       }).equipes,
     ).toEqual([{ coordinateurId, coordonneePar: 'Anne Dupont' }])
+  })
+
+  it('garde chacune de deux équipes différentes', () => {
+    expect(
+      acteurDe({
+        ...profil,
+        equipes: [
+          { coordinateurId, nom: 'Anne Dupont' },
+          { coordinateurId: autreCoordinateurId, nom: 'Paul Martin' },
+        ],
+      }).equipes,
+    ).toEqual([
+      { coordinateurId, coordonneePar: 'Anne Dupont' },
+      { coordinateurId: autreCoordinateurId, coordonneePar: 'Paul Martin' },
+    ])
   })
 
   it('n’a pas de nom de coordinateur quand le profil n’en porte pas', () => {

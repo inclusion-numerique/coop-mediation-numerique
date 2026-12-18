@@ -15,6 +15,7 @@ export const filtresDesLieuxDuReseau = composerLEtat(
 
 export const triDesLieuxDuReseau = triParmi({
   colonnes: [
+    // Stryker disable next-line StringLiteral: une colonne inconnue retombe sur le tri par défaut, qui est déjà le nom
     'nom',
     'modification',
   ] satisfies readonly ColonneDesLieuxDuReseau[],

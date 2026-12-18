@@ -15,6 +15,11 @@ describe('source d’une affectation', () => {
       source: 'autre',
     },
     { cas: 'une source absente comme autre', saisie: null, source: 'autre' },
+    {
+      cas: 'un nom de propriété d’objet comme autre',
+      saisie: 'constructor',
+      source: 'autre',
+    },
   ])('reconnaît $cas', ({ saisie, source }) => {
     expect(SourceAffectation(saisie)).toBe(source)
   })

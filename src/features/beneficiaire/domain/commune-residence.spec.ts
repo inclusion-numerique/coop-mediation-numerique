@@ -38,6 +38,30 @@ describe('CommuneResidence', () => {
     ).toEqual({ commune: 'Paris', codePostal: '75001', codeInsee: '75101' })
   })
 
+  it('retire les espaces autour de la commune et des codes', () => {
+    expect(
+      CommuneResidence({
+        commune: ' Paris ',
+        codePostal: ' 75001 ',
+        codeInsee: ' 75101 ',
+      }),
+    ).toEqual({ commune: 'Paris', codePostal: '75001', codeInsee: '75101' })
+  })
+
+  it.each(['commune', 'codePostal', 'codeInsee'])(
+    'refuse un champ %s fait d’espaces',
+    (champ) => {
+      expect(
+        CommuneResidence.safe({
+          commune: 'Paris',
+          codePostal: '75001',
+          codeInsee: '75101',
+          [champ]: '   ',
+        }),
+      ).toBeNull()
+    },
+  )
+
   it('rejects an incomplete commune', () => {
     expect(() =>
       CommuneResidence({

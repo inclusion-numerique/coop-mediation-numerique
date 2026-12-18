@@ -47,6 +47,17 @@ describe('production d’un compte', () => {
     ).toBe(true)
   })
 
+  it('a produit quand seul son rôle de coordinateur a produit', () => {
+    expect(
+      aProduit(
+        rattachements(mediateurVierge, {
+          ...coordinateurVierge,
+          equipe: true,
+        }),
+      ),
+    ).toBe(true)
+  })
+
   it('n’a rien produit quand ses deux rôles sont vierges', () => {
     expect(aProduit(rattachements(mediateurVierge, coordinateurVierge))).toBe(
       false,

@@ -7,6 +7,7 @@ import { CoordinateurId } from '../identifiants/coordinateur-id'
 import { NomDeStructure } from '../nom-de-structure'
 import {
   type ActiviteDeCoordination,
+  intervenantsDe,
   partenairesDe,
   participantsDe,
 } from './activite-de-coordination'
@@ -88,5 +89,25 @@ describe('activité de coordination', () => {
 
   it('ne compte aucun participant dans un partenariat', () => {
     expect(participantsDe(partenariat)).toBe(0)
+  })
+
+  it('admet une animation avec un médiateur et une structure', () => {
+    expect(
+      intervenantsDe({
+        mediateurs: Effectif(1),
+        structures: Effectif(1),
+        autresActeurs: Effectif(0),
+      }).success,
+    ).toBe(true)
+  })
+
+  it('admet une animation avec une structure et un autre acteur', () => {
+    expect(
+      intervenantsDe({
+        mediateurs: Effectif(0),
+        structures: Effectif(1),
+        autresActeurs: Effectif(1),
+      }).success,
+    ).toBe(true)
   })
 })

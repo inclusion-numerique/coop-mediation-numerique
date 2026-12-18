@@ -16,4 +16,19 @@ describe('lignes du tableau des données du graphique', () => {
       { libelle: 'Févr.', valeurs: [0] },
     ])
   })
+
+  it('laisse vide le libellé d’une ligne sans mois', () => {
+    expect(lignesDuTableau([{ mediateurs: 4 }], ['mediateurs'])).toEqual([
+      { libelle: '', valeurs: [4] },
+    ])
+  })
+
+  it('compte zéro pour une valeur qui n’est pas un nombre', () => {
+    expect(
+      lignesDuTableau(
+        [{ mois: 'Mars', mediateurs: 'beaucoup' }],
+        ['mediateurs'],
+      ),
+    ).toEqual([{ libelle: 'Mars', valeurs: [0] }])
+  })
 })

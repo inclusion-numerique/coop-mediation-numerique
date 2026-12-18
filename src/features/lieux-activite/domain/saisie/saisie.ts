@@ -26,33 +26,29 @@ export const SEPARATEUR_LISTE = '|'
 export const nonVide = (valeur: string | null | undefined): string | null =>
   valeur != null && valeur.trim() !== '' ? valeur.trim() : null
 
-export const urlSaisie = (valeur: string | null | undefined): Url | null => {
-  const texte = nonVide(valeur)
+export const siPresent =
+  <T>(lire: (texte: string) => T | null) =>
+  (texte: string | null | undefined): T | null =>
+    texte == null ? null : lire(texte)
 
-  return texte == null ? null : Url.safe(texte)
-}
+export const siNonVide =
+  <T>(lire: (texte: string) => T | null) =>
+  (valeur: string | null | undefined): T | null =>
+    siPresent(lire)(nonVide(valeur))
 
-export const ficheAccesLibreSaisie = (
-  valeur: string | null | undefined,
-): FicheAccesLibre | null => {
-  const texte = nonVide(valeur)
+export const urlSaisie = siNonVide(Url.safe)
 
-  return texte == null ? null : FicheAccesLibre.safe(texte)
-}
+export const ficheAccesLibreSaisie = siNonVide(FicheAccesLibre.safe)
 
 export const sitesWebSaisis = (
   valeur: string | null | undefined,
 ): readonly Url[] =>
-  (nonVide(valeur) ?? '')
-    .split(SEPARATEUR_LISTE)
-    .map((jeton) => Url.safe(jeton.trim()))
-    .filter((url): url is Url => url != null)
+  valeur
+    ?.split(SEPARATEUR_LISTE)
+    .map(Url.safe)
+    .filter((url): url is Url => url != null) ?? []
 
-export const pivotSaisi = (siret: string | null | undefined): Pivot | null => {
-  const siretSaisi = nonVide(siret)
-
-  return siretSaisi == null ? null : Pivot.safe(siretSaisi)
-}
+export const pivotSaisi = siNonVide(Pivot.safe)
 
 export const presentationSaisie = (
   resume: string | null | undefined,
@@ -71,12 +67,8 @@ export const presentationSaisie = (
 
 export const telephoneValide = (
   numero: string | null | undefined,
-): Telephone | null => {
-  const saisi = nonVide(numero)
-  const normalise = saisi == null ? null : telephoneCanonique(saisi)
-
-  return normalise == null ? null : Telephone.safe(normalise)
-}
+): Telephone | null =>
+  siPresent(Telephone.safe)(siNonVide(telephoneCanonique)(numero))
 
 export type Coche = boolean | null | undefined
 
@@ -98,8 +90,7 @@ export const courrielsValides = (
   adresses: readonly (string | null | undefined)[],
 ): readonly Courriel[] =>
   adresses
-    .map(nonVide)
-    .map((adresse) => (adresse == null ? null : Courriel.safe(adresse)))
+    .map(siNonVide(Courriel.safe))
     .filter((courriel): courriel is Courriel => courriel != null)
 
 export const courrielsSaisis = (
@@ -126,13 +117,7 @@ export type AdresseSaisie = {
   longitude: number
 }
 
-export const complementAdresseSaisi = (
-  complement: string | null | undefined,
-): ComplementAdresse | null => {
-  const texte = nonVide(complement)
-
-  return texte == null ? null : ComplementAdresse.safe(texte)
-}
+export const complementAdresseSaisi = siNonVide(ComplementAdresse.safe)
 
 export const adresseSaisie = (
   ban: AdresseSaisie,
@@ -168,18 +153,9 @@ export const itineranceSaisie = (
 export const horairesSaisis = (
   grille: Schedule,
   commentaire: string | null | undefined,
-): Horaires | null => {
-  const osm = nonVide(fromTimetableOpeningHours(grille))
+): Horaires | null =>
+  siNonVide((osm) => Horaires.safe(appendComment(osm, nonVide(commentaire))))(
+    fromTimetableOpeningHours(grille),
+  )
 
-  return osm == null
-    ? null
-    : Horaires.safe(appendComment(osm, nonVide(commentaire)))
-}
-
-export const horairesDeLaSource = (
-  horaires: string | null | undefined,
-): Horaires | null => {
-  const texte = nonVide(horaires)
-
-  return texte == null ? null : Horaires.safe(texte)
-}
+export const horairesDeLaSource = siNonVide(Horaires.safe)

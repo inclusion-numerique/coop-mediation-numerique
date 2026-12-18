@@ -14,6 +14,7 @@ const identiteSaisie = ({
   nom: Nom(nom),
   siret: siret == null ? null : Siret(siret),
   structureCartographieNationaleId:
+    // Stryker disable next-line ConditionalExpression: le constructeur sûr rend déjà null pour un identifiant absent
     structureCartographieNationaleId == null
       ? null
       : IdentifiantCartographie.safe(structureCartographieNationaleId),

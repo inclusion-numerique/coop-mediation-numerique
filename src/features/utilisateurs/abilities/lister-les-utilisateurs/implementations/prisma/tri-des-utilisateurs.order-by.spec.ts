@@ -14,4 +14,14 @@ describe('ordreDesUtilisateurs', () => {
       { created: 'desc' },
     ])
   })
+  it.each([
+    ['derniereConnexion', [{ lastLogin: 'asc' }]],
+    ['derniereVisite', [{ lastSeen: 'asc' }]],
+    ['nom', [{ name: 'asc' }]],
+    ['accompagnements', [{ mediateur: { accompagnementsCount: 'asc' } }]],
+    ['lieuxActivite', [{ mediateur: { enActivite: { _count: 'asc' } } }]],
+    ['beneficiaires', [{ mediateur: { beneficiairesCount: 'asc' } }]],
+  ] as const)('trie la colonne %s par son champ en base', (colonne, ordre) => {
+    expect(ordreDesUtilisateurs(Sort(colonne, 'asc'))).toStrictEqual(ordre)
+  })
 })

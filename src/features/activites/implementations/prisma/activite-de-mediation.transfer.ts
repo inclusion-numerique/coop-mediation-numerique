@@ -256,12 +256,13 @@ const orientationDe = (row: ActiviteDeMediationRow): Orientation => {
 }
 
 const premierCodePostal = (codes: string | null): string | null =>
-  renseigne(codes)?.split(',')[0]?.trim() ?? null
+  renseigne(codes)?.split(',')[0] ?? null
 
 export const residenceDe = (colonnes: ColonnesDeCommune): Commune | null => {
   const nom = renseigne(colonnes.nom)
   const codePostal = premierCodePostal(colonnes.codePostal)
   const codeInsee = renseigne(colonnes.codeInsee)
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: Commune.safe refuse déjà une colonne absente
   return nom === null || codePostal === null || codeInsee === null
     ? null
     : Commune.safe({ nom, codePostal, codeInsee })
@@ -394,11 +395,12 @@ const participantsDeLaLigne = (row: ActiviteDeMediationRow): Participants => {
       .map(({ beneficiaire }) => BeneficiaireId(beneficiaire.id)),
     anonymes: participantsAnonymesDeLaLigne(row),
   }
+  const resultat = participantsDeLAtelier(participants)
   const atelierHistoriqueSansParticipant =
-    participants.suivis.length === 0 && participants.anonymes.total === 0
+    !resultat.success && resultat.error._tag === 'AtelierSansParticipant'
   return atelierHistoriqueSansParticipant
     ? participants
-    : valide(row.id)(participantsDeLAtelier(participants))
+    : valide(row.id)(resultat)
 }
 
 const collectifDe = (
@@ -521,12 +523,11 @@ const accompagnementsAnonymesVersLaBase = (
   anonymes: ParticipantsAnonymes,
   nouvelId: () => string,
 ): readonly AccompagnementRow[] => {
-  const genres = repete<Genre | null>([
+  const genres = repete<Genre>([
     [Genre('Masculin'), anonymes.genres.masculin],
     [Genre('Feminin'), anonymes.genres.feminin],
-    [null, anonymes.genres.nonCommunique],
   ])
-  const tranchesDAge = repete<TrancheDAge | null>([
+  const tranchesDAge = repete<TrancheDAge>([
     [TrancheDAge('MoinsDeDouze'), anonymes.tranchesDAge.moinsDeDouze],
     [TrancheDAge('DouzeDixHuit'), anonymes.tranchesDAge.douzeDixHuit],
     [
@@ -546,14 +547,12 @@ const accompagnementsAnonymesVersLaBase = (
       anonymes.tranchesDAge.soixanteSoixanteNeuf,
     ],
     [TrancheDAge('SoixanteDixPlus'), anonymes.tranchesDAge.soixanteDixPlus],
-    [null, anonymes.tranchesDAge.nonCommunique],
   ])
-  const statutsSociaux = repete<StatutSocial | null>([
+  const statutsSociaux = repete<StatutSocial>([
     [StatutSocial('Scolarise'), anonymes.statutsSociaux.scolarise],
     [StatutSocial('SansEmploi'), anonymes.statutsSociaux.sansEmploi],
     [StatutSocial('EnEmploi'), anonymes.statutsSociaux.enEmploi],
     [StatutSocial('Retraite'), anonymes.statutsSociaux.retraite],
-    [null, anonymes.statutsSociaux.nonCommunique],
   ])
   return Array.from({ length: anonymes.total }, (_, rang) => ({
     premierAccompagnement: rang >= anonymes.dejaAccompagnes,

@@ -266,6 +266,35 @@ describe('transfer de l’activité de médiation', () => {
       { ...atelier, participants: { ...atelier.participants, suivis: [] } },
     ],
     [
+      'un atelier d’anonymes de chaque profil',
+      {
+        ...atelier,
+        participants: {
+          suivis: [],
+          anonymes: anonymesDe({
+            total: Effectif(13),
+            dejaAccompagnes: Effectif(0),
+            genres: { masculin: Effectif(2), feminin: Effectif(3) },
+            tranchesDAge: {
+              moinsDeDouze: Effectif(1),
+              douzeDixHuit: Effectif(1),
+              dixHuitVingtQuatre: Effectif(1),
+              vingtCinqTrenteNeuf: Effectif(1),
+              quaranteCinquanteNeuf: Effectif(1),
+              soixanteSoixanteNeuf: Effectif(1),
+              soixanteDixPlus: Effectif(1),
+            },
+            statutsSociaux: {
+              scolarise: Effectif(1),
+              sansEmploi: Effectif(2),
+              enEmploi: Effectif(3),
+              retraite: Effectif(4),
+            },
+          }),
+        },
+      },
+    ],
+    [
       'un atelier de 5 000 anonymes',
       {
         ...atelier,
@@ -313,6 +342,23 @@ describe('transfer de l’activité de médiation', () => {
     ).toMatchObject({ titreAtelier: null, niveau: null })
   })
 
+  it('stocke seulement les thématiques de médiation sans aide aux démarches', () => {
+    expect(
+      activiteDeMediationFromDomain(individuelMinimal, nouvelId).thematiques,
+    ).toEqual(['Email'])
+  })
+
+  it('stocke un bénéficiaire suivi sans premier accompagnement', () => {
+    expect(
+      activiteDeMediationFromDomain(individuelMinimal, nouvelId)
+        .accompagnements[0]?.premierAccompagnement,
+    ).toBe(false)
+  })
+
+  it('nomme l’erreur de lecture', () => {
+    expect(new ActiviteIllisible('a', 'b').name).toBe('ActiviteIllisible')
+  })
+
   describe('lecture stricte', () => {
     const ligne = (
       modification: Partial<ActiviteDeMediationRow>,
@@ -330,6 +376,20 @@ describe('transfer de l’activité de médiation', () => {
             lieuCommune: '',
             lieuCodePostal: '',
             lieuCodeInsee: null,
+          }),
+        ).lieu,
+      ).toEqual({ _tag: 'ADistance', communeDeRattachement: null })
+    })
+
+    it('lit une chaîne faite d’espaces comme une absence', () => {
+      expect(
+        activiteDeMediationToDomain(
+          ligne({
+            typeLieu: 'ADistance',
+            structureId: null,
+            lieuCommune: '  ',
+            lieuCodePostal: ' ',
+            lieuCodeInsee: '   ',
           }),
         ).lieu,
       ).toEqual({ _tag: 'ADistance', communeDeRattachement: null })
@@ -395,6 +455,16 @@ describe('transfer de l’activité de médiation', () => {
         : undefined
     }
 
+    it('retire les espaces autour du premier code postal', () => {
+      expect(
+        residenceLue({
+          commune: 'Nice',
+          communeCodePostal: ' 06100 ,06000',
+          communeCodeInsee: '06088',
+        }),
+      ).toEqual({ nom: 'Nice', codePostal: '06100', codeInsee: '06088' })
+    })
+
     it('garde le premier code postal d’une commune qui en a plusieurs', () => {
       expect(
         residenceLue({
@@ -438,33 +508,172 @@ describe('transfer de l’activité de médiation', () => {
       ).toBeNull()
     })
 
-    it.each<[string, Partial<ActiviteDeMediationRow>]>([
+    const domicile = (
+      nom: string | null,
+      codePostal: string | null,
+      codeInsee: string | null,
+    ): Partial<ActiviteDeMediationRow> => ({
+      typeLieu: 'Domicile',
+      structureId: null,
+      lieuCommune: nom,
+      lieuCodePostal: codePostal,
+      lieuCodeInsee: codeInsee,
+    })
+
+    const ligneDAtelier = (
+      modification: Partial<ActiviteDeMediationRow>,
+    ): ActiviteDeMediationRow => ({
+      ...activiteDeMediationFromDomain(atelier, nouvelId),
+      ...modification,
+    })
+
+    const suivi = {
+      premierAccompagnement: false,
+      beneficiaire: {
+        id: 'e0000000-0000-4000-8000-000000000001',
+        anonyme: false,
+        genre: null,
+        trancheAge: null,
+        statutSocial: null,
+        commune: null,
+        communeCodePostal: null,
+        communeCodeInsee: null,
+      },
+    }
+
+    it.each<[string, ActiviteDeMediationRow, string]>([
       [
-        'une commune incomplète',
-        {
-          typeLieu: 'Domicile',
-          structureId: null,
+        'une commune sans code postal',
+        ligne(domicile('Lyon', '', '69123')),
+        'commune incomplète',
+      ],
+      [
+        'une commune sans nom',
+        ligne(domicile(null, '69001', '69123')),
+        'commune incomplète',
+      ],
+      [
+        'une commune sans code INSEE',
+        ligne(domicile('Lyon', '69001', null)),
+        'commune incomplète',
+      ],
+      [
+        'une commune réduite à son nom',
+        ligne(domicile('Lyon', null, null)),
+        'commune incomplète',
+      ],
+      [
+        'une commune réduite à son code postal',
+        ligne(domicile(null, '69001', null)),
+        'commune incomplète',
+      ],
+      [
+        'une commune réduite à son code INSEE',
+        ligne(domicile(null, null, '69123')),
+        'commune incomplète',
+      ],
+      [
+        'un domicile sans commune',
+        ligne(domicile(null, null, null)),
+        'commune absente',
+      ],
+      [
+        'un lieu d’activité sans identifiant',
+        ligne({ structureId: null }),
+        'lieu d’activité absent',
+      ],
+      [
+        'un lieu d’activité avec une commune',
+        ligne({
           lieuCommune: 'Lyon',
-          lieuCodePostal: '',
+          lieuCodePostal: '69001',
           lieuCodeInsee: '69123',
-        },
+        }),
+        'commune sur un lieu d’activité',
+      ],
+      [
+        'un domicile rattaché à un lieu d’activité',
+        ligne({
+          ...domicile('Lyon', '69001', '69123'),
+          structureId: 'd0000000-0000-4000-8000-000000000001',
+        }),
+        'lieu d’activité hors lieu d’activité',
       ],
       [
         'une thématique administrative sans aide aux démarches',
-        { thematiques: ['Logement'] },
+        ligne({ thematiques: ['Logement'] }),
+        'démarche sans aide aux démarches',
       ],
-      ['un individuel avec un titre d’atelier', { titreAtelier: 'Atelier' }],
+      [
+        'une précision de démarche sans aide aux démarches',
+        ligne({ precisionsDemarche: 'Demande d’APL' }),
+        'démarche sans aide aux démarches',
+      ],
+      [
+        'une activité venue d’un rendez-vous et de la V1',
+        ligne({ rdvId: 4242, v1CraId: 'cra-v1' }),
+        'origine double',
+      ],
+      [
+        'un individuel avec un titre d’atelier',
+        ligne({ titreAtelier: 'Atelier' }),
+        'champ d’atelier sur un individuel',
+      ],
+      [
+        'un individuel avec un niveau d’atelier',
+        ligne({ niveau: 'Debutant' }),
+        'champ d’atelier sur un individuel',
+      ],
       [
         'une redirection sans orientation',
-        { structureDeRedirection: 'Administration' },
+        ligne({ structureDeRedirection: 'Administration' }),
+        'redirection sans orientation',
       ],
-      ['un matériel en plus de « aucun »', { materiel: ['Aucun', 'Tablette'] }],
-      ['un individuel sans bénéficiaire', { accompagnements: [] }],
-      ['une saisie sans thématique', { thematiques: [] }],
-    ])('refuse %s', (_, modification) => {
-      expect(() => activiteDeMediationToDomain(ligne(modification))).toThrow(
-        ActiviteIllisible,
+      [
+        'un matériel en plus de « aucun »',
+        ligne({ materiel: ['Aucun', 'Tablette'] }),
+        'AucunMaterielAvecMateriel',
+      ],
+      [
+        'un individuel sans bénéficiaire',
+        ligne({ accompagnements: [] }),
+        'un seul bénéficiaire attendu',
+      ],
+      [
+        'un individuel à deux bénéficiaires',
+        ligne({ accompagnements: [suivi, suivi] }),
+        'un seul bénéficiaire attendu',
+      ],
+      [
+        'un atelier avec une autonomie',
+        ligneDAtelier({ autonomie: 'Autonome' }),
+        'champ individuel sur un atelier',
+      ],
+      [
+        'un atelier avec une orientation',
+        ligneDAtelier({ orienteVersStructure: false }),
+        'champ individuel sur un atelier',
+      ],
+      [
+        'un atelier avec une redirection',
+        ligneDAtelier({ structureDeRedirection: 'Administration' }),
+        'champ individuel sur un atelier',
+      ],
+      [
+        'un atelier où un bénéficiaire suivi figure deux fois',
+        ligneDAtelier({ accompagnements: [suivi, suivi] }),
+        'BeneficiaireEnDouble',
+      ],
+    ])('refuse %s', (_, row, raison) => {
+      expect(() => activiteDeMediationToDomain(row)).toThrow(
+        `Activité ${row.id} illisible : ${raison}`,
       )
+    })
+
+    it('refuse une saisie sans thématique', () => {
+      expect(() =>
+        activiteDeMediationToDomain(ligne({ thematiques: [] })),
+      ).toThrow(ActiviteIllisible)
     })
 
     it('refuse un code INSEE mal formé', () => {

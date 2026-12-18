@@ -9,6 +9,4 @@ export const redirection = (
   chemin: string,
   echec?: EchecDuRetour,
 ): NextResponse =>
-  NextResponse.redirect(
-    getServerUrl(cheminDeRedirection(chemin, echec), { absolutePath: true }),
-  )
+  NextResponse.redirect(getServerUrl(cheminDeRedirection(chemin, echec)))

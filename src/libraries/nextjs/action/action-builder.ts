@@ -58,13 +58,17 @@ interface ActionBuilder<TCtx extends object, TInput = void> {
   ): ActionFunction<TInput, TResult, TError>
 }
 
+const estUnResultat = <TResult, TError extends string>(
+  result: ServerActionResult<TResult, TError> | TResult | undefined,
+): result is ServerActionResult<TResult, TError> =>
+  typeof result === 'object' && result !== null && 'success' in result
+
 const toSuccessResult = <TResult, TError extends string>(
   result: ServerActionResult<TResult, TError> | TResult | undefined,
-): ServerActionResult<TResult, TError> => {
-  if (result == null) return { success: true, data: undefined as TResult }
-  if (typeof result === 'object' && 'success' in result) return result
-  return { success: true, data: result }
-}
+): ServerActionResult<TResult, TError> =>
+  estUnResultat(result)
+    ? result
+    : { success: true, data: (result ?? undefined) as TResult }
 
 const buildPipeline = <TResult, TError extends string>(
   middlewares: AnyPipeMiddleware[],
@@ -81,9 +85,6 @@ const buildPipeline = <TResult, TError extends string>(
       ctx: Record<string, unknown>,
       rawInput: unknown,
     ): Promise<ServerActionResult<TResult, TError>> => {
-      if (index >= middlewares.length)
-        return toSuccessResult(await handler(ctx))
-
       const middleware = middlewares[index]
 
       return middleware

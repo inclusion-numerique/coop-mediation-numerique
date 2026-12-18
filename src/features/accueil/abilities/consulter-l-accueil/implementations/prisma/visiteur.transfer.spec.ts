@@ -35,6 +35,25 @@ describe('visiteur lu en base', () => {
     ).toMatchObject({ prenom: null, nomComplet: null })
   })
 
+  it('lit comme absents un prénom et un nom inconnus', () => {
+    expect(
+      versVisiteur({ ...utilisateur, firstName: null, name: null }),
+    ).toMatchObject({ prenom: null, nomComplet: null })
+  })
+
+  it('lit un coordinateur qui n’est pas médiateur', () => {
+    expect(
+      versVisiteur({
+        ...utilisateur,
+        mediateur: null,
+        coordinateur: { id: 'b4d2d1e3-6c8f-4a8b-8e2f-3a9c7d5e1f22' },
+      }),
+    ).toMatchObject({
+      mediateurId: null,
+      coordinateurId: CoordinateurId('b4d2d1e3-6c8f-4a8b-8e2f-3a9c7d5e1f22'),
+    })
+  })
+
   it('lit le coordinateur et la présentation vue', () => {
     expect(
       versVisiteur({

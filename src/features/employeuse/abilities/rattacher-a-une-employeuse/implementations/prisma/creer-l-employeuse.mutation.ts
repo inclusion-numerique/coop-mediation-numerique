@@ -2,13 +2,12 @@ import { prismaClient } from '@/configuration/prisma'
 import { type Feature, siIndisponible } from '@/libraries/ban'
 import { EmployeuseId } from '../../../../domain/employeuse-id'
 import type { CreerLEmployeuse } from '../../domain/ports'
+import { idDeLAdresseMain, insertAdresseMain } from './adresse-main.query'
 import {
   type AdresseSource,
   adresseMainDepuis,
-  idDeLAdresseMain,
-  insertAdresseMain,
   requeteDeGeocodage,
-} from './adresse-main.query'
+} from './adresse-main.transfer'
 
 export type ServicesDeLEmployeuse = {
   readonly geocoder: (requete: string) => Promise<Feature | null>

@@ -55,4 +55,27 @@ describe('navigation de la liste', () => {
       rendezVousFiltrablesDansLeTableau({ compte, voirLesRdvs: true }),
     ).toBe(true)
   })
+
+  it('conserve le tri et l’affichage des rendez-vous', () => {
+    expect(parametresDeNavigation({ tri: 'date', 'voir-rdvs': '1' })).toEqual({
+      tri: 'date',
+      'voir-rdvs': '1',
+    })
+  })
+
+  it('ne propose pas les rendez-vous de la liste sans réglage ni demande', () => {
+    expect(
+      rendezVousFiltrablesDansLaListe({
+        compte,
+        voirLesRdvs: false,
+        statutsDemandes: 0,
+      }),
+    ).toBe(false)
+  })
+
+  it('ne propose pas les rendez-vous du tableau sans compte connecté', () => {
+    expect(
+      rendezVousFiltrablesDansLeTableau({ compte: null, voirLesRdvs: true }),
+    ).toBe(false)
+  })
 })

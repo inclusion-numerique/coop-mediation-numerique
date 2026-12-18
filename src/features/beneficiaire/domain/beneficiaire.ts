@@ -57,9 +57,7 @@ export const nomAfficheDuBeneficiaire = (beneficiaire: Beneficiaire) =>
     : nomAfficheDepuisLIdentite(beneficiaire)
 
 const toAdressString = ({ adresse, codePostal, commune }: CommuneResidence) =>
-  [adresse, [codePostal, commune].filter(Boolean).join(' ')]
-    .filter(Boolean)
-    .join(', ')
+  [adresse, `${codePostal} ${commune}`].filter(Boolean).join(', ')
 
 export const beneficiaireAdresseString = (
   beneficiaire: BeneficiaireIdentifie,

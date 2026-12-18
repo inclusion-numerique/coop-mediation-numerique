@@ -43,6 +43,7 @@ export const relanceToDomain = (
   phase: PhaseDeRelance,
   statut: OnboardingStatus | null,
 ): Relance =>
+  // Stryker disable next-line ConditionalExpression: un statut nul n’a pas de lecture et rend aussi Aucune
   (statut === null ? undefined : lectureParPhase[phase][statut]) ??
   Relance('Aucune')
 

@@ -1,8 +1,6 @@
 import { prismaClient } from '@/configuration/prisma'
-import {
-  employeuseSelect,
-  employeuseToDomain,
-} from '../../../../implementations/prisma/employeuse.transfer'
+import { employeuseSelect } from '../../../../implementations/prisma/employeuse.select'
+import { employeuseToDomain } from '../../../../implementations/prisma/employeuse.transfer'
 import type { NomDeLEmployeuse } from '../../domain/ports'
 
 export const nomDeLEmployeuse: NomDeLEmployeuse = async (id) => {

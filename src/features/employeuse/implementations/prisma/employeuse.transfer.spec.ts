@@ -1,14 +1,23 @@
 import { describe, expect, it } from 'vitest'
+import type { PersonneEmployeusePayload } from './employeuse.select'
 import {
   contratsLus,
   emploiActuelLu,
   employeuseToDomain,
   historiqueDEmploiLu,
-  type PersonneEmployeusePayload,
 } from './employeuse.transfer'
 
 type AffectationRow = PersonneEmployeusePayload['affectationsEmploi'][number]
 type EmployeuseRow = AffectationRow['structureAdministrative']
+
+const adresseComplete = {
+  numeroVoie: 12,
+  repetition: 'bis',
+  nomVoie: 'rue des Tests',
+  codePostal: '44000',
+  codeInsee: '44109',
+  nomCommune: 'Nantes',
+}
 
 const ligneComplete: EmployeuseRow = {
   id: 42,
@@ -20,14 +29,7 @@ const ligneComplete: EmployeuseRow = {
   siret: '12345678901234',
   rna: 'W123456789',
   contact: { nom: 'Piaf', prenom: 'Edith', telephone: '0102030405' },
-  adresse: {
-    numeroVoie: 12,
-    repetition: 'bis',
-    nomVoie: 'rue des Tests',
-    codePostal: '44000',
-    codeInsee: '44109',
-    nomCommune: 'Nantes',
-  },
+  adresse: adresseComplete,
 }
 
 const ligneMinimale: EmployeuseRow = {
@@ -89,6 +91,29 @@ describe('employeuseToDomain', () => {
       employeuseToDomain({ ...ligneComplete, denominationAntenne: null })
         .denomination,
     ).toBe('ASSOCIATION DES TESTS')
+  })
+
+  it('compose la voie des seules parties renseignées', () => {
+    expect(
+      employeuseToDomain({
+        ...ligneComplete,
+        adresse: { ...adresseComplete, repetition: '' },
+      }).adresse?.voie,
+    ).toBe('12 rue des Tests')
+  })
+
+  it('n’a pas de voie quand aucune de ses parties n’est renseignée', () => {
+    expect(
+      employeuseToDomain({
+        ...ligneComplete,
+        adresse: {
+          ...adresseComplete,
+          numeroVoie: null,
+          repetition: null,
+          nomVoie: null,
+        },
+      }).adresse?.voie,
+    ).toBeNull()
   })
 
   it('écarte un SIRET hors format sans perdre le reste', () => {

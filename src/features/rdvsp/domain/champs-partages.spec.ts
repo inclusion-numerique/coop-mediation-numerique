@@ -78,4 +78,14 @@ describe('modification d’un usager', () => {
       }).estUnProche,
     ).toBe(true)
   })
+
+  it('ne tient pas pour un proche l’usager sans responsable', () => {
+    expect(
+      modificationDeLUsager({
+        reference: usager,
+        recu: usager,
+        modifieLe: null,
+      }).estUnProche,
+    ).toBe(false)
+  })
 })

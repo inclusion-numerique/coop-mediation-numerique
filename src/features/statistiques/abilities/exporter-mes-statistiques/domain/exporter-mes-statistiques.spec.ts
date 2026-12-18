@@ -125,6 +125,12 @@ describe('exporter mes statistiques', () => {
     ).toEqual(nonAutorise)
   })
 
+  it('refuse un compte ni médiateur ni coordinateur, même avec un périmètre', async () => {
+    expect(
+      await exporter({ demandeur: null, perimetre, mediateursExportes: [] }),
+    ).toEqual(nonAutorise)
+  })
+
   it('refuse un compte sans périmètre de statistiques', async () => {
     expect(
       await exporter({

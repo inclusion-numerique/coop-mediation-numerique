@@ -54,6 +54,7 @@ pnpm test:stories                                # Renders every Storybook story
 pnpm test:stories:captures                       # Same without the interaction stories, and compares screenshots with captures/ (git-ignored; add --update to rewrite them)
 pnpm test:stories:safari                         # Same in WebKit, Safari's engine, without the interaction stories (needs `pnpm exec playwright install webkit`)
 pnpm test:interactions                           # Plays only the stories tagged `interaction`, which test a page or a slot by using it; add --coverage to measure them
+pnpm test:mutation                               # Mutation testing (Stryker) of the pure code that has a .spec.ts next to it, with the unit tests only; MUTATION_FICHIERS (one path per line) restricts it to those files, as the CI does with the files a branch changes; fails under 90 %
 pnpm test:e2e                                    # E2E tests with Cypress, interactive
 pnpm cy run                                      # E2E tests with Cypress, headless
 ```
@@ -77,7 +78,10 @@ pnpm test:cucumber:coverage   # Cucumber under the Node inspector: raw V8 covera
 pnpm coverage:cucumber        # Convert it with ast-v8-to-istanbul, the remapping Vitest uses, to coverage-cucumber/lcov.info
 pnpm coverage:merge <lcov…>   # Merge lcov files (lcov) and build the per-file HTML report (genhtml) in coverage-total/rapport
 pnpm coverage:badge           # Write the badge into the report and print the totals as Markdown
+pnpm coverage:exceptions      # After the unit coverage run, drop from scripts/couverture/en-dessous-du-seuil.json the presenters, validations and transfers back to 100 %; fails on one below 100 % the table does not list
 ```
+
+The unit run in the CI (`vitest.domaine.config.ts`) enforces 100 % per file on `domain/`, `ui/presenters/` and `action/**/*.{validation,transfer}.ts`, except the files that table lists, and global thresholds just under today's unit coverage.
 
 Coverage is measured the same way by Vitest and Cucumber, so their line counts can be added; the CI merges the four lcov files (unit, integration, Cucumber, interaction) and publishes the report and the README badge with the documentation.
 

@@ -1,6 +1,7 @@
 import { Readable } from 'node:stream'
 import type { CellValue, Workbook } from 'exceljs'
 import Excel from 'exceljs'
+import JSZip from 'jszip'
 import { once } from 'lodash-es'
 import { describe, expect, it } from 'vitest'
 import { modeleDImport } from './modele-d-import.classeur'
@@ -116,5 +117,80 @@ describe('modèle d’import des bénéficiaires', { timeout: 30_000 }, () => {
     )
 
     expect(lignesSansFormule).toEqual([])
+  })
+})
+
+const deuxCommunes = {
+  lignes: [
+    { libelle: 'Blaziert', codeInsee: '32057', codePostal: '32100' },
+    {
+      libelle: 'L’"Abbaye" d\'Aval',
+      codeInsee: '39001',
+      codePostal: '39100',
+    },
+  ],
+  homonymes: [],
+}
+
+const sansCommune = { lignes: [], homonymes: [] }
+
+const partie = async (
+  communes: Parameters<typeof modeleDImport>[0],
+  nom: string,
+): Promise<string> =>
+  (await (
+    await JSZip.loadAsync(await modeleDImport(communes))
+  )
+    .file(nom)
+    ?.async('string')) ?? ''
+
+const attribut = (xml: string, nom: string): number =>
+  Number(xml.match(new RegExp(`\\s${nom}="(\\d+)"`))?.[1])
+
+const chainesPartagees = (communes: Parameters<typeof modeleDImport>[0]) =>
+  partie(communes, 'xl/sharedStrings.xml')
+
+const libellesRelus = async (
+  communes: Parameters<typeof modeleDImport>[0],
+): Promise<CellValue[]> =>
+  (
+    await new Excel.Workbook().xlsx.read(
+      Readable.from([await modeleDImport(communes)]),
+    )
+  )
+    .getWorksheet('Communes')
+    ?.getColumn(1)
+    .values.slice(2) ?? []
+
+describe('parties du modèle d’import', { timeout: 30_000 }, () => {
+  it('annonce autant de chaînes partagées uniques qu’il en contient', async () => {
+    const xml = await chainesPartagees(deuxCommunes)
+    expect(attribut(xml, 'uniqueCount')).toBe(xml.split('<si>').length - 1)
+  })
+
+  it('compte une référence de plus par cellule de commune ajoutée', async () => {
+    expect(
+      attribut(await chainesPartagees(deuxCommunes), 'count') -
+        attribut(await chainesPartagees(sansCommune), 'count'),
+    ).toBe(6)
+  })
+
+  it('arrête la feuille des communes à la dernière commune', async () => {
+    expect(await partie(deuxCommunes, 'xl/worksheets/sheet2.xml')).toContain(
+      '<dimension ref="A1:XFD3"/>',
+    )
+  })
+
+  it('borne la liste déroulante de la saisie à la dernière commune', async () => {
+    expect(await partie(deuxCommunes, 'xl/worksheets/sheet1.xml')).toContain(
+      'Communes!$A$2:$A$3',
+    )
+  })
+
+  it('relit un libellé de commune avec guillemets et apostrophes', async () => {
+    expect(await libellesRelus(deuxCommunes)).toEqual([
+      'Blaziert',
+      'L’"Abbaye" d\'Aval',
+    ])
   })
 })

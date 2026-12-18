@@ -9,7 +9,7 @@ import { IdentifiantCartographie } from '../../../domain/cartographie-nationale/
 import { BanId } from '../../../domain/identifiants/ban-id'
 import { LieuId } from '../../../domain/identifiants/lieu-id'
 import type { LieuxAAjouterData } from './ajouter-des-lieux-activite.validation'
-import { depuisLePanier } from './panier.transfer'
+import { adresseValidee, depuisLePanier } from './panier.transfer'
 
 type LieuDuPanier = LieuxAAjouterData['lieux'][number]
 
@@ -87,6 +87,11 @@ describe('le panier soumis devient une liste de lieux soumis', () => {
       manque: { latitude: null },
       attendu: { ...nouveau, adresse: null, localisation: null },
     },
+    {
+      cas: 'laisse au domaine un lieu sans longitude',
+      manque: { longitude: null },
+      attendu: { ...nouveau, adresse: null, localisation: null },
+    },
   ])('$cas', ({ manque, attendu }) => {
     expect(depuisLePanier([{ ...lieuDuPanier, ...manque }])).toEqual([attendu])
   })
@@ -111,5 +116,24 @@ describe('le panier soumis devient une liste de lieux soumis', () => {
 
   it('rend une liste vide pour un panier vide', () => {
     expect(depuisLePanier([])).toEqual([])
+  })
+})
+
+describe('l’adresse validée d’un lieu', () => {
+  it('réunit l’adresse, la localisation et l’identifiant BAN', () => {
+    expect(adresseValidee(lieuDuPanier)).toEqual({
+      adresse,
+      localisation,
+      banId,
+    })
+  })
+
+  it.each<[string, Partial<LieuDuPanier>]>([
+    ['sans identifiant BAN', { banId: null }],
+    ['sans code INSEE', { codeInsee: null }],
+    ['dont le code postal n’en est pas un', { codePostal: 'quai' }],
+    ['dont la latitude sort du globe', { latitude: 120 }],
+  ])('n’existe pas pour un lieu %s', (_cas, manque) => {
+    expect(adresseValidee({ ...lieuDuPanier, ...manque })).toBeNull()
   })
 })

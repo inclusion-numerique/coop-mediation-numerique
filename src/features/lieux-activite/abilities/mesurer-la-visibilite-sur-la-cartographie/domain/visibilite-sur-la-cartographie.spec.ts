@@ -47,6 +47,12 @@ describe('departementDeReference', () => {
 
 describe('lieuxVisibles', () => {
   it('ne compte que les lieux visibles', () => {
-    expect(lieuxVisibles([lieuVisibleARochefort, lieuMasqueARochefort])).toBe(1)
+    expect(
+      lieuxVisibles([
+        lieuVisibleARochefort,
+        lieuVisibleSansCommune,
+        lieuMasqueARochefort,
+      ]),
+    ).toBe(2)
   })
 })

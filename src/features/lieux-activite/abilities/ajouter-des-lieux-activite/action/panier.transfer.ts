@@ -6,6 +6,7 @@ import { LieuId } from '../../../domain/identifiants/lieu-id'
 import {
   adresseSaisie,
   localisationSaisie,
+  siPresent,
 } from '../../../domain/saisie/saisie'
 import type { AdresseValidee, LieuSoumis } from '../domain'
 import type { LieuxAAjouterData } from './ajouter-des-lieux-activite.validation'
@@ -19,10 +20,9 @@ const identite = ({
 }: LieuDuPanier) => ({
   nom: Nom(nom),
   siret: siret == null ? null : Siret(siret),
-  structureCartographieNationaleId:
-    structureCartographieNationaleId == null
-      ? null
-      : IdentifiantCartographie.safe(structureCartographieNationaleId),
+  structureCartographieNationaleId: siPresent(IdentifiantCartographie.safe)(
+    structureCartographieNationaleId,
+  ),
 })
 
 export type SaisieDeLAdresse = {
@@ -53,7 +53,7 @@ const adresseSoumise = (lieu: SaisieDeLAdresse) => {
   return {
     adresse: saisie === null ? null : adresseSaisie(saisie, null),
     localisation: saisie === null ? null : localisationSaisie(saisie),
-    banId: lieu.banId == null ? null : BanId.safe(lieu.banId),
+    banId: siPresent(BanId.safe)(lieu.banId),
   }
 }
 

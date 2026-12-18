@@ -23,8 +23,8 @@ describe('paramètres de la pagination des coordinations', () => {
   })
 
   it('écarte les paramètres étrangers et absents', () => {
-    expect(parametresDeLaPagination({ ordre: 'asc', page: undefined })).toEqual(
-      {},
-    )
+    expect(
+      parametresDeLaPagination({ ordre: 'asc', page: undefined }),
+    ).toStrictEqual({})
   })
 })

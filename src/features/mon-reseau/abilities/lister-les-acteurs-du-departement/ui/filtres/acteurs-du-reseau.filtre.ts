@@ -27,6 +27,7 @@ export const filtresDesActeursDuReseau = composerLEtat(
 )
 
 export const triDesActeursDuReseau = triParmi({
+  // Stryker disable next-line ArrayDeclaration,StringLiteral: une colonne inconnue retombe sur le tri par défaut, qui est déjà le nom
   colonnes: ['nom'],
   parDefaut: Sort('nom', 'asc'),
 })

@@ -1,7 +1,10 @@
 import { Page, PageSize, Search, Sort } from '@arckit/resultset'
 import { describe, expect, it } from 'vitest'
 import { estFiltre } from '../../domain'
-import { criteresDesActeursDuReseau } from './acteurs-du-reseau.filtre'
+import {
+  criteresDesActeursDuReseau,
+  pagesDesActeursDuReseau,
+} from './acteurs-du-reseau.filtre'
 
 describe('critères de l’annuaire des acteurs', () => {
   it('garde les critères valides', () => {
@@ -54,5 +57,17 @@ describe('critères de l’annuaire des acteurs', () => {
     expect(
       criteresDesActeursDuReseau({ communes: ['15014', '15187'] }).communes,
     ).toEqual(['15014', '15187'])
+  })
+
+  it('pagine en gardant la recherche dans l’adresse', () => {
+    expect(
+      pagesDesActeursDuReseau(
+        {
+          chemin: '/coop/mon-reseau/15/acteurs',
+          parametres: { recherche: 'martin' },
+        },
+        { totalItems: 45, currentPage: 2, pageSize: 20 },
+      ).suivante,
+    ).toBe('/coop/mon-reseau/15/acteurs?recherche=martin&page=3')
   })
 })

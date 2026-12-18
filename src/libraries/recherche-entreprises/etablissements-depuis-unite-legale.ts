@@ -60,7 +60,10 @@ const voieSansLocalite = (
 ): string => {
   const localite = `${codePostal ?? ''} ${commune}`.trim()
   const valeur = adresse.trim()
-  if (localite === '' || !valeur.toLowerCase().endsWith(localite.toLowerCase()))
+  if (
+    localite === '' ||
+    !valeur.toLowerCase().endsWith(` ${localite.toLowerCase()}`)
+  )
     return adresse
   return valeur.slice(0, valeur.length - localite.length).trim() || adresse
 }
@@ -91,13 +94,12 @@ export const etablissementsDepuisUniteLegale = ({
       }) => {
         const nomEnseigne = liste_enseignes?.at(0)
 
-        const nomDeLEtablissement = est_siege
-          ? nom_raison_sociale
-          : nomEnseigne && nomEnseigne !== nom_raison_sociale
-            ? `${nomEnseigne} · ${nom_raison_sociale}`
-            : nom_raison_sociale
+        const nomDeLUniteLegale = nom_raison_sociale || nom_complet
 
-        const nom = nomDeLEtablissement || nom_complet
+        const nom =
+          !est_siege && nomEnseigne && nomEnseigne !== nomDeLUniteLegale
+            ? `${nomEnseigne} · ${nomDeLUniteLegale}`
+            : nomDeLUniteLegale
 
         const codePostal = valeurDiffusable(code_postal)
         const voie = valeurDiffusable(adresse)

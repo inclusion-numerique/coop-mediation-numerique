@@ -91,4 +91,16 @@ describe('résoudre un lien de partage', () => {
       error: { _tag: 'LienIntrouvable' },
     })
   })
+
+  it('ne cherche aucun partage quand aucun lien valide n’est donné', async () => {
+    expect(
+      await resoudre(
+        {
+          mediateur: { mediateurId, utilisateurId: utilisateurDuMediateur },
+          coordinateur: null,
+        },
+        null,
+      ),
+    ).toEqual({ success: false, error: { _tag: 'LienIntrouvable' } })
+  })
 })

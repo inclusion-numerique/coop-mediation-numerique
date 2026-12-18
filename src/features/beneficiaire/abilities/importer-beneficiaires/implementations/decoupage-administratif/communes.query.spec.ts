@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { clientDesCommunes, communesDeResidence } from './communes.query'
+import {
+  clientDesCommunes,
+  communesDeResidence,
+  communesParCode,
+} from './communes.query'
 
 describe('communes du découpage administratif', () => {
   it.each([
@@ -36,8 +40,39 @@ describe('communes du découpage administratif', () => {
       code: '15031',
       commune: { codeInsee: '15031', nom: 'Celles', codePostal: '15170' },
     },
+    {
+      cas: 'une commune associée, avec les codes postaux de sa commune de rattachement',
+      code: '01120',
+      commune: { codeInsee: '01120', nom: 'Cordieux', codePostal: '01120' },
+    },
+    {
+      cas: 'la commune nouvelle plutôt que la commune déléguée qui partage son code',
+      code: '01015',
+      commune: {
+        codeInsee: '01015',
+        nom: 'Arboys en Bugey',
+        codePostal: '01300',
+      },
+    },
+    {
+      cas: 'une commune sans code postal',
+      code: '98412',
+      commune: {
+        codeInsee: '98412',
+        nom: 'Archipel des Kerguelen',
+        codePostal: '',
+      },
+    },
   ])('trouve $cas', ({ code, commune }) => {
-    expect(clientDesCommunes().findCommuneByInsee(code)).toEqual(commune)
+    expect(communesParCode().get(code)).toEqual(commune)
+  })
+
+  it('cherche une commune par son code INSEE', () => {
+    expect(clientDesCommunes().findCommuneByInsee('01082')).toEqual({
+      codeInsee: '01082',
+      nom: 'Chanay',
+      codePostal: '01420',
+    })
   })
 
   it.each([

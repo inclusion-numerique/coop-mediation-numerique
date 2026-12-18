@@ -11,20 +11,39 @@ const maintenant = new Date('2026-11-26T08:00:00.000Z')
 
 const auteurId = AuteurId('a1b2c3d4-0000-4000-8000-000000000001')
 
-const ecritures = {
-  ouvrirUnePeriode: async () => undefined,
-  changerLeMessage: async () => undefined,
-  cloreLaPeriode: async () => undefined,
+const ecritureInattendue = async () => {
+  throw new Error('écriture inattendue')
+}
+
+const ecritureAttendue = async () => undefined
+
+const aucuneEcriture = {
+  ouvrirUnePeriode: ecritureInattendue,
+  changerLeMessage: ecritureInattendue,
+  cloreLaPeriode: ecritureInattendue,
 }
 
 const sansPeriodeEnCours = reglerLaMaintenance({
   lireLaPeriodeEnCours: async () => null,
-  ...ecritures,
+  ...aucuneEcriture,
+  ouvrirUnePeriode: ecritureAttendue,
 })
 
-const avecPeriodeEnCours = reglerLaMaintenance({
+const avecPeriodeEnCoursPourLeMessage = reglerLaMaintenance({
   lireLaPeriodeEnCours: async () => ({ id: 'periode-en-cours' }),
-  ...ecritures,
+  ...aucuneEcriture,
+  changerLeMessage: ecritureAttendue,
+})
+
+const avecPeriodeEnCoursPourLaCloture = reglerLaMaintenance({
+  lireLaPeriodeEnCours: async () => ({ id: 'periode-en-cours' }),
+  ...aucuneEcriture,
+  cloreLaPeriode: ecritureAttendue,
+})
+
+const sansPeriodeNiEcriture = reglerLaMaintenance({
+  lireLaPeriodeEnCours: async () => null,
+  ...aucuneEcriture,
 })
 
 describe('régler la maintenance', () => {
@@ -43,7 +62,7 @@ describe('régler la maintenance', () => {
 
   it('change le message de la période en cours', async () => {
     expect(
-      await avecPeriodeEnCours({
+      await avecPeriodeEnCoursPourLeMessage({
         demande: { _tag: 'Activer', message: null },
         auteurId,
         maintenant,
@@ -60,7 +79,7 @@ describe('régler la maintenance', () => {
 
   it('clôt la période en cours', async () => {
     expect(
-      await avecPeriodeEnCours({
+      await avecPeriodeEnCoursPourLaCloture({
         demande: { _tag: 'Desactiver' },
         auteurId,
         maintenant,
@@ -73,7 +92,7 @@ describe('régler la maintenance', () => {
 
   it('ne fait rien quand on désactive sans période en cours', async () => {
     expect(
-      await sansPeriodeEnCours({
+      await sansPeriodeNiEcriture({
         demande: { _tag: 'Desactiver' },
         auteurId,
         maintenant,

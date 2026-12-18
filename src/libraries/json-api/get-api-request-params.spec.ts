@@ -25,4 +25,16 @@ describe('getApiRequestParams', () => {
       },
     })
   })
+
+  it('refuse un paramètre que le schéma ne connaît pas', () => {
+    expect(
+      getApiRequestParams(
+        createTestApiV1Request({
+          url: '/api/v1/ressources?inconnu=1',
+          method: 'GET',
+        }),
+        JsonApiCursorPaginationQueryParamsValidation,
+      ).success,
+    ).toBe(false)
+  })
 })

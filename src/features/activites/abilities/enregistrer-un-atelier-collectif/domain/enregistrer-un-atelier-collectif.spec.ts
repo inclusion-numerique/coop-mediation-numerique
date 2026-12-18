@@ -52,6 +52,8 @@ type Cas = {
   >
 }
 
+const ecritureInattendue = new Error('Écriture inattendue')
+
 const maintenant = new Date('2026-11-10T08:00:00Z')
 
 const nouvelId = ActiviteId('a0000000-0000-4000-8000-000000000001')
@@ -293,8 +295,8 @@ describe('enregistrer un atelier collectif', () => {
       }),
     },
     {
-      cas: 'crée l’atelier avec ses participants sous un nouvel identifiant',
-      ports,
+      cas: 'crée l’atelier avec ses participants sous un nouvel identifiant, sans rien modifier',
+      ports: { ...ports, modifier: () => Promise.reject(ecritureInattendue) },
       entree: { saisie, mediateurId },
       attendu: success({
         ecriture: { _tag: 'Creation', activite: atelier },
@@ -302,8 +304,17 @@ describe('enregistrer un atelier collectif', () => {
       }),
     },
     {
-      cas: 'modifie l’atelier sous son identifiant, à sa date de création',
-      ports,
+      cas: 'ne vérifie aucun rendez-vous pour un atelier qui n’en est pas issu',
+      ports: { ...ports, rendezVousDUnAutreMediateur: async () => true },
+      entree: { saisie, mediateurId },
+      attendu: success({
+        ecriture: { _tag: 'Creation', activite: atelier },
+        rendezVousHonore: null,
+      }),
+    },
+    {
+      cas: 'modifie l’atelier sous son identifiant, à sa date de création, sans rien créer',
+      ports: { ...ports, creer: () => Promise.reject(ecritureInattendue) },
       entree: { saisie: enModification, mediateurId },
       attendu: success({
         ecriture: {

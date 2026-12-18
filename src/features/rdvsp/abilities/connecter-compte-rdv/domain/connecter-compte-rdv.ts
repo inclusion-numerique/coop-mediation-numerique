@@ -69,6 +69,7 @@ const emailDeDemonstration = async ({
   usurpation: Usurpation
   emailDeLUsurpateur: ConnecterCompteRdvPorts['emailDeLUsurpateur']
 }): Promise<EmailExterne | null> =>
+  // Stryker disable next-line ConditionalExpression: sans usurpation, compteDeTest est absent et la condition reste fausse
   usurpation._tag === 'enCours' && usurpation.compteDeTest
     ? await emailDeLUsurpateur(usurpation.usurpateurId)
     : null
@@ -84,6 +85,7 @@ const liaisonDeLaConnexion = ({
   demonstration: EmailExterne | null
   enProduction: boolean
 }): LiaisonDuCompte =>
+  // Stryker disable next-line ConditionalExpression: sans usurpation, l'adresse de démonstration est nulle et ne peut égaler celle de l'agent
   usurpation._tag === 'enCours' && !enProduction && emailAgent === demonstration
     ? { _tag: 'parUsurpateur', usurpateurId: usurpation.usurpateurId }
     : { _tag: 'directe' }

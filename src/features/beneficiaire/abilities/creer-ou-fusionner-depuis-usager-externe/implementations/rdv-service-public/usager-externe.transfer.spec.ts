@@ -92,6 +92,17 @@ describe('demande de fusion reçue de RDV Service Public', () => {
       },
     },
     {
+      cas: 'tronque un nom trop long après en avoir retiré les espaces de bord',
+      usager: {
+        ...usagerSansDonnees,
+        nom: ` ${'N'.repeat(NOM_MAX_LENGTH + 5)}`,
+      },
+      attendu: {
+        ...normaliseSansDonnees,
+        nom: Nom('N'.repeat(NOM_MAX_LENGTH)),
+      },
+    },
+    {
       cas: 'ignore un nom et un prénom faits d’espaces',
       usager: { ...usagerSansDonnees, nom: '   ', prenom: '   ' },
       attendu: normaliseSansDonnees,
@@ -139,6 +150,18 @@ describe('valeurs invalides reçues de RDV Service Public', () => {
     {
       cas: 'ne relève rien pour un usager sans donnée',
       usager: usagerSansDonnees,
+      attendu: [],
+    },
+    {
+      cas: 'ne relève rien pour un usager aux valeurs lisibles',
+      usager: {
+        ...usagerSansDonnees,
+        nom: 'Martin',
+        prenom: 'Léa',
+        telephone: '0102030405',
+        email: 'lea@example.fr',
+        birthDate: new Date('1996-03-01T12:00:00.000Z'),
+      },
       attendu: [],
     },
     {

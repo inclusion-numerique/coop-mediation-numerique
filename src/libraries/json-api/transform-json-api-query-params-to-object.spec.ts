@@ -47,4 +47,16 @@ describe('transformJsonApiQueryParamsToObject', () => {
       filter: { status: 'active' },
     })
   })
+
+  it('ignore un paramètre sans nom', () => {
+    expect(
+      transformJsonApiQueryParamsToObject(new URLSearchParams([['[]', 'x']])),
+    ).toEqual({})
+  })
+
+  it('garde une valeur unique telle quelle', () => {
+    expect(
+      transformJsonApiQueryParamsToObject(new URLSearchParams([['q', 'abc']])),
+    ).toEqual({ q: 'abc' })
+  })
 })

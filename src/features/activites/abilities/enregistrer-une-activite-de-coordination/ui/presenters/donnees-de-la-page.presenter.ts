@@ -30,13 +30,11 @@ export const donneesDeLaPage = async (
   initialDefaultValues: DefaultValues<CraCoordinationData>,
   rechercherDesTagsInitiaux: RechercherDesTagsInitiaux,
 ) => {
-  const defaultValues: DefaultValues<CraCoordinationData> & {
-    coordinateurId: string
-  } = craDefaultValues(coordinateurId, initialDefaultValues)
+  const defaultValues = craDefaultValues(coordinateurId, initialDefaultValues)
 
   const initialTagsOptions = (
     await rechercherDesTagsInitiaux(
-      (defaultValues.tags ?? [])
+      defaultValues.tags
         .map((tag) => tag?.id)
         .filter((id): id is string => id != null),
     )

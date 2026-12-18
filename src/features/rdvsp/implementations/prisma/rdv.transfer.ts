@@ -90,13 +90,9 @@ export const usagerToDomain = (row: PrismaRdvUser): Usager => ({
   id: UsagerId(row.id),
   prenom: PrenomExterne(row.firstName),
   nom: NomExterne(row.lastName),
-  email: row.email === null ? null : EmailExterne.safe(row.email),
-  telephone:
-    row.phoneNumber === null ? null : TelephoneExterne.safe(row.phoneNumber),
-  telephoneFormate:
-    row.phoneNumberFormatted === null
-      ? null
-      : TelephoneExterne.safe(row.phoneNumberFormatted),
+  email: EmailExterne.safe(row.email),
+  telephone: TelephoneExterne.safe(row.phoneNumber),
+  telephoneFormate: TelephoneExterne.safe(row.phoneNumberFormatted),
   dateNaissance: row.birthDate,
   creation: row.createdAt,
   invitationCreee: row.invitationCreatedAt,

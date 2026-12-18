@@ -46,4 +46,20 @@ describe('repli réseau d’une action appelée depuis le navigateur', () => {
 
     await expect(action()).rejects.toBe(redirection)
   })
+
+  it.each([
+    { nom: 'une valeur nulle', erreur: null },
+    { nom: 'une chaîne', erreur: 'NEXT_REDIRECT' },
+    { nom: 'une empreinte qui n’est pas un texte', erreur: { digest: 1 } },
+    { nom: 'une empreinte étrangère à Next', erreur: { digest: 'AUTRE' } },
+  ])('change $nom levée en échec ServeurInjoignable', async ({ erreur }) => {
+    const action = avecRepliReseau(async () => {
+      throw erreur
+    })
+
+    expect(await action()).toEqual({
+      success: false,
+      error: { code: 'ServeurInjoignable' },
+    })
+  })
 })

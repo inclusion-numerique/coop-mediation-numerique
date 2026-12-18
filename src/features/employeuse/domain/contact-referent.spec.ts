@@ -103,6 +103,42 @@ describe('ContactReferent', () => {
     })
   })
 
+  it('préfère le référent hiérarchique à un autre courriel cité avant lui', () => {
+    expect(
+      ContactReferent({
+        courriels: {
+          autre: 'autre@x.fr',
+          referent_hierarchique: 'hierarchie@x.fr',
+        },
+      }),
+    ).toEqual({
+      _tag: 'renseigne',
+      nom: null,
+      courriel: 'hierarchie@x.fr',
+      telephone: null,
+    })
+  })
+
+  it('retire les espaces autour du téléphone', () => {
+    expect(ContactReferent({ nom: 'Piaf', telephone: ' 0102030405 ' })).toEqual(
+      {
+        _tag: 'renseigne',
+        nom: 'Piaf',
+        courriel: null,
+        telephone: '0102030405',
+      },
+    )
+  })
+
+  it('tient pour absent un téléphone fait d’espaces', () => {
+    expect(ContactReferent({ nom: 'Piaf', telephone: '   ' })).toEqual({
+      _tag: 'renseigne',
+      nom: 'Piaf',
+      courriel: null,
+      telephone: null,
+    })
+  })
+
   it('écarte un courriel qui n’en est pas un', () => {
     expect(
       ContactReferent({

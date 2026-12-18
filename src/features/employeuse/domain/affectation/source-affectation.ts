@@ -5,10 +5,10 @@ const sourcesAffectation = ['idposte', 'coop', 'autre'] as const
 
 type SourceConnue = (typeof sourcesAffectation)[number]
 
-const sourcesConnues: Record<string, SourceConnue> = {
-  idposte: 'idposte',
-  coop: 'coop',
-}
+const sourcesConnues = new Map<string, SourceConnue>([
+  ['idposte', 'idposte'],
+  ['coop', 'coop'],
+])
 
 export const SourceAffectation = defineModel(
   z
@@ -16,7 +16,8 @@ export const SourceAffectation = defineModel(
     .nullish()
     .transform(
       (value): SourceConnue =>
-        sourcesConnues[(value ?? '').trim().toLowerCase()] ?? 'autre',
+        // Stryker disable next-line StringLiteral: une source absente et une source inconnue valent toutes deux autre
+        sourcesConnues.get((value ?? '').trim().toLowerCase()) ?? 'autre',
     ),
 )
 

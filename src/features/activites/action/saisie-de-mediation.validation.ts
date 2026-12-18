@@ -63,7 +63,9 @@ const signaler = (
 
 export const communeSaisie = (
   commune: z.output<typeof CommuneSaisie> | null | undefined,
-): Commune | null => (commune == null ? null : Commune.safe(commune))
+): Commune | null =>
+  // Stryker disable next-line ConditionalExpression: une commune absente est aussi refusée par son constructeur
+  commune == null ? null : Commune.safe(commune)
 
 const lieuSaisi = (saisie: Saisie, contexte: Contexte): LieuSaisi | null => {
   if (saisie.typeLieu === 'ADistance') return { _tag: 'ADistance' }
@@ -146,6 +148,7 @@ export const communDeLaSaisie = (saisie: Saisie, contexte: Contexte) => {
   const lieu = lieuSaisi(saisie, contexte)
   const thematiques = thematiquesSaisies(saisie, contexte)
   const equipement = equipementSaisi(saisie, contexte)
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: une saisie en erreur a déjà fait échouer la validation
   return lieu === null || thematiques === null || equipement === null
     ? null
     : {

@@ -2,6 +2,7 @@ import { Adresse } from '@/features/beneficiaire/domain/adresse'
 import { AnneeNaissance } from '@/features/beneficiaire/domain/annee-naissance'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type {
+  DonneesDeLaFiche,
   FicheLiee,
   Residence,
 } from '@/features/beneficiaire/domain/champs-partages'
@@ -32,6 +33,7 @@ const communeDeLaLigne = ({
   communeCodePostal,
   communeCodeInsee,
 }: LigneDeFicheLiee): CommuneResidence | null =>
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: le modèle refuse aussi une commune incomplète, ce test ne sert qu'au typage
   commune === null || communeCodePostal === null || communeCodeInsee === null
     ? null
     : CommuneResidence.safe({
@@ -41,7 +43,7 @@ const communeDeLaLigne = ({
       })
 
 const residenceDeLaLigne = (ligne: LigneDeFicheLiee): Residence | null => {
-  const adresse = ligne.adresse === null ? null : Adresse.safe(ligne.adresse)
+  const adresse = Adresse.safe(ligne.adresse)
   return adresse === null ? null : { adresse, commune: communeDeLaLigne(ligne) }
 }
 
@@ -51,16 +53,29 @@ export const ficheLiee =
     id: BeneficiaireId(ligne.id),
     mediateurId: MediateurId(ligne.mediateurId),
     champs: {
-      prenom: ligne.prenom === null ? null : Prenom.safe(ligne.prenom),
-      nom: ligne.nom === null ? null : Nom.safe(ligne.nom),
-      telephone:
-        ligne.telephone === null ? null : Telephone.safe(ligne.telephone),
-      email: ligne.email === null ? null : Email.safe(ligne.email),
-      anneeNaissance:
-        ligne.anneeNaissance === null
-          ? null
-          : AnneeNaissance(maintenant).safe(ligne.anneeNaissance),
+      prenom: Prenom.safe(ligne.prenom),
+      nom: Nom.safe(ligne.nom),
+      telephone: Telephone.safe(ligne.telephone),
+      email: Email.safe(ligne.email),
+      anneeNaissance: AnneeNaissance(maintenant).safe(ligne.anneeNaissance),
       residence: residenceDeLaLigne(ligne),
     },
     modifieeLe: ligne.modification,
   })
+
+export const colonnesDeLaFiche = ({
+  residence,
+  telephone,
+  ...donnees
+}: DonneesDeLaFiche) => ({
+  ...donnees,
+  ...(telephone === undefined ? {} : { telephone, pasDeTelephone: false }),
+  ...(residence === undefined ? {} : { adresse: residence.adresse }),
+  ...(residence?.commune == null
+    ? {}
+    : {
+        commune: residence.commune.commune,
+        communeCodePostal: residence.commune.codePostal,
+        communeCodeInsee: residence.commune.codeInsee,
+      }),
+})

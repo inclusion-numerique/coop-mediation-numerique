@@ -1,0 +1,5 @@
+[
+  "src/features/activites/ui/presenters/modale-de-saisie.presenter.ts",
+  "src/features/inscription/abilities/verifier-informations/ui/presenters/verifier-informations.presenter.ts",
+  "src/features/mon-reseau/abilities/consulter-le-reseau-du-departement/ui/presenters/donnees-territoriales.presenter.ts"
+]

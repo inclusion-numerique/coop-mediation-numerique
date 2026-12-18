@@ -19,6 +19,8 @@ node_modules
 **/coverage-cucumber
 **/coverage-interactions
 **/coverage-total
+/reports
+/.stryker-tmp
 **/junit
 /e2e/screenshots
 /e2e/downloads

@@ -39,6 +39,12 @@ const deconnecte: CompteRdv = {
   deconnexion: new Date('2026-07-08T00:00:00.000Z'),
 }
 
+describe('MessageErreurCompte', () => {
+  it('refuse un message fait d’espaces', () => {
+    expect(MessageErreurCompte.safe('   ')).toBeNull()
+  })
+})
+
 describe('estUtilisable', () => {
   it('retient un compte lié', () => {
     expect(estUtilisable(lie)).toBe(true)

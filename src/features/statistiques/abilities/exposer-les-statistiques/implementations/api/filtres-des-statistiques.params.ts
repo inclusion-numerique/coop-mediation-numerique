@@ -19,7 +19,6 @@ const valeursLues = <S extends z.ZodType>(
     .flat()
     .flatMap((liste) => liste.split(','))
     .map((element) => element.trim())
-    .filter((element) => element !== '')
     .flatMap((element) => {
       const lue = schema.safeParse(element)
       return lue.success ? [lue.data] : []

@@ -100,7 +100,7 @@ const parseAnneeNaissance = (
   maintenant: Date,
 ) => {
   if (!anneeNaissanceRaw) {
-    return { value: null }
+    return {}
   }
 
   if (
@@ -127,9 +127,6 @@ const getCellValueAsNumber = (
   colNumber: number,
 ): number | null => {
   const valeur = valeurCellule(feuille, rowNumber, colNumber)
-  if (typeof valeur === 'number') {
-    return valeur
-  }
   const nombre = Number(valeur)
   return valeur !== null && !Number.isNaN(nombre) ? nombre : null
 }
@@ -245,10 +242,10 @@ const premiereLigneBeneficiaires = 4
 const numerosLignesBeneficiaires = (
   feuille: FeuilleImport,
 ): ReadonlyArray<number> => {
-  const numerosLignes = Array.from(
-    { length: Math.max(feuille.length - premiereLigneBeneficiaires + 1, 0) },
-    (_, index) => premiereLigneBeneficiaires + index,
-  )
+  // Stryker disable next-line MethodExpression: les lignes d'en-tête comptées en trop finissent vides, et la lecture s'arrête à la première ligne vide
+  const numerosLignes = feuille
+    .slice(premiereLigneBeneficiaires - 1)
+    .map((_, index) => premiereLigneBeneficiaires + index)
   const indexPremiereLigneVide = numerosLignes.findIndex((rowNumber) =>
     rowIsEmpty(feuille, rowNumber),
   )

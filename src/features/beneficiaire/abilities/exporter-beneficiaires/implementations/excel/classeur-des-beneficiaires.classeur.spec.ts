@@ -4,6 +4,7 @@ import { CommuneResidence } from '@/features/beneficiaire/domain/commune-residen
 import { Email } from '@/features/beneficiaire/domain/email'
 import { Genre, sexLabels } from '@/features/beneficiaire/domain/genre'
 import { Nom } from '@/features/beneficiaire/domain/nom'
+import { Notes } from '@/features/beneficiaire/domain/notes'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
 import {
   StatutSocial,
@@ -43,49 +44,127 @@ const beneficiaire: BeneficiaireExportRow = {
   }),
 }
 
-const cellValues = (worksheetName: string) => {
-  const workbook = classeurDesBeneficiaires({
-    beneficiaires: [beneficiaire],
-    filters: { recherche: 'Dupont' },
-    matchesCount: 1,
-    auteur: user,
-    worksheetGenerationDate: new Date('2024-06-01T10:00:00.000Z'),
-  })
-  const worksheet = workbook.getWorksheet(worksheetName)
-  const values: string[] = []
-  worksheet?.eachRow((row) => {
-    row.eachCell((cell) => values.push(String(cell.value)))
-  })
-  return { worksheet, values }
+const sansDonnees: BeneficiaireExportRow = {
+  ...beneficiaire,
+  email: null,
+  telephone: null,
+  anneeNaissance: null,
+  communeResidence: null,
 }
 
-describe('classeurDesBeneficiaires', () => {
-  it('produces a "Bénéficiaires" worksheet', () => {
-    const { worksheet } = cellValues('Bénéficiaires')
-    expect(worksheet).toBeDefined()
-  })
+const feuille = (
+  beneficiaires: readonly BeneficiaireExportRow[],
+  recherche?: string,
+) =>
+  classeurDesBeneficiaires({
+    beneficiaires,
+    filters: recherche === undefined ? {} : { recherche },
+    matchesCount: beneficiaires.length,
+    auteur: user,
+    worksheetGenerationDate: new Date('2024-06-01T10:00:00.000Z'),
+  }).getWorksheet('Bénéficiaires')
 
-  it('writes the beneficiaire identity and commune', () => {
-    const { values } = cellValues('Bénéficiaires')
-    expect(values).toEqual(
-      expect.arrayContaining(['Dupont', 'Jean', 'Paris', '75001', '75101']),
-    )
-  })
+const valeurs = (
+  beneficiaires: readonly BeneficiaireExportRow[],
+  recherche?: string,
+) =>
+  JSON.parse(
+    JSON.stringify(feuille(beneficiaires, recherche)?.getSheetValues()),
+  )
 
-  it('maps the demographic enums to their labels', () => {
-    const { values } = cellValues('Bénéficiaires')
-    expect(values).toEqual(
-      expect.arrayContaining([
+const derniereLigne = (beneficiaire: BeneficiaireExportRow) =>
+  valeurs([beneficiaire]).at(-1)
+
+describe('classeur des bénéficiaires', () => {
+  it('dispose les informations de l’export, les filtres puis le tableau des bénéficiaires', () => {
+    expect(valeurs([beneficiaire], 'Dupont')).toEqual([
+      null,
+      [null, 'Informations export'],
+      [null, 'Nom', 'Médiatrice'],
+      [null, 'Prénom', 'Marie'],
+      [null, 'Rôle', 'Médiateur'],
+      [null, 'Total', 1],
+      [null, "Date d'export", '01/06/2024'],
+      [null, "Heure d'export", '12:00'],
+      [],
+      [null, 'Filtres'],
+      [null, 'Recherche', 'Dupont'],
+      [],
+      [null, ''],
+      [
+        null,
+        'Nom',
+        'Prénom',
+        'Année de naissance',
+        'Nom de la commune',
+        'Code INSEE',
+        'Code postal',
+        'N° de téléphone',
+        'E-mail',
+        'Genre',
+        'Tranche d’âge',
+        'Statut',
+        'Nombre d’accompagnements',
+        'Notes supplémentaires',
+      ],
+      [
+        null,
+        'Dupont',
+        'Jean',
+        1990,
+        'Paris',
+        '75101',
+        '75001',
+        '01 02 03 04 05',
+        'jean@example.com',
         sexLabels.Masculin,
         trancheAgeLabels.VingtCinqTrenteNeuf,
         statutSocialLabels.EnEmploi,
-      ]),
-    )
+        3,
+        '',
+      ],
+    ])
   })
 
-  it('echoes the applied search filter', () => {
-    const { values } = cellValues('Bénéficiaires')
-    expect(values).toContain('Dupont')
-    expect(values).toContain('Recherche')
+  it('note l’absence de recherche par un tiret', () => {
+    expect(valeurs([]).at(10)).toEqual([null, 'Recherche', '-'])
+  })
+
+  it('remplace par un tiret les valeurs absentes d’un bénéficiaire', () => {
+    expect(derniereLigne(sansDonnees)).toEqual([
+      null,
+      'Dupont',
+      'Jean',
+      '-',
+      '-',
+      '-',
+      '-',
+      '-',
+      '-',
+      sexLabels.Masculin,
+      trancheAgeLabels.VingtCinqTrenteNeuf,
+      statutSocialLabels.EnEmploi,
+      3,
+      '',
+    ])
+  })
+
+  it('écrit les notes en texte brut', () => {
+    expect(
+      derniereLigne({ ...beneficiaire, notes: Notes('<p>Rappeler</p>') }).at(
+        -1,
+      ),
+    ).toBe('Rappeler')
+  })
+
+  it('aligne chaque ligne en haut, avec retour à la ligne', () => {
+    expect(feuille([beneficiaire])?.getRow(1).alignment).toEqual({
+      wrapText: true,
+      vertical: 'top',
+    })
+  })
+
+  it('ajuste la largeur des colonnes à leur contenu', () => {
+    expect(feuille([beneficiaire])?.getColumn(1).width).toBeDefined()
   })
 })

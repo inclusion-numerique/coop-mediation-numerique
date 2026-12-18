@@ -1,12 +1,11 @@
 import { v4 } from 'uuid'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { prismaClient } from '@/configuration/prisma'
+import { idDeLAdresseMain, insertAdresseMain } from './adresse-main.query'
 import {
   adresseMainDepuis,
-  idDeLAdresseMain,
-  insertAdresseMain,
   type ResolvedAdresseMain,
-} from './adresse-main.query'
+} from './adresse-main.transfer'
 
 describe('idDeLAdresseMain — dédup par clé composant', () => {
   const codeBanExistant = v4()

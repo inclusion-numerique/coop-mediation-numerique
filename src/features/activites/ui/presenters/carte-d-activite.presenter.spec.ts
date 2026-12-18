@@ -9,6 +9,7 @@ import {
   DureeEnMinutes,
   Effectif,
   EmployeuseId,
+  Genre,
   LienAgent,
   MediateurId,
   NomDeFamille,
@@ -18,12 +19,14 @@ import {
   participantsAnonymesDe,
   RdvId,
   StatutDeRendezVous,
+  StatutSocial,
   TagId,
   ThematiqueAdministrative,
   ThematiqueDeMediation,
   TitreDAtelier,
+  TrancheDAge,
 } from '../../domain'
-import { carteDActivite } from './carte-d-activite.presenter'
+import { carteDActivite, nomDuBeneficiaire } from './carte-d-activite.presenter'
 
 const instant = new Date('2026-03-03T10:15:00.000Z')
 const suivi = BeneficiaireId('b0000000-0000-4000-8000-000000000001')
@@ -153,5 +156,117 @@ describe('carte d’une activité', () => {
       'Découvrir sa messagerie',
       { _tag: 'Participants', texte: '4 participants' },
     ])
+  })
+
+  const suiviInconnu = BeneficiaireId('b0000000-0000-4000-8000-000000000002')
+
+  const individuelDe = (
+    beneficiaire: Extract<
+      ActiviteConsultee['activite'],
+      { _tag: 'Individuel' }
+    >['beneficiaire'],
+    suivis: ActiviteConsultee['affichage']['suivis'],
+  ): ActiviteConsultee => {
+    const { activite, affichage } = accompagnementSuivi()
+    return activite._tag === 'Individuel'
+      ? {
+          activite: { ...activite, beneficiaire },
+          affichage: { ...affichage, suivis },
+        }
+      : { activite, affichage }
+  }
+
+  const camille = accompagnementSuivi().affichage.suivis
+
+  const atelierDUnSeulSuivi = (): ActiviteConsultee => {
+    const { activite, affichage } = atelierMixte()
+    const sansAnonyme = participantsAnonymesDe(aucuneParticipationAnonyme)
+    if (activite._tag !== 'Collectif' || !sansAnonyme.success)
+      throw new Error('atelier attendu')
+    return {
+      activite: {
+        ...activite,
+        participants: { suivis: [suivi], anonymes: sansAnonyme.data },
+      },
+      affichage,
+    }
+  }
+
+  it('nomme toutes les thématiques affichées', () => {
+    expect(
+      carteDActivite(accompagnementSuivi(), 'Europe/Paris').thematiques,
+    ).toEqual(['E-mail', 'Santé'])
+  })
+
+  it('n’ajoute pas l’aide aux démarches sans démarche', () => {
+    expect(carteDActivite(atelierMixte(), 'Europe/Paris')).toMatchObject({
+      thematiques: ['E-mail'],
+      autresThematiques: 0,
+    })
+  })
+
+  it('n’a pas de titre d’atelier pour un accompagnement individuel', () => {
+    expect(
+      carteDActivite(accompagnementSuivi(), 'Europe/Paris').titreDAtelier,
+    ).toBeNull()
+  })
+
+  it('ne marque pas issue d’un rendez-vous une activité saisie', () => {
+    expect(
+      carteDActivite(atelierMixte(), 'Europe/Paris').issueDUnRendezVous,
+    ).toBe(false)
+  })
+
+  it('accorde un seul participant au singulier', () => {
+    expect(
+      carteDActivite(atelierDUnSeulSuivi(), 'Europe/Paris').personnes,
+    ).toEqual({ _tag: 'Participants', texte: '1 participant' })
+  })
+
+  it('nomme anonyme un bénéficiaire anonyme', () => {
+    expect(
+      nomDuBeneficiaire(
+        individuelDe(
+          {
+            _tag: 'Anonyme',
+            dejaAccompagne: false,
+            profil: {
+              genre: Genre('NonCommunique'),
+              trancheDAge: TrancheDAge('NonCommunique'),
+              statutSocial: StatutSocial('NonCommunique'),
+              residence: null,
+            },
+          },
+          camille,
+        ),
+      ),
+    ).toBe('Bénéficiaire anonyme')
+  })
+
+  it('nomme anonyme un bénéficiaire suivi qui n’est plus affiché', () => {
+    expect(
+      nomDuBeneficiaire(individuelDe({ _tag: 'Suivi', id: suiviInconnu }, [])),
+    ).toBe('Bénéficiaire anonyme')
+  })
+
+  it('nomme le bénéficiaire suivi parmi plusieurs', () => {
+    expect(
+      nomDuBeneficiaire(
+        individuelDe({ _tag: 'Suivi', id: suiviInconnu }, [
+          ...camille,
+          {
+            id: suiviInconnu,
+            prenom: Prenom('Alex'),
+            nom: null,
+            residence: null,
+            nombreDActivites: Effectif(2),
+          },
+        ]),
+      ),
+    ).toBe('Alex')
+  })
+
+  it('nomme anonyme un atelier', () => {
+    expect(nomDuBeneficiaire(atelierMixte())).toBe('Bénéficiaire anonyme')
   })
 })

@@ -125,6 +125,28 @@ describe('traduction d’un acteur', () => {
     ])
   })
 
+  it('ne situe pas le coordinateur dont la personne n’a pas d’employeuse', () => {
+    expect(
+      versActeur({
+        ...ligneMaximale,
+        mediateur: {
+          id: 'b1b2c3d4-0000-4000-8000-000000000006',
+          coordinations: [
+            {
+              coordinateur: {
+                user: {
+                  ...coordinateurDeLActeur,
+                  personneMain: { employeuseActuelle: null },
+                },
+              },
+            },
+          ],
+          _count: { enActivite: 3 },
+        },
+      })?.profil.mediation?.coordinateurs[0]?.communeDeLEmployeuse,
+    ).toBeNull()
+  })
+
   it('refuse un compte au courriel invalide', () => {
     expect(() =>
       versActeur({ ...ligneMinimale, email: 'pas-un-courriel' }),

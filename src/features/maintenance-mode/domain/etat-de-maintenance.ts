@@ -10,8 +10,8 @@ export type EtatDeMaintenance =
 export type RoleDuCompte = 'Admin' | 'User'
 
 export const messageAffiche = (etat: EtatDeMaintenance): string =>
-  etat._tag === 'Active'
-    ? (etat.message ?? MESSAGE_DE_MAINTENANCE_PAR_DEFAUT)
+  etat._tag === 'Active' && etat.message !== null
+    ? etat.message
     : MESSAGE_DE_MAINTENANCE_PAR_DEFAUT
 
 export const peutModifierPendantLaMaintenance = ({

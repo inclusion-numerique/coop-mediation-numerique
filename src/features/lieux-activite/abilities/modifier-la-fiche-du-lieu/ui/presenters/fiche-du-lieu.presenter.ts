@@ -5,6 +5,7 @@ import { pluriel } from '@/libraries/pluriel'
 import { estPublie } from '../../../../domain/cartographie-nationale/visibilite-cartographie'
 import type { Fiche } from '../../../../domain/fiche'
 import type { Lieu } from '../../../../domain/lieu'
+import { siPresent } from '../../../../domain/saisie/saisie'
 import { estPartage, type FicheDuLieu, type PartageDuLieu } from '../../domain'
 import { type DescriptionAffichee, description } from './description.presenter'
 import {
@@ -66,7 +67,7 @@ const partageAffiche = (partage: PartageDuLieu): PartageAffiche | null =>
     : null
 
 const departementCode = (fiche: Fiche): string => {
-  const codeInsee = CodeInsee.safe(fiche.adresse?.code_insee ?? '')
+  const codeInsee = siPresent(CodeInsee.safe)(fiche.adresse?.code_insee)
   return codeInsee === null
     ? DEPARTEMENT_PAR_DEFAUT
     : codeDepartementDuCodeInsee(codeInsee)
