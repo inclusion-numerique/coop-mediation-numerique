@@ -89,6 +89,7 @@
   "uuid": ["fixtures"],
   "zod": [
     "adresse",
+    "ban",
     "code-postal",
     "departement",
     "etat-d-url",
