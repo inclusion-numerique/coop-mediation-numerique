@@ -421,6 +421,7 @@
         "prisma/**/prisma.config.ts",
         "vitest.config.ts",
         "vitest.stories.config.ts",
+        "stryker.config.mjs",
         "scripts/**",
         "cypress.config.ts"
       ],

@@ -1,0 +1,28 @@
+import { existsSync, globSync } from 'node:fs'
+
+const EXTENSION_TS = /\.ts$/
+
+const codePurTeste = globSync([
+  'src/**/domain/**/*.ts',
+  'src/features/**/action/**/*.ts',
+  'src/features/**/implementations/*/**/*.ts',
+  'src/features/**/ui/*/**/*.ts',
+  'src/libraries/**/*.ts',
+])
+  .filter((fichier) => !fichier.endsWith('.spec.ts'))
+  .filter((fichier) => existsSync(fichier.replace(EXTENSION_TS, '.spec.ts')))
+  .sort()
+
+const fichiersModifies =
+  process.env.MUTATION_FICHIERS?.split('\n').filter(Boolean)
+
+export default {
+  plugins: ['@stryker-mutator/vitest-runner'],
+  testRunner: 'vitest',
+  vitest: { configFile: 'vitest.mutation.config.ts' },
+  mutate:
+    fichiersModifies === undefined
+      ? codePurTeste
+      : codePurTeste.filter((fichier) => fichiersModifies.includes(fichier)),
+  thresholds: { high: 90, low: 80, break: 90 },
+}

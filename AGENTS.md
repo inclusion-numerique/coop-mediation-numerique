@@ -54,6 +54,7 @@ pnpm test:stories                                # Renders every Storybook story
 pnpm test:stories:captures                       # Same without the interaction stories, and compares screenshots with captures/ (git-ignored; add --update to rewrite them)
 pnpm test:stories:safari                         # Same in WebKit, Safari's engine, without the interaction stories (needs `pnpm exec playwright install webkit`)
 pnpm test:interactions                           # Plays only the stories tagged `interaction`, which test a page or a slot by using it; add --coverage to measure them
+pnpm test:mutation                               # Mutation testing (Stryker) of the pure code that has a .spec.ts next to it, with the unit tests only; MUTATION_FICHIERS (one path per line) restricts it to those files, as the CI does with the files a branch changes; fails under 90 %
 pnpm test:e2e                                    # E2E tests with Cypress, interactive
 pnpm cy run                                      # E2E tests with Cypress, headless
 ```

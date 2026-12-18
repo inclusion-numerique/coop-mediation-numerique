@@ -28,7 +28,8 @@
     "^vitest[.]domaine[.]config[.]ts$": [
       "^scripts/couverture/couverts-par-fichier[.]mjs$",
       "^vitest[.]config[.]ts$"
-    ]
+    ],
+    "^vitest[.]mutation[.]config[.]ts$": ["^vitest[.]config[.]ts$"]
   },
   "app-admise-dans-une-feature": {
     "^src/features/clients-api/abilities/[^/]+/[^/]+[.]steps[.]ts$": [
