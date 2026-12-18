@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { encodeSerializableState } from '@/libraries/etat-encode'
+import { cursorPageHref } from '@/libraries/json-api'
 import { reponseDesCrasV1 } from './cras-v1.response'
 
 const cras = [
@@ -19,6 +19,13 @@ const reponse = (lus: readonly { id: string; createdAt: Date }[]) =>
 const requeteDuLien = (href: string | undefined) =>
   Object.fromEntries(new URL(href ?? '', 'http://localhost').searchParams)
 
+const curseurEncode = (valeur: string) =>
+  requeteDuLien(
+    cursorPageHref('http://localhost', '', {
+      cursor: { direction: 'after', value: valeur },
+    }),
+  )['page[after]']
+
 describe('réponse des CRA de la v1', () => {
   it('présente chaque CRA comme une ressource craV1', () => {
     expect(reponse(cras).data).toEqual([
@@ -36,13 +43,13 @@ describe('réponse des CRA de la v1', () => {
 
   it('mène à la page suivante après la création du dernier CRA', () => {
     expect(requeteDuLien(reponse(cras).links.next?.href)['page[after]']).toBe(
-      encodeSerializableState('2021-01-03T00:00:00.000Z'),
+      curseurEncode('2021-01-03T00:00:00.000Z'),
     )
   })
 
   it('mène à la page précédente avant la création du premier CRA', () => {
     expect(requeteDuLien(reponse(cras).links.prev?.href)['page[before]']).toBe(
-      encodeSerializableState('2021-01-01T00:00:00.000Z'),
+      curseurEncode('2021-01-01T00:00:00.000Z'),
     )
   })
 

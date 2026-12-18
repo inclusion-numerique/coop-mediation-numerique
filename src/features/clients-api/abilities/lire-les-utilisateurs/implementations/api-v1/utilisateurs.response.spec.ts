@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { encodeSerializableState } from '@/libraries/etat-encode'
+import { cursorPageHref } from '@/libraries/json-api'
 import { reponseDesUtilisateurs } from './utilisateurs.response'
 
 const utilisateurs = [
@@ -23,6 +23,13 @@ const reponse = (
 const requeteDuLien = (href: string | undefined) =>
   Object.fromEntries(new URL(href ?? '', 'http://localhost').searchParams)
 
+const curseurEncode = (valeur: string) =>
+  requeteDuLien(
+    cursorPageHref('http://localhost', '', {
+      cursor: { direction: 'after', value: valeur },
+    }),
+  )['page[after]']
+
 describe('réponse des utilisateurs', () => {
   it('présente chaque utilisateur comme une ressource utilisateur', () => {
     expect(reponse(undefined).data).toEqual([
@@ -41,12 +48,12 @@ describe('réponse des utilisateurs', () => {
   it('mène à la page suivante après le dernier utilisateur', () => {
     expect(
       requeteDuLien(reponse(undefined).links.next?.href)['page[after]'],
-    ).toBe(encodeSerializableState('2026-01-03T00:00:00.000Z###u3'))
+    ).toBe(curseurEncode('2026-01-03T00:00:00.000Z###u3'))
   })
 
   it('mène à la page précédente avant le premier utilisateur d’une page atteinte par un curseur', () => {
     expect(requeteDuLien(reponse(['x']).links.prev?.href)['page[before]']).toBe(
-      encodeSerializableState('2026-01-01T00:00:00.000Z###u1'),
+      curseurEncode('2026-01-01T00:00:00.000Z###u1'),
     )
   })
 

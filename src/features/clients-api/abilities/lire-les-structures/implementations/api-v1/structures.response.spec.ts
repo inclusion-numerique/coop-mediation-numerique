@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { encodeSerializableState } from '@/libraries/etat-encode'
+import { cursorPageHref } from '@/libraries/json-api'
 import {
   reponseDesStructures,
   requeteDesStructures,
@@ -72,6 +72,13 @@ const reponse = ({
 const requeteDuLien = (href: string | undefined) =>
   Object.fromEntries(new URL(href ?? '', 'http://localhost').searchParams)
 
+const curseurEncode = (valeur: string) =>
+  requeteDuLien(
+    cursorPageHref('http://localhost', '', {
+      cursor: { direction: 'after', value: valeur },
+    }),
+  )['page[after]']
+
 describe('réponse des structures', () => {
   it('présente chaque lieu comme une ressource structure', () => {
     expect(reponse({}).data).toEqual([
@@ -94,7 +101,7 @@ describe('réponse des structures', () => {
 
   it('mène à la page suivante après le dernier lieu d’une page pleine', () => {
     expect(requeteDuLien(reponse({}).links.next?.href)['page[after]']).toBe(
-      encodeSerializableState('2026-01-03T00:00:00.000Z###s3'),
+      curseurEncode('2026-01-03T00:00:00.000Z###s3'),
     )
   })
 
@@ -107,7 +114,7 @@ describe('réponse des structures', () => {
       requeteDuLien(reponse({ curseur: ['x'] }).links.prev?.href)[
         'page[before]'
       ],
-    ).toBe(encodeSerializableState('2026-01-01T00:00:00.000Z###s1'))
+    ).toBe(curseurEncode('2026-01-01T00:00:00.000Z###s1'))
   })
 
   it('n’a pas de page précédente sans curseur', () => {
