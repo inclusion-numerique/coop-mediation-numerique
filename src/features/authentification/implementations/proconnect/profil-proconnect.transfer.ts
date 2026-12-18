@@ -1,4 +1,3 @@
-import jwt from 'jsonwebtoken'
 import { z } from 'zod'
 
 const facultatif = z
@@ -17,5 +16,5 @@ const ProfilProConnect = z.looseObject({
 
 export type ProfilProConnect = z.output<typeof ProfilProConnect>
 
-export const profilProConnectDuJeton = (jeton: string): ProfilProConnect =>
-  ProfilProConnect.parse(jwt.decode(jeton))
+export const profilProConnect = (revendications: unknown): ProfilProConnect =>
+  ProfilProConnect.parse(revendications)
