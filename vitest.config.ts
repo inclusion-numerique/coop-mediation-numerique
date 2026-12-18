@@ -10,6 +10,15 @@ const depuisIci = (chemin: string) =>
 
 process.loadEnvFile(depuisIci('./.env'))
 
+export const projetUnitaire = {
+  extends: true,
+  resolve: { conditions: ['react-server', 'node'] },
+  test: {
+    name: 'unit',
+    include: ['src/**/*.spec.ts', 'src/**/*.spec.tsx'],
+  },
+}
+
 export default defineConfig({
   resolve: {
     tsconfigPaths: true,
@@ -28,14 +37,7 @@ export default defineConfig({
     reporters: process.env.CI ? ['default', 'junit'] : ['default'],
     outputFile: { junit: depuisIci('./junit/web.xml') },
     projects: [
-      {
-        extends: true,
-        resolve: { conditions: ['react-server', 'node'] },
-        test: {
-          name: 'unit',
-          include: ['src/**/*.spec.ts', 'src/**/*.spec.tsx'],
-        },
-      },
+      projetUnitaire,
       {
         extends: true,
         test: {
