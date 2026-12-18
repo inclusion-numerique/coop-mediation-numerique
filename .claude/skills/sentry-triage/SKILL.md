@@ -26,17 +26,25 @@ there: `sentry issue explain` and `sentry issue plan` do not work.
 ## 1. List (read only)
 
 ```bash
-sentry issue list sentry/coop-mediation-numerique -q "is:unresolved issue.priority:high environment:main" \
-  --json --fields shortId,title,count,firstSeen,lastSeen,substatus,priority
+sentry issue list sentry/coop-mediation-numerique --query "is:unresolved issue.priority:high environment:main" \
+  --period 365d --limit 100 --json --fields shortId,title,count,firstSeen,lastSeen,substatus,priority
 ```
 
-Production is the `main` environment, `dev` the other one tracked. Extend to `issue.priority:medium`, or to `environment:dev`, if Marc asks for it. For each issue:
+Without `--period`, the CLI only lists issues active in the last 90 days: `--period 365d` widens it to a
+year. Say in the report that an open issue with no event for more than a year is not listed. While the
+result says `hasMore: true`, fetch the next page with the same command and `--cursor next`, until the
+last page: the table covers every page.
+
+Production is the `main` environment, `dev` the other one tracked. Extend to `issue.priority:medium`, or
+to `environment:dev`, if Marc asks for it, and use that environment in every command below. For each
+issue, keep the environment of the list in the details, so that the last event and the releases are
+those of production:
 
 ```bash
 sentry issue view COOP-MEDIATION-NUMERIQUE-XX --json
-sentry issue events COOP-MEDIATION-NUMERIQUE-XX --limit 10 --json
-sentry issue tags COOP-MEDIATION-NUMERIQUE-XX release
-sentry issue tags COOP-MEDIATION-NUMERIQUE-XX browser
+sentry issue events COOP-MEDIATION-NUMERIQUE-XX --query "environment:main" --period 90d --limit 10 --json
+sentry issue tags COOP-MEDIATION-NUMERIQUE-XX release --environment main
+sentry issue tags COOP-MEDIATION-NUMERIQUE-XX browser --environment main
 ```
 
 Record: the title and the actual message (a one-letter title is a minified name, and a
@@ -82,9 +90,12 @@ Then read back the status of each one (`sentry issue view … --json`, fields `s
 - Check and commit with `/gate`. Commits and PRs stay in French.
 - The PR body names the issue (`COOP-MEDIATION-NUMERIQUE-XX`), its cause, and the evidence (`curl`, stack
   trace), without any personal data from the event.
-- Once the PR is merged, resolve the issue in the next release: `sentry issue resolve --in @next
-  COOP-MEDIATION-NUMERIQUE-XX`. Sentry releases carry the version of the deployed image: an occurrence in a
-  later release reopens the issue as a regression.
+- Once the PR is merged and deployed, resolve the issue in the release that contains the fix, never in
+  `@next`, which may already name a later release. The release is the version the Release workflow
+  computes on the merge commit (`git fetch --tags && git describe --tags --match 'v*' <merge commit>`, also
+  in the summary of its run); check that Sentry knows it (`sentry release view <version>`), then
+  `sentry issue resolve --in <version> COOP-MEDIATION-NUMERIQUE-XX`. An occurrence in a later release
+  reopens the issue as a regression.
 
 ## 5. Summary
 
