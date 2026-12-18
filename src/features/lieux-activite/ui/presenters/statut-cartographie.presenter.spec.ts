@@ -21,4 +21,13 @@ describe('statut d’un lieu sur la cartographie nationale', () => {
       ).toBe(attendu)
     },
   )
+
+  it('tient pour visible un lieu publié dont on ne sait rien de récent', () => {
+    expect(
+      statutCartographie({
+        visiblePourCartographieNationale: true,
+        structureCartographieNationaleId: 'carto-1',
+      }),
+    ).toBe('visible')
+  })
 })

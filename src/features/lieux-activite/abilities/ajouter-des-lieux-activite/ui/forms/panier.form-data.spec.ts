@@ -88,6 +88,47 @@ describe('deux entrées désignent le même lieu', () => {
     )
   })
 
+  it('mais pas si leurs identités de cartographie diffèrent', () => {
+    expect(
+      memeLieu(
+        auxPanier({ structureCartographieNationaleId: 'c-1' }),
+        auxPanier({ structureCartographieNationaleId: 'c-2' }),
+      ),
+    ).toBe(false)
+  })
+
+  it.each<[string, Partial<LieuAuPanier>, Partial<LieuAuPanier>]>([
+    ['la première', { id: 'a' }, {}],
+    ['la seconde', {}, { id: 'a' }],
+  ])(
+    'par leur identité de cartographie quand seule %s a une identité interne',
+    (_cas, une, autre) => {
+      expect(
+        memeLieu(
+          auxPanier({ ...une, structureCartographieNationaleId: 'c-1' }),
+          auxPanier({ ...autre, structureCartographieNationaleId: 'c-1' }),
+        ),
+      ).toBe(true)
+    },
+  )
+
+  it.each<[string, Partial<LieuAuPanier>, Partial<LieuAuPanier>]>([
+    ['la première', { structureCartographieNationaleId: 'c-1' }, {}],
+    ['la seconde', {}, { structureCartographieNationaleId: 'c-1' }],
+  ])(
+    'par leur nom et leur adresse quand seule %s a une identité de cartographie',
+    (_cas, une, autre) => {
+      expect(memeLieu(auxPanier(une), auxPanier(autre))).toBe(true)
+    },
+  )
+
+  it.each<[string, Partial<LieuAuPanier>]>([
+    ['leurs noms', { nom: 'Médiathèque' }],
+    ['leurs codes postaux', { codePostal: '17000' }],
+  ])('mais pas, sans identité, si %s diffèrent', (_cas, autre) => {
+    expect(memeLieu(auxPanier(), auxPanier(autre))).toBe(false)
+  })
+
   it('ni si leur SIRET seul coïncide', () => {
     expect(
       memeLieu(

@@ -1,3 +1,4 @@
+import { Service } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { describe, expect, it } from 'vitest'
 import * as vocabulaire from './vocabulaire.transfer'
 
@@ -43,4 +44,26 @@ describe('pont de vocabulaire', () => {
 
   describe('dispositif ou programme national', () =>
     exerceLaCorrespondance(vocabulaire.dispositifProgrammeNational))
+})
+
+describe('traduction d’une liste de valeurs', () => {
+  it('traduit chaque valeur du standard vers son nom stocké', () => {
+    expect(
+      vocabulaire.traduites(
+        [Service.AideAuxDemarchesAdministratives],
+        vocabulaire.service.versCoop,
+      ),
+    ).toEqual(['AideAuxDemarchesAdministratives'])
+  })
+
+  it('écarte une valeur sans correspondance', () => {
+    const connues = new Map([['BIB', 'Bibliothèque']])
+
+    expect(
+      vocabulaire.traduites(
+        ['BIB', 'INCONNUE'],
+        (valeur) => connues.get(valeur) ?? null,
+      ),
+    ).toEqual(['Bibliothèque'])
+  })
 })

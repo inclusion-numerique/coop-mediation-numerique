@@ -46,6 +46,7 @@ const auVocabulaire = (typologies: readonly string[]): Typologie[] | null => {
     VOCABULAIRE.has(typologie),
   )
 
+  // Stryker disable next-line ConditionalExpression: le standard compare une liste vide comme une typologie absente
   return connues.length === 0 ? null : connues
 }
 

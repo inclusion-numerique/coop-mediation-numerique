@@ -78,6 +78,25 @@ describe('la saisie d’une section de fiche', () => {
       },
     )
 
+    it('demande au moins une typologie', () => {
+      expect(
+        InformationsGeneralesSaisie.safeParse({
+          section: 'InformationsGenerales',
+          nom: 'Maison France Services',
+          adresseBan,
+          complementAdresse: null,
+          lieuItinerant: null,
+          typologies: [],
+          nomUsage: null,
+        }).error?.issues,
+      ).toMatchObject([
+        {
+          path: ['typologies'],
+          message: 'Sélectionnez au moins une typologie de structure',
+        },
+      ])
+    })
+
     it.each([['123'], ['12345678901234'], ['abcdefghijklmn']])(
       'refuse le SIRET %s',
       (siret) => {
@@ -172,26 +191,34 @@ describe('une case de contact cochée exige son moyen', () => {
       },
     })
 
-  const messages = (issue: ReturnType<typeof modalites>) =>
-    issue.success ? [] : issue.error.issues.map(({ message }) => message)
+  const TELEPHONE_MANQUANT = {
+    code: 'custom',
+    path: ['modification', 'numeroTelephone'],
+    message: 'Le numéro de téléphone est obligatoire.',
+  }
+
+  const COURRIEL_MANQUANT = {
+    code: 'custom',
+    path: ['modification', 'adresseMail'],
+    message: "L'adresse email est obligatoire.",
+  }
 
   it('refuse « par téléphone » sans numéro', () => {
-    expect(messages(modalites({ parTelephone: true }))).toEqual([
-      'Le numéro de téléphone est obligatoire.',
+    expect(modalites({ parTelephone: true }).error?.issues).toMatchObject([
+      TELEPHONE_MANQUANT,
     ])
   })
 
   it('refuse « par mail » sans adresse', () => {
-    expect(messages(modalites({ parMail: true }))).toEqual([
-      "L'adresse email est obligatoire.",
+    expect(modalites({ parMail: true }).error?.issues).toMatchObject([
+      COURRIEL_MANQUANT,
     ])
   })
 
   it('dit les deux manques d’un coup', () => {
-    expect(messages(modalites({ parTelephone: true, parMail: true }))).toEqual([
-      'Le numéro de téléphone est obligatoire.',
-      "L'adresse email est obligatoire.",
-    ])
+    expect(
+      modalites({ parTelephone: true, parMail: true }).error?.issues,
+    ).toMatchObject([TELEPHONE_MANQUANT, COURRIEL_MANQUANT])
   })
 
   it('accepte les cases cochées avec leurs moyens', () => {
@@ -207,6 +234,18 @@ describe('une case de contact cochée exige son moyen', () => {
 
   it('n’exige rien quand aucune case n’est cochée', () => {
     expect(modalites({}).success).toBe(true)
+  })
+
+  it('accepte la visibilité sur la cartographie nationale', () => {
+    expect(
+      ModifierLaFicheDuLieuValidation.safeParse({
+        id: '0927f824-b84d-4840-ae2e-e4a96a7a519b',
+        modification: {
+          section: 'VisibiliteCartographie',
+          visiblePourCartographieNationale: true,
+        },
+      }).success,
+    ).toBe(true)
   })
 
   it('laisse passer une autre section', () => {

@@ -512,6 +512,32 @@ describe('ajouter des lieux d’activité', () => {
     ).toEqual(failure({ _tag: 'LieuIntrouvable', lieuId: LIEU_A }))
   })
 
+  it('ne rattache rien quand tous les lieux du panier le sont déjà', async () => {
+    expect(
+      await ajouterDesLieuxActivite({
+        ...ports,
+        lireLieuxDejaRattaches: async () => [rattache({ id: LIEU_A })],
+        rattacherAuxLieux: async () => ({
+          _tag: 'LieuDisparu',
+          lieuId: LIEU_A,
+        }),
+      })({
+        demandes: [connu({ id: LIEU_A })],
+        utilisateurId,
+        mediateurId,
+        maintenant,
+      }),
+    ).toEqual(
+      success({
+        utilisateurId,
+        mediateurId,
+        destinations: [],
+        ajouteLe: maintenant,
+        lieuxRattaches: [],
+      }),
+    )
+  })
+
   it('refuse l’ajout quand un lieu a disparu avant le rattachement', async () => {
     expect(
       await ajouterDesLieuxActivite({

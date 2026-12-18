@@ -129,6 +129,12 @@ describe('le repérage que porte une inscription', () => {
       ).localisation,
     ).toEqual({ latitude: 49.26, longitude: 4.04 })
   })
+
+  it('ne porte aucune clef BAN quand l’inscription n’a pas d’adresse', () => {
+    expect(
+      reperageDeLInscription(inscription({ adresse: null }), null).banId,
+    ).toBeNull()
+  })
 })
 
 describe('la fiche que le registre décrit', () => {

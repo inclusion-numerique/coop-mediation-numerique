@@ -22,9 +22,7 @@ export type ValeurAffichee =
 const ABSENTE = { _tag: 'Absente' } as const
 
 const nonVide = (morceaux: readonly (string | null | undefined)[]): string[] =>
-  morceaux.filter(
-    (morceau): morceau is string => morceau != null && morceau !== '',
-  )
+  morceaux.filter((morceau): morceau is string => morceau != null)
 
 const morceauxDuContact = (contact: Contact): string[] =>
   nonVide([
@@ -38,20 +36,23 @@ const morceauxDuContact = (contact: Contact): string[] =>
 const presentationLisible = (presentation: Presentation): string =>
   nonVide([presentation.resume, presentation.detail]).join(' — ')
 
-const liste = (valeurs: readonly string[]): ValeurAffichee =>
-  valeurs.length === 0
-    ? ABSENTE
-    : valeurs.length === 1 && valeurs[0] != null
-      ? { _tag: 'Texte', texte: valeurs[0] }
-      : { _tag: 'Liste', valeurs }
+const texte = (valeur: string): ValeurAffichee => ({
+  _tag: 'Texte',
+  texte: valeur,
+})
 
-const texte = (valeur: string): ValeurAffichee =>
-  valeur === '' ? ABSENTE : { _tag: 'Texte', texte: valeur }
+const liste = (valeurs: readonly string[]): ValeurAffichee => {
+  const [seule, ...autres] = valeurs
 
-const horaires = (valeur: unknown): ValeurAffichee =>
-  typeof valeur === 'string' && valeur !== ''
-    ? { _tag: 'Horaires', osm: valeur }
-    : ABSENTE
+  if (seule === undefined) return ABSENTE
+
+  return autres.length === 0 ? texte(seule) : { _tag: 'Liste', valeurs }
+}
+
+const horaires = (valeur: string): ValeurAffichee => ({
+  _tag: 'Horaires',
+  osm: valeur,
+})
 
 const enListe = (valeurs: readonly unknown[]): ValeurAffichee =>
   liste(valeurs.map(String))

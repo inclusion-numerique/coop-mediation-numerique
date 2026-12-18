@@ -1,7 +1,10 @@
 import {
+  FormationLabel,
   Itinerance,
   ModaliteAcces,
+  ModaliteAccompagnement,
   PublicSpecifiquementAdresse,
+  Service,
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { describe, expect, it } from 'vitest'
 import { horairesVides } from '@/features/lieux-activite/domain/saisie/horaires-d-ouverture'
@@ -75,6 +78,81 @@ describe('la saisie devient un modèle du domaine', () => {
     })
   })
 
+  describe('immatriculation reconnue', () => {
+    it('retient le nom d’usage de l’établissement', () => {
+      expect(
+        depuisLaSaisie({
+          ...informationsGenerales,
+          siret: '13002603200016',
+          nomUsage: 'UN NOM D’USAGE',
+        }),
+      ).toMatchObject({
+        pivot: '13002603200016',
+        nomUsage: 'UN NOM D’USAGE',
+      })
+    })
+
+    it('n’invente pas de nom d’usage quand il n’est pas saisi', () => {
+      expect(
+        depuisLaSaisie({
+          ...informationsGenerales,
+          siret: '13002603200016',
+          nomUsage: null,
+        }),
+      ).toMatchObject({ pivot: '13002603200016', nomUsage: null })
+    })
+  })
+
+  describe('visibilité sur la cartographie nationale', () => {
+    it.each([
+      { visiblePourCartographieNationale: true, visibilite: 'Publie' },
+      { visiblePourCartographieNationale: false, visibilite: 'NonPublie' },
+    ])(
+      'publie le lieu selon la case cochée : $visiblePourCartographieNationale',
+      ({ visiblePourCartographieNationale, visibilite }) => {
+        expect(
+          depuisLaSaisie({
+            section: 'VisibiliteCartographie',
+            visiblePourCartographieNationale,
+          }),
+        ).toEqual({ _tag: 'VisibiliteCartographie', visibilite })
+      },
+    )
+  })
+
+  describe('description', () => {
+    it('compose la présentation et retient les formations', () => {
+      expect(
+        depuisLaSaisie({
+          section: 'Description',
+          presentationResume: 'Un tiers-lieu',
+          presentationDetail: null,
+          formationsLabels: [FormationLabel.FormeAMonEspaceSante],
+        }),
+      ).toEqual({
+        _tag: 'Description',
+        presentation: { resume: 'Un tiers-lieu' },
+        formationsLabels: [FormationLabel.FormeAMonEspaceSante],
+      })
+    })
+  })
+
+  describe('services et accompagnement', () => {
+    it('retient les services et les modalités d’accompagnement', () => {
+      expect(
+        depuisLaSaisie({
+          section: 'ServicesEtAccompagnement',
+          services: [Service.AideAuxDemarchesAdministratives],
+          modalitesAccompagnement: [ModaliteAccompagnement.DansUnAtelier],
+        }),
+      ).toEqual({
+        _tag: 'ServicesEtAccompagnement',
+        services: [Service.AideAuxDemarchesAdministratives],
+        modalitesAccompagnement: [ModaliteAccompagnement.DansUnAtelier],
+      })
+    })
+  })
+
   describe('informations pratiques', () => {
     it('conserve les sites web multiples que la colonne joint par « | »', () => {
       expect(
@@ -129,6 +207,21 @@ describe('la saisie devient un modèle du domaine', () => {
       ).toMatchObject({
         _tag: 'TypesDePublicsAccueillis',
         publicsSpecifiquementAdresses: [],
+      })
+    })
+  })
+
+  describe('publics visés', () => {
+    it('retient les publics visés quand le lieu n’est pas tout public', () => {
+      expect(
+        depuisLaSaisie({
+          section: 'TypesDePublicsAccueillis',
+          toutPublic: false,
+          publicsSpecifiquementAdresses: [PublicSpecifiquementAdresse.Jeunes],
+          priseEnChargeSpecifique: [],
+        }),
+      ).toMatchObject({
+        publicsSpecifiquementAdresses: [PublicSpecifiquementAdresse.Jeunes],
       })
     })
   })

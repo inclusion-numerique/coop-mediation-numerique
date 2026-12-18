@@ -23,6 +23,7 @@ import {
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { describe, expect, it } from 'vitest'
 import { NomAffiche } from '@/libraries/nom-affiche'
+import { IdsCartographieNationale } from '../../../../domain/cartographie-nationale/ids-cartographie-nationale'
 import { VisibiliteCartographie } from '../../../../domain/cartographie-nationale/visibilite-cartographie'
 import { LieuId } from '../../../../domain/identifiants/lieu-id'
 import type { Lieu } from '../../../../domain/lieu'
@@ -273,6 +274,44 @@ describe('mise en forme de la fiche pour l’écran', () => {
       _tag: 'Texte',
       texte: 'BIB',
     })
+  })
+
+  it.each<[string, Lieu['fiche']['adresse'], string]>([
+    [
+      'du code INSEE de son adresse',
+      Adresse({
+        voie: '12 rue de la Paix',
+        commune: 'Reims',
+        code_postal: '51100',
+        code_insee: '51454',
+      }),
+      '51',
+    ],
+    ['par défaut sans code INSEE', lieu.fiche.adresse, '75'],
+    ['par défaut sans adresse', null, '75'],
+  ])('situe le lieu dans un département %s', (_cas, adresse, departement) => {
+    expect(afficher({ ...lieu.fiche, adresse }).departementCode).toBe(
+      departement,
+    )
+  })
+
+  it('sait que la cartographie nationale ne connaît pas un lieu sans identifiant', () => {
+    expect(afficher(lieu.fiche).connuDeLaCartographie).toBe(false)
+  })
+
+  it('sait que la cartographie nationale connaît un lieu qui y a un identifiant', () => {
+    expect(
+      ficheAffichee({
+        lieu: {
+          ...lieu,
+          idsCartographieNationale: IdsCartographieNationale('dora__abc'),
+        },
+        auteurDerniereModification: null,
+        derniereModificationCoop: DERNIERE_MODIFICATION_COOP,
+        coop: lieu,
+        partage: personneDAutre,
+      }).connuDeLaCartographie,
+    ).toBe(true)
   })
 
   it('ne signale aucune reprise quand la coop a la main', () => {

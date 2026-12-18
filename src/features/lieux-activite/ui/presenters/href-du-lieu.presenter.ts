@@ -5,9 +5,10 @@ import {
   codeDepartementDuCodeInsee,
 } from '@/libraries/insee'
 import type { LieuEnListe } from '../../domain/lieu-en-liste'
+import { siPresent } from '../../domain/saisie/saisie'
 
 const departementDuLieu = (codeInsee: string | null): CodeDepartement => {
-  const code = CodeInsee.safe(codeInsee ?? '')
+  const code = siPresent(CodeInsee.safe)(codeInsee)
   return code === null
     ? DEPARTEMENT_PAR_DEFAUT
     : codeDepartementDuCodeInsee(code)
