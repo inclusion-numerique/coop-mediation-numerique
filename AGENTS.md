@@ -36,6 +36,7 @@ pnpm lint                   # Everything the CI Lint check runs but tsc: Biome, 
 pnpm lint:structure         # Structure of src and e2e (folders, file names, categories), checked by alint against .alint.yml
 pnpm lint:imports           # What each zone may import (cycles, app, features, libraries…), checked by dependency-cruiser against .dependency-cruiser.cjs (rules) and .dependency-cruiser/*.json (admitted imports, by target)
 pnpm lint:imports:tables    # Rebuild .dependency-cruiser/*.json from the imports still refused, dropping stale lines; fails on any refusal no table covers
+pnpm lint:workflows         # GitHub workflows and actions: actionlint (syntax, expressions, shellcheck) then zizmor (security, .github/zizmor.yml), from their pinned Docker images; needs Docker, so it stays out of pnpm lint and runs in the CI Workflows check
 pnpm tsc                    # TypeScript check only (src, e2e, Storybook)
 ```
 

@@ -1,0 +1,8 @@
+rules:
+  self-repository:
+    disable: true
+  secrets-inherit:
+    disable: true
+  unpinned-images:
+    ignore:
+      - ci.yml
