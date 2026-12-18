@@ -2,25 +2,16 @@ import { telephoneCanonique } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { z } from 'zod'
 import { defineModel, type Model } from '@/libraries/model'
 
-export const Telephone = defineModel(
-  z
-    .string()
-    .transform((saisi, ctx) => {
-      const canonique = telephoneCanonique(saisi)
-      if (canonique == null) {
-        ctx.addIssue({ code: 'custom', message: 'Invalid' })
-        return z.NEVER
-      }
-      return canonique
-    })
-    .brand('Telephone'),
-)
+const TelephoneCanonique = z
+  .string()
+  .transform((saisi) => telephoneCanonique(saisi))
+  .pipe(z.string())
+
+// Stryker disable next-line StringLiteral: la marque n'existe qu'au typage
+export const Telephone = defineModel(TelephoneCanonique.brand('Telephone'))
 
 export type Telephone = Model.TypeOf<typeof Telephone>
 
 export const telephoneEnregistrable = (
   saisi: string | null | undefined,
-): Telephone | null =>
-  saisi === null || saisi === undefined || saisi.trim() === ''
-    ? null
-    : Telephone.safe(saisi)
+): Telephone | null => Telephone.schema.safeParse(saisi).data ?? null
