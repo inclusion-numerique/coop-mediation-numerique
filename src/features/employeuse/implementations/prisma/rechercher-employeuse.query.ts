@@ -1,7 +1,8 @@
 import { prismaClient } from '@/configuration/prisma'
 import type { Prisma } from '@/generated/prisma/client'
 import type { RechercherEmployeuse } from '../../domain/ports'
-import { employeuseSelect, employeuseToDomain } from './employeuse.transfer'
+import { employeuseSelect } from './employeuse.select'
+import { employeuseToDomain } from './employeuse.transfer'
 
 const conditionsDeRecherche = (
   recherche: string,

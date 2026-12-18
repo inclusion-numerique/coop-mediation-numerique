@@ -1,8 +1,6 @@
 import { prismaClient } from '@/configuration/prisma'
-import {
-  historiqueDEmploiLu,
-  personneEmployeuseSelect,
-} from '../../../../implementations/prisma/employeuse.transfer'
+import { personneEmployeuseSelect } from '../../../../implementations/prisma/employeuse.select'
+import { historiqueDEmploiLu } from '../../../../implementations/prisma/employeuse.transfer'
 import type { LireLHistoriqueDEmploi } from '../../domain/ports'
 
 export const lireLHistoriqueDEmploi: LireLHistoriqueDEmploi = async (

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { type PersonneEmployeusePayload } from './employeuse.select'
 import {
   contratsLus,
   emploiActuelLu,
   employeuseToDomain,
   historiqueDEmploiLu,
-  type PersonneEmployeusePayload,
 } from './employeuse.transfer'
 
 type AffectationRow = PersonneEmployeusePayload['affectationsEmploi'][number]
