@@ -3,6 +3,8 @@
 import { type ReactNode, useMemo } from 'react'
 import { avecRepliReseau } from '../action/repli-reseau'
 import type { ServerActionResult } from '../action/result'
+import { avecMesureDesEchecs } from '../mesure/avec-mesure-des-echecs'
+import { mesurer } from '../mesure/mesure'
 import { LiaisonClient } from './client-binder'
 import type { InjectionKey } from './types'
 
@@ -21,7 +23,10 @@ export const ActionBinder = <
   to: NoInfer<(...args: TArgs) => Promise<ServerActionResult<TSuccess, TCode>>>
   children: ReactNode
 }) => {
-  const action = useMemo(() => avecRepliReseau(to), [to])
+  const action = useMemo(
+    () => avecMesureDesEchecs(avecRepliReseau(to), mesurer),
+    [to],
+  )
 
   return (
     <LiaisonClient bind={bind} to={action}>
