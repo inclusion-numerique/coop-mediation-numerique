@@ -5,6 +5,7 @@ export type CodeTransverse =
   | 'Maintenance'
   | 'ErreurTechnique'
   | 'ServeurInjoignable'
+  | 'VersionPerimee'
 
 export type CodeDEchec<TCode extends string> = TCode | CodeTransverse
 
@@ -27,6 +28,8 @@ const MESSAGES_DES_ECHECS_TRANSVERSES: Readonly<
   ErreurTechnique: 'Une erreur inattendue est survenue, réessayez plus tard.',
   ServeurInjoignable:
     'Le service ne répond pas, vérifiez votre connexion internet puis réessayez.',
+  VersionPerimee:
+    'La Coop a été mise à jour depuis l’ouverture de cette page. Copiez votre saisie si besoin, puis rechargez la page pour continuer.',
 }
 
 export const messagesDEchec = <TCode extends string = never>(
