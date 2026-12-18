@@ -144,7 +144,7 @@ export const afficherLaStory = async (
   await page.goto(`/iframe.html?id=${id}&viewMode=story`)
   const { status, errors } = await resultatDeLaStory(page)
 
-  return status === 'success' && errors.length === 0
+  return status === 'success' && errors.length === 0 && journal.length === 0
     ? []
     : [
         `La story « ${titre} » ne s’affiche pas (${status}) : /?path=/story/${id}`,
