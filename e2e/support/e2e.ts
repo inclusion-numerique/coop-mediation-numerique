@@ -15,6 +15,7 @@
 // Import commands.js using ES2015 syntax:
 import 'cypress-real-events/support'
 import './commands'
+import './politique-de-securite'
 
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
