@@ -55,10 +55,7 @@ export const beneficiairesDepuisLesOptions = (
   }[],
 ): readonly BeneficiaireNomme[] =>
   options.flatMap(({ label, value }) => {
-    const id =
-      value?.id === undefined || value.id === null
-        ? null
-        : BeneficiaireId.safe(value.id)
+    const id = BeneficiaireId.schema.safeParse(value?.id)
     const nom = NomDeFiltre.safe(label)
-    return id === null || nom === null ? [] : [{ id, nom }]
+    return !id.success || nom === null ? [] : [{ id: id.data, nom }]
   })

@@ -110,11 +110,7 @@ export const activiteConsulteeDe = (
   rendezVousLies: readonly RendezVousLieFourni[],
 ): ActiviteConsultee => {
   const activite = activiteDeMediationToDomain(ligne)
-  const { origine } = activite
-  const lie =
-    origine._tag === 'RendezVous'
-      ? rendezVousLies.find(({ id }) => id === origine.rdvId)
-      : undefined
+  const lie = rendezVousLies.find(({ id }) => id === ligne.rdvId)
   return {
     activite,
     affichage: {

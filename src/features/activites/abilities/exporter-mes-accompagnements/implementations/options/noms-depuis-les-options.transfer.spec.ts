@@ -53,4 +53,48 @@ describe('noms des filtres lus dans les options des fournisseurs', () => {
       },
     ])
   })
+
+  it('écarte un lieu sans nom', () => {
+    expect(
+      lieuxDepuisLesOptions([
+        { label: '', value: 'd0000000-0000-4000-8000-000000000001' },
+      ]),
+    ).toEqual([])
+  })
+
+  it.each([
+    ['une commune sans nom', [{ label: '', value: '69123' }], []],
+    ['une commune au code illisible', [{ label: 'Lyon', value: '6' }], []],
+  ])('écarte %s', (_, communesOptions, departementsOptions) => {
+    expect(
+      communesEtDepartementsDepuisLesOptions({
+        communesOptions,
+        departementsOptions,
+      }),
+    ).toEqual({ communes: [], departements: [] })
+  })
+
+  it.each([
+    ['un département sans nom', [{ label: '', value: '69' }]],
+    ['un département au code illisible', [{ label: 'Rhône', value: '6' }]],
+  ])('écarte %s', (_, departementsOptions) => {
+    expect(
+      communesEtDepartementsDepuisLesOptions({
+        communesOptions: [],
+        departementsOptions,
+      }),
+    ).toEqual({ communes: [], departements: [] })
+  })
+
+  it.each([
+    [
+      'un bénéficiaire sans nom',
+      { label: '', value: { id: 'b0000000-0000-4000-8000-000000000001' } },
+    ],
+    ['un bénéficiaire sans identifiant', { label: 'Paul', value: {} }],
+    ['un identifiant nul', { label: 'Paul', value: { id: null } }],
+    ['un identifiant illisible', { label: 'Paul', value: { id: 'x' } }],
+  ])('écarte %s', (_, option) => {
+    expect(beneficiairesDepuisLesOptions([option])).toEqual([])
+  })
 })

@@ -19,6 +19,10 @@ describe('commune comptée', () => {
     { nom: null, codePostal: null, codeInsee: null },
     { nom: 'Amiens', codePostal: '', codeInsee: '80021' },
     { nom: 'Amiens', codePostal: '8000', codeInsee: '80021' },
+    { nom: null, codePostal: '80000', codeInsee: '80021' },
+    { nom: '  ', codePostal: '80000', codeInsee: '80021' },
+    { nom: 'Amiens', codePostal: '80000', codeInsee: null },
+    { nom: 'Amiens', codePostal: null, codeInsee: '80021' },
   ])(
     'est non communiquée quand elle est incomplète ou invalide (%o)',
     (colonnes) => {
