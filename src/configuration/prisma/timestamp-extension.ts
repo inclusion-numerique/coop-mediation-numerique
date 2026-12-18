@@ -38,10 +38,10 @@ const NON_CONTENT_FIELDS = new Set<string>([
   'importedLieuxFromDataspace',
 ])
 
-const withTimestamp = (
+const withTimestamp = <D extends object>(
   model: string | undefined,
-  data: Record<string, unknown> | undefined,
-): Record<string, unknown> | undefined => {
+  data: D | undefined,
+): D | undefined => {
   const field = model && MODIFICATION_FIELD[model]
 
   // Modèle non suivi, data absente, ou champ déjà posé explicitement par l'appelant
@@ -68,15 +68,10 @@ export const timestampExtension = Prisma.defineExtension({
   query: {
     $allOperations({ model, operation, args, query }) {
       if (operation === 'update' || operation === 'updateMany') {
-        const data = withTimestamp(model, args.data as Record<string, unknown>)
-        return query({ ...args, data } as typeof args)
+        return query({ ...args, data: withTimestamp(model, args.data) })
       }
       if (operation === 'upsert') {
-        const update = withTimestamp(
-          model,
-          args.update as Record<string, unknown>,
-        )
-        return query({ ...args, update } as typeof args)
+        return query({ ...args, update: withTimestamp(model, args.update) })
       }
       return query(args)
     },

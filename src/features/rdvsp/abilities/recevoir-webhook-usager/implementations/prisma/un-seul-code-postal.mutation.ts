@@ -1,6 +1,7 @@
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { Prisma } from '@/generated/prisma/client'
 
-type Client = Pick<Prisma.TransactionClient, '$executeRaw'>
+type Client = Pick<TransactionPrisma, '$executeRaw'>
 
 export const garderUnSeulCodePostal = (
   client: Client,

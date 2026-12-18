@@ -1,6 +1,6 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 
 export type SynchroniserLaPersonne = (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   utilisateurId: string,
 ) => Promise<unknown>

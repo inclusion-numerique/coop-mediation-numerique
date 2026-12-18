@@ -1,4 +1,4 @@
-import { prismaClient } from '@/configuration/prisma'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type {
   CoordinateurId,
   MediateurId,
@@ -7,9 +7,8 @@ import type {
   UtilisateurId,
 } from '@/features/utilisateurs/domain'
 import type { SynchroniserLaPersonne } from '@/features/utilisateurs/implementations/prisma/registre-des-personnes.mutation'
-import type { Prisma } from '@/generated/prisma/client'
 
-type Transaction = Prisma.TransactionClient
+type Transaction = TransactionPrisma
 
 const retirerLeMediateur = async (
   tx: Transaction,

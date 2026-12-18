@@ -1,11 +1,11 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { Lieu } from '../../../domain/lieu'
 
 const codeAdressable = (valeur: string | null | undefined): string | null =>
   valeur != null && /^\w{5}$/.test(valeur) ? valeur : null
 
 export const adresseDuRegistre = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieu: Lieu,
 ): Promise<number | null> => {
   const { adresse, localisation } = lieu.fiche

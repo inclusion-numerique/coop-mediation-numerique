@@ -1,4 +1,4 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import { enSerie } from '@/libraries/fixtures'
 
 export type MediateurCoordonneFixture = {
@@ -9,7 +9,7 @@ export type MediateurCoordonneFixture = {
 }
 
 export const enregistrerLesMediateursCoordonnes =
-  (transaction: Prisma.TransactionClient) =>
+  (transaction: TransactionPrisma) =>
   async (coordinations: MediateurCoordonneFixture[]) => {
     await enSerie(
       coordinations,

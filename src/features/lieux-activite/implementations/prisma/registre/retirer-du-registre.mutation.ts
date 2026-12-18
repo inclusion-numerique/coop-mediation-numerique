@@ -1,8 +1,8 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import { retraitCoop } from '../../../domain/registre/signature-coop'
 
 export const retirerDuRegistre = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   {
     lieuId,
     maintenant,

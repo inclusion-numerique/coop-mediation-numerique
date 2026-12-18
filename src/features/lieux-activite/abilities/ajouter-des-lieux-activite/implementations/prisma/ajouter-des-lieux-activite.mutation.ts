@@ -1,5 +1,4 @@
-import { prismaClient } from '@/configuration/prisma'
-import type { Prisma } from '@/generated/prisma/client'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type { LieuId } from '../../../../domain/identifiants/lieu-id'
 import {
   lieuDisparu,
@@ -38,7 +37,7 @@ const donneesDuLieu = (id: LieuId, { demande, carto }: CreationDemandee) =>
     : { ...lieuFromDomain(carto), ...adresseValidee(demande) }
 
 const creerLeLieu =
-  (transaction: Prisma.TransactionClient, maintenant: Date) =>
+  (transaction: TransactionPrisma, maintenant: Date) =>
   async (
     id: LieuId,
     creation: CreationDemandee,
@@ -66,7 +65,7 @@ const creerLeLieu =
   }
 
 export const appliquerLesDestinations = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   {
     utilisateurId,
     destinations,

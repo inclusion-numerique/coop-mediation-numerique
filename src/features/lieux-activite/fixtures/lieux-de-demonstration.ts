@@ -1,3 +1,4 @@
+import type { TransactionPrisma } from '@/configuration/prisma'
 import { type Prisma, Typologie } from '@/generated/prisma/browser'
 import { enSerie } from '@/libraries/fixtures'
 import { lieuInclusion } from './lieu-inclusion'
@@ -41,9 +42,7 @@ export const centreSocial = lieuInclusion({
 
 const lieuxDeDemonstration = [structureEmployeuse, mediateque, centreSocial]
 
-export const semerLesLieuxDeDemonstration = (
-  transaction: Prisma.TransactionClient,
-) =>
+export const semerLesLieuxDeDemonstration = (transaction: TransactionPrisma) =>
   enSerie(lieuxDeDemonstration, (lieu) =>
     transaction.lieuInclusion.upsert({
       where: { id: lieu.id },

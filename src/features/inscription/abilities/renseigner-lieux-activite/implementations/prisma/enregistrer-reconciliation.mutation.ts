@@ -1,7 +1,6 @@
-import { prismaClient } from '@/configuration/prisma'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type { LieuId } from '@/features/inscription/domain'
 import { inscriptionEtatFromDomain } from '@/features/inscription/implementations/prisma/inscription-etat.transfer'
-import type { Prisma } from '@/generated/prisma/client'
 import type {
   EnregistrerReconciliation,
   ReconciliationEnregistree,
@@ -9,11 +8,11 @@ import type {
 
 export type EcritureDesLieux<Destination> = {
   readonly lieuDisparu: (
-    transaction: Prisma.TransactionClient,
+    transaction: TransactionPrisma,
     destinations: readonly Destination[],
   ) => Promise<LieuId | null>
   readonly appliquerLesDestinations: (
-    transaction: Prisma.TransactionClient,
+    transaction: TransactionPrisma,
     input: {
       readonly utilisateurId: string
       readonly destinations: readonly Destination[]

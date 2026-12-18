@@ -1,9 +1,8 @@
-import { prismaClient } from '@/configuration/prisma'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import { errorReporter } from '@/configuration/telemetry/serveur'
-import type { Prisma } from '@/generated/prisma/client'
 import { alignementDe, aUneAutreSource } from './alignement.transfer'
 
-type Transaction = Prisma.TransactionClient
+type Transaction = TransactionPrisma
 
 type LigneCandidate = {
   readonly id: number

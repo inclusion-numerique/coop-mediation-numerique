@@ -26,15 +26,15 @@ const createEntrepotPrismaClient = () =>
     ),
   })
 
-const globalForEntrepot = global as unknown as {
-  entrepotPrismaClient:
+declare global {
+  var clientEntrepotPartage:
     | ReturnType<typeof createEntrepotPrismaClient>
     | undefined
 }
 
 export const entrepotPrismaClient =
-  globalForEntrepot.entrepotPrismaClient ?? createEntrepotPrismaClient()
+  globalThis.clientEntrepotPartage ?? createEntrepotPrismaClient()
 
 if (environnementServeur().NODE_ENV !== 'production') {
-  globalForEntrepot.entrepotPrismaClient = entrepotPrismaClient
+  globalThis.clientEntrepotPartage = entrepotPrismaClient
 }

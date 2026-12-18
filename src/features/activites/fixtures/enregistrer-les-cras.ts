@@ -1,5 +1,5 @@
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { CrasDeDemonstration } from '@/features/activites/fixtures/cras-de-demonstration'
-import type { Prisma } from '@/generated/prisma/client'
 import { enSerie } from '@/libraries/fixtures'
 
 export const enregistrerLesCras = async ({
@@ -8,7 +8,7 @@ export const enregistrerLesCras = async ({
   crasDemarchesAdministratives,
   crasIndividuels,
 }: {
-  transaction: Prisma.TransactionClient
+  transaction: TransactionPrisma
   crasIndividuels: CrasDeDemonstration['crasIndividuels']
   crasDemarchesAdministratives: CrasDeDemonstration['crasDemarchesAdministratives']
   crasCollectifs: CrasDeDemonstration['crasCollectifs']

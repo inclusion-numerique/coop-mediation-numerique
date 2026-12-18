@@ -1,10 +1,10 @@
+import type { TransactionPrisma } from '@/configuration/prisma'
 import { conseillerInscriptionSansContrat } from '@/features/utilisateurs/fixtures/conseillers/conseiller-inscription-sans-contrat'
 import { conseillerSansLieuInscription } from '@/features/utilisateurs/fixtures/conseillers/conseiller-sans-lieu-inscription'
 import { contratRompuDeLExConseiller } from '@/features/utilisateurs/fixtures/conseillers/ex-conseiller-apres-rupture'
 import { coordinateurInscription } from '@/features/utilisateurs/fixtures/coordinateurs/coordinateur-inscription'
 import type { UtilisateurAEnregistrer } from '@/features/utilisateurs/fixtures/enregistrer-les-utilisateurs'
 import { personas } from '@/features/utilisateurs/fixtures/personas'
-import type { Prisma } from '@/generated/prisma/client'
 import { enSerie } from '@/libraries/fixtures'
 
 export type EmployeuseDeDemonstration = {
@@ -27,7 +27,7 @@ const idsConseillersNumeriques = (): string[] => [
 ]
 
 export const refleterCoordinateurDansMain = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
 ): Promise<void> => {
   await transaction.$executeRaw`
     UPDATE main.personne p
@@ -38,7 +38,7 @@ export const refleterCoordinateurDansMain = async (
 }
 
 export const garantirAffectationIdposte = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   employeuse: EmployeuseDeDemonstration,
   coopId: string,
 ): Promise<void> => {
@@ -77,7 +77,7 @@ export const garantirAffectationIdposte = async (
 const contratsRompus = [contratRompuDeLExConseiller]
 
 export const garantirContratRompu = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   employeuse: EmployeuseDeDemonstration,
   coopId: string,
 ): Promise<void> => {
@@ -114,7 +114,7 @@ export const garantirContratRompu = async (
 }
 
 export const garantirAffectationEmployeuse = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   employeuse: EmployeuseDeDemonstration,
   coopId: string,
 ): Promise<void> => {
@@ -151,7 +151,7 @@ export const garantirAffectationEmployeuse = async (
 }
 
 const idsPresentsDansCoop = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   ids: readonly string[],
 ): Promise<ReadonlySet<string>> =>
   new Set(
@@ -164,7 +164,7 @@ const idsPresentsDansCoop = async (
   )
 
 export const seedPersonnesMain = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   employeuse: EmployeuseDeDemonstration,
   utilisateurs: readonly UtilisateurAEnregistrer[],
 ) => {
@@ -198,7 +198,7 @@ export const seedPersonnesMain = async (
 }
 
 export const effacerLesPersonnesMainDeDemonstration = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
 ) => {
   const coopId = { in: personas.map(({ id }) => id) }
 

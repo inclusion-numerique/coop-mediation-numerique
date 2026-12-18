@@ -1,6 +1,5 @@
 import { v4 } from 'uuid'
-import { prismaClient } from '@/configuration/prisma'
-import type { Prisma } from '@/generated/prisma/client'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type { LieuId } from '../../../../domain/identifiants/lieu-id'
 import type { MediateurId } from '../../../../domain/identifiants/mediateur-id'
 import type { Lieu } from '../../../../domain/lieu'
@@ -19,7 +18,7 @@ import type {
 import type { RattachementDuMediateur } from '../../domain/rattachement-du-mediateur'
 
 const rattacher = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   {
     mediateurId,
     structureId,
@@ -47,10 +46,7 @@ const rattacher = async (
 }
 
 const creerLaFiche =
-  (
-    transaction: Prisma.TransactionClient,
-    ecritureAuRegistre: EcritureAuRegistre,
-  ) =>
+  (transaction: TransactionPrisma, ecritureAuRegistre: EcritureAuRegistre) =>
   async (id: LieuId, lieu: Lieu): Promise<{ readonly id: string }> => {
     const cree = await transaction.lieuInclusion.create({
       data: { ...lieuFromDomain(lieu), id },

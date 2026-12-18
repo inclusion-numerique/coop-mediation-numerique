@@ -1,4 +1,4 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 
 type Accompagnement = {
   readonly accompagnement_id: string
@@ -16,7 +16,7 @@ const parBeneficiaire = (
   )
 
 export const recalculerLesPremiersAccompagnements = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   beneficiaireIds: readonly string[],
 ): Promise<void> => {
   if (beneficiaireIds.length === 0) return

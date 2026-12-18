@@ -1,3 +1,4 @@
+import type { TransactionPrisma } from '@/configuration/prisma'
 import { crasDeDemonstration } from '@/features/activites/fixtures/cras-de-demonstration'
 import { enregistrerLesCras } from '@/features/activites/fixtures/enregistrer-les-cras'
 import {
@@ -44,10 +45,9 @@ import {
   effacerLesPersonnesMainDeDemonstration,
   seedPersonnesMain,
 } from '@/features/utilisateurs/fixtures/personnes-main-conseiller-numerique'
-import type { Prisma } from '@/generated/prisma/client'
 import { enSerie, output } from '@/libraries/fixtures'
 
-export const deleteAll = async (transaction: Prisma.TransactionClient) => {
+export const deleteAll = async (transaction: TransactionPrisma) => {
   await effacerLesPersonnesMainDeDemonstration(transaction)
 
   const tables = await transaction.$queryRaw<
@@ -76,7 +76,7 @@ const equipeDeDemonstration = {
   membres: membresDeLEquipeCoordonnee,
 }
 
-export const seed = async (transaction: Prisma.TransactionClient) => {
+export const seed = async (transaction: TransactionPrisma) => {
   await semerLesLieuxDeDemonstration(transaction)
   await semerLesLieuxDeLaCartographieDeDemonstration(transaction)
   await semerLesEmployeusesDeDemonstration(transaction, {

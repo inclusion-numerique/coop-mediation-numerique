@@ -1,5 +1,5 @@
+import type { TransactionPrisma } from '@/configuration/prisma'
 import { correler } from '@/features/lieux-activite/domain/lieu-identite'
-import type { Prisma } from '@/generated/prisma/client'
 import { serialiserIdsCartographieNationale } from '../../../domain/cartographie-nationale/ids-cartographie-nationale'
 import type { Lieu } from '../../../domain/lieu'
 import {
@@ -19,7 +19,7 @@ export const identifiantCarto = (lieu: Lieu): string | null =>
     : serialiserIdsCartographieNationale(lieu.idsCartographieNationale)
 
 const parIdentifiantCarto = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieu: Lieu,
 ): Promise<number | null> => {
   const identifiant = identifiantCarto(lieu)
@@ -39,7 +39,7 @@ const parIdentifiantCarto = async (
 }
 
 const parCorrelationDAdresse = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieu: Lieu,
 ): Promise<number | null> => {
   const adresse = lieu.fiche.adresse
@@ -73,7 +73,7 @@ const parCorrelationDAdresse = async (
 }
 
 export const inscriptionCorrelee = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieu: Lieu,
 ): Promise<number | null> =>
   (await parIdentifiantCarto(transaction, lieu)) ??

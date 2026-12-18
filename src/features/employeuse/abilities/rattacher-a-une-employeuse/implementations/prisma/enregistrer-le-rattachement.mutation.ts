@@ -1,5 +1,4 @@
-import { prismaClient } from '@/configuration/prisma'
-import type { Prisma } from '@/generated/prisma/client'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type { EnregistrerLeRattachement } from '../../domain/ports'
 import {
   deactivateCoopAffectationsExcept,
@@ -9,10 +8,10 @@ import {
 export type RegistreDesPersonnes = {
   readonly garantirLaPersonne: (
     compte: { readonly coopUserId: string; readonly email: string },
-    transaction: Prisma.TransactionClient,
+    transaction: TransactionPrisma,
   ) => Promise<{ readonly id: number }>
   readonly synchroniserLaPersonne: (
-    transaction: Prisma.TransactionClient,
+    transaction: TransactionPrisma,
     utilisateurId: string,
   ) => Promise<unknown>
 }

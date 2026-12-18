@@ -1,4 +1,4 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import {
   type CopieDeTag,
   type Essaimage,
@@ -6,7 +6,7 @@ import {
   TagId,
 } from '../../domain'
 
-type Transaction = Prisma.TransactionClient
+type Transaction = TransactionPrisma
 
 const deplacerLesLiens = async (
   transaction: Transaction,
