@@ -85,4 +85,16 @@ describe('filtres de la liste des utilisateurs', () => {
       ),
     ).toEqual(parametres)
   })
+  it('lit le statut choisi', () => {
+    expect(lire({ statut: 'actif' }).statut).toBe('actif')
+  })
+
+  it('nomme un filtre de statut par le libellé du statut visé', () => {
+    expect(
+      filtresDesUtilisateurs.etiquettes(
+        { chemin: '/administration/utilisateurs', parametres: {} },
+        filtresDesUtilisateurs.charger({ statut: 'inactif180' }),
+      )[0]?.libelle,
+    ).toBe('Inactif J+180')
+  })
 })

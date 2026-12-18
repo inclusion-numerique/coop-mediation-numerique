@@ -171,9 +171,9 @@ const alignementDeLaSuppressionPosee = (
 })
 
 const alignementDeLaSuppressionLevee = (
-  supprimePar: readonly string[],
+  supprimePar: readonly string[] | null,
 ): Pick<ColonnesAlignees, 'deletedAt' | 'deletedBy'> | object => {
-  if (!supprimePar.includes(SIGNATURE_COOP)) return {}
+  if (!supprimePar?.includes(SIGNATURE_COOP)) return {}
 
   const autres = supprimePar.filter((auteur) => auteur !== SIGNATURE_COOP)
 
@@ -188,7 +188,7 @@ const alignementDeLaSuppression = (
   ligne: LigneDuRegistre,
 ): Pick<ColonnesAlignees, 'deletedAt' | 'deletedBy'> | object =>
   compte.deleted === null
-    ? alignementDeLaSuppressionLevee(ligne.deletedBy ?? [])
+    ? alignementDeLaSuppressionLevee(ligne.deletedBy)
     : alignementDeLaSuppressionPosee(
         compte.deleted,
         ligne,

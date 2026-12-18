@@ -61,6 +61,23 @@ describe('tag transfer', () => {
     expect(tagToDomain(tagFromDomain(original))).toEqual(original)
   })
 
+  it('lit en tag personnel un tag d’équipe sans coordinateur', () => {
+    expect(
+      tagToDomain({
+        ...tagFromDomain(
+          tag({
+            _tag: 'Personnel',
+            proprietaire: {
+              _tag: 'Mediateur',
+              mediateurId: MediateurId('00000000-0000-4000-8000-000000000002'),
+            },
+          }),
+        ),
+        equipe: true,
+      }).portee._tag,
+    ).toBe('Personnel')
+  })
+
   it('refuse une description vide', () => {
     expect(() =>
       tagToDomain({

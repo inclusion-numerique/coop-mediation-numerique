@@ -44,6 +44,7 @@ export const donneesDeVerifierInformations = (
     profil: user.profilInscription
       ? ProfilInscription(user.profilInscription)
       : null,
+    // Stryker disable next-line BooleanLiteral: le parcours sans Dataspace ne regarde pas les lieux d’activité
     hasLieuxActivite: false,
     isConseillerNumerique: user.isConseillerNumerique,
   }

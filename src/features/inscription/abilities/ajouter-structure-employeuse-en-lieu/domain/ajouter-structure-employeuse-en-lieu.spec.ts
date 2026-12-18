@@ -154,6 +154,7 @@ describe('ajouter la structure employeuse en lieu d’activité', () => {
         consulterEmployeuseActuelle: async () => ({
           employeuse: employeuseSansAdresse,
         }),
+        lieuCorreleAuLieuDecrit: async () => success(lieuCorrele),
       })({ userId, estLieuActivite: false, maintenant }),
     ).toEqual(
       success({

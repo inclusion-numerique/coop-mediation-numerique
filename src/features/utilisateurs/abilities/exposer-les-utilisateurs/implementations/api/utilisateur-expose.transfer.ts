@@ -70,22 +70,24 @@ const iso = (date: Date | null): string | null => date?.toISOString() ?? null
 const emploisDe = (
   personne: UtilisateurExpose['personneMain'],
 ): UtilisateurAttributes['emplois'] =>
-  (personne?.affectationsEmploi ?? []).map((affectation) => {
-    const contrat = contratPourEmployeuse(
-      personne?.contrats ?? [],
-      affectation.structureAdministrativeId,
-    )
-    const creation = (affectation.createdAt ?? new Date(0)).toISOString()
-    return {
-      id: String(affectation.id),
-      structure_id: affectation.structureAdministrativeId,
-      debut: iso(contrat?.dateDebut ?? null),
-      fin: iso(contrat?.dateFin ?? contrat?.dateRupture ?? null),
-      creation,
-      modification: creation,
-      suppression: null,
-    }
-  })
+  personne === null
+    ? []
+    : personne.affectationsEmploi.map((affectation) => {
+        const contrat = contratPourEmployeuse(
+          personne.contrats,
+          affectation.structureAdministrativeId,
+        )
+        const creation = (affectation.createdAt ?? new Date(0)).toISOString()
+        return {
+          id: String(affectation.id),
+          structure_id: affectation.structureAdministrativeId,
+          debut: iso(contrat?.dateDebut ?? null),
+          fin: iso(contrat?.dateFin ?? contrat?.dateRupture ?? null),
+          creation,
+          modification: creation,
+          suppression: null,
+        }
+      })
 
 const mediateurDe = (
   utilisateur: UtilisateurExpose,

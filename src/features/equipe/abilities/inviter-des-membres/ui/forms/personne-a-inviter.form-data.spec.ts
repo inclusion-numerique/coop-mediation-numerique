@@ -5,7 +5,11 @@ import {
   NomAffiche,
   RoleMembre,
 } from '../../../../domain/index'
-import { ajouter, type PersonneAInviter } from './personne-a-inviter.form-data'
+import {
+  ajouter,
+  libelleDe,
+  type PersonneAInviter,
+} from './personne-a-inviter.form-data'
 
 const edith: PersonneAInviter = {
   _tag: 'Mediateur',
@@ -27,5 +31,23 @@ describe('ajouter', () => {
         email: Courriel('Edith@Piaf.com'),
       }),
     ).toEqual([edith])
+  })
+
+  it('ajoute une personne d’une autre adresse à la sélection', () => {
+    expect(
+      ajouter([edith], { _tag: 'Email', email: Courriel('leo@med.fr') }),
+    ).toEqual([edith, { _tag: 'Email', email: 'leo@med.fr' }])
+  })
+})
+
+describe('libelleDe', () => {
+  it('nomme un médiateur par son nom', () => {
+    expect(libelleDe(edith)).toBe('Edith Piaf')
+  })
+
+  it('nomme une saisie libre par son adresse', () => {
+    expect(libelleDe({ _tag: 'Email', email: Courriel('leo@med.fr') })).toBe(
+      'leo@med.fr',
+    )
   })
 })

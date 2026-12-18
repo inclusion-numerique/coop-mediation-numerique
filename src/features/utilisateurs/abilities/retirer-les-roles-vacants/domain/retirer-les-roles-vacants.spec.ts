@@ -82,4 +82,26 @@ describe('retirer les rôles vacants', () => {
       data: { coordinateursRetires: [], mediateursRetires: [] },
     })
   })
+  it('ne retire la médiation que des comptes qui ne sont pas vacants des deux côtés', async () => {
+    expect(
+      await retirerLesRolesVacants({
+        lireLesRolesVacants: async () => ({
+          coordinateursVacants: [premier, deuxieme],
+          mediateursVacants: [deuxieme, troisieme],
+        }),
+        lireLeCompteAReaffecter: async (id) => ({ ...compteVacant, id }),
+        appliquerLePlan: async () => undefined,
+        journaliserLeChangement: () => undefined,
+      })({ maintenant }),
+    ).toEqual({
+      success: true,
+      data: {
+        coordinateursRetires: [
+          coordinationRetiree,
+          { ...coordinationRetiree, utilisateurId: deuxieme },
+        ],
+        mediateursRetires: [{ ...mediationRetiree, utilisateurId: troisieme }],
+      },
+    })
+  })
 })

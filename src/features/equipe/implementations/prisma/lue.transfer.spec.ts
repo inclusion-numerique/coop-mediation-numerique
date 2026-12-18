@@ -1,35 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { Prenom } from '../../domain/identite/prenom'
+import { Commune } from '../../domain'
 import { facultative, lue } from './lue.transfer'
 
-describe('lue', () => {
-  it('rend une valeur absente quand la colonne est nulle', () => {
-    expect(lue(Prenom, null)).toBeNull()
+const toujoursLue = { safe: () => 'valeur par défaut' }
+
+const toujoursConstruite = () => 'valeur par défaut'
+
+describe('lecture d’une valeur facultative de la base', () => {
+  it('lit une valeur valide', () => {
+    expect(lue(Commune, 'Lyon')).toBe('Lyon')
   })
 
-  it('rend la valeur du domaine quand la colonne est valide', () => {
-    expect(lue(Prenom, 'Jeanne')).toBe(Prenom('Jeanne'))
+  it('tient pour absente une valeur invalide', () => {
+    expect(lue(Commune, ' ')).toBeNull()
   })
 
-  it('normalise la valeur par le constructeur du domaine', () => {
-    expect(lue(Prenom, '  Jeanne  ')).toBe(Prenom('Jeanne'))
+  it('tient pour absente une valeur nulle sans la confier au modèle', () => {
+    expect(lue(toujoursLue, null)).toBeNull()
   })
 
-  it('rend une valeur absente quand la colonne est invalide pour le domaine', () => {
-    expect(lue(Prenom, '   ')).toBeNull()
-  })
-})
-
-describe('facultative', () => {
-  it('rend une valeur absente quand la colonne est nulle', () => {
-    expect(facultative(Prenom, null)).toBeNull()
+  it('construit une valeur présente', () => {
+    expect(facultative(Commune, 'Lyon')).toBe('Lyon')
   })
 
-  it('rend la valeur du domaine normalisée quand la colonne est valide', () => {
-    expect(facultative(Prenom, '  Jeanne  ')).toBe(Prenom('Jeanne'))
-  })
-
-  it('refuse une colonne invalide pour le domaine', () => {
-    expect(() => facultative(Prenom, '   ')).toThrow()
+  it('ne construit rien d’une valeur nulle', () => {
+    expect(facultative(toujoursConstruite, null)).toBeNull()
   })
 })

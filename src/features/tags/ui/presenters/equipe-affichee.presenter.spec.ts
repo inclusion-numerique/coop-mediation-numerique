@@ -39,6 +39,15 @@ describe('equipeAffichee', () => {
     ).toBeNull()
   })
 
+  it('ne numérote pas une équipe dont le médiateur ne fait pas partie', () => {
+    expect(
+      equipeAffichee(acteur([premiere, seconde]))({
+        _tag: 'Equipe',
+        coordinateurId: CoordinateurId('00000000-0000-4000-8000-000000000009'),
+      }),
+    ).toBeNull()
+  })
+
   it('ne numérote pas un tag qui n’est pas d’équipe', () => {
     expect(
       equipeAffichee(acteur([premiere, seconde]))({ _tag: 'National' }),
