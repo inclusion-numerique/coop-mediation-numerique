@@ -91,7 +91,7 @@ const FormulaireDeModification = ({ tag }: { tag: TagAffiche }) => {
 
   return (
     <form.AppForm>
-      <form onSubmit={handleSubmit(form)}>
+      <form noValidate onSubmit={handleSubmit(form)}>
         <ModificationDUnTag.Component
           title={`Modifier le tag ‘${tag.nom}’`}
           buttons={[

@@ -79,7 +79,7 @@ const UploadBeneficiaireFileForm = () => {
 
   return (
     <form.AppForm>
-      <form onSubmit={handleSubmit(form)}>
+      <form noValidate onSubmit={handleSubmit(form)}>
         <div className="fr-grid-row fr-grid-row--gutters">
           <div className="fr-col-12 fr-col-md-5">
             <h2 className="fr-h5 fr-text-title--blue-france fr-mb-2v">
