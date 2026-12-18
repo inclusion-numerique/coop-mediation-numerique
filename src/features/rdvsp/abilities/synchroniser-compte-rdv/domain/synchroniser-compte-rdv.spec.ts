@@ -414,4 +414,37 @@ describe('synchroniser un compte RDV', () => {
       })(passeComplete),
     ).toEqual(failure(panne))
   })
+
+  it('ne détache rien quand toutes les organisations restent accessibles', async () => {
+    expect(
+      (
+        await synchroniserCompteRdv({
+          ...ports,
+          detacherOrganisations: async () => failure(panne),
+        })(passeComplete)
+      ).success,
+    ).toBe(true)
+  })
+
+  it('nomme au journal chaque organisation inaccessible détachée', async () => {
+    expect(
+      await synchroniserCompteRdv({
+        ...ports,
+        reconcilierRdvs: async () =>
+          success({
+            rdvs: bilanVide,
+            usagers: bilanVide,
+            motifs: bilanVide,
+            lieux: bilanVide,
+            organisationIdsInaccessibles: [organisation, autreOrganisation],
+            rapprochements: rapprochementsDuLot,
+          }),
+      })(passeComplete),
+    ).toMatchObject(
+      success({
+        journal:
+          'réconciliation des organisations\norganisations réconciliées\nréconciliation des rendez-vous\nrendez-vous réconciliés\norganisations inaccessibles détachées : 10, 20\ninstallation des webhooks\nwebhooks installés',
+      }),
+    )
+  })
 })
