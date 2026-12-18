@@ -35,9 +35,12 @@ const sansCoordonnees = (ligne: LigneEquipe): LigneEquipe =>
 const ligneExportee = (ligne: LigneEquipe): LigneEquipe =>
   membreActuel(ligne) ? ligne : sansCoordonnees(ligne)
 
+const profilExporte = (ligne: LigneEquipe): ReturnType<typeof profilDe> =>
+  membreActuel(ligne) ? profilDe(ligne) : null
+
 const utilisateursDe = (lignes: readonly LigneEquipe[]): UtilisateurId[] =>
-  lignes.filter(membreActuel).flatMap((ligne) => {
-    const profil = profilDe(ligne)
+  lignes.flatMap((ligne) => {
+    const profil = profilExporte(ligne)
     return profil === null ? [] : [profil.utilisateurId]
   })
 
@@ -47,7 +50,7 @@ const membreAExporter =
     maintenant: Date,
   ) =>
   (ligne: LigneEquipe): MembreAExporter<LigneEquipe> => {
-    const profil = membreActuel(ligne) ? profilDe(ligne) : null
+    const profil = profilExporte(ligne)
     return {
       ligne: ligneExportee(ligne),
       contrat:
