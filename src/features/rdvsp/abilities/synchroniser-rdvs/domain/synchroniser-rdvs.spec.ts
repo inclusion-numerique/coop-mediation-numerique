@@ -293,6 +293,18 @@ describe('échec au milieu des lots', () => {
   })
 })
 
+describe('lots suivants après un échec', () => {
+  it('n’en planifie plus aucun après un plan qui n’a pu s’appliquer', async () => {
+    expect(
+      await synchroniserRdvs({
+        ...dependances,
+        listerRdvs: async () => success([rdvFixture(1, {}), rdvFixture(2, {})]),
+        appliquerPlan: async () => failure(panne),
+      })({ ...passe, tailleLot: 1 }),
+    ).toEqual(failure(panne))
+  })
+})
+
 describe('rapprochement des bénéficiaires', () => {
   it('rapproche les usagers créés ou mis à jour par chaque lot', async () => {
     expect(
@@ -461,6 +473,15 @@ describe('plan d’un lot de rendez-vous', () => {
         lieux: { created: 1, count: 1 },
       }),
     )
+  })
+
+  it('traite chaque rendez-vous une seule fois quand les lots en portent plusieurs', async () => {
+    const resultat = await synchroniserLot({
+      recus: [rdvFixture(1, {}), rdvFixture(2, {}), rdvFixture(3, {})],
+      tailleLot: 2,
+    })
+
+    expect(resultat).toMatchObject(success({ rdvs: { created: 3, count: 3 } }))
   })
 
   it('écarte ce qu’un lot précédent a déjà trouvé inchangé', async () => {
@@ -730,6 +751,49 @@ describe('lignes écrites depuis moins de cinq minutes', () => {
 
     expect(resultat).toMatchObject(
       success({ motifs: { ignored: 1 }, lieux: { ignored: 1 } }),
+    )
+  })
+
+  it('n’ignore qu’une fois un motif, un lieu et un usager récents portés par deux lots', async () => {
+    const resultat = await synchroniserLot({
+      recus: [
+        rdvFixture(1, {
+          participations: [
+            participationFixture(
+              1,
+              usagerFixture(200, { nom: NomExterne('Durand') }),
+              {},
+            ),
+          ],
+        }),
+        rdvFixture(2, {
+          participations: [
+            participationFixture(
+              2,
+              usagerFixture(200, { nom: NomExterne('Durand') }),
+              {},
+            ),
+          ],
+        }),
+      ],
+      connu: {
+        ...usagerConnu(usagerFixture(200, {})),
+        ecritsLe: {
+          ...etatVide.ecritsLe,
+          motifs: new Map([[MotifId(3), ilYAQuatreMinutes]]),
+          lieux: new Map([[LieuId(11), ilYAQuatreMinutes]]),
+          usagers: new Map([[UsagerId(200), ilYAQuatreMinutes]]),
+        },
+      },
+      tailleLot: 1,
+    })
+
+    expect(resultat).toMatchObject(
+      success({
+        motifs: { ignored: 1 },
+        lieux: { ignored: 1 },
+        usagers: { ignored: 1 },
+      }),
     )
   })
 

@@ -79,6 +79,7 @@ const refusDe = (erreur: ErreurRdvApi, email: boolean): RefusDeMiseAJour => {
   if (erreur._tag === 'AccesRefuse') return RefusDeMiseAJour('accesRefuse')
   return RefusDeMiseAJour(
     email &&
+      // Stryker disable next-line ConditionalExpression: seule l'indisponibilité de l'API porte un statut HTTP
       erreur._tag === 'ApiIndisponible' &&
       erreur.statusCode === STATUT_DU_REFUS_DE_L_EMAIL
       ? 'emailDejaConfirme'

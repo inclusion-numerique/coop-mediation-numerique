@@ -6,7 +6,9 @@ import {
   changementsTotaux,
   cumulerBilans,
   derive,
+  deriveDuModele,
   deriveTotale,
+  type ModeleSynchronise,
   totalChezRdv,
 } from './bilan-synchronisation'
 
@@ -50,6 +52,27 @@ describe('deriveTotale', () => {
 
     expect(total).toBe(6)
   })
+})
+
+describe('deriveDuModele', () => {
+  it.each<readonly [ModeleSynchronise, number]>([
+    ['rdvs', 4],
+    ['organisations', 4],
+    ['webhooks', 4],
+    ['users', 4],
+    ['lieux', 4],
+    ['motifs', 0],
+  ])(
+    'compte ou non les suppressions de %s comme un écart',
+    (modele, attendu) => {
+      expect(
+        deriveDuModele(modele, {
+          ...bilanSynchronisationVide,
+          [modele]: bilan({ deleted: 4 }),
+        }),
+      ).toBe(attendu)
+    },
+  )
 })
 
 describe('cumulerBilans', () => {

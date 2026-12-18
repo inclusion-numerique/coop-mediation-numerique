@@ -86,6 +86,58 @@ describe('présentation de la fiche d’un acteur', () => {
     expect(statutAffiche(statut)).toMatchObject({ libelle, severite })
   })
 
+  it('n’explique pas le statut d’un acteur actif', () => {
+    expect(statutAffiche({ _tag: 'Actif' })).toStrictEqual({
+      libelle: 'Actif',
+      severite: 'success',
+      explique: false,
+    })
+  })
+
+  it('explique le statut d’un acteur inactif', () => {
+    expect(statutAffiche({ _tag: 'JamaisActif' })).toStrictEqual({
+      libelle: 'Inactif',
+      severite: 'warning',
+      explique: true,
+    })
+  })
+
+  it('montre la date de l’invitation envoyée à un acteur', () => {
+    expect(
+      actionsDEquipe(
+        regardDuCoordinateur({
+          _tag: 'Invite',
+          invitationLe: new Date('2026-02-01'),
+        }),
+      ),
+    ).toStrictEqual({
+      inviter: false,
+      retirer: false,
+      invitationEnvoyeeLe: new Date('2026-02-01'),
+      archive: null,
+    })
+  })
+
+  it('ne donne aucun membre de l’équipe au regard d’un médiateur', () => {
+    expect(membreDeLEquipe({ _tag: 'Mediateur' })).toBeNull()
+  })
+
+  it('ne donne aucun membre de l’équipe pour un ancien membre', () => {
+    expect(
+      membreDeLEquipe(
+        regardDuCoordinateur({
+          _tag: 'AncienMembre',
+          depuis: new Date('2026-01-01'),
+          fin: new Date('2026-03-01'),
+        }),
+      ),
+    ).toBeNull()
+  })
+
+  it('ne donne aucun ancien membre pour un membre de l’équipe', () => {
+    expect(ancienMembreDe(regardDuCoordinateur(membre))).toBeNull()
+  })
+
   it('ne propose rien à un médiateur', () => {
     expect(actionsDEquipe({ _tag: 'Mediateur' })).toEqual({
       inviter: false,

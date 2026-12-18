@@ -17,11 +17,11 @@ export const signatureValide = ({
 
   const attendue = crypto
     .createHmac('sha256', secret)
-    .update(corpsBrut, 'utf8')
+    .update(corpsBrut)
     .digest('hex')
 
-  const recue = Buffer.from(signature, 'utf8')
-  const calculee = Buffer.from(attendue, 'utf8')
+  const recue = Buffer.from(signature)
+  const calculee = Buffer.from(attendue)
 
   return (
     recue.length === calculee.length && crypto.timingSafeEqual(recue, calculee)
