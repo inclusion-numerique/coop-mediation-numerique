@@ -201,7 +201,8 @@
           }
         },
         "noNestedTernary": "error",
-        "noMagicNumbers": "error"
+        "noMagicNumbers": "error",
+        "noExportedImports": "error"
       },
       "suspicious": {
         "noAsyncPromiseExecutor": "error",

@@ -14,7 +14,7 @@ import {
 } from 'react-day-picker'
 import { fr as francais } from 'react-day-picker/locale'
 
-export type { DateRange }
+export type { DateRange } from 'react-day-picker'
 
 const formatWeekdayName = (date: Date) =>
   format(date, 'EEEEE', { locale: fr }).toUpperCase()

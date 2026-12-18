@@ -1,6 +1,6 @@
 import '@/configuration/zod'
-import { onRouterTransitionStart, register } from '@/configuration/telemetry'
+import { register } from '@/configuration/telemetry'
 
 register()
 
-export { onRouterTransitionStart }
+export { onRouterTransitionStart } from '@/configuration/telemetry'
