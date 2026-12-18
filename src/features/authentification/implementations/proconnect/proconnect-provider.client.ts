@@ -3,7 +3,9 @@ import axios from 'axios'
 import type { TokenEndpointHandler } from 'next-auth/providers/oauth'
 import { environnementServeur } from '@/configuration/environnement/serveur'
 import { getServerUrl } from '@/configuration/projet/serveur'
+import { errorReporter } from '@/configuration/telemetry/serveur'
 import { telephoneEnregistrable } from '@/libraries/telephone'
+import { algorithmeDeSignature } from './algorithme-de-signature.transfer'
 import {
   proConnectClientId,
   proConnectHostname,
@@ -16,6 +18,17 @@ import {
 import { stateConcordant } from './state-concordant.middleware'
 
 const issuer = `https://${proConnectHostname}`
+
+const signalerLAlgorithme = (
+  jeton: 'id_token' | 'userinfo',
+  contenu: string,
+): void => {
+  errorReporter.captureMessage({
+    message: `Algorithme de signature ProConnect : ${jeton}`,
+    level: 'warn',
+    attributes: { jeton, algorithme: algorithmeDeSignature(contenu) },
+  })
+}
 
 export const ProConnectProvider = () =>
   ({
@@ -75,6 +88,7 @@ export const ProConnectProvider = () =>
           url: `${issuer}/api/v2/token`,
         })
 
+        signalerLAlgorithme('id_token', r.data.id_token)
         return { tokens: r.data }
       },
     } satisfies TokenEndpointHandler,
@@ -95,6 +109,7 @@ export const ProConnectProvider = () =>
               : '',
           },
         })
+        signalerLAlgorithme('userinfo', r.data)
         return profilProConnectDuJeton(r.data)
       },
     },
