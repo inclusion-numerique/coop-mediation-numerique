@@ -14,7 +14,7 @@ import {
   encodeSerializableState,
 } from '@/libraries/etat-encode'
 
-const taskExecutor = () => {
+const taskExecutor = (): Promise<unknown> => {
   const task = process.argv[2] as TaskName
   const input = process.argv[3] as EncodedState<unknown>
 
