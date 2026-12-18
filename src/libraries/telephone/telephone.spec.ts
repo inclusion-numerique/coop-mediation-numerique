@@ -27,4 +27,15 @@ describe('telephoneDisplayString', () => {
   it('returns an unrecognized value unchanged', () => {
     expect(telephoneDisplayString('poste 1234')).toBe('poste 1234')
   })
+
+  it.each(['+331020304051', '10102030405', '01020304056'])(
+    'ne recompose pas %s, qui n’a pas la longueur d’un numéro national',
+    (telephone) => {
+      expect(telephoneDisplayString(telephone)).toBe(telephone)
+    },
+  )
+
+  it('ne recompose pas en national un numéro précédé d’autres caractères', () => {
+    expect(telephoneDisplayString('x+33102030405')).toBe('+33 1 02 03 04 05')
+  })
 })

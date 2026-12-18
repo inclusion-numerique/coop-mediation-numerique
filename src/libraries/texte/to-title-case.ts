@@ -1,5 +1,4 @@
-// List of words to keep in lowercase unless they start the string
-const lowercaseWords = new Set([
+const MOTS_EN_MINUSCULE = new Set([
   'des',
   'de',
   'la',
@@ -15,11 +14,21 @@ const lowercaseWords = new Set([
   'quater',
 ])
 
-const splitters = new Set([' ', '-', "'", '*', '’', '(', ')', '[', ']'])
+const SEPARATEURS = /(\s|['()*[\]’-])/
 
 type ToTitleCaseOptions = {
-  noUpper?: boolean // Only lowercase relevent letter, never uppercase
+  noUpper?: boolean
 }
+
+const initiale = (mot: string, options?: ToTitleCaseOptions): string =>
+  options?.noUpper ? mot.charAt(0) : mot.charAt(0).toUpperCase()
+
+const enTitre =
+  (options?: ToTitleCaseOptions) =>
+  (mot: string, index: number): string =>
+    index !== 0 && MOTS_EN_MINUSCULE.has(mot.toLowerCase())
+      ? mot.toLowerCase()
+      : initiale(mot, options) + mot.slice(1).toLowerCase()
 
 export const toTitleCase: {
   (input: string, options?: ToTitleCaseOptions): string
@@ -28,28 +37,7 @@ export const toTitleCase: {
   (input: string | null, options?: ToTitleCaseOptions): string | null
   (input: string | undefined, options?: ToTitleCaseOptions): string | undefined
   (input: undefined | null, options?: ToTitleCaseOptions): undefined | null
-} = (input, options?: ToTitleCaseOptions) => {
-  if (input === null) return null as never
-  if (input === undefined) return undefined as never
-  // Split the input into words and process each one
-  const words = input.split(/(\s+|['()*[\]’-])/) // Include whitespace, special characters, and brackets in the split array to preserve them
-
-  return words
-    .map((word, index) => {
-      // Check if the word is one of the special lowercase words and not the first word
-      if (index !== 0 && lowercaseWords.has(word.toLowerCase())) {
-        return word.toLowerCase()
-      }
-
-      if (splitters.has(word)) {
-        return word // return the hyphen or apostrophe without modification
-      }
-
-      // Capitalize the first character and make the rest lowercase
-      return (
-        (options?.noUpper ? word.charAt(0) : word.charAt(0).toUpperCase()) +
-        word.slice(1).toLowerCase()
-      )
-    })
-    .join('') as never
-}
+} = (input, options?: ToTitleCaseOptions) =>
+  input == null
+    ? (input as never)
+    : (input.split(SEPARATEURS).map(enTitre(options)).join('') as never)

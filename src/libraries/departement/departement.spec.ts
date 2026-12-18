@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { CodeDepartement, CodeInsee } from '@/libraries/insee'
+import { CodeDepartement } from '@/libraries/insee'
 import {
   DEPARTEMENT_PAR_DEFAUT,
   departementConnu,
   departementDuCode,
   departementsDesCodesInsee,
+  NomDepartement,
 } from './departement'
-import { departementDeLActeur } from './departement-de-l-acteur'
 
 describe('département', () => {
   it('trouve un département du référentiel', () => {
@@ -50,28 +50,16 @@ describe('département', () => {
   it('a Paris pour département par défaut', () => {
     expect(DEPARTEMENT_PAR_DEFAUT).toBe(CodeDepartement('75'))
   })
-})
 
-describe('département de l’acteur', () => {
-  it('préfère le département de l’employeuse', () => {
-    expect(
-      departementDeLActeur({
-        employeuse: CodeInsee('15014'),
-        lieux: [CodeInsee('69123')],
-      }),
-    ).toBe('15')
+  it('écarte un code INSEE dont le département est hors du référentiel', () => {
+    expect(departementsDesCodesInsee(['20123'])).toEqual([])
   })
 
-  it('se replie sur le premier lieu d’activité', () => {
-    expect(
-      departementDeLActeur({
-        employeuse: null,
-        lieux: [CodeInsee('97411'), CodeInsee('69123')],
-      }),
-    ).toBe('974')
+  it('retire les blancs autour du nom d’un département', () => {
+    expect(NomDepartement('  Ain ')).toBe('Ain')
   })
 
-  it('n’a pas de département sans employeuse ni lieu', () => {
-    expect(departementDeLActeur({ employeuse: null, lieux: [] })).toBeNull()
+  it('refuse un nom de département blanc', () => {
+    expect(() => NomDepartement('  ')).toThrow()
   })
 })

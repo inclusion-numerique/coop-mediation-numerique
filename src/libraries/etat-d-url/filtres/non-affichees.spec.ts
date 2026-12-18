@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { suggestionsNonAffichees, trouveesNonAffichees } from './non-affichees'
+import {
+  optionsDe,
+  suggestionsNonAffichees,
+  trouveesNonAffichees,
+} from './non-affichees'
 
 const option = (value: string) => ({ value, label: value })
 
@@ -32,5 +36,25 @@ describe('options non affichées', () => {
 
   it('ne compte rien quand la recherche ne dit pas son total', () => {
     expect(trouveesNonAffichees([option('a'), option('b')])).toBe(0)
+  })
+
+  it('rend les options d’une liste', () => {
+    expect(optionsDe([option('a')])).toStrictEqual([option('a')])
+  })
+
+  it('rend les options d’une recherche qui dit son total', () => {
+    expect(optionsDe({ options: [option('a')], total: 3 })).toStrictEqual([
+      option('a'),
+    ])
+  })
+
+  it('ne compte jamais moins de zéro suggestion non affichée', () => {
+    expect(
+      suggestionsNonAffichees({
+        total: 1,
+        suggestions: [option('a'), option('b')],
+        choisies: [],
+      }),
+    ).toBe(0)
   })
 })

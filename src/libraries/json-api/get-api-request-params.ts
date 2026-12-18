@@ -15,11 +15,11 @@ export const getApiRequestParams = <
       error: ZodError
       params?: undefined
     } => {
-  const { searchParams } = request.nextUrl
-
-  const queryParams = transformJsonApiQueryParamsToObject(searchParams)
-
-  const parsed = queryParamsValidation.strict().safeParse(queryParams || {})
+  const parsed = queryParamsValidation
+    .strict()
+    .safeParse(
+      transformJsonApiQueryParamsToObject(request.nextUrl.searchParams),
+    )
 
   if (!parsed.success) {
     return {

@@ -77,7 +77,7 @@ export const changeObjectKeysCaseRecursive = <T, C extends CaseType>(
     ) as ChangeObjectKeysCaseRecursive<T, C>
   }
 
-  if (data && typeof data === 'object' && data !== null) {
+  if (typeof data === 'object' && data !== null) {
     return Object.fromEntries(
       Object.entries(data).map(([key, value]) => [
         changeCase(key),

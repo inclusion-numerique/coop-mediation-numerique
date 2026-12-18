@@ -17,7 +17,11 @@ const fichiersModifies =
   process.env.MUTATION_FICHIERS?.split('\n').filter(Boolean)
 
 export default {
-  plugins: ['@stryker-mutator/vitest-runner'],
+  plugins: [
+    '@stryker-mutator/vitest-runner',
+    './scripts/mutation/ignorer-les-marques.mjs',
+  ],
+  ignorers: ['marques'],
   testRunner: 'vitest',
   vitest: { configFile: 'vitest.mutation.config.ts' },
   mutate:

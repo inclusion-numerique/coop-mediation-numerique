@@ -1,14 +1,15 @@
 import { CodeInsee } from '@/libraries/insee'
-import { type Departement, departementDuCode } from './departement'
+import { type Departement, departementConnu } from './departement'
 import { departementDeLActeur } from './departement-de-l-acteur'
 
 export const getUserDepartement = (user: {
   emplois?: readonly { structure: { codeInsee: string | null } }[]
 }): Departement | null => {
   const code = departementDeLActeur({
-    employeuse: CodeInsee.safe(user.emplois?.at(0)?.structure.codeInsee ?? ''),
+    employeuse:
+      CodeInsee.schema.safeParse(user.emplois?.at(0)?.structure.codeInsee)
+        .data ?? null,
     lieux: [],
   })
-  const departement = code === null ? null : departementDuCode(code)
-  return departement?.success ? departement.data : null
+  return code && departementConnu(code)
 }

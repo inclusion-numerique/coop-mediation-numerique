@@ -3,6 +3,7 @@ import {
   AdresseIndisponible,
   lireLaReponse,
   requeteGeocodable,
+  searchAdresse,
   searchAdresses,
   siIndisponible,
   urlDeRecherche,
@@ -15,6 +16,14 @@ import {
 const reponse = (corps: unknown, status = 200) =>
   new Response(JSON.stringify(corps), { status })
 
+const quiTrouve = async () => Response.json(reponseAdresseTrouvee)
+
+const quiNeTrouveRien = async () => Response.json(reponseSansAdresse)
+
+const injoignable = async (): Promise<Response> => {
+  throw new TypeError('Failed to fetch')
+}
+
 describe('apiAdresse', () => {
   describe('requeteGeocodable', () => {
     it.each([
@@ -22,6 +31,7 @@ describe('apiAdresse', () => {
       'Évry-Courcouronnes',
       '12bis rue de la Paix',
       'abc',
+      'a'.repeat(200),
     ])('accepte « %s »', (requete) => {
       expect(requeteGeocodable(requete)).toBe(true)
     })
@@ -90,6 +100,16 @@ describe('apiAdresse', () => {
       ])
     })
 
+    it('rend une liste vide quand la réponse n’a pas de liste d’adresses', async () => {
+      expect(await lireLaReponse(reponse({}))).toEqual([])
+    })
+
+    it('donne le statut HTTP comme cause de l’indisponibilité', async () => {
+      await expect(
+        lireLaReponse(reponse({ message: 'erreur' }, 503)),
+      ).rejects.toThrow('Service d’adresse indisponible : HTTP 503')
+    })
+
     it('rend une liste vide quand rien ne correspond', async () => {
       expect(await lireLaReponse(reponse(reponseSansAdresse))).toEqual([])
     })
@@ -107,6 +127,48 @@ describe('apiAdresse', () => {
   describe('searchAdresses', () => {
     it('ne soumet pas une requête que la Base Adresse Nationale rejetterait', async () => {
       expect(await searchAdresses('[Non diffusible]')).toEqual([])
+    })
+
+    it('rend les adresses trouvées par le service', async () => {
+      expect(
+        await searchAdresses('1 rue de l’exemple', undefined, quiTrouve),
+      ).toHaveLength(1)
+    })
+
+    it('soumet la requête débarrassée de ses blancs', async () => {
+      expect(await searchAdresses('  abc', undefined, quiTrouve)).toHaveLength(
+        1,
+      )
+    })
+
+    it('signale un service injoignable', async () => {
+      await expect(
+        searchAdresses('1 rue de l’exemple', undefined, injoignable),
+      ).rejects.toThrow(
+        'Service d’adresse indisponible : TypeError: Failed to fetch',
+      )
+    })
+  })
+
+  describe('searchAdresse', () => {
+    it('rend la première adresse trouvée', async () => {
+      expect(
+        await searchAdresse('1 rue de l’exemple', quiTrouve),
+      ).toMatchObject({ properties: { id: '75119_0427_00021' } })
+    })
+
+    it('rend null quand rien ne correspond', async () => {
+      expect(
+        await searchAdresse('1 rue de l’exemple', quiNeTrouveRien),
+      ).toBeNull()
+    })
+  })
+
+  describe('AdresseIndisponible', () => {
+    it('se nomme pour être reconnue dans les rapports d’erreur', () => {
+      expect(new AdresseIndisponible('HTTP 503').name).toBe(
+        'AdresseIndisponible',
+      )
     })
   })
 

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { actionBuilder as baseActionBuilder } from './action-builder'
 import { withInput } from './middlewares'
+import { ServerActionError } from './result'
 
 const errorReporter = createNoopReporter()
 
@@ -81,5 +82,46 @@ describe('actionBuilder', () => {
     })
 
     await expect(action()).rejects.toBe(redirect)
+  })
+
+  it('réussit sans donnée quand le handler ne rend rien', async () => {
+    const action = actionBuilder().execute(async () => undefined)
+
+    expect(await action()).toStrictEqual({ success: true, data: undefined })
+  })
+
+  it('réussit sans donnée quand le handler rend null', async () => {
+    const action = actionBuilder().execute(async () => null)
+
+    expect(await action()).toStrictEqual({ success: true, data: undefined })
+  })
+
+  it('rend tel quel un résultat d’action rendu par le handler', async () => {
+    const action = actionBuilder().execute(async () =>
+      ServerActionError<'Introuvable'>('Introuvable'),
+    )
+
+    expect(await action()).toEqual({
+      success: false,
+      error: { code: 'Introuvable' },
+    })
+  })
+
+  it('enveloppe un objet rendu par le handler qui n’est pas un résultat', async () => {
+    const action = actionBuilder().execute(async () => ({ nom: 'Piaf' }))
+
+    expect(await action()).toEqual({ success: true, data: { nom: 'Piaf' } })
+  })
+
+  it('transmet au handler le contexte de chaque middleware', async () => {
+    const action = actionBuilder()
+      .use(async (_ctx, _rawInput, next) => next({ premier: 1 }))
+      .use(async (_ctx, _rawInput, next) => next({ second: 2 }))
+      .execute(async (ctx) => ctx)
+
+    expect(await action()).toEqual({
+      success: true,
+      data: { premier: 1, second: 2 },
+    })
   })
 })
