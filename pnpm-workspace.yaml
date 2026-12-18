@@ -36,8 +36,11 @@ allowBuilds:
   "@parcel/watcher": false
   "@scarf/scarf": false
   core-js-pure: false
+  cpu-features: false
+  protobufjs: false
   puppeteer: false
   yarn: false
+  ssh2: false
   vnu-jar: false
   vue-demi: false
 
