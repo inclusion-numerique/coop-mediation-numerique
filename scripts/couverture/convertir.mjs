@@ -5,7 +5,7 @@ import { createCoverageMap } from '@vitest/istanbul-lib-coverage'
 import { create, createContext } from '@vitest/istanbul-lib-report'
 import convert from 'ast-v8-to-istanbul'
 import { parseAstAsync } from 'vitest/node'
-import { FICHIERS_COUVERTS, FICHIERS_EXCLUS } from './perimetre.mjs'
+import { FICHIERS_COUVERTS, FICHIERS_EXCLUS } from './perimetre.ts'
 
 const [dossierV8, dossierDuRapport] = process.argv.slice(2)
 

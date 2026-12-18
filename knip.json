@@ -14,7 +14,7 @@
   "project": [
     "src/**/*.{ts,tsx,scss,sass,mdx}!",
     "e2e/**/*.ts",
-    "scripts/**/*.mjs",
+    "scripts/**/*.{mjs,ts}",
     "docs/*.{mjs,astro}",
     "docs/composants/*.astro",
     "prisma/**/*.prisma"
