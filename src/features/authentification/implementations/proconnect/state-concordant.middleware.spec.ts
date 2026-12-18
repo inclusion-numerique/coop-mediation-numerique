@@ -14,6 +14,10 @@ describe('state du retour de ProConnect', () => {
     expect(stateConcordant({ recu: 'abc', attendu: undefined })).toBe(false)
   })
 
+  it('ne concorde pas quand ni le navigateur ni le retour n’en ont', () => {
+    expect(stateConcordant({ recu: undefined, attendu: undefined })).toBe(false)
+  })
+
   it('ne concorde pas quand le retour n’en porte pas', () => {
     expect(stateConcordant({ recu: undefined, attendu: 'abc' })).toBe(false)
   })

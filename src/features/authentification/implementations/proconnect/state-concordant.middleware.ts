@@ -4,4 +4,4 @@ export const stateConcordant = ({
 }: {
   readonly recu: string | undefined
   readonly attendu: string | undefined
-}): boolean => recu !== undefined && attendu !== undefined && recu === attendu
+}): boolean => attendu !== undefined && recu === attendu
