@@ -75,9 +75,9 @@ son entrée et rend la valeur brandée, ou lève une exception.
 - Toute propriété d'un type du domaine est `readonly`, et le domaine ne
   modifie aucune valeur : il en rend une nouvelle.
 
-Le linter vérifie ces trois points sur le domaine. Les fichiers qui portent
-encore des `null` sont listés en exception de la règle, et en sortent feature
-par feature.
+Le linter vérifie ces trois points sur le domaine. Des fichiers du domaine
+portent encore des `null` : ils sont exclus de la règle sur `null`. Retirer ces
+`null` et leurs exclusions : cible à atteindre, ticket à ouvrir.
 
 ### Le domaine est pur
 
