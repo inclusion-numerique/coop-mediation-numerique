@@ -7,12 +7,13 @@ import {
   type AdresseCourante,
   composerLEtat,
   pagination,
+  TAILLES_DE_PAGE_COURANTES,
 } from '@/libraries/etat-d-url'
 
 export type ParametresDeLaListe = AdresseCourante['parametres']
 
 export const paginationDeLEquipe = pagination({
-  lignes: [10, 20, 50, 100],
+  lignes: TAILLES_DE_PAGE_COURANTES,
   parDefaut: 50,
 })
 

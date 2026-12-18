@@ -1,5 +1,8 @@
 import { createHash } from 'node:crypto'
 
+const CODE_DE_LA_LETTRE_A = 97
+const LETTRES_DE_L_ALPHABET = 26
+
 export const MAX_NAMESPACE_LENGTH = 14
 
 export const BRANCH_SUFFIX_LENGTH = 6
@@ -23,7 +26,11 @@ export const branchSuffix = (branch: string) =>
       .digest()
       .subarray(0, BRANCH_SUFFIX_LENGTH),
   ]
-    .map((byte) => String.fromCodePoint(97 + (byte % 26)))
+    .map((byte) =>
+      String.fromCodePoint(
+        CODE_DE_LA_LETTRE_A + (byte % LETTRES_DE_L_ALPHABET),
+      ),
+    )
     .join('')
 
 export const computeBranchNamespace = (branch: string) =>

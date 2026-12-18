@@ -119,6 +119,10 @@ export type {
 } from './relances/destinataire-de-relance'
 export { JAMAIS, type Jalon, jalon } from './relances/jalon'
 export {
+  DEUXIEME_RELANCE_EN_JOURS,
+  PREMIERE_RELANCE_EN_JOURS,
+} from './relances/paliers'
+export {
   type PalierDeRelance,
   type PhaseDeRelance,
   Relance,

@@ -202,6 +202,7 @@ Biome refuses `let`, `else`, every loop and `as` (but `as const`) in production 
 - Zero mutation — spread or functional methods
 - Declarative data tables over if/else cascades
 - Extract for naming (the "what"), not for size
+- Name every number but the obvious ones Biome admits (0, 1…) by what it means, outside tests, stories, fixtures and steps (Biome `noMagicNumbers`); durations start from `@/libraries/date`
 
 ## Coding Conventions
 

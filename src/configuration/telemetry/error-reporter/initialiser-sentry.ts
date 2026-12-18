@@ -3,6 +3,8 @@ import { environnementClient } from '@/configuration/environnement'
 import { BRUIT_DU_NAVIGATEUR } from './bruit-du-navigateur'
 import { PROTECTION_DES_DONNEES } from './protection-des-donnees'
 
+const TAUX_D_ECHANTILLONNAGE_PAR_DEFAUT = 0.01
+
 // Routes à ignorer pour le tracing (haut volume, peu d'intérêt)
 const ignoredTraceRoutes = [
   '/monitoring', // tunnel Sentry
@@ -36,8 +38,7 @@ export const initialiserSentry = (): void => {
         return 0
       }
 
-      // Sample rate bas par défaut (1%)
-      return 0.01
+      return TAUX_D_ECHANTILLONNAGE_PAR_DEFAUT
     },
   })
 }

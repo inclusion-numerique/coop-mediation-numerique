@@ -30,7 +30,9 @@ import type {
 } from '../../domain/liste-des-beneficiaires'
 import type { ListerBeneficiaires } from '../../domain/ports'
 
-const DEFAULT_PAGE_SIZE = PageSize(20)
+const LIGNES_PAR_PAGE_PAR_DEFAUT = 20
+
+const DEFAULT_PAGE_SIZE = PageSize(LIGNES_PAR_PAGE_PAR_DEFAUT)
 
 const orderByFor: Record<
   ColonneTriableDesBeneficiaires,

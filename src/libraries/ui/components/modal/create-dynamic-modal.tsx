@@ -3,6 +3,9 @@
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import { create } from 'zustand'
 
+const TENTATIVES_D_OUVERTURE_AVANT_ECHEC = 25
+const DELAI_ENTRE_DEUX_TENTATIVES_D_OUVERTURE_EN_MS = 200
+
 type DynamicModalState<T> = {
   state: T
   setState: (state: T) => void
@@ -33,20 +36,21 @@ export const createDynamicModal = <T,>({
     const setState = useModalStore((state) => state.setState)
     return (openState: T) => {
       setState(openState)
-      // Sometimes dsfr has not bound the modal yet, and open() fails.
-      // We want to retry 25 times before failing, with a 200ms delay
       const openIfBound = (retries: number) => {
         try {
           createModalReturn.open()
         } catch (error) {
           if (retries > 0) {
-            setTimeout(() => openIfBound(retries - 1), 200)
+            setTimeout(
+              () => openIfBound(retries - 1),
+              DELAI_ENTRE_DEUX_TENTATIVES_D_OUVERTURE_EN_MS,
+            )
             return
           }
           throw error
         }
       }
-      openIfBound(25)
+      openIfBound(TENTATIVES_D_OUVERTURE_AVANT_ECHEC)
     }
   }
 

@@ -199,7 +199,8 @@
             "style": "type"
           }
         },
-        "noNestedTernary": "error"
+        "noNestedTernary": "error",
+        "noMagicNumbers": "error"
       },
       "suspicious": {
         "noAsyncPromiseExecutor": "error",
@@ -396,6 +397,19 @@
         "rules": {
           "performance": {
             "noDelete": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/libraries/ban/reponses-de-l-api-adresse.ts",
+        "src/libraries/etat-d-url/definition/tailles-de-page.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "off"
           }
         }
       }

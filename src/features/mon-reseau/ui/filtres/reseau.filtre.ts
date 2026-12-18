@@ -1,5 +1,9 @@
 import type { AdresseCourante } from '@/libraries/etat-d-url'
-import { filtreDeRecherche, pagination } from '@/libraries/etat-d-url'
+import {
+  filtreDeRecherche,
+  pagination,
+  TAILLES_DE_PAGE_COURANTES,
+} from '@/libraries/etat-d-url'
 import { CodeInsee } from '@/libraries/insee'
 
 export const filtreDesCommunesDuReseau = filtreDeRecherche({
@@ -9,9 +13,13 @@ export const filtreDesCommunesDuReseau = filtreDeRecherche({
   schema: CodeInsee.schema,
 })
 
+const LIGNES_PAR_DEFAUT = 20
+
 export const paginationDuReseau = pagination({
-  lignes: [20, 50, 100],
-  parDefaut: 20,
+  lignes: TAILLES_DE_PAGE_COURANTES.filter(
+    (lignes) => lignes >= LIGNES_PAR_DEFAUT,
+  ),
+  parDefaut: LIGNES_PAR_DEFAUT,
 })
 
 export type ParametresDuReseau = AdresseCourante['parametres']

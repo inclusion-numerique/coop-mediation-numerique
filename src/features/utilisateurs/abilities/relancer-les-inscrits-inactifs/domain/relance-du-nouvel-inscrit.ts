@@ -1,4 +1,8 @@
-import type { PalierDeRelance } from '@/features/utilisateurs/domain'
+import {
+  DEUXIEME_RELANCE_EN_JOURS,
+  type PalierDeRelance,
+  PREMIERE_RELANCE_EN_JOURS,
+} from '@/features/utilisateurs/domain'
 
 export type BienDemarrer = {
   readonly _tag: 'BienDemarrer'
@@ -16,12 +20,12 @@ export type RelanceDuNouvelInscrit = BienDemarrer | RelanceDuCompte
 export const relanceDuNouvelInscrit = (
   palier: PalierDeRelance,
 ): RelanceDuNouvelInscrit => {
-  if (palier === 7) {
+  if (palier === PREMIERE_RELANCE_EN_JOURS) {
     return { _tag: 'BienDemarrer', palier }
   }
   return {
     _tag: 'RelanceDuCompte',
     palier,
-    moisDepuisLInscription: palier === 30 ? 1 : 2,
+    moisDepuisLInscription: palier === DEUXIEME_RELANCE_EN_JOURS ? 1 : 2,
   }
 }

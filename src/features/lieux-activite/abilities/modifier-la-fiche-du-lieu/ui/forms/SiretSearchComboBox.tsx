@@ -1,6 +1,7 @@
 import { addresseFromParts } from '@/libraries/adresse'
 import type { ComboBoxData } from '@/libraries/formulaire/fields-components'
 import { inject } from '@/libraries/nextjs/injection'
+import { RECHERCHE_MIN_LENGTH } from '@/libraries/saisie'
 import type { OptionsData } from '@/libraries/ui/primitives'
 import {
   type EtablissementTrouve,
@@ -16,7 +17,7 @@ const itemToKey = (item: EtablissementTrouve): string =>
 const loadSuggestions = async (
   input: string,
 ): Promise<{ items: EtablissementTrouve[] }> => {
-  if (input.length < 3) {
+  if (input.length < RECHERCHE_MIN_LENGTH) {
     return { items: [] }
   }
 

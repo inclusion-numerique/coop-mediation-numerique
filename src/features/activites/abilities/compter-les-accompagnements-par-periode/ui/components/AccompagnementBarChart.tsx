@@ -12,10 +12,21 @@ import {
 } from 'recharts'
 import { pointsDuGraphique } from '../presenters/points-du-graphique.presenter'
 
-const GRADUATION = { fontSize: '0.75rem', fill: 'var(--text-mention-grey)' }
+const VALEUR_D_UN_K = 1000
+const BARRES_AU_DELA_DESQUELLES_ELLES_S_AMINCISSENT = 18
+const LARGEUR_D_UNE_BARRE = 20
+const LARGEUR_D_UNE_BARRE_AMINCIE = 16
+const ARRONDI_DU_HAUT_D_UNE_BARRE = 4
+const BARRES_AU_DELA_DESQUELLES_LES_VALEURS_RAPETISSENT = 12
+const TAILLE_DES_VALEURS = 12
+const TAILLE_DES_VALEURS_RAPETISSEES = 10
 
-const graduation = (valeur: number): string =>
-  valeur >= 1000 ? `${(valeur / 1000).toFixed(1)}k` : valeur.toString()
+const enMilliers = (nombre: number): string =>
+  nombre >= VALEUR_D_UN_K
+    ? `${(nombre / VALEUR_D_UN_K).toFixed(1)}k`
+    : nombre.toString()
+
+const GRADUATION = { fontSize: '0.75rem', fill: 'var(--text-mention-grey)' }
 
 const CustomTooltip = ({ active, payload, label }: TooltipContentProps) =>
   active &&
@@ -58,7 +69,11 @@ export const AccompagnementBarChart = ({
         responsive
         data={displayData}
         margin={{ top: 15, right: 10, left: 0, bottom: 0 }}
-        barSize={displayData.length > 18 ? 16 : 20}
+        barSize={
+          displayData.length > BARRES_AU_DELA_DESQUELLES_ELLES_S_AMINCISSENT
+            ? LARGEUR_D_UNE_BARRE_AMINCIE
+            : LARGEUR_D_UNE_BARRE
+        }
       >
         <CartesianGrid
           horizontal
@@ -84,21 +99,30 @@ export const AccompagnementBarChart = ({
           allowDecimals={false}
           {...(isEmpty ? { domain: [0, 1] } : {})}
           tick={GRADUATION}
-          tickFormatter={(value) => (isEmpty ? '' : graduation(value))}
+          tickFormatter={(value) => (isEmpty ? '' : enMilliers(value))}
         />
         {!isEmpty && <Tooltip content={CustomTooltip} />}
         <Bar
           dataKey="count"
           isAnimationActive={isAnimationActive}
           fill={isEmpty ? 'var(--blue-france-975-75)' : '#6a6af4'}
-          radius={[4, 4, 0, 0]}
+          radius={[
+            ARRONDI_DU_HAUT_D_UNE_BARRE,
+            ARRONDI_DU_HAUT_D_UNE_BARRE,
+            0,
+            0,
+          ]}
         >
           {!isEmpty && (
             <LabelList
               dataKey="count"
               position="top"
               style={{
-                fontSize: displayData.length > 12 ? 10 : 12,
+                fontSize:
+                  displayData.length >
+                  BARRES_AU_DELA_DESQUELLES_LES_VALEURS_RAPETISSENT
+                    ? TAILLE_DES_VALEURS_RAPETISSEES
+                    : TAILLE_DES_VALEURS,
                 fontWeight: 'bold',
                 fill: 'var(--text-default-grey)',
               }}
@@ -107,10 +131,7 @@ export const AccompagnementBarChart = ({
                 if (!count) {
                   return ''
                 }
-                if (count >= 1000) {
-                  return `${(count / 1000).toFixed(1)}k`
-                }
-                return count.toString()
+                return enMilliers(count)
               }}
             />
           )}

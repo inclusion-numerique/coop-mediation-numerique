@@ -63,9 +63,11 @@ const cheminExact = (chemin) =>
 const cibleDansSrc = (nom) =>
   /[.][a-z]+$/.test(nom) ? cheminExact(`src/${nom}`) : `^src/${nom}/`
 
+const PREFIXE_DES_MODULES_DE_NODE = 'node:'
+
 const cible = (nom) => {
-  if (nom.startsWith('node:')) {
-    return `^(?:node:)?${nom.slice(5)}$`
+  if (nom.startsWith(PREFIXE_DES_MODULES_DE_NODE)) {
+    return `^(?:node:)?${nom.slice(PREFIXE_DES_MODULES_DE_NODE.length)}$`
   }
   return /^(?:libraries|configuration|features|generated|styles)\//.test(nom)
     ? cibleDansSrc(nom)

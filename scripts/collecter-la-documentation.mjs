@@ -16,6 +16,11 @@ const INFRASTRUCTURE = 'infrastructure'
 const ANALYSE_DES_BUNDLES = '.next/diagnostics/analyze'
 const BASE = process.env.BASE ?? ''
 
+const OCTETS_PAR_KIO = 1024
+const OCTETS_PAR_MIO = OCTETS_PAR_KIO * OCTETS_PAR_KIO
+const SORTIE_MAXIMALE_D_UNE_GENERATION_EN_MIO = 256
+const SORTIE_MAXIMALE_D_UNE_COMMANDE_EN_MIO = 64
+
 const lire = (chemin) => readFileSync(chemin, 'utf8')
 
 const sousDossiers = (dossier) =>
@@ -131,7 +136,7 @@ const depcruise = async (arguments_) =>
   (
     await promisify(execFile)('node_modules/.bin/depcruise', arguments_, {
       encoding: 'utf8',
-      maxBuffer: 256 * 1024 * 1024,
+      maxBuffer: SORTIE_MAXIMALE_D_UNE_GENERATION_EN_MIO * OCTETS_PAR_MIO,
     })
   ).stdout
 
@@ -324,7 +329,7 @@ const licencesDeProduction = () =>
   JSON.parse(
     spawnSync('pnpm', ['--silent', 'licenses', 'list', '--prod', '--json'], {
       encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
+      maxBuffer: SORTIE_MAXIMALE_D_UNE_COMMANDE_EN_MIO * OCTETS_PAR_MIO,
     }).stdout,
   )
 
@@ -357,7 +362,7 @@ const pageDesLicences = () => ({
 const sortieDe = (commande, arguments_, options = {}) => {
   const { status, stdout, stderr } = spawnSync(commande, arguments_, {
     encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
+    maxBuffer: SORTIE_MAXIMALE_D_UNE_COMMANDE_EN_MIO * OCTETS_PAR_MIO,
     ...options,
   })
   if (status !== 0) {
@@ -530,7 +535,7 @@ const plusGrosContributeurs = (morceaux) =>
     .slice(0, CONTRIBUTEURS_AFFICHES)
 
 const enKo = (octets) =>
-  `${Math.round(octets / 1024).toLocaleString('fr-FR')} Ko`
+  `${Math.round(octets / OCTETS_PAR_KIO).toLocaleString('fr-FR')} Ko`
 
 const pageDesBundles = async () => {
   const resumes = JSON.parse(
@@ -674,7 +679,7 @@ const ecrirePage = async ({ slug, contenu }) => {
 const rapportDesImports = () =>
   spawnSync('pnpm', ['--silent', 'lint:imports', '--output-type', 'err-html'], {
     encoding: 'utf8',
-    maxBuffer: 256 * 1024 * 1024,
+    maxBuffer: SORTIE_MAXIMALE_D_UNE_GENERATION_EN_MIO * OCTETS_PAR_MIO,
   }).stdout
 
 await Promise.all([

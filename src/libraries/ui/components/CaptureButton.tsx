@@ -55,7 +55,7 @@ export const CaptureButton = ({
       return
     }
     const canvas = await sansLesElementsExclus(captureRef.current)
-    canvas.toBlob(downloadCapture(captureName, includeDate), 'image/png', 1.0)
+    canvas.toBlob(downloadCapture(captureName, includeDate), 'image/png')
   }
 
   const nom = `${title} (PNG)`

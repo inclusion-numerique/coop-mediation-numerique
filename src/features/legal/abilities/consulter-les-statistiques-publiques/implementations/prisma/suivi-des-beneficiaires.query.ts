@@ -1,5 +1,9 @@
 import { prismaClient } from '@/configuration/prisma'
 
+import { POURCENTAGE_DE_L_ENSEMBLE } from '@/libraries/proportions'
+
+const PRECISION_AU_DIXIEME = 10
+
 const getAccompagnementsDesBeneficiairesSuivis = async () => {
   const { _count, _sum } = await prismaClient.beneficiaire.aggregate({
     where: {
@@ -52,8 +56,11 @@ const getPercentage = (
 ) =>
   totalMediateurs === 0
     ? 0
-    : Math.round((mediateursAvecBeneficiairesCount / totalMediateurs) * 1000) /
-      10
+    : Math.round(
+        (mediateursAvecBeneficiairesCount / totalMediateurs) *
+          POURCENTAGE_DE_L_ENSEMBLE *
+          PRECISION_AU_DIXIEME,
+      ) / PRECISION_AU_DIXIEME
 
 export const suiviDesBeneficiaires = async () => {
   const [

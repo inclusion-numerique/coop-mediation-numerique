@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { HttpStatusCode } from 'axios'
 import { brevoActif } from '@/configuration/brevo'
 import { signaler } from '@/configuration/telemetry/serveur'
 import {
@@ -16,12 +16,13 @@ const CONTACT_ABSENT_DE_LA_LISTE =
   'Contact already removed from list and/or does not exist'
 
 const estIntrouvable = (erreur: unknown): boolean =>
-  axios.isAxiosError(erreur) && erreur.response?.status === 404
+  axios.isAxiosError(erreur) &&
+  erreur.response?.status === HttpStatusCode.NotFound
 
 const estAbsentDeLaListe = (erreur: unknown): boolean =>
   estIntrouvable(erreur) ||
   (axios.isAxiosError(erreur) &&
-    erreur.response?.status === 400 &&
+    erreur.response?.status === HttpStatusCode.BadRequest &&
     erreur.response.data?.message === CONTACT_ABSENT_DE_LA_LISTE)
 
 const effacerLeContact = brevoApiThrottle((courriel: string) =>

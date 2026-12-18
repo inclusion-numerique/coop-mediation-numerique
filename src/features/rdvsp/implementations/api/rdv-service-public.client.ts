@@ -1,4 +1,4 @@
-import axios, { type AxiosRequestConfig } from 'axios'
+import axios, { type AxiosRequestConfig, HttpStatusCode } from 'axios'
 import type { z } from 'zod'
 import {
   type Failure,
@@ -88,17 +88,23 @@ const erreurDe = (
     ? (erreur.response?.status ?? 0)
     : 0
 
-  if (statusCode === 401) {
+  if (statusCode === HttpStatusCode.Unauthorized) {
     return JetonRevoque(agentId)
   }
 
-  if (statusCode === 404 && cheminsDuCompte.includes(chemin)) {
+  if (
+    statusCode === HttpStatusCode.NotFound &&
+    cheminsDuCompte.includes(chemin)
+  ) {
     return AgentSupprime(chemin)
   }
 
-  return statusCode === 403
+  return statusCode === HttpStatusCode.Forbidden
     ? AccesRefuse(chemin, organisationId ?? null)
-    : ApiIndisponible(statusCode === 0 ? 500 : statusCode, messageDe(erreur))
+    : ApiIndisponible(
+        statusCode === 0 ? HttpStatusCode.InternalServerError : statusCode,
+        messageDe(erreur),
+      )
 }
 
 const analyser = <T>(
@@ -410,7 +416,7 @@ export const rdvServicePublicApi = ({
 
       if (!reponse.success) {
         return reponse.error._tag === 'ApiIndisponible' &&
-          reponse.error.statusCode === 404
+          reponse.error.statusCode === HttpStatusCode.NotFound
           ? success(null)
           : reponse
       }
@@ -490,7 +496,7 @@ export const rdvServicePublicApi = ({
 
       if (!reponse.success) {
         return reponse.error._tag === 'ApiIndisponible' &&
-          reponse.error.statusCode === 404
+          reponse.error.statusCode === HttpStatusCode.NotFound
           ? failure(RdvIntrouvable(id))
           : reponse
       }

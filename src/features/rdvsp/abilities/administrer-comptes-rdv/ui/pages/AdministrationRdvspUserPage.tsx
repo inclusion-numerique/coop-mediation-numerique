@@ -1,5 +1,8 @@
 import Badge from '@codegouvfr/react-dsfr/Badge'
-import { dateAsDayAndTimeInTimeZone } from '@/libraries/date'
+import {
+  dateAsDayAndTimeInTimeZone,
+  MILLISECONDES_PAR_SECONDE,
+} from '@/libraries/date'
 import {
   ContenuPrincipal,
   SkipLinksPortal,
@@ -175,7 +178,7 @@ export const AdministrationRdvspUserPage = ({
                           Math.round(
                             (lastSync.ended.getTime() -
                               lastSync.started.getTime()) /
-                              1000,
+                              MILLISECONDES_PAR_SECONDE,
                           ),
                         )}s`
                       : 'En cours, la synchronisation peut prendre jusqu’a 2 minutes...',

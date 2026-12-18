@@ -7,6 +7,8 @@ import type {
   InformationDAcces,
 } from '../labels/fiches/fiche-outil.labels'
 
+const DUREE_DE_LA_CONFIRMATION_DE_COPIE_EN_MS = 2000
+
 export const AccessInfoShare = ({
   how,
   info,
@@ -16,7 +18,7 @@ export const AccessInfoShare = ({
   const [copied, setCopied] = useState(false)
   const onCopy = () => {
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    setTimeout(() => setCopied(false), DUREE_DE_LA_CONFIRMATION_DE_COPIE_EN_MS)
     navigator.clipboard.writeText(info.link).catch()
   }
 

@@ -1,3 +1,4 @@
+import { MILLISECONDES_PAR_HEURE } from '@/libraries/date'
 import { failure, type Result, success } from '@/libraries/result'
 import {
   type CoordinateurId,
@@ -13,7 +14,7 @@ import { RaisonDEcart } from './raison-d-ecart'
 
 const PLAFOND_D_ENVOIS_EN_VINGT_QUATRE_HEURES = 200
 
-const DELAI_ENTRE_DEUX_ENVOIS_EN_MS = 60 * 60 * 1000
+const DELAI_ENTRE_DEUX_ENVOIS_EN_MS = MILLISECONDES_PAR_HEURE
 
 type EnvoisRecents = {
   readonly depuisVingtQuatreHeures: number

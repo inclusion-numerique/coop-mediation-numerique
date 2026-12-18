@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { isBrowser } from '@/libraries/navigateur'
 
+const DELAI_AVANT_DE_VERIFIER_LA_LIAISON_EN_MS = 200
+
 /**
  * DSFR Modal need to be bound by dsfr js lib before being used.
  * This hooks allow to wait for the binding on first load before rendering.
@@ -45,7 +47,7 @@ export const useDsfrModalIsBound = (
             // The open() function does not work immediately and we have to wait a bit
             setTimeout(() => {
               setBound(dialog.dataset['frJsModal'] === 'true')
-            }, 200)
+            }, DELAI_AVANT_DE_VERIFIER_LA_LIAISON_EN_MS)
           })
           observer.observe(element, {
             attributes: true,

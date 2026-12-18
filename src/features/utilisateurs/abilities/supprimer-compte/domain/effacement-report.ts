@@ -2,6 +2,8 @@ import { z } from 'zod'
 import { defineModel, type Model } from '@/libraries/model'
 import type { EchecTechnique } from '@/libraries/result'
 
+const RAISON_D_ECHEC_MAX_LENGTH = 500
+
 const effacementSteps = [
   'PortefeuilleBeneficiaires',
   'NotesAccompagnements',
@@ -25,14 +27,19 @@ export const ErasedCount = defineModel(
 export type ErasedCount = Model.TypeOf<typeof ErasedCount>
 
 export const FailureReason = defineModel(
-  z.string().trim().min(1).max(500).brand('FailureReason'),
+  z
+    .string()
+    .trim()
+    .min(1)
+    .max(RAISON_D_ECHEC_MAX_LENGTH)
+    .brand('FailureReason'),
 )
 export type FailureReason = Model.TypeOf<typeof FailureReason>
 
 const SANS_MESSAGE = FailureReason('Erreur sans message')
 
 export const failureReasonOf = ({ cause }: EchecTechnique): FailureReason =>
-  FailureReason.safe(cause.slice(0, 500)) ?? SANS_MESSAGE
+  FailureReason.safe(cause.slice(0, RAISON_D_ECHEC_MAX_LENGTH)) ?? SANS_MESSAGE
 
 export type StepResult =
   | {

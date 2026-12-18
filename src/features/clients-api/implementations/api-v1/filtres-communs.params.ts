@@ -9,13 +9,15 @@ const identifiantsSaisis = (
   return saisie ? saisie.split(',') : []
 }
 
+const NOMBRE_MAXIMAL_D_IDENTIFIANTS_FILTRES = 100
+
 export const IdsValidation = z
   .union([z.string(), z.array(z.string())])
   .optional()
   .transform(identifiantsSaisis)
   .transform((arr) => arr.map((s) => s.trim()).filter(Boolean))
   .transform((arr) => Array.from(new Set(arr)))
-  .pipe(z.array(z.guid()).max(100))
+  .pipe(z.array(z.guid()).max(NOMBRE_MAXIMAL_D_IDENTIFIANTS_FILTRES))
   .default([])
 
 export const FiltreDeDatesValidation = z

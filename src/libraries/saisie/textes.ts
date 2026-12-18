@@ -2,7 +2,9 @@ import { z } from 'zod'
 
 const TEXTE_COURT_MAX_LENGTH = 500
 
-const RECHERCHE_MAX_LENGTH = 100
+export const RECHERCHE_MAX_LENGTH = 100
+
+export const RECHERCHE_MIN_LENGTH = 3
 
 export const TexteCourt = z
   .string()

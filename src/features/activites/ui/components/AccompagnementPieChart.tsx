@@ -3,6 +3,9 @@
 import { Cell, Pie, PieChart, Tooltip, type TooltipProps } from 'recharts'
 import { numberToPercentage, numberToString } from '@/libraries/nombre'
 
+const DEMI_CERCLE_EN_DEGRES = 180
+const CERCLE_COMPLET_EN_DEGRES = 360
+
 type PieData = { label: string; count: number; proportion: number }
 
 const CustomTooltip = ({
@@ -78,8 +81,8 @@ export const AccompagnementPieChart = ({
           cy={half ? '100%' : '50%'}
           innerRadius={size / 2 - width}
           outerRadius={size / 2}
-          startAngle={half ? 180 : 0}
-          endAngle={half ? 0 : 360}
+          startAngle={half ? DEMI_CERCLE_EN_DEGRES : 0}
+          endAngle={half ? 0 : CERCLE_COMPLET_EN_DEGRES}
         >
           {isEmpty ? (
             <Cell fill="var(--blue-france-975-75)" />

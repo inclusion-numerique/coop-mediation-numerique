@@ -1,0 +1,2 @@
+export const LATITUDE_MAXIMALE = 90
+export const LONGITUDE_MAXIMALE = 180

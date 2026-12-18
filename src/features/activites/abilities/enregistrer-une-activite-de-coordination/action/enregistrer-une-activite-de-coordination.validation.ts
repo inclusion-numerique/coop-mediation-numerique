@@ -27,6 +27,11 @@ import {
 } from '../../../domain'
 import type { SaisieDeCoordination } from '../domain'
 
+const NOMBRE_MAXIMAL_DE_TAGS = 100
+const NOMBRE_MAXIMAL_DE_CHOIX = 100
+const NOMBRE_MAXIMAL_DE_STRUCTURES_PARTENAIRES = 100
+const EFFECTIF_MAXIMAL = 1_000_000
+
 const AUTRE = z.literal('Autre')
 
 const avecAutre = <S extends z.ZodType>(valeur: S) => z.union([valeur, AUTRE])
@@ -36,7 +41,7 @@ const texte = TexteCourt.nullish()
 const commun = {
   id: z.guid().nullish(),
   date: DateDActivite.schema,
-  tags: z.array(z.guid()).max(100).default([]),
+  tags: z.array(z.guid()).max(NOMBRE_MAXIMAL_DE_TAGS).default([]),
   notes: NotesSaisies,
 }
 
@@ -44,7 +49,7 @@ const effectif = z.coerce
   .number<number>()
   .int('Veuillez renseigner un nombre entier')
   .min(0, 'Le nombre doit être positif')
-  .max(1_000_000, 'Le nombre ne doit pas dépasser 1 000 000')
+  .max(EFFECTIF_MAXIMAL, 'Le nombre ne doit pas dépasser 1 000 000')
 
 const AnimationSaisie = z.object({
   ...commun,
@@ -54,7 +59,7 @@ const AnimationSaisie = z.object({
   typeAnimationAutre: texte,
   thematiquesAnimation: z
     .array(avecAutre(ThematiqueDAnimation.schema))
-    .max(100),
+    .max(NOMBRE_MAXIMAL_DE_CHOIX),
   thematiqueAnimationAutre: texte,
   initiative: Initiative.schema.nullish(),
   mediateurs: effectif.nullish(),
@@ -69,7 +74,9 @@ const EvenementSaisi = z.object({
   participants: effectif,
   typeEvenement: avecAutre(TypeDEvenement.schema),
   typeEvenementAutre: texte,
-  organisateurs: z.array(avecAutre(Organisateur.schema)).max(100),
+  organisateurs: z
+    .array(avecAutre(Organisateur.schema))
+    .max(NOMBRE_MAXIMAL_DE_CHOIX),
   organisateurAutre: texte,
   echelonTerritorial: EchelonTerritorial.schema.nullish(),
 })
@@ -78,7 +85,9 @@ const PartenariatSaisi = z.object({
   ...commun,
   type: z.literal('Partenariat'),
   nom: texte,
-  naturePartenariat: z.array(avecAutre(NatureDePartenariat.schema)).max(100),
+  naturePartenariat: z
+    .array(avecAutre(NatureDePartenariat.schema))
+    .max(NOMBRE_MAXIMAL_DE_CHOIX),
   naturePartenariatAutre: texte,
   echelonTerritorial: EchelonTerritorial.schema.nullish(),
   structuresPartenaires: z
@@ -89,7 +98,7 @@ const PartenariatSaisi = z.object({
         typeAutre: texte,
       }),
     )
-    .max(100),
+    .max(NOMBRE_MAXIMAL_DE_STRUCTURES_PARTENAIRES),
 })
 
 type Contexte = z.core.$RefinementCtx

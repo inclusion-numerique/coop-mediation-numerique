@@ -1,6 +1,14 @@
+import { POURCENTAGE_DE_L_ENSEMBLE } from './pourcentage'
+
+const DECIMALES_CONSERVEES = 3
+const PRECISION = 10 ** DECIMALES_CONSERVEES
+
 // Limiting to 3 decimals to avoid floating point randomness
 export const computeProportion = (count: number, total: number) =>
-  total === 0 ? 0 : Math.round(100_000 * (count / total)) / 1000
+  total === 0
+    ? 0
+    : Math.round(POURCENTAGE_DE_L_ENSEMBLE * PRECISION * (count / total)) /
+      PRECISION
 
 /**
  * Allocate percentages to an array of values, keeping the same order
