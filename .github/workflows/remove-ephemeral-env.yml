@@ -90,7 +90,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm --silent cli github:deployment:deactivate "$BRANCHE"
-      - name: Delete Sentry environment issues
-        run: pnpm --silent cli sentry:delete-environment-issues "$BRANCHE"
       - name: Delete container image
         run: pnpm --silent cli infrastructure:delete-registry-image "$BRANCHE"

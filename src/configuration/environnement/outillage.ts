@@ -21,7 +21,6 @@ const schemaOutillage = z.object({
   SCW_DEFAULT_REGION: z.string().default('fr-par'),
   SCW_PROJECT_ID: z.string().optional(),
   SCW_SECRET_KEY: z.string().optional(),
-  SENTRY_AUTH_TOKEN: z.string().optional(),
   SENTRY_CI_TOKEN: z.string().optional(),
   SENTRY_ENABLE_RELEASE: z
     .string()

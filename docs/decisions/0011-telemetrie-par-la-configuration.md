@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-11-25
+date: 2026-12-18
 decision-makers:
   - Marc Gavanier
 ---
@@ -61,6 +61,23 @@ production, la console en développement, rien en CI. Une variable
 d'environnement choisit la variante. Elle est générée à l'installation et
 régénérée au build, qui livre la variante de production.
 
+### Seuls les environnements construits depuis la branche principale signalent
+
+La production et l'environnement de recette, construits tous deux depuis la
+branche principale, envoient leurs erreurs à Sentry et y publient leurs source
+maps. Une preview reçoit la variante de production sans l'adresse de Sentry :
+elle ne signale rien et ne publie aucune source map. Ses erreurs se lisent
+dans les journaux de son conteneur.
+
+Une preview vit le temps d'une pull request. Ses erreurs mêlaient au suivi de
+la production des environnements éphémères, qu'il fallait purger à sa
+destruction ; sans envoi, il n'y a plus rien à purger.
+
+Le build de chaque environnement qui signale vérifie que Sentry l'a traité et
+qu'il a produit des source maps : sans elles, les erreurs de la version
+seraient illisibles. Un envoi qui échoue n'est qu'un avertissement, pour ne
+pas bloquer une mise en production à cause d'une indisponibilité de Sentry.
+
 ### Les racines de composition prennent le signaleur, le reste le reçoit
 
 Les racines de composition prennent le signaleur d'erreurs dans la
@@ -92,6 +109,8 @@ que les features la voient. Cible à atteindre, ticket à ouvrir.
 - Good, because la CI n'envoie rien à Sentry.
 - Good, because changer d'outil de signalement ne touche que le dossier de
   télémétrie.
+- Good, because Sentry ne reçoit que les erreurs des environnements construits
+  depuis la branche principale : détruire une preview n'y laisse rien.
 
 - Bad, because le fichier de variante n'existe pas dans un clone neuf tant que
   la génération n'a pas tourné. L'installation le fait ; une variable
@@ -106,6 +125,8 @@ que les features la voient. Cible à atteindre, ticket à ouvrir.
   atteindre, ticket à ouvrir.
 - Bad, because tant que la journalisation par la composition n'existe pas, la
   durée des opérations n'est plus mesurée.
+- Bad, because une erreur propre à une preview ne se voit que dans les
+  journaux de son conteneur.
 
 ## Pros and Cons of the Options
 
@@ -138,3 +159,5 @@ Les règles normatives sur l'injection et les tests sans mock sont dans les
   l'historique git.
 - 2026-11-25, Marc Gavanier : révision, plus de mesure de durée dans les
   features.
+- 2026-12-18, Marc Gavanier : révision, plus de signalement depuis les
+  previews.

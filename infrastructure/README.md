@@ -18,6 +18,8 @@ Les ressources communes à tous les environnements sont gérées par l'infrastru
 
 La base de la production n'est pas sur cette instance : c'est le schéma `coop` de l'Entrepôt de données de l'inclusion numérique (`ENTREPOT_DATABASE_URL`), joignable seulement par un bastion SSH. Seule la production reçoit cet accès : `dev` et les previews lisent la cartographie nationale dans leur propre base, où les données de test sèment quelques lieux. Une précondition sur le conteneur (`container.tf`) fait échouer le plan d'un autre environnement qui recevrait une variable `ENTREPOT_*`.
 
+Seuls la production et `dev`, construits depuis `main`, envoient leurs erreurs à Sentry et y publient leurs source maps : le build d'une preview vide `NEXT_PUBLIC_SENTRY_DSN` (`dotenv:add-next-public`), qui est figé dans l'image au build, et ne crée pas de release. Détruire une preview ne laisse donc rien à nettoyer dans Sentry.
+
 <h2 id="ressources">📦 Ressources d'un environnement</h2>
 
 | Fichier        | Ressources                                                                                                           |
@@ -78,7 +80,7 @@ Le déploiement passe par les workflows GitHub Actions de `.github/workflows/` :
   3. Déploie `dev`, puis la production si `dev` a réussi. En production, la migration du schéma `coop` sur l'Entrepôt passe, par le bastion, avant le déploiement du conteneur.
   4. Élague le registre d'images (`infrastructure:prune-registry`).
 - **Preview** : le label `preview` sur une PR déploie l'environnement de sa branche ; le retirer, fermer ou fusionner la PR le détruit. Toutes les previews partagent l'environnement GitHub `preview` : GitHub ne montre comme actif que le dernier déploiement, et l'adresse de chacune figure dans le résumé de son workflow.
-- **Remove ephemeral environment** : détruit l'infrastructure d'une preview (`tofu destroy`), supprime son image du registre, ses déploiements GitHub, et nettoie ses erreurs dans Sentry.
+- **Remove ephemeral environment** : détruit l'infrastructure d'une preview (`tofu destroy`), supprime son image du registre et ses déploiements GitHub.
 - **CI** : quand une branche modifie `infrastructure/`, les jobs `Infrastructure plan dev` et `Infrastructure plan main` publient le plan de chaque environnement dans le résumé du run.
 
 Les workflows réutilisables `infrastructure-plan.reusable.yml`, `build.reusable.yml` et `deploy.reusable.yml` planifient, construisent et appliquent ; un seul déploiement à la fois par environnement. Ils utilisent les secrets de dépôt `SCW_ACCESS_KEY` et `SCW_SECRET_KEY`, qui lisent les autres secrets dans le Secret Manager de Scaleway.
@@ -95,14 +97,13 @@ pnpm with-env tofu -chdir=infrastructure plan -var-file=.tfvars.json -var "branc
 
 <h2 id="cli">🧰 Outils du CLI</h2>
 
-| Commande                                                    | Rôle                                                                                                                                 |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm cli infrastructure:vars-from-env`                     | Écrit `infrastructure/.tfvars.json` à partir des variables d'environnement                                                           |
-| `pnpm cli infrastructure:prune-registry`                    | Supprime les images des branches disparues et les anciennes images de `main` et `dev` ; à blanc par défaut, `--apply` pour supprimer |
-| `pnpm cli infrastructure:delete-registry-image <branche>`   | Supprime l'image d'une preview (jamais `main` ni `dev`)                                                                              |
-| `pnpm cli dotenv:from-secrets`                              | Ajoute au `.env` les secrets du Secret Manager                                                                                       |
-| `pnpm cli dotenv:from-infrastructure`                       | Ajoute au `.env` les sorties OpenTofu lues dans `infrastructure/outputs.json`                                                        |
-| `pnpm cli sentry:delete-environment-issues <environnement>` | Supprime les erreurs Sentry d'un environnement et le masque (interdit pour `main`)                                                   |
-| `pnpm cli deployment:check-status <url>`                    | Vérifie l'état de santé d'un déploiement                                                                                             |
+| Commande                                                  | Rôle                                                                                                                                 |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm cli infrastructure:vars-from-env`                   | Écrit `infrastructure/.tfvars.json` à partir des variables d'environnement                                                           |
+| `pnpm cli infrastructure:prune-registry`                  | Supprime les images des branches disparues et les anciennes images de `main` et `dev` ; à blanc par défaut, `--apply` pour supprimer |
+| `pnpm cli infrastructure:delete-registry-image <branche>` | Supprime l'image d'une preview (jamais `main` ni `dev`)                                                                              |
+| `pnpm cli dotenv:from-secrets`                            | Ajoute au `.env` les secrets du Secret Manager                                                                                       |
+| `pnpm cli dotenv:from-infrastructure`                     | Ajoute au `.env` les sorties OpenTofu lues dans `infrastructure/outputs.json`                                                        |
+| `pnpm cli deployment:check-status <url>`                  | Vérifie l'état de santé d'un déploiement                                                                                             |
 
 Les autres commandes (`github:deployment:*`, `infrastructure:create`, `dotenv:add-next-public`) servent aux workflows. `pnpm cli --help` les liste toutes.

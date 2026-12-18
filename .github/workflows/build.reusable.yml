@@ -87,7 +87,8 @@ jobs:
       - name: Build next app
         env:
           NEXT_DEPLOYMENT_ID: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: SENTRY_ENABLE_RELEASE=true pnpm --silent build
+          SENTRY_ENABLE_RELEASE: ${{ contains(fromJSON('["main", "dev"]'), inputs.environnement) }}
+        run: pnpm --silent build
       - name: Build jobs runner
         run: pnpm --silent build:jobs
       - name: Check jobs runner
