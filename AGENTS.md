@@ -40,7 +40,7 @@ pnpm lint:workflows         # GitHub workflows and actions: actionlint (syntax, 
 pnpm tsc                    # TypeScript check only (src, e2e, Storybook)
 ```
 
-Git hooks run the same checks locally: pre-commit formats staged files with Biome, lints changed ADRs and scans for secrets with gitleaks; pre-push refuses merge commits (`pnpm lint:historique`), then runs `pnpm lint` and `pnpm tsc` in parallel (about 12 s, set by dependency-cruiser).
+Git hooks run the same checks locally: pre-commit formats staged files with Biome, checks imports with dependency-cruiser when code is staged (about 14 s), the structure with alint, lints changed ADRs and scans for secrets with gitleaks; pre-push refuses merge commits (`pnpm lint:historique`), then runs `pnpm lint` and `pnpm tsc` in parallel (about 12 s, set by dependency-cruiser).
 
 ### Testing
 
@@ -57,6 +57,8 @@ pnpm test:interactions                           # Plays only the stories tagged
 pnpm test:mutation                               # Mutation testing (Stryker) of the pure code that has a .spec.ts next to it, with the unit tests only; MUTATION_FICHIERS (one path per line) restricts it to those files, as the CI does with the files a branch changes; fails under 90 %
 pnpm test:e2e                                    # E2E tests with Cypress, interactive
 pnpm cy run                                      # E2E tests with Cypress, headless
+pnpm test:image                                  # Builds the image of docker/web with testcontainers, starts it and checks its health route and jobs runner; needs Docker and `pnpm build && pnpm build:jobs` first
+pnpm test:storybook-publie                       # Opens every story of storybook-static/ (`pnpm build-storybook` first) with Playwright, except the interaction stories, and fails on a render error, an exception or a failed accessibility report
 ```
 
 E2E tests need the web server running with `IS_E2E=true` (`IS_E2E=true pnpm dev`): it replaces the Recherche d'entreprises API with a reproducible double (`src/configuration/recherche-entreprises`), because sign-up resolves the user's SIRET to find their employer and the real API returns nothing when it is slow or down, and it turns ProConnect sign-in on whatever the deployment. The sign-in test also needs the simulated ProConnect server (`e2e/proconnect-simule/serveur.ts`) and the matching `NEXT_PUBLIC_PROCONNECT_*` variables; `.github/workflows/ci.yml` shows the full setup.

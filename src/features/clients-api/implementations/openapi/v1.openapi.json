@@ -2,7 +2,17 @@
   "openapi": "3.0.0",
   "info": {
     "title": "La coop - API",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "description": "API de La Coop de la médiation numérique : utilisateurs, structures, lieux d'activité, activités et statistiques de la médiation numérique, pour les clients autorisés par l'ANCT.",
+    "contact": {
+      "name": "La Coop de la médiation numérique",
+      "url": "https://coop-numerique.anct.gouv.fr",
+      "email": "support@coop-numerique.anct.gouv.fr"
+    },
+    "license": {
+      "name": "AGPL-3.0-or-later",
+      "url": "https://www.gnu.org/licenses/agpl-3.0.html"
+    }
   },
   "servers": [
     {
@@ -1748,9 +1758,36 @@
       "ClientAuth": []
     }
   ],
+  "tags": [
+    {
+      "name": "Activités",
+      "description": "Les activités de médiation numérique, et les comptes rendus d'activité archivés de la première version."
+    },
+    {
+      "name": "Lieux d'activité",
+      "description": "Les lieux où se tient une activité de médiation numérique, au format du schéma des lieux de médiation numérique."
+    },
+    {
+      "name": "Statistiques",
+      "description": "Les statistiques agrégées des activités de médiation numérique."
+    },
+    {
+      "name": "Structures",
+      "description": "Les structures connues de La Coop."
+    },
+    {
+      "name": "Utilisateurs",
+      "description": "Les utilisateurs de La Coop : médiateurs et coordinateurs."
+    },
+    {
+      "name": "Utilitaires",
+      "description": "L'état de l'API."
+    }
+  ],
   "paths": {
     "/utilisateurs": {
       "get": {
+        "operationId": "listerLesUtilisateurs",
         "summary": "liste des utilisateurs",
         "description": "Retourne la liste des utilisateurs dont l'inscription est terminée, ainsi que ceux qui ont déjà saisi au moins une activité. Les utilisateurs sont triés par date de création décroissante.\n",
         "tags": ["Utilisateurs"],
@@ -1881,6 +1918,7 @@
     },
     "/structures": {
       "get": {
+        "operationId": "listerLesStructures",
         "summary": "liste des structures",
         "description": "retourne la liste des structures utilisées dans la coop.\nles structures sont triées par date de création décroissante.\n",
         "tags": ["Structures"],
@@ -1918,9 +1956,9 @@
           {
             "in": "query",
             "name": "ids",
+            "description": "Liste d'identifiants de structures (uuid) séparés par des virgules. Exemple : ids=uuid1,uuid2. Maximum 100 ids.\n",
             "schema": {
-              "type": "string",
-              "description": "Liste d'identifiants de structures (uuid) séparés par des virgules. Exemple : ids=uuid1,uuid2. Maximum 100 ids.\n"
+              "type": "string"
             },
             "required": false
           },
@@ -1984,6 +2022,7 @@
     },
     "/statistiques": {
       "get": {
+        "operationId": "obtenirLesStatistiques",
         "summary": "obtenir des statistiques globales",
         "description": "retourne les données agrégées (accompagnements par jour, par mois, répartition des bénéficiaires, etc.)\n",
         "tags": ["Statistiques"],
@@ -2145,9 +2184,10 @@
     },
     "/lieux-activite": {
       "get": {
+        "operationId": "listerLesLieuxDActivite",
         "summary": "liste des lieux d'activité",
         "description": "Retourne la liste des structures dans lesquels il y a une activité de médiation numérique au format définit par le schéma des lieux de médiation numérique.",
-        "tags": ["Structures", "Lieux d'activité"],
+        "tags": ["Lieux d'activité"],
         "parameters": [
           {
             "in": "query",
@@ -2175,9 +2215,9 @@
           {
             "in": "query",
             "name": "ids",
+            "description": "Liste d'identifiants de structures (uuid) séparés par des virgules. Exemple : ids=uuid1,uuid2. Maximum 100 ids.\n",
             "schema": {
-              "type": "string",
-              "description": "Liste d'identifiants de structures (uuid) séparés par des virgules. Exemple : ids=uuid1,uuid2. Maximum 100 ids.\n"
+              "type": "string"
             },
             "required": false
           }
@@ -2207,6 +2247,7 @@
     },
     "/health": {
       "get": {
+        "operationId": "verifierLEtatDeLApi",
         "summary": "health",
         "description": "Returns the server status info in JSON format.",
         "tags": ["Utilitaires"],
@@ -2235,6 +2276,7 @@
     },
     "/archives-v1/cras": {
       "get": {
+        "operationId": "listerLesCrasArchives",
         "summary": "liste les cras v1 archivés",
         "description": "Retourne la liste des cras importés depuis la version 1 de la coop réalisée par l'équipe du dispositif conseiller-numérique et importés dans cette version de la coop pour archivage. pour toute question sur les données, veuillez vous adresser à l'équipe du dispositif conseiller-numérique. les données suivent la spécification json:api.\nLes cras sont triés par date de création décroissante\n",
         "tags": ["Activités"],
@@ -2317,6 +2359,7 @@
     },
     "/activites": {
       "get": {
+        "operationId": "listerLesActivites",
         "summary": "liste des activités",
         "description": "retourne la liste des activités renseignées par les médiateurs sur la coop. les activités sont triées par date de dernière modification décroissante.\n",
         "tags": ["Activités"],
@@ -2409,6 +2452,5 @@
         }
       }
     }
-  },
-  "tags": []
+  }
 }

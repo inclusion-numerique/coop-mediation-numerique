@@ -301,6 +301,7 @@ const statistiquesDesActivites = statistiquesAvec({
  *
  * /statistiques:
  *   get:
+ *     operationId: obtenirLesStatistiques
  *     summary: obtenir des statistiques globales
  *     description: >
  *       retourne les données agrégées (accompagnements par jour, par mois, répartition des bénéficiaires, etc.)
