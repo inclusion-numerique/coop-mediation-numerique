@@ -9,7 +9,7 @@ import { defineModel, type Model } from '@/libraries/model'
 import { failure, type Result, success } from '@/libraries/result'
 
 export const NomDepartement = defineModel(
-  z.string().trim().min(1).brand('NomDepartement'),
+  z.string().trim().min(1).brand<'NomDepartement'>(),
 )
 
 export type NomDepartement = Model.TypeOf<typeof NomDepartement>

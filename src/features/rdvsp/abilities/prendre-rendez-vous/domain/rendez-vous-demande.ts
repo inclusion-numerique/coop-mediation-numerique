@@ -21,7 +21,7 @@ export const refusDeMiseAJour = [
 ] as const
 
 export const RefusDeMiseAJour = defineModel(
-  z.enum(refusDeMiseAJour).brand('RefusDeMiseAJour'),
+  z.enum(refusDeMiseAJour).brand<'RefusDeMiseAJour'>(),
 )
 export type RefusDeMiseAJour = Model.TypeOf<typeof RefusDeMiseAJour>
 

@@ -7,7 +7,7 @@ export const Rna = defineModel(
     .trim()
     .toUpperCase()
     .regex(/^W\d{9}$/)
-    .brand('Rna'),
+    .brand<'Rna'>(),
 )
 
 export type Rna = Model.TypeOf<typeof Rna>

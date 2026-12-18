@@ -9,12 +9,12 @@ import type {
 } from '../../../domain/identite'
 
 export const BeneficiaireCibleId = defineModel(
-  z.guid().brand('BeneficiaireCibleId'),
+  z.guid().brand<'BeneficiaireCibleId'>(),
 )
 export type BeneficiaireCibleId = Model.TypeOf<typeof BeneficiaireCibleId>
 
 export const MediateurProprietaireId = defineModel(
-  z.guid().brand('MediateurProprietaireId'),
+  z.guid().brand<'MediateurProprietaireId'>(),
 )
 export type MediateurProprietaireId = Model.TypeOf<
   typeof MediateurProprietaireId

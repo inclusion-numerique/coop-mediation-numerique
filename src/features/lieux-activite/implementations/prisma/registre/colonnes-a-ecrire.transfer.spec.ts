@@ -26,7 +26,7 @@ import {
   colonnesRapporteesParLaCartographie,
   identiteDuLieu,
   toutesLesColonnes,
-} from './colonnes-a-ecrire.select'
+} from './colonnes-a-ecrire.transfer'
 import { lieuVersRegistre } from './lieu.transfer'
 
 const fiche: Fiche = {

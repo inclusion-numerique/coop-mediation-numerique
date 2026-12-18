@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { defineModel } from './model'
 
-const Trigram = defineModel(z.string().trim().length(3).brand('Trigram'))
-const Upper = defineModel(z.string().trim().toUpperCase().min(1).brand('Upper'))
+const Trigram = defineModel(z.string().trim().length(3).brand<'Trigram'>())
+const Upper = defineModel(
+  z.string().trim().toUpperCase().min(1).brand<'Upper'>(),
+)
 
 describe('defineModel', () => {
   describe('partial form (throwing constructor)', () => {
@@ -64,7 +66,9 @@ describe('defineModel', () => {
   // AdresseEmployeuse. Ce test échoue si quelqu'un réintroduit ce mécanisme.
   describe('composition (`.schema` imbriqué dans un autre modèle)', () => {
     const Paire = defineModel(
-      z.object({ gauche: Upper.schema, droite: Trigram.schema }).brand('Paire'),
+      z
+        .object({ gauche: Upper.schema, droite: Trigram.schema })
+        .brand<'Paire'>(),
     )
 
     it('normalise les champs imbriqués comme le ferait leur constructeur', () => {

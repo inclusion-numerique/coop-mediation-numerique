@@ -15,7 +15,7 @@ export const Organisateur = defineModel(
       'Etat',
       'Groupement',
     ])
-    .brand('Organisateur'),
+    .brand<'Organisateur'>(),
 )
 
 export type Organisateur = Model.TypeOf<typeof Organisateur>

@@ -8,7 +8,7 @@ export const NIVEAUX_D_ATELIER = [
 ] as const
 
 export const NiveauDAtelier = defineModel(
-  z.enum(NIVEAUX_D_ATELIER).brand('NiveauDAtelier'),
+  z.enum(NIVEAUX_D_ATELIER).brand<'NiveauDAtelier'>(),
 )
 
 export type NiveauDAtelier = Model.TypeOf<typeof NiveauDAtelier>

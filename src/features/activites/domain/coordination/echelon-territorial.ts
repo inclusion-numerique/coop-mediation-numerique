@@ -10,7 +10,7 @@ export const EchelonTerritorial = defineModel(
       'Regional',
       'National',
     ])
-    .brand('EchelonTerritorial'),
+    .brand<'EchelonTerritorial'>(),
 )
 
 export type EchelonTerritorial = Model.TypeOf<typeof EchelonTerritorial>

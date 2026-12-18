@@ -9,7 +9,7 @@ export const CodePostal = defineModel(
       z
         .string()
         .regex(/^\d{5}$/)
-        .brand('CodePostal'),
+        .brand<'CodePostal'>(),
     ),
 )
 

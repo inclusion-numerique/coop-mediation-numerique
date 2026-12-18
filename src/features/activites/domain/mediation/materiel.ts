@@ -8,6 +8,6 @@ export const MATERIELS = [
   'Autre',
 ] as const
 
-export const Materiel = defineModel(z.enum(MATERIELS).brand('Materiel'))
+export const Materiel = defineModel(z.enum(MATERIELS).brand<'Materiel'>())
 
 export type Materiel = Model.TypeOf<typeof Materiel>

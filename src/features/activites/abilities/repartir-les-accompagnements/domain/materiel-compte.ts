@@ -5,7 +5,7 @@ import { MATERIELS } from '../../../domain'
 const MATERIELS_COMPTES = [...MATERIELS, 'Aucun'] as const
 
 export const MaterielCompte = defineModel(
-  z.enum(MATERIELS_COMPTES).brand('MaterielCompte'),
+  z.enum(MATERIELS_COMPTES).brand<'MaterielCompte'>(),
 )
 
 export type MaterielCompte = Model.TypeOf<typeof MaterielCompte>

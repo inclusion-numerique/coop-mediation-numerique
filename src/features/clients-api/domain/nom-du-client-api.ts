@@ -6,7 +6,7 @@ export const NomDuClientApi = defineModel(
     .string()
     .trim()
     .min(1, 'Veuillez renseigner un nom')
-    .brand('NomDuClientApi'),
+    .brand<'NomDuClientApi'>(),
 )
 
 export type NomDuClientApi = Model.TypeOf<typeof NomDuClientApi>

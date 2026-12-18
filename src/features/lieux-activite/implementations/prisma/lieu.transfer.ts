@@ -57,7 +57,7 @@ import type { LigneDuLieu, LigneDuLieuCoop } from './ligne-du-lieu.select'
 import {
   ficheDuRegistre,
   reperageDeLInscription,
-} from './registre/fiche-du-registre.select'
+} from './registre/fiche-du-registre.transfer'
 import { derniereModificationExterne } from './registre/modification-du-registre.transfer'
 import * as vocabulaire from './vocabulaire.transfer'
 

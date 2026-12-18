@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { defineModel, type Model } from '@/libraries/model'
 
 export const NomAffiche = defineModel(
-  z.string().trim().min(1).brand('NomAffiche'),
+  z.string().trim().min(1).brand<'NomAffiche'>(),
 )
 
 export type NomAffiche = Model.TypeOf<typeof NomAffiche>

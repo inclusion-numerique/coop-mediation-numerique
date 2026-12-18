@@ -3,7 +3,7 @@ import { defineModel, type Model } from '@/libraries/model'
 import type { OrganisationId } from '../identifiants/organisation-id'
 
 export const WebhookId = defineModel(
-  z.number().int().positive().brand('WebhookId'),
+  z.number().int().positive().brand<'WebhookId'>(),
 )
 export type WebhookId = Model.TypeOf<typeof WebhookId>
 
@@ -22,7 +22,7 @@ const abonnementsWebhook = [
 ] as const
 
 export const AbonnementWebhook = defineModel(
-  z.enum(abonnementsWebhook).brand('AbonnementWebhook'),
+  z.enum(abonnementsWebhook).brand<'AbonnementWebhook'>(),
 )
 export type AbonnementWebhook = Model.TypeOf<typeof AbonnementWebhook>
 

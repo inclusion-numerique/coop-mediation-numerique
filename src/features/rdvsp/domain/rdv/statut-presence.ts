@@ -10,7 +10,7 @@ export const statutsPresence = [
 ] as const
 
 export const StatutPresence = defineModel(
-  z.enum(statutsPresence).brand('StatutPresence'),
+  z.enum(statutsPresence).brand<'StatutPresence'>(),
 )
 
 export type StatutPresence = Model.TypeOf<typeof StatutPresence>
@@ -23,7 +23,7 @@ const statutsPresenceModifiables = [
 ] as const
 
 export const StatutPresenceModifiable = defineModel(
-  z.enum(statutsPresenceModifiables).brand('StatutPresenceModifiable'),
+  z.enum(statutsPresenceModifiables).brand<'StatutPresenceModifiable'>(),
 )
 
 export type StatutPresenceModifiable = Model.TypeOf<

@@ -8,7 +8,7 @@ export const CodeDepartement = defineModel(
     .trim()
     .toUpperCase()
     .regex(/^(?:\d{2}|2[AB]|9[78]\d)$/)
-    .brand('CodeDepartement'),
+    .brand<'CodeDepartement'>(),
 )
 
 export type CodeDepartement = Model.TypeOf<typeof CodeDepartement>

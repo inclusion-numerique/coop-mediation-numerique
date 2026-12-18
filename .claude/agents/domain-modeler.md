@@ -57,8 +57,8 @@ Rends EXACTEMENT cette structure :
 ### Value objects (DM-1)
 | VO | Base + brand | Règles de validation | Notes |
 |----|--------------|----------------------|-------|
-| Nom | z.string().brand('Nom') | trim, min 1, max 100 | |
-| Genre | z.enum([...]).brand('Genre') | défaut NonCommunique (DM-6) | enum |
+| Nom | z.string().brand<'Nom'>() | trim, min 1, max 100 | |
+| Genre | z.enum([...]).brand<'Genre'>() | défaut NonCommunique (DM-6) | enum |
 | … | | | |
 
 ### Entité <Entity> (DM-3/4/5/6/9)

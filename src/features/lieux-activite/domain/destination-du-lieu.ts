@@ -26,7 +26,7 @@ export const Endroit = defineModel(
   z
     .object({ codeInsee: CodeInsee.schema, codePostal: CodePostal.schema })
     .readonly()
-    .brand('Endroit'),
+    .brand<'Endroit'>(),
 )
 
 export type Endroit = Model.TypeOf<typeof Endroit>

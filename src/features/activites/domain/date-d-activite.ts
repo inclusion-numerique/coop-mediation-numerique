@@ -9,7 +9,7 @@ export const DateDActivite = defineModel(
   z.iso
     .date()
     .refine((date) => date >= PREMIERE_DATE_D_ACTIVITE)
-    .brand('DateDActivite'),
+    .brand<'DateDActivite'>(),
 )
 
 export type DateDActivite = Model.TypeOf<typeof DateDActivite>

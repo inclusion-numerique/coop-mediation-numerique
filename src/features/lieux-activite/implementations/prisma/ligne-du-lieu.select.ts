@@ -11,7 +11,7 @@ import type {
   Service,
   Typologie,
 } from '@/generated/prisma/client'
-import type { InscriptionLocalisee } from './registre/fiche-du-registre.select'
+import type { InscriptionLocalisee } from './registre/fiche-du-registre.transfer'
 import type {
   DispositifProgrammeNationalCoop,
   FormationLabelCoop,

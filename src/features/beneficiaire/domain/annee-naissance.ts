@@ -10,7 +10,7 @@ export const AnneeNaissance = (maintenant: Date) =>
       .int()
       .min(ANNEE_NAISSANCE_MIN)
       .max(maintenant.getFullYear())
-      .brand('AnneeNaissance'),
+      .brand<'AnneeNaissance'>(),
   )
 
 export type AnneeNaissance = Model.TypeOf<ReturnType<typeof AnneeNaissance>>

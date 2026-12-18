@@ -9,7 +9,7 @@ export const NatureDePartenariat = defineModel(
       'CoordinationDepartementale',
       'RDVElu',
     ])
-    .brand('NatureDePartenariat'),
+    .brand<'NatureDePartenariat'>(),
 )
 
 export type NatureDePartenariat = Model.TypeOf<typeof NatureDePartenariat>

@@ -7,7 +7,7 @@ export const CodeInsee = defineModel(
     .trim()
     .toUpperCase()
     .regex(/^(?:\d{5}|2[AB]\d{3})$/)
-    .brand('CodeInsee'),
+    .brand<'CodeInsee'>(),
 )
 
 export type CodeInsee = Model.TypeOf<typeof CodeInsee>

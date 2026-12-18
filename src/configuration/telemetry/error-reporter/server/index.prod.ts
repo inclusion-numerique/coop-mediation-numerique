@@ -5,7 +5,7 @@ import {
 } from '@arckit/telemetry/error-reporter'
 import * as Sentry from '@sentry/nextjs'
 import { ENTETE_DE_L_IDENTIFIANT_DE_REQUETE } from '../../requete'
-import { initialiserSentry } from '../initialiser-sentry'
+import { CHEMIN_DU_TUNNEL, initialiserSentry } from '../initialiser-sentry'
 
 const ETIQUETTE_DE_LA_REQUETE = 'request_id'
 
@@ -36,7 +36,10 @@ export const errorReporter: ErrorReporter = {
     }),
 }
 
-export const register = async (): Promise<void> => initialiserSentry()
+export const register = async (): Promise<void> =>
+  initialiserSentry({
+    integrations: [Sentry.serveTunnelIntegration({ path: CHEMIN_DU_TUNNEL })],
+  })
 
 export const onRequestError: typeof Sentry.captureRequestError = (
   error,

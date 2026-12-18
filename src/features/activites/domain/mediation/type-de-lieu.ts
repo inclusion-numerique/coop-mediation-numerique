@@ -8,7 +8,9 @@ export const TYPES_DE_LIEU = [
   'ADistance',
 ] as const
 
-export const TypeDeLieu = defineModel(z.enum(TYPES_DE_LIEU).brand('TypeDeLieu'))
+export const TypeDeLieu = defineModel(
+  z.enum(TYPES_DE_LIEU).brand<'TypeDeLieu'>(),
+)
 
 export type TypeDeLieu = Model.TypeOf<typeof TypeDeLieu>
 

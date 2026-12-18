@@ -16,7 +16,7 @@ export const THEMATIQUES_ADMINISTRATIVES = [
 ] as const
 
 export const ThematiqueAdministrative = defineModel(
-  z.enum(THEMATIQUES_ADMINISTRATIVES).brand('ThematiqueAdministrative'),
+  z.enum(THEMATIQUES_ADMINISTRATIVES).brand<'ThematiqueAdministrative'>(),
 )
 
 export type ThematiqueAdministrative = Model.TypeOf<

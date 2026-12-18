@@ -4,7 +4,7 @@ import { type StatutPresence, statutsPresence } from './statut-presence'
 
 export const statutsRdv = [...statutsPresence, 'passe'] as const
 
-export const StatutRdv = defineModel(z.enum(statutsRdv).brand('StatutRdv'))
+export const StatutRdv = defineModel(z.enum(statutsRdv).brand<'StatutRdv'>())
 
 export type StatutRdv = Model.TypeOf<typeof StatutRdv>
 

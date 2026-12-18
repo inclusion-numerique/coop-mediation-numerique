@@ -12,7 +12,7 @@ export const CommuneResidence = defineModel(
       codeInsee: z.string().trim().min(1).transform(withoutSpaces),
       adresse: Adresse.schema.optional(),
     })
-    .brand('CommuneResidence'),
+    .brand<'CommuneResidence'>(),
 )
 
 export type CommuneResidence = Model.TypeOf<typeof CommuneResidence>

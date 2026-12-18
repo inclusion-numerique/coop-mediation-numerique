@@ -14,7 +14,7 @@ export const OutilDAccompagnement = defineModel(
       'Mattermost',
       'CentreDAideConseillerNumerique',
     ])
-    .brand('OutilDAccompagnement'),
+    .brand<'OutilDAccompagnement'>(),
 )
 
 export type OutilDAccompagnement = Model.TypeOf<typeof OutilDAccompagnement>

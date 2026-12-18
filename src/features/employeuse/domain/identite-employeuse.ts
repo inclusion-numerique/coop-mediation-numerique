@@ -13,7 +13,7 @@ export const IdentiteEmployeuse = defineModel(
         .transform((value) => value ?? null),
       adresse: AdresseAGeocoder.schema,
     })
-    .brand('IdentiteEmployeuse'),
+    .brand<'IdentiteEmployeuse'>(),
 )
 
 export type IdentiteEmployeuse = Model.TypeOf<typeof IdentiteEmployeuse>

@@ -1,10 +1,8 @@
 import { prismaClient } from '@/configuration/prisma'
 import { IdentifiantCartographie } from '../../../../domain/cartographie-nationale/ids-cartographie-nationale'
 import { LieuId } from '../../../../domain/identifiants/lieu-id'
-import {
-  avecIdentifiantCarto,
-  inscriptionPourLIdentifiantCarto,
-} from '../../../../implementations/prisma/registre/identifiants-carto.query'
+import { inscriptionPourLIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiant-carto.select'
+import { avecIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiants-carto.transfer'
 import type { LireLieuxDejaRattaches } from '../../domain'
 
 export const lireLieuxDejaRattaches: LireLieuxDejaRattaches = async (

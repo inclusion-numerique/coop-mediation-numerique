@@ -1,9 +1,7 @@
 import { Localisation } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { prismaClient } from '@/configuration/prisma'
-import type {
-  InscriptionLocalisee,
-  InscriptionPourLaFiche,
-} from './fiche-du-registre.select'
+import type { InscriptionPourLaFiche } from './fiche-du-registre.select'
+import type { InscriptionLocalisee } from './fiche-du-registre.transfer'
 
 type PositionLue = {
   readonly id: number

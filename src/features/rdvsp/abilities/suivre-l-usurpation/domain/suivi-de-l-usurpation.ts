@@ -12,7 +12,7 @@ export const RaisonSansSuivi = defineModel(
       'DejaRattache',
       'TitulaireReel',
     ])
-    .brand('RaisonSansSuivi'),
+    .brand<'RaisonSansSuivi'>(),
 )
 
 export type RaisonSansSuivi = Model.TypeOf<typeof RaisonSansSuivi>

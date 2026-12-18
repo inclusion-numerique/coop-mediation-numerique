@@ -4,7 +4,7 @@ import { defineModel, type Model } from '@/libraries/model'
 const visibilitesCartographie = ['Publie', 'NonPublie'] as const
 
 export const VisibiliteCartographie = defineModel(
-  z.enum(visibilitesCartographie).brand('VisibiliteCartographie'),
+  z.enum(visibilitesCartographie).brand<'VisibiliteCartographie'>(),
 )
 
 export type VisibiliteCartographie = Model.TypeOf<typeof VisibiliteCartographie>

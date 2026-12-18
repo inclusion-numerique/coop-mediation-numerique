@@ -29,7 +29,7 @@ export const filtresStatut = [
 ] as const
 
 export const FiltreStatut = defineModel(
-  z.enum(filtresStatut).brand('FiltreStatut'),
+  z.enum(filtresStatut).brand<'FiltreStatut'>(),
 )
 
 export type FiltreStatut = Model.TypeOf<typeof FiltreStatut>

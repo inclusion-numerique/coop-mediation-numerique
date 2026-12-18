@@ -9,7 +9,7 @@ export const DureeEnMinutes = defineModel(
     .int()
     .positive()
     .max(DUREE_MAXIMALE_EN_MINUTES)
-    .brand('DureeEnMinutes'),
+    .brand<'DureeEnMinutes'>(),
 )
 
 export type DureeEnMinutes = Model.TypeOf<typeof DureeEnMinutes>

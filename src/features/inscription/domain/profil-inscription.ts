@@ -9,7 +9,7 @@ const profilsInscription = [
 ] as const
 
 export const ProfilInscription = defineModel(
-  z.enum(profilsInscription).brand('ProfilInscription'),
+  z.enum(profilsInscription).brand<'ProfilInscription'>(),
 )
 
 export type ProfilInscription = Model.TypeOf<typeof ProfilInscription>

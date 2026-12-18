@@ -12,7 +12,7 @@ export const STRUCTURES_DE_REDIRECTION = [
 ] as const
 
 export const StructureDeRedirection = defineModel(
-  z.enum(STRUCTURES_DE_REDIRECTION).brand('StructureDeRedirection'),
+  z.enum(STRUCTURES_DE_REDIRECTION).brand<'StructureDeRedirection'>(),
 )
 
 export type StructureDeRedirection = Model.TypeOf<typeof StructureDeRedirection>

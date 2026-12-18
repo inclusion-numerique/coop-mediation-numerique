@@ -20,7 +20,7 @@ export const AdresseLibre = defineModel(
       codeInsee: CodeInsee.schema.nullable().catch(null),
       complement: z.string().trim().min(1).nullable().catch(null),
     })
-    .brand('AdresseLibre'),
+    .brand<'AdresseLibre'>(),
 )
 
 export type AdresseLibre = Model.TypeOf<typeof AdresseLibre>

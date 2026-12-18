@@ -11,7 +11,7 @@ export const TypeDAnimation = defineModel(
       'ReunionCoordination',
       'Webinaire',
     ])
-    .brand('TypeDAnimation'),
+    .brand<'TypeDAnimation'>(),
 )
 
 export type TypeDAnimation = Model.TypeOf<typeof TypeDAnimation>

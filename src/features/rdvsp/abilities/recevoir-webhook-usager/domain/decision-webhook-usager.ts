@@ -20,7 +20,7 @@ const raisonsDIgnorerUnUsager = [
 ] as const
 
 export const RaisonIgnoreUsager = defineModel(
-  z.enum(raisonsDIgnorerUnUsager).brand('RaisonIgnoreUsager'),
+  z.enum(raisonsDIgnorerUnUsager).brand<'RaisonIgnoreUsager'>(),
 )
 export type RaisonIgnoreUsager = Model.TypeOf<typeof RaisonIgnoreUsager>
 

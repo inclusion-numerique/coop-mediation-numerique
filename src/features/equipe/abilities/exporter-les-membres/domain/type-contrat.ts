@@ -9,7 +9,7 @@ export const TypeContrat = defineModel(
     .pipe(
       z
         .enum(['CDD', 'CDI', 'CDP', 'PEC', 'NonCommunique'])
-        .brand('TypeContrat'),
+        .brand<'TypeContrat'>(),
     ),
 )
 

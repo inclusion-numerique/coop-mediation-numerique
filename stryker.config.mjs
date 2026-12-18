@@ -10,6 +10,7 @@ const codePurTeste = globSync([
   'src/libraries/**/*.ts',
 ])
   .filter((fichier) => !fichier.endsWith('.spec.ts'))
+  .filter((fichier) => !fichier.endsWith('.select.ts'))
   .filter((fichier) => existsSync(fichier.replace(EXTENSION_TS, '.spec.ts')))
   .sort()
 
@@ -17,11 +18,7 @@ const fichiersModifies =
   process.env.MUTATION_FICHIERS?.split('\n').filter(Boolean)
 
 export default {
-  plugins: [
-    '@stryker-mutator/vitest-runner',
-    './scripts/mutation/ignorer-les-marques.mjs',
-  ],
-  ignorers: ['marques'],
+  plugins: ['@stryker-mutator/vitest-runner'],
   testRunner: 'vitest',
   vitest: { configFile: 'vitest.mutation.config.ts' },
   mutate:

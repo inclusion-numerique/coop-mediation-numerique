@@ -12,7 +12,7 @@ export const Commune = defineModel(
       codeInsee: CodeInsee.schema,
     })
     .readonly()
-    .brand('Commune'),
+    .brand<'Commune'>(),
 )
 
 export type Commune = Model.TypeOf<typeof Commune>

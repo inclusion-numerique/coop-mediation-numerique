@@ -5,7 +5,7 @@ import type { LigneDuLieu } from '../../../../implementations/prisma/ligne-du-li
 import { aBougeDepuis } from '../../../../implementations/prisma/registre/a-bouge-depuis.where'
 import { derniereEcriture } from '../../../../implementations/prisma/registre/derniere-ecriture.transfer'
 import { inscriptionPourLaFiche } from '../../../../implementations/prisma/registre/fiche-du-registre.select'
-import { avecIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiants-carto.query'
+import { avecIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiants-carto.transfer'
 import { avecLaPositionAuRegistre } from '../../../../implementations/prisma/registre/position-au-registre.query'
 
 const champsDuStandard = (ligne: LigneDuLieu) => {

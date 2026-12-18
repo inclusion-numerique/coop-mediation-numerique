@@ -4,7 +4,7 @@ import { defineModel, type Model } from '@/libraries/model'
 export const TYPES_D_ACTIVITE = ['Individuel', 'Collectif'] as const
 
 export const TypeDActivite = defineModel(
-  z.enum(TYPES_D_ACTIVITE).brand('TypeDActivite'),
+  z.enum(TYPES_D_ACTIVITE).brand<'TypeDActivite'>(),
 )
 
 export type TypeDActivite = Model.TypeOf<typeof TypeDActivite>

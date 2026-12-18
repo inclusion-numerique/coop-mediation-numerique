@@ -7,7 +7,7 @@ export const Trimestre = defineModel(
       annee: z.number().int(),
       rang: z.number().int().min(1).max(4),
     })
-    .brand('Trimestre'),
+    .brand<'Trimestre'>(),
 )
 
 export type Trimestre = Model.TypeOf<typeof Trimestre>

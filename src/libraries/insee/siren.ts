@@ -6,7 +6,7 @@ export const Siren = defineModel(
     .string()
     .trim()
     .regex(/^\d{9}$/)
-    .brand('Siren'),
+    .brand<'Siren'>(),
 )
 
 export type Siren = Model.TypeOf<typeof Siren>

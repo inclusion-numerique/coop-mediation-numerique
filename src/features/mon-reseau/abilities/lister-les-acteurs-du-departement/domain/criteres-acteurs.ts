@@ -9,7 +9,9 @@ export const filtresDeRole = [
   'coordinateur',
 ] as const
 
-export const FiltreRole = defineModel(z.enum(filtresDeRole).brand('FiltreRole'))
+export const FiltreRole = defineModel(
+  z.enum(filtresDeRole).brand<'FiltreRole'>(),
+)
 
 export type FiltreRole = Model.TypeOf<typeof FiltreRole>
 

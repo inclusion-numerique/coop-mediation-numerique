@@ -5,7 +5,7 @@ export const MESSAGE_DE_MAINTENANCE_PAR_DEFAUT = `Une opération de maintenance 
 Les modifications sont temporairement désactivées, vous pouvez toujours consulter vos données.`
 
 export const MessageDeMaintenance = defineModel(
-  z.string().trim().min(1).max(500).brand('MessageDeMaintenance'),
+  z.string().trim().min(1).max(500).brand<'MessageDeMaintenance'>(),
 )
 
 export type MessageDeMaintenance = Model.TypeOf<typeof MessageDeMaintenance>

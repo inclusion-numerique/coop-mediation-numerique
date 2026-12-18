@@ -11,7 +11,7 @@ const inscriptionSteps = [
 ] as const
 
 export const EtapeDInscription = defineModel(
-  z.enum(inscriptionSteps).brand('InscriptionStep'),
+  z.enum(inscriptionSteps).brand<'InscriptionStep'>(),
 )
 
 export type EtapeDInscription = Model.TypeOf<typeof EtapeDInscription>

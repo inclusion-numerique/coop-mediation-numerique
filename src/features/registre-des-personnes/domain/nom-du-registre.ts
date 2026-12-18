@@ -11,7 +11,7 @@ const capitaliserLePrenom = (prenom: string): string =>
     .join(' ')
 
 export const NomDuRegistre = defineModel(
-  z.string().trim().min(1).max(50).toUpperCase().brand('NomDuRegistre'),
+  z.string().trim().min(1).max(50).toUpperCase().brand<'NomDuRegistre'>(),
 )
 
 export type NomDuRegistre = Model.TypeOf<typeof NomDuRegistre>
@@ -23,7 +23,7 @@ export const PrenomDuRegistre = defineModel(
     .min(1)
     .max(50)
     .transform(capitaliserLePrenom)
-    .brand('PrenomDuRegistre'),
+    .brand<'PrenomDuRegistre'>(),
 )
 
 export type PrenomDuRegistre = Model.TypeOf<typeof PrenomDuRegistre>

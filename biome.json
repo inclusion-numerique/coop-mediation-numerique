@@ -865,6 +865,10 @@
         "!src/features/navigation/ui/components/en-tete/HeaderUserMenu.tsx"
       ],
       "plugins": ["./biome/style-declaratif.grit"]
+    },
+    {
+      "includes": ["src/**/*.{ts,tsx}"],
+      "plugins": ["./biome/marques-au-typage.grit"]
     }
   ]
 }

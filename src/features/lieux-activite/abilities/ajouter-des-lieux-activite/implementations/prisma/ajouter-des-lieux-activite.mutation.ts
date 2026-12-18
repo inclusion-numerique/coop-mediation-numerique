@@ -8,7 +8,7 @@ import {
   fromAdresse,
   lieuFromDomain,
 } from '../../../../implementations/prisma/lieu.transfer'
-import { colonnesRapporteesParLaCartographie } from '../../../../implementations/prisma/registre/colonnes-a-ecrire.select'
+import { colonnesRapporteesParLaCartographie } from '../../../../implementations/prisma/registre/colonnes-a-ecrire.transfer'
 import { ecrireLeLieuAuRegistre } from '../../../../implementations/prisma/registre/ecrire-au-registre.mutation'
 import type {
   AdresseValidee,

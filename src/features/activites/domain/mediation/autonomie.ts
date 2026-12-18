@@ -7,6 +7,6 @@ export const AUTONOMIES = [
   'Autonome',
 ] as const
 
-export const Autonomie = defineModel(z.enum(AUTONOMIES).brand('Autonomie'))
+export const Autonomie = defineModel(z.enum(AUTONOMIES).brand<'Autonomie'>())
 
 export type Autonomie = Model.TypeOf<typeof Autonomie>

@@ -9,7 +9,7 @@ export const relances = [
   'AvertissementJ90',
 ] as const
 
-export const Relance = defineModel(z.enum(relances).brand('Relance'))
+export const Relance = defineModel(z.enum(relances).brand<'Relance'>())
 
 export type Relance = Model.TypeOf<typeof Relance>
 

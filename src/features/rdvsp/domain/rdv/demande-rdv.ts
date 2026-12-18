@@ -10,14 +10,14 @@ import type {
 } from '../identite'
 
 export const DemandeRdvId = defineModel(
-  z.number().int().positive().brand('DemandeRdvId'),
+  z.number().int().positive().brand<'DemandeRdvId'>(),
 )
 export type DemandeRdvId = Model.TypeOf<typeof DemandeRdvId>
 
-export const UrlPriseRdv = defineModel(z.url().brand('UrlPriseRdv'))
+export const UrlPriseRdv = defineModel(z.url().brand<'UrlPriseRdv'>())
 export type UrlPriseRdv = Model.TypeOf<typeof UrlPriseRdv>
 
-export const UrlRetour = defineModel(z.url().brand('UrlRetour'))
+export const UrlRetour = defineModel(z.url().brand<'UrlRetour'>())
 export type UrlRetour = Model.TypeOf<typeof UrlRetour>
 
 export type UsagerDeLaDemande =

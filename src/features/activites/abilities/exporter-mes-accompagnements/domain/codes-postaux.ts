@@ -6,7 +6,7 @@ export const CodesPostaux = defineModel(
     .string()
     .trim()
     .regex(/^\d{5}(\s*,\s*\d{5})*$/)
-    .brand('CodesPostaux'),
+    .brand<'CodesPostaux'>(),
 )
 
 export type CodesPostaux = Model.TypeOf<typeof CodesPostaux>

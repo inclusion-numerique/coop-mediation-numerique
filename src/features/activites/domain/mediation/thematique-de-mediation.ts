@@ -23,7 +23,7 @@ export const THEMATIQUES_DE_MEDIATION = [
 ] as const
 
 export const ThematiqueDeMediation = defineModel(
-  z.enum(THEMATIQUES_DE_MEDIATION).brand('ThematiqueDeMediation'),
+  z.enum(THEMATIQUES_DE_MEDIATION).brand<'ThematiqueDeMediation'>(),
 )
 
 export type ThematiqueDeMediation = Model.TypeOf<typeof ThematiqueDeMediation>

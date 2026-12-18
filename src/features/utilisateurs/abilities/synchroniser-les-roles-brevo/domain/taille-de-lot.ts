@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { defineModel, type Model } from '@/libraries/model'
 
 export const TailleDeLot = defineModel(
-  z.number().int().positive().brand('TailleDeLot'),
+  z.number().int().positive().brand<'TailleDeLot'>(),
 )
 
 export type TailleDeLot = Model.TypeOf<typeof TailleDeLot>
