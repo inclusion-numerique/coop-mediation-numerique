@@ -175,10 +175,10 @@ export const revalidate = 0
  *           example: https://rdv.anct.gouv.fr/
  * /lieux-activite:
  *   get:
+ *     operationId: listerLesLieuxDActivite
  *     summary: liste des lieux d'activité
  *     description: Retourne la liste des structures dans lesquels il y a une activité de médiation numérique au format définit par le schéma des lieux de médiation numérique.
  *     tags:
- *       - Structures
  *       - Lieux d'activité
  *     parameters:
  *       - in: query
@@ -191,10 +191,10 @@ export const revalidate = 0
  *           example: 'Conseillers numériques'
  *       - in: query
  *         name: ids
+ *         description: |
+ *           Liste d'identifiants de structures (uuid) séparés par des virgules. Exemple : ids=uuid1,uuid2. Maximum 100 ids.
  *         schema:
  *           type: string
- *           description: |
- *             Liste d'identifiants de structures (uuid) séparés par des virgules. Exemple : ids=uuid1,uuid2. Maximum 100 ids.
  *         required: false
  *     responses:
  *       401:

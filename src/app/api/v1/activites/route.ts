@@ -255,6 +255,7 @@ import { curseurLu, prismaCursorPagination } from '@/libraries/json-api'
  *                       example: 0
  * /activites:
  *   get:
+ *     operationId: listerLesActivites
  *     summary: liste des activités
  *     description: >
  *       retourne la liste des activités renseignées par les médiateurs sur la coop.

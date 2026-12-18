@@ -234,6 +234,7 @@ import {
  *
  * /archives-v1/cras:
  *   get:
+ *     operationId: listerLesCrasArchives
  *     summary: liste les cras v1 archivés
  *     description: >
  *       Retourne la liste des cras importés depuis la version 1 de la coop réalisée par
