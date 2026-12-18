@@ -9,7 +9,7 @@ export const ProfilDInscription = defineModel(
       'Mediateur',
       'Coordinateur',
     ])
-    .brand('ProfilDInscription'),
+    .brand<'ProfilDInscription'>(),
 )
 
 export type ProfilDInscription = Model.TypeOf<typeof ProfilDInscription>

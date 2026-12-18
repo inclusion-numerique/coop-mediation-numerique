@@ -10,7 +10,7 @@ import type {
 } from '../../../domain'
 
 export const NomDeFiltre = defineModel(
-  z.string().trim().min(1).brand('NomDeFiltre'),
+  z.string().trim().min(1).brand<'NomDeFiltre'>(),
 )
 
 export type NomDeFiltre = Model.TypeOf<typeof NomDeFiltre>

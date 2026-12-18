@@ -15,7 +15,7 @@ export const IdentiteAnonyme = defineModel(
       nomComplet: z.literal(`${PRENOM_ANONYME} ${NOM_ANONYME}`),
       courriel: AdresseCourriel.schema,
     })
-    .brand('IdentiteAnonyme'),
+    .brand<'IdentiteAnonyme'>(),
 )
 
 export type IdentiteAnonyme = Model.TypeOf<typeof IdentiteAnonyme>

@@ -15,17 +15,17 @@ const effacementSteps = [
 export type NomEffacementStep = (typeof effacementSteps)[number]
 
 export const EffacementStep = defineModel(
-  z.enum(effacementSteps).brand('EffacementStep'),
+  z.enum(effacementSteps).brand<'EffacementStep'>(),
 )
 export type EffacementStep = Model.TypeOf<typeof EffacementStep>
 
 export const ErasedCount = defineModel(
-  z.number().int().min(1).brand('ErasedCount'),
+  z.number().int().min(1).brand<'ErasedCount'>(),
 )
 export type ErasedCount = Model.TypeOf<typeof ErasedCount>
 
 export const FailureReason = defineModel(
-  z.string().trim().min(1).max(500).brand('FailureReason'),
+  z.string().trim().min(1).max(500).brand<'FailureReason'>(),
 )
 export type FailureReason = Model.TypeOf<typeof FailureReason>
 

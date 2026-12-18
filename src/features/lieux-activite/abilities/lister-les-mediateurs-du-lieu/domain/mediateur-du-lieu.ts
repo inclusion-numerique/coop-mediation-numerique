@@ -8,13 +8,13 @@ import type { UtilisateurId } from '../../../domain/identifiants/utilisateur-id'
 import type { ProfilDuMediateur } from './profil-du-mediateur'
 
 export const Courriel = defineModel(
-  z.string().trim().toLowerCase().pipe(z.email()).brand('Courriel'),
+  z.string().trim().toLowerCase().pipe(z.email()).brand<'Courriel'>(),
 )
 
 export type Courriel = Model.TypeOf<typeof Courriel>
 
 export const NombreDeLieux = defineModel(
-  z.number().int().nonnegative().brand('NombreDeLieux'),
+  z.number().int().nonnegative().brand<'NombreDeLieux'>(),
 )
 
 export type NombreDeLieux = Model.TypeOf<typeof NombreDeLieux>

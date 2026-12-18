@@ -12,7 +12,7 @@ export const THEMATIQUES_RECHERCHEES = [
 ] as const
 
 export const ThematiqueRecherchee = defineModel(
-  z.enum(THEMATIQUES_RECHERCHEES).brand('ThematiqueRecherchee'),
+  z.enum(THEMATIQUES_RECHERCHEES).brand<'ThematiqueRecherchee'>(),
 )
 
 export type ThematiqueRecherchee = Model.TypeOf<typeof ThematiqueRecherchee>

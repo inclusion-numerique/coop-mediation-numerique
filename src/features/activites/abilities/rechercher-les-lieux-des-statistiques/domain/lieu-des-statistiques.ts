@@ -11,7 +11,7 @@ export const GENRES_DE_LIEU = [
 ] as const
 
 export const GenreDeLieu = defineModel(
-  z.enum(GENRES_DE_LIEU).brand('GenreDeLieu'),
+  z.enum(GENRES_DE_LIEU).brand<'GenreDeLieu'>(),
 )
 
 export type GenreDeLieu = Model.TypeOf<typeof GenreDeLieu>

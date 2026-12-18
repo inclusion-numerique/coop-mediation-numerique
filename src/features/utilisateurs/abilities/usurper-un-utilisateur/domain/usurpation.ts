@@ -12,7 +12,7 @@ import { failure, type Result, success } from '@/libraries/result'
 import { UsurpationHorsFixtures } from './errors'
 
 export const PorteeUsurpation = defineModel(
-  z.enum(['FixturesSeulement', 'TousLesComptes']).brand('PorteeUsurpation'),
+  z.enum(['FixturesSeulement', 'TousLesComptes']).brand<'PorteeUsurpation'>(),
 )
 
 export type PorteeUsurpation = Model.TypeOf<typeof PorteeUsurpation>

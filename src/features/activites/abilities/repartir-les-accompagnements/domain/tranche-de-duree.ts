@@ -9,7 +9,7 @@ export const TRANCHES_DE_DUREE = [
 ] as const
 
 export const TrancheDeDuree = defineModel(
-  z.enum(TRANCHES_DE_DUREE).brand('TrancheDeDuree'),
+  z.enum(TRANCHES_DE_DUREE).brand<'TrancheDeDuree'>(),
 )
 
 export type TrancheDeDuree = Model.TypeOf<typeof TrancheDeDuree>

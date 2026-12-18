@@ -17,7 +17,7 @@ export const AdresseAGeocoder = defineModel(
         .transform((value) => value ?? null),
       codeInsee: CodeInsee.schema.nullish().transform((value) => value ?? null),
     })
-    .brand('AdresseAGeocoder'),
+    .brand<'AdresseAGeocoder'>(),
 )
 
 export type AdresseAGeocoder = Model.TypeOf<typeof AdresseAGeocoder>

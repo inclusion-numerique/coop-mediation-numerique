@@ -7,7 +7,7 @@ export const reponsesApresRupture = [
 ] as const
 
 export const ReponseApresRupture = defineModel(
-  z.enum(reponsesApresRupture).brand('ReponseApresRupture'),
+  z.enum(reponsesApresRupture).brand<'ReponseApresRupture'>(),
 )
 
 export type ReponseApresRupture = Model.TypeOf<typeof ReponseApresRupture>

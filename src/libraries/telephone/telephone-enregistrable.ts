@@ -7,7 +7,7 @@ export const Telephone = defineModel(
     .string()
     .transform((saisi) => telephoneCanonique(saisi))
     .pipe(z.string())
-    .brand('Telephone'),
+    .brand<'Telephone'>(),
 )
 
 export type Telephone = Model.TypeOf<typeof Telephone>

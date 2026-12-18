@@ -16,7 +16,7 @@ export const AdresseEmployeuse = defineModel(
       codeInsee: CodeInsee.schema,
       commune: z.string().trim().min(1),
     })
-    .brand('AdresseEmployeuse'),
+    .brand<'AdresseEmployeuse'>(),
 )
 
 export type AdresseEmployeuse = Model.TypeOf<typeof AdresseEmployeuse>

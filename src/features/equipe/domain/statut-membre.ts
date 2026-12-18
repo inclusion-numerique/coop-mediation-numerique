@@ -30,7 +30,7 @@ export const TypeDeStatut = defineModel(
         'ProfilSupprime',
       ]),
     )
-    .brand('TypeDeStatut'),
+    .brand<'TypeDeStatut'>(),
 )
 
 export type TypeDeStatut = Model.TypeOf<typeof TypeDeStatut>

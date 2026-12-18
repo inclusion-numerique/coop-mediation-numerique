@@ -10,7 +10,7 @@ export const IdsCartographieNationale = defineModel(
     .string()
     .transform((valeur) => valeur.split(SEPARATEUR))
     .pipe(z.array(IdSource).nonempty())
-    .brand('IdsCartographieNationale'),
+    .brand<'IdsCartographieNationale'>(),
 )
 
 export type IdsCartographieNationale = Model.TypeOf<
@@ -18,7 +18,7 @@ export type IdsCartographieNationale = Model.TypeOf<
 >
 
 export const IdentifiantCartographie = defineModel(
-  z.string().trim().min(1).brand('IdentifiantCartographie'),
+  z.string().trim().min(1).brand<'IdentifiantCartographie'>(),
 )
 
 export type IdentifiantCartographie = Model.TypeOf<

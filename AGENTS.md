@@ -161,9 +161,9 @@ A failed action returns only a code, never a text (ADR 0028): the domain error's
 
 ### Value Objects
 
-- Every business primitive uses `defineModel` from `libraries/model` with `.brand()`
+- Every business primitive uses `defineModel` from `libraries/model` with `.brand<'Name'>()`, the brand given as a type argument, never as a value
 - One file per value object, validation lives in the value object (min, max, regex, enum)
-- Enums also use `defineModel(z.enum(...).brand('Name'))` — no raw string literals
+- Enums also use `defineModel(z.enum(...).brand<'Name'>())` — no raw string literals
 - Smart constructors are the ONLY way to create instances — never use `as` to cast
 
 ### Entity Types

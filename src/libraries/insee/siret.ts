@@ -7,7 +7,7 @@ export const Siret = defineModel(
     .string()
     .trim()
     .regex(/^\d{14}$/)
-    .brand('Siret'),
+    .brand<'Siret'>(),
 )
 
 export type Siret = Model.TypeOf<typeof Siret>

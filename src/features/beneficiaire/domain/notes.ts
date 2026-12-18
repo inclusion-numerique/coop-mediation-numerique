@@ -19,7 +19,7 @@ export const Notes = defineModel(
         .min(1)
         .max(LONGUEUR_MAXIMALE_DES_NOTES, NOTES_TROP_LONGUES),
     )
-    .brand('Notes'),
+    .brand<'Notes'>(),
 )
 
 export type Notes = Model.TypeOf<typeof Notes>

@@ -15,7 +15,7 @@ import {
 export const RoleBrevo = defineModel(
   z
     .enum(['Mediateur', 'ConseillerNumerique', 'Coordinateur'])
-    .brand('RoleBrevo'),
+    .brand<'RoleBrevo'>(),
 )
 
 export type RoleBrevo = Model.TypeOf<typeof RoleBrevo>
@@ -23,7 +23,7 @@ export type RoleBrevo = Model.TypeOf<typeof RoleBrevo>
 export const SituationDansLeDispositif = defineModel(
   z
     .enum(['HorsDispositif', 'ConseillerNumerique', 'CoordinateurDuDispositif'])
-    .brand('SituationDansLeDispositif'),
+    .brand<'SituationDansLeDispositif'>(),
 )
 
 export type SituationDansLeDispositif = Model.TypeOf<

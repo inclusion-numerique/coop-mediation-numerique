@@ -1,0 +1,5 @@
+language js
+
+`$_.brand($marque)` as $appel where {
+  register_diagnostic(span=$appel, message="DM-1 : la marque se donne au typage, .brand<'Nom'>(), sans valeur à l'exécution.")
+}

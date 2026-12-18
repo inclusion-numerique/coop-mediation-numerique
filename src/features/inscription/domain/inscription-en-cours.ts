@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { defineModel, type Model } from '@/libraries/model'
 
 export const RoleDuCompte = defineModel(
-  z.enum(['User', 'Admin']).brand('RoleDuCompte'),
+  z.enum(['User', 'Admin']).brand<'RoleDuCompte'>(),
 )
 
 export type RoleDuCompte = Model.TypeOf<typeof RoleDuCompte>

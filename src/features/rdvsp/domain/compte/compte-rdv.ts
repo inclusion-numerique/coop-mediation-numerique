@@ -6,7 +6,7 @@ import type { UtilisateurCoopId } from '../identifiants/utilisateur-coop-id'
 import type { JetonsOAuth } from './jetons-oauth'
 
 export const MessageErreurCompte = defineModel(
-  z.string().trim().min(1).brand('MessageErreurCompte'),
+  z.string().trim().min(1).brand<'MessageErreurCompte'>(),
 )
 export type MessageErreurCompte = Model.TypeOf<typeof MessageErreurCompte>
 

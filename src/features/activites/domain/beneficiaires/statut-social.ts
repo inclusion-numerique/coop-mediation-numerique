@@ -10,7 +10,7 @@ export const STATUTS_SOCIAUX = [
 ] as const
 
 export const StatutSocial = defineModel(
-  z.enum(STATUTS_SOCIAUX).brand('StatutSocial'),
+  z.enum(STATUTS_SOCIAUX).brand<'StatutSocial'>(),
 )
 
 export type StatutSocial = Model.TypeOf<typeof StatutSocial>

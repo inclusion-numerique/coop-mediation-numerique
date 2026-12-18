@@ -9,7 +9,7 @@ export const ReferenceInvitation = defineModel(
       email: Courriel.schema,
       coordinateurId: CoordinateurId.schema,
     })
-    .brand('ReferenceInvitation'),
+    .brand<'ReferenceInvitation'>(),
 )
 
 export type ReferenceInvitation = Model.TypeOf<typeof ReferenceInvitation>

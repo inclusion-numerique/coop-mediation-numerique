@@ -7,7 +7,7 @@ import { defineModel, type Model } from '@/libraries/model'
 import type { Telephone } from '@/libraries/telephone'
 
 export const IdentifiantDeDoublon = defineModel(
-  z.string().min(1).brand('IdentifiantDeDoublon'),
+  z.string().min(1).brand<'IdentifiantDeDoublon'>(),
 )
 
 export type IdentifiantDeDoublon = Model.TypeOf<typeof IdentifiantDeDoublon>

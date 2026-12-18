@@ -9,7 +9,7 @@ const retentionPolicies = [
 export type NomRetentionPolicy = (typeof retentionPolicies)[number]
 
 export const RetentionPolicy = defineModel(
-  z.enum(retentionPolicies).brand('RetentionPolicy'),
+  z.enum(retentionPolicies).brand<'RetentionPolicy'>(),
 )
 
 export type RetentionPolicy = Model.TypeOf<typeof RetentionPolicy>

@@ -14,7 +14,7 @@ export const TypeDeStructurePartenaire = defineModel(
       'Etat',
       'Groupement',
     ])
-    .brand('TypeDeStructurePartenaire'),
+    .brand<'TypeDeStructurePartenaire'>(),
 )
 
 export type TypeDeStructurePartenaire = Model.TypeOf<

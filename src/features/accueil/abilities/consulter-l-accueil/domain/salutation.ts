@@ -5,7 +5,7 @@ import type { NomComplet } from './nom-complet'
 import type { Prenom } from './prenom'
 
 export const Salutation = defineModel(
-  z.string().trim().min(1).brand('Salutation'),
+  z.string().trim().min(1).brand<'Salutation'>(),
 )
 
 export type Salutation = Model.TypeOf<typeof Salutation>

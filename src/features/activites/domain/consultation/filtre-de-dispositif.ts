@@ -7,7 +7,7 @@ const FILTRES_DE_DISPOSITIF = [
 ] as const
 
 export const FiltreDeDispositif = defineModel(
-  z.enum(FILTRES_DE_DISPOSITIF).brand('FiltreDeDispositif'),
+  z.enum(FILTRES_DE_DISPOSITIF).brand<'FiltreDeDispositif'>(),
 )
 
 export type FiltreDeDispositif = Model.TypeOf<typeof FiltreDeDispositif>

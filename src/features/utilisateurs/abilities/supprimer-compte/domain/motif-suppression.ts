@@ -11,7 +11,7 @@ const motifsSuppression = [
 ] as const
 
 export const MotifSuppression = defineModel(
-  z.enum(motifsSuppression).brand('MotifSuppression'),
+  z.enum(motifsSuppression).brand<'MotifSuppression'>(),
 )
 export type MotifSuppression = Model.TypeOf<typeof MotifSuppression>
 

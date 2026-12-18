@@ -14,7 +14,7 @@ const slugsDOutil = [
 export type ValeurDeSlugOutil = (typeof slugsDOutil)[number]
 
 export const SlugOutil = defineModel(
-  z.string().pipe(z.enum(slugsDOutil)).brand('SlugOutil'),
+  z.string().pipe(z.enum(slugsDOutil)).brand<'SlugOutil'>(),
 )
 
 export type SlugOutil = Model.TypeOf<typeof SlugOutil>

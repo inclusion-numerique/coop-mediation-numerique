@@ -5,7 +5,7 @@ import type { OrganisationId } from '../identifiants/organisation-id'
 import type { NomMotif } from '../libelle'
 
 export const CategorieMotifId = defineModel(
-  z.number().int().positive().brand('CategorieMotifId'),
+  z.number().int().positive().brand<'CategorieMotifId'>(),
 )
 export type CategorieMotifId = Model.TypeOf<typeof CategorieMotifId>
 

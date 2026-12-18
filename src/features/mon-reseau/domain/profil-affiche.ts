@@ -10,7 +10,7 @@ const profilsAffiches = [
 ] as const
 
 export const ProfilAffiche = defineModel(
-  z.enum(profilsAffiches).brand('ProfilAffiche'),
+  z.enum(profilsAffiches).brand<'ProfilAffiche'>(),
 )
 
 export type ProfilAffiche = Model.TypeOf<typeof ProfilAffiche>
