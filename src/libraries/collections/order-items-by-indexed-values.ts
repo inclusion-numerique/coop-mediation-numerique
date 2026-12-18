@@ -1,25 +1,11 @@
-import { onlyDefinedAndNotNull } from './only-defined-and-not-null'
-
-const orderItemsByIndexMap = <T extends { id: V }, V extends string | number>(
-  items: T[],
-  indexMap: Map<V, number>,
-): T[] => {
-  // Sort the items using resultIndexById as their new index
-  const sortedItems = Array.from<T>({
-    length: indexMap.size,
-  })
-
-  for (const item of items) {
-    const sortedIndex = indexMap.get(item.id)
-    if (sortedIndex === undefined) {
-      throw new Error(`Item with id ${item.id} not found in search results`)
-    }
-    sortedItems[sortedIndex] = item
+const rangDans =
+  <V extends string | number>(indexMap: ReadonlyMap<V, number>) =>
+  (id: V): number => {
+    const rang = indexMap.get(id)
+    if (rang === undefined)
+      throw new Error(`Item with id ${id} not found in search results`)
+    return rang
   }
-
-  // If the items size is not complete, some items will be undefined
-  return sortedItems.filter(onlyDefinedAndNotNull)
-}
 
 export const orderItemsByIndexedValues = <
   T extends { id: V },
@@ -28,9 +14,8 @@ export const orderItemsByIndexedValues = <
   items: T[],
   indexedValues: V[],
 ): T[] => {
-  const indexMap = new Map<V, number>(
-    indexedValues.map((id, index) => [id, index]),
+  const rangDe = rangDans(
+    new Map<V, number>(indexedValues.map((id, index) => [id, index])),
   )
-
-  return orderItemsByIndexMap(items, indexMap)
+  return items.toSorted((un, autre) => rangDe(un.id) - rangDe(autre.id))
 }
