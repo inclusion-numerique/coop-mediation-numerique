@@ -105,12 +105,12 @@ export const planifierLot = ({
   maintenant,
   organisationsRattachees,
 }: {
-  recus: readonly Rdv[]
-  connu: EtatConnu
-  dejaTraites: DejaTraites
-  etatDu: Date
-  maintenant: Date
-  organisationsRattachees: ReadonlySet<OrganisationId>
+  readonly recus: readonly Rdv[]
+  readonly connu: EtatConnu
+  readonly dejaTraites: DejaTraites
+  readonly etatDu: Date
+  readonly maintenant: Date
+  readonly organisationsRattachees: ReadonlySet<OrganisationId>
 }): PlanLot => {
   const usagersSupprimes = supprimesApres(connu.suppressions.usagers, etatDu)
   const ecrits = recus.map(sansLesUsagers(usagersSupprimes))
@@ -179,10 +179,10 @@ export const rdvsASupprimer = ({
   etatDu,
   maintenant,
 }: {
-  enBase: readonly RdvImporte[]
-  recus: readonly Rdv[]
-  etatDu: Date
-  maintenant: Date
+  readonly enBase: readonly RdvImporte[]
+  readonly recus: readonly Rdv[]
+  readonly etatDu: Date
+  readonly maintenant: Date
 }): readonly RdvId[] => {
   const idsRecus = new Set(recus.map((rdv) => rdv.id))
 

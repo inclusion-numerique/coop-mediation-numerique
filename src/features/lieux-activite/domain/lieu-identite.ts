@@ -94,8 +94,8 @@ const meilleur = <Candidat extends LieuCandidat>(
   const actifs = juges.filter(({ candidat }) => candidat.suppression === null)
 
   return (
-    [...actifs].sort(parNoteDecroissante).at(0) ??
-    [...juges].sort(parNoteDecroissante).at(0) ??
+    actifs.toSorted(parNoteDecroissante).at(0) ??
+    juges.toSorted(parNoteDecroissante).at(0) ??
     null
   )
 }

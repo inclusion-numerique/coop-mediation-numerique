@@ -1,9 +1,9 @@
 import type { UtilisateurDeLaSession } from '@/features/authentification/domain/utilisateur-de-la-session'
 
 type UserRedirectionInfo = Pick<UtilisateurDeLaSession, 'role'> & {
-  inscriptionValidee: Date | string | null
-  mediateur: { id: string } | null
-  coordinateur: { id: string } | null
+  readonly inscriptionValidee: Date | string | null
+  readonly mediateur: { readonly id: string } | null
+  readonly coordinateur: { readonly id: string } | null
 }
 
 export const aTermineSonInscription = (

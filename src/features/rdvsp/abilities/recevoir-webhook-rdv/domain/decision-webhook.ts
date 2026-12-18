@@ -44,10 +44,10 @@ export const decisionPourWebhookRdv = ({
   connu,
   synchroniserDepuis,
 }: {
-  recu: Rdv
-  etatDu: Date
-  connu: RdvConnu | null
-  synchroniserDepuis: Date | null
+  readonly recu: Rdv
+  readonly etatDu: Date
+  readonly connu: RdvConnu | null
+  readonly synchroniserDepuis: Date | null
 }): DecisionWebhookRdv => {
   if (
     connu !== null &&

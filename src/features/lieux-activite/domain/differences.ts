@@ -99,9 +99,9 @@ const CHAMPS = [
     section: { _tag: 'TypesDePublicsAccueillis' },
   },
 ] as const satisfies readonly {
-  champ: keyof ValeursComparees
-  libelle: string
-  section: SectionDeLaFiche
+  readonly champ: keyof ValeursComparees
+  readonly libelle: string
+  readonly section: SectionDeLaFiche
 }[]
 
 export type ChampCompare = (typeof CHAMPS)[number]['champ']

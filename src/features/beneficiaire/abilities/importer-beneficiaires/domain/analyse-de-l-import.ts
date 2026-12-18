@@ -75,8 +75,8 @@ export type Analysis = z.infer<typeof AnalysisSchema>
 const parseGenre = (
   genreRaw: string | null | undefined,
 ): {
-  value?: Genre | null
-  error?: string
+  readonly value?: Genre | null
+  readonly error?: string
 } => {
   if (!genreRaw) {
     return { value: 'NonCommunique' }

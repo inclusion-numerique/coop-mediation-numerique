@@ -6,21 +6,21 @@ import type {
 } from './beneficiaire-a-exporter'
 
 export type ListerLesBeneficiairesAExporter = (input: {
-  mediateurId: MediateurId
-  search?: Search
-  pageSize: PageSize
-  maintenant: Date
+  readonly mediateurId: MediateurId
+  readonly search?: Search
+  readonly pageSize: PageSize
+  readonly maintenant: Date
 }) => Promise<{
-  items: readonly BeneficiaireExportRow[]
-  totalItems: number
+  readonly items: readonly BeneficiaireExportRow[]
+  readonly totalItems: number
 }>
 
 export type ConstruireLeClasseurDesBeneficiaires<Auteur, Classeur> = (input: {
-  beneficiaires: readonly BeneficiaireExportRow[]
-  filters: FiltresDeLExport
-  matchesCount: number
-  auteur: Auteur
-  worksheetGenerationDate: Date
+  readonly beneficiaires: readonly BeneficiaireExportRow[]
+  readonly filters: FiltresDeLExport
+  readonly matchesCount: number
+  readonly auteur: Auteur
+  readonly worksheetGenerationDate: Date
 }) => Classeur
 
 export type ExporterBeneficiairesPorts<Auteur, Classeur> = {

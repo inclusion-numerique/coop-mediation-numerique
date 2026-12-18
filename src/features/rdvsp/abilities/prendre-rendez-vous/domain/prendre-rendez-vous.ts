@@ -38,9 +38,9 @@ const verifierBeneficiaire = ({
   mediateurId,
   beneficiaireId,
 }: {
-  beneficiaire: BeneficiaireCible | null
-  mediateurId: MediateurProprietaireId
-  beneficiaireId: BeneficiaireCibleId
+  readonly beneficiaire: BeneficiaireCible | null
+  readonly mediateurId: MediateurProprietaireId
+  readonly beneficiaireId: BeneficiaireCibleId
 }): Result<BeneficiaireCible, EchecDePrendreRendezVous> =>
   beneficiaire === null || beneficiaire.mediateurId !== mediateurId
     ? failure(BeneficiaireIntrouvable(beneficiaireId))
@@ -97,11 +97,11 @@ const envoyer = async ({
   champs,
   email,
 }: {
-  modifierUsager: PrendreRendezVousPorts['modifierUsager']
-  compte: CompteRdvUtilisable
-  usagerId: UsagerId
-  champs: ChampsAEnvoyer
-  email: boolean
+  readonly modifierUsager: PrendreRendezVousPorts['modifierUsager']
+  readonly compte: CompteRdvUtilisable
+  readonly usagerId: UsagerId
+  readonly champs: ChampsAEnvoyer
+  readonly email: boolean
 }): Promise<MiseAJourDeLUsager> => {
   if (Object.keys(champs).length === 0) return { envoye: {}, refus: [] }
 
@@ -129,13 +129,13 @@ const mettreAJourLUsager = async ({
   usagerId,
   maintenant,
 }: {
-  usagerDeReference: PrendreRendezVousPorts['usagerDeReference']
-  champsAEnvoyer: PrendreRendezVousPorts['champsAEnvoyer']
-  modifierUsager: PrendreRendezVousPorts['modifierUsager']
-  compte: CompteRdvUtilisable
-  beneficiaire: BeneficiaireCible
-  usagerId: UsagerId
-  maintenant: Date
+  readonly usagerDeReference: PrendreRendezVousPorts['usagerDeReference']
+  readonly champsAEnvoyer: PrendreRendezVousPorts['champsAEnvoyer']
+  readonly modifierUsager: PrendreRendezVousPorts['modifierUsager']
+  readonly compte: CompteRdvUtilisable
+  readonly beneficiaire: BeneficiaireCible
+  readonly usagerId: UsagerId
+  readonly maintenant: Date
 }): Promise<MiseAJourDeLUsager> => {
   const reference = await usagerDeReference(usagerId)
 

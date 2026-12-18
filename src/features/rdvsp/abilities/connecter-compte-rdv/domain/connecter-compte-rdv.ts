@@ -37,11 +37,11 @@ const compteApresConnexion = ({
   jetons,
   maintenant,
 }: {
-  existant: CompteRdv | null
-  agentId: RdvAgentId
-  utilisateurId: UtilisateurCoopId
-  jetons: JetonsOAuth
-  maintenant: Date
+  readonly existant: CompteRdv | null
+  readonly agentId: RdvAgentId
+  readonly utilisateurId: UtilisateurCoopId
+  readonly jetons: JetonsOAuth
+  readonly maintenant: Date
 }): CompteRdvLie => ({
   _tag: 'lie',
   agentId,
@@ -66,8 +66,8 @@ const emailDeDemonstration = async ({
   usurpation,
   emailDeLUsurpateur,
 }: {
-  usurpation: Usurpation
-  emailDeLUsurpateur: ConnecterCompteRdvPorts['emailDeLUsurpateur']
+  readonly usurpation: Usurpation
+  readonly emailDeLUsurpateur: ConnecterCompteRdvPorts['emailDeLUsurpateur']
 }): Promise<EmailExterne | null> =>
   // Stryker disable next-line ConditionalExpression: sans usurpation, compteDeTest est absent et la condition reste fausse
   usurpation._tag === 'enCours' && usurpation.compteDeTest
@@ -80,10 +80,10 @@ const liaisonDeLaConnexion = ({
   demonstration,
   enProduction,
 }: {
-  usurpation: Usurpation
-  emailAgent: EmailExterne
-  demonstration: EmailExterne | null
-  enProduction: boolean
+  readonly usurpation: Usurpation
+  readonly emailAgent: EmailExterne
+  readonly demonstration: EmailExterne | null
+  readonly enProduction: boolean
 }): LiaisonDuCompte =>
   // Stryker disable next-line ConditionalExpression: sans usurpation, l'adresse de démonstration est nulle et ne peut égaler celle de l'agent
   usurpation._tag === 'enCours' && !enProduction && emailAgent === demonstration
@@ -105,11 +105,11 @@ const rattachementDeLAgent = async ({
   compteTenuPar,
   tientUnCompte,
 }: {
-  compte: CompteRelie | null
-  utilisateurId: UtilisateurCoopId
-  liaison: LiaisonDuCompte
-  compteTenuPar: ConnecterCompteRdvPorts['compteTenuPar']
-  tientUnCompte: ConnecterCompteRdvPorts['tientUnCompte']
+  readonly compte: CompteRelie | null
+  readonly utilisateurId: UtilisateurCoopId
+  readonly liaison: LiaisonDuCompte
+  readonly compteTenuPar: ConnecterCompteRdvPorts['compteTenuPar']
+  readonly tientUnCompte: ConnecterCompteRdvPorts['tientUnCompte']
 }): Promise<Result<Rattachement | null, AgentDejaLie>> => {
   if (compte === null || compte.titulaire.id === utilisateurId) {
     return success(null)

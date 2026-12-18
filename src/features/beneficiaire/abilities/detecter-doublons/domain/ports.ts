@@ -12,4 +12,7 @@ export type DetecterLesDoublons = (input: {
 export type DetecterDoublons = (input: {
   readonly mediateurId: MediateurId
   readonly fuzzyMatching?: boolean
-}) => Promise<{ count: number; duplicates: BeneficiaireDoublon[] }>
+}) => Promise<{
+  readonly count: number
+  readonly duplicates: BeneficiaireDoublon[]
+}>

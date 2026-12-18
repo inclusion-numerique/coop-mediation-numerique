@@ -1,1 +1,1 @@
-export type OptionChoisie = { label: string; value: string }
+export type OptionChoisie = { readonly label: string; readonly value: string }

@@ -49,7 +49,7 @@ export const membresDansLOrdre = (
   demandeur: IdentiteDuMembre | null,
   membres: readonly MembreLu[],
 ): readonly MembreAFiltrer[] => {
-  const ranges = [...membres].sort(parNom).map(({ membre, departs }) => ({
+  const ranges = membres.toSorted(parNom).map(({ membre, departs }) => ({
     ...membre,
     situation: situationDe(departs),
   }))

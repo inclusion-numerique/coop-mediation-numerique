@@ -20,9 +20,9 @@ export const planifierSynchronisation = ({
   connues,
   rattachements,
 }: {
-  recues: readonly Organisation[]
-  connues: readonly Organisation[]
-  rattachements: readonly OrganisationId[]
+  readonly recues: readonly Organisation[]
+  readonly connues: readonly Organisation[]
+  readonly rattachements: readonly OrganisationId[]
 }): PlanSynchronisation => {
   const connuesParId = new Map(
     connues.map((organisation) => [organisation.id, organisation]),

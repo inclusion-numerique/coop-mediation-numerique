@@ -28,9 +28,9 @@ const verifierAcces = ({
   agentIdDuRdv,
   rdvId,
 }: {
-  compte: CompteRdv | null
-  agentIdDuRdv: RdvAgentId | null
-  rdvId: RdvId
+  readonly compte: CompteRdv | null
+  readonly agentIdDuRdv: RdvAgentId | null
+  readonly rdvId: RdvId
 }): Result<CompteRdvUtilisable, EchecDeMettreAJourStatutRdv> => {
   if (compte === null) {
     return failure(CompteNonLie(null))

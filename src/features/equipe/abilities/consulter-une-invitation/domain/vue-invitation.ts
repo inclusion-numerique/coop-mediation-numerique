@@ -23,10 +23,10 @@ export const vueInvitation = ({
   coordinateur,
   tailleEquipe,
 }: {
-  invitation: Invitation | null
-  session: Courriel | null
-  coordinateur: CoordinateurDeLEquipe | null
-  tailleEquipe: number
+  readonly invitation: Invitation | null
+  readonly session: Courriel | null
+  readonly coordinateur: CoordinateurDeLEquipe | null
+  readonly tailleEquipe: number
 }): VueInvitation => {
   if (invitation === null || coordinateur === null)
     return { type: 'DejaTraitee' }

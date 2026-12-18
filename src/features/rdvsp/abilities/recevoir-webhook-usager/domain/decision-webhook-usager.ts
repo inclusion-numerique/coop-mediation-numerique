@@ -30,10 +30,10 @@ export const decisionPourWebhookUsager = ({
   etatDu,
   etatConnu,
 }: {
-  evenement: EvenementWebhook
-  beneficiairesLies: readonly BeneficiaireLie[]
-  etatDu: Date
-  etatConnu: DateDEtat
+  readonly evenement: EvenementWebhook
+  readonly beneficiairesLies: readonly BeneficiaireLie[]
+  readonly etatDu: Date
+  readonly etatConnu: DateDEtat
 }): DecisionWebhookUsager => {
   if (evenement === 'created') {
     return { _tag: 'ignorer', raison: RaisonIgnoreUsager('creationDeferee') }

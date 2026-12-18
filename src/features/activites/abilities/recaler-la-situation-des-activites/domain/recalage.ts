@@ -14,7 +14,7 @@ export type ContratDuJour =
 export type CalendrierDesContrats = (date: DateDActivite) => ContratDuJour
 
 const recaleeV1 = (
-  activite: Extract<ActiviteARecaler, { _tag: 'ImportV1' }>,
+  activite: Extract<ActiviteARecaler, { readonly _tag: 'ImportV1' }>,
 ): ActiviteRecalee => ({
   _tag: 'ImportV1',
   id: activite.id,
@@ -26,7 +26,7 @@ const recaleeV1 = (
 // jamais. Sous contrat, l'activité rejoint l'employeuse du contrat, et une
 // activité à distance prend sa commune quand l'employeuse change.
 const recaleeSaisie = (
-  activite: Extract<ActiviteARecaler, { _tag: 'Saisie' }>,
+  activite: Extract<ActiviteARecaler, { readonly _tag: 'Saisie' }>,
   contrat: ContratDuJour,
 ): ActiviteRecalee => {
   if (contrat._tag === 'SansContrat') {

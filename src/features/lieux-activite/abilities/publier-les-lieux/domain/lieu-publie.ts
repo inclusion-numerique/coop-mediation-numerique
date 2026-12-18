@@ -66,8 +66,8 @@ export const LieuPublieSchema = z.object({
 export type LieuPublie = z.output<typeof LieuPublieSchema>
 
 export type Aidant = {
-  id: string
-  nom: string
-  courriel: string
-  telephone?: string
+  readonly id: string
+  readonly nom: string
+  readonly courriel: string
+  readonly telephone?: string
 }
