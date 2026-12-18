@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { InviterDesMembresValidation } from './inviter-des-membres.validation'
 
+const MESSAGE_TECHNIQUE_DE_ZOD = /^(Too small|Too big|Invalid)/
+
 const courriels = (nombre: number) =>
   Array.from({ length: nombre }, (_, rang) => `membre-${rang}@exemple.fr`)
 
@@ -27,6 +29,13 @@ describe('InviterDesMembresValidation', () => {
     expect(
       InviterDesMembresValidation.safeParse({ emails: courriels(51) }).success,
     ).toBe(false)
+  })
+
+  it('explique le refus de plus de cinquante courriels dans les mots de la Coop', () => {
+    expect(
+      InviterDesMembresValidation.safeParse({ emails: courriels(51) }).error
+        ?.issues[0]?.message,
+    ).not.toMatch(MESSAGE_TECHNIQUE_DE_ZOD)
   })
 
   it('refuse un courriel mal formé', () => {
