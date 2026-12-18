@@ -27,9 +27,13 @@ export const RechercheDeLieu = ({
   onCreer: (recherche: string) => void
   erreur?: string | undefined
 }) => {
-  const { recherche, enCours, enEchec, nonAffiches } = payload
-  const rechercheFaite =
-    !enCours && (recherche?.trim().length ?? 0) >= rechercheMinimum
+  const {
+    recherche = '',
+    enCours = false,
+    enEchec = false,
+    nonAffiches = 0,
+  } = payload
+  const rechercheFaite = !enCours && recherche.trim().length >= rechercheMinimum
   const rechercheAboutie = rechercheFaite && optionsProps.items.length === 0
   const sansResultat = rechercheAboutie && !enEchec
   const rechercheEnEchec = rechercheAboutie && enEchec
