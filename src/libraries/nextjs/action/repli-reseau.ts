@@ -1,12 +1,11 @@
 import { unstable_isUnrecognizedActionError as estUneActionInconnueDuServeur } from 'next/dist/client/components/unrecognized-action-error'
+import { z } from 'zod'
 import { ServerActionError, type ServerActionResult } from './result'
 
+const InterruptionDeNext = z.object({ digest: z.string().startsWith('NEXT_') })
+
 const estUneInterruptionDeNext = (erreur: unknown): boolean =>
-  typeof erreur === 'object' &&
-  erreur !== null &&
-  'digest' in erreur &&
-  typeof erreur.digest === 'string' &&
-  erreur.digest.startsWith('NEXT_')
+  InterruptionDeNext.safeParse(erreur).success
 
 export const avecRepliReseau =
   <TArgs extends unknown[], TSuccess, TCode extends string>(
