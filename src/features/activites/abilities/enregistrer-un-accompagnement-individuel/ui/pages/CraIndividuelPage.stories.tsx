@@ -23,7 +23,12 @@ import {
   ServerActionSuccess,
 } from '@/libraries/nextjs'
 import { ActionBinder, provide } from '@/libraries/nextjs/injection'
-import { ActionTemoin, donneesEnvoyees } from '@/libraries/nextjs/temoin'
+import {
+  ActionTemoin,
+  donneesEnvoyees,
+  MesureTemoin,
+  mesuresEnvoyees,
+} from '@/libraries/nextjs/temoin'
 import { Toaster } from '@/libraries/ui/toast'
 import {
   ActiviteId,
@@ -368,6 +373,64 @@ export const VersionPerimee: Story = {
     await expect(
       scenario.canvas.getByRole('checkbox', { name: /Bureautique/ }),
     ).toBeChecked()
+  },
+}
+
+const mesuree: Decorator = (Story) => <MesureTemoin>{Story()}</MesureTemoin>
+
+export const SaisieMesuree: Story = {
+  name: 'Un enregistrement mesure la saisie, son origine, le bénéficiaire, les notes et les tags',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi, mesuree],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await enregistrer(scenario)
+
+    await scenario.canvas.findByText(
+      'L’accompagnement individuel a bien été enregistré.',
+    )
+    await expect(mesuresEnvoyees(scenario.canvas)).toEqual(
+      expect.arrayContaining([
+        { categorie: 'Activity', action: 'entry_opened', nom: 'individual' },
+        expect.objectContaining({
+          categorie: 'Activity',
+          action: 'entry_saved',
+          nom: 'individual',
+        }),
+        { categorie: 'Activity', action: 'entry_origin', nom: 'manual' },
+        {
+          categorie: 'Activity',
+          action: 'entry_beneficiary',
+          nom: 'anonymous',
+        },
+        { categorie: 'Activity', action: 'entry_notes', nom: 'empty' },
+        {
+          categorie: 'Activity',
+          action: 'entry_tags',
+          nom: 'empty',
+          valeur: 0,
+        },
+      ]),
+    )
+  },
+}
+
+export const EchecMesure: Story = {
+  name: 'L’échec affiché est mesuré par son code',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [serveurMisAJour, mesuree],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await enregistrer(scenario)
+
+    await scenario.canvas.findByText(/La Coop a été mise à jour/)
+    await expect(mesuresEnvoyees(scenario.canvas)).toContainEqual({
+      categorie: 'Failure',
+      action: 'shown',
+      nom: 'VersionPerimee',
+    })
   },
 }
 
