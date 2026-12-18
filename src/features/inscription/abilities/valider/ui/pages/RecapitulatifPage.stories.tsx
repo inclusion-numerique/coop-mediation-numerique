@@ -7,7 +7,12 @@ import {
   ServerActionSuccess,
 } from '@/libraries/nextjs'
 import { provide } from '@/libraries/nextjs/injection'
-import { ActionTemoin, donneesEnvoyees } from '@/libraries/nextjs/temoin'
+import {
+  ActionTemoin,
+  donneesEnvoyees,
+  MesureTemoin,
+  mesuresEnvoyees,
+} from '@/libraries/nextjs/temoin'
 import { Toaster } from '@/libraries/ui/toast'
 import { VALIDER_ACTION_KEY } from '../../action/valider.key'
 import { recapitulatifPresente } from '../presenters/recapitulatif.presenter'
@@ -162,6 +167,25 @@ export const Validation: Story = {
     await scenario.canvas.findByText('Votre inscription a bien été validée !')
     await expect(donneesEnvoyees(scenario.canvas)).toEqual([
       { cguAcceptee: true },
+    ])
+  },
+}
+
+const mesuree: Decorator = (Story) => <MesureTemoin>{Story()}</MesureTemoin>
+
+export const ValidationMesuree: Story = {
+  name: 'La validation mesure le récapitulatif franchi puis l’inscription validée',
+  tags: ['interaction'],
+  args: Mediateur.args ?? {},
+  decorators: [validationReussie, mesuree],
+  play: async (scenario) => {
+    await accepterLesConditions(scenario)
+    await valider(scenario)
+
+    await scenario.canvas.findByText('Votre inscription a bien été validée !')
+    await expect(mesuresEnvoyees(scenario.canvas)).toEqual([
+      { categorie: 'Signup', action: 'step_completed', nom: 'summary' },
+      { categorie: 'Signup', action: 'step_completed', nom: 'validation' },
     ])
   },
 }

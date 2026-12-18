@@ -22,6 +22,7 @@ import {
   trancheAgeOptions,
 } from '@/features/beneficiaire/ui/labels/options-du-beneficiaire.labels'
 import { hrefDuBeneficiaire } from '@/features/beneficiaire/ui/presenters/liens.presenter'
+import type { MesureDesBeneficiaires } from '@/features/beneficiaire/ui/presenters/mesures-des-beneficiaires.presenter'
 import type { AdresseBanData } from '@/libraries/adresse'
 import { CommuneComboBox, CommuneOptions } from '@/libraries/ban/composants'
 import { cheminInterne } from '@/libraries/chemin-interne'
@@ -34,6 +35,7 @@ import {
   avecRepliReseau,
   routeConstruite,
 } from '@/libraries/nextjs'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import {
   BoutonDInformation,
   InformationDepliable,
@@ -77,6 +79,8 @@ const craAvecBeneficiaire = (
     : { ...cra, beneficiaire }
 
 const anneeNaissanceMax = new Date().getFullYear()
+
+const mesurerLesBeneficiaires: Mesurer<MesureDesBeneficiaires> = mesurer
 
 const BeneficiaireForm = <TCode extends string = never>({
   defaultValues,
@@ -127,6 +131,11 @@ const BeneficiaireForm = <TCode extends string = never>({
       }
 
       const beneficiaire = result.data
+      if (!edit)
+        mesurerLesBeneficiaires({
+          categorie: 'Beneficiaries',
+          action: 'created',
+        })
 
       createToast({
         priority: 'success',

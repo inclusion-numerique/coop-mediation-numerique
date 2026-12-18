@@ -8,7 +8,7 @@ import { adresseMesuree } from './adresse-mesuree'
 
 declare global {
   interface Window {
-    _paq?: Pick<string[][], 'push'>
+    _paq?: Pick<unknown[][], 'push'>
   }
 }
 

@@ -9,9 +9,17 @@ import {
   hrefDeLExportDesStatistiques,
 } from '@/features/statistiques/ui/presenters/liens.presenter'
 import { routeConstruite } from '@/libraries/nextjs'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { numberToString } from '@/libraries/nombre'
 import { createToast } from '@/libraries/ui/toast'
+import {
+  type ExportDesStatistiques,
+  type MesureDesStatistiques,
+  mesureDeLExport,
+} from '../presenters/mesures-des-statistiques.presenter'
 import { useImpressionPrete } from './ImpressionPrete'
+
+const mesurerLesStatistiques: Mesurer<MesureDesStatistiques> = mesurer
 
 const ExportStatistiquesModal = createModal({
   id: 'export-statistiques',
@@ -39,13 +47,18 @@ export const ExportStatistiques = ({
 }) => {
   const nombreDAccompagnements = use(accompagnementsCount)
   const impressionPrete = useImpressionPrete()
-  const lienDeTelechargement = (exportPath: string, message: string) => ({
+  const lienDeTelechargement = (
+    exportPath: string,
+    message: string,
+    format: ExportDesStatistiques,
+  ) => ({
     href: routeConstruite(
       requete === '' ? exportPath : `${exportPath}?${requete}`,
     ),
     download: true,
     prefetch: false,
     onClick: () => {
+      mesurerLesStatistiques(mesureDeLExport(format))
       ExportStatistiquesModal.close()
       createToast({ priority: 'success', message })
     },
@@ -54,14 +67,17 @@ export const ExportStatistiques = ({
   const exportDesAccompagnements = lienDeTelechargement(
     hrefDeLExportDesAccompagnements(publicExportId),
     `Le téléchargement de vos ${numberToString(nombreDAccompagnements)} accompagnements est en cours.`,
+    'activities',
   )
 
   const exportDesStatistiques = lienDeTelechargement(
     hrefDeLExportDesStatistiques(publicExportId),
     'Le téléchargement de vos statistiques est en cours.',
+    'statistics',
   )
 
   const onExportStatistiquesPdf = () => {
+    mesurerLesStatistiques(mesureDeLExport('pdf'))
     ExportStatistiquesModal.close()
     window.print()
     createToast({

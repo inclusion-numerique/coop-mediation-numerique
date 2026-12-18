@@ -1,4 +1,7 @@
 export { onRouterTransitionStart, register } from './error-reporter/client'
 export { LierLeSignaleur } from './error-reporter/client/LierLeSignaleur'
 export { signaler } from './error-reporter/client/signaler'
+export { LierLaMesure } from './event-tracker/LierLaMesure'
 export { Matomo } from './event-tracker/Matomo'
+export { MesureDuProfil } from './event-tracker/MesureDuProfil'
+export { profilMesure } from './event-tracker/profil-mesure'

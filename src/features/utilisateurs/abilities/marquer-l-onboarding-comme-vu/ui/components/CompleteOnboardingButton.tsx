@@ -6,7 +6,14 @@ import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import { MARQUER_L_ONBOARDING_COMME_VU_ACTION_KEY } from '@/features/utilisateurs/abilities/marquer-l-onboarding-comme-vu/action/marquer-l-onboarding-comme-vu.key'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
+import {
+  type MesureDeLOnboarding,
+  mesureDeLOnboarding,
+} from '../presenters/mesure-de-l-onboarding.presenter'
+
+const mesurerLOnboarding: Mesurer<MesureDeLOnboarding> = mesurer
 
 const CompleteOnboardingButton = ({
   className,
@@ -20,6 +27,7 @@ const CompleteOnboardingButton = ({
 
   const onClick = () =>
     demarrer(async () => {
+      mesurerLOnboarding(mesureDeLOnboarding(true))
       await inject(MARQUER_L_ONBOARDING_COMME_VU_ACTION_KEY)()
       router.push(next.href)
       router.refresh()

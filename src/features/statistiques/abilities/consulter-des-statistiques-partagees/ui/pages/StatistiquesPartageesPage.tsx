@@ -10,6 +10,7 @@ import {
   ExportStatistiquesEnAttente,
 } from '../../../../ui/components/ExportStatistiques'
 import { ImpressionPreteProvider } from '../../../../ui/components/ImpressionPrete'
+import { MesureDeLaConsultationPartagee } from '../../../../ui/components/MesureDeLaConsultationPartagee'
 import { BlocEnAttente } from '../../../../ui/components/sections/BlocEnAttente'
 
 export const StatistiquesPartageesPage = ({
@@ -37,6 +38,7 @@ export const StatistiquesPartageesPage = ({
 }) => {
   return (
     <ImpressionPreteProvider requete={filtres.requete}>
+      <MesureDeLaConsultationPartagee />
       <SkipLinksPortal />
       <Fragment key={filtres.requete}>{impression}</Fragment>
       <ContenuPrincipal className="fr-container fr-no-print fr-container--800 fr-mt-12v fr-mb-32v">

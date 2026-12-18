@@ -14,12 +14,14 @@ import {
   derniereDateDuFormulaire,
 } from '@/features/activites/ui/forms/date-du-cra.validation'
 import { TagsFields } from '@/features/activites/ui/forms/saisie/TagsFields'
+import { useMesureDeLaSaisie } from '@/features/activites/ui/hooks/use-mesure-de-la-saisie'
 import {
   ECHELON_TERRITORIAL_OPTIONS,
   ORGANISATEURS_OPTIONS,
   TYPE_EVENEMENT_OPTIONS,
 } from '@/features/activites/ui/labels/libelles/evenement.labels'
 import { cheminDeLaSaisie } from '@/features/activites/ui/presenters/saisie/chemin-de-la-copie.presenter'
+import { origineDeLaSaisie } from '@/features/activites/ui/presenters/saisie/mesures-de-la-saisie.presenter'
 import type { Tag } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
 import { cheminInterne } from '@/libraries/chemin-interne'
 import type { DefaultValues } from '@/libraries/formulaire'
@@ -47,6 +49,10 @@ const CraEvenementForm = ({
   retour,
 }: CraEvenementFormProps) => {
   const router = useRouter()
+  const mesurerLEnregistrement = useMesureDeLaSaisie({
+    type: 'coordination',
+    origine: origineDeLaSaisie(defaultValues),
+  })
 
   const form = useAppForm({
     validators: {
@@ -77,6 +83,10 @@ const CraEvenementForm = ({
       createToast({
         priority: 'success',
         message: 'L’événement a bien été enregistré.',
+      })
+      mesurerLEnregistrement({
+        notes: value.notes,
+        tags: value.tags ?? [],
       })
       router.push(cheminInterne(retour, '/coop/mes-coordinations'))
       router.refresh()

@@ -5,8 +5,10 @@ import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import type { MesureDeLEquipe } from '@/features/equipe/ui/presenters/mesures-de-l-equipe.presenter'
 import { dateAsDay } from '@/libraries/date'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { ANNULER_UNE_INVITATION_ACTION_KEY } from '../../action/annuler-une-invitation.key'
@@ -14,6 +16,8 @@ import { RELANCER_UNE_INVITATION_ACTION_KEY } from '../../action/relancer-une-in
 import { GERER_UNE_INVITATION_ECHECS } from '../labels/gerer-une-invitation-echecs.labels'
 
 type EnCours = 'aucune' | 'annulation' | 'relance'
+
+const mesurerLEquipe: Mesurer<MesureDeLEquipe> = mesurer
 
 const GererUneInvitation = ({
   email,
@@ -60,6 +64,8 @@ const GererUneInvitation = ({
       return
     }
 
+    if (action === 'relance')
+      mesurerLEquipe({ categorie: 'Team', action: 'invitation_resent' })
     router.refresh()
     createToast({ priority: 'success', message: succes })
   }

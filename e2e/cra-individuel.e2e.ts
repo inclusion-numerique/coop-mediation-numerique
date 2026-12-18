@@ -1,4 +1,9 @@
 import { appUrl } from '@e2e/support/helpers'
+import {
+  ecouterLaMesureDAudience,
+  evenementsMesures,
+  valeursPersonnellesMesurees,
+} from '@e2e/support/mesure-d-audience'
 import { mediateurAvecActivite } from '@/features/utilisateurs/fixtures/mediateurs/mediateur-avec-activite'
 
 describe('ETQ Mediateur, je peux créer un CRA individuel', () => {
@@ -7,6 +12,7 @@ describe('ETQ Mediateur, je peux créer un CRA individuel', () => {
   })
 
   it('Je peux renseigner un CRA individuel à distance', () => {
+    const commandesMesurees = ecouterLaMesureDAudience()
     cy.signin(mediateurAvecActivite)
 
     cy.visit(appUrl('/coop/mes-activites/cra/individuel'))
@@ -36,5 +42,16 @@ describe('ETQ Mediateur, je peux créer un CRA individuel', () => {
     cy.get('button[type="submit"]').contains('Enregistrer l’activité').click()
 
     cy.appUrlShouldBe('/coop/mes-activites')
+
+    cy.wrap(null).then(() => {
+      expect(evenementsMesures(commandesMesurees())).to.deep.include.members([
+        ['trackEvent', 'Activity', 'entry_opened', 'individual', undefined],
+        ['trackEvent', 'Activity', 'entry_origin', 'manual', undefined],
+        ['trackEvent', 'Activity', 'entry_beneficiary', 'followed', undefined],
+      ])
+      expect(
+        valeursPersonnellesMesurees(commandesMesurees(), mediateurAvecActivite),
+      ).to.be.empty
+    })
   })
 })

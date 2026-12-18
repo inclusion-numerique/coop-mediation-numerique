@@ -6,8 +6,13 @@ import Tag from '@codegouvfr/react-dsfr/Tag'
 import classNames from 'classnames'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import {
+  type MesureDeRdvsp,
+  mesureDuCompte,
+} from '@/features/rdvsp/ui/presenters/mesures-de-rdvsp.presenter'
 import { dateAsDay, dateAsDayAndTimeInTimeZone } from '@/libraries/date'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { useModalVisibility } from '@/libraries/ui/hooks'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
@@ -21,6 +26,8 @@ import {
 import { DECLENCHER_SYNCHRONISATION_ECHECS } from '../labels/declencher-synchronisation-echecs.labels'
 import { DECONNECTER_COMPTE_RDV_ECHECS } from '../labels/deconnecter-compte-rdv-echecs.labels'
 import RdvServicePublicStatusTag from './RdvServicePublicStatusTag'
+
+const mesurerRdvsp: Mesurer<MesureDeRdvsp> = mesurer
 
 export const GererRdvServicePublicModalInstance = createModal({
   id: 'gerer-rdv-service-public',
@@ -77,6 +84,7 @@ const GererRdvServicePublicModal = ({
       return
     }
 
+    mesurerRdvsp(mesureDuCompte(false))
     createToast({
       priority: 'success',
       message: `Votre compte RDV Service Public a bien été déconnecté.`,

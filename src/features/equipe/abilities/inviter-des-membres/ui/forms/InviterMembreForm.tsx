@@ -7,11 +7,16 @@ import { useRouter } from 'next/navigation'
 import type { KeyboardEvent } from 'react'
 import { z } from 'zod'
 import {
+  type MesureDeLEquipe,
+  mesureDesInvitations,
+} from '@/features/equipe/ui/presenters/mesures-de-l-equipe.presenter'
+import {
   handleSubmit,
   useAppForm,
   useHydrated,
 } from '@/libraries/formulaire/hooks'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { champLePlusProche, focusApresRetrait } from '@/libraries/ui/hooks'
 import { createToast } from '@/libraries/ui/toast'
 import { INVITER_DES_MEMBRES_ACTION_KEY } from '../../action/inviter-des-membres.key'
@@ -47,6 +52,8 @@ const pasDeSoumissionDepuisLaRecherche = (
     evenement.preventDefault()
 }
 
+const mesurerLEquipe: Mesurer<MesureDeLEquipe> = mesurer
+
 const InviterMembreForm = () => {
   const router = useRouter()
 
@@ -66,6 +73,7 @@ const InviterMembreForm = () => {
         return
       }
 
+      mesurerLEquipe(mesureDesInvitations(value.membres.length))
       createToast(issueDeLInvitation(value.membres, resultat.data))
       router.push('/coop/mon-equipe')
       router.refresh()

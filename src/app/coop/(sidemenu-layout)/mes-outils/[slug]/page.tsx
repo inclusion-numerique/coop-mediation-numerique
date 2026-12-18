@@ -92,6 +92,7 @@ const Page = async (props: Props) => {
 
   return (
     <OutilPage
+      slug={slug}
       {...ficheDeLOutil(slug, sites)}
       emplacements={await emplacementsDeLOutil(slug, fournisseurs)}
     />

@@ -143,6 +143,29 @@ violation de la politique appliquée. Le passage de la politique stricte en
 mode bloquant, une fois ses rapports lus : cible à atteindre, ticket à
 ouvrir.
 
+### Les usages se mesurent par des événements fermés
+
+La mesure d'audience ne comptait que les pages vues. Elle mesure aussi
+des événements : par où passe la personne, ce qu'elle choisit, ce qu'elle
+abandonne, le temps qu'elle y passe. Ce que le serveur sait déjà, comme
+l'issue d'une action, reste au journal.
+
+Seule la configuration de télémétrie connaît l'outil de mesure. Les
+features reçoivent une fonction de mesure neutre par injection, et le
+point d'entrée la fournit ; une mesure qui échoue ne casse jamais l'usage.
+Chaque feature type ses mesures par une liste fermée, et la configuration
+tient le catalogue des catégories et des actions : elle refuse ce qui n'y
+figure pas, un nom qui n'est pas un choix d'interface fait de lettres, et
+une valeur qui n'est pas un entier positif. Aucune donnée personnelle ne
+part : ni nom, ni adresse, ni identifiant, ni saisie, ni texte libre.
+
+Le temps passé dans une saisie est une mesure d'usage, pas la durée d'une
+opération : il ne contredit pas la règle qui retire aux features la mesure
+de leurs opérations.
+
+Le profil de la personne connectée, médiateur, coordinateur ou conseiller
+numérique, part dans une dimension personnalisée.
+
 ### Consequences
 
 - Good, because un job lancé hors de Next ne peut plus planter à cause de
@@ -159,6 +182,8 @@ ouvrir.
   l'identifiant de sa requête.
 - Good, because une violation de la politique de sécurité du contenu se lit
   dans Sentry, et ce que la politique stricte refuserait aussi.
+- Good, because la mesure des usages ne peut transmettre qu'un choix
+  fermé ou un nombre, et ne part qu'en production.
 
 - Bad, because le fichier de variante n'existe pas dans un clone neuf tant que
   la génération n'a pas tourné. L'installation le fait ; une variable
@@ -180,6 +205,11 @@ ouvrir.
   l'adresse IP.
 - Bad, because aucune page n'est plus rendue à l'avance : chacune l'est à
   la demande, pour porter son nonce.
+- Bad, because une navigation dans l'application ne compte pas comme une
+  page vue. Cible à atteindre, ticket à ouvrir.
+- Bad, because le catalogue des événements et les listes fermées des
+  features sont écrits deux fois : l'outil ne vérifie pas qu'ils
+  concordent, et un événement hors catalogue est perdu sans bruit.
 
 ## Pros and Cons of the Options
 
@@ -220,3 +250,5 @@ Les règles normatives sur l'injection et les tests sans mock sont dans les
   de requête.
 - 2026-12-18, Marc Gavanier : révision, rapports de la politique de
   sécurité du contenu et politique stricte en rapport.
+- 2026-12-18, Marc Gavanier : révision, mesure des usages par des
+  événements fermés.

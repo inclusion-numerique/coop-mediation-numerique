@@ -3,10 +3,17 @@
 import ToggleSwitch from '@codegouvfr/react-dsfr/ToggleSwitch'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useState } from 'react'
+import {
+  type MesureDesLieux,
+  mesureDeLaVisibilite,
+} from '@/features/lieux-activite/ui/presenters/mesures-des-lieux.presenter'
 import { avecRepliReseau } from '@/libraries/nextjs'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { createToast } from '@/libraries/ui/toast'
 import type { EnregistrerUneSection } from '../hooks/use-enregistrement-de-section'
 import { MODIFIER_LA_FICHE_DU_LIEU_ECHECS } from '../labels/modifier-la-fiche-du-lieu-echecs.labels'
+
+const mesurerLesLieux: Mesurer<MesureDesLieux> = mesurer
 
 export const BasculeVisibiliteCartographie = ({
   id,
@@ -46,6 +53,7 @@ export const BasculeVisibiliteCartographie = ({
       return
     }
 
+    mesurerLesLieux(mesureDeLaVisibilite(nouvelEtat))
     createToast({
       priority: 'success',
       message: 'Le lieu d’activité a bien été modifié.',

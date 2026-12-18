@@ -15,6 +15,7 @@ import { MaterielField } from '@/features/activites/ui/forms/saisie/MaterielFiel
 import { RendezVousFields } from '@/features/activites/ui/forms/saisie/RendezVousFields'
 import { TagsFields } from '@/features/activites/ui/forms/saisie/TagsFields'
 import { ThematiquesFields } from '@/features/activites/ui/forms/saisie/ThematiquesFields'
+import { useMesureDeLaSaisie } from '@/features/activites/ui/hooks/use-mesure-de-la-saisie'
 import { materielOptions } from '@/features/activites/ui/labels/libelles/materiel.labels'
 import { niveauAtelierOptionsWithExtras } from '@/features/activites/ui/labels/libelles/niveau-atelier.labels'
 import {
@@ -24,6 +25,7 @@ import {
 import type { BeneficiaireDuCra } from '@/features/activites/ui/presenters/saisie/beneficiaire-du-cra.presenter'
 import { cheminDeLaSaisie } from '@/features/activites/ui/presenters/saisie/chemin-de-la-copie.presenter'
 import type { LieuDuCra } from '@/features/activites/ui/presenters/saisie/lieu-du-cra.presenter'
+import { origineDeLaSaisie } from '@/features/activites/ui/presenters/saisie/mesures-de-la-saisie.presenter'
 import type { Tag } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
 import { cheminInterne } from '@/libraries/chemin-interne'
 import type { DefaultValues } from '@/libraries/formulaire'
@@ -51,6 +53,10 @@ const CraCollectifForm = ({
   retour?: string | undefined
 }) => {
   const router = useRouter()
+  const mesurerLEnregistrement = useMesureDeLaSaisie({
+    type: 'collective',
+    origine: origineDeLaSaisie(defaultValues),
+  })
 
   const form = useAppForm({
     validators: {
@@ -78,6 +84,10 @@ const CraCollectifForm = ({
       createToast({
         priority: 'success',
         message: 'L’atelier collectif a bien été enregistré.',
+      })
+      mesurerLEnregistrement({
+        notes: value.notes,
+        tags: value.tags ?? [],
       })
       router.push(cheminInterne(retour, '/coop/mes-activites'))
       router.refresh()
