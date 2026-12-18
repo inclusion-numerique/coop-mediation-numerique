@@ -55,6 +55,17 @@ describe('etablissementsDepuisUniteLegale', () => {
     ])
   })
 
+  it('ne coupe pas un mot qui se termine par la commune', () => {
+    expect(
+      etablissementsDepuisUniteLegale(
+        uniteLegale({
+          adresse: '27 RUE DE GRANDPARIS',
+          code_postal: undefined,
+        }),
+      ),
+    ).toMatchObject([{ adresse: '27 Rue de Grandparis' }])
+  })
+
   it('laisse intacte une adresse qui ne se termine pas par la localité', () => {
     expect(
       etablissementsDepuisUniteLegale(

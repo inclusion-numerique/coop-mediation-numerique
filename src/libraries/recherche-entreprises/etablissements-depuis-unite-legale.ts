@@ -58,11 +58,10 @@ const voieSansLocalite = (
   codePostal: string | undefined,
   commune: string,
 ): string => {
-  const localite = `${codePostal ?? ''} ${commune}`.trim()
+  const localite = `${codePostal ?? ''} ${commune}`.trim().toLowerCase()
   const valeur = adresse.trim()
-  if (localite === '' || !valeur.toLowerCase().endsWith(localite.toLowerCase()))
-    return adresse
-  return valeur.slice(0, valeur.length - localite.length).trim() || adresse
+  if (!valeur.toLowerCase().endsWith(` ${localite}`)) return adresse
+  return valeur.slice(0, valeur.length - localite.length - 1).trim()
 }
 
 export const etablissementsDepuisUniteLegale = ({
