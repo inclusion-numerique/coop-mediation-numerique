@@ -1,4 +1,4 @@
-import { Pictogram } from '@/libraries/pictograms'
+import type { Pictogram } from '@/libraries/pictograms'
 import { SittingAtATableIcon, TeacherIcon } from '@/libraries/pictograms/user'
 import { TYPES_D_ACTIVITE } from '../../../domain'
 

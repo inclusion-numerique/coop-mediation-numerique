@@ -5,7 +5,7 @@ import {
   throwOnSendMailFailure,
 } from '@/configuration/smtp'
 import { compteSupprime } from '@/features/utilisateurs/abilities/relancer-les-inscrits-inactifs/implementations/email/compte-supprime.email'
-import { type EnvoyerLAvisDEffacement } from '@/features/utilisateurs/domain'
+import type { EnvoyerLAvisDEffacement } from '@/features/utilisateurs/domain'
 import { compileMjml } from '@/libraries/emails/rendu'
 import { attraperEnEchecTechnique } from '@/libraries/result'
 import { profilDuCourriel } from './profil-du-destinataire.transfer'

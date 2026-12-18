@@ -1,5 +1,5 @@
 import type { Model } from '@/libraries/model'
-import { Pictogram } from '@/libraries/pictograms'
+import type { Pictogram } from '@/libraries/pictograms'
 import {
   AidantsConnectLogo,
   CartographieLogo,

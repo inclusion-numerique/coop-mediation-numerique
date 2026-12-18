@@ -1,6 +1,6 @@
-import {
+import type {
   EtapeDInscription,
-  type ValeurDEtapeDInscription,
+  ValeurDEtapeDInscription,
 } from './etape-d-inscription'
 import {
   conseillerNumeriqueDeLInscription,

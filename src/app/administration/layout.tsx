@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react'
+import type { PropsWithChildren } from 'react'
 import { authenticateAdmin } from '@/configuration/authentification/serveur'
 import { pageDAccueil } from '@/features/authentification/domain/page-d-accueil'
 import { AdministrationLayout } from '@/features/navigation/ui/layouts/AdministrationLayout'

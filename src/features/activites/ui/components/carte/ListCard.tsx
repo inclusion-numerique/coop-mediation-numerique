@@ -1,6 +1,6 @@
 import classNames from 'classnames'
 import type { ReactNode } from 'react'
-import { Pictogram } from '@/libraries/pictograms'
+import type { Pictogram } from '@/libraries/pictograms'
 
 type ListCardProps = {
   pictogram: Pictogram

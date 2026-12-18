@@ -1,12 +1,12 @@
 'use client'
 
-import { Editor, useEditorState } from '@tiptap/react'
+import { type Editor, useEditorState } from '@tiptap/react'
 import classNames from 'classnames'
-import { MouseEventHandler, useState } from 'react'
+import { type MouseEventHandler, useState } from 'react'
 import { noop } from '@/libraries/ui/form/rich-text/noop'
 import RichTextLinkModalForm from '@/libraries/ui/form/rich-text/RichTextLinkModalForm'
 import {
-  EditLinkOptions,
+  type EditLinkOptions,
   isSelectionOkForLink,
   linkCommandHandler,
 } from '@/libraries/ui/form/rich-text/rich-text-link-feature'

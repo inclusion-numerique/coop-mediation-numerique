@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { authenticateUser } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'

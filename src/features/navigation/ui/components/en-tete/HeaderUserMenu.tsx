@@ -2,9 +2,9 @@
 
 import classNames from 'classnames'
 import {
-  MouseEvent as ReactMouseEvent,
+  type MouseEvent as ReactMouseEvent,
   type ReactNode,
-  RefObject,
+  type RefObject,
   useRef,
 } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'

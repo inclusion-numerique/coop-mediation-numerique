@@ -1,4 +1,4 @@
-import { Route } from 'next'
+import type { Route } from 'next'
 import { projectTitle } from '@/configuration/projet'
 import ProConnectSigninButton from '@/features/authentification/abilities/se-connecter/ui/components/ProConnectSigninButton'
 import { EmailSigninForm } from '@/features/authentification/abilities/se-connecter/ui/forms/EmailSigninForm'

@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
 import { prismaClient } from '@/configuration/prisma'
-import { type MediateursAInviter } from '@/features/equipe/abilities/inviter-des-membres/domain/index'
+import type { MediateursAInviter } from '@/features/equipe/abilities/inviter-des-membres/domain/index'
 import { inviterDesMembres as inviterDesMembresAvec } from '@/features/equipe/abilities/inviter-des-membres/domain/inviter-des-membres'
 import { enregistrerLesInvitations } from '@/features/equipe/abilities/inviter-des-membres/implementations/prisma/enregistrer-les-invitations.mutation'
 import { lireLExistant } from '@/features/equipe/abilities/inviter-des-membres/implementations/prisma/existant.query'

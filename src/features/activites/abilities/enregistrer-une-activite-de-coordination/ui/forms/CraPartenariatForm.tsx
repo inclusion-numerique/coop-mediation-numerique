@@ -5,7 +5,7 @@ import { useSelector } from '@tanstack/react-form'
 import { useRouter } from 'next/navigation'
 import { ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ACTION_KEY } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/action/enregistrer-une-activite-de-coordination.key'
 import {
-  CraPartenariatData,
+  type CraPartenariatData,
   CraPartenariatValidation,
 } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/forms/cra-partenariat.validation'
 import { saisieDuPartenariat } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/presenters/saisie-du-formulaire.presenter'

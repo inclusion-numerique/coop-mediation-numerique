@@ -1,7 +1,7 @@
 'use client'
 
 import { ElementDuMenu } from '../../../../ui/components/ElementDuMenu'
-import { type TagAffiche } from '../../../../ui/presenters/tag-affiche.presenter'
+import type { TagAffiche } from '../../../../ui/presenters/tag-affiche.presenter'
 import { SuppressionDuTag } from './ModaleDeSuppression.slot'
 
 export const BoutonSupprimer = ({ tag }: { tag: TagAffiche }) => {

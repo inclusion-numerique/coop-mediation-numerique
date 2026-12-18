@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { authenticateUser } from '@/configuration/authentification/serveur'
 import CreateCraModal from '@/features/activites/ui/slots/CreateCraModal.slot'
 import { pageDAccueil } from '@/features/authentification/domain/page-d-accueil'

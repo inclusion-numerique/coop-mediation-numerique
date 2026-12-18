@@ -7,7 +7,7 @@ import {
   MjmlSection,
   MjmlText,
 } from '@faire/mjml-react'
-import { PropsWithChildren, ReactNode } from 'react'
+import type { PropsWithChildren, ReactNode } from 'react'
 import Footer from '@/libraries/emails/components/Footer'
 import Head from '@/libraries/emails/components/Head'
 import { emailAssetUrl } from '@/libraries/emails/email-asset-url'

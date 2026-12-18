@@ -1,5 +1,5 @@
 import { Display } from '@codegouvfr/react-dsfr/Display/Display'
-import { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react'
 import PublicFooter from '@/features/navigation/ui/slots/PublicFooter.slot'
 
 export default {

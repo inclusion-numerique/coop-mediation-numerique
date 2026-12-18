@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { authenticateUser } from '@/configuration/authentification/serveur'
 import { ID_DE_LA_MODALE_DE_SAISIE } from '@/features/activites/ui/presenters/modale-de-saisie.presenter'
 import CreateCraModal from '@/features/activites/ui/slots/CreateCraModal.slot'

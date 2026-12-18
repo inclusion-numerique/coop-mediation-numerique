@@ -5,7 +5,7 @@ import {
   EtendueDesRattachements,
   FiltreStatut,
   type FiltresUtilisateurs,
-  filtresStatut,
+  type filtresStatut,
   LieuActiviteIdDuFiltre,
   RoleFiltre,
   statutDuFiltre,

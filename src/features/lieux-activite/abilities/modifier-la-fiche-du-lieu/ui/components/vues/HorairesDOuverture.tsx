@@ -1,4 +1,4 @@
-import { NullableTime } from '@gouvfr-anct/timetable-to-osm-opening-hours'
+import type { NullableTime } from '@gouvfr-anct/timetable-to-osm-opening-hours'
 import classNames from 'classnames'
 import { safeToTimetableOpeningHours } from '@/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/presenters/horaires-d-ouverture.presenter'
 

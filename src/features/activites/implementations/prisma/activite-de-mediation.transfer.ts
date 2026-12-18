@@ -268,7 +268,6 @@ export const residenceDe = (colonnes: ColonnesDeCommune): Commune | null => {
 }
 
 const beneficiaireAccompagneDe = (
-  id: string,
   accompagnement: AccompagnementRow,
 ): BeneficiaireAccompagne => {
   const { beneficiaire } = accompagnement
@@ -382,7 +381,7 @@ const individuelDe = (
   }
   return {
     _tag: 'Individuel',
-    beneficiaire: beneficiaireAccompagneDe(row.id, accompagnement),
+    beneficiaire: beneficiaireAccompagneDe(accompagnement),
     autonomie: row.autonomie === null ? null : Autonomie(row.autonomie),
     orientation: orientationDe(row),
   }

@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  type AdhesionActive,
-  type AdhesionArchivee,
-} from '../../domain/adhesion'
+import type { AdhesionActive, AdhesionArchivee } from '../../domain/adhesion'
 import { AdhesionId } from '../../domain/identifiants/adhesion-id'
 import { CoordinateurId } from '../../domain/identifiants/coordinateur-id'
 import { MediateurId } from '../../domain/identifiants/mediateur-id'

@@ -2,7 +2,7 @@ import childProcess from 'node:child_process'
 import path from 'node:path'
 import {
   decodeSerializableState,
-  EncodedState,
+  type EncodedState,
   encodeSerializableState,
 } from '../../src/libraries/etat-encode'
 import { logToFile } from './log-to-file'

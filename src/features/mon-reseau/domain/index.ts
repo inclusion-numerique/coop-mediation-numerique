@@ -1,10 +1,10 @@
-export {
-  type Acteur,
-  type ActeurAvecCommunes,
-  type CoordinateurAvecCommune,
-  type Mediation,
-  type MediationAvecCommunes,
-  type ProfilActeur,
+export type {
+  Acteur,
+  ActeurAvecCommunes,
+  CoordinateurAvecCommune,
+  Mediation,
+  MediationAvecCommunes,
+  ProfilActeur,
 } from './acteur'
 export { ActeurId } from './acteur-id'
 export { CoordinateurId } from './coordinateur-id'

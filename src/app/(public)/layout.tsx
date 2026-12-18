@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react'
+import type { PropsWithChildren } from 'react'
 import { getSessionUser } from '@/configuration/authentification/serveur'
 import { pageDAccueil } from '@/features/authentification/domain/page-d-accueil'
 import { PubliqueLayout } from '@/features/navigation/ui/layouts/PubliqueLayout'

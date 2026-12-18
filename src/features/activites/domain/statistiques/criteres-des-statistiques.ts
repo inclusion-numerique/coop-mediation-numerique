@@ -1,5 +1,5 @@
 import type { CriteresDesActivites } from '../consultation/criteres-des-activites'
-import { Jour } from '../jour'
+import type { Jour } from '../jour'
 
 export type PeriodeDesStatistiques = {
   readonly du: Jour | null

@@ -1,5 +1,5 @@
 import Tag from '@codegouvfr/react-dsfr/Tag'
-import { FormationLabelPropose as FormationLabel } from '@/features/lieux-activite/domain/nomenclatures'
+import type { FormationLabelPropose as FormationLabel } from '@/features/lieux-activite/domain/nomenclatures'
 
 export const VueDescription = ({
   presentationResume,

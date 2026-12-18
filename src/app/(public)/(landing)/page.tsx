@@ -18,7 +18,6 @@ const Page = async () => {
   const user = await getSessionUser()
   if (user && !inscriptionEnCours({ ...user, role: RoleDuCompte(user.role) })) {
     redirect(pageDAccueil(user))
-    return null
   }
 
   return <LandingPage lienRdvServicePublic={lienDuSiteRdv(estMain())} />

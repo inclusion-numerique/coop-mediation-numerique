@@ -5,7 +5,7 @@
 import { ZodError, z } from 'zod'
 import {
   decodeSerializableState,
-  EncodedState,
+  type EncodedState,
   encodeSerializableState,
 } from '@/libraries/etat-encode'
 import { apiV1Url } from '@/libraries/json-api/api-v1-url'

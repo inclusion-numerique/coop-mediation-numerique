@@ -23,7 +23,6 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
 
   if (!data) {
     notFound()
-    return null
   }
 
   return (

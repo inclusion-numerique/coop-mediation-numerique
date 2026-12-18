@@ -14,7 +14,7 @@ import type {
   UtilisateurId,
 } from '@/features/utilisateurs/domain'
 import type { Siret } from '@/libraries/insee'
-import { Telephone } from '@/libraries/telephone'
+import type { Telephone } from '@/libraries/telephone'
 
 type CoordinationDuMediateur = {
   readonly coordinateurUtilisateurId: UtilisateurId

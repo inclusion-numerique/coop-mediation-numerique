@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config'
 import {
   FICHIERS_COUVERTS,
   FICHIERS_EXCLUS,
-} from './scripts/couverture/perimetre.mjs'
+} from './scripts/couverture/perimetre'
 
 const depuisIci = (chemin: string) =>
   fileURLToPath(new URL(chemin, import.meta.url))

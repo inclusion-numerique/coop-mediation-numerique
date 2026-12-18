@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import { PropsWithChildren } from 'react'
+import type { PropsWithChildren } from 'react'
 import { authenticateUser } from '@/configuration/authentification/serveur'
 import {
   aTermineSonInscription,

@@ -5,7 +5,7 @@ import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 import { bilanDesStories } from './.storybook/bilan-des-stories.reporter'
 import { validiteDuHtml } from './.storybook/validite-du-html.reporter'
-import { FICHIERS_EXCLUS } from './scripts/couverture/perimetre.mjs'
+import { FICHIERS_EXCLUS } from './scripts/couverture/perimetre'
 
 const depuisIci = (chemin: string) =>
   fileURLToPath(new URL(chemin, import.meta.url))

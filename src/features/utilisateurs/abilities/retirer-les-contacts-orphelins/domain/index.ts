@@ -1,4 +1,4 @@
-export {
-  type CompteDuContact,
-  type ContactBrevo,
+export type {
+  CompteDuContact,
+  ContactBrevo,
 } from './contacts'

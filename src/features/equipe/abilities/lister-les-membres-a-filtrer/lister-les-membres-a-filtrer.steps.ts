@@ -4,7 +4,7 @@ import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import { CoordinateurId } from '../../domain/identifiants/coordinateur-id'
 import { MediateurId } from '../../domain/identifiants/mediateur-id'
-import { type MembreAFiltrer } from './domain/index'
+import type { MembreAFiltrer } from './domain/index'
 import { listerLesMembresAFiltrer as listerLesMembresAFiltrerAvec } from './domain/lister-les-membres-a-filtrer'
 import {
   lireLeDemandeur,

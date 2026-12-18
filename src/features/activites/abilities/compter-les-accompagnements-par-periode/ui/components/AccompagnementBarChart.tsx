@@ -6,7 +6,7 @@ import {
   CartesianGrid,
   LabelList,
   Tooltip,
-  TooltipContentProps,
+  type TooltipContentProps,
   XAxis,
   YAxis,
 } from 'recharts'

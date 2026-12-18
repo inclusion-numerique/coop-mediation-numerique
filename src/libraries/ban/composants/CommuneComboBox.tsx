@@ -2,8 +2,8 @@ import {
   type Commune,
   rechercherDesCommunes,
 } from '@/libraries/ban/rechercher-des-communes'
-import { ComboBoxData } from '@/libraries/formulaire/fields-components'
-import { OptionsData } from '@/libraries/ui/primitives'
+import type { ComboBoxData } from '@/libraries/formulaire/fields-components'
+import type { OptionsData } from '@/libraries/ui/primitives'
 
 export type { Commune }
 

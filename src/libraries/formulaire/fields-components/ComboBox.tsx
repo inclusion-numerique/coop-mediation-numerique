@@ -1,5 +1,5 @@
 import { isEqual } from 'lodash-es'
-import { KeyboardEvent, MouseEvent, useState } from 'react'
+import { type KeyboardEvent, type MouseEvent, useState } from 'react'
 import {
   ComboBox as ComboBoxBase,
   type ComboBoxData as ComboBoxBaseData,

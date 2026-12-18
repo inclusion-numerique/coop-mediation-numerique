@@ -1,17 +1,17 @@
 import {
   RadioButtons as DsfrRadioButtons,
-  RadioButtonsProps as DsfrRadioButtonsProps,
+  type RadioButtonsProps as DsfrRadioButtonsProps,
 } from '@codegouvfr/react-dsfr/RadioButtons'
 import classNames from 'classnames'
 import {
-  ChangeEvent,
+  type ChangeEvent,
   createElement,
-  DetailedHTMLProps,
+  type DetailedHTMLProps,
   isValidElement,
-  LabelHTMLAttributes,
-  ReactNode,
+  type LabelHTMLAttributes,
+  type ReactNode,
 } from 'react'
-import { Pictogram } from '@/libraries/pictograms'
+import type { Pictogram } from '@/libraries/pictograms'
 import { Stars } from '@/libraries/ui/components'
 import { useChamp } from '../hooks/use-champ'
 

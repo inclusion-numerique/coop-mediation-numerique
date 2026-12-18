@@ -13,7 +13,7 @@ import {
 import { effectiveTrancheAge } from '@/features/beneficiaire/domain/tranche-age'
 import FormSection from '@/features/beneficiaire/ui/components/FormSection'
 import {
-  BeneficiaireData,
+  type BeneficiaireData,
   BeneficiaireValidation,
 } from '@/features/beneficiaire/ui/forms/beneficiaire.validation'
 import {

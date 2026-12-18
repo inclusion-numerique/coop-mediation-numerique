@@ -1,5 +1,5 @@
 import type { Model } from '@/libraries/model'
-import { SelectOption } from '@/libraries/ui'
+import type { SelectOption } from '@/libraries/ui'
 import type {
   EchelonTerritorial,
   NatureDePartenariat,

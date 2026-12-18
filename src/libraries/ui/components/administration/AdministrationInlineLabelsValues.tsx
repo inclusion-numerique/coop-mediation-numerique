@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import { Fragment, ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { onlyDefinedAndNotNull } from '@/libraries/collections'
 import { estDuTexte } from '../est-du-texte'
 

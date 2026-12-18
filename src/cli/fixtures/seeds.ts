@@ -44,7 +44,7 @@ import {
   effacerLesPersonnesMainDeDemonstration,
   seedPersonnesMain,
 } from '@/features/utilisateurs/fixtures/personnes-main-conseiller-numerique'
-import { Prisma } from '@/generated/prisma/client'
+import type { Prisma } from '@/generated/prisma/client'
 import { enSerie, output } from '@/libraries/fixtures'
 
 export const deleteAll = async (transaction: Prisma.TransactionClient) => {

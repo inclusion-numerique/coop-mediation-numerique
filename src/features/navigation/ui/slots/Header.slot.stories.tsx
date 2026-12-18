@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react'
 import { expect, screen, waitFor, within } from 'storybook/test'
 import Header from '@/features/navigation/ui/slots/Header.slot'
 import type { UtilisateurDeLaNavigation } from '../components/en-tete/LiensDuCompte'

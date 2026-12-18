@@ -1,14 +1,13 @@
 import {
   Select as DsfrSelect,
-  SelectProps as DsfrSelectProps,
+  type SelectProps as DsfrSelectProps,
 } from '@codegouvfr/react-dsfr/SelectNext'
-
-import Option = DsfrSelectProps.Option
-
 import classNames from 'classnames'
-import { ChangeEvent } from 'react'
+import type { ChangeEvent } from 'react'
 import { useChamp } from '../hooks/use-champ'
 import { Label } from './Label'
+
+type Option<T extends string> = DsfrSelectProps.Option<T>
 
 type SelectProps = Omit<DsfrSelectProps<Option<string>[]>, 'name'> & {
   isPending: boolean

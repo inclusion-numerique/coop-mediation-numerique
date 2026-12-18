@@ -3,7 +3,7 @@
 import ovoid from '@codegouvfr/react-dsfr/dsfr/artwork/background/ovoid.svg'
 import technicalError from '@codegouvfr/react-dsfr/dsfr/artwork/pictograms/system/technical-error.svg'
 import { getAssetUrl } from '@codegouvfr/react-dsfr/tools/getAssetUrl'
-import { PropsWithChildren, useEffect } from 'react'
+import { type PropsWithChildren, useEffect } from 'react'
 import { contactEmail } from '@/configuration/projet'
 import {
   ContenuPrincipal,

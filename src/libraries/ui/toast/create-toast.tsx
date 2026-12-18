@@ -1,6 +1,6 @@
-import Button, { ButtonProps } from '@codegouvfr/react-dsfr/Button'
+import Button, { type ButtonProps } from '@codegouvfr/react-dsfr/Button'
 import classNames from 'classnames'
-import { JSX } from 'react'
+import type { JSX } from 'react'
 import { toast } from 'react-hot-toast'
 
 export type ToastPriority = 'info' | 'warning' | 'error' | 'success'

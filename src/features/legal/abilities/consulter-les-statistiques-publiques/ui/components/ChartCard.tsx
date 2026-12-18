@@ -7,7 +7,7 @@ import {
   totalDepuis,
 } from '../labels/statistiques-publiques.labels'
 import { LegendTile } from './LegendTile'
-import { ChartSerie, DonneesDuMois, MonthChart } from './MonthChart'
+import { type ChartSerie, type DonneesDuMois, MonthChart } from './MonthChart'
 
 const chartColors = [
   { fill: 'var(--blue-france-sun-113-625)' },

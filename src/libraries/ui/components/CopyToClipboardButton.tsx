@@ -1,6 +1,6 @@
 'use client'
 
-import Button, { ButtonProps } from '@codegouvfr/react-dsfr/Button'
+import Button, { type ButtonProps } from '@codegouvfr/react-dsfr/Button'
 import { createToast } from '@/libraries/ui/toast'
 
 const CopyToClipboardButton = ({

@@ -1,4 +1,4 @@
-import { CraDureeData } from '@/features/activites/ui/forms/duree-du-cra.validation'
+import type { CraDureeData } from '@/features/activites/ui/forms/duree-du-cra.validation'
 import { dureeAccompagnementPersonnaliseeValue } from '@/features/activites/ui/labels/libelles/duree-accompagnement.labels'
 
 export const minutesDeLaDuree = ({

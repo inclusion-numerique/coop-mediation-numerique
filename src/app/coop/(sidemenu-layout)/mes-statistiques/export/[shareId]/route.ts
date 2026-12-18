@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { NextRequest } from 'next/server'
+import type { NextRequest } from 'next/server'
 import { compterLesAccompagnements } from '@/features/activites/abilities/compter-les-accompagnements/domain'
 import {
   activitesComptees,

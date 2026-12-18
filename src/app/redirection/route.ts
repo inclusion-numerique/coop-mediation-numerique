@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 
 const destinationsAutorisees: ReadonlySet<string> = new Set([
   'https://identite.proconnect.gouv.fr/personal-information',

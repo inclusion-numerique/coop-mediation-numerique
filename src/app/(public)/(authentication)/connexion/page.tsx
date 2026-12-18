@@ -1,5 +1,4 @@
-import type { Metadata } from 'next'
-import { Route } from 'next'
+import type { Metadata, Route } from 'next'
 import { redirect } from 'next/navigation'
 import { getSessionUser } from '@/configuration/authentification/serveur'
 import { metadataTitle } from '@/configuration/projet'

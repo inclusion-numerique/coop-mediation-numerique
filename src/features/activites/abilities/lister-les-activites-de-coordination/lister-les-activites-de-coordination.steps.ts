@@ -1,9 +1,9 @@
 import assert from 'node:assert'
 import { Page, PageSize } from '@arckit/resultset'
 import { Given, Then, When } from '@cucumber/cucumber'
-import {
-  type ActivitesDeCoordinationListees,
-  type OptionsDeFiltre,
+import type {
+  ActivitesDeCoordinationListees,
+  OptionsDeFiltre,
 } from '@/features/activites/abilities/lister-les-activites-de-coordination/domain/index'
 import { listerLesActivitesDeCoordination } from '@/features/activites/abilities/lister-les-activites-de-coordination/implementations/prisma/activites-de-coordination.query'
 import { optionsDeFiltre } from '@/features/activites/abilities/lister-les-activites-de-coordination/implementations/prisma/options-de-filtre.query'

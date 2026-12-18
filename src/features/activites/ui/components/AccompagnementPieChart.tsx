@@ -1,6 +1,6 @@
 'use client'
 
-import { Cell, Pie, PieChart, Tooltip, TooltipProps } from 'recharts'
+import { Cell, Pie, PieChart, Tooltip, type TooltipProps } from 'recharts'
 import { numberToPercentage, numberToString } from '@/libraries/nombre'
 
 type PieData = { label: string; count: number; proportion: number }

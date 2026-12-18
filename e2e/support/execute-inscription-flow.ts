@@ -1,5 +1,5 @@
 import { appUrl } from '@e2e/support/helpers'
-import { CreateUserInput } from '@e2e/tasks/handlers/user.tasks'
+import type { CreateUserInput } from '@e2e/tasks/handlers/user.tasks'
 import { profilInscriptionLabels } from '@/features/inscription/domain'
 import { cheminDeLEtape } from '@/features/inscription/ui/presenters/chemin-de-l-etape.presenter'
 

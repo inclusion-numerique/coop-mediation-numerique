@@ -2,7 +2,7 @@ import {
   Upload as DsfrUpload,
   type UploadProps as DsfrUploadProps,
 } from '@codegouvfr/react-dsfr/Upload'
-import { ChangeEvent } from 'react'
+import type { ChangeEvent } from 'react'
 import { useChamp } from '../hooks/use-champ'
 
 type FileProps = Omit<DsfrUploadProps, 'state' | 'stateRelatedMessage'> & {

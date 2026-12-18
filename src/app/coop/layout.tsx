@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import { PropsWithChildren } from 'react'
+import type { PropsWithChildren } from 'react'
 import { confirmerLEmployeuseApresRuptureAction } from '@/app/_actions/employeuse/confirmer-l-employeuse-apres-rupture.action'
 import { choisirLaVisibiliteApresRuptureAction } from '@/app/_actions/mediateurs/choisir-la-visibilite-apres-rupture.action'
 import { authenticateUser } from '@/configuration/authentification/serveur'

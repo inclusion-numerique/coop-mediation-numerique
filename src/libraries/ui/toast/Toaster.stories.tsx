@@ -1,5 +1,5 @@
 import Button from '@codegouvfr/react-dsfr/Button'
-import { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react'
 import { useEffect } from 'react'
 import { expect, screen } from 'storybook/test'
 import { createToast } from '@/libraries/ui/toast/create-toast'

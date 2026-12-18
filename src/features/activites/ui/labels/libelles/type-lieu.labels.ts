@@ -1,4 +1,4 @@
-import { Pictogram } from '@/libraries/pictograms'
+import type { Pictogram } from '@/libraries/pictograms'
 import {
   CityHallIcon,
   HouseIcon,

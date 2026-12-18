@@ -1,5 +1,5 @@
 import type { ButtonProps } from '@codegouvfr/react-dsfr/Button'
-import { PropsWithChildren, ReactNode } from 'react'
+import type { PropsWithChildren, ReactNode } from 'react'
 import IconInSquare from '@/libraries/ui/components/IconInSquare'
 
 const AdministrationTitle = ({

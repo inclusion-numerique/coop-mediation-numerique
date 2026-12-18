@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import { PropsWithChildren } from 'react'
+import type { PropsWithChildren } from 'react'
 
 export const AuthCard = ({
   children,

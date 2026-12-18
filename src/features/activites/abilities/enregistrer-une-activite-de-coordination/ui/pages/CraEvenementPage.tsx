@@ -1,5 +1,5 @@
 import CraEvenementForm from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/forms/CraEvenementForm'
-import { CraEvenementData } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/forms/cra-evenement.validation'
+import type { CraEvenementData } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/forms/cra-evenement.validation'
 import { ModaleDeCreationDeTag } from '@/features/activites/ui/components/saisie/ModaleDeCreationDeTag'
 import type {
   Tag,

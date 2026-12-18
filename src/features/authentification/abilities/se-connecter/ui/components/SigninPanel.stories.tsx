@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react'
 import SigninPanel from '@/features/authentification/abilities/se-connecter/ui/components/SigninPanel'
 
 const meta: Meta<typeof SigninPanel> = {

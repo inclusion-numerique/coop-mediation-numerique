@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
 import { consulterUneInvitation as consulterUneInvitationAvec } from '@/features/equipe/abilities/consulter-une-invitation/domain/consulter-une-invitation'
-import { type VueInvitation } from '@/features/equipe/abilities/consulter-une-invitation/domain/index'
+import type { VueInvitation } from '@/features/equipe/abilities/consulter-une-invitation/domain/index'
 import { compterLesMembresActifs } from '@/features/equipe/abilities/consulter-une-invitation/implementations/prisma/membres-actifs.query'
 import {
   CoordinateurId,

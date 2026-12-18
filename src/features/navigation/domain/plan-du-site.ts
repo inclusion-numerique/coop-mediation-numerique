@@ -1,4 +1,4 @@
-import { type RoleDuCompte } from './acces-a-la-coop'
+import type { RoleDuCompte } from './acces-a-la-coop'
 import { CheminDePage } from './chemin-de-page'
 import { TitreDePage } from './titre-de-page'
 
