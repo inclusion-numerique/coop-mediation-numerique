@@ -5,7 +5,7 @@ import {
   throwOnSendMailFailure,
 } from '@/configuration/smtp'
 import { avertissementDeSuppression } from '@/features/utilisateurs/abilities/relancer-les-inscrits-inactifs/implementations/email/avertissement-de-suppression.email'
-import { type EnvoyerLAvertissement } from '@/features/utilisateurs/domain'
+import type { EnvoyerLAvertissement } from '@/features/utilisateurs/domain'
 import { compileMjml } from '@/libraries/emails/rendu'
 import { attraperEnEchecTechnique } from '@/libraries/result'
 import { profilDuCourriel } from './profil-du-destinataire.transfer'

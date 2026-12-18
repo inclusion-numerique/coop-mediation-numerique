@@ -4,7 +4,7 @@ import {
   AdresseDuLieu,
   BeneficiaireId,
   type BeneficiaireSuiviAffiche,
-  Commune,
+  type Commune,
   Effectif,
   LieuActiviteId,
   NomDeFamille,

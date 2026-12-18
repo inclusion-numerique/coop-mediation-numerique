@@ -3,7 +3,7 @@
 import ButtonsGroup from '@codegouvfr/react-dsfr/ButtonsGroup'
 import { revalidateLogic, useSelector } from '@tanstack/react-form'
 import Cookies from 'js-cookie'
-import { Route } from 'next'
+import type { Route } from 'next'
 import { signIn } from 'next-auth/react'
 import z from 'zod'
 import { handleSubmit, useAppForm } from '@/libraries/formulaire/hooks'

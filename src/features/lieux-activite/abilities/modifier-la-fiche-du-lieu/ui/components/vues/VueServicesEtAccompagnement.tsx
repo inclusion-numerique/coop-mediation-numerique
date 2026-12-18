@@ -1,6 +1,6 @@
-import {
+import type {
   ModaliteAccompagnement,
-  type Service,
+  Service,
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { modaliteAccompagnementIcons } from '@/features/lieux-activite/ui/labels/options-du-lieu.labels'
 

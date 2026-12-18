@@ -1,4 +1,4 @@
-import { OAuth2Config } from '@auth/core/providers'
+import type { OAuth2Config } from '@auth/core/providers'
 import axios from 'axios'
 import type { TokenEndpointHandler } from 'next-auth/providers/oauth'
 import { environnementServeur } from '@/configuration/environnement/serveur'

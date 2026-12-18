@@ -1,4 +1,4 @@
-import { ChartCard, ChartCardDataProps } from '../ChartCard'
+import { ChartCard, type ChartCardDataProps } from '../ChartCard'
 
 export const Accompagnements = ({
   accompagnements,

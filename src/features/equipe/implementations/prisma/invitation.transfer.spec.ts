@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { CoordinateurId } from '../../domain/identifiants/coordinateur-id'
 import { MediateurId } from '../../domain/identifiants/mediateur-id'
 import { Courriel } from '../../domain/identite/courriel'
-import {
-  type InvitationAcceptee,
-  type InvitationEnAttente,
-  type InvitationRefusee,
+import type {
+  InvitationAcceptee,
+  InvitationEnAttente,
+  InvitationRefusee,
 } from '../../domain/invitation/invitation'
 import { ReferenceInvitation } from '../../domain/invitation/reference-invitation'
 import {

@@ -1,1 +1,1 @@
-export { type SessionCourante } from './session-courante'
+export type { SessionCourante } from './session-courante'

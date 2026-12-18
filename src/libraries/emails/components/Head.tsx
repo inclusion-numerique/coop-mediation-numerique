@@ -9,7 +9,7 @@ import {
   MjmlText,
   MjmlTitle,
 } from '@faire/mjml-react'
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { emailAssetUrl } from '@/libraries/emails/email-asset-url'
 import { brandColor } from '@/libraries/emails/styles'
 

@@ -1,6 +1,6 @@
-import { Editor } from '@tiptap/react'
+import type { Editor } from '@tiptap/react'
 import {
-  RichTextLink,
+  type RichTextLink,
   RichTextLinkModal,
 } from '@/libraries/ui/form/rich-text/RichTextLinkModalForm'
 

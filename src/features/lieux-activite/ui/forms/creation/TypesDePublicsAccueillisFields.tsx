@@ -1,6 +1,6 @@
 'use client'
 
-import { type PublicSpecifiquementAdresse } from '@gouvfr-anct/lieux-de-mediation-numerique'
+import type { PublicSpecifiquementAdresse } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import {
   priseEnChargeSpecifiqueOptions,
   publicSpecifiquementAdresseOptions,

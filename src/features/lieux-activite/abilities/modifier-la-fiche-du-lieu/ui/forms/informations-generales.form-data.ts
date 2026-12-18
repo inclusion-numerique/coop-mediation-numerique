@@ -1,4 +1,4 @@
-import { type Typologie } from '@gouvfr-anct/lieux-de-mediation-numerique'
+import type { Typologie } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { formOptions } from '@tanstack/react-form'
 import z from 'zod'
 import type { AdresseBanData } from '@/libraries/adresse'

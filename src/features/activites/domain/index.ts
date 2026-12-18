@@ -221,10 +221,10 @@ export {
   StatutDeRendezVous,
 } from './rendez-vous/statut-de-rendez-vous'
 export { TitreDuRendezVous } from './rendez-vous/titre-du-rendez-vous'
-export { type CommuneComptee } from './statistiques/commune-comptee'
-export {
-  type CriteresDesStatistiques,
-  type PeriodeDesStatistiques,
+export type { CommuneComptee } from './statistiques/commune-comptee'
+export type {
+  CriteresDesStatistiques,
+  PeriodeDesStatistiques,
 } from './statistiques/criteres-des-statistiques'
 export { criteresSurLaPeriode } from './statistiques/criteres-sur-la-periode'
 export type {

@@ -1,6 +1,6 @@
 import {
   ModalitesAcces,
-  Pivot,
+  type Pivot,
   Services,
 } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { estPublie } from '../../../domain/cartographie-nationale/visibilite-cartographie'

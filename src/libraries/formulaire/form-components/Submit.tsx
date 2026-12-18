@@ -1,7 +1,7 @@
 import Button, {
-  ButtonProps as BaseButtonProps,
+  type ButtonProps as BaseButtonProps,
 } from '@codegouvfr/react-dsfr/Button'
-import { ReactNode, type RefAttributes } from 'react'
+import type { ReactNode, RefAttributes } from 'react'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 
 type CustomButtonProps = BaseButtonProps.Common &

@@ -1,9 +1,9 @@
 import { z } from 'zod'
-import { CodeDepartement, CodeInsee } from '@/libraries/insee'
+import type { CodeDepartement, CodeInsee } from '@/libraries/insee'
 import { defineModel, type Model } from '@/libraries/model'
-import { Dispositif } from '../dispositif'
-import { CoordinateurId } from '../identifiants/coordinateur-id'
-import { FiltreStatut } from './filtre-statut'
+import type { Dispositif } from '../dispositif'
+import type { CoordinateurId } from '../identifiants/coordinateur-id'
+import type { FiltreStatut } from './filtre-statut'
 
 export const rolesFiltres = [
   'mediateur',

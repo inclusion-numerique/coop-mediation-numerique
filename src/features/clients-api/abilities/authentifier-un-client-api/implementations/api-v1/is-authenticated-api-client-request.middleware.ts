@@ -1,4 +1,4 @@
-import { NextRequest } from 'next/server'
+import type { NextRequest } from 'next/server'
 import { ClientApiId, type PorteeApi } from '@/features/clients-api/domain'
 import {
   apiV1AuthorizationHeader,

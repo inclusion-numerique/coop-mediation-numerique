@@ -3,7 +3,7 @@ import { formOptions, useSelector } from '@tanstack/react-form'
 import classNames from 'classnames'
 import { useRouter } from 'next/navigation'
 import { Fragment, type ReactNode, useCallback, useId } from 'react'
-import { CraCollectifData } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/ui/forms/cra-collectif.validation'
+import type { CraCollectifData } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/ui/forms/cra-collectif.validation'
 import {
   nombreDeGenresNonCommuniques,
   nombreDeStatutsSociauxNonCommuniques,

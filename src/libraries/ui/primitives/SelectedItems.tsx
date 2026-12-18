@@ -1,4 +1,4 @@
-import { TagProps } from '@codegouvfr/react-dsfr/Tag'
+import type { TagProps } from '@codegouvfr/react-dsfr/Tag'
 import TagsGroup from '@codegouvfr/react-dsfr/TagsGroup'
 import type { MouseEvent } from 'react'
 import { champLePlusProche } from '../hooks/premier-champ'

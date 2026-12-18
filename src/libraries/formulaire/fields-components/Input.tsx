@@ -1,4 +1,4 @@
-import {
+import type {
   ChangeEvent,
   DetailedHTMLProps,
   HTMLInputTypeAttribute,
@@ -6,7 +6,7 @@ import {
 } from 'react'
 import {
   Input as DsfrInput,
-  InputProps as DsfrInputProps,
+  type InputProps as DsfrInputProps,
 } from '@/libraries/ui/primitives'
 import { useChamp } from '../hooks/use-champ'
 

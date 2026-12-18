@@ -1,5 +1,5 @@
 import Tag from '@codegouvfr/react-dsfr/Tag'
-import { type Frais as FraisACharge } from '@gouvfr-anct/lieux-de-mediation-numerique'
+import type { Frais as FraisACharge } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import Link from 'next/link'
 import { telephoneDisplayString } from '@/libraries/telephone'
 

@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react'
+import type { PropsWithChildren } from 'react'
 import { RdvServicePublicLayout } from '@/features/rdvsp/ui/layouts/RdvServicePublicLayout'
 
 const Layout = ({ children }: PropsWithChildren) => (

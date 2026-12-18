@@ -2,7 +2,7 @@
 
 import classNames from 'classnames'
 import { useRouter } from 'next/navigation'
-import { ReactNode, useEffect } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import { encodeSerializableState } from '@/libraries/etat-encode'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { routeConstruite } from '@/libraries/nextjs'

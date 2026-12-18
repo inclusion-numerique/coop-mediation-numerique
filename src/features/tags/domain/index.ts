@@ -27,9 +27,9 @@ export {
 export { MediateurId } from './mediateur-id'
 export { NomDuCoordinateur } from './nom-du-coordinateur'
 export { NomDuTag } from './nom-du-tag'
-export {
-  type Portee,
-  type TypeDePortee,
+export type {
+  Portee,
+  TypeDePortee,
 } from './portee'
 export type { LireLesTagsDetenus, LireUnTagActif } from './ports'
 export { peutFusionnerVers, peutGerer } from './regles'

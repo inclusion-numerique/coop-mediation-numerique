@@ -1,5 +1,5 @@
 import { numberToString } from '@/libraries/nombre'
-import { ChartCard, ChartCardDataProps } from '../ChartCard'
+import { ChartCard, type ChartCardDataProps } from '../ChartCard'
 import { StatTile } from '../StatTile'
 
 export const Beneficiaires = ({

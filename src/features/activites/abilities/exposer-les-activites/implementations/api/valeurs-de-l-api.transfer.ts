@@ -1,4 +1,4 @@
-import {
+import type {
   AUTONOMIES,
   MATERIELS,
   NIVEAUX_D_ATELIER,

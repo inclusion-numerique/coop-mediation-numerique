@@ -1,10 +1,10 @@
-import {
-  type ChronologieDesActivites,
-  type ContenuDeLaChronologie,
-  type CriteresDesActivites,
-  type MediateurId,
-  type OrdreChronologique,
-  type Pagination,
+import type {
+  ChronologieDesActivites,
+  ContenuDeLaChronologie,
+  CriteresDesActivites,
+  MediateurId,
+  OrdreChronologique,
+  Pagination,
 } from '../../../../domain'
 import {
   basculeDesRendezVous,

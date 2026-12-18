@@ -1,4 +1,4 @@
-import { Pictogram } from '@/libraries/pictograms/pictogram'
+import type { Pictogram } from '@/libraries/pictograms/pictogram'
 
 export const TransportationIcon: Pictogram = ({
   width = 80,

@@ -1,6 +1,10 @@
 'use client'
 
-import { FrIconClassName, fr, RiIconClassName } from '@codegouvfr/react-dsfr'
+import {
+  type FrIconClassName,
+  fr,
+  type RiIconClassName,
+} from '@codegouvfr/react-dsfr'
 import { cx } from '@codegouvfr/react-dsfr/tools/cx'
 import {
   type CSSProperties,
@@ -13,7 +17,7 @@ import {
   type TextareaHTMLAttributes,
   useId,
 } from 'react'
-import { assert, Equals } from 'tsafe/assert'
+import { assert, type Equals } from 'tsafe/assert'
 import { symToStr } from 'tsafe/symToStr'
 
 export type InputProps = InputProps.RegularInput | InputProps.TextArea

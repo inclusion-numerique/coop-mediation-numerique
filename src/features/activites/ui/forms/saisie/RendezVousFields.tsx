@@ -1,6 +1,6 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import type { CommuneDuCra } from '@/features/activites/ui/forms/commune-du-cra.validation'
-import { CraData } from '@/features/activites/ui/forms/cra.validation'
+import type { CraData } from '@/features/activites/ui/forms/cra.validation'
 import {
   debutDispositifConum,
   derniereDateDuFormulaire,

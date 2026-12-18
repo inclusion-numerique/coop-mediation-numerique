@@ -1,4 +1,4 @@
-import { AdresseBanData } from '@/libraries/adresse/adresse-ban-validation'
+import type { AdresseBanData } from '@/libraries/adresse/adresse-ban-validation'
 
 export const getAdresseBanLabel = ({
   nom,

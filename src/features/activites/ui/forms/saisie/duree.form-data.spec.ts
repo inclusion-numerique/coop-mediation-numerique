@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CraDureeData } from '@/features/activites/ui/forms/duree-du-cra.validation'
+import type { CraDureeData } from '@/features/activites/ui/forms/duree-du-cra.validation'
 import {
   dureeDepuisLesMinutes,
   minutesDeLaDuree,

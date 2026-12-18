@@ -6,11 +6,7 @@ import {
   type Result,
   success,
 } from '@/libraries/result'
-import {
-  type PhaseDeRelance,
-  type Relance,
-  type UtilisateurId,
-} from '../../domain'
+import type { PhaseDeRelance, Relance, UtilisateurId } from '../../domain'
 import { relanceFromDomain } from './relance.transfer'
 
 export const noterLaRelance =

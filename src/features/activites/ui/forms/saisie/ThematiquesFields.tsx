@@ -1,4 +1,4 @@
-import { CraData } from '@/features/activites/ui/forms/cra.validation'
+import type { CraData } from '@/features/activites/ui/forms/cra.validation'
 import {
   AIDE_AUX_DEMARCHES_ADMINISTRATIVES,
   type Thematique,

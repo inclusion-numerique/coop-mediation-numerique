@@ -1,5 +1,5 @@
 import type { BeneficiaireTrouveParLeCra } from '../../../action/rechercher-des-beneficiaires.key'
-import { type CommuneDuCra } from '../../forms/commune-du-cra.validation'
+import type { CommuneDuCra } from '../../forms/commune-du-cra.validation'
 import { communeDuCra } from './commune-du-cra.presenter'
 
 export type BeneficiaireDuCra = {

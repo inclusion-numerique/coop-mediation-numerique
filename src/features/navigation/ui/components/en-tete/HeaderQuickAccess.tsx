@@ -2,7 +2,7 @@
 
 import { Popover } from 'radix-ui'
 import { useId, useState } from 'react'
-import { Pictogram } from '@/libraries/pictograms'
+import type { Pictogram } from '@/libraries/pictograms'
 import {
   AbcDiagLogo,
   AidantsConnectLogo,

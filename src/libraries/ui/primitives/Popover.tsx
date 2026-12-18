@@ -1,7 +1,7 @@
 'use client'
 
 import { Popover as RadixPopover } from 'radix-ui'
-import { ReactNode, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 
 export const Popover = ({
   open,

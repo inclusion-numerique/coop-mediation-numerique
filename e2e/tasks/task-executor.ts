@@ -7,10 +7,10 @@
  */
 
 import { logToFile } from '@e2e/support/log-to-file'
-import { TaskName, tasks } from '@e2e/tasks/tasks'
+import { type TaskName, tasks } from '@e2e/tasks/tasks'
 import {
   decodeSerializableState,
-  EncodedState,
+  type EncodedState,
   encodeSerializableState,
 } from '@/libraries/etat-encode'
 

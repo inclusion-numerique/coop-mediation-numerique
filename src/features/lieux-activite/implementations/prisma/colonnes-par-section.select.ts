@@ -1,6 +1,6 @@
 import type { SectionDeLaFiche } from '../../domain/section-de-la-fiche'
-import { lieuFromDomain } from './lieu.transfer'
-import { type ColonnesDuRegistre } from './registre/lieu.transfer'
+import type { lieuFromDomain } from './lieu.transfer'
+import type { ColonnesDuRegistre } from './registre/lieu.transfer'
 
 export type ColonnesDuLieu = ReturnType<typeof lieuFromDomain>
 

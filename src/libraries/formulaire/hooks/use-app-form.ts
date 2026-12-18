@@ -2,7 +2,7 @@
 
 import { createFormHook } from '@tanstack/react-form'
 import { lazy, type ReactNode } from 'react'
-import { type ComboBoxProps, SelectedItemProps } from '../fields-components'
+import type { ComboBoxProps, SelectedItemProps } from '../fields-components'
 import { fieldContext, formContext } from '../form-context'
 
 const Checkbox = lazy(() =>

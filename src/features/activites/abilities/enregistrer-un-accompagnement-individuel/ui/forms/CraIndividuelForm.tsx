@@ -5,7 +5,7 @@ import { useSelector } from '@tanstack/react-form'
 import { useRouter } from 'next/navigation'
 import { ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ACTION_KEY } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/action/enregistrer-un-accompagnement-individuel.key'
 import {
-  CraIndividuelData,
+  type CraIndividuelData,
   CraIndividuelValidation,
 } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/ui/forms/cra-individuel.validation'
 import { AutonomieBeneficiaireField } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/ui/forms/fields/AutonomieBeneficiaireField'

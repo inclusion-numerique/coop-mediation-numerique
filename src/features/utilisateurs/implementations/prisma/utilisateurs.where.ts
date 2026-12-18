@@ -5,7 +5,7 @@ import {
   type FiltresUtilisateurs,
   type Intervalle,
   type RoleFiltre,
-  rolesFiltres,
+  type rolesFiltres,
   UtilisateurId,
 } from '../../domain'
 import { enPosteWhere } from './conseiller-numerique-en-poste.where'

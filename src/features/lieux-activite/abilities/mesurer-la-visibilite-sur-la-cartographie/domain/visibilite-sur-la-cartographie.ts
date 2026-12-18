@@ -2,7 +2,7 @@ import {
   DEPARTEMENT_PAR_DEFAUT,
   departementDeLActeur,
 } from '@/libraries/departement'
-import { type CodeDepartement, type CodeInsee } from '@/libraries/insee'
+import type { CodeDepartement, CodeInsee } from '@/libraries/insee'
 import { NombreDeLieux } from './nombre-de-lieux'
 import type { VisibiliteDuLieu } from './visibilite-du-lieu'
 

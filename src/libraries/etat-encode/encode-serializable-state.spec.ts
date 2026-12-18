@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   decodeSerializableState,
-  EncodedState,
+  type EncodedState,
   encodeSerializableState,
 } from './encode-serializable-state'
 

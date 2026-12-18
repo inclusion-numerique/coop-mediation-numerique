@@ -1,12 +1,12 @@
 import classNames from 'classnames'
 import {
-  ChangeEvent,
-  DetailedHTMLProps,
-  InputHTMLAttributes,
-  ReactNode,
+  type ChangeEvent,
+  type DetailedHTMLProps,
+  type InputHTMLAttributes,
+  type ReactNode,
   useId,
 } from 'react'
-import { Pictogram } from '@/libraries/pictograms'
+import type { Pictogram } from '@/libraries/pictograms'
 import { AideContextuelle } from '@/libraries/ui/primitives'
 import { casesCochees } from '../cases-cochees'
 import { useChamp } from '../hooks/use-champ'

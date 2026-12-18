@@ -1,4 +1,4 @@
-import { CraData } from '@/features/activites/ui/forms/cra.validation'
+import type { CraData } from '@/features/activites/ui/forms/cra.validation'
 import type { Materiel } from '@/features/activites/ui/labels/libelles/materiel.labels'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { withFieldGroup } from '@/libraries/formulaire/hooks'

@@ -5,7 +5,7 @@ import { useSelector } from '@tanstack/react-form'
 import { useRouter } from 'next/navigation'
 import { ENREGISTRER_UNE_ACTIVITE_DE_COORDINATION_ACTION_KEY } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/action/enregistrer-une-activite-de-coordination.key'
 import {
-  CraAnimationData,
+  type CraAnimationData,
   CraAnimationValidation,
 } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/forms/cra-animation.validation'
 import { saisieDeLAnimation } from '@/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/presenters/saisie-du-formulaire.presenter'

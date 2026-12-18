@@ -1,9 +1,9 @@
 'use client'
 
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import {
   SelectedItems as SelectedItemsBase,
-  SelectedItemsProps as SelectedItemsBaseProps,
+  type SelectedItemsProps as SelectedItemsBaseProps,
 } from '@/libraries/ui/primitives'
 import { useFieldContext } from '../form-context'
 

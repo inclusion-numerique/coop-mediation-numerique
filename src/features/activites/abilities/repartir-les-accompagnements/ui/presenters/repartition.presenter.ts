@@ -6,9 +6,9 @@ import { thematiqueLabels } from '../../../../ui/labels/libelles/thematique.labe
 import { typeActiviteLabels } from '../../../../ui/labels/libelles/type-activite.labels'
 import { typeLieuLabels } from '../../../../ui/labels/libelles/type-lieu.labels'
 import { partsPresentees } from '../../../../ui/presenters/parts-presentees.presenter'
-import {
-  type RepartitionDesAccompagnements,
-  type TrancheDeDuree,
+import type {
+  RepartitionDesAccompagnements,
+  TrancheDeDuree,
 } from '../../domain'
 
 const avecLibelle =

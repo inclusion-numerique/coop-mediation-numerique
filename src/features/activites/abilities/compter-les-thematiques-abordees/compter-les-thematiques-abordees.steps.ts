@@ -4,7 +4,7 @@ import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import type { Thematique } from '@/generated/prisma/client'
 import { BeneficiaireId, MediateurId } from '../../domain/index'
-import { type ThematiqueAbordee } from './domain/index'
+import type { ThematiqueAbordee } from './domain/index'
 import { compterLesThematiquesAbordees } from './implementations/prisma/thematiques-abordees.query'
 
 type Semis = {

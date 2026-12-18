@@ -4,9 +4,6 @@ import type { CreateUserInput } from '@e2e/tasks/handlers/user.tasks'
 import type { Tasks as CustomTasks } from '@e2e/tasks/tasks'
 import 'cypress-file-upload'
 
-import Timeoutable = Cypress.Timeoutable
-import Loggable = Cypress.Loggable
-
 // ***********************************************
 // This example commands.ts shows you how to
 // create various custom commands and overwrite
@@ -41,7 +38,7 @@ Cypress.Commands.add(
   <T extends keyof CustomTasks>(
     task: T,
     parameters: Parameters<CustomTasks[T]>[0],
-    options?: Partial<Loggable & Timeoutable>,
+    options?: Partial<Cypress.Loggable & Cypress.Timeoutable>,
   ) => cy.task(task, parameters, options),
 )
 

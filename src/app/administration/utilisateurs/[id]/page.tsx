@@ -79,7 +79,7 @@ import {
 import { StatistiquesEnAdministration } from '@/features/statistiques/ui/slots/StatistiquesEnAdministration.slot'
 import { CHANGER_LES_ROLES_ACTION_KEY } from '@/features/utilisateurs/abilities/changer-les-roles/action/changer-les-roles.key'
 import { BoutonChangerLesRoles } from '@/features/utilisateurs/abilities/changer-les-roles/ui/slots/BoutonChangerLesRoles.slot'
-import { type FicheUtilisateur } from '@/features/utilisateurs/abilities/consulter-un-utilisateur/domain/index'
+import type { FicheUtilisateur } from '@/features/utilisateurs/abilities/consulter-un-utilisateur/domain/index'
 import { ficheUtilisateur } from '@/features/utilisateurs/abilities/consulter-un-utilisateur/implementations/prisma/fiche-utilisateur.query'
 import { FicheUtilisateurPage } from '@/features/utilisateurs/abilities/consulter-un-utilisateur/ui/pages/FicheUtilisateurPage'
 import {

@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import { Given, Then, When } from '@cucumber/cucumber'
 import { accepterUneInvitation as accepterUneInvitationAvec } from '@/features/equipe/abilities/accepter-une-invitation/domain/accepter-une-invitation'
-import { type Accepteur } from '@/features/equipe/abilities/accepter-une-invitation/domain/index'
+import type { Accepteur } from '@/features/equipe/abilities/accepter-une-invitation/domain/index'
 import { enregistrerLAcceptation } from '@/features/equipe/abilities/accepter-une-invitation/implementations/prisma/enregistrer-l-acceptation.mutation'
 import {
   CoordinateurId,

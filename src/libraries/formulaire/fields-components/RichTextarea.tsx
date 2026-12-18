@@ -3,7 +3,7 @@
 import { useId } from 'react'
 import {
   RichTextarea as RichTextareaBase,
-  RichTextareaProps as RichTextareaBaseProps,
+  type RichTextareaProps as RichTextareaBaseProps,
 } from '@/libraries/ui/primitives'
 import { useChamp } from '../hooks/use-champ'
 

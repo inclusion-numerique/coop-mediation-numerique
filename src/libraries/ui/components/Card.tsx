@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 import type { Route } from 'next'
 import Link from 'next/link'
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { estDuTexte } from './est-du-texte'
 
 const Description = ({

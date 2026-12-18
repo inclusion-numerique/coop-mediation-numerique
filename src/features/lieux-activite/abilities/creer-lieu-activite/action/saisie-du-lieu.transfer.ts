@@ -16,7 +16,7 @@ import type { CreerLieuActiviteData } from '@/features/lieux-activite/action/cre
 import { VisibiliteCartographie } from '../../../domain/cartographie-nationale/visibilite-cartographie'
 import type { Fiche } from '../../../domain/fiche'
 import { BanId } from '../../../domain/identifiants/ban-id'
-import { LieuId } from '../../../domain/identifiants/lieu-id'
+import type { LieuId } from '../../../domain/identifiants/lieu-id'
 import type { UtilisateurId } from '../../../domain/identifiants/utilisateur-id'
 import type { Lieu } from '../../../domain/lieu'
 import {

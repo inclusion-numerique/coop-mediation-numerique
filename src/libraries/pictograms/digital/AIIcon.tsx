@@ -1,4 +1,4 @@
-import { Pictogram } from '@/libraries/pictograms/pictogram'
+import type { Pictogram } from '@/libraries/pictograms/pictogram'
 
 export const AIIcon: Pictogram = ({ width = 80, height = 80, ...props }) => (
   <svg

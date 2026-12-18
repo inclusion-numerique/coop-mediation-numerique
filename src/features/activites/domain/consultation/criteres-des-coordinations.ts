@@ -1,5 +1,5 @@
-import { TypeDActiviteDeCoordination } from '../coordination/type-d-activite-de-coordination'
-import { TagId } from '../identifiants/tag-id'
+import type { TypeDActiviteDeCoordination } from '../coordination/type-d-activite-de-coordination'
+import type { TagId } from '../identifiants/tag-id'
 import type { Periode } from './periode'
 
 export type { Periode }

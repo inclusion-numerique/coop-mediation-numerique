@@ -1,6 +1,6 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import classNames from 'classnames'
-import { forwardRef, ReactNode } from 'react'
+import { forwardRef, type ReactNode } from 'react'
 
 type TriggerButtonProps = {
   isOpen: boolean

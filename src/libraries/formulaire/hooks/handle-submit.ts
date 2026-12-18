@@ -1,7 +1,7 @@
 'use client'
 
-import { AnyFormApi } from '@tanstack/react-form'
-import { FormEvent } from 'react'
+import type { AnyFormApi } from '@tanstack/react-form'
+import type { FormEvent } from 'react'
 import { scrollToError } from '@/libraries/ui/hooks'
 
 const rendreLeFocusPerdu = (element: Element | null) => {

@@ -1,5 +1,5 @@
+import type { Worksheet } from 'exceljs'
 import * as Excel from 'exceljs'
-import { Worksheet } from 'exceljs'
 import { numberToPercentage } from '@/libraries/nombre'
 import type { LabelAndCount, QuantifiedShare } from '@/libraries/proportions'
 import {

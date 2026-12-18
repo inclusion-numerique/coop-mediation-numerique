@@ -2,7 +2,13 @@
 
 import classNames from 'classnames'
 import type { UseComboboxReturnValue } from 'downshift'
-import { ReactNode, RefObject, useEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import { createPortal } from 'react-dom'
 import { statutDesOptions } from './statut-des-options'
 

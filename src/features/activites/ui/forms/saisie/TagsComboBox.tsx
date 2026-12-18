@@ -4,9 +4,9 @@ import {
   type Tag,
   tagDuFormulaire,
 } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
-import { ComboBoxData } from '@/libraries/formulaire/fields-components'
+import type { ComboBoxData } from '@/libraries/formulaire/fields-components'
 import { inject } from '@/libraries/nextjs/injection'
-import { OptionsData, SelectedItemsData } from '@/libraries/ui/primitives'
+import type { OptionsData, SelectedItemsData } from '@/libraries/ui/primitives'
 
 const itemToKey = (item: { id: string }): string => item.id
 

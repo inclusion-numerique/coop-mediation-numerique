@@ -1,7 +1,7 @@
 import { prismaClient } from '@/configuration/prisma'
-import {
-  type IdentiteAnonyme,
-  type UtilisateurId,
+import type {
+  IdentiteAnonyme,
+  UtilisateurId,
 } from '@/features/utilisateurs/domain'
 import { identiteAnonymeFromDomain } from '@/features/utilisateurs/implementations/prisma/compte.transfer'
 import type { SynchroniserLaPersonne } from '@/features/utilisateurs/implementations/prisma/registre-des-personnes.mutation'

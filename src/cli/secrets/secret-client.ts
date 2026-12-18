@@ -1,4 +1,4 @@
-import axios, { AxiosRequestConfig, AxiosResponse } from 'axios'
+import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios'
 import pRetry, { type Options as PRetryOptions } from 'p-retry'
 import { environnementOutillage } from '@/configuration/environnement/serveur'
 

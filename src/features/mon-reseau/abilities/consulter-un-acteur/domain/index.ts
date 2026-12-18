@@ -1,8 +1,8 @@
 export { consulterUnActeur } from './consulter-un-acteur'
-export {
-  type FicheActeur,
-  type RegardDuLecteur,
-  type StatistiquesSur30Jours,
+export type {
+  FicheActeur,
+  RegardDuLecteur,
+  StatistiquesSur30Jours,
 } from './fiche-acteur'
 export type { Lecteur } from './lecteur'
 export type {

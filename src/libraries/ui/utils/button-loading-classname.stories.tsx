@@ -1,5 +1,5 @@
 import Button from '@codegouvfr/react-dsfr/Button'
-import { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react'
 import { buttonLoadingClassname } from './button-loading-classname'
 
 const meta: Meta<typeof Button> = {

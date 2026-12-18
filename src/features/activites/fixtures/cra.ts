@@ -1,5 +1,5 @@
 import { v4 } from 'uuid'
-import { ParticipantsAnonymesCraCollectifData } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/ui/forms/participants-anonymes-du-cra-collectif.validation'
+import type { ParticipantsAnonymesCraCollectifData } from '@/features/activites/abilities/enregistrer-un-atelier-collectif/ui/forms/participants-anonymes-du-cra-collectif.validation'
 import {
   beneficiairesDesParticipantsAnonymes,
   type CreatedBeneficiairesForParticipantsAnonymes,

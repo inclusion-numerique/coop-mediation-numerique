@@ -1,7 +1,7 @@
 'use client'
 
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
-import { FormEvent, useEffect, useState } from 'react'
+import { type FormEvent, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import z from 'zod'
 import { useModalVisibility } from '@/libraries/ui/hooks'

@@ -90,6 +90,8 @@
       },
       "style": {
         "noEnum": "error",
+        "useExportType": "error",
+        "useImportType": "error",
         "noDefaultExport": "off",
         "noNegationElse": "off",
         "noParameterAssign": "error",

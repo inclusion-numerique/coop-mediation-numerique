@@ -7,7 +7,7 @@ import {
   type MediateurId,
   ReferenceInvitation,
 } from '../../../domain'
-import { type Ecart } from './ecart'
+import type { Ecart } from './ecart'
 import { AucuneInvitationAEnvoyer, PlafondDInvitationsAtteint } from './errors'
 import { RaisonDEcart } from './raison-d-ecart'
 

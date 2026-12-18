@@ -1,9 +1,9 @@
 import Badge from '@codegouvfr/react-dsfr/Badge'
 import Link from 'next/link'
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Card } from '@/libraries/ui/components'
 import { ReferentStructure } from '../components/ReferentStructure'
-import { type EmploiEmployeuseAffichage } from '../presenters/employeuse-emploi.presenter'
+import type { EmploiEmployeuseAffichage } from '../presenters/employeuse-emploi.presenter'
 
 type ActeurEmploi = { structure: EmploiEmployeuseAffichage }
 

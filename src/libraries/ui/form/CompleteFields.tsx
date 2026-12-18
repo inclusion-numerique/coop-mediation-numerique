@@ -1,7 +1,7 @@
 'use client'
 
 import Button from '@codegouvfr/react-dsfr/Button'
-import { ReactNode, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { useFocusAuPremierChamp } from '../hooks/use-focus-au-premier-champ'
 
 const ChampsACompleter = ({

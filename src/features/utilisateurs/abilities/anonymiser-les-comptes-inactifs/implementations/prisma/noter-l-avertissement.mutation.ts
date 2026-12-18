@@ -1,5 +1,5 @@
 import { prismaClient } from '@/configuration/prisma'
-import { type UtilisateurId } from '@/features/utilisateurs/domain'
+import type { UtilisateurId } from '@/features/utilisateurs/domain'
 import {
   type EchecTechnique,
   enEchecTechnique,

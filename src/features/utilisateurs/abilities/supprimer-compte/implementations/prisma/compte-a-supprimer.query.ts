@@ -1,7 +1,7 @@
 import { prismaClient } from '@/configuration/prisma'
-import {
-  type CompteASupprimer,
-  type UtilisateurId,
+import type {
+  CompteASupprimer,
+  UtilisateurId,
 } from '@/features/utilisateurs/domain'
 import {
   compteASupprimerSelect,
