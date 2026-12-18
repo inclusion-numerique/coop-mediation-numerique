@@ -47,6 +47,7 @@ export const EnregistrerUnAccompagnementIndividuelValidation = z
   })
   .transform((saisie, contexte): SaisieIndividuelle => {
     const commun = communDeLaSaisie(saisie, contexte)
+    // Stryker disable next-line ConditionalExpression: les erreurs déjà signalées font échouer la validation
     if (commun === null) return z.NEVER
     const beneficiaire = saisie.beneficiaire
     return {
