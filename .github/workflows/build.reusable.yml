@@ -76,6 +76,8 @@ jobs:
       - name: Generate production implementations
         run: ENV=prod pnpm --silent generate:implementations
       - name: Build next app
+        env:
+          NEXT_DEPLOYMENT_ID: ${{ github.event.pull_request.head.sha || github.sha }}
         run: SENTRY_ENABLE_RELEASE=true pnpm --silent build
       - name: Build jobs runner
         run: pnpm --silent build:jobs
