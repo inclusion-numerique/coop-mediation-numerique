@@ -90,16 +90,12 @@ export const etablissementsDepuisUniteLegale = ({
         siret,
       }) => {
         const nomEnseigne = liste_enseignes?.at(0)
+        const nomDeLUniteLegale = nom_raison_sociale || nom_complet
 
-        let nom = est_siege
-          ? nom_raison_sociale
-          : nomEnseigne && nomEnseigne !== nom_raison_sociale
-            ? `${nomEnseigne} · ${nom_raison_sociale}`
-            : nom_raison_sociale
-
-        if (!nom) {
-          nom = nom_complet
-        }
+        const nom =
+          !est_siege && nomEnseigne && nomEnseigne !== nomDeLUniteLegale
+            ? `${nomEnseigne} · ${nomDeLUniteLegale}`
+            : nomDeLUniteLegale
 
         const codePostal = valeurDiffusable(code_postal)
         const voie = valeurDiffusable(adresse)

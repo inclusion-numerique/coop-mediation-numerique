@@ -9,10 +9,13 @@ const uniteLegale = (
       | UniteLegale['matching_etablissements'][number][K]
       | undefined
   },
+  unite: Partial<UniteLegale> = {},
 ): UniteLegale =>
   ({
     nom_raison_sociale: 'FONDATION NATIONALE DES SCIENCES POLITIQUES',
     nom_complet: 'FONDATION NATIONALE DES SCIENCES POLITIQUES',
+    nature_juridique: '9220',
+    ...unite,
     matching_etablissements: [
       {
         adresse: '27 RUE SAINT-GUILLAUME 75007 PARIS',
@@ -96,5 +99,16 @@ describe('etablissementsDepuisUniteLegale', () => {
     expect(
       etablissementsDepuisUniteLegale(uniteLegale({ etat_administratif: 'F' })),
     ).toEqual([])
+  })
+
+  it('nomme un établissement secondaire sans raison sociale par son enseigne et le nom complet', () => {
+    expect(
+      etablissementsDepuisUniteLegale(
+        uniteLegale(
+          { est_siege: false, liste_enseignes: ['ENSEIGNE'] },
+          { nom_raison_sociale: null, nom_complet: 'NOM COMPLET' },
+        ),
+      ),
+    ).toMatchObject([{ nom: 'Enseigne · Nom Complet' }])
   })
 })
