@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
   AdresseCourriel,
+  type CoordinateurDeLaLigne,
   Dispositif,
   type LigneUtilisateur,
+  type MediateurDeLaLigne,
   Nom,
   NomAffiche,
   NomEmployeuse,
@@ -124,7 +126,10 @@ describe('colonnes de l’export des utilisateurs', () => {
     expect(
       cellules(
         ligne({
-          rattachements: rattachements(
+          rattachements: rattachements<
+            MediateurDeLaLigne,
+            CoordinateurDeLaLigne
+          >(
             {
               derniereActivite: { _tag: 'Jamais' },
               dernierBeneficiaire: { _tag: 'Jamais' },

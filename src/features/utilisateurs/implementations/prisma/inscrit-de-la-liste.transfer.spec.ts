@@ -183,4 +183,27 @@ describe('dates du contrat le plus récent', () => {
       ]),
     ).toEqual({ fin: new Date('2026-12-15'), rupture: null })
   })
+  it('à égalité de début entre trois lignes, celle qui porte une rupture gagne', () => {
+    expect(
+      datesDuContratLePlusRecent([
+        contrat({ id: 1, debut: '2025-01-01', fin: '2026-01-01' }),
+        contrat({
+          id: 3,
+          debut: '2025-01-01',
+          fin: '2026-02-01',
+          rupture: '2025-06-30',
+        }),
+        contrat({ id: 2, debut: '2025-01-01', fin: '2026-03-01' }),
+      ]),
+    ).toEqual({ fin: new Date('2026-02-01'), rupture: new Date('2025-06-30') })
+  })
+
+  it('fait passer après les autres un contrat sans date de début', () => {
+    expect(
+      datesDuContratLePlusRecent([
+        contrat({ id: 2, debut: '2024-01-03' }),
+        contrat({ id: 1, rupture: '2024-01-02' }),
+      ]),
+    ).toEqual({ fin: null, rupture: null })
+  })
 })

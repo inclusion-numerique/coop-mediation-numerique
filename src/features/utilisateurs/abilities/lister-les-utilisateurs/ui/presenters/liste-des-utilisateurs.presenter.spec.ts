@@ -1,12 +1,12 @@
+import { Page, PageSize, type Paginated } from '@arckit/resultset'
 import { describe, expect, it } from 'vitest'
 import { liensDeLaListe } from './liste-des-utilisateurs.presenter'
 
-const RESULTAT = {
+const RESULTAT: Paginated<never> = {
   items: [],
   totalItems: 250,
-  currentPage: 2,
-  pageSize: 100,
-  totalPages: 3,
+  currentPage: Page(2),
+  pageSize: PageSize(100),
 }
 
 describe('liens de la liste des utilisateurs', () => {
