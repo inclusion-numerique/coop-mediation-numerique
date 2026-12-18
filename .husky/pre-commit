@@ -5,4 +5,5 @@ if ! command -v gitleaks >/dev/null 2>&1; then
 fi
 
 lint-staged
+pnpm --silent lint:structure
 gitleaks git --pre-commit --staged --redact --no-banner
