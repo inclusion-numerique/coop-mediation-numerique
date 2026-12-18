@@ -6,12 +6,17 @@ import { RdvAgentId } from '../../domain/identifiants/rdv-agent-id'
 import { RdvId } from '../../domain/identifiants/rdv-id'
 import { RdvUuid } from '../../domain/identifiants/rdv-uuid'
 import { UsagerId } from '../../domain/identifiants/usager-id'
-import { NomExterne, PrenomExterne } from '../../domain/identite'
+import {
+  EmailExterne,
+  NomExterne,
+  PrenomExterne,
+  TelephoneExterne,
+} from '../../domain/identite'
 import { NomAtelier, NomMotif } from '../../domain/libelle'
 import { AdresseRdv } from '../../domain/rdv/adresse-rdv'
 import { DureeEnMinutes } from '../../domain/rdv/duree-en-minutes'
 import { type Lieu, LieuId, NomLieu } from '../../domain/rdv/lieu'
-import type { Motif } from '../../domain/rdv/motif'
+import { CategorieMotifId, type Motif } from '../../domain/rdv/motif'
 import { NombreParticipantsMax } from '../../domain/rdv/nombre-participants-max'
 import type { Rdv } from '../../domain/rdv/rdv'
 import { StatutPresence } from '../../domain/rdv/statut-presence'
@@ -125,7 +130,7 @@ const ligneUsager = (usagerDomaine: Usager) => ({
   lastName: usagerDomaine.nom,
   email: usagerDomaine.email,
   phoneNumber: usagerDomaine.telephone,
-  phoneNumberFormatted: null,
+  phoneNumberFormatted: usagerDomaine.telephoneFormate,
   birthDate: usagerDomaine.dateNaissance,
   address: usagerDomaine.coordonnees.adresse,
   addressDetails: usagerDomaine.coordonnees.complementAdresse,
@@ -244,6 +249,50 @@ describe('transfer rendez-vous', () => {
       const rdv = rdvToDomain(row)
 
       expect(rdv.collectif && rdv.nom).toBeNull()
+    })
+  })
+
+  describe('aller-retour d’un rendez-vous dont tout l’entourage est renseigné', () => {
+    it('conserve l’usager joignable, rattaché à un responsable', () => {
+      const rdv: Rdv = {
+        ...base,
+        adresse: null,
+        collectif: false,
+        motif: { ...motif, categorieId: CategorieMotifId(12) },
+        lieu: {
+          ...lieu,
+          adresse: null,
+          telephone: TelephoneExterne('0240000000'),
+        },
+        participations: [
+          {
+            ...participation,
+            usager: {
+              ...usager,
+              email: EmailExterne('jean.dupont@example.com'),
+              telephone: TelephoneExterne('0600000000'),
+              telephoneFormate: TelephoneExterne('06 00 00 00 00'),
+              responsableId: UsagerId(199),
+            },
+          },
+        ],
+      }
+
+      expect(rdvToDomain(toRow(rdv))).toStrictEqual(rdv)
+    })
+  })
+
+  describe('écriture d’un rendez-vous', () => {
+    it('désigne son motif et son lieu par leur identifiant', () => {
+      expect(
+        rdvFromDomain({
+          ...base,
+          adresse: null,
+          collectif: false,
+          motif,
+          lieu,
+        }),
+      ).toMatchObject({ motifId: 3, lieuId: 11 })
     })
   })
 })
