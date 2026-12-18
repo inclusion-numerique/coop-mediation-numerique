@@ -73,6 +73,20 @@ describe('classeur des activités de coordination', () => {
     expect(feuille().getCell('A15').numFmt).toBe('dd/mm/yyyy')
   })
 
+  it('ne met pas au format jour l’en-tête du tableau', () => {
+    expect(feuille().getCell('A14').numFmt).toBeUndefined()
+  })
+
+  it('nomme le classeur d’après les activités de coordination', () => {
+    expect(classeur().title).toContain('coordination')
+  })
+
+  it('pose un bouton de filtre sur chaque colonne du tableau', () => {
+    expect(
+      feuille().getTable('Activites_de_coordination').getColumn(1).filterButton,
+    ).toBe(true)
+  })
+
   it('ne met pas au format jour les informations de l’export', () => {
     expect(feuille().getCell('A2').numFmt).toBeUndefined()
   })
