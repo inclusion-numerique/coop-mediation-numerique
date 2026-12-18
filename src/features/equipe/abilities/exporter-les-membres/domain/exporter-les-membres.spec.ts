@@ -7,6 +7,8 @@ import {
   type Lecteur,
   type LigneEquipe,
   MediateurId,
+  NomStructure,
+  Prenom,
   RoleMembre,
   UtilisateurId,
 } from '../../../domain'
@@ -62,6 +64,46 @@ const cdd: LigneContrat = {
   fin: new Date('2026-12-31T00:00:00Z'),
   rompuLe: null,
 }
+
+type Coordonnees = Pick<LigneEquipe, 'structureEmployeuse'>
+
+const coordonneesConnues: Coordonnees = {
+  structureEmployeuse: {
+    type: 'Connue',
+    nom: NomStructure('Structure employeuse'),
+    adresse: { type: 'Inconnue' },
+  },
+}
+
+const sansCoordonnees: Coordonnees = {
+  structureEmployeuse: { type: 'Inconnue' },
+}
+
+const inscrit = (
+  statut: LigneEquipe['statut'],
+  { structureEmployeuse }: Coordonnees = coordonneesConnues,
+): LigneEquipe => ({
+  email: Courriel('inscrit@example.com'),
+  statut,
+  personne: {
+    type: 'Inscrite',
+    mediateurId: MediateurId('550e8400-e29b-41d4-a716-446655440012'),
+    profil: {
+      utilisateurId,
+      prenom: Prenom('Camille'),
+      nom: null,
+      telephone: null,
+      role: RoleMembre('MediateurNumerique'),
+    },
+  },
+  structureEmployeuse,
+})
+
+const exporterLaLigne = (ligne: LigneEquipe) =>
+  exporterLesMembres({
+    lireLesMembresAExporter: async () => [ligne],
+    lireLesContratsDesMembres: async () => new Map([[utilisateurId, [cdd]]]),
+  })({ coordinateurId, lecteur: gestionnaire, criteres, maintenant })
 
 const exporterAvecLesContrats = (contrats: readonly LigneContrat[]) =>
   exporterLesMembres({
@@ -214,6 +256,48 @@ describe('exporter les membres d’une équipe', () => {
       data: [
         {
           ligne: membre,
+          contrat: { type: 'CDD', debut: cdd.debut, fin: cdd.fin },
+        },
+      ],
+    })
+  })
+
+  it('exporte une personne inscrite seulement invitée sans employeuse ni contrat', async () => {
+    const statut: LigneEquipe['statut'] = {
+      type: 'Invitation',
+      envoyeeLe: maintenant,
+    }
+
+    expect(await exporterLaLigne(inscrit(statut))).toEqual({
+      success: true,
+      data: [{ ligne: inscrit(statut, sansCoordonnees), contrat: null }],
+    })
+  })
+
+  it('exporte un ancien membre sans employeuse ni contrat', async () => {
+    const statut: LigneEquipe['statut'] = {
+      type: 'AncienMembre',
+      depuis: new Date('2025-01-01T00:00:00Z'),
+      jusquA: new Date('2026-01-01T00:00:00Z'),
+    }
+
+    expect(await exporterLaLigne(inscrit(statut))).toEqual({
+      success: true,
+      data: [{ ligne: inscrit(statut, sansCoordonnees), contrat: null }],
+    })
+  })
+
+  it('exporte un membre inactif avec son employeuse et son contrat', async () => {
+    const ligne = inscrit({
+      type: 'Inactif',
+      derniereActivite: { type: 'Aucune' },
+    })
+
+    expect(await exporterLaLigne(ligne)).toEqual({
+      success: true,
+      data: [
+        {
+          ligne,
           contrat: { type: 'CDD', debut: cdd.debut, fin: cdd.fin },
         },
       ],

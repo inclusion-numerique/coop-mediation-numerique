@@ -17,9 +17,30 @@ import {
 import type { EchecDeExporterLesMembres } from './errors'
 import type { ExporterLesMembresPorts } from './ports'
 
+const membreActuel = ({ statut }: LigneEquipe): boolean =>
+  statut.type === 'Actif' || statut.type === 'Inactif'
+
+const sansCoordonnees = (ligne: LigneEquipe): LigneEquipe =>
+  ligne.personne.type === 'Inscrite'
+    ? {
+        ...ligne,
+        personne: {
+          ...ligne.personne,
+          profil: { ...ligne.personne.profil, telephone: null },
+        },
+        structureEmployeuse: { type: 'Inconnue' },
+      }
+    : { ...ligne, structureEmployeuse: { type: 'Inconnue' } }
+
+const ligneExportee = (ligne: LigneEquipe): LigneEquipe =>
+  membreActuel(ligne) ? ligne : sansCoordonnees(ligne)
+
+const profilExporte = (ligne: LigneEquipe): ReturnType<typeof profilDe> =>
+  membreActuel(ligne) ? profilDe(ligne) : null
+
 const utilisateursDe = (lignes: readonly LigneEquipe[]): UtilisateurId[] =>
   lignes.flatMap((ligne) => {
-    const profil = profilDe(ligne)
+    const profil = profilExporte(ligne)
     return profil === null ? [] : [profil.utilisateurId]
   })
 
@@ -29,9 +50,9 @@ const membreAExporter =
     maintenant: Date,
   ) =>
   (ligne: LigneEquipe): MembreAExporter<LigneEquipe> => {
-    const profil = profilDe(ligne)
+    const profil = profilExporte(ligne)
     return {
-      ligne,
+      ligne: ligneExportee(ligne),
       contrat:
         profil === null
           ? null
