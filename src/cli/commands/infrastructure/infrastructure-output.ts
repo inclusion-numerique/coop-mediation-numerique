@@ -1,28 +1,25 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { z } from 'zod'
 import { getDirname } from '@/libraries/chemins'
 
-export type InfrastructureOutput = {
-  web_base_url: string
-  container_domain_name: string
-  database_name: string
-  database_url: string
-  database_user: string
-  database_host: string
-  database_port: number
-  web_container_id: string
-  web_container_image: string
-  web_container_status: 'ready' | 'error'
-}
+const infrastructureOutput = z.object({
+  web_base_url: z.string(),
+  database_url: z.string(),
+})
 
-type TofuOutput = Record<string, { value: unknown }>
+export type InfrastructureOutput = z.infer<typeof infrastructureOutput>
 
-export const valuesOfTofuOutput = (
-  tofuOutput: TofuOutput,
-): InfrastructureOutput =>
-  Object.fromEntries(
-    Object.entries(tofuOutput).map(([name, { value }]) => [name, value]),
-  ) as InfrastructureOutput
+const tofuOutput = z.record(z.string(), z.object({ value: z.unknown() }))
+
+type TofuOutput = z.infer<typeof tofuOutput>
+
+export const valuesOfTofuOutput = (sortie: TofuOutput): InfrastructureOutput =>
+  infrastructureOutput.parse(
+    Object.fromEntries(
+      Object.entries(sortie).map(([name, { value }]) => [name, value]),
+    ),
+  )
 
 const infrastructureOutputFile = path.resolve(
   getDirname(import.meta.url),
@@ -32,7 +29,7 @@ const infrastructureOutputFile = path.resolve(
 export const readInfrastructureOutput =
   async (): Promise<InfrastructureOutput> =>
     valuesOfTofuOutput(
-      JSON.parse(
-        await readFile(infrastructureOutputFile, 'utf8'),
-      ) as TofuOutput,
+      tofuOutput.parse(
+        JSON.parse(await readFile(infrastructureOutputFile, 'utf8')),
+      ),
     )

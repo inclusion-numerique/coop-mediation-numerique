@@ -20,5 +20,6 @@
   "node:fs/promises": ["commands", "dot-env-file.ts", "plan-du-site"],
   "node:path": ["commands", "dot-env-file.ts", "plan-du-site"],
   "node:util": ["commands"],
-  "p-retry": ["get-avec-nouvelles-tentatives.ts", "secrets"]
+  "p-retry": ["get-avec-nouvelles-tentatives.ts", "secrets"],
+  "zod": ["commands"]
 }
