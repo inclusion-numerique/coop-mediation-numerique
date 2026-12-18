@@ -1,4 +1,12 @@
-import * as Sentry from '@sentry/nextjs'
+import {
+  addBreadcrumb,
+  captureException,
+  close,
+  flush,
+  init,
+  startSpan,
+  withIsolationScope,
+} from '@sentry/nextjs'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { PROTECTION_DES_DONNEES } from './protection-des-donnees'
 
@@ -24,31 +32,30 @@ const ERREUR = 'Échec de https://coop.test/api?nom=MESSAGE en base'
 
 const envois: string[] = []
 
-const transport: NonNullable<Parameters<typeof Sentry.init>[0]>['transport'] =
-  () => ({
-    send: (enveloppe: unknown) => {
-      envois.push(JSON.stringify(enveloppe))
-      return Promise.resolve({})
-    },
-    flush: async () => true,
-  })
+const transport: NonNullable<Parameters<typeof init>[0]>['transport'] = () => ({
+  send: (enveloppe: unknown) => {
+    envois.push(JSON.stringify(enveloppe))
+    return Promise.resolve({})
+  },
+  flush: async () => true,
+})
 
 const envoye = () => envois.join('\n')
 
 beforeAll(async () => {
-  Sentry.init({
+  init({
     dsn: 'https://cle@sentry.test/1',
     tracesSampleRate: 1,
     ...PROTECTION_DES_DONNEES,
     transport,
   })
 
-  await Sentry.withIsolationScope((portee) => {
+  await withIsolationScope((portee) => {
     portee.setSDKProcessingMetadata({
       normalizedRequest: requete,
       ipAddress: '203.0.113.7',
     })
-    Sentry.addBreadcrumb({
+    addBreadcrumb({
       category: 'navigation',
       data: { from: '/coop', to: '/coop/cra?v=FILDARIANE' },
     })
@@ -56,19 +63,19 @@ beforeAll(async () => {
     portee.setContext('page', {
       adresse: 'https://coop.test/invitations/CODEINVITATION/refuser',
     })
-    Sentry.startSpan(
+    startSpan(
       {
         name: 'GET /coop/cra',
         attributes: ATTRIBUTS_DE_TRACE,
       },
-      () => Sentry.captureException(new Error(ERREUR)),
+      () => captureException(new Error(ERREUR)),
     )
   })
-  await Sentry.flush(2000)
+  await flush(2000)
 })
 
 afterAll(async () => {
-  await Sentry.close()
+  await close()
 })
 
 describe('protection des données envoyées à Sentry', () => {

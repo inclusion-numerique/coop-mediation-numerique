@@ -26,7 +26,19 @@ import {
   presentationSaisie,
   urlSaisie,
 } from '../../../domain/saisie/saisie'
-import * as vocabulaire from '../vocabulaire.transfer'
+import {
+  dispositifProgrammeNational,
+  formationLabel,
+  fraisACharge,
+  itinerance,
+  modaliteAcces,
+  modaliteAccompagnement,
+  priseEnChargeSpecifique,
+  publicSpecifiquementAdresse,
+  service,
+  traduites,
+  typologie,
+} from '../vocabulaire.transfer'
 import { contactDuRegistre } from './contact-du-registre.transfer'
 
 export const inscriptionPourLaFiche = {
@@ -121,10 +133,7 @@ export const ficheDuRegistre = (
   adresse: horsDuRegistre.adresse,
   localisation: horsDuRegistre.localisation,
   typologies: Typologies(
-    vocabulaire.traduites(
-      inscription.typologies,
-      vocabulaire.typologie.versStandard,
-    ),
+    traduites(inscription.typologies, typologie.versStandard),
   ),
   contact: contactDuRegistre(inscription.contact),
   horaires: horairesDeLaSource(inscription.horaires),
@@ -132,59 +141,42 @@ export const ficheDuRegistre = (
     inscription.presentationResume,
     inscription.presentationDetail,
   ),
-  services: Services(
-    vocabulaire.traduites(
-      inscription.services,
-      vocabulaire.service.versStandard,
-    ),
-  ),
+  services: Services(traduites(inscription.services, service.versStandard)),
   publicsSpecifiquementAdresses: PublicsSpecifiquementAdresses(
-    vocabulaire.traduites(
+    traduites(
       inscription.publicsSpecifiquementAdresses,
-      vocabulaire.publicSpecifiquementAdresse.versStandard,
+      publicSpecifiquementAdresse.versStandard,
     ),
   ),
   priseEnChargeSpecifique: PrisesEnChargeSpecifiques(
-    vocabulaire.traduites(
+    traduites(
       inscription.priseEnChargeSpecifique,
-      vocabulaire.priseEnChargeSpecifique.versStandard,
+      priseEnChargeSpecifique.versStandard,
     ),
   ),
   modalitesAcces: ModalitesAcces(
-    vocabulaire.traduites(
-      inscription.modalitesAcces,
-      vocabulaire.modaliteAcces.versStandard,
-    ),
+    traduites(inscription.modalitesAcces, modaliteAcces.versStandard),
   ),
   fraisACharge: FraisACharge(
-    vocabulaire.traduites(
-      inscription.fraisACharge,
-      vocabulaire.fraisACharge.versStandard,
-    ),
+    traduites(inscription.fraisACharge, fraisACharge.versStandard),
   ),
   itinerance: Itinerances(
-    vocabulaire.traduites(
-      inscription.itinerance,
-      vocabulaire.itinerance.versStandard,
-    ),
+    traduites(inscription.itinerance, itinerance.versStandard),
   ),
   dispositifProgrammesNationaux: DispositifProgrammesNationaux(
-    vocabulaire.traduites(
+    traduites(
       inscription.dispositifProgrammesNationaux,
-      vocabulaire.dispositifProgrammeNational.versStandard,
+      dispositifProgrammeNational.versStandard,
     ),
   ),
   formationsLabels: FormationsLabels(
-    vocabulaire.traduites(
-      inscription.formationsLabels,
-      vocabulaire.formationLabel.versStandard,
-    ),
+    traduites(inscription.formationsLabels, formationLabel.versStandard),
   ),
   autresFormationsLabels: labelsLibres(inscription.autresFormationsLabels),
   modalitesAccompagnement: ModalitesAccompagnement(
-    vocabulaire.traduites(
+    traduites(
       inscription.modalitesAccompagnement,
-      vocabulaire.modaliteAccompagnement.versStandard,
+      modaliteAccompagnement.versStandard,
     ),
   ),
   ficheAccesLibre: ficheAccesLibreSaisie(inscription.ficheAccesLibre),

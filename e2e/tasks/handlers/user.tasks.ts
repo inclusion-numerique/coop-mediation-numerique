@@ -1,4 +1,4 @@
-import * as uuid from 'uuid'
+import { v4 } from 'uuid'
 import { prismaClient } from '@/configuration/prisma'
 import { empreinteDuJeton } from '@/features/authentification/implementations/crypto/empreinte-du-jeton.adapter'
 
@@ -16,7 +16,7 @@ export const createCoordinateurFor = async ({ email }: { email: string }) => {
 
   return prismaClient.coordinateur.create({
     data: {
-      id: uuid.v4(),
+      id: v4(),
       userId: user.id,
     },
   })
@@ -39,11 +39,11 @@ export const createSession = async ({ email }: { email: string }) => {
   const expires = new Date()
   expires.setFullYear(expires.getFullYear() + 1)
 
-  const sessionToken = uuid.v4()
+  const sessionToken = v4()
 
   const created = await prismaClient.session.create({
     data: {
-      id: uuid.v4(),
+      id: v4(),
       sessionToken: empreinteDuJeton(sessionToken),
       expires,
       user: {

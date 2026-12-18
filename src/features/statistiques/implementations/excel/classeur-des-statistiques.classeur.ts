@@ -1,5 +1,5 @@
 import type { Worksheet } from 'exceljs'
-import * as Excel from 'exceljs'
+import Excel from 'exceljs'
 import { numberToPercentage } from '@/libraries/nombre'
 import type { LabelAndCount, QuantifiedShare } from '@/libraries/proportions'
 import {
@@ -72,7 +72,7 @@ type StatistiquesDuClasseur = {
 }
 
 const addStatistiquesGenerales =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ totalCounts, accompagnementsParMois }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Statistiques générales')
     worksheet.addRow([
@@ -103,7 +103,7 @@ const addStatistiquesGenerales =
   }
 
 const addStatistiquesActivites =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ totalCounts: { activites } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Statistiques sur vos accompagnements')
     worksheet.addRow([
@@ -138,7 +138,7 @@ const addQuantifiedShareRows = (
 }
 
 const addStatistiquesThematiquesMediationNumerique =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ activites: { thematiques } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Thématiques Médiation numérique')
     addQuantifiedShareRows(worksheet, thematiques)
@@ -146,7 +146,7 @@ const addStatistiquesThematiquesMediationNumerique =
   }
 
 const addStatistiquesThematiquesDemarchesAdministratives =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ activites: { thematiquesDemarches } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Thématiques Démarches administratives')
     addQuantifiedShareRows(worksheet, thematiquesDemarches)
@@ -154,7 +154,7 @@ const addStatistiquesThematiquesDemarchesAdministratives =
   }
 
 const addStatistiquesTags =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ activites: { tags } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Tags')
     addQuantifiedShareRows(worksheet, tags)
@@ -162,7 +162,7 @@ const addStatistiquesTags =
   }
 
 const addStatistiquesMaterielUtilises =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ activites: { materiels } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Matériel utilisés')
     addQuantifiedShareRows(worksheet, materiels)
@@ -170,7 +170,7 @@ const addStatistiquesMaterielUtilises =
   }
 
 const addStatistiquesCanauxActivites =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ activites: { typeLieu } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Canaux des activités')
     addQuantifiedShareRows(worksheet, typeLieu)
@@ -178,7 +178,7 @@ const addStatistiquesCanauxActivites =
   }
 
 const addStatistiquesDureesActivites =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ activites: { durees } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Durées des activités')
     addQuantifiedShareRows(worksheet, durees)
@@ -186,7 +186,7 @@ const addStatistiquesDureesActivites =
   }
 
 const addStatistiquesNombreActivitesParLieux =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ structures }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Nombre d’activités par lieux')
     addQuantifiedShareRows(worksheet, structures)
@@ -194,7 +194,7 @@ const addStatistiquesNombreActivitesParLieux =
   }
 
 const addStatistiquesNombreAccompagnementsParCodePostal =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ communes }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Nombre d’accompagnements par code postal')
     worksheet.addRows(
@@ -209,7 +209,7 @@ const addStatistiquesNombreAccompagnementsParCodePostal =
   }
 
 const addStatistiquesGenre =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ beneficiaires: { genres } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Genre')
     addQuantifiedShareRows(worksheet, genres)
@@ -217,7 +217,7 @@ const addStatistiquesGenre =
   }
 
 const addStatistiquesTranchesAge =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ beneficiaires: { trancheAges } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Tranches d’âge')
     addQuantifiedShareRows(worksheet, trancheAges)
@@ -225,7 +225,7 @@ const addStatistiquesTranchesAge =
   }
 
 const addStatistiquesStatus =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ beneficiaires: { statutsSocial } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Statuts')
     addQuantifiedShareRows(worksheet, statutsSocial)
@@ -233,7 +233,7 @@ const addStatistiquesStatus =
   }
 
 const addStatistiquesCommuneResidenceBeneficiaires =
-  (worksheet: Excel.Worksheet) =>
+  (worksheet: Worksheet) =>
   ({ beneficiaires: { communes } }: StatistiquesDuClasseur) => {
     addTitleRow(worksheet)('Commune de résidence des bénéficiaires')
     addQuantifiedShareRows(worksheet, communes)

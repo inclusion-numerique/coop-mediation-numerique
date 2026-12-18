@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/nextjs'
+import { init } from '@sentry/nextjs'
 import { environnementClient } from '@/configuration/environnement'
 import { BRUIT_DU_NAVIGATEUR } from './bruit-du-navigateur'
 import { PROTECTION_DES_DONNEES } from './protection-des-donnees'
@@ -19,7 +19,7 @@ export const initialiserSentry = (): void => {
     return
   }
 
-  Sentry.init({
+  init({
     dsn: environnementClient().NEXT_PUBLIC_SENTRY_DSN,
     environment: environnementClient().NEXT_PUBLIC_SENTRY_ENVIRONMENT,
     release: environnementClient().NEXT_PUBLIC_APP_VERSION,
