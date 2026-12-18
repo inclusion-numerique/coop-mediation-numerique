@@ -6,14 +6,13 @@ const dateExterne = z
   .refine((valeur) => !Number.isNaN(Date.parse(valeur)), 'date invalide')
   .transform((valeur) => new Date(valeur))
 
+const dateLisible = (valeur: string): Date | null =>
+  Number.isNaN(Date.parse(valeur)) ? null : new Date(valeur)
+
 const dateExterneOptionnelle = z
   .string()
   .nullish()
-  .transform((valeur) =>
-    valeur == null || Number.isNaN(Date.parse(valeur))
-      ? null
-      : new Date(valeur),
-  )
+  .transform((valeur) => dateLisible(valeur ?? ''))
 
 const texteOptionnel = z
   .string()
@@ -162,9 +161,8 @@ const pageSuivante = z
   .union([z.number().int(), z.string()])
   .nullish()
   .transform((valeur) => {
-    const page =
-      typeof valeur === 'string' ? Number.parseInt(valeur, 10) : valeur
-    return typeof page === 'number' && Number.isFinite(page) ? page : null
+    const page = Number.parseInt(String(valeur), 10)
+    return Number.isFinite(page) ? page : null
   })
 
 const metaPayload = z
