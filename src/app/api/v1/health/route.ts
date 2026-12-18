@@ -15,6 +15,7 @@ import { NoQueryParamsValidation } from '@/libraries/json-api'
  * @openapi
  * /health:
  *   get:
+ *     operationId: verifierLEtatDeLApi
  *     summary: health
  *     description: Returns the server status info in JSON format.
  *     tags:
