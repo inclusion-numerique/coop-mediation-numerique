@@ -1,6 +1,7 @@
 import { vi } from 'vitest'
+import { MAINTENANT } from './maintenant'
 
 vi.useFakeTimers({
   toFake: ['Date'],
-  now: new Date('2026-06-15T10:00:00.000Z'),
+  now: MAINTENANT,
 })

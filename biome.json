@@ -832,6 +832,7 @@
         "prisma/**/prisma.config.ts",
         "vitest.config.ts",
         "vitest.stories.config.ts",
+        "playwright.storybook.config.ts",
         "stryker.config.mjs",
         "scripts/**",
         "cypress.config.ts"

@@ -21,6 +21,7 @@ export const DocumentationDeLApiPage = ({
       url: specification,
       withDefaultFonts: false,
       agent: { disabled: true },
+      showDeveloperTools: 'never',
     }}
   />
 )
