@@ -149,6 +149,15 @@
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "hashicorp",
       "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "Images Docker de actionlint et zizmor, que pnpm lint:workflows lance en local comme en CI : leur version et leur empreinte montent ensemble.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^package\\.json$/"],
+      "matchStrings": [
+        "(?<depName>(?:rhysd/actionlint|ghcr\\.io/zizmorcore/zizmor)):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker"
     }
   ]
 }
