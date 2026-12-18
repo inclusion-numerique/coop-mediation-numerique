@@ -1,11 +1,11 @@
 import { labelsToOptions } from './options'
 
-export const yesNoLabels = {
+export const yesOrNo = ['yes', 'no'] as const
+
+const yesNoLabels = {
   yes: 'Oui',
   no: 'Non',
-} as const
-
-export const yesOrNo = Object.keys(yesNoLabels) as [keyof typeof yesNoLabels]
+} as const satisfies Record<(typeof yesOrNo)[number], string>
 
 export const yesNoBooleanOptions = labelsToOptions(yesNoLabels)
 

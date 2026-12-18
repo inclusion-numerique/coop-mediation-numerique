@@ -4,6 +4,7 @@ import {
   type SingleParserBuilder,
 } from 'nuqs/server'
 import type { z } from 'zod'
+import { entree } from '@/libraries/collections'
 import type { Filtre } from './filtre'
 
 const parseurValide = <S extends z.ZodType>(
@@ -44,14 +45,13 @@ export const filtreDeRecherche = <const C extends string, S extends z.ZodType>({
   titre,
   prefixe,
   cle,
-  parametres: {
-    [cle]: parametresDeRecherche(parseurValide(schema)),
-  } as ParametresDeRecherche<C, z.output<S>>,
+  parametres: entree(cle, parametresDeRecherche(parseurValide(schema))),
   etiquettes: (lues, libelles) =>
     lues[cle].map((valeur) => ({
       libelle: libelles[cle]?.get(String(valeur)) ?? String(valeur),
-      sans: { [cle]: lues[cle].filter((autre) => autre !== valeur) } as Partial<
-        Record<C, z.output<S>[]>
-      >,
+      sans: entree(
+        cle,
+        lues[cle].filter((autre) => autre !== valeur),
+      ),
     })),
 })

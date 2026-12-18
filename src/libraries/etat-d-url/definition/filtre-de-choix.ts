@@ -3,10 +3,8 @@ import {
   parseAsArrayOf,
   type SingleParserBuilder,
 } from 'nuqs/server'
+import { clesDe, entree } from '@/libraries/collections'
 import type { Filtre } from './filtre'
-
-const valeursDe = <V extends string>(choix: Readonly<Record<V, string>>) =>
-  Object.keys(choix) as V[]
 
 const parseurDeValeur = <V extends string>(
   choix: Readonly<Record<V, string>>,
@@ -14,9 +12,8 @@ const parseurDeValeur = <V extends string>(
 ): SingleParserBuilder<V> =>
   createParser({
     parse: (lue) =>
-      valeursDe(choix).find(
-        (valeur) => (dansLURL?.[valeur] ?? valeur) === lue,
-      ) ?? null,
+      clesDe(choix).find((valeur) => (dansLURL?.[valeur] ?? valeur) === lue) ??
+      null,
     serialize: (valeur) => dansLURL?.[valeur] ?? valeur,
   })
 
@@ -66,15 +63,14 @@ export const filtreDeChoix = <const C extends string, const V extends string>({
   cle,
   choix,
   unique: false,
-  parametres: {
-    [cle]: parametresDeChoix(parseurDeValeur(choix, dansLURL)),
-  } as ParametresDeChoix<C, V>,
+  parametres: entree(cle, parametresDeChoix(parseurDeValeur(choix, dansLURL))),
   etiquettes: (lues) =>
     lues[cle].map((valeur) => ({
       libelle: choix[valeur],
-      sans: { [cle]: lues[cle].filter((autre) => autre !== valeur) } as Partial<
-        Record<C, V[]>
-      >,
+      sans: entree(
+        cle,
+        lues[cle].filter((autre) => autre !== valeur),
+      ),
     })),
 })
 
@@ -91,9 +87,10 @@ export const filtreDeChoixUnique = <
   cle,
   choix,
   unique: true,
-  parametres: {
-    [cle]: parametreDeChoixUnique(parseurDeValeur(choix, dansLURL)),
-  } as ParametresDeChoixUnique<C, V>,
+  parametres: entree(
+    cle,
+    parametreDeChoixUnique(parseurDeValeur(choix, dansLURL)),
+  ),
   etiquettes: (lues) => {
     const valeur = lues[cle]
     return valeur === null
@@ -101,7 +98,7 @@ export const filtreDeChoixUnique = <
       : [
           {
             libelle: choix[valeur],
-            sans: { [cle]: null } as Partial<Record<C, V | null>>,
+            sans: entree(cle, null),
           },
         ]
   },
