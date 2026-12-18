@@ -606,47 +606,8 @@ jobs:
           cypress: "true"
       - name: Test environment
         uses: ./.github/actions/test-env
-      - name: Add e2e variables to env file
-        run: |
-          cat >> .env <<'DOTENV'
-          IS_E2E=true
-          NEXT_PUBLIC_PROCONNECT_HOSTNAME=localhost:8443
-          NEXT_PUBLIC_PROCONNECT_CLIENT_ID=coop-e2e
-          PROCONNECT_CLIENT_SECRET=proconnect-simule
-          DOTENV
-      - name: Start simulated ProConnect
-        run: |
-          mkdir -p "$RUNNER_TEMP/proconnect-simule"
-          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=localhost" \
-            -addext "subjectAltName=DNS:localhost" \
-            -keyout "$RUNNER_TEMP/proconnect-simule/cle.pem" \
-            -out "$RUNNER_TEMP/proconnect-simule/certificat.pem"
-          PROCONNECT_SIMULE_PORT=8443 \
-          PROCONNECT_SIMULE_CERTIFICAT="$RUNNER_TEMP/proconnect-simule/certificat.pem" \
-          PROCONNECT_SIMULE_CLE="$RUNNER_TEMP/proconnect-simule/cle.pem" \
-            nohup node e2e/proconnect-simule/serveur.ts > "$GITHUB_WORKSPACE/proconnect-simule.log" 2>&1 &
-      - name: Build cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .next/cache
-          key: ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**/*.ts', 'src/**/*.tsx') }}
-          restore-keys: ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-
-      - name: Build next app
-        run: |
-          set -a
-          source .env
-          set +a
-          pnpm --silent build
-      - name: Start standalone server
-        run: |
-          mv .next/standalone ~/dist
-          mv public ~/dist/public
-          mv .next/static ~/dist/.next/static
-          set -a
-          source .env
-          set +a
-          cd ~/dist
-          NODE_TLS_REJECT_UNAUTHORIZED=0 HOSTNAME=localhost nohup node server.js > "$GITHUB_WORKSPACE/server.log" 2>&1 &
+      - name: Start the application
+        uses: ./.github/actions/e2e-app
       - name: Run Cypress e2e tests
         uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
         env:
@@ -675,6 +636,99 @@ jobs:
           report_paths: "e2e/junit/*.xml"
           check_name: "E2E tests summary"
           annotate_only: true
+
+  burn-in-e2e:
+    name: Burn-in E2E
+    if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+    needs: maildev-image
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-burn-in-e2e
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      packages: read
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: ghcr.io/inclusion-numerique/coop-postgres-ci:pg17-vector-postgis
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_INITDB_ARGS: "-c max_connections=200"
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+      maildev:
+        image: ${{ needs.maildev-image.outputs.image }}
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          MAILDEV_INCOMING_USER: mailuser
+          MAILDEV_INCOMING_PASS: mailpassword
+        ports:
+          - 1025:1025
+          - 1080:1080
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Setup
+        uses: ./.github/actions/setup
+        with:
+          cypress: "true"
+      - name: Detect changed E2E tests
+        id: changes
+        run: |
+          specs="$(.github/scripts/tests-e2e-touches.sh)"
+          echo "specs=$specs" >> "$GITHUB_OUTPUT"
+          if [ -z "$specs" ]; then
+            echo "Aucun test de bout en bout touché par cette branche : rien à répéter" >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "## Tests de bout en bout répétés dix fois"
+              echo
+              echo "$specs" | tr ',' '\n' | sed 's/^/- /'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Test environment
+        if: steps.changes.outputs.specs != ''
+        uses: ./.github/actions/test-env
+      - name: Start the application
+        if: steps.changes.outputs.specs != ''
+        uses: ./.github/actions/e2e-app
+      - name: Repeat changed E2E tests
+        if: steps.changes.outputs.specs != ''
+        uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
+        env:
+          SPEC: ${{ steps.changes.outputs.specs }}
+          SPLIT: 1
+          SPLIT_INDEX: 0
+        with:
+          install: false
+          wait-on: "http://localhost:3000"
+          wait-on-timeout: 120
+          command: pnpm cy run --expose burn=10 --config retries=0
+      - name: Upload Cypress screenshots and server log
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-cypress-burn-in
+          path: |
+            e2e/screenshots
+            server.log
+            proconnect-simule.log
+          retention-days: 7
 
   coverage:
     name: Coverage
