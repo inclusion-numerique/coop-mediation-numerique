@@ -1,4 +1,3 @@
-import type { Prisma } from '@/generated/prisma/client'
 import { Siret } from '@/libraries/insee'
 import { AdresseEmployeuse } from '../../domain/adresse-employeuse'
 import type { Affectation } from '../../domain/affectation/affectation'
@@ -14,76 +13,23 @@ import { DenominationEmployeuse } from '../../domain/denomination-employeuse'
 import type { Employeuse } from '../../domain/employeuse'
 import { EmployeuseId } from '../../domain/employeuse-id'
 import { Rna } from '../../domain/rna'
-
-export const employeuseSelect = {
-  id: true,
-  createdAt: true,
-  updatedAt: true,
-  deletedAt: true,
-  denominationSirene: true,
-  denominationAntenne: true,
-  siret: true,
-  rna: true,
-  contact: true,
-  adresse: {
-    select: {
-      numeroVoie: true,
-      repetition: true,
-      nomVoie: true,
-      codePostal: true,
-      codeInsee: true,
-      nomCommune: true,
-    },
-  },
-} satisfies Prisma.StructureAdministrativeMainSelect
-
-export const personneEmployeuseSelect = {
-  affectationsEmploi: {
-    select: {
-      source: true,
-      estActive: true,
-      createdAt: true,
-      structureAdministrative: { select: employeuseSelect },
-    },
-  },
-  contrats: {
-    select: {
-      dateDebut: true,
-      dateFin: true,
-      dateRupture: true,
-      structureAdministrative: { select: employeuseSelect },
-    },
-  },
-} satisfies Prisma.PersonneMainSelect
-
-export type PersonneEmployeusePayload = Prisma.PersonneMainGetPayload<{
-  select: typeof personneEmployeuseSelect
-}>
-
-export const personneEmployeuseActuelleSelect = {
-  employeuseActuelle: {
-    select: {
-      source: true,
-      structureAdministrative: { select: employeuseSelect },
-    },
-  },
-  contrats: personneEmployeuseSelect.contrats,
-} satisfies Prisma.PersonneMainSelect
-
-export type PersonneEmployeuseActuellePayload = Prisma.PersonneMainGetPayload<{
-  select: typeof personneEmployeuseActuelleSelect
-}>
+import type {
+  EmployeuseRow,
+  PersonneEmployeuseActuellePayload,
+  PersonneEmployeusePayload,
+} from './employeuse.select'
 
 type AffectationRow = PersonneEmployeusePayload['affectationsEmploi'][number]
 
-export type EmployeuseRow = Prisma.StructureAdministrativeMainGetPayload<{
-  select: typeof employeuseSelect
-}>
 type ContratRow = PersonneEmployeusePayload['contrats'][number]
 
-const voie = (adresse: EmployeuseRow['adresse']): string | null =>
-  [adresse?.numeroVoie, adresse?.repetition, adresse?.nomVoie]
-    .filter((part) => part !== null && part !== undefined && `${part}` !== '')
+const voie = ({
+  numeroVoie,
+  repetition,
+  nomVoie,
+}: NonNullable<EmployeuseRow['adresse']>): string | null =>
+  [numeroVoie, repetition, nomVoie]
+    .filter((part) => part !== null && part !== '')
     .join(' ') || null
 
 const toAdresse = (row: EmployeuseRow): AdresseEmployeuse | null =>
@@ -99,11 +45,11 @@ const toAdresse = (row: EmployeuseRow): AdresseEmployeuse | null =>
 export const employeuseToDomain = (row: EmployeuseRow): Employeuse => ({
   id: EmployeuseId(row.id),
   denomination:
-    DenominationEmployeuse.safe(row.denominationAntenne ?? '') ??
-    DenominationEmployeuse.safe(row.denominationSirene ?? ''),
-  denominationSirene: DenominationEmployeuse.safe(row.denominationSirene ?? ''),
-  siret: Siret.safe(row.siret ?? ''),
-  rna: Rna.safe(row.rna ?? ''),
+    DenominationEmployeuse.safe(row.denominationAntenne) ??
+    DenominationEmployeuse.safe(row.denominationSirene),
+  denominationSirene: DenominationEmployeuse.safe(row.denominationSirene),
+  siret: Siret.safe(row.siret),
+  rna: Rna.safe(row.rna),
   adresse: toAdresse(row),
   contactReferent: ContactReferent(row.contact),
   creation: row.createdAt,

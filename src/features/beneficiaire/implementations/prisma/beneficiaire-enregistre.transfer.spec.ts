@@ -95,12 +95,15 @@ describe('bénéficiaire enregistré lu en base', () => {
     })
   })
 
-  it('tient pour absente une commune incomplète', () => {
-    expect(
-      beneficiaireEnregistreDe({ ...ligne, communeCodeInsee: null }, maintenant)
-        .communeResidence,
-    ).toBeNull()
-  })
+  it.each(['commune', 'communeCodePostal', 'communeCodeInsee'])(
+    'tient pour absente une commune sans %s',
+    (colonne) => {
+      expect(
+        beneficiaireEnregistreDe({ ...ligne, [colonne]: null }, maintenant)
+          .communeResidence,
+      ).toBeNull()
+    },
+  )
 
   it('tient pour absentes des notes vides', () => {
     expect(

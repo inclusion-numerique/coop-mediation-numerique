@@ -27,4 +27,13 @@ describe('données de la destination écrites en base', () => {
       genre: 'Feminin',
     })
   })
+
+  it('n’écrit aucune colonne de commune quand aucune des fiches n’en a', () => {
+    expect(
+      donneesDeLaDestinationEnBase({
+        genre: Genre('Feminin'),
+        communeResidence: null,
+      }),
+    ).toEqual({ genre: 'Feminin' })
+  })
 })

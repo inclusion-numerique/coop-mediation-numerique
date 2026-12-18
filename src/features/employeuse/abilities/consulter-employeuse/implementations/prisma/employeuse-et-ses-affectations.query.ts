@@ -1,9 +1,7 @@
 import { prismaClient } from '@/configuration/prisma'
 import { UtilisateurId } from '../../../../domain/utilisateur-id'
-import {
-  employeuseSelect,
-  employeuseToDomain,
-} from '../../../../implementations/prisma/employeuse.transfer'
+import { employeuseSelect } from '../../../../implementations/prisma/employeuse.select'
+import { employeuseToDomain } from '../../../../implementations/prisma/employeuse.transfer'
 import { CourrielDeLaPersonne } from '../../domain/courriel-de-la-personne'
 import type { PersonneEmployee } from '../../domain/employeuse-consultee'
 import { NomDeLaPersonne } from '../../domain/nom-de-la-personne'

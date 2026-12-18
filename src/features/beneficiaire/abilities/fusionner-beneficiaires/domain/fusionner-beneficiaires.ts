@@ -10,7 +10,8 @@ import type { FusionDeBeneficiaires } from './fusion-de-beneficiaires'
 import { mergeBeneficiaireFields } from './merge-beneficiaire-fields'
 import type { FusionnerBeneficiairesPorts } from './ports'
 
-const laPlusAncienne = (a: Date, b: Date): Date => (a < b ? a : b)
+const laPlusAncienne = (a: Date, b: Date): Date =>
+  new Date(Math.min(a.getTime(), b.getTime()))
 
 export const fusionnerBeneficiaires =
   ({

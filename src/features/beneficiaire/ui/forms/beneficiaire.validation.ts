@@ -18,6 +18,7 @@ const telephoneValidation = z
     const canonique = telephoneCanonique(saisie)
     if (canonique == null) {
       ctx.addIssue({
+        // Stryker disable next-line StringLiteral: zod ne lit pas ce code, seul le message parvient au formulaire
         code: 'custom',
         message:
           'Veuillez renseigner un numéro valide (e.g. 04 55 66 77 88 ou +32 470 12 34 56)',
@@ -35,13 +36,13 @@ export const BeneficiaireValidation = z.object({
       error: 'Veuillez renseigner un prénom',
     })
     .trim()
-    .min(1, 'Veuillez renseigner un prénom'),
+    .min(1),
   nom: z
     .string({
       error: 'Veuillez renseigner un nom',
     })
     .trim()
-    .min(1, 'Veuillez renseigner un nom'),
+    .min(1),
   telephone: telephoneValidation,
   pasDeTelephone: z.boolean().nullish(),
   email: z

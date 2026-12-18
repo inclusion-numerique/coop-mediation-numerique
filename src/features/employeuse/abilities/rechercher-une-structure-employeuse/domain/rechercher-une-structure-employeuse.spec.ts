@@ -109,6 +109,43 @@ describe('rechercher une structure employeuse', () => {
     )
   })
 
+  it('cherche dès trois caractères', async () => {
+    expect(
+      await rechercherUneStructureEmployeuse(ports)({ recherche: 'Cro' }),
+    ).toEqual(
+      success({
+        structures: [
+          { _tag: 'DeLaCoop', employeuse: croixRouge },
+          { _tag: 'DeLaCoop', employeuse: secoursPopulaire },
+          { _tag: 'DeLAnnuaire', etablissement: emmaus },
+        ],
+        totalCount: 3,
+        moreResults: 38,
+        apiUnavailable: false,
+      }),
+    )
+  })
+
+  it('demande à la coop au plus vingt-cinq employeuses', async () => {
+    expect(
+      await rechercherUneStructureEmployeuse({
+        lireLesStructuresDeLaCoop: async ({ limite }) => ({
+          employeuses: [],
+          total: limite,
+        }),
+        lireLAnnuaireDesEntreprises: async () =>
+          success({ structures: [], total: 0 }),
+      })({ recherche: 'Croix' }),
+    ).toEqual(
+      success({
+        structures: [],
+        totalCount: 0,
+        moreResults: 25,
+        apiUnavailable: false,
+      }),
+    )
+  })
+
   it('plafonne les propositions à cinquante', async () => {
     expect(
       await rechercherUneStructureEmployeuse({

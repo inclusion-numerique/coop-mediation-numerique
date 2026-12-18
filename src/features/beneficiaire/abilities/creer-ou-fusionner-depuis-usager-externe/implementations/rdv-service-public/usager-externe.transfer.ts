@@ -52,7 +52,7 @@ const usagerNormalise =
       : null,
     telephone: usager.telephone ? Telephone.safe(usager.telephone) : null,
     email: usager.email ? Email.safe(usager.email) : null,
-    adresse: usager.adresse === null ? null : Adresse.safe(usager.adresse),
+    adresse: Adresse.safe(usager.adresse),
     anneeNaissance: anneeDeNaissance(usager.birthDate, maintenant),
   })
 

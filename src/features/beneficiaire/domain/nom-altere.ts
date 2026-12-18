@@ -11,7 +11,7 @@ const alterations: readonly RegExp[] = [
 ]
 
 export const estUnNomAltere = (nom: Nom | Prenom): boolean =>
-  alterations.some((alteration) => alteration.test(nom.trim()))
+  alterations.some((alteration) => alteration.test(nom))
 
 const usagerSupprime = /^usager supprim[ée]$/iu
 
@@ -22,6 +22,5 @@ export const estUnUsagerSupprime = ({
   readonly prenom: Prenom | null
   readonly nom: Nom | null
 }): boolean =>
-  [prenom, nom].some(
-    (valeur) => valeur !== null && usagerSupprime.test(valeur.trim()),
-  )
+  // Stryker disable next-line ConditionalExpression: une expression rationnelle lit null comme le texte null, qui n'est pas un usager supprimé
+  [prenom, nom].some((valeur) => valeur !== null && usagerSupprime.test(valeur))

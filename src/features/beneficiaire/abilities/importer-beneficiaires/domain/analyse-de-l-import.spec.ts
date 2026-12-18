@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Genre } from '@/features/beneficiaire/domain/genre'
 import {
+  AnalyseResponseSchema,
   AnalysisSchema,
   analyserLaFeuille,
   type CommunesClient,
@@ -207,6 +208,26 @@ describe('analyse de la feuille d’import', () => {
         analyser(bourgEnBresse, feuilleDepuisLignes(lignesAvecErreurs)),
       ).error,
     ).toBe(undefined)
+  })
+
+  it('garde les erreurs d’une analyse relue par son schéma', () => {
+    expect(
+      AnalysisSchema.parse(
+        analyser(bourgEnBresse, feuilleDepuisLignes(lignesAvecErreurs)),
+      ),
+    ).toEqual(analyser(bourgEnBresse, feuilleDepuisLignes(lignesAvecErreurs)))
+  })
+
+  it('relit la réponse de l’analyse avec son identifiant', () => {
+    expect(
+      AnalyseResponseSchema.parse({
+        analysis: analyser(blaziert, feuilleDepuisLignes([ligneDExemple])),
+        id: 'analyse',
+      }),
+    ).toEqual({
+      analysis: analyser(blaziert, feuilleDepuisLignes([ligneDExemple])),
+      id: 'analyse',
+    })
   })
 
   it('lit un code postal numérique et ignore une ligne vide', () => {
@@ -422,6 +443,118 @@ describe('analyse des saisies de la feuille d’import', () => {
       analyser(sansCommune, feuilleDepuisLignes([['Exemple', 'Léa', '1970']]))
         .rows,
     ).toMatchObject([{ parsed: { anneeNaissance: 1970 } }])
+  })
+
+  it('accepte des notes de dix mille caractères', () => {
+    expect(
+      analyser(
+        blaziert,
+        feuilleDepuisLignes([
+          [...ligneDExemple.slice(0, 9), 'a'.repeat(10_000)],
+        ]),
+      ).status,
+    ).toBe('ok')
+  })
+
+  it('retire les espaces autour des saisies', () => {
+    expect(
+      analyser(sansCommune, feuilleDepuisLignes([['  Exemple ', ' Léa ']]))
+        .rows,
+    ).toMatchObject([{ values: { nom: 'Exemple', prenom: 'Léa' } }])
+  })
+
+  it('laisse vide une année de naissance absente, sans erreur', () => {
+    expect(
+      analyser(sansCommune, feuilleDepuisLignes([['Exemple', 'Léa', null]]))
+        .rows,
+    ).toEqual([
+      {
+        values: {
+          nom: 'Exemple',
+          prenom: 'Léa',
+          anneeNaissance: null,
+          numeroTelephone: null,
+          communeCodeInsee: null,
+          communeNom: null,
+          communeCodePostal: null,
+          email: null,
+          genre: null,
+          notesSupplementaires: null,
+        },
+        parsed: { genre: 'NonCommunique', commune: null, anneeNaissance: null },
+      },
+    ])
+  })
+
+  it('tient une année de naissance nulle pour absente, sans erreur', () => {
+    expect(
+      analyser(sansCommune, feuilleDepuisLignes([['Exemple', 'Léa', 0]]))
+        .status,
+    ).toBe('ok')
+  })
+
+  it('lit une ligne dont seules les notes sont remplies', () => {
+    expect(
+      analyser(
+        sansCommune,
+        feuilleDepuisLignes([
+          [null, null, null, null, null, null, null, null, null, 'Rappeler'],
+        ]),
+      ).rows,
+    ).toMatchObject([{ values: { notesSupplementaires: 'Rappeler' } }])
+  })
+
+  it('lit la première ligne de bénéficiaire, juste sous les en-têtes', () => {
+    expect(
+      analyser(
+        sansCommune,
+        feuilleDepuisLignes([
+          ['Exemple', 'Léa'],
+          ['Martin', 'Paul'],
+        ]),
+      ).rows,
+    ).toMatchObject([
+      { values: { nom: 'Exemple' } },
+      { values: { nom: 'Martin' } },
+    ])
+  })
+
+  it('signale une commune dont seul le code INSEE est saisi', () => {
+    expect(
+      analyser(
+        blaziert,
+        feuilleDepuisLignes([['Exemple', 'Léa', 1970, null, '32057']]),
+      ).rows,
+    ).toMatchObject([
+      {
+        errors: {
+          communeCodePostal: 'Le code postal de la commune ne correspond pas',
+          communeNom: 'Le nom de la commune ne correspond pas',
+        },
+      },
+    ])
+  })
+
+  it('refuse un code postal aux mêmes chiffres dans un autre ordre', () => {
+    expect(
+      analyser(
+        blaziert,
+        feuilleDepuisLignes([
+          ['Exemple', 'Léa', 1970, 'Blaziert', '32057', '31200'],
+        ]),
+      ).status,
+    ).toBe('error')
+  })
+
+  it('refuse des codes postaux découpés autrement que ceux de la commune', () => {
+    expect(
+      analyser(
+        lajoux,
+        feuilleDepuisLignes([
+          ['Exemple', 'Léa', 1970, 'Lajoux', '39274', '0141, 039310'],
+        ]),
+      ).status,
+    ).toBe('error')
   })
 
   it('ne trouve aucun bénéficiaire dans une feuille réduite à ses instructions', () => {

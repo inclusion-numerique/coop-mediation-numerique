@@ -12,8 +12,9 @@ type ContratDate = {
 }
 
 const contratsDates = (contrats: readonly ContratLu[]): ContratDate[] =>
-  contrats.flatMap(({ employeuse, debut, rupture }) =>
-    debut === null ? [] : [{ employeuse, debut, rupture }],
+  contrats.filter(
+    (contrat): contrat is ContratLu & { readonly debut: Date } =>
+      contrat.debut !== null,
   )
 
 // Seule la rupture termine un contrat : la date de fin prévue n'est jamais

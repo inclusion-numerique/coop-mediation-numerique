@@ -27,15 +27,13 @@ const courrielReferent = (
     courriels?.['referent_hierarchique'],
     ...Object.values(courriels ?? {}),
   ]
-    .map((candidat) => CourrielReferent.safe(candidat ?? ''))
+    .map((candidat) => CourrielReferent.safe(candidat))
     .find((courriel) => courriel !== null) ?? null
 
 export const ContactReferent = (contact: unknown): ContactReferent => {
   const champs = champsDuContact(contact)
   const nom = texte(
-    [lu(z.string(), champs['prenom']), lu(z.string(), champs['nom'])]
-      .filter(Boolean)
-      .join(' '),
+    [lu(z.string(), champs['prenom']), lu(z.string(), champs['nom'])].join(' '),
   )
   const courriel = courrielReferent(
     lu(z.record(z.string(), z.string()), champs['courriels']),

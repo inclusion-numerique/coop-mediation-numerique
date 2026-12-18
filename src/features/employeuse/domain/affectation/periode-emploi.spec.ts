@@ -88,6 +88,18 @@ describe('PeriodeEmploi', () => {
     ).toEqual({ _tag: 'enCours', debut, finPrevue: rupture })
   })
 
+  it('reste en cours le jour même de sa rupture, qui en est la fin prévue', () => {
+    expect(PeriodeEmploi({ debut, fin, rupture, maintenant: rupture })).toEqual(
+      { _tag: 'enCours', debut, finPrevue: rupture },
+    )
+  })
+
+  it('garde sa fin prévue le jour même où elle tombe', () => {
+    expect(
+      PeriodeEmploi({ debut, fin, rupture: null, maintenant: fin }),
+    ).toEqual({ _tag: 'enCours', debut, finPrevue: fin })
+  })
+
   it('accepte une rupture passée sans début, comme la base l’autorise', () => {
     expect(termineeSansDebut).toEqual({
       _tag: 'terminee',
@@ -186,6 +198,11 @@ describe('couvre', () => {
     },
     { cas: 'couvre son début', date: debut, couverte: true },
     { cas: 'couvre sa rupture', date: rupture, couverte: true },
+    {
+      cas: 'ne couvre pas une date avant son début',
+      date: avantLeDebut,
+      couverte: false,
+    },
     {
       cas: 'ne couvre pas une date après sa rupture',
       date: fin,

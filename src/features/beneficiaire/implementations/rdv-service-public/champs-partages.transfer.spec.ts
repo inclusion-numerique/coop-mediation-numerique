@@ -71,6 +71,23 @@ describe('champs partagés entre une fiche et un usager externe', () => {
     ).toBeNull()
   })
 
+  it('tronque un prénom et un nom trop longs à cent caractères, sans les espaces de bord', () => {
+    expect(
+      champsPartages(maintenant)({
+        ...vides,
+        prenom: ` ${'p'.repeat(150)}`,
+        nom: ` ${'n'.repeat(150)}`,
+      }),
+    ).toMatchObject({ prenom: 'p'.repeat(100), nom: 'n'.repeat(100) })
+  })
+
+  it('retient l’année de naissance qui suit 1900', () => {
+    expect(
+      champsPartages(maintenant)({ ...vides, anneeNaissance: 1901 })
+        .anneeNaissance,
+    ).toBe(1901)
+  })
+
   it('tient pour absente une valeur que La Coop refuserait', () => {
     expect(
       champsPartages(maintenant)({ ...vides, telephone: 'pas un numéro' })
