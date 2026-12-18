@@ -5,6 +5,7 @@
   "@sentry/nextjs": ["telemetry"],
   "@sentry/node": ["telemetry"],
   "configuration/environnement": [
+    "ban",
     "brevo",
     "nextjs",
     "prisma",

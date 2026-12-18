@@ -1,6 +1,7 @@
+import { geocoderPrecisement } from '@/configuration/ban'
 import { signaler } from '@/configuration/telemetry/serveur'
 import type { AdresseBanData } from '@/libraries/adresse'
-import { geocoderPrecisement, siIndisponible } from '@/libraries/ban'
+import { siIndisponible } from '@/libraries/ban'
 import { CodePostal } from '@/libraries/code-postal'
 import { CodeInsee } from '@/libraries/insee'
 import { BanId } from '../../domain/ban-id'
