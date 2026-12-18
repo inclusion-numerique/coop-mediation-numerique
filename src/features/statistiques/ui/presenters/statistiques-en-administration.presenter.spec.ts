@@ -38,7 +38,16 @@ describe('statistiques en administration', () => {
   it('lit la période choisie et écarte une date invalide', () => {
     expect(
       periodeChoisieDans({ du: '2023-01-01', au: 'demain', recherche: 'x' }),
-    ).toEqual({ du: '2023-01-01' })
+    ).toStrictEqual({ du: '2023-01-01' })
+  })
+
+  it.each([
+    ['sans première activité', null, '2024-10-30'],
+    ['sans dernière activité', '2022-03-15', null],
+  ])('signale l’absence d’activité %s', (_, premiere, derniere) => {
+    expect(periodeDActivite(premiere, derniere)).toBe(
+      'Aucune activité enregistrée',
+    )
   })
 
   it('précise que les statistiques d’un coordinateur comprennent son équipe', () => {
@@ -186,5 +195,110 @@ describe('groupes des statistiques en administration', () => {
         periode: {},
       }).find(({ titre }) => titre === 'Thématiques')?.lignes,
     ).toEqual([{ libelle: 'Bureautique', valeur: '2\u00a0(67\u00a0%)' }])
+  })
+
+  it('ne donne pas de nouveaux bénéficiaires sans début de période', () => {
+    expect(
+      groupesDesStatistiques({ ...statistiques, periode: { au: '2024-12-31' } })
+        .find(({ titre }) => titre === 'Bénéficiaires')
+        ?.lignes.at(-1),
+    ).toEqual({
+      libelle: 'Nouveaux',
+      valeur: 'Sur une période choisie seulement',
+    })
+  })
+
+  it('présente toutes les statistiques d’une période bornée', () => {
+    expect(
+      groupesDesStatistiques({
+        ...statistiques,
+        totaux: {
+          ...statistiques.totaux,
+          beneficiaires: { ...statistiques.totaux.beneficiaires, nouveaux: 12 },
+        },
+        periode: { du: '2024-01-01', au: '2024-12-31' },
+      }),
+    ).toStrictEqual([
+      {
+        titre: 'Activités',
+        lignes: [
+          { libelle: 'Total', valeur: '1\u202f107' },
+          { libelle: 'Individuelles', valeur: '1\u202f040\u00a0(94\u00a0%)' },
+          { libelle: 'Collectives (ateliers)', valeur: '67\u00a0(6\u00a0%)' },
+          { libelle: 'Participants aux ateliers', valeur: '372' },
+        ],
+      },
+      {
+        titre: 'Accompagnements',
+        lignes: [
+          { libelle: 'Total', valeur: '1\u202f412' },
+          { libelle: 'Individuels', valeur: '1\u202f040\u00a0(74\u00a0%)' },
+          { libelle: 'Collectifs', valeur: '372\u00a0(26\u00a0%)' },
+        ],
+      },
+      {
+        titre: 'Bénéficiaires',
+        lignes: [
+          { libelle: 'Total', valeur: '980' },
+          { libelle: 'Suivis', valeur: '120' },
+          { libelle: 'Anonymes', valeur: '860' },
+          { libelle: 'Nouveaux', valeur: '12' },
+        ],
+      },
+      {
+        titre: 'Types d’activité',
+        lignes: [
+          { libelle: 'Individuel', valeur: '1\u202f040\u00a0(94\u00a0%)' },
+          { libelle: 'Collectif', valeur: '67\u00a0(6\u00a0%)' },
+        ],
+      },
+      {
+        titre: 'Durées des accompagnements',
+        lignes: [
+          { libelle: 'Moins de 30 min', valeur: '10\u00a0(100\u00a0%)' },
+        ],
+      },
+      {
+        titre: 'Types de lieu',
+        lignes: [{ libelle: 'À distance', valeur: '3\u00a0(100\u00a0%)' }],
+      },
+      {
+        titre: 'Matériel utilisé',
+        lignes: [{ libelle: 'Ordinateur', valeur: '5\u00a0(100\u00a0%)' }],
+      },
+      {
+        titre: 'Thématiques',
+        lignes: [
+          { libelle: 'Diagnostic', valeur: '8\u00a0(80\u00a0%)' },
+          { libelle: 'E-mail', valeur: '2\u00a0(20\u00a0%)' },
+        ],
+      },
+      {
+        titre: 'Démarches administratives',
+        lignes: [{ libelle: 'Aucune', valeur: '0' }],
+      },
+      {
+        titre: 'Genre des bénéficiaires',
+        lignes: [
+          { libelle: 'Féminin', valeur: '6\u00a0(60\u00a0%)' },
+          { libelle: 'Masculin', valeur: '4\u00a0(40\u00a0%)' },
+        ],
+      },
+      {
+        titre: 'Tranche d’âge des bénéficiaires',
+        lignes: [{ libelle: '18 - 24 ans', valeur: '1\u00a0(100\u00a0%)' }],
+      },
+      {
+        titre: 'Statut social des bénéficiaires',
+        lignes: [{ libelle: 'Retraité', valeur: '1\u00a0(100\u00a0%)' }],
+      },
+      {
+        titre: 'Lieux d’activité',
+        lignes: [
+          { libelle: 'Mairie', valeur: '7\u00a0(70\u00a0%)' },
+          { libelle: 'Médiathèque', valeur: '3\u00a0(30\u00a0%)' },
+        ],
+      },
+    ])
   })
 })

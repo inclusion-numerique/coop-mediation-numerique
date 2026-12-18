@@ -1014,3 +1014,56 @@ describe('heure du classeur des statistiques', () => {
     ).toContainEqual([undefined, "Heure d'export", '14:42'])
   })
 })
+
+const sansNouveauxBeneficiaires: EntreeDuClasseurDesStatistiques = {
+  ...STATISTIQUES_WORKSHEET_INPUT_FOR_MEDIATEUR,
+  statistiques: {
+    ...STATISTIQUES_WORKSHEET_INPUT_FOR_MEDIATEUR.statistiques,
+    totalCounts: {
+      ...STATISTIQUES_WORKSHEET_INPUT_FOR_MEDIATEUR.statistiques.totalCounts,
+      beneficiaires: {
+        ...STATISTIQUES_WORKSHEET_INPUT_FOR_MEDIATEUR.statistiques.totalCounts
+          .beneficiaires,
+        nouveaux: 0,
+      },
+    },
+  },
+}
+
+const sansFiltreDeMediateurs: EntreeDuClasseurDesStatistiques = {
+  ...STATISTIQUES_WORKSHEET_INPUT_FOR_MEDIATEUR,
+  filters: [{ label: '29.01.2025 - 11.02.2025', type: 'Période' }],
+}
+
+describe('contenu variable du classeur des statistiques', () => {
+  it('n’écrit pas la ligne des nouveaux bénéficiaires quand il n’y en a aucun', () => {
+    expect(
+      feuilleDesStatistiques(classeurDesStatistiques(sansNouveauxBeneficiaires))
+        .getRows(generales.start, generales.length)
+        ?.map((row) => row.values),
+    ).not.toContainEqual([undefined, 'Nouveaux bénéficiaires', 0])
+  })
+
+  it('n’écrit pas le filtre des médiateurs quand aucun n’est choisi', () => {
+    expect(
+      feuilleDesStatistiques(classeurDesStatistiques(sansFiltreDeMediateurs))
+        .getRows(filters.start, filters.length)
+        ?.map((row) => row.values),
+    ).not.toContainEqual([undefined, 'Médiateurs', '-'])
+  })
+
+  it('date le classeur de sa génération', () => {
+    expect(
+      classeurDesStatistiques(STATISTIQUES_WORKSHEET_INPUT_FOR_MEDIATEUR)
+        .created,
+    ).toEqual(DATE)
+  })
+
+  it('élargit les colonnes à leur contenu', () => {
+    expect(
+      feuilleDesStatistiques(
+        classeurDesStatistiques(STATISTIQUES_WORKSHEET_INPUT_FOR_MEDIATEUR),
+      ).getColumn(1).width,
+    ).toBe(41)
+  })
+})
