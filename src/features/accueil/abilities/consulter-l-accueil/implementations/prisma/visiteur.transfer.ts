@@ -1,4 +1,3 @@
-import type { Prisma } from '@/generated/prisma/client'
 import {
   CoordinateurId,
   Email,
@@ -7,17 +6,7 @@ import {
   Prenom,
   type Visiteur,
 } from '../../domain'
-
-export const visiteurSelect = {
-  firstName: true,
-  name: true,
-  email: true,
-  hasSeenOnboarding: true,
-  mediateur: { select: { id: true } },
-  coordinateur: { select: { id: true } },
-} satisfies Prisma.UserSelect
-
-type VisiteurEnBase = Prisma.UserGetPayload<{ select: typeof visiteurSelect }>
+import type { VisiteurEnBase } from './visiteur.select'
 
 export const versVisiteur = (utilisateur: VisiteurEnBase): Visiteur => ({
   prenom: Prenom.safe(utilisateur.firstName ?? ''),
