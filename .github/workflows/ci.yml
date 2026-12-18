@@ -181,6 +181,42 @@ jobs:
           check_name: "Unit tests summary"
           annotate_only: true
 
+  mutation-test:
+    name: Mutation test
+    if: github.ref != 'refs/heads/main' && github.event_name != 'merge_group'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-mutation-test
+      cancel-in-progress: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Create env file
+        run: cp .env.example .env
+      - name: Mutate the tested pure code changed by the branch
+        run: |
+          MUTATION_FICHIERS=$(git diff --name-only origin/main...HEAD)
+          export MUTATION_FICHIERS
+          nombre=$(node --input-type=module -e "import configuration from './stryker.config.mjs'; console.log(configuration.mutate.length)")
+          if [ "$nombre" = 0 ]; then
+            echo "Aucun fichier de code pur testé n'est modifié : rien à muter" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          pnpm --silent test:mutation
+      - name: Upload mutation report
+        if: always() && hashFiles('reports/mutation/mutation.html') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-report
+          path: reports/mutation
+          retention-days: 7
+
   jobs-runner:
     name: Jobs runner
     runs-on: ubuntu-latest
