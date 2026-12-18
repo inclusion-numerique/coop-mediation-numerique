@@ -18,6 +18,10 @@ describe('identité d’un nom de tag', () => {
     )
   })
 
+  it('distingue deux noms que seule la mise en capitales confondrait', () => {
+    expect(memeNom(NomDuTag('Straße'), NomDuTag('STRASSE'))).toBe(false)
+  })
+
   it('distingue un nom accentué de sa forme sans accent', () => {
     expect(memeNom(NomDuTag('Accès'), NomDuTag('Acces'))).toBe(false)
   })

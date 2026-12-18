@@ -1,9 +1,9 @@
 import { z } from 'zod'
 import { defineModel, type Model } from '@/libraries/model'
 
-const rolesProteges = ['Admin'] as const
+const ROLE_PROTEGE = 'Admin'
 
-const rolesUtilisateur = ['User', ...rolesProteges] as const
+const rolesUtilisateur = ['User', ROLE_PROTEGE] as const
 
 export const RoleUtilisateur = defineModel(
   z.enum(rolesUtilisateur).brand('RoleUtilisateur'),
@@ -12,4 +12,4 @@ export const RoleUtilisateur = defineModel(
 export type RoleUtilisateur = Model.TypeOf<typeof RoleUtilisateur>
 
 export const estRoleProtege = (role: RoleUtilisateur): boolean =>
-  rolesProteges.some((protege) => protege === role)
+  role === ROLE_PROTEGE

@@ -169,4 +169,95 @@ describe('lecture d’une ligne de l’équipe', () => {
       toLigneEquipe({ ...ancienMembreComplet, mediateur_id: 'illisible' }),
     ).toThrow()
   })
+
+  it('un profil supprimé l’est depuis sa date de suppression', () => {
+    expect(
+      toLigneEquipe({
+        ...ancienMembreComplet,
+        statut: 'ProfilSupprime',
+        supprime_le: new Date('2026-05-02T09:00:00Z'),
+      }).statut,
+    ).toEqual({ type: 'ProfilSupprime', le: new Date('2026-05-02T09:00:00Z') })
+  })
+
+  it('un profil supprimé sans date de suppression l’est depuis son entrée', () => {
+    expect(
+      toLigneEquipe({ ...ancienMembreComplet, statut: 'ProfilSupprime' })
+        .statut,
+    ).toEqual({ type: 'ProfilSupprime', le: depuis })
+  })
+
+  it('un ancien membre sans date d’archivage l’est jusqu’à son entrée', () => {
+    expect(
+      toLigneEquipe({ ...ancienMembreComplet, archivee_le: null }).statut,
+    ).toEqual({ type: 'AncienMembre', depuis, jusquA: depuis })
+  })
+
+  it('un membre actif garde la date de sa dernière activité', () => {
+    expect(
+      toLigneEquipe({ ...ancienMembreComplet, statut: 'Actif' }).statut,
+    ).toEqual({
+      type: 'Actif',
+      derniereActivite: new Date('2026-04-01T09:00:00Z'),
+    })
+  })
+
+  it('un membre actif sans activité est inactif', () => {
+    expect(
+      toLigneEquipe({
+        ...ancienMembreComplet,
+        statut: 'Actif',
+        derniere_activite: null,
+      }).statut,
+    ).toEqual({ type: 'Inactif', derniereActivite: { type: 'Aucune' } })
+  })
+
+  it('un membre inactif garde la date de sa dernière activité', () => {
+    expect(
+      toLigneEquipe({ ...ancienMembreComplet, statut: 'Inactif' }).statut,
+    ).toEqual({
+      type: 'Inactif',
+      derniereActivite: {
+        type: 'Le',
+        date: new Date('2026-04-01T09:00:00Z'),
+      },
+    })
+  })
+
+  it('une personne sans médiateur n’a pas de compte dans l’équipe', () => {
+    expect(
+      toLigneEquipe({ ...ancienMembreComplet, mediateur_id: null }).personne,
+    ).toEqual({ type: 'SansCompte' })
+  })
+
+  it('une personne sans utilisateur n’a pas de compte dans l’équipe', () => {
+    expect(
+      toLigneEquipe({ ...ancienMembreComplet, user_id: null }).personne,
+    ).toEqual({ type: 'SansCompte' })
+  })
+
+  it('un membre qui n’est pas conseiller numérique est médiateur numérique', () => {
+    expect(
+      toLigneEquipe({ ...ancienMembreComplet, is_conseiller_numerique: false })
+        .personne,
+    ).toEqual(
+      expect.objectContaining({
+        profil: expect.objectContaining({ role: 'MediateurNumerique' }),
+      }),
+    )
+  })
+
+  it.each<[string, Partial<LigneEquipeRow>]>([
+    ['sans commune', { structure_employeuse_commune: null }],
+    ['sans code postal', { structure_employeuse_code_postal: null }],
+  ])('ignore une localisation %s', (_, incomplete) => {
+    expect(
+      toLigneEquipe({ ...ancienMembreComplet, ...incomplete })
+        .structureEmployeuse,
+    ).toEqual({
+      type: 'Connue',
+      nom: 'Médiathèque',
+      adresse: { type: 'Inconnue' },
+    })
+  })
 })

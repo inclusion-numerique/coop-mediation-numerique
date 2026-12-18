@@ -26,4 +26,12 @@ describe('contratPourEmployeuse', () => {
   it('ignore les contrats sans structure — ils ne sont rattachables à personne', () => {
     expect(contratPourEmployeuse([ligne(null, new Date())], 1)).toBeNull()
   })
+  it('fait passer après les autres un contrat de l’employeuse sans date de début', () => {
+    expect(
+      contratPourEmployeuse(
+        [ligne(1, null), ligne(1, new Date('2024-01-01'))],
+        1,
+      )?.dateDebut,
+    ).toEqual(new Date('2024-01-01'))
+  })
 })

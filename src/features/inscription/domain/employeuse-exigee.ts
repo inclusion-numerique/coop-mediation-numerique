@@ -3,7 +3,7 @@ import type {
   ProfilInscriptionValue,
 } from './profil-inscription'
 
-const profilsExigeantUneEmployeuse: ReadonlySet<ProfilInscriptionValue> =
+const profilsExigeantUneEmployeuse: ReadonlySet<ProfilInscriptionValue | null> =
   new Set(['Mediateur', 'ConseillerNumerique'])
 
 export const doitRenseignerSonEmployeuse = ({
@@ -12,5 +12,4 @@ export const doitRenseignerSonEmployeuse = ({
 }: {
   readonly profil: ProfilInscription | null
   readonly aUneEmployeuse: boolean
-}): boolean =>
-  profil !== null && profilsExigeantUneEmployeuse.has(profil) && !aUneEmployeuse
+}): boolean => profilsExigeantUneEmployeuse.has(profil) && !aUneEmployeuse

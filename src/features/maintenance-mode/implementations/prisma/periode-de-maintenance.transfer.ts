@@ -5,9 +5,7 @@ import {
 } from '@/features/maintenance-mode/domain'
 
 const messageLu = (message: string | null): MessageDeMaintenance | null => {
-  if (message === null) return null
-
-  const lu = MessageDeMaintenance.schema.safeParse(message)
+  const lu = MessageDeMaintenance.schema.nullable().safeParse(message)
   if (lu.success) return lu.data
 
   signaler(lu.error)

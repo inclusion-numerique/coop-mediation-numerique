@@ -189,6 +189,32 @@ describe('anonymiser les comptes inactifs', () => {
     )
   })
 
+  it('ne supprime pas un compte averti dont le préavis court encore', async () => {
+    expect(
+      await executer({
+        ...dependancesQuiReussissent([
+          compte({
+            mediateur: inactifDepuis2023,
+            avertiLe: le('2026-10-01T01:00:00.000Z'),
+          }),
+        ]),
+        supprimerLeCompte: async () =>
+          failure(SuppressionRefusee('RoleProtege')),
+      }),
+    ).toEqual(
+      success([
+        {
+          utilisateurId,
+          etape: {
+            _tag: 'enAttente',
+            dateDeSuppression: new Date('2026-10-31T01:00:00.000Z'),
+          },
+          issue: { _tag: 'Fait' },
+        },
+      ]),
+    )
+  })
+
   it('rapporte l’échec d’un avertissement avec sa cause', async () => {
     expect(
       await executer({

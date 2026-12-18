@@ -131,6 +131,28 @@ describe('présentation de la fiche utilisateur', () => {
     })
   })
 
+  it('décrit l’état d’inscription d’un compte sans rôle', () => {
+    expect(etatDeLInscription(fiche({}))).toEqual({
+      role: 'User',
+      inscriptionValidee: null,
+      mediateur: null,
+      coordinateur: null,
+    })
+  })
+
+  it('décrit l’état d’inscription d’un coordinateur', () => {
+    expect(
+      etatDeLInscription(
+        fiche({
+          rattachements: rattachements<
+            MediateurDeLaFiche,
+            CoordinateurDeLaFiche
+          >(null, coordinateur),
+        }),
+      ).coordinateur,
+    ).toEqual({ id: coordinateur.id })
+  })
+
   it('propose d’ajouter les rôles absents', () => {
     expect(rolesModifiables(fiche({}))).toEqual({
       mediateur: { actuel: false, retirable: true },

@@ -203,6 +203,31 @@ describe('serializePrismaSessionUser', () => {
     ).toBe(false)
   })
 
+  it('ne reconnaît pas de jeton d’accès absent', () => {
+    expect(
+      serializePrismaSessionUser({
+        ...LIGNE,
+        rdvAccount: { ...COMPTE_RDV, accessToken: null },
+      }).rdvAccount?.jetonDAcces,
+    ).toBe(false)
+  })
+
+  it('garde les organisations dont le webhook n’a pas pu être installé', () => {
+    expect(
+      serializePrismaSessionUser({
+        ...LIGNE,
+        rdvAccount: { ...COMPTE_RDV, invalidWebhookOrganisationIds: [3] },
+      }).rdvAccount?.invalidWebhookOrganisationIds,
+    ).toEqual([3])
+  })
+
+  it('n’a pas de profil d’inscription quand l’utilisateur n’en a pas choisi', () => {
+    expect(
+      serializePrismaSessionUser({ ...LIGNE, profilInscription: null })
+        .profilInscription,
+    ).toBeNull()
+  })
+
   it('ne reconnaît pas de jeton d’accès fait d’espaces', () => {
     expect(
       serializePrismaSessionUser({

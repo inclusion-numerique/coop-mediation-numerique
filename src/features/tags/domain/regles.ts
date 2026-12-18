@@ -25,6 +25,7 @@ export const peutGerer =
       return estLeProprietaire(acteur, portee.proprietaire)
     if (portee._tag === 'Equipe')
       return estDeSesEquipes(acteur, portee.coordinateurId)
+    // Stryker disable next-line ConditionalExpression: un tag national n’a pas de département, la comparaison rend déjà false
     if (portee._tag === 'Departemental')
       return (
         coordinateurDe(acteur) !== null &&

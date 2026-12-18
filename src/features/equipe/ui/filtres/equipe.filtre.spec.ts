@@ -34,4 +34,19 @@ describe('critères de recherche dans une équipe', () => {
       criteresDeLEquipe({ tri: 'mot_de_passe', ordre: 'n’importe' }).tri,
     ).toEqual(Sort('statut', 'asc'))
   })
+
+  it('retient le rôle choisi', () => {
+    expect(criteresDeLEquipe({ role: 'conseiller-numerique' }).role).toBe(
+      'conseiller-numerique',
+    )
+  })
+
+  it.each(['membre', 'structureEmployeuse', 'statut'])(
+    'trie par la colonne %s',
+    (colonne) => {
+      expect(criteresDeLEquipe({ tri: colonne, ordre: 'desc' }).tri).toEqual(
+        Sort(colonne, 'desc'),
+      )
+    },
+  )
 })

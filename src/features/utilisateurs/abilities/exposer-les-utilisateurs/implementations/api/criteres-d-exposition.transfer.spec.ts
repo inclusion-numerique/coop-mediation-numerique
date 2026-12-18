@@ -30,4 +30,9 @@ describe('critères d’exposition des utilisateurs', () => {
   it('retient seulement les supprimés sur demande', () => {
     expect(criteresDExposition({ soft_deleted: '1' }).supprimes).toBe('Seuls')
   })
+  it('écarte les conseillers numériques sur demande', () => {
+    expect(
+      criteresDExposition({ conseiller_numerique: '0' }).conseillersNumeriques,
+    ).toBe('Exclus')
+  })
 })
