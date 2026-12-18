@@ -170,14 +170,16 @@ export const IdentiteDeLActeur = ({
     priority: 'tertiary',
   }
 
-  const boutons: [ButtonProps, ...ButtonProps[]] = [
+  const [premier, ...suivants] = [
     ...boutonDInvitationEnvoyee,
     ...boutonDInvitation,
     ...boutonDeRetrait,
-  ].reduceRight<[ButtonProps, ...ButtonProps[]]>(
-    (suivants, bouton) => [bouton, ...suivants],
-    [boutonDeContact],
-  )
+  ]
+
+  const boutons: [ButtonProps, ...ButtonProps[]] =
+    premier === undefined
+      ? [boutonDeContact]
+      : [premier, ...suivants, boutonDeContact]
 
   return (
     <>

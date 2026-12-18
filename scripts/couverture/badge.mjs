@@ -24,17 +24,20 @@ const LECTEURS = {
 }
 
 const elementsDuFichier = (lecteurs) => (enregistrement) =>
-  enregistrement
-    .map(champ)
-    .filter(([cle]) => cle in lecteurs)
-    .map(([cle, valeur]) => lecteurs[cle](valeur.split(',')))
-    .reduce(
-      (acc, [element, passe]) => ({
-        ...acc,
-        [element]: (acc[element] ?? false) || passe > 0,
-      }),
-      {},
-    )
+  Object.fromEntries(
+    [
+      ...Map.groupBy(
+        enregistrement
+          .map(champ)
+          .filter(([cle]) => cle in lecteurs)
+          .map(([cle, valeur]) => lecteurs[cle](valeur.split(','))),
+        ([element]) => element,
+      ),
+    ].map(([element, passages]) => [
+      element,
+      passages.some(([, passe]) => passe > 0),
+    ]),
+  )
 
 const enregistrements = (await readFile(lcov, 'utf8'))
   .split('end_of_record')

@@ -29,7 +29,8 @@
       "performance": {
         "noReExportAll": "error",
         "noImgElement": "off",
-        "noDelete": "error"
+        "noDelete": "error",
+        "noAccumulatingSpread": "error"
       },
       "complexity": {
         "noExtraBooleanCast": "error",

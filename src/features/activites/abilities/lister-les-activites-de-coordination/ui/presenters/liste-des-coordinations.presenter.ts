@@ -188,20 +188,9 @@ const carteDe =
     detail: detailDe(timezone)(activite),
   })
 
-type ActivitesDuJour = readonly [
-  ActiviteDeCoordination,
-  ...ActiviteDeCoordination[],
+const parJour = (activites: readonly ActiviteDeCoordination[]) => [
+  ...Map.groupBy(activites, ({ date }) => date),
 ]
-
-const parJour = (
-  activites: readonly ActiviteDeCoordination[],
-): readonly ActivitesDuJour[] =>
-  activites.reduce<readonly ActivitesDuJour[]>((jours, activite) => {
-    const dernier = jours.at(-1)
-    return dernier !== undefined && dernier[0].date === activite.date
-      ? [...jours.slice(0, -1), [...dernier, activite]]
-      : [...jours, [activite]]
-  }, [])
 
 const titreDeLaListe = (total: number, filtre: boolean): string => {
   if (total === 0 && filtre) {
@@ -222,13 +211,10 @@ export const listeDesCoordinations = ({
   timezone: string
 }): ListeDesCoordinations => ({
   titre: titreDeLaListe(total, filtre),
-  jours: parJour(activites).map((activitesDuJour) => {
-    const cle = activitesDuJour[0].date
-    return {
-      cle,
-      jour: formatActiviteDayDate(cle),
-      cartes: activitesDuJour.map(carteDe(timezone)),
-    }
-  }),
+  jours: parJour(activites).map(([cle, activitesDuJour]) => ({
+    cle,
+    jour: formatActiviteDayDate(cle),
+    cartes: activitesDuJour.map(carteDe(timezone)),
+  })),
   total,
 })
