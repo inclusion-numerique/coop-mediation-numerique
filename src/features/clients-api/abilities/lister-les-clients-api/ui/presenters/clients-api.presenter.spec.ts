@@ -27,4 +27,13 @@ describe('présentation d’un client API dans la liste', () => {
   it('annonce un client sans fin de validité', () => {
     expect(ligneDeClientApi(client).fin).toBe('Jamais')
   })
+
+  it('date la fin de validité d’un client qui en a une', () => {
+    expect(
+      ligneDeClientApi({
+        ...client,
+        validite: { ...client.validite, fin: new Date(2026, 11, 31, 10, 0) },
+      }).fin,
+    ).toBe('31/12/2026 10h00')
+  })
 })
