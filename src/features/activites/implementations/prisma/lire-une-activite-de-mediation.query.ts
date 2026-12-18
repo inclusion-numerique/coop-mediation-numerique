@@ -25,7 +25,9 @@ export const lireUneActiviteDeMediation = async ({
     where: { id, mediateurId, suppression: null },
     select: activiteConsulteeSelect,
   })
-  if (ligne === null) return null
+  if (ligne === null) {
+    return null
+  }
   return activiteConsulteeDe(
     ligne,
     await rendezVousLies(rdvIdsDes([ligne]).map(RdvId)),

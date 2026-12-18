@@ -34,7 +34,9 @@ export const activerLaMediationNumeriqueAction = actionBuilder(
       const resultat = await activerLaMediationNumeriqueAvec(
         synchroniserPersonne,
       )({ utilisateurId: UtilisateurId.safe(user.id) })
-      if (!resultat.success) return resultat
+      if (!resultat.success) {
+        return resultat
+      }
       return success(
         resultat.data._tag === 'DejaActivee' ? 'DejaActivee' : 'AActiver',
       )

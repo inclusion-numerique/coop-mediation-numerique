@@ -22,9 +22,12 @@ const envoyer = (
   action: ActionANoter,
   { relancer, avertir }: PortsDeRelance,
 ): Promise<Result<void, EchecDeRelance>> => {
-  if (action._tag === 'Reinitialiser')
+  if (action._tag === 'Reinitialiser') {
     return Promise.resolve(success(undefined))
-  if (action._tag === 'Relancer') return relancer(destinataire, action.palier)
+  }
+  if (action._tag === 'Relancer') {
+    return relancer(destinataire, action.palier)
+  }
   return avertir(destinataire, action)
 }
 
@@ -33,10 +36,14 @@ const executer = async (
   action: ActionDecidee,
   ports: PortsDeRelance,
 ): Promise<Result<void, EchecDeRelance>> => {
-  if (action._tag === 'Effacer') return ports.effacer(destinataire)
+  if (action._tag === 'Effacer') {
+    return ports.effacer(destinataire)
+  }
 
   const envoi = await envoyer(destinataire, action, ports)
-  if (!envoi.success) return envoi
+  if (!envoi.success) {
+    return envoi
+  }
 
   return ports.noter(
     destinataire.utilisateurId,

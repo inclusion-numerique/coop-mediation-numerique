@@ -28,7 +28,9 @@ export const rattacherSiAbsent = async (
     select: { id: true },
   })
 
-  if (dejaRattache) return
+  if (dejaRattache) {
+    return
+  }
 
   journaliser()
 

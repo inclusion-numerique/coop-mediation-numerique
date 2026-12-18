@@ -50,12 +50,16 @@ const CustomNav = () => {
     startOfMonth(lastDisplayedMonth) < startOfMonth(targetEnd)
 
   const goToSelectionStart = () => {
-    if (!targetStart || !canGoToStart) return
+    if (!targetStart || !canGoToStart) {
+      return
+    }
     goToMonth(startOfMonth(targetStart))
   }
 
   const goToSelectionEnd = () => {
-    if (!targetEnd || !canGoToEnd) return
+    if (!targetEnd || !canGoToEnd) {
+      return
+    }
     goToMonth(premierMoisAffichant(targetEnd))
   }
 
@@ -167,9 +171,15 @@ const CaseDuJour = ({
 }: Surcharge<'Day'>) => <td {...props} />
 
 const borneDuJour = ({ range_start, range_end }: Modifiers) => {
-  if (range_start && range_end) return ', début et fin de la période'
-  if (range_start) return ', début de la période'
-  if (range_end) return ', fin de la période'
+  if (range_start && range_end) {
+    return ', début et fin de la période'
+  }
+  if (range_start) {
+    return ', début de la période'
+  }
+  if (range_end) {
+    return ', fin de la période'
+  }
   return ''
 }
 

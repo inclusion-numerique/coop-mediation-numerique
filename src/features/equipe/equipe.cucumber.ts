@@ -13,7 +13,9 @@ type EquipeSemee = {
 const equipeCourante: { semee: EquipeSemee | null } = { semee: null }
 
 export const equipeSemee = (): EquipeSemee => {
-  if (equipeCourante.semee === null) throw new Error('Aucune équipe semée')
+  if (equipeCourante.semee === null) {
+    throw new Error('Aucune équipe semée')
+  }
   return equipeCourante.semee
 }
 
@@ -66,7 +68,9 @@ export const semerUnMediateurCoordonne = async (): Promise<EquipeSemee> => {
 After(async () => {
   const semee = equipeCourante.semee
   equipeCourante.semee = null
-  if (semee === null) return
+  if (semee === null) {
+    return
+  }
 
   const mediateurIds = [...semee.mediateurIds]
 
@@ -279,7 +283,9 @@ export const invitationDe = ({
 After(async () => {
   const semes = semis.courant
   semis.courant = semisVide
-  if (semes.userIds.length === 0) return
+  if (semes.userIds.length === 0) {
+    return
+  }
 
   const coordinateurIds = [...semes.coordinateurIds]
   const mediateurIds = [...semes.mediateurIds]

@@ -30,7 +30,9 @@ export const valider =
       maintenant,
     })
 
-    if (!validation.success) return validation
+    if (!validation.success) {
+      return validation
+    }
 
     await enregistrerValidation(validation.data)
 
@@ -39,7 +41,9 @@ export const valider =
     })
 
     const acceptation = await accepterLesInvitations({ userId, maintenant })
-    if (!acceptation.success) signaler(acceptation.error)
+    if (!acceptation.success) {
+      signaler(acceptation.error)
+    }
 
     return success({
       ...validation.data,

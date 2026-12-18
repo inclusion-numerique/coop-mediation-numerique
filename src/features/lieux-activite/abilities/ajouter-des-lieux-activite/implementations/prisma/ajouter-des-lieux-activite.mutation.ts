@@ -101,7 +101,9 @@ export const rattacherAuxLieux: RattacherAuxLieux = ({
     async (transaction): Promise<RattachementAuxLieux> => {
       const disparu = await lieuDisparu(transaction, destinations)
 
-      if (disparu !== null) return { _tag: 'LieuDisparu', lieuId: disparu }
+      if (disparu !== null) {
+        return { _tag: 'LieuDisparu', lieuId: disparu }
+      }
 
       await appliquerLesDestinations(transaction, {
         utilisateurId,

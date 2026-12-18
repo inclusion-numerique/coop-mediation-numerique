@@ -47,7 +47,9 @@ export const garantirAffectationIdposte = async (
       where: { structureCoopId: employeuse.structureCoopId },
       select: { id: true },
     })
-  if (!structureAdministrativeMain) return
+  if (!structureAdministrativeMain) {
+    return
+  }
 
   const personne = await transaction.personneMain.upsert({
     where: { coopId },
@@ -84,7 +86,9 @@ export const garantirContratRompu = async (
   const contratRompu = contratsRompus.find(
     (contrat) => contrat.coopId === coopId,
   )
-  if (contratRompu === undefined) return
+  if (contratRompu === undefined) {
+    return
+  }
 
   const structureAdministrativeMain =
     await transaction.structureAdministrativeMain.findFirst({
@@ -123,7 +127,9 @@ export const garantirAffectationEmployeuse = async (
       where: { structureCoopId: employeuse.structureCoopId },
       select: { id: true },
     })
-  if (!structureAdministrativeMain) return
+  if (!structureAdministrativeMain) {
+    return
+  }
 
   const personne = await transaction.personneMain.upsert({
     where: { coopId },

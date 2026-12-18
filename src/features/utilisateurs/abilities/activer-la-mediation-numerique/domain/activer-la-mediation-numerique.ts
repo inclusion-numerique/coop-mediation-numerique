@@ -21,15 +21,22 @@ export const activerLaMediationNumerique =
   }: {
     readonly utilisateurId: UtilisateurId | null
   }): Promise<Result<Activation, EchecDActiverLaMediationNumerique>> => {
-    if (utilisateurId === null) return failure(UtilisateurIntrouvable())
+    if (utilisateurId === null) {
+      return failure(UtilisateurIntrouvable())
+    }
 
     const compte = await lireLeCompteQuiActive(utilisateurId)
-    if (compte === null) return failure(UtilisateurIntrouvable())
+    if (compte === null) {
+      return failure(UtilisateurIntrouvable())
+    }
 
     const activation = activationDe(compte.rattachements)
-    if (!activation.success) return activation
-    if (activation.data._tag === 'DejaActivee')
+    if (!activation.success) {
+      return activation
+    }
+    if (activation.data._tag === 'DejaActivee') {
       return success({ _tag: 'DejaActivee' })
+    }
 
     const { coordinateurId } = activation.data
     await activer({ utilisateurId: compte.id, coordinateurId })
@@ -37,8 +44,9 @@ export const activerLaMediationNumerique =
     const inscription = inscriptionALaListe(
       contactAInscrire(await lireLInscritAInscrire(compte.id)),
     )
-    if (inscription._tag === 'ContactInscrit')
+    if (inscription._tag === 'ContactInscrit') {
       await inscrireALaListeDeDiffusion(inscription.contact)
+    }
 
     return success({
       _tag: 'Activee',

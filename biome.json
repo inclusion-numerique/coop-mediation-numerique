@@ -164,7 +164,7 @@
           }
         },
         "noYodaExpression": "error",
-        "useBlockStatements": "off",
+        "useBlockStatements": "error",
         "useCollapsedElseIf": "error",
         "useConsistentBuiltinInstantiation": "error",
         "useConst": "error",

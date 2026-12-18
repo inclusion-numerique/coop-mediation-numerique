@@ -24,7 +24,9 @@ export const GET = async (request: NextRequest) => {
   const user = await utilisateurDeLaSessionOuverte(
     empreinteDeSessionDesCookies(request.cookies),
   )
-  if (!user?.coordinateur) return new Response('Unauthorized', { status: 401 })
+  if (!user?.coordinateur) {
+    return new Response('Unauthorized', { status: 401 })
+  }
 
   const criteres = criteresDesFiltresDeCoordination(
     filtresDesCoordinations.charger(request.nextUrl.searchParams),

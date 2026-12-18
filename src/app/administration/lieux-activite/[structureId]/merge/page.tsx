@@ -18,10 +18,14 @@ const Page = async (props: { params: Promise<{ structureId: string }> }) => {
   await authenticateAdmin()
   const { structureId } = await props.params
   const lieuId = LieuId.safe(structureId)
-  if (lieuId === null) return notFound()
+  if (lieuId === null) {
+    return notFound()
+  }
 
   const lieu = await lieuAFusionner(lieuId)
-  if (lieu === null) return notFound()
+  if (lieu === null) {
+    return notFound()
+  }
 
   return (
     <ActionBinder

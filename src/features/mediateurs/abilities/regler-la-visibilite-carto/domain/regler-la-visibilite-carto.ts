@@ -23,7 +23,9 @@ export const reglerLaVisibiliteCarto =
   }): Promise<Result<ReglageDeVisibilite, EchecDeReglerLaVisibiliteCarto>> => {
     const mediateur = await lireLeMediateur(mediateurId)
 
-    if (mediateur === null) return failure(MediateurIntrouvable(mediateurId))
+    if (mediateur === null) {
+      return failure(MediateurIntrouvable(mediateurId))
+    }
 
     const reglage: ReglageDeVisibilite = {
       mediateur,

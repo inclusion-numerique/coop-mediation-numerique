@@ -98,7 +98,9 @@ const toAdresse = (row: LigneDuLieuCoop): Adresse | null => {
 
 const toLocalisation = (row: LigneDuLieuCoop): Localisation | null => {
   // Stryker disable next-line ConditionalExpression,LogicalOperator: Localisation.safe rend aussi null sans coordonnée
-  if (row.latitude == null || row.longitude == null) return null
+  if (row.latitude == null || row.longitude == null) {
+    return null
+  }
 
   const candidate = { latitude: row.latitude, longitude: row.longitude }
 
@@ -112,8 +114,9 @@ const toDerniereModificationCoop = (
   row: LigneDuLieuCoop,
 ): DerniereModification => {
   const source = nonVide(row.derniereModificationSource)
-  if (source != null)
+  if (source != null) {
     return ModifieParSource(row.modification, SourceCartographie(source))
+  }
 
   return row.derniereModificationParId == null
     ? ModificationInconnue(row.modification)

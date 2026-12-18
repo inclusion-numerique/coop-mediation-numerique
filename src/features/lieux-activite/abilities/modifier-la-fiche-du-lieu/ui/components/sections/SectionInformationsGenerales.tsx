@@ -65,17 +65,20 @@ export const SectionInformationsGenerales = ({
               partage: partage != null,
               confirmation: confirmationDuPartage,
             })
-          )
+          ) {
             context.addIssue({
               code: 'custom',
               path: ['confirmationDuPartage'],
               message: CONFIRMATION_DU_PARTAGE_MANQUANTE,
             })
+          }
         },
       ),
     },
     onSubmit: async ({ value }) => {
-      if (!value.adresseBan) return
+      if (!value.adresseBan) {
+        return
+      }
 
       await soumettre(
         informationsGeneralesSoumises({

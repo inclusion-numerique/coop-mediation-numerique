@@ -16,7 +16,9 @@ export const consulterUneInvitation =
     readonly reference: ReferenceInvitation | null
     readonly session: Courriel | null
   }): Promise<Result<VueInvitation, never>> => {
-    if (reference === null) return success({ type: 'Illisible' })
+    if (reference === null) {
+      return success({ type: 'Illisible' })
+    }
 
     const [lue, coordinateur, tailleEquipe] = await Promise.all([
       lireUneInvitation(reference),

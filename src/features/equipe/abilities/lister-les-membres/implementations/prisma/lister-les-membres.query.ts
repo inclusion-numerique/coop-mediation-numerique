@@ -29,7 +29,9 @@ export const compterLesMembres = async ({
   maintenant?: Date
 }): Promise<StatistiquesEquipe> => {
   const equipe = CoordinateurId.safe(coordinateurId)
-  if (equipe === null) return statistiquesVides
+  if (equipe === null) {
+    return statistiquesVides
+  }
 
   const [statistiques] = await prismaClient.$queryRaw<StatistiquesEquipeRow[]>`
     ${lignesEquipeCte({ coordinateurId: equipe, maintenant })}

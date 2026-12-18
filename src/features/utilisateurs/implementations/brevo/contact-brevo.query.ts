@@ -25,13 +25,17 @@ const estIntrouvable = (erreur: unknown): boolean =>
 export const lireLaPresenceDuContact: LireLaPresenceDuContact = async (
   courriel,
 ) => {
-  if (!brevoActif()) return success({ _tag: 'Introuvable' })
+  if (!brevoActif()) {
+    return success({ _tag: 'Introuvable' })
+  }
   await patienter(ATTENTE_DE_LA_MISE_A_JOUR_DES_LISTES)
   try {
     const listes = await lireLesListes(courriel)
     return success({ _tag: 'Present', listes: listes.length })
   } catch (erreur) {
-    if (estIntrouvable(erreur)) return success({ _tag: 'Introuvable' })
+    if (estIntrouvable(erreur)) {
+      return success({ _tag: 'Introuvable' })
+    }
     signaler(erreur)
     return failure(enEchecTechnique(erreur))
   }

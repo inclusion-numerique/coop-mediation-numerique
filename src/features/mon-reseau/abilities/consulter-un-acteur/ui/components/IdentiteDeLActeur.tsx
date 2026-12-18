@@ -61,7 +61,9 @@ export const IdentiteDeLActeur = ({
   const mediateurId = acteur.profil.mediation?.mediateurId ?? null
 
   const retirer = async () => {
-    if (mediateurId === null || coordinateurId === null) return
+    if (mediateurId === null || coordinateurId === null) {
+      return
+    }
     demarrerLeRetrait(true)
     const resultat = await inject(RETIRER_L_ACTEUR_DE_L_EQUIPE_KEY)({
       mediateurId,

@@ -43,8 +43,9 @@ const appliquer = (
   courriels.reduce<Promise<Issues>>(async (precedentes, courriel) => {
     const issues = await precedentes
     const resultat = await action(courriel)
-    if (!resultat.success)
+    if (!resultat.success) {
       return { ...issues, echecs: [...issues.echecs, courriel] }
+    }
     return {
       ...issues,
       parIssue: {

@@ -30,8 +30,12 @@ export const contratEnCours = (
   maintenant: Date,
 ): ContratMembre | null => {
   const contrat = plusRecent(contrats)
-  if (contrat === null) return null
-  if (contrat.rompuLe !== null && contrat.rompuLe < maintenant) return null
+  if (contrat === null) {
+    return null
+  }
+  if (contrat.rompuLe !== null && contrat.rompuLe < maintenant) {
+    return null
+  }
 
   return {
     type: contrat.type,

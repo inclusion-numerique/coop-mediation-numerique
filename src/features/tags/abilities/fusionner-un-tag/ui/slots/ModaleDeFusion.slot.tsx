@@ -87,7 +87,9 @@ const Fusion = ({ source }: { source: TagAFusionner }) => {
   const form = useAppForm({
     defaultValues: valeursInitiales,
     onSubmit: async ({ value }) => {
-      if (value.destination === null) return
+      if (value.destination === null) {
+        return
+      }
 
       const resultat = await inject(FUSIONNER_UN_TAG_ACTION_KEY)({
         sourceId: source.tag.id,

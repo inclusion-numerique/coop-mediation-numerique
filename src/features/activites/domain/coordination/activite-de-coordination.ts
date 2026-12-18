@@ -106,7 +106,9 @@ export const participantsDe = (activite: ActiviteDeCoordination): Effectif => {
     const { mediateurs, structures, autresActeurs } = activite.intervenants
     return total([mediateurs, structures, autresActeurs])
   }
-  if (activite._tag === 'Evenement') return activite.participants
+  if (activite._tag === 'Evenement') {
+    return activite.participants
+  }
   return Effectif(0)
 }
 

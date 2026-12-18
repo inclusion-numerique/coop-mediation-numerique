@@ -21,8 +21,12 @@ export const supprimerUnTag =
   }): Promise<Result<Tag, EchecDeSupprimerUnTag>> => {
     const tag = await lireUnTagActif(tagId)
 
-    if (tag === null) return failure(TagIntrouvable())
-    if (!peutGerer(acteur)(tag.portee)) return failure(ActionNonAutorisee())
+    if (tag === null) {
+      return failure(TagIntrouvable())
+    }
+    if (!peutGerer(acteur)(tag.portee)) {
+      return failure(ActionNonAutorisee())
+    }
 
     await effacer(tag.id)
 

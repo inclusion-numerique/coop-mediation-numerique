@@ -31,14 +31,17 @@ export const retirerUnMembre =
     readonly auteurId: UtilisateurId
     readonly maintenant: Date
   }): Promise<Result<Retrait, EchecDeRetirerUnMembre>> => {
-    if (!peutGererLEquipe(gestionnaire)(coordinateurId))
+    if (!peutGererLEquipe(gestionnaire)(coordinateurId)) {
       return failure(ActionNonAutorisee())
+    }
 
     const archivage = archiver(
       await lireLesAdhesionsDeLaPaire({ mediateurId, coordinateurId }),
       maintenant,
     )
-    if (!archivage.success) return archivage
+    if (!archivage.success) {
+      return archivage
+    }
 
     const retrait: Retrait = { adhesion: archivage.data, auteurId }
 

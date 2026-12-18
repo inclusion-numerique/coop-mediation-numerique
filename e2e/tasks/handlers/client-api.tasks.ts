@@ -17,7 +17,9 @@ export const createApiClient = async ({ nom }: { nom: string }) => {
     },
   })
 
-  if (!creation.success) throw new Error('Client API de test non créé')
+  if (!creation.success) {
+    throw new Error('Client API de test non créé')
+  }
 
   return { id: creation.data.client.id, secret: creation.data.secret }
 }

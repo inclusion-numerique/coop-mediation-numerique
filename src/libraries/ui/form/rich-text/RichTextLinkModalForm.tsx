@@ -64,7 +64,9 @@ const RichTextLinkModalForm = ({
     event.stopPropagation()
     const lien = RichTextLinkValidation.safeParse({ url: saisie })
     setErreur(lien.success ? undefined : lien.error.issues[0]?.message)
-    if (lien.success) onSubmitProperty(lien.data)
+    if (lien.success) {
+      onSubmitProperty(lien.data)
+    }
   }
 
   return createPortal(

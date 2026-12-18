@@ -3,9 +3,12 @@ import type { CompteRattache } from '../../domain/detachement'
 import type { RetirerDesEquipes } from '../../domain/ports'
 
 const proprietairesDu = (compte: CompteRattache) => {
-  if (compte._tag === 'Mediateur') return [{ mediateurId: compte.mediateurId }]
-  if (compte._tag === 'Coordinateur')
+  if (compte._tag === 'Mediateur') {
+    return [{ mediateurId: compte.mediateurId }]
+  }
+  if (compte._tag === 'Coordinateur') {
     return [{ coordinateurId: compte.coordinateurId }]
+  }
   return [
     { mediateurId: compte.mediateurId },
     { coordinateurId: compte.coordinateurId },

@@ -33,27 +33,38 @@ export const relancerUneInvitation =
     readonly auteurId: UtilisateurId
     readonly maintenant: Date
   }): Promise<Result<RelanceEnvoyee, EchecDeRelancerUneInvitation>> => {
-    if (!peutGererLEquipe(gestionnaire)(reference.coordinateurId))
+    if (!peutGererLEquipe(gestionnaire)(reference.coordinateurId)) {
       return failure(ActionNonAutorisee())
+    }
 
     const lue = await lireUneInvitation(reference)
-    if (lue === null) return failure(InvitationIntrouvable())
+    if (lue === null) {
+      return failure(InvitationIntrouvable())
+    }
 
     const enAttente = exigerEnAttente(lue.invitation)
-    if (!enAttente.success) return enAttente
+    if (!enAttente.success) {
+      return enAttente
+    }
 
     const relancable = exigerUneRelancePossible(enAttente.data, maintenant)
-    if (!relancable.success) return relancable
+    if (!relancable.success) {
+      return relancable
+    }
 
     const coordinateur = await lireLeCoordinateur(reference.coordinateurId)
-    if (coordinateur === null) return failure(CoordinateurIntrouvable())
+    if (coordinateur === null) {
+      return failure(CoordinateurIntrouvable())
+    }
 
     const envoi: EnvoiDInvitation = {
       invitation: relancable.data,
       de: coordinateur.nom,
     }
     const envoye = await envoyerUneInvitation(envoi)
-    if (!envoye.success) return envoye
+    if (!envoye.success) {
+      return envoye
+    }
 
     const relance: Relance = { reference, auteurId, renvoyeeLe: maintenant }
 

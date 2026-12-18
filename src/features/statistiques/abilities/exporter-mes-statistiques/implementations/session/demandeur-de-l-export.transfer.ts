@@ -23,15 +23,18 @@ export const demandeurDeLExport = ({
   mediateur,
   coordinateur,
 }: CompteDuDemandeur): DemandeurDeLExport | null => {
-  if (mediateur !== null && coordinateur !== null)
+  if (mediateur !== null && coordinateur !== null) {
     return {
       _tag: 'MediateurEtCoordinateur',
       mediateurId: MediateurId(mediateur.id),
       coordonnes: coordonnesDe(coordinateur),
     }
-  if (mediateur !== null)
+  }
+  if (mediateur !== null) {
     return { _tag: 'Mediateur', mediateurId: MediateurId(mediateur.id) }
-  if (coordinateur !== null)
+  }
+  if (coordinateur !== null) {
     return { _tag: 'Coordinateur', coordonnes: coordonnesDe(coordinateur) }
+  }
   return null
 }

@@ -7,7 +7,9 @@ export const TruncateText = ({
   maxLength: number
   className?: string
 }) => {
-  if (!text) return null
+  if (!text) {
+    return null
+  }
   return (
     <span className={className}>
       {text.length > maxLength ? `${text.slice(0, maxLength)}...` : text}

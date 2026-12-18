@@ -36,7 +36,9 @@ const Page = async (props: {
   const user = await authenticateUser()
 
   const coordinateurId = CoordinateurId.safe(parametre)
-  if (coordinateurId === null) redirect('/')
+  if (coordinateurId === null) {
+    redirect('/')
+  }
 
   const membreActifDeLEquipe = await estMembreActif({
     mediateurId: user.mediateur == null ? null : MediateurId(user.mediateur.id),
@@ -54,7 +56,9 @@ const Page = async (props: {
     ...requeteDeLaListe(searchParams),
   })
 
-  if (!membres.success) redirect('/')
+  if (!membres.success) {
+    redirect('/')
+  }
 
   return (
     <ActionBinder

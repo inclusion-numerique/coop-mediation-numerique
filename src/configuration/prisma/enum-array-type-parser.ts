@@ -28,7 +28,9 @@ export const createEnumArrayTypeParser = (): UserDefinedTypeParser => {
 
   const enumArrayOids = (queryable: Queryable) => {
     const cached = cache.get('oids')
-    if (cached) return cached
+    if (cached) {
+      return cached
+    }
     const oids = enumArrayOidsOf(queryable)
     cache.set('oids', oids)
     return oids

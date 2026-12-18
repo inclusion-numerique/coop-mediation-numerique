@@ -38,10 +38,11 @@ export const enregistrerLesCras = async ({
 
   const employeuseDuCra = (employeuseCoopId: string): number => {
     const id = employeusesMain.get(employeuseCoopId)
-    if (id === undefined)
+    if (id === undefined) {
       throw new Error(
         `Employeuse absente de main pour la structure coop ${employeuseCoopId}`,
       )
+    }
     return id
   }
 

@@ -93,7 +93,9 @@ export const recalerLaSituationDesActivites =
           await activitesARecaler(utilisateurId),
           await calendrierDuMediateur(utilisateurId),
         )
-        if (recaleesDuMediateur.length === 0) return total
+        if (recaleesDuMediateur.length === 0) {
+          return total
+        }
         await recalerLesActivites({
           utilisateurId,
           recalees: recaleesDuMediateur,

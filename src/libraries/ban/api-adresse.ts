@@ -67,7 +67,9 @@ export class AdresseIndisponible extends Error {
 export const siIndisponible =
   <T>(repli: T, signaler?: (erreur: AdresseIndisponible) => void) =>
   (erreur: unknown): T => {
-    if (!(erreur instanceof AdresseIndisponible)) throw erreur
+    if (!(erreur instanceof AdresseIndisponible)) {
+      throw erreur
+    }
     signaler?.(erreur)
     return repli
   }
@@ -92,18 +94,26 @@ export const urlDeRecherche = (
   url.searchParams.append('q', requete)
   url.searchParams.append('limit', (options?.limit ?? 1).toString(10))
   url.searchParams.append('autocomplete', options?.autocomplete ? '1' : '0')
-  if (options?.type) url.searchParams.append('type', options.type)
-  if (options?.citycode) url.searchParams.append('citycode', options.citycode)
+  if (options?.type) {
+    url.searchParams.append('type', options.type)
+  }
+  if (options?.citycode) {
+    url.searchParams.append('citycode', options.citycode)
+  }
 
   return url
 }
 
 export const lireLaReponse = async (response: Response): Promise<Feature[]> => {
-  if (!response.ok) throw new AdresseIndisponible(`HTTP ${response.status}`)
+  if (!response.ok) {
+    throw new AdresseIndisponible(`HTTP ${response.status}`)
+  }
 
   const body = featureCollectionSchema.safeParse(await response.json())
 
-  if (!body.success) throw new AdresseIndisponible('réponse illisible')
+  if (!body.success) {
+    throw new AdresseIndisponible('réponse illisible')
+  }
 
   return body.data.features ?? []
 }
@@ -115,7 +125,9 @@ export const searchAdresses = async (
 ): Promise<Feature[]> => {
   const requete = adresse.trim()
 
-  if (!requeteGeocodable(requete)) return []
+  if (!requeteGeocodable(requete)) {
+    return []
+  }
 
   const response = await recuperer(urlDeRecherche(requete, options)).catch(
     (erreur: unknown) =>

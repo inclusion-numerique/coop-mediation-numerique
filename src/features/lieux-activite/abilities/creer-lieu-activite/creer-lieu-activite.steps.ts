@@ -76,11 +76,12 @@ const creer = async (
     maintenant,
   })
 
-  if (dernier.creation.success)
+  if (dernier.creation.success) {
     dernier.lieuxCreesIds = [
       ...dernier.lieuxCreesIds,
       dernier.creation.data.destination.id,
     ]
+  }
 }
 
 const lieuCree = (rang: number): string => dernier.lieuxCreesIds[rang - 1] ?? ''

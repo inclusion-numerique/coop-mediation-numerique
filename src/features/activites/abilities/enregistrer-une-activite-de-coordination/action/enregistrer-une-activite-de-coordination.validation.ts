@@ -113,7 +113,9 @@ const choixSaisi = <V>(
   valeur: V | 'Autre',
   autre: string | null | undefined,
 ): Choix<V> | null => {
-  if (valeur !== 'Autre') return { _tag: 'Liste', valeur }
+  if (valeur !== 'Autre') {
+    return { _tag: 'Liste', valeur }
+  }
   const precision = precisionSaisie(autre)
   return precision === null
     ? signaler(contexte, chemin, message)

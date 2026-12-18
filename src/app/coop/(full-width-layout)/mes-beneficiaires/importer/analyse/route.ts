@@ -27,8 +27,12 @@ export const POST = async (request: NextRequest) => {
   const user = await utilisateurDeLaSessionOuverte(
     empreinteDeSessionDesCookies(request.cookies),
   )
-  if (!user) return new Response(null, { status: 401 })
-  if (!user.mediateur) return new Response(null, { status: 403 })
+  if (!user) {
+    return new Response(null, { status: 401 })
+  }
+  if (!user.mediateur) {
+    return new Response(null, { status: 403 })
+  }
 
   try {
     const formData = await request.formData()

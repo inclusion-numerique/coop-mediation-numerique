@@ -23,8 +23,12 @@ export const deciderLeRole = ({
   readonly role: Role
   readonly maintenant: Date
 }): Result<EnregistrerProfilChoisiInput, EchecDeChoisirProfil> => {
-  if (etat === null) return failure(InscriptionIntrouvable(userId))
-  if (estValidee(etat)) return failure(InscriptionDejaValidee(userId))
+  if (etat === null) {
+    return failure(InscriptionIntrouvable(userId))
+  }
+  if (estValidee(etat)) {
+    return failure(InscriptionDejaValidee(userId))
+  }
 
   return success({
     etat: poserRole(etat, role, maintenant),

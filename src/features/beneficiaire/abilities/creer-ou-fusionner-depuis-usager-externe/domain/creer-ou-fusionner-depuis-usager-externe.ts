@@ -104,12 +104,16 @@ const traiterUnUsager =
       mediateurId,
       maintenant,
     })
-    if (!lie.success) return lie
+    if (!lie.success) {
+      return lie
+    }
 
     if (lie.data !== null) {
       const beneficiaireLie = lie.data
       const commune = await communeSiInconnue(Boolean(beneficiaireLie.commune))
-      if (!commune.success) return commune
+      if (!commune.success) {
+        return commune
+      }
       const donnees = donneesDeFusion({
         usager,
         existant: beneficiaireLie,
@@ -134,12 +138,16 @@ const traiterUnUsager =
       mediateurId,
       maintenant,
     })
-    if (!doublon.success) return doublon
+    if (!doublon.success) {
+      return doublon
+    }
 
     if (doublon.data !== null) {
       const { id, communeResidence } = doublon.data
       const commune = await communeSiInconnue(communeResidence !== null)
-      if (!commune.success) return commune
+      if (!commune.success) {
+        return commune
+      }
       const miseAJour = {
         id,
         mediateurId,
@@ -157,11 +165,14 @@ const traiterUnUsager =
       )
     }
 
-    if (usager.nom === null || usager.prenom === null)
+    if (usager.nom === null || usager.prenom === null) {
       return failure(IdentiteIncomplete(usager.rdvUserId))
+    }
 
     const commune = await communeSiInconnue(false)
-    if (!commune.success) return commune
+    if (!commune.success) {
+      return commune
+    }
 
     const beneficiaire = {
       rdvUserId: usager.rdvUserId,

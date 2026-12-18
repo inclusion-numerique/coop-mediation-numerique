@@ -10,7 +10,9 @@ export const periodeDesRendezVous = async ({
 }: {
   readonly comptes: readonly number[]
 }): Promise<PeriodeDesRendezVous> => {
-  if (comptes.length === 0) return {}
+  if (comptes.length === 0) {
+    return {}
+  }
 
   const bornes = await prismaClient.rdv.aggregate({
     _min: { startsAt: true },

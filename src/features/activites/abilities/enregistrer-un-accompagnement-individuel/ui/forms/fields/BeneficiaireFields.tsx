@@ -183,7 +183,9 @@ export const BeneficiaireFields = withForm({
                 iconPosition="right"
                 onClick={() => {
                   setIsSearching(false)
-                  if (isBeneficiaire(field)) field.setValue({})
+                  if (isBeneficiaire(field)) {
+                    field.setValue({})
+                  }
                 }}
               >
                 Annuler

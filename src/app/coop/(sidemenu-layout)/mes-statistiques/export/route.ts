@@ -178,8 +178,9 @@ export const GET = async (request: NextRequest) => {
     mediateursExportes: valeurs.mediateurs ?? [],
   })
 
-  if (!exportation.success)
+  if (!exportation.success) {
     return new Response(refus[exportation.error._tag], { status: 403 })
+  }
 
   const data = exportation.data
   const filename = nomDuFichierDesStatistiques(maintenant)

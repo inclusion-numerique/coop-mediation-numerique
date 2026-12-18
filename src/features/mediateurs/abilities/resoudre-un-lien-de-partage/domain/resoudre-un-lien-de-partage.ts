@@ -8,12 +8,13 @@ const partageResolu = ({
   mediateur,
   coordinateur,
 }: PartageLu): PartageResolu | null => {
-  if (mediateur !== null)
+  if (mediateur !== null) {
     return {
       proprietaire: { _tag: 'Mediateur', mediateurId: mediateur.mediateurId },
       utilisateurId: mediateur.utilisateurId,
     }
-  if (coordinateur !== null)
+  }
+  if (coordinateur !== null) {
     return {
       proprietaire: {
         _tag: 'Coordinateur',
@@ -21,6 +22,7 @@ const partageResolu = ({
       },
       utilisateurId: coordinateur.utilisateurId,
     }
+  }
   return null
 }
 
@@ -31,7 +33,9 @@ export const resoudreUnLienDePartage =
   }: {
     readonly lien: LienDePartageId | null
   }): Promise<Result<PartageResolu, EchecDeResoudreUnLienDePartage>> => {
-    if (lien === null) return failure(LienIntrouvable())
+    if (lien === null) {
+      return failure(LienIntrouvable())
+    }
 
     const partage = await lirePartage(lien)
     const resolu = partage === null ? null : partageResolu(partage)

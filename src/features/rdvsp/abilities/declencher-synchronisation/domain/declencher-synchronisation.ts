@@ -49,10 +49,16 @@ const porteePour = (
   seulementSansWebhook: boolean,
   relanceAutorisee: boolean,
 ): PorteeDeclenchement => {
-  if (compte._tag === 'enErreur' && (seulementSansWebhook || !relanceAutorisee))
+  if (
+    compte._tag === 'enErreur' &&
+    (seulementSansWebhook || !relanceAutorisee)
+  ) {
     return { _tag: 'sansObjet' }
+  }
 
-  if (!seulementSansWebhook) return toutesOrganisations
+  if (!seulementSansWebhook) {
+    return toutesOrganisations
+  }
 
   return compte.organisationIdsSansWebhook.length === 0
     ? { _tag: 'sansObjet' }
@@ -143,7 +149,9 @@ export const declencherSynchronisation =
       ? { agentId: compte.agentId, message: MESSAGE_ECHEC, le: maintenant }
       : null
 
-    if (marquage !== null) await marquerEchec(marquage)
+    if (marquage !== null) {
+      await marquerEchec(marquage)
+    }
 
     return failure(SynchronisationEchouee(marquage))
   }

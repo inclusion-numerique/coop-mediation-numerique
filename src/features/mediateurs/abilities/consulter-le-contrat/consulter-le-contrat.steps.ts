@@ -15,7 +15,9 @@ type CompteSeme = {
 const etat: { compte?: CompteSeme; contrat?: Contrat | null } = {}
 
 const compteSeme = (): CompteSeme => {
-  if (!etat.compte) throw new Error('Aucun compte semé')
+  if (!etat.compte) {
+    throw new Error('Aucun compte semé')
+  }
   return etat.compte
 }
 
@@ -51,7 +53,9 @@ const semerUnContrat = async (contrat: {
   rupture: string | null
 }) => {
   const { personneId } = compteSeme()
-  if (personneId === null) throw new Error('Aucune fiche personne semée')
+  if (personneId === null) {
+    throw new Error('Aucune fiche personne semée')
+  }
   await prismaClient.contratMain.create({
     data: {
       personneId,
@@ -64,7 +68,9 @@ const semerUnContrat = async (contrat: {
 }
 
 const contratConsulte = (): Contrat => {
-  if (!etat.contrat) throw new Error('Aucun contrat consulté')
+  if (!etat.contrat) {
+    throw new Error('Aucun contrat consulté')
+  }
   return etat.contrat
 }
 
@@ -133,7 +139,9 @@ After(async () => {
   const compte = etat.compte
   delete etat.compte
   delete etat.contrat
-  if (!compte) return
+  if (!compte) {
+    return
+  }
 
   if (compte.personneId !== null) {
     await prismaClient.contratMain.deleteMany({

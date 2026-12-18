@@ -39,7 +39,9 @@ export const prismaCursorPagination = (
   const encodedCursor =
     cursorQueryParams.page.after || cursorQueryParams.page.before
 
-  if (!encodedCursor) return { take, skip: undefined, cursor: undefined }
+  if (!encodedCursor) {
+    return { take, skip: undefined, cursor: undefined }
+  }
 
   const cursor = decodeSerializableState(encodedCursor, '')
 

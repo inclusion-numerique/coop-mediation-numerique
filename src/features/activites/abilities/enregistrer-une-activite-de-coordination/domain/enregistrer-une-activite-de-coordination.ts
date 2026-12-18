@@ -45,7 +45,9 @@ const enregistrementDe =
       id: saisie.id,
       coordinateurId,
     })
-    if (activite === null) return failure(ActiviteIntrouvable())
+    if (activite === null) {
+      return failure(ActiviteIntrouvable())
+    }
     return activite.type === saisie._tag
       ? success({
           _tag: 'Modification',
@@ -74,16 +76,22 @@ export const enregistrerUneActiviteDeCoordination =
   }): Promise<
     Result<EcritureDeCoordination, EchecDEnregistrerUneActiviteDeCoordination>
   > => {
-    if (coordinateurId === null) return failure(ActionNonAutorisee())
+    if (coordinateurId === null) {
+      return failure(ActionNonAutorisee())
+    }
 
     const enregistrement = await enregistrementDe(
       activiteDuCoordinateur,
       nouvelIdentifiant,
     )(saisie, coordinateurId)
-    if (!enregistrement.success) return enregistrement
+    if (!enregistrement.success) {
+      return enregistrement
+    }
 
     const tags = tagsDeLaSaisie(saisie.tags, await tagsUtilisables(saisie.tags))
-    if (!tags.success) return tags
+    if (!tags.success) {
+      return tags
+    }
 
     const activite = activiteDeLaSaisie({
       saisie,
@@ -96,7 +104,9 @@ export const enregistrerUneActiviteDeCoordination =
           : maintenant,
       maintenant,
     })
-    if (!activite.success) return activite
+    if (!activite.success) {
+      return activite
+    }
 
     const ecriture: EcritureDeCoordination = {
       _tag: enregistrement.data._tag,

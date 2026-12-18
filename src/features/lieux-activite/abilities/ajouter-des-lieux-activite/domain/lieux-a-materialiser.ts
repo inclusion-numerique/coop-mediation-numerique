@@ -8,7 +8,9 @@ const identifiantInterne = (lieu: LieuDemande) =>
 const identite = (lieu: LieuDemande): string => {
   const id = identifiantInterne(lieu)
 
-  if (id !== null) return `id:${id}`
+  if (id !== null) {
+    return `id:${id}`
+  }
 
   return lieu.structureCartographieNationaleId === null
     ? `nom:${lieu.nom}`

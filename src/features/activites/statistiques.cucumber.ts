@@ -43,7 +43,9 @@ const etat: {
 
 const employeuseNommee = async (nom: string): Promise<number> => {
   const existante = etat.employeuses[nom]
-  if (existante) return existante
+  if (existante) {
+    return existante
+  }
   const { id } = await prismaClient.structureAdministrativeMain.create({
     data: { denominationAntenne: nom },
     select: { id: true },
@@ -54,7 +56,9 @@ const employeuseNommee = async (nom: string): Promise<number> => {
 
 const tagNomme = async (nom: string, mediateurId: string): Promise<string> => {
   const existant = etat.tags[nom]
-  if (existant) return existant
+  if (existant) {
+    return existant
+  }
   const { id } = await prismaClient.tag.create({
     data: { nom, mediateurId },
     select: { id: true },
@@ -171,7 +175,9 @@ const semerUnePersonne = async (
 
 const lieuNomme = async (nom: string): Promise<string> => {
   const existant = etat.lieux[nom]
-  if (existant) return existant
+  if (existant) {
+    return existant
+  }
   const { id } = await prismaClient.lieuInclusion.create({
     data: {
       nom,
@@ -443,7 +449,9 @@ After(async () => {
   etat.personnes = {}
   etat.membres = {}
   etat.lieux = {}
-  if (semees.length === 0) return
+  if (semees.length === 0) {
+    return
+  }
   const mediateurIds = semees.flatMap(({ mediateurId }) =>
     mediateurId === null ? [] : [mediateurId],
   )

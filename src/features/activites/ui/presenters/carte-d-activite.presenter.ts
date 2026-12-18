@@ -48,8 +48,12 @@ export const nomDuBeneficiaire = ({
   activite,
   affichage,
 }: ActiviteConsultee): string => {
-  if (activite._tag !== 'Individuel' || activite.beneficiaire._tag !== 'Suivi')
+  if (
+    activite._tag !== 'Individuel' ||
+    activite.beneficiaire._tag !== 'Suivi'
+  ) {
     return 'Bénéficiaire anonyme'
+  }
   const { id } = activite.beneficiaire
   const suivi = affichage.suivis.find((candidat) => candidat.id === id)
   return suivi === undefined

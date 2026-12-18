@@ -25,12 +25,13 @@ export type ColonnesDePortee = Pick<
 >
 
 const porteeToDomain = (row: ColonnesDePortee): Portee => {
-  if (row.equipe === true && row.coordinateurId !== null)
+  if (row.equipe === true && row.coordinateurId !== null) {
     return {
       _tag: 'Equipe',
       coordinateurId: CoordinateurId(row.coordinateurId),
     }
-  if (row.mediateurId !== null)
+  }
+  if (row.mediateurId !== null) {
     return {
       _tag: 'Personnel',
       proprietaire: {
@@ -38,7 +39,8 @@ const porteeToDomain = (row: ColonnesDePortee): Portee => {
         mediateurId: MediateurId(row.mediateurId),
       },
     }
-  if (row.coordinateurId !== null)
+  }
+  if (row.coordinateurId !== null) {
     return {
       _tag: 'Personnel',
       proprietaire: {
@@ -46,6 +48,7 @@ const porteeToDomain = (row: ColonnesDePortee): Portee => {
         coordinateurId: CoordinateurId(row.coordinateurId),
       },
     }
+  }
   return row.departement === null
     ? { _tag: 'National' }
     : { _tag: 'Departemental', departement: CodeDepartement(row.departement) }
@@ -67,18 +70,21 @@ const AUCUNE_PORTEE: ColonnesDePortee = {
 }
 
 export const porteeFromDomain = (portee: Portee): ColonnesDePortee => {
-  if (portee._tag === 'Personnel')
+  if (portee._tag === 'Personnel') {
     return portee.proprietaire._tag === 'Mediateur'
       ? { ...AUCUNE_PORTEE, mediateurId: portee.proprietaire.mediateurId }
       : { ...AUCUNE_PORTEE, coordinateurId: portee.proprietaire.coordinateurId }
-  if (portee._tag === 'Equipe')
+  }
+  if (portee._tag === 'Equipe') {
     return {
       ...AUCUNE_PORTEE,
       coordinateurId: portee.coordinateurId,
       equipe: true,
     }
-  if (portee._tag === 'Departemental')
+  }
+  if (portee._tag === 'Departemental') {
     return { ...AUCUNE_PORTEE, departement: portee.departement }
+  }
   return AUCUNE_PORTEE
 }
 

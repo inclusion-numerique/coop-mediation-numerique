@@ -49,12 +49,17 @@ export const GET = async (
     empreinteDeSessionDesCookies(request.cookies),
   )
 
-  if (!administrateur) return new Response('Unauthorized', { status: 401 })
-  if (administrateur.role !== 'Admin')
+  if (!administrateur) {
+    return new Response('Unauthorized', { status: 401 })
+  }
+  if (administrateur.role !== 'Admin') {
     return new Response('Forbidden', { status: 403 })
+  }
 
   const utilisateurId = UtilisateurId.safe((await params).id)
-  if (utilisateurId === null) return new Response('Not found', { status: 404 })
+  if (utilisateurId === null) {
+    return new Response('Not found', { status: 404 })
+  }
 
   const user = await utilisateurDeLaSessionParId(utilisateurId)
 
@@ -97,7 +102,9 @@ export const GET = async (
         ),
       ),
   })({ demandeur, criteres })
-  if (!exporte.success) return new Response('Not found', { status: 404 })
+  if (!exporte.success) {
+    return new Response('Not found', { status: 404 })
+  }
   const { exportDes, noms } = exporte.data
   const maintenant = new Date()
   const classeur = classeurDeMesAccompagnements({

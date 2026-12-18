@@ -39,8 +39,9 @@ export const Submit = ({
   isPending,
   ...props
 }: { isPending: boolean } & ButtonProps) => {
-  if (!(isIconOnly(props) || isWithIcon(props) || isWithoutIcon(props)))
+  if (!(isIconOnly(props) || isWithIcon(props) || isWithoutIcon(props))) {
     return 'Cannot display submit button'
+  }
 
   return (
     <Button type="submit" {...buttonLoadingClassname(isPending)} {...props}>

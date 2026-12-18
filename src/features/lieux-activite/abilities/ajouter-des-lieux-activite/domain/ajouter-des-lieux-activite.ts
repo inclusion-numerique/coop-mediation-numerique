@@ -31,21 +31,25 @@ export const ajouterDesLieuxActivite =
   }): Promise<Result<LieuxAjoutes, EchecDeAjouterDesLieuxActivite>> => {
     const demandesSituees = lieuxDemandes(demandes)
 
-    if (!demandesSituees.success) return demandesSituees
+    if (!demandesSituees.success) {
+      return demandesSituees
+    }
 
     const demande = demandeDAjout({
       mediateurId,
       demandes: demandesSituees.data,
     })
 
-    if (!demande.success) return demande
+    if (!demande.success) {
+      return demande
+    }
 
     const lieux = lieuxAMaterialiser(
       await lireLieuxDejaRattaches(demande.data.mediateurId),
       demande.data.demandes,
     )
 
-    if (lieux.length === 0)
+    if (lieux.length === 0) {
       return success({
         utilisateurId,
         mediateurId: demande.data.mediateurId,
@@ -53,6 +57,7 @@ export const ajouterDesLieuxActivite =
         ajouteLe: maintenant,
         lieuxRattaches: [],
       })
+    }
 
     const destinations = await planifierLesRattachements(portsDePlanification)({
       lieux,
@@ -60,7 +65,9 @@ export const ajouterDesLieuxActivite =
       maintenant,
     })
 
-    if (!destinations.success) return destinations
+    if (!destinations.success) {
+      return destinations
+    }
 
     const ajout: AjoutDeLieux = {
       utilisateurId,
@@ -71,8 +78,9 @@ export const ajouterDesLieuxActivite =
 
     const rattachement = await rattacherAuxLieux(ajout)
 
-    if (rattachement._tag === 'LieuDisparu')
+    if (rattachement._tag === 'LieuDisparu') {
       return failure(LieuIntrouvable(rattachement.lieuId))
+    }
 
     return success({
       ...ajout,

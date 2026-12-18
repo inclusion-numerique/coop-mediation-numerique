@@ -9,7 +9,9 @@ export const useFocusALaFermeture = <T extends HTMLElement>(
   const etaitOuvert = useRef(false)
 
   useEffect(() => {
-    if (etaitOuvert.current && !ouvert) declencheur.current?.focus()
+    if (etaitOuvert.current && !ouvert) {
+      declencheur.current?.focus()
+    }
     etaitOuvert.current = ouvert
   }, [ouvert])
 

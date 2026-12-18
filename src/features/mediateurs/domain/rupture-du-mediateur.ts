@@ -22,7 +22,9 @@ export const ruptureDuMediateur = ({
   readonly mediateur: MediateurEtContrats | null
   readonly maintenant: Date
 }): Result<RuptureDuMediateur, EchecDeLaRuptureDuMediateur> => {
-  if (mediateur === null) return failure(MediateurIntrouvable(mediateurId))
+  if (mediateur === null) {
+    return failure(MediateurIntrouvable(mediateurId))
+  }
 
   const rupture = ruptureEnAttente({
     contrats: mediateur.contrats,

@@ -22,10 +22,15 @@ export const rattachements = <M, C>(
   mediateur: M | null,
   coordinateur: C | null,
 ): Rattachements<M, C> => {
-  if (mediateur !== null && coordinateur !== null)
+  if (mediateur !== null && coordinateur !== null) {
     return { _tag: 'mediateurEtCoordinateur', mediateur, coordinateur }
-  if (mediateur !== null) return { _tag: 'mediateur', mediateur }
-  if (coordinateur !== null) return { _tag: 'coordinateur', coordinateur }
+  }
+  if (mediateur !== null) {
+    return { _tag: 'mediateur', mediateur }
+  }
+  if (coordinateur !== null) {
+    return { _tag: 'coordinateur', coordinateur }
+  }
   return { _tag: 'aucun' }
 }
 

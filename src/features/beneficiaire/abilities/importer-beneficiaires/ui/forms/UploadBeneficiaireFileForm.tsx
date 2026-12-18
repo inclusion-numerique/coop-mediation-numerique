@@ -42,7 +42,9 @@ const UploadBeneficiaireFileForm = () => {
     validators: { onSubmit: UploadBeneficiaireFileFormValidation },
     defaultValues: sansFichier,
     onSubmit: async ({ value }) => {
-      if (value.file === null) return
+      if (value.file === null) {
+        return
+      }
       const formData = new FormData()
       formData.append('file', value.file)
 

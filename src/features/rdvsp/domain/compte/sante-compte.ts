@@ -64,7 +64,11 @@ const enErreur = (error: string | null): boolean =>
 export const statutDuCompteDeLaSession = (
   compte: CompteDeLaSession | null,
 ): StatutIntegration => {
-  if (compte === null) return 'jamaisConnecte'
-  if (compte.deconnexion !== null) return 'deconnecte'
+  if (compte === null) {
+    return 'jamaisConnecte'
+  }
+  if (compte.deconnexion !== null) {
+    return 'deconnecte'
+  }
   return !compte.jetonDAcces || enErreur(compte.error) ? 'enPanne' : 'connecte'
 }

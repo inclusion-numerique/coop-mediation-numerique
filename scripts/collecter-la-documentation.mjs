@@ -360,8 +360,9 @@ const sortieDe = (commande, arguments_, options = {}) => {
     maxBuffer: 64 * 1024 * 1024,
     ...options,
   })
-  if (status !== 0)
+  if (status !== 0) {
     throw new Error(`${commande} ${arguments_.join(' ')} : ${stderr}`)
+  }
   return stdout
 }
 
@@ -396,7 +397,9 @@ const ARETE = /^\s*"((?:[^"\\]|\\.)*)" -> "((?:[^"\\]|\\.)*)"/gm
 const ressourcesAtteintes = (successeurs, libelles, depart) => {
   const parcourir = (aVisiter, vus, atteintes) => {
     const [noeud, ...reste] = aVisiter
-    if (noeud === undefined) return atteintes
+    if (noeud === undefined) {
+      return atteintes
+    }
     const suivants = (successeurs.get(noeud) ?? []).filter(
       (suivant) => !vus.has(suivant) && !suivant.includes('provider['),
     )
@@ -497,7 +500,9 @@ const morceauxClients = async () => {
     .filter((ligne) => EST_UN_MORCEAU_CLIENT.test(ligne))
     .map((ligne) => JSON.parse(ligne))
     .toArray()
-  if ((await fin) !== 0) throw new Error('next analyze export a échoué')
+  if ((await fin) !== 0) {
+    throw new Error('next analyze export a échoué')
+  }
   return [
     ...new Map(
       morceaux.map(({ route, filename, source_path, size }) => [

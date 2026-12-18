@@ -13,7 +13,9 @@ export const lireLUtilisateurAAjouter: LireLUtilisateurAAjouter = async (
     select: { email: true, mediateur: { select: { id: true } } },
   })
 
-  if (utilisateur === null) return null
+  if (utilisateur === null) {
+    return null
+  }
 
   return utilisateur.mediateur === null
     ? { type: 'NonMediateur' }

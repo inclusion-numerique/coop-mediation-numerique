@@ -25,7 +25,9 @@ const etat: {
 } = {}
 
 export const comptesRendusSemes = (): ComptesRendusSemes => {
-  if (!etat.comptesRendus) throw new Error('Aucun compte rendu semé')
+  if (!etat.comptesRendus) {
+    throw new Error('Aucun compte rendu semé')
+  }
   return etat.comptesRendus
 }
 
@@ -80,7 +82,9 @@ export const semerComptesRendus = async (): Promise<ComptesRendusSemes> => {
 After(async () => {
   const semé = etat.comptesRendus
   delete etat.comptesRendus
-  if (!semé) return
+  if (!semé) {
+    return
+  }
 
   await prismaClient.activite.deleteMany({
     where: { mediateurId: semé.mediateurId },
@@ -129,7 +133,9 @@ export const semerUnCraV1 = async (
 After(async () => {
   const semes = [...crasV1Semes]
   crasV1Semes.clear()
-  if (semes.length === 0) return
+  if (semes.length === 0) {
+    return
+  }
 
   await prismaClient.craConseillerNumeriqueV1.deleteMany({
     where: { id: { in: semes } },
@@ -185,7 +191,9 @@ export const semerUnAccompagnementDansLaCommune = async ({
 After(async () => {
   const semes = [...accompagnementsSemes]
   accompagnementsSemes.clear()
-  if (semes.length === 0) return
+  if (semes.length === 0) {
+    return
+  }
 
   const mediateurIds = semes.map(({ mediateurId }) => mediateurId)
 
@@ -217,7 +225,9 @@ type CoordinationsSemees = {
 }
 
 export const coordinationsSemees = (): CoordinationsSemees => {
-  if (!etat.coordinations) throw new Error('Aucune coordination semée')
+  if (!etat.coordinations) {
+    throw new Error('Aucune coordination semée')
+  }
   return etat.coordinations
 }
 
@@ -333,7 +343,9 @@ export const semerDesCoordinations = async (): Promise<CoordinationsSemees> => {
 After(async () => {
   const semees = etat.coordinations
   delete etat.coordinations
-  if (!semees) return
+  if (!semees) {
+    return
+  }
 
   const coordinateurIds = [semees.coordinateurId, semees.autreCoordinateurId]
   await prismaClient.activitesCoordinationTags.deleteMany({

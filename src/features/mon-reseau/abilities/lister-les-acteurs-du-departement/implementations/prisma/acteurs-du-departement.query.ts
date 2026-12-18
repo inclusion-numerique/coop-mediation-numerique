@@ -24,7 +24,9 @@ const normalisee = (expression: Prisma.Sql) =>
   Prisma.sql`NULLIF(regexp_replace(lower(unaccent(${expression})), '[\\s-]', '', 'g'), '')`
 
 const correspondA = (recherche: Search) => {
-  if (recherche === '') return Prisma.sql`TRUE`
+  if (recherche === '') {
+    return Prisma.sql`TRUE`
+  }
 
   const cherchee = normalisee(Prisma.sql`${recherche}`)
   return Prisma.sql`(
@@ -43,7 +45,9 @@ const CONDITION_DU_ROLE = {
 } as const
 
 const aLeRole = (role: FiltreRole | null) => {
-  if (role === null) return Prisma.sql`TRUE`
+  if (role === null) {
+    return Prisma.sql`TRUE`
+  }
   const cle: keyof typeof CONDITION_DU_ROLE = role
   return CONDITION_DU_ROLE[cle]
 }

@@ -36,13 +36,17 @@ export const lieuAFusionnerComboBox = (
   loadSuggestions: async (input) => {
     const rien = { items: [], recherche: input, enCours: false, nonAffiches: 0 }
 
-    if (input.length < rechercheMinimum) return rien
+    if (input.length < rechercheMinimum) {
+      return rien
+    }
 
     const resultat = await inject(RECHERCHER_UN_LIEU_A_FUSIONNER_ACTION_KEY)({
       recherche: input,
     })
 
-    if (!resultat.success) return rien
+    if (!resultat.success) {
+      return rien
+    }
 
     const items = resultat.data.structures
       .filter(({ id }) => !exclus.includes(id))

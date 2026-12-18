@@ -118,7 +118,9 @@ const accompagnementSuivi = (
 const atelierMixte = (
   modification: Partial<AtelierCollectif> = {},
 ): ActiviteConsultee => {
-  if (!anonymes.success) throw new Error(anonymes.error._tag)
+  if (!anonymes.success) {
+    throw new Error(anonymes.error._tag)
+  }
   return {
     activite: {
       _tag: 'Collectif',
@@ -593,7 +595,9 @@ describe('participants du détail d’un atelier', () => {
     saisie: Parameters<typeof participantsAnonymesDe>[0],
   ): AtelierCollectif['participants']['anonymes'] => {
     const resultat = participantsAnonymesDe(saisie)
-    if (!resultat.success) throw new Error(resultat.error._tag)
+    if (!resultat.success) {
+      throw new Error(resultat.error._tag)
+    }
     return resultat.data
   }
 

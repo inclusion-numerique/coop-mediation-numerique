@@ -21,7 +21,7 @@ export const auPanier =
   async (resultat: SuggestionAffichee): Promise<LieuAuPanier | null> => {
     const lieuCoop = resultat.structures.at(0)
 
-    if (lieuCoop)
+    if (lieuCoop) {
       return {
         id: lieuCoop.id,
         structureCartographieNationaleId: null,
@@ -32,10 +32,13 @@ export const auPanier =
         codePostal: resultat.codePostal,
         codeInsee: resultat.codeInsee,
       }
+    }
 
     const adresseBan = await geocoder(resultat)
 
-    if (!adresseBan) return null
+    if (!adresseBan) {
+      return null
+    }
 
     return {
       id: null,
@@ -54,16 +57,19 @@ export const auPanier =
   }
 
 export const memeLieu = (un: LieuAuPanier, autre: LieuAuPanier): boolean => {
-  if (un.id != null && autre.id != null) return un.id === autre.id
+  if (un.id != null && autre.id != null) {
+    return un.id === autre.id
+  }
 
   if (
     un.structureCartographieNationaleId != null &&
     autre.structureCartographieNationaleId != null
-  )
+  ) {
     return (
       un.structureCartographieNationaleId ===
       autre.structureCartographieNationaleId
     )
+  }
 
   return (
     un.nom === autre.nom &&
@@ -82,10 +88,13 @@ export const selectionner =
       siIndisponible('indisponible' as const),
     )
 
-    if (lieu === 'indisponible') return failure(SERVICE_ADRESSE_INDISPONIBLE)
+    if (lieu === 'indisponible') {
+      return failure(SERVICE_ADRESSE_INDISPONIBLE)
+    }
 
-    if (lieu == null)
+    if (lieu == null) {
       return failure(adresseNonVerifiableMessage(resultat, CREER_A_LA_MAIN))
+    }
 
     return lieux.some((present) => memeLieu(present, lieu))
       ? failure(`${lieu.nom} fait déjà partie de votre sélection.`)

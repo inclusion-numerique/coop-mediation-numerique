@@ -24,7 +24,9 @@ const contourDe =
     const { outlineStyle, outlineWidth, outlineOffset, position } =
       getComputedStyle(element, pseudoElement)
     const epaisseur = Number.parseFloat(outlineWidth)
-    if (outlineStyle === 'none' || epaisseur < EPAISSEUR_MINIMALE) return []
+    if (outlineStyle === 'none' || epaisseur < EPAISSEUR_MINIMALE) {
+      return []
+    }
 
     const cadre =
       pseudoElement === undefined
@@ -88,7 +90,9 @@ const rogne =
 
 export const defautDuContour = (element: Element): string | undefined => {
   const contours = contoursDe(element)
-  if (contours.length === 0) return 'sans contour de focus'
+  if (contours.length === 0) {
+    return 'sans contour de focus'
+  }
   return contours.every(({ cadre, porteur }) =>
     jusquAuDefilement(ancetres(porteur)).some(rogne(cadre)),
   )

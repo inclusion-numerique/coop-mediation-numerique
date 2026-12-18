@@ -9,7 +9,9 @@ import { PasAncienMembre, ToujoursMembre } from './errors'
 export const exigerAncienMembre = (
   adhesions: readonly Adhesion[],
 ): Result<readonly AdhesionArchivee[], ToujoursMembre | PasAncienMembre> => {
-  if (adhesionActive(adhesions) !== null) return failure(ToujoursMembre())
+  if (adhesionActive(adhesions) !== null) {
+    return failure(ToujoursMembre())
+  }
 
   const archivees = adhesions.filter(
     (adhesion): adhesion is AdhesionArchivee => adhesion.statut === 'Archivee',

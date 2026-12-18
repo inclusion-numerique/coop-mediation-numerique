@@ -31,7 +31,9 @@ export const RendreLeFocus = () => {
   useEffect(() => {
     const retenirLOuvreur = (event: Event) => {
       const modale = modaleDe(event)
-      if (modale === null) return
+      if (modale === null) {
+        return
+      }
       ouvreurs.current = avecOuvreur(document.activeElement)(
         ouvreurs.current,
         modale,
@@ -39,7 +41,9 @@ export const RendreLeFocus = () => {
     }
 
     const suivreLeFocus = ({ target }: FocusEvent) => {
-      if (!(target instanceof Element)) return
+      if (!(target instanceof Element)) {
+        return
+      }
       ouvreurs.current = modalesOuvertes().reduce(
         avecOuvreur(target),
         ouvreurs.current,
@@ -48,9 +52,13 @@ export const RendreLeFocus = () => {
 
     const rendreLeFocus = (event: Event) => {
       const modale = modaleDe(event)
-      if (modale === null) return
+      if (modale === null) {
+        return
+      }
       requestAnimationFrame(() => {
-        if (focusALaDerive(modale)) ouvreurs.current[modale.id]?.focus()
+        if (focusALaDerive(modale)) {
+          ouvreurs.current[modale.id]?.focus()
+        }
       })
     }
 

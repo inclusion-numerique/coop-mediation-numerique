@@ -50,7 +50,9 @@ const semerUnMediateur = async () => {
 }
 
 const semisCourant = (): Semis => {
-  if (!etat.semis) throw new Error('Aucun bénéficiaire semé')
+  if (!etat.semis) {
+    throw new Error('Aucun bénéficiaire semé')
+  }
   return etat.semis
 }
 
@@ -184,7 +186,9 @@ After(async () => {
   const seme = etat.semis
   etat.semis = undefined
   etat.abordees = []
-  if (!seme) return
+  if (!seme) {
+    return
+  }
   const mediateurIds = [...seme.mediateurIds]
   await prismaClient.accompagnement.deleteMany({
     where: { activite: { mediateurId: { in: mediateurIds } } },

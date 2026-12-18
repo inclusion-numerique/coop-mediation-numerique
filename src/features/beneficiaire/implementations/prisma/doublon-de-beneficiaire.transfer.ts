@@ -42,7 +42,9 @@ export const doublonLu = (
   maintenant: Date,
 ): DoublonLu => {
   const id = BeneficiaireId.safe(ligne.id)
-  if (id === null) return { doublon: null, invalides: ['id'] }
+  if (id === null) {
+    return { doublon: null, invalides: ['id'] }
+  }
   const doublon: DuplicateBeneficiaire = {
     id,
     nom: Nom.safe(ligne.nom),

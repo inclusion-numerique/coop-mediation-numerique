@@ -18,7 +18,9 @@ export const lireLePartant: LireLePartant = async (mediateurId) => {
       },
     },
   })
-  if (mediateur === null) return null
+  if (mediateur === null) {
+    return null
+  }
 
   const { user } = mediateur
   const email = Courriel.safe(user.email)

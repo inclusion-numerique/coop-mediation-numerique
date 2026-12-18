@@ -18,7 +18,9 @@ type Contexte = {
 const contexte: Contexte = {}
 
 const identifiantAuRegistre = async (): Promise<number> => {
-  if (contexte.detache !== undefined) return contexte.detache
+  if (contexte.detache !== undefined) {
+    return contexte.detache
+  }
 
   const { id } = await prismaClient.lieuInclusionRegistreMain.findUniqueOrThrow(
     {
@@ -80,7 +82,9 @@ After(async () => {
   const { detache } = contexte
   delete contexte.detache
   delete contexte.retrouve
-  if (detache === undefined) return
+  if (detache === undefined) {
+    return
+  }
 
   await prismaClient.lieuInclusionRegistreMain.deleteMany({
     where: { id: detache },

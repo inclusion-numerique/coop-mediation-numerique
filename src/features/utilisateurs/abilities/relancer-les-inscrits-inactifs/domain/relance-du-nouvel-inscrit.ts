@@ -16,7 +16,9 @@ export type RelanceDuNouvelInscrit = BienDemarrer | RelanceDuCompte
 export const relanceDuNouvelInscrit = (
   palier: PalierDeRelance,
 ): RelanceDuNouvelInscrit => {
-  if (palier === 7) return { _tag: 'BienDemarrer', palier }
+  if (palier === 7) {
+    return { _tag: 'BienDemarrer', palier }
+  }
   return {
     _tag: 'RelanceDuCompte',
     palier,

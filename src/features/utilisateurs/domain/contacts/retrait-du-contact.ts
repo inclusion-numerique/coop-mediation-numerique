@@ -18,19 +18,26 @@ export const retirerLeContactDesListes =
     readonly courriel: AdresseCourriel
   }): Promise<Result<RetraitDuContact, EchecTechnique>> => {
     const retrait = await retirerLeContactDeLaListe(courriel)
-    if (!retrait.success) return retrait
+    if (!retrait.success) {
+      return retrait
+    }
 
     const presence = await lireLaPresenceDuContact(courriel)
-    if (!presence.success) return presence
+    if (!presence.success) {
+      return presence
+    }
 
-    if (!estOrphelin(presence.data))
+    if (!estOrphelin(presence.data)) {
       return success({
         listeDesUtilisateurs: retrait.data,
         contact: { _tag: 'Conserve' },
       })
+    }
 
     const suppression = await supprimerLeContact(courriel)
-    if (!suppression.success) return suppression
+    if (!suppression.success) {
+      return suppression
+    }
 
     return success({
       listeDesUtilisateurs: retrait.data,

@@ -69,14 +69,17 @@ const classifyRestoreErrors = (
 // récupère pour l'analyser ; si l'échec n'a pas produit de stderr, c'est que pg_restore n'a même
 // pas tourné (binaire absent, fichier illisible) et on laisse remonter.
 const stderrOfFailure = (error: unknown): string | null => {
-  if (typeof error !== 'object' || error === null || !('stderr' in error))
+  if (typeof error !== 'object' || error === null || !('stderr' in error)) {
     return null
+  }
   const { stderr } = error
   return typeof stderr === 'string' && stderr !== '' ? stderr : null
 }
 
 const formatBytes = (bytes: number): string => {
-  if (bytes === 0) return '0 B'
+  if (bytes === 0) {
+    return '0 B'
+  }
   const units = ['B', 'KB', 'MB', 'GB', 'TB']
   const k = 1024
   const i = Math.floor(Math.log(bytes) / Math.log(k))
@@ -85,7 +88,9 @@ const formatBytes = (bytes: number): string => {
 }
 
 const formatDuration = (seconds: number): string => {
-  if (seconds < 60) return `${Math.round(seconds)}s`
+  if (seconds < 60) {
+    return `${Math.round(seconds)}s`
+  }
   if (seconds < 3600) {
     const minutes = Math.floor(seconds / 60)
     const secs = Math.round(seconds % 60)
@@ -235,7 +240,9 @@ const exportTermine = async (
   attentes = 0,
 ): Promise<SauvegardeExportee> => {
   const { download_url } = backup
-  if (download_url) return { ...backup, download_url }
+  if (download_url) {
+    return { ...backup, download_url }
+  }
   if (attentes > attenteMaximale) {
     throw new Error('Timeout waiting for backup export')
   }
@@ -391,7 +398,9 @@ const assertRestoreTargetIsNotProduction = ({
   productionDatabaseName: string
   confirmProduction?: string | undefined
 }): void => {
-  if (!targetLooksLikeProduction(databaseUrl, productionDatabaseName)) return
+  if (!targetLooksLikeProduction(databaseUrl, productionDatabaseName)) {
+    return
+  }
 
   const target = databaseNameFromUrl(databaseUrl)
   const host = new URL(databaseUrl).hostname
@@ -454,7 +463,9 @@ const restoreEntrepotBackup = async (
     ({ stderr }) => stderr,
     (error: unknown) => {
       const stderr = stderrOfFailure(error)
-      if (stderr === null) throw error
+      if (stderr === null) {
+        throw error
+      }
       return stderr
     },
   )
@@ -578,7 +589,7 @@ export const locallyRestoreLatestMainBackup = new Command(
             ? 'daily'
             : 'hourly'
       const sortedDates = [...groupedByDate.keys()].sort().reverse()
-      if (sortedDates.length > 0)
+      if (sortedDates.length > 0) {
         output(
           sortedDates
             .map((date) => {
@@ -591,6 +602,7 @@ export const locallyRestoreLatestMainBackup = new Command(
             })
             .join('\n'),
         )
+      }
       output(
         `\nTotal: ${elligibleBackups.length} backups across ${sortedDates.length} dates`,
       )

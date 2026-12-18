@@ -14,9 +14,12 @@ const profilDe = ({
   mediateurId,
   presentationVue,
 }: Visiteur): ProfilDAccueil | null => {
-  if (coordinateurId !== null) return { _tag: 'Coordinateur', coordinateurId }
-  if (mediateurId !== null)
+  if (coordinateurId !== null) {
+    return { _tag: 'Coordinateur', coordinateurId }
+  }
+  if (mediateurId !== null) {
     return { _tag: 'Mediateur', mediateurId, bienvenue: !presentationVue }
+  }
   return null
 }
 
@@ -28,10 +31,14 @@ export const consulterLAccueil =
     readonly utilisateurId: UtilisateurId
   }): Promise<Result<Accueil, EchecDeConsulterLAccueil>> => {
     const visiteur = await lireLeVisiteur({ utilisateurId })
-    if (visiteur === null) return failure(VisiteurIntrouvable())
+    if (visiteur === null) {
+      return failure(VisiteurIntrouvable())
+    }
 
     const profil = profilDe(visiteur)
-    if (profil === null) return failure(SansProfilDAccueil())
+    if (profil === null) {
+      return failure(SansProfilDAccueil())
+    }
 
     return success({ salutation: salutation(visiteur), profil })
   }

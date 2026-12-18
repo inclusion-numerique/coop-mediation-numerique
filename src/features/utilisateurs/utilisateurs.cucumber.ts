@@ -188,7 +188,9 @@ After(async () => {
   const aNettoyer = semes.comptes
   semes.comptes = []
 
-  if (aNettoyer.length === 0) return
+  if (aNettoyer.length === 0) {
+    return
+  }
 
   const utilisateurs = aNettoyer.map(({ userId }) => userId)
   const parUtilisateur = { userId: { in: utilisateurs } }
@@ -303,7 +305,9 @@ After(async () => {
   const userIds = inactifs.comptes.map(({ userId }) => userId)
   inactifs.comptes = []
 
-  if (userIds.length === 0) return
+  if (userIds.length === 0) {
+    return
+  }
 
   await prismaClient.mediateur.deleteMany({
     where: { userId: { in: userIds } },
@@ -483,8 +487,9 @@ export const semerUnCompteDeListe = async (
       },
       select: { id: true },
     })
-    if (compte.coordinateur.aUneEquipe)
+    if (compte.coordinateur.aUneEquipe) {
       await semerUnMediateurCoordonne(coordinateur.id, compte.marqueur)
+    }
   }
 
   const avecEmploi = compte.employeuseId != null || compte.conseillerNumerique
@@ -517,7 +522,7 @@ export const semerUnCompteDeListe = async (
     })
   }
 
-  if (personne && avecContrats)
+  if (personne && avecContrats) {
     await prismaClient.contratMain.createMany({
       data: (compte.contrats ?? []).map(({ debut, fin, rupture }) => ({
         personneId: personne.id,
@@ -526,13 +531,15 @@ export const semerUnCompteDeListe = async (
         dateRupture: rupture,
       })),
     })
+  }
 
-  if (compte.avecUnBeneficiaire && mediateur)
+  if (compte.avecUnBeneficiaire && mediateur) {
     await prismaClient.beneficiaire.create({
       data: { mediateurId: mediateur.id, prenom: 'Paul', nom: 'Durand' },
     })
+  }
 
-  if (compte.avecUneActiviteSupprimee && mediateur)
+  if (compte.avecUneActiviteSupprimee && mediateur) {
     await prismaClient.activite.create({
       data: {
         mediateurId: mediateur.id,
@@ -546,6 +553,7 @@ export const semerUnCompteDeListe = async (
         suppression: new Date(),
       },
     })
+  }
 
   const employeuseDesActivites =
     compte.activites && mediateur
@@ -554,7 +562,7 @@ export const semerUnCompteDeListe = async (
         )
       : null
 
-  if (compte.activites && mediateur && employeuseDesActivites !== null)
+  if (compte.activites && mediateur && employeuseDesActivites !== null) {
     await prismaClient.activite.createMany({
       data: compte.activites.map(
         ({ date, supprimeeLe, conseillerNumerique = false }) => ({
@@ -569,8 +577,9 @@ export const semerUnCompteDeListe = async (
         }),
       ),
     })
+  }
 
-  if (compte.lieuId && mediateur)
+  if (compte.lieuId && mediateur) {
     await prismaClient.mediateurEnActivite.create({
       data: {
         mediateurId: mediateur.id,
@@ -578,6 +587,7 @@ export const semerUnCompteDeListe = async (
         debut: new Date('2026-01-01'),
       },
     })
+  }
 
   return userId
 }
@@ -589,7 +599,9 @@ After(async () => {
   listes.adresses = []
   listes.lieux = []
 
-  if (utilisateurs.length === 0) return
+  if (utilisateurs.length === 0) {
+    return
+  }
 
   const parUtilisateur = { userId: { in: [...utilisateurs] } }
 

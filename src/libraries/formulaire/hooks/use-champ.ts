@@ -8,7 +8,9 @@ export const useChamp = <T>() => {
 
   const garderLErreurDEnvoi = () => {
     const { errorMap, errorSourceMap } = state.meta
-    if (errorMap.onSubmit === undefined) return
+    if (errorMap.onSubmit === undefined) {
+      return
+    }
 
     setMeta((meta) => ({
       ...meta,

@@ -183,8 +183,9 @@ const BeneficiaireForm = <TCode extends string = never>({
   )
 
   const eraseTelephoneIfNeeded = ({ value }: { value?: boolean | null }) => {
-    if (value === true && form.getFieldValue('telephone'))
+    if (value === true && form.getFieldValue('telephone')) {
       form.setFieldValue('telephone', null)
+    }
   }
 
   const deriveTrancheAge = ({
@@ -201,8 +202,9 @@ const BeneficiaireForm = <TCode extends string = never>({
     if (
       trancheAgeFromAnnee &&
       form.getFieldValue('trancheAge') !== trancheAgeFromAnnee
-    )
+    ) {
       form.setFieldValue('trancheAge', trancheAgeFromAnnee)
+    }
   }
 
   useEffect(() => {
@@ -215,8 +217,9 @@ const BeneficiaireForm = <TCode extends string = never>({
     if (
       trancheAgeFromAnnee &&
       form.getFieldValue('trancheAge') !== trancheAgeFromAnnee
-    )
+    ) {
       form.setFieldValue('trancheAge', trancheAgeFromAnnee)
+    }
   }, [form])
 
   return (

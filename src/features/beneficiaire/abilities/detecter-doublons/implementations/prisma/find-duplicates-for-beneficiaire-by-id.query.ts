@@ -16,7 +16,9 @@ export const findDuplicatesForBeneficiaireById: DetecterLesDoublons = async ({
     select: { nom: true, prenom: true, telephone: true, email: true },
   })
 
-  if (!beneficiaire) return []
+  if (!beneficiaire) {
+    return []
+  }
 
   return findDuplicatesForBeneficiaire({
     beneficiaire: {

@@ -71,7 +71,9 @@ const semerUneActivite = (
   })
 
 const semisCourant = (): Semis => {
-  if (!etat.semis) throw new Error('Aucun médiateur semé')
+  if (!etat.semis) {
+    throw new Error('Aucun médiateur semé')
+  }
   return etat.semis
 }
 
@@ -226,7 +228,9 @@ After(async () => {
   const seme = etat.semis
   delete etat.semis
   delete etat.chronologie
-  if (!seme) return
+  if (!seme) {
+    return
+  }
   const mediateurs = await prismaClient.mediateur.findMany({
     where: { userId: { in: seme.userIds } },
     select: { id: true },

@@ -22,7 +22,9 @@ const parIdentifiantCarto = async (
 ): Promise<number | null> => {
   const identifiant = identifiantCarto(lieu)
 
-  if (identifiant == null) return null
+  if (identifiant == null) {
+    return null
+  }
 
   const porteur = await transaction.lieuInclusionRegistreMain.findUnique({
     where: { structureCartographieNationaleId: identifiant },
@@ -42,7 +44,9 @@ const parCorrelationDAdresse = async (
 ): Promise<number | null> => {
   const adresse = lieu.fiche.adresse
 
-  if (adresse?.code_insee == null) return null
+  if (adresse?.code_insee == null) {
+    return null
+  }
 
   const inscriptions = await transaction.lieuInclusionRegistreMain.findMany({
     where: auMemeEndroit(adresse.code_insee, adresse.code_postal),

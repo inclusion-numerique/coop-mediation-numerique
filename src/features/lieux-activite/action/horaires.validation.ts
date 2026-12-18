@@ -27,21 +27,25 @@ const DemiJournee = z
     isOpen: z.boolean(),
   })
   .superRefine(({ isOpen, startTime, endTime }, contexte) => {
-    if (!isOpen) return
+    if (!isOpen) {
+      return
+    }
 
-    if (startTime == null)
+    if (startTime == null) {
       contexte.addIssue({
         code: 'custom',
         message: 'À renseigner',
         path: ['startTime'],
       })
+    }
 
-    if (endTime == null)
+    if (endTime == null) {
       contexte.addIssue({
         code: 'custom',
         message: 'À renseigner',
         path: ['endTime'],
       })
+    }
   })
 
 const Journee = z.object({ am: DemiJournee, pm: DemiJournee })

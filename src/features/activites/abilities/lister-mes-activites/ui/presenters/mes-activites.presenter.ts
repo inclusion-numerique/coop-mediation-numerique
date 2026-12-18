@@ -68,10 +68,11 @@ export const joursDeLaListe = (
   }, [])
 
 export const titreDuDecompte = (nombre: number, filtree: boolean): string => {
-  if (nombre === 0)
+  if (nombre === 0) {
     return filtree
       ? 'Aucune activité ne correspond à votre recherche'
       : 'Aucune activité enregistrée'
+  }
   const activites = pluriel(nombre, 'activité', 'activités')
   return filtree
     ? `${nombre} ${activites} ${pluriel(nombre, 'correspond', 'correspondent')} à votre recherche`

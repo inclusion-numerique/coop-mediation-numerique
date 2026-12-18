@@ -75,8 +75,9 @@ const effacerALEcheance = (
   situation: SituationDeRelance,
   maintenant: Date,
 ): ActionDeRelance => {
-  if (situation.suppressionAnnoncee === null)
+  if (situation.suppressionAnnoncee === null) {
     return avertir(situation, maintenant)
+  }
   return maintenant.getTime() >= situation.suppressionAnnoncee.getTime()
     ? { _tag: 'Effacer' }
     : { _tag: 'Rien' }
@@ -131,7 +132,9 @@ export const actionDeRelance = (
   situation: SituationDeRelance,
   maintenant: Date,
 ): ActionDeRelance => {
-  if (situation.aProduit) return { _tag: 'Rien' }
+  if (situation.aProduit) {
+    return { _tag: 'Rien' }
+  }
 
   const jours = (maintenant.getTime() - situation.depuis.getTime()) / UN_JOUR
 
@@ -140,7 +143,9 @@ export const actionDeRelance = (
       jours > apresJours && relancesAttendues.includes(situation.relance),
   )
 
-  if (regle !== undefined) return regle.action(situation, maintenant)
+  if (regle !== undefined) {
+    return regle.action(situation, maintenant)
+  }
 
   return jours <= DELAI_DE_REINITIALISATION && situation.relance !== 'Aucune'
     ? { _tag: 'Reinitialiser' }
@@ -153,11 +158,14 @@ type ActionANoter = Extract<
 >
 
 export const relanceApres = (action: ActionANoter): Relance => {
-  if (action._tag === 'Relancer')
+  if (action._tag === 'Relancer') {
     return Relance(
       action.palier === 7 ? 'J7' : action.palier === 30 ? 'J30' : 'J60',
     )
-  if (action._tag === 'Avertir') return Relance('AvertissementJ90')
+  }
+  if (action._tag === 'Avertir') {
+    return Relance('AvertissementJ90')
+  }
   return Relance('Aucune')
 }
 

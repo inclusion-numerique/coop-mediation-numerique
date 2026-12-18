@@ -27,17 +27,20 @@ const entreDeuxReperes = (
   const masquees = pages.slice(debut + 1, fin)
   const dejaAbregees = [pages[debut], pages[fin]].some(estUneEllipse)
 
-  if (masquees.length === 1 && !dejaAbregees)
+  if (masquees.length === 1 && !dejaAbregees) {
     return masquees.map((page) => ({
       cle: cleDe(page),
       page,
       quand: 'toujours',
     }))
+  }
 
   const enLarge = masquees.map(
     (page): PageAffichee => ({ cle: cleDe(page), page, quand: 'large' }),
   )
-  if (masquees.length === 0 || dejaAbregees) return enLarge
+  if (masquees.length === 0 || dejaAbregees) {
+    return enLarge
+  }
 
   const cle = `abrege-${debut}`
   return [...enLarge, { cle, page: { ellipse: cle }, quand: 'etroite' }]

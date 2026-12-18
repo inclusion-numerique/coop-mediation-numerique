@@ -153,16 +153,23 @@ export const GET = async (
     empreinteDeSessionDesCookies(request.cookies),
   )
 
-  if (!administrateur) return new Response('Unauthorized', { status: 401 })
-  if (administrateur.role !== 'Admin')
+  if (!administrateur) {
+    return new Response('Unauthorized', { status: 401 })
+  }
+  if (administrateur.role !== 'Admin') {
     return new Response('Forbidden', { status: 403 })
+  }
 
   const utilisateurId = UtilisateurId.safe((await params).id)
-  if (utilisateurId === null) return new Response('Not found', { status: 404 })
+  if (utilisateurId === null) {
+    return new Response('Not found', { status: 404 })
+  }
 
   const user = await utilisateurDeLaSessionParId(utilisateurId)
   const perimetre = perimetreDeLUtilisateur(user)
-  if (perimetre === null) return new Response('Not found', { status: 404 })
+  if (perimetre === null) {
+    return new Response('Not found', { status: 404 })
+  }
 
   const workbook = classeurDesStatistiques(
     entreeDuClasseur({

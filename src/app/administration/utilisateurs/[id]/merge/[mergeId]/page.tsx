@@ -28,7 +28,9 @@ const Page = async (props: {
     sourceId: UtilisateurId.safe(mergeId),
     cibleId: UtilisateurId.safe(id),
   })
-  if (!apercu.success) notFound()
+  if (!apercu.success) {
+    notFound()
+  }
 
   return (
     <ActionBinder

@@ -46,11 +46,15 @@ export const fusionnerDesLieux =
     const fiches = await fichesAFusionner([source, cible])
     const deLaSource = ficheDe(fiches, source)
 
-    if (deLaSource === undefined) return failure(LieuIntrouvable(source))
+    if (deLaSource === undefined) {
+      return failure(LieuIntrouvable(source))
+    }
 
     const deLaCible = ficheDe(fiches, cible)
 
-    if (deLaCible === undefined) return failure(LieuIntrouvable(cible))
+    if (deLaCible === undefined) {
+      return failure(LieuIntrouvable(cible))
+    }
 
     const fusion: FusionDeLieux = {
       source,

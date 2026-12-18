@@ -41,12 +41,15 @@ export const GET = async (request: NextRequest) => {
 
   const empreinte = empreinteDeSessionDesCookies(request.cookies)
 
-  if (!empreinte) return redirectionVers(retour)
+  if (!empreinte) {
+    return redirectionVers(retour)
+  }
 
   await supprimerSession(empreinte)
 
-  if (!connexionParProConnect())
+  if (!connexionParProConnect()) {
     return fermerLaSessionDuNavigateur(redirectionVers(retour))
+  }
 
   const state = stateAleatoire()
   const reponse = fermerLaSessionDuNavigateur(

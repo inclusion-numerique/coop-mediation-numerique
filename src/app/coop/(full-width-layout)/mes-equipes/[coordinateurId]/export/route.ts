@@ -18,12 +18,16 @@ export const GET = async (
   { params }: { params: Promise<{ coordinateurId: string }> },
 ) => {
   const coordinateurId = CoordinateurId.safe((await params).coordinateurId)
-  if (coordinateurId === null) return new Response('Not found', { status: 404 })
+  if (coordinateurId === null) {
+    return new Response('Not found', { status: 404 })
+  }
 
   const user = await utilisateurDeLaSessionOuverte(
     empreinteDeSessionDesCookies(request.cookies),
   )
-  if (!user) return new Response('Unauthorized', { status: 401 })
+  if (!user) {
+    return new Response('Unauthorized', { status: 401 })
+  }
 
   const maintenant = new Date()
   const criteres = criteresDeLEquipe(new URL(request.url).searchParams)
@@ -45,7 +49,9 @@ export const GET = async (
     maintenant,
   })
 
-  if (!membres.success) return new Response('Forbidden', { status: 403 })
+  if (!membres.success) {
+    return new Response('Forbidden', { status: 403 })
+  }
 
   const donnees = await classeurDesMembresAvec(membreExporte)({
     membres: membres.data,

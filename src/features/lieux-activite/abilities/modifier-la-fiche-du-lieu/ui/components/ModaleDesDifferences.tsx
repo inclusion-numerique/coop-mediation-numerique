@@ -32,13 +32,17 @@ const Valeur = ({
   valeur: ValeurAffichee
   enColonnes: boolean
 }) => {
-  if (valeur._tag === 'Absente')
+  if (valeur._tag === 'Absente') {
     return <i className="fr-text-mention--grey">Non renseigné</i>
+  }
 
-  if (valeur._tag === 'Texte') return valeur.texte
+  if (valeur._tag === 'Texte') {
+    return valeur.texte
+  }
 
-  if (valeur._tag === 'Horaires')
+  if (valeur._tag === 'Horaires') {
     return <HorairesDOuverture horaires={valeur.osm} />
+  }
 
   return (
     <ul

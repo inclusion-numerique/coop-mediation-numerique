@@ -152,16 +152,24 @@ const repondre = (requete: IncomingMessage, reponse: ServerResponse) => {
   const url = new URL(requete.url ?? '/', origine)
   const route = `${requete.method} ${url.pathname}`
 
-  if (route === 'GET /api/v2/.well-known/openid-configuration')
+  if (route === 'GET /api/v2/.well-known/openid-configuration') {
     return decrireLeFournisseur(reponse)
-  if (route === 'GET /api/v2/jwks') return publierLesCles(reponse)
-  if (route === 'GET /api/v2/authorize')
+  }
+  if (route === 'GET /api/v2/jwks') {
+    return publierLesCles(reponse)
+  }
+  if (route === 'GET /api/v2/authorize') {
     return autoriser(url.searchParams, reponse)
-  if (route === 'POST /api/v2/token') return delivrerLesJetons(requete, reponse)
-  if (route === 'GET /api/v2/userinfo')
+  }
+  if (route === 'POST /api/v2/token') {
+    return delivrerLesJetons(requete, reponse)
+  }
+  if (route === 'GET /api/v2/userinfo') {
     return decrireLUtilisateur(requete, reponse)
-  if (route === 'GET /api/v2/session/end')
+  }
+  if (route === 'GET /api/v2/session/end') {
     return terminerLaSession(url.searchParams, reponse)
+  }
 
   reponse.writeHead(404)
   reponse.end()

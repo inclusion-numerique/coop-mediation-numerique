@@ -23,7 +23,9 @@ const scenario: {
 } = { cartographie: [], suggestions: [] }
 
 const lieuATrouver = (): string => {
-  if (scenario.lieuATrouver == null) throw new Error('Aucun lieu à trouver')
+  if (scenario.lieuATrouver == null) {
+    throw new Error('Aucun lieu à trouver')
+  }
   return scenario.lieuATrouver
 }
 
@@ -133,7 +135,9 @@ After(async () => {
   delete scenario.lieuATrouver
   scenario.cartographie = []
   scenario.suggestions = []
-  if (id == null) return
+  if (id == null) {
+    return
+  }
 
   await prismaClient.lieuInclusion.deleteMany({ where: { id } })
 })

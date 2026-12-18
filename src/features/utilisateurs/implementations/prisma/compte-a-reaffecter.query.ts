@@ -38,7 +38,9 @@ export const compteAReaffecter = async (
     },
   })
 
-  if (row === null) return null
+  if (row === null) {
+    return null
+  }
 
   return {
     id,

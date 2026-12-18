@@ -24,13 +24,19 @@ export const usurperUnUtilisateur =
     readonly empreinteDeSession: string
     readonly portee: PorteeUsurpation
   }): Promise<Result<UsurpationOuverte, EchecDUsurperUnUtilisateur>> => {
-    if (utilisateurId === null) return failure(UtilisateurIntrouvable())
+    if (utilisateurId === null) {
+      return failure(UtilisateurIntrouvable())
+    }
 
     const cible = await lireLaCible(utilisateurId)
-    if (cible === null) return failure(UtilisateurIntrouvable())
+    if (cible === null) {
+      return failure(UtilisateurIntrouvable())
+    }
 
     const autorisation = autoriserUsurpation(cible, portee)
-    if (!autorisation.success) return autorisation
+    if (!autorisation.success) {
+      return autorisation
+    }
 
     await ouvrirLUsurpation({
       empreinteDeSession,

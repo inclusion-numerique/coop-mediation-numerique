@@ -26,11 +26,15 @@ const loadSuggestions = async (
 ): Promise<{ items: SuggestionAffichee[] } & RechercheLieuAAjouter> => {
   const rien = { items: [], recherche: input, enCours: false, nonAffiches: 0 }
 
-  if (input.length < rechercheMinimum) return { ...rien, enEchec: false }
+  if (input.length < rechercheMinimum) {
+    return { ...rien, enEchec: false }
+  }
 
   const resultat = await inject(RECHERCHER_DES_LIEUX_KEY)({ recherche: input })
 
-  if (!resultat.success) return { ...rien, enEchec: true }
+  if (!resultat.success) {
+    return { ...rien, enEchec: true }
+  }
 
   const { structures, matchesCount } = suggestionsAffichees(resultat.data)
 

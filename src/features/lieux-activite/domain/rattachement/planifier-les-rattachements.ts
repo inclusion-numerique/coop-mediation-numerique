@@ -86,31 +86,36 @@ export const planifierLesRattachements =
     ): Promise<Result<Plan, LieuIntrouvable>> => {
       const etat = estExistant(lieu) ? await etatDuLieu(lieu.id) : null
 
-      if (estExistant(lieu) && etat?._tag === 'Actif')
+      if (estExistant(lieu) && etat?._tag === 'Actif') {
         return ajouter(plan, { _tag: 'LieuActif', id: lieu.id }, plan.prevus)
+      }
 
       const porteur =
         lieu.structureCartographieNationaleId == null
           ? null
           : await lieuPorteurDeLaCarto(lieu.structureCartographieNationaleId)
 
-      if (porteur !== null)
+      if (porteur !== null) {
         return ajouter(plan, { _tag: 'LieuActif', id: porteur }, plan.prevus)
+      }
 
-      if (estExistant(lieu) && etat?._tag === 'Inactif')
+      if (estExistant(lieu) && etat?._tag === 'Inactif') {
         return ajouter(
           plan,
           { _tag: 'LieuARelever', id: lieu.id },
           releve(plan.prevus, lieu.id),
         )
+      }
 
-      if (estExistant(lieu)) return failure(LieuIntrouvable(lieu.id))
+      if (estExistant(lieu)) {
+        return failure(LieuIntrouvable(lieu.id))
+      }
 
       const lieuCarto = lieuDeLaCarto(lieu, structuresCarto)
       const aReconnaitre = lieuAReconnaitre(lieu, lieuCarto)
       const connu = await reconnaitre({ aReconnaitre, prevus: plan.prevus })
 
-      if (connu !== null)
+      if (connu !== null) {
         return ajouter(
           plan,
           connu,
@@ -118,6 +123,7 @@ export const planifierLesRattachements =
             ? releve(plan.prevus, connu.id)
             : plan.prevus,
         )
+      }
 
       const id = nouvelIdentifiantDeLieu()
 

@@ -442,7 +442,9 @@ After(async () => {
   delete contexte.autre
   delete contexte.demandeur
   delete contexte.exporte
-  if (userIds.length === 0) return
+  if (userIds.length === 0) {
+    return
+  }
   const mediateurIds = (
     await prismaClient.mediateur.findMany({
       where: { userId: { in: [...userIds] } },

@@ -81,7 +81,9 @@ const infosDe = (activite: ActiviteDeCoordination): readonly string[] => [
 export const dureeLisible = (duree: DureeEnMinutes): string => {
   const heures = Math.floor(duree / 60)
   const minutes = duree % 60
-  if (heures === 0) return `${minutes}min`
+  if (heures === 0) {
+    return `${minutes}min`
+  }
   return minutes === 0 ? `${heures}h` : `${heures}h${minutes}`
 }
 
@@ -202,8 +204,9 @@ const parJour = (
   }, [])
 
 const titreDeLaListe = (total: number, filtre: boolean): string => {
-  if (total === 0 && filtre)
+  if (total === 0 && filtre) {
     return 'Aucune activité ne correspond à votre recherche'
+  }
   return filtre
     ? `${total} ${pluriel(total, 'activité correspond', 'activités correspondent')} à votre recherche`
     : `${total} ${pluriel(total, 'activité enregistrée', 'activités enregistrées')}`

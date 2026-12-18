@@ -27,7 +27,9 @@ export const metadata: Metadata = {
 const MonProfil = async () => {
   const user = await authenticateUser()
 
-  if (!user) return redirect('/')
+  if (!user) {
+    return redirect('/')
+  }
 
   const visibles = sectionsDuProfil({
     coordinateur: user.coordinateur !== null,

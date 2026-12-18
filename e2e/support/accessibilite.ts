@@ -111,7 +111,9 @@ export const defautsDAccessibilite = () =>
 export const defautsSurPetitEcran = () =>
   cy.document().then((document) => {
     const texteNormal = debordement(document)
-    if (texteNormal.length > 0) return texteNormal
+    if (texteNormal.length > 0) {
+      return texteNormal
+    }
     espacerLeTexte(document)
     return debordement(document)
   })

@@ -76,7 +76,9 @@ const communes = async (
 
 const departementLu = (code: string): Departement => {
   const departement = departementDuCode(code)
-  if (!departement.success) throw new Error(`Département inconnu : ${code}`)
+  if (!departement.success) {
+    throw new Error(`Département inconnu : ${code}`)
+  }
   return departement.data
 }
 

@@ -12,7 +12,9 @@ const filter = (node: Element) =>
 
 const downloadCapture =
   (captureName: string, includeDate: boolean) => (blob: Blob | null) => {
-    if (!blob) return
+    if (!blob) {
+      return
+    }
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
@@ -49,7 +51,9 @@ export const CaptureButton = ({
 }: CaptureButtonProps) => {
   const telecharger = async (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
-    if (!captureRef.current) return
+    if (!captureRef.current) {
+      return
+    }
     const canvas = await sansLesElementsExclus(captureRef.current)
     canvas.toBlob(downloadCapture(captureName, includeDate), 'image/png', 1.0)
   }

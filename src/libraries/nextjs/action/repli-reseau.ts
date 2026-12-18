@@ -15,7 +15,9 @@ export const avecRepliReseau =
     try {
       return await action(...args)
     } catch (erreur: unknown) {
-      if (estUneInterruptionDeNext(erreur)) throw erreur
+      if (estUneInterruptionDeNext(erreur)) {
+        throw erreur
+      }
       return ServerActionError<TCode>(
         estUneActionInconnueDuServeur(erreur)
           ? 'VersionPerimee'

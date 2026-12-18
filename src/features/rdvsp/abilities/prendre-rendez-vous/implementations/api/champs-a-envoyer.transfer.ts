@@ -27,7 +27,9 @@ export type ChampsAEnvoyerSimples = {
 const communeExterne = (
   commune: ChampsAEnvoyerSimples['commune'],
 ): CommuneUsager | null => {
-  if (commune === undefined) return null
+  if (commune === undefined) {
+    return null
+  }
 
   const codeInsee = CodeInseeExterne.safe(commune.codeInsee)
   return codeInsee === null

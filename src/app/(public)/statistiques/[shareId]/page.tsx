@@ -135,7 +135,9 @@ const Page = async ({ params, searchParams }: PageProps) => {
   const partage = await resoudreUnLienDePartage({ lirePartage: lireLePartage })(
     { lien: LienDePartageId.safe(shareId) },
   )
-  if (!partage.success) return notFound()
+  if (!partage.success) {
+    return notFound()
+  }
 
   const user = utilisateurDuPartage(
     partage.data.proprietaire,
@@ -143,7 +145,9 @@ const Page = async ({ params, searchParams }: PageProps) => {
   )
 
   const perimetre = perimetreDeLUtilisateur(user)
-  if (perimetre === null) return notFound()
+  if (perimetre === null) {
+    return notFound()
+  }
 
   const lues = filtresDesStatistiques.charger(parametres)
   const valeurs = { ...lues, au: lues.au ?? new Date() }

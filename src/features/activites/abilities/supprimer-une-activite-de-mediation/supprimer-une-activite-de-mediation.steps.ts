@@ -109,13 +109,17 @@ const semerDesAnonymes = (mediateurId: string, nombre: number) =>
   )
 
 const semisCourant = (): Semis => {
-  if (!etat.semis) throw new Error('Aucune activité de médiation semée')
+  if (!etat.semis) {
+    throw new Error('Aucune activité de médiation semée')
+  }
   return etat.semis
 }
 
 const activiteSemee = (libelle: string): string => {
   const id = semisCourant().activites[libelle]
-  if (id === undefined) throw new Error(`Aucune activité « ${libelle} »`)
+  if (id === undefined) {
+    throw new Error(`Aucune activité « ${libelle} »`)
+  }
   return id
 }
 
@@ -250,7 +254,9 @@ const semerUnSuiviAccompagne = async (
 ) => {
   const contexte = await semerLeContexte()
   const [suivi] = await semerDesSuivis(contexte.auteur.mediateurId, 1)
-  if (suivi === undefined) throw new Error('Aucun bénéficiaire semé')
+  if (suivi === undefined) {
+    throw new Error('Aucun bénéficiaire semé')
+  }
   const activites = await Promise.all(
     accompagnements.map(async ({ libelle, ...accompagnement }) => [
       libelle,
@@ -470,7 +476,9 @@ After(async () => {
   const seme = etat.semis
   delete etat.semis
   delete etat.resultat
-  if (!seme) return
+  if (!seme) {
+    return
+  }
 
   const mediateurIds = [seme.auteur.mediateurId, seme.autre.mediateurId]
   const activiteIds = Object.values(seme.activites)

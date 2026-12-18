@@ -34,15 +34,18 @@ export const retirerUnMediateurDuLieu =
       coordonneLeMediateurRetire: auteur.coordonneLeMediateurRetire,
     })
 
-    if (!peutRetirer(qui)) return failure(RetraitNonAutorise(mediateurId))
+    if (!peutRetirer(qui)) {
+      return failure(RetraitNonAutorise(mediateurId))
+    }
 
     const rattachement = await trouverLeRattachementEnCours({
       mediateurId,
       lieuId,
     })
 
-    if (rattachement == null)
+    if (rattachement == null) {
       return failure(PasEnActiviteSurCeLieu(mediateurId, lieuId))
+    }
 
     const retrait: RetraitDuLieu = {
       fin: { id: rattachement.id, par: auteur.userId, maintenant },
@@ -56,7 +59,9 @@ export const retirerUnMediateurDuLieu =
         : null,
     }
 
-    if (retrait.avis !== null) await envoyerLeRetraitDuLieu(retrait.avis)
+    if (retrait.avis !== null) {
+      await envoyerLeRetraitDuLieu(retrait.avis)
+    }
 
     await terminerLeRattachement(retrait.fin)
 

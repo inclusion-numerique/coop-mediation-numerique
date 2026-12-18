@@ -125,7 +125,9 @@ export const ComboBox = <TItem, TPayload extends object>({
       inputValue: string
       type: UseComboboxStateChangeTypes
     }): Promise<void> => {
-      if (CHANGEMENTS_PAR_SELECTION.has(type)) return
+      if (CHANGEMENTS_PAR_SELECTION.has(type)) {
+        return
+      }
       setEtat(
         saisieEnCours<TItem, Partial<TPayload>>(
           inputValue,
@@ -143,9 +145,12 @@ export const ComboBox = <TItem, TPayload extends object>({
     items,
     itemToString,
     onSelectedItemChange: ({ selectedItem, type }) => {
-      if (selectedItem != null && SELECTIONS_PAR_L_UTILISATEUR.has(type))
+      if (selectedItem != null && SELECTIONS_PAR_L_UTILISATEUR.has(type)) {
         onSelect?.(selectedItem)
-      if (!clearOnSelect) return
+      }
+      if (!clearOnSelect) {
+        return
+      }
       setInputValue('')
       setItems(defaultItems)
     },

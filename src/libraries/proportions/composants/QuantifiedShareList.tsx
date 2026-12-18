@@ -9,7 +9,9 @@ const orderQuantifiedShares = (
   quantifiedShares: QuantifiedShare[],
   order?: 'asc' | 'desc' | undefined,
 ) => {
-  if (!order) return quantifiedShares
+  if (!order) {
+    return quantifiedShares
+  }
   return quantifiedShares.toSorted((a, b) => {
     if (a.count > b.count) {
       return order === 'asc' ? 1 : -1

@@ -36,7 +36,9 @@ const rejoindreLOngletActif = ({
   target,
   currentTarget,
 }: FocusEvent<HTMLDivElement>) => {
-  if (target !== currentTarget) return
+  if (target !== currentTarget) {
+    return
+  }
   currentTarget
     .querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')
     ?.focus()

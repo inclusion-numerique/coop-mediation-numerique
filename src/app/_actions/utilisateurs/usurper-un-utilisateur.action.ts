@@ -183,7 +183,9 @@ export const usurperUnUtilisateurAction = actionBuilder(
         ),
       })
 
-      if (!resultat.success) return resultat
+      if (!resultat.success) {
+        return resultat
+      }
 
       const { cible } = resultat.data
 

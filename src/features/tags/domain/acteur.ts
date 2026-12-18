@@ -27,10 +27,15 @@ export const role = (
   mediateurId: MediateurId | null,
   coordinateurId: CoordinateurId | null,
 ): Role => {
-  if (mediateurId !== null && coordinateurId !== null)
+  if (mediateurId !== null && coordinateurId !== null) {
     return { _tag: 'MediateurEtCoordinateur', mediateurId, coordinateurId }
-  if (mediateurId !== null) return { _tag: 'Mediateur', mediateurId }
-  if (coordinateurId !== null) return { _tag: 'Coordinateur', coordinateurId }
+  }
+  if (mediateurId !== null) {
+    return { _tag: 'Mediateur', mediateurId }
+  }
+  if (coordinateurId !== null) {
+    return { _tag: 'Coordinateur', coordinateurId }
+  }
   return { _tag: 'SansRole' }
 }
 

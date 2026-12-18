@@ -86,7 +86,9 @@ After(async () => {
   const aSupprimer = communes.semees
   communes.semees = []
   communes.proposees = []
-  if (aSupprimer.length === 0) return
+  if (aSupprimer.length === 0) {
+    return
+  }
   await prismaClient.adresseMain.deleteMany({
     where: { id: { in: [...aSupprimer] } },
   })

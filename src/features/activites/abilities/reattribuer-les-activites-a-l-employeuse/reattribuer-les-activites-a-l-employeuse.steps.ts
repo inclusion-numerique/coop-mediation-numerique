@@ -24,7 +24,9 @@ const etat: {
 } = { employeuses: new Map(), adresses: [] }
 
 const mediateurSeme = async () => {
-  if (etat.mediateur) return etat.mediateur
+  if (etat.mediateur) {
+    return etat.mediateur
+  }
   const userId = v4()
   await prismaClient.user.create({
     data: { id: userId, email: `reattribution-${userId}@example.com` },
@@ -39,7 +41,9 @@ const mediateurSeme = async () => {
 
 const employeuseNommee = async (nom: string): Promise<number> => {
   const existante = etat.employeuses.get(nom)
-  if (existante !== undefined) return existante
+  if (existante !== undefined) {
+    return existante
+  }
   const adresse = await prismaClient.adresseMain.create({
     data: {
       codePostal: '69001',
@@ -164,7 +168,9 @@ After(async () => {
   delete etat.reattribution
   etat.employeuses.clear()
   etat.adresses = []
-  if (!mediateur) return
+  if (!mediateur) {
+    return
+  }
 
   await prismaClient.activite.deleteMany({
     where: { mediateurId: mediateur.mediateurId },
