@@ -1,5 +1,5 @@
 import { prismaClient } from '@/configuration/prisma'
-import { inscriptionPourLIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiants-carto.query'
+import { inscriptionPourLIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiant-carto.select'
 import type { FichesAFusionner } from '../../domain'
 import { ficheFusionnableToDomain } from './fiche-fusionnable.transfer'
 

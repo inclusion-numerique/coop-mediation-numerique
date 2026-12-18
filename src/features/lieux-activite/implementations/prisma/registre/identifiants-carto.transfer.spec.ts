@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { avecIdentifiantCarto } from './identifiants-carto.query'
+import { avecIdentifiantCarto } from './identifiants-carto.transfer'
 
 describe('l’identité cartographique, aplatie depuis l’inscription', () => {
   it('remonte l’identifiant que porte l’inscription', () => {

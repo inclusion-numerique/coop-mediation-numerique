@@ -10,6 +10,7 @@ const codePurTeste = globSync([
   'src/libraries/**/*.ts',
 ])
   .filter((fichier) => !fichier.endsWith('.spec.ts'))
+  .filter((fichier) => !fichier.endsWith('.select.ts'))
   .filter((fichier) => existsSync(fichier.replace(EXTENSION_TS, '.spec.ts')))
   .sort()
 

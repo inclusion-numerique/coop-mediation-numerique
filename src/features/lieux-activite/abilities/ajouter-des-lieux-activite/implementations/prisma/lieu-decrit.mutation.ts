@@ -10,9 +10,9 @@ import {
   lieuDisparu,
   preparerLeLieu,
 } from '../../../../implementations/prisma/destination-du-lieu.mutation'
-import { identiteDuLieu } from '../../../../implementations/prisma/registre/colonnes-a-ecrire.select'
+import { identiteDuLieu } from '../../../../implementations/prisma/registre/colonnes-a-ecrire.transfer'
 import { ecrireLeLieuAuRegistre } from '../../../../implementations/prisma/registre/ecrire-au-registre.mutation'
-import { inscriptionPourLIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiants-carto.query'
+import { inscriptionPourLIdentifiantCarto } from '../../../../implementations/prisma/registre/identifiant-carto.select'
 import type { DestinationDuLieu, RattachementAuxLieux } from '../../domain'
 import { rattacherSiAbsent } from './destinations.mutation'
 

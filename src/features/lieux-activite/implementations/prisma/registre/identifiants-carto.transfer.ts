@@ -1,7 +1,3 @@
-export const inscriptionPourLIdentifiantCarto = {
-  select: { structureCartographieNationaleId: true },
-}
-
 type AvecInscription = {
   readonly inscriptionRegistre: {
     readonly structureCartographieNationaleId: string | null

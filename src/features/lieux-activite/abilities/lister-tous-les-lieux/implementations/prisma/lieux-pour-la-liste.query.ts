@@ -3,11 +3,9 @@ import type { Prisma } from '@/generated/prisma/client'
 import { BanId } from '../../../../domain/identifiants/ban-id'
 import { reperageDuLieu } from '../../../../domain/registre/reperage-du-lieu'
 import { adresseDesColonnes } from '../../../../implementations/prisma/adresse-des-colonnes.select'
-import { champsDAffichage } from '../../../../implementations/prisma/registre/champs-d-affichage.select'
-import {
-  inscriptionPourLaFiche,
-  reperageDeLInscription,
-} from '../../../../implementations/prisma/registre/fiche-du-registre.select'
+import { champsDAffichage } from '../../../../implementations/prisma/registre/champs-d-affichage.transfer'
+import { inscriptionPourLaFiche } from '../../../../implementations/prisma/registre/fiche-du-registre.select'
+import { reperageDeLInscription } from '../../../../implementations/prisma/registre/fiche-du-registre.transfer'
 import type { LigneDeLaListe } from '../../domain/ligne-de-la-liste'
 
 const searchStructureSelect = {

@@ -1,6 +1,6 @@
 import { prismaClient } from '@/configuration/prisma'
 import type { MediateurId } from '../../../../domain/identifiants/mediateur-id'
-import { champsDAffichage } from '../../../../implementations/prisma/registre/champs-d-affichage.select'
+import { champsDAffichage } from '../../../../implementations/prisma/registre/champs-d-affichage.transfer'
 import { inscriptionPourLaFiche } from '../../../../implementations/prisma/registre/fiche-du-registre.select'
 
 export const listerLesLieuxPourLInscription = async ({

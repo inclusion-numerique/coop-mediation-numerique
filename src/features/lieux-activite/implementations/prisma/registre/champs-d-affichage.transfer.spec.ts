@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { champsDAffichage } from './champs-d-affichage.select'
+import { champsDAffichage } from './champs-d-affichage.transfer'
 import type { InscriptionPourLaFiche } from './fiche-du-registre.select'
 
 const inscription = (

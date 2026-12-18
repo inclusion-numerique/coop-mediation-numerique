@@ -7,12 +7,12 @@ import {
 import { describe, expect, it } from 'vitest'
 import type { Fiche } from '../../../domain/fiche'
 import { BanId } from '../../../domain/identifiants/ban-id'
+import type { InscriptionPourLaFiche } from './fiche-du-registre.select'
 import {
   adresseDeLInscription,
   ficheDuRegistre,
-  type InscriptionPourLaFiche,
   reperageDeLInscription,
-} from './fiche-du-registre.select'
+} from './fiche-du-registre.transfer'
 
 const adresseDuRegistre = {
   id: 1,

@@ -14,10 +14,8 @@ import { NombreDeMediateurs } from '../../domain/nombres'
 import { reperageDuLieu } from '../../domain/registre/reperage-du-lieu'
 import { SourceCartographie } from '../../domain/registre/tracabilite'
 import { adresseDesColonnes } from './adresse-des-colonnes.select'
-import {
-  inscriptionPourLaFiche,
-  reperageDeLInscription,
-} from './registre/fiche-du-registre.select'
+import { inscriptionPourLaFiche } from './registre/fiche-du-registre.select'
+import { reperageDeLInscription } from './registre/fiche-du-registre.transfer'
 import { derniereModificationExterne } from './registre/modification-du-registre.transfer'
 
 export const projectionDuLieuEnListe = {

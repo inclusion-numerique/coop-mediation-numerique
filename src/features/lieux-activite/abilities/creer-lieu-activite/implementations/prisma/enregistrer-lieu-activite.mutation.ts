@@ -9,7 +9,7 @@ import {
   preparerLeLieu,
 } from '../../../../implementations/prisma/destination-du-lieu.mutation'
 import { lieuFromDomain } from '../../../../implementations/prisma/lieu.transfer'
-import { colonnesDeLEcriture } from '../../../../implementations/prisma/registre/colonnes-a-ecrire.select'
+import { colonnesDeLEcriture } from '../../../../implementations/prisma/registre/colonnes-a-ecrire.transfer'
 import { ecrireAuRegistre } from '../../../../implementations/prisma/registre/ecrire-au-registre.mutation'
 import type {
   EnregistrementDuLieu,

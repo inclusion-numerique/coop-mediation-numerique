@@ -1,7 +1,5 @@
-import {
-  adresseDeLInscription,
-  type InscriptionPourLaFiche,
-} from './fiche-du-registre.select'
+import type { InscriptionPourLaFiche } from './fiche-du-registre.select'
+import { adresseDeLInscription } from './fiche-du-registre.transfer'
 
 export type ChampsDAffichage = {
   readonly nom: InscriptionPourLaFiche['nom']
