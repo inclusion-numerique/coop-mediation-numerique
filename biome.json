@@ -452,6 +452,22 @@
           "it"
         ]
       }
+    },
+    {
+      "includes": [
+        "src/**/*.{ts,tsx}",
+        "!src/**/*.{spec,integration,test,stories,steps,cucumber}.{ts,tsx}",
+        "!src/**/*.d.ts",
+        "!src/libraries/collections/entree.ts",
+        "!src/libraries/etat-d-url/definition/composition.ts",
+        "!src/libraries/etat-d-url/definition/filtre.ts",
+        "!src/libraries/etat-d-url/filtres/use-filtre.ts",
+        "!src/libraries/formulaire/fields-components/ComboBox.tsx",
+        "!src/libraries/formulaire/hooks/use-app-form.ts",
+        "!src/libraries/nextjs/action/action-builder.ts",
+        "!src/features/navigation/ui/components/en-tete/HeaderUserMenu.tsx"
+      ],
+      "plugins": ["./biome/style-declaratif.grit"]
     }
   ]
 }

@@ -191,9 +191,11 @@ A failed action returns only a code, never a text (ADR 0028): the domain error's
 
 ### Code Style (applies everywhere)
 
+Biome refuses `let`, `else`, every loop and `as` (but `as const`) in production code through `biome/style-declaratif.grit` (ADR 0030); a file it cannot be written without lists itself as an exclusion in `biome.json`, justified in its commit.
+
 - Zero `let` — all `const`
 - Zero `else` — early returns, ternaries, or pattern matching
-- Zero `for`/`for...of` — use `filter`, `map`, `reduce`, `find`
+- Zero loop (`for`, `for...of`, `for...in`, `while`, `do`) — use `filter`, `map`, `reduce`, `find`
 - Zero mutation — spread or functional methods
 - Declarative data tables over if/else cascades
 - Extract for naming (the "what"), not for size
