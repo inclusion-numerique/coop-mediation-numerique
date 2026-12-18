@@ -3,6 +3,7 @@ import type { Workbook } from 'exceljs'
 import { describe, expect, it } from 'vitest'
 import type { AuteurDExport } from '@/libraries/tableur'
 import {
+  Courriel,
   type CriteresEquipe,
   FiltreRole,
   FiltreStatut,
@@ -297,7 +298,17 @@ describe('classeur des membres présentés', () => {
     expect(
       derniereLigne(
         classeurDesMembresAvec(() => membreVide)({
-          membres: [{ ligne: null, contrat: null }],
+          membres: [
+            {
+              ligne: {
+                email: Courriel('invite@example.com'),
+                statut: { type: 'Invitation', envoyeeLe: GENERE_LE },
+                personne: { type: 'SansCompte' },
+                structureEmployeuse: { type: 'Inconnue' },
+              },
+              contrat: null,
+            },
+          ],
           criteres: criteresParDefaut,
           auteur,
           genereLe: GENERE_LE,
