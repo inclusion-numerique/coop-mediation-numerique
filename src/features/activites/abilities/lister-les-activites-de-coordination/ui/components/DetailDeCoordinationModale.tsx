@@ -5,20 +5,11 @@ import { useIsModalOpen } from '@codegouvfr/react-dsfr/Modal/useIsModalOpen'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { EnTeteDuDetail } from '@/features/activites/ui/components/detail/EnTeteDuDetail'
 import { hrefDeLActivite } from '@/features/activites/ui/presenters/liens.presenter'
-import { createDynamicModal } from '@/libraries/ui/components'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { useSuppressionDeLaCoordination } from '../hooks/use-suppression-de-la-coordination'
-import type { DetailDeCoordination } from '../presenters/liste-des-coordinations.presenter'
+import { DetailDeCoordinationDynamicModal } from '../modales/detail-de-coordination.modale'
 import { ConfirmationDeSuppressionDeLaCoordination } from './ConfirmationDeSuppressionDeLaCoordination'
 import { ContenuDeLaCoordination } from './ContenuDeLaCoordination'
-
-export const DetailDeCoordinationDynamicModal = createDynamicModal<
-  DetailDeCoordination | undefined
->({
-  id: 'activite-coordination-modal',
-  isOpenedByDefault: false,
-  initialState: undefined,
-})
 
 const boutonsDeConfirmation = ({
   enCours,

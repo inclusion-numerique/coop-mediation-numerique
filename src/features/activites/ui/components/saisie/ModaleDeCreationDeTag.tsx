@@ -5,25 +5,13 @@ import {
   DESCRIPTION_LONGUEUR_MAX,
   NOM_LONGUEUR_MAX,
 } from '@/features/activites/ui/forms/creation-de-tag.validation'
-import type {
-  Tag,
-  VisibiliteDuTagDuCra,
-} from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
+import type { VisibiliteDuTagDuCra } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
 import { handleSubmit } from '@/libraries/formulaire/hooks'
-import { createDynamicModal } from '@/libraries/ui/components'
 import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { useFormulaireDeCreationDeTag } from '../../hooks/use-formulaire-de-creation-de-tag'
+import { CreationDeTagDuCra } from '../../modales/creation-de-tag-du-cra.modale'
 import { ChoixDeLaVisibiliteDuTag } from './ChoixDeLaVisibiliteDuTag'
-
-export const CreationDeTagDuCra = createDynamicModal<{
-  nom: string
-  quandCree: ((tag: Tag) => void) | null
-}>({
-  id: 'cra-save-tag-modal',
-  isOpenedByDefault: false,
-  initialState: { nom: '', quandCree: null },
-})
 
 const boutonsDeLaModale = (
   enCours: boolean,

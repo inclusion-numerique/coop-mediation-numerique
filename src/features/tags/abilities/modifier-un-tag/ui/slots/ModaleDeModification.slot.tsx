@@ -3,7 +3,6 @@
 import type { ModalProps } from '@codegouvfr/react-dsfr/Modal'
 import Notice from '@codegouvfr/react-dsfr/Notice'
 import { handleSubmit } from '@/libraries/formulaire/hooks'
-import { createDynamicModal } from '@/libraries/ui/components'
 import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import {
@@ -13,12 +12,7 @@ import {
 import type { TagAffiche } from '../../../../ui/presenters/tag-affiche.presenter'
 import { VisibiliteDuTag } from '../components/VisibiliteDuTag'
 import { useFormulaireDeModification } from '../hooks/use-formulaire-de-modification'
-
-export const ModificationDUnTag = createDynamicModal<TagAffiche | null>({
-  id: 'edit-tag-modal',
-  isOpenedByDefault: false,
-  initialState: null,
-})
+import { ModificationDUnTag } from '../modales/modification-d-un-tag.modale'
 
 const boutonsDeLaModale = (
   enCours: boolean,

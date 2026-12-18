@@ -5,8 +5,8 @@ import ListCard from '@/features/activites/ui/components/carte/ListCard'
 import { intituleDuDetail } from '@/features/activites/ui/presenters/detail-de-l-activite.presenter'
 import { CalendarIcon, EcosystemIcon } from '@/libraries/pictograms/digital'
 import { HumanCooperationIcon } from '@/libraries/pictograms/environment'
+import { DetailDeCoordinationDynamicModal } from '../modales/detail-de-coordination.modale'
 import type { CarteDeCoordination as Carte } from '../presenters/liste-des-coordinations.presenter'
-import { DetailDeCoordinationDynamicModal } from './DetailDeCoordinationModale'
 
 const PICTOGRAMMES = {
   Animation: EcosystemIcon,

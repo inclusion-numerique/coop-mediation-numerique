@@ -2,7 +2,6 @@
 
 import type { ModalProps } from '@codegouvfr/react-dsfr/Modal'
 import { handleSubmit } from '@/libraries/formulaire/hooks'
-import { createDynamicModal } from '@/libraries/ui/components'
 import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import {
@@ -11,13 +10,8 @@ import {
 } from '../../../../domain'
 import { ChoixDeLaVisibilite } from '../components/ChoixDeLaVisibilite'
 import { useFormulaireDeCreation } from '../hooks/use-formulaire-de-creation'
+import { CreationDUnTag } from '../modales/creation-d-un-tag.modale'
 import type { OptionDeVisibilite } from '../presenters/visibilites.presenter'
-
-export const CreationDUnTag = createDynamicModal<{ nom: string }>({
-  id: 'save-tag-modal',
-  isOpenedByDefault: false,
-  initialState: { nom: '' },
-})
 
 const boutonsDeLaModale = (
   enCours: boolean,
