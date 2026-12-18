@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { Coordination, Dispositif } from '../../domain/index'
 import { outilsAccompagnementsVisibles } from './catalogue.presenter'
 
+const SEGMENT_EN_KEBAB_CASE = /^[a-z]+(-[a-z]+)*$/
+
 const profil = ({
   coordinateur,
   conseillerNumerique,
@@ -87,5 +89,23 @@ describe('outilsAccompagnementsVisibles', () => {
       'Mattermost de la médiation numérique',
       'Centre d’aide du dispositif Conseiller Numérique',
     ])
+  })
+
+  it('mène chaque page dédiée par un segment d’adresse en kebab-case', () => {
+    expect(
+      outilsAccompagnementsVisibles(
+        profil({ coordinateur: true, conseillerNumerique: true }),
+      )
+        .flatMap(({ slug }) => (slug === undefined ? [] : [slug]))
+        .every((slug) => SEGMENT_EN_KEBAB_CASE.test(slug)),
+    ).toBe(true)
+  })
+
+  it('donne à chaque outil une adresse d’accès sécurisée', () => {
+    expect(
+      outilsAccompagnementsVisibles(
+        profil({ coordinateur: true, conseillerNumerique: true }),
+      ).map(({ accessUrl }) => URL.parse(accessUrl)?.protocol),
+    ).toEqual(Array.from({ length: 8 }, () => 'https:'))
   })
 })
