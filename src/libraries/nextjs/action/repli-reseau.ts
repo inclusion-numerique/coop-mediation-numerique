@@ -1,3 +1,4 @@
+import { unstable_isUnrecognizedActionError as estUneActionInconnueDuServeur } from 'next/dist/client/components/unrecognized-action-error'
 import { ServerActionError, type ServerActionResult } from './result'
 
 const estUneInterruptionDeNext = (erreur: unknown): boolean =>
@@ -16,6 +17,10 @@ export const avecRepliReseau =
       return await action(...args)
     } catch (erreur: unknown) {
       if (estUneInterruptionDeNext(erreur)) throw erreur
-      return ServerActionError<TCode>('ServeurInjoignable')
+      return ServerActionError<TCode>(
+        estUneActionInconnueDuServeur(erreur)
+          ? 'VersionPerimee'
+          : 'ServeurInjoignable',
+      )
     }
   }

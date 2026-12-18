@@ -1,3 +1,4 @@
+import { UnrecognizedActionError } from 'next/dist/client/components/unrecognized-action-error'
 import { describe, expect, it } from 'vitest'
 import { avecRepliReseau } from './repli-reseau'
 
@@ -19,6 +20,19 @@ describe('repli réseau d’une action appelée depuis le navigateur', () => {
     expect(await action()).toEqual({
       success: false,
       error: { code: 'ServeurInjoignable' },
+    })
+  })
+
+  it('change une action inconnue du serveur déployé en échec VersionPerimee', async () => {
+    const action = avecRepliReseau(async () => {
+      throw new UnrecognizedActionError(
+        'Server Action "7f3a" was not found on the server.',
+      )
+    })
+
+    expect(await action()).toEqual({
+      success: false,
+      error: { code: 'VersionPerimee' },
     })
   })
 

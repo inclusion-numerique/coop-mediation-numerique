@@ -1,4 +1,5 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react'
+import { UnrecognizedActionError } from 'next/dist/client/components/unrecognized-action-error'
 import { expect, screen, waitFor } from 'storybook/test'
 import { CREER_UN_TAG_DU_CRA_KEY } from '@/features/activites/action/creer-un-tag.key'
 import {
@@ -21,7 +22,7 @@ import {
   type ServerActionResult,
   ServerActionSuccess,
 } from '@/libraries/nextjs'
-import { provide } from '@/libraries/nextjs/injection'
+import { ActionBinder, provide } from '@/libraries/nextjs/injection'
 import { ActionTemoin, donneesEnvoyees } from '@/libraries/nextjs/temoin'
 import { Toaster } from '@/libraries/ui/toast'
 import {
@@ -332,6 +333,38 @@ export const Refus: Story = {
     await enregistrer(scenario)
 
     await scenario.canvas.findByText('Ce lieu d’activité n’est plus disponible')
+    await expect(
+      scenario.canvas.getByRole('checkbox', { name: /Bureautique/ }),
+    ).toBeChecked()
+  },
+}
+
+const serveurMisAJour: Decorator = (Story) => (
+  <ActionBinder
+    bind={ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ACTION_KEY}
+    to={async () => {
+      throw new UnrecognizedActionError(
+        'Server Action "7f3a" was not found on the server.',
+      )
+    }}
+  >
+    <Toaster />
+    {Story()}
+  </ActionBinder>
+)
+
+export const VersionPerimee: Story = {
+  name: 'Après une mise à jour du service, l’envoi invite à recharger et garde la saisie',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [serveurMisAJour],
+  play: async (scenario) => {
+    await remplirLObligatoire(scenario)
+    await enregistrer(scenario)
+
+    await scenario.canvas.findByText(
+      'La Coop a été mise à jour depuis l’ouverture de cette page. Copiez votre saisie si besoin, puis rechargez la page pour continuer.',
+    )
     await expect(
       scenario.canvas.getByRole('checkbox', { name: /Bureautique/ }),
     ).toBeChecked()

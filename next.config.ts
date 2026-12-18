@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  ...(outillage.NEXT_DEPLOYMENT_ID === undefined
+    ? {}
+    : { deploymentId: outillage.NEXT_DEPLOYMENT_ID }),
 }
 
 export default withSentryConfig(nextConfig, {

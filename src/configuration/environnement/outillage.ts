@@ -1,5 +1,13 @@
 import { z } from 'zod'
 
+const OCTETS_D_UNE_CLE_AES: readonly number[] = [16, 24, 32]
+
+const cleAesEnBase64 = z
+  .base64()
+  .refine((cle) =>
+    OCTETS_D_UNE_CLE_AES.includes(Buffer.from(cle, 'base64').length),
+  )
+
 const schemaOutillage = z.object({
   CONTAINER_NAMESPACE_NAME: z.string().default(''),
   DATABASE_INSTANCE_ID: z.string().optional(),
@@ -8,6 +16,8 @@ const schemaOutillage = z.object({
   DATASPACE_BACKUP_DATABASE_NAME: z.string().optional(),
   DATASPACE_DATABASE_INSTANCE_ID: z.string().optional(),
   GITHUB_TOKEN: z.string().optional(),
+  NEXT_DEPLOYMENT_ID: z.string().optional(),
+  NEXT_SERVER_ACTIONS_ENCRYPTION_KEY: cleAesEnBase64.optional(),
   SCW_DEFAULT_REGION: z.string().default('fr-par'),
   SCW_PROJECT_ID: z.string().optional(),
   SCW_SECRET_KEY: z.string().optional(),
@@ -25,4 +35,6 @@ const schemaOutillage = z.object({
 
 export type VariablesDeLOutillage = keyof z.input<typeof schemaOutillage>
 
-export const environnementOutillage = () => schemaOutillage.parse(process.env)
+export const environnementOutillage = (
+  variables: Readonly<Record<string, string | undefined>> = process.env,
+) => schemaOutillage.parse(variables)

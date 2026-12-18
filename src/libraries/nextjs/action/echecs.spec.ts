@@ -22,6 +22,12 @@ describe('messages d’échec d’une action', () => {
     )
   })
 
+  it('donnent une phrase qui invite à recharger la page après une mise à jour', () => {
+    expect(messages.VersionPerimee).toBe(
+      'La Coop a été mise à jour depuis l’ouverture de cette page. Copiez votre saisie si besoin, puis rechargez la page pour continuer.',
+    )
+  })
+
   it('refusent une phrase propre pour un code transverse', () => {
     messagesDEchec({
       // @ts-expect-error — un code transverse garde sa phrase commune
