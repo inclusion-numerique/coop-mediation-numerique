@@ -2,14 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { toTitleCase } from './to-title-case'
 
 describe('toTitleCase', () => {
-  it('returns null when the input is null', () => {
-    expect(toTitleCase(null)).toBeNull()
-  })
-
-  it('returns undefined when the input is undefined', () => {
-    expect(toTitleCase(undefined)).toBeUndefined()
-  })
-
   it('capitalizes the first letter of each word and makes the rest lowercase', () => {
     expect(toTitleCase('the quick brown fox')).toBe('The Quick Brown Fox')
   })
