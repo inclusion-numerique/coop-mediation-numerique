@@ -82,7 +82,7 @@ export type RechercheApiEntrepriseRetryOptions = {
 
 const rateLimitedStatus = 429
 
-export const rechercheApiEntreprise = async (
+export const rechercheApiEntreprise = (
   queryParams: RechercheApiEntrepriseQueryParams,
   retryOptions?: RechercheApiEntrepriseRetryOptions,
 ): Promise<RechercheApiResponse> => {

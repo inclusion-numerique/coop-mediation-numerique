@@ -50,26 +50,30 @@ const options = nextAuthOptions({
   moyenDeConnexion: connexionParProConnect()
     ? moyenDeConnexionProConnect
     : moyenDeConnexionParCourriel,
-  garantirLeRoleCoordinateur: async (utilisateurId: string) => {
+  garantirLeRoleCoordinateur: (utilisateurId: string) => {
     const compte = IdentifiantDuCompte.safe(utilisateurId)
-    return compte === null
-      ? undefined
-      : garantirLeRoleCoordinateurDuDispositif({
-          aLeRoleCoordinateur,
-          coordonneDansLeDispositif,
-          creerLeRoleCoordinateur:
-            creerLeRoleCoordinateur(synchroniserPersonne),
-        })({ utilisateurId: compte })
+    return Promise.resolve(
+      compte === null
+        ? undefined
+        : garantirLeRoleCoordinateurDuDispositif({
+            aLeRoleCoordinateur,
+            coordonneDansLeDispositif,
+            creerLeRoleCoordinateur:
+              creerLeRoleCoordinateur(synchroniserPersonne),
+          })({ utilisateurId: compte }),
+    )
   },
-  importerLEmployeuseProConnect: async ({ userId, siret }) => {
+  importerLEmployeuseProConnect: ({ userId, siret }) => {
     const utilisateur = UtilisateurId.safe(userId)
-    return utilisateur === null
-      ? undefined
-      : rattacher({
-          userId: utilisateur,
-          source: { _tag: 'ProConnect', siret: Siret.safe(siret ?? '') },
-          maintenant: new Date(),
-        })
+    return Promise.resolve(
+      utilisateur === null
+        ? undefined
+        : rattacher({
+            userId: utilisateur,
+            source: { _tag: 'ProConnect', siret: Siret.safe(siret ?? '') },
+            maintenant: new Date(),
+          }),
+    )
   },
   synchroniserLaPersonne: synchroniserPersonne,
   empreinteDuJeton,

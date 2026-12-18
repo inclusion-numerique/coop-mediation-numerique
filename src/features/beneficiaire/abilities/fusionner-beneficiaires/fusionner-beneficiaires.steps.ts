@@ -17,9 +17,8 @@ import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 
 const sansRecalcul: RecalculerLesPremiersAccompagnements = async () => undefined
 
-const recalculEnEchec: RecalculerLesPremiersAccompagnements = async () => {
-  throw new Error('Recalcul du premier accompagnement en échec')
-}
+const recalculEnEchec: RecalculerLesPremiersAccompagnements = () =>
+  Promise.reject(new Error('Recalcul du premier accompagnement en échec'))
 
 const fusionnerAvec = (
   recalculerLesPremiersAccompagnements: RecalculerLesPremiersAccompagnements,

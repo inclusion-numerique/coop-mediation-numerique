@@ -127,12 +127,11 @@ const avecLaListeDesCommunesJusquA = (
     `Communes!$A$${premiereLigneDeCommune}:$A$${derniereLigne}`,
   )
 
-const lirePartie = async (zip: JSZip, nom: string): Promise<string> => {
+const lirePartie = (zip: JSZip, nom: string): Promise<string> => {
   const partie = zip.file(nom)
-  if (partie === null) {
-    throw new Error(`Le modèle d'import n'a pas de partie ${nom}`)
-  }
-  return partie.async('string')
+  return partie === null
+    ? Promise.reject(new Error(`Le modèle d'import n'a pas de partie ${nom}`))
+    : partie.async('string')
 }
 
 export const modeleDImport = async (

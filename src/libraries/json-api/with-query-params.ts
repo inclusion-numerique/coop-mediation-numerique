@@ -7,7 +7,7 @@ import {
 
 export const withQueryParams =
   <Shape extends ZodRawShape>(schema: ZodObject<Shape>) =>
-  async (
+  (
     _ctx: object,
     request: NextRequest,
   ): Promise<
@@ -15,7 +15,9 @@ export const withQueryParams =
   > => {
     const parsed = getApiRequestParams(request, schema)
 
-    return parsed.success
-      ? { ctx: { queryParams: parsed.params } }
-      : NextResponse.json({ error: parsed.error }, { status: 400 })
+    return Promise.resolve(
+      parsed.success
+        ? { ctx: { queryParams: parsed.params } }
+        : NextResponse.json({ error: parsed.error }, { status: 400 }),
+    )
   }

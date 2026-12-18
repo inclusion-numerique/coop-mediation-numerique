@@ -48,13 +48,15 @@ const decrire = (element: Element) =>
 
 const avecLeStyle = async <T>(
   contenu: string,
-  verifier: () => Promise<T>,
+  verifier: () => T | Promise<T>,
 ): Promise<T> => {
   const style = document.createElement('style')
   style.textContent = contenu
   document.head.append(style)
   await miseEnPageFinie()
-  return verifier().finally(() => style.remove())
+  return Promise.resolve()
+    .then(verifier)
+    .finally(() => style.remove())
 }
 
 const contrastesEnThemeSombre = async (): Promise<readonly string[]> => {
@@ -93,7 +95,7 @@ const debordement = (condition: string): readonly string[] => {
 const debordementsSurPetitEcran = async (): Promise<readonly string[]> => {
   const { innerWidth, innerHeight } = window
   await page.viewport(LARGEUR_REDUITE, innerHeight)
-  return avecLeStyle(MARGES_D_UNE_PAGE, async () => {
+  return avecLeStyle(MARGES_D_UNE_PAGE, () => {
     const texteNormal = debordement('')
     if (texteNormal.length > 0) {
       return texteNormal
@@ -122,7 +124,7 @@ const coupe = (element: Element) => {
 const textesCoupes = () =>
   [...document.body.querySelectorAll('*')].filter(coupe)
 
-const coupuresDuTexteEspace = async (): Promise<readonly string[]> => {
+const coupuresDuTexteEspace = (): Promise<readonly string[]> => {
   const dejaCoupes = new Set(textesCoupes())
   return avecLeStyle(TEXTE_ESPACE, async () =>
     textesCoupes()

@@ -21,10 +21,12 @@ describe('erreurs de l’API v1', () => {
   it('répond 400 avec le premier message d’une saisie invalide', async () => {
     expect(
       await reponse(
-        await withApiV1Errors(async () => {
-          erreurDeSaisie.parse({ id: 'inconnu' })
-          return Response.json({})
-        })({}),
+        await withApiV1Errors(() =>
+          Promise.resolve({ id: 'inconnu' }).then((saisie) => {
+            erreurDeSaisie.parse(saisie)
+            return Response.json({})
+          }),
+        )({}),
       ),
     ).toEqual({ statut: 400, corps: { error: 'Identifiant invalide' } })
   })
@@ -32,9 +34,7 @@ describe('erreurs de l’API v1', () => {
   it('répond 400 avec le message d’une erreur de saisie sans détail', async () => {
     expect(
       await reponse(
-        await withApiV1Errors(async () => {
-          throw new z.ZodError([])
-        })({}),
+        await withApiV1Errors(() => Promise.reject(new z.ZodError([])))({}),
       ),
     ).toEqual({ statut: 400, corps: { error: '[]' } })
   })
@@ -42,9 +42,9 @@ describe('erreurs de l’API v1', () => {
   it('répond 500 sans détail à toute autre erreur', async () => {
     expect(
       await reponse(
-        await withApiV1Errors(async () => {
-          throw new Error('base injoignable')
-        })({}),
+        await withApiV1Errors(() =>
+          Promise.reject(new Error('base injoignable')),
+        )({}),
       ),
     ).toEqual({ statut: 500, corps: { error: 'Internal server error' } })
   })

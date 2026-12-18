@@ -54,11 +54,13 @@ const planifierPour = (monde: Monde) =>
   prendreRendezVous({
     beneficiaireADemander,
     compteDuMediateur,
-    creerDemandeRdv: async (_compte, demande) => {
+    creerDemandeRdv: (_compte, demande) => {
       monde.usagerRecu = demande.usager
 
       if (monde.apiRefuse) {
-        return failure(ApiIndisponible(503, 'service indisponible'))
+        return Promise.resolve(
+          failure(ApiIndisponible(503, 'service indisponible')),
+        )
       }
 
       const usagerId =
@@ -68,12 +70,14 @@ const planifierPour = (monde: Monde) =>
 
       suivreUsagerRdv(usagerId)
 
-      return success({
-        id: DemandeRdvId(1),
-        usagerId,
-        url: UrlPriseRdv('https://rdv.anct.gouv.fr/prendre-rdv/1'),
-        rdvId: null,
-      })
+      return Promise.resolve(
+        success({
+          id: DemandeRdvId(1),
+          usagerId,
+          url: UrlPriseRdv('https://rdv.anct.gouv.fr/prendre-rdv/1'),
+          rdvId: null,
+        }),
+      )
     },
     lierUsager: lierUsagerAuBeneficiaire,
     urlDossierBeneficiaire: (id) =>
@@ -82,11 +86,13 @@ const planifierPour = (monde: Monde) =>
       ),
     usagerDeReference,
     champsAEnvoyer: async () => success(monde.champsDeLaFiche ?? {}),
-    modifierUsager: async (_compte, _id, champs) => {
+    modifierUsager: (_compte, _id, champs) => {
       monde.champsRecus = [...(monde.champsRecus ?? []), champs]
-      return monde.emailRefuse && champs.email !== undefined
-        ? failure(ApiIndisponible(422, 'email confirmé'))
-        : success(undefined)
+      return Promise.resolve(
+        monde.emailRefuse && champs.email !== undefined
+          ? failure(ApiIndisponible(422, 'email confirmé'))
+          : success(undefined),
+      )
     },
   })
 

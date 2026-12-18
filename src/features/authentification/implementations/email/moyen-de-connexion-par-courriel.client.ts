@@ -41,7 +41,7 @@ export const moyenDeConnexionParCourriel = {
         userId: string
       }) => Promise<void>
     }): CallbacksOptions['signIn'] =>
-    async (params) => {
+    (params) => {
       if (params.email?.verificationRequest) {
         return true
       }

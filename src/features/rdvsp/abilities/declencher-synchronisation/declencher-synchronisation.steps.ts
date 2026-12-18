@@ -29,12 +29,14 @@ type Monde = World & {
 const declencherPour = (monde: Monde) =>
   declencherSynchronisation({
     compteACible,
-    synchroniser: async ({ compte, portee }) => {
+    synchroniser: ({ compte, portee }) => {
       monde.portee = portee
 
-      return monde.echoue
-        ? failure(JetonRevoque(compte.agentId))
-        : success({ changements: 3 })
+      return Promise.resolve(
+        monde.echoue
+          ? failure(JetonRevoque(compte.agentId))
+          : success({ changements: 3 }),
+      )
     },
     marquerEchec: marquerEchecDeSynchronisation,
     signaler: () => undefined,

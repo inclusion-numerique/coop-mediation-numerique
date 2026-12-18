@@ -28,9 +28,7 @@ const reconnue = async () => adresseBan
 
 const introuvable = async () => null
 
-const indisponible = async () => {
-  throw new AdresseIndisponible('HTTP 503')
-}
+const indisponible = () => Promise.reject(new AdresseIndisponible('HTTP 503'))
 
 const resultat = (
   champs: Partial<SuggestionAffichee> = {},

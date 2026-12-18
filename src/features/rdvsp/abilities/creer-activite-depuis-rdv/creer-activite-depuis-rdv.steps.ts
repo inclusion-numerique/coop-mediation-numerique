@@ -41,24 +41,26 @@ const creerActiviteDepuisUnRdv = creerActiviteDepuisRdvAvec(
     Promise.resolve(
       `/coop/mes-activites/cra/${rendezVous.collectif ? 'collectif' : 'individuel'}?rdv=${rendezVous.id}`,
     ),
-  async ({ usagers, mediateurId }) => {
+  ({ usagers, mediateurId }) => {
     confies.usagers = [
       ...confies.usagers,
       ...usagers.map(({ rdvUserId }) => rdvUserId),
     ]
-    return success({
-      merges: usagers.map(({ prenom, nom, email, telephone, adresse }) => ({
-        id: BeneficiaireId(v4()),
-        prenom,
-        nom,
-        email,
-        telephone,
-        mediateurId,
-        adresse,
-        anneeNaissance: null,
-        commune: null,
-      })),
-    })
+    return Promise.resolve(
+      success({
+        merges: usagers.map(({ prenom, nom, email, telephone, adresse }) => ({
+          id: BeneficiaireId(v4()),
+          prenom,
+          nom,
+          email,
+          telephone,
+          mediateurId,
+          adresse,
+          anneeNaissance: null,
+          commune: null,
+        })),
+      }),
+    )
   },
 )
 

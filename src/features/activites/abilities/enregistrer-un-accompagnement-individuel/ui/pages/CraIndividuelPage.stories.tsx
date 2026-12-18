@@ -342,11 +342,13 @@ export const Refus: Story = {
 const serveurMisAJour: Decorator = (Story) => (
   <ActionBinder
     bind={ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ACTION_KEY}
-    to={async () => {
-      throw new UnrecognizedActionError(
-        'Server Action "7f3a" was not found on the server.',
+    to={() =>
+      Promise.reject(
+        new UnrecognizedActionError(
+          'Server Action "7f3a" was not found on the server.',
+        ),
       )
-    }}
+    }
   >
     <Toaster />
     {Story()}
