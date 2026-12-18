@@ -17,7 +17,7 @@ const RechercheEmployeuses = () => {
   }
 
   return (
-    <form onSubmit={onSubmit} className="fr-width-full">
+    <form noValidate onSubmit={onSubmit} className="fr-width-full">
       <search className={classNames('fr-search-bar fr-search-bar--lg')}>
         <label className="fr-sr-only" htmlFor="recherche">
           Rechercher une structure employeuse

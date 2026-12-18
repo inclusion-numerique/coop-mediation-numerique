@@ -432,6 +432,9 @@ importers:
       '@cucumber/cucumber':
         specifier: 13.3.0
         version: 13.3.0
+      '@cypress/grep':
+        specifier: 7.0.0
+        version: 7.0.0(@babel/core@7.29.16(supports-color@8.1.1))(cypress@16.5.0)(supports-color@8.1.1)
       '@panzoom/panzoom':
         specifier: 4.6.2
         version: 4.6.2
@@ -531,6 +534,9 @@ importers:
       cypress:
         specifier: 16.5.0
         version: 16.5.0
+      cypress-axe:
+        specifier: 1.7.0
+        version: 1.7.0(axe-core@4.14.1)(cypress@16.5.0)
       cypress-file-upload:
         specifier: 5.0.8
         version: 5.0.8(cypress@16.5.0)
@@ -1632,6 +1638,11 @@ packages:
 
   '@cucumber/tag-expressions@11.0.1':
     resolution: {integrity: sha512-x0AssM2HKLoxw8gSeAsYo0QK9wImODYBNDO423/K1Pfk2vwA/MdecRS1ky5i3Rl84kohaG0uUXhIBR+HTu/Qjg==}
+
+  '@cypress/grep@7.0.0':
+    resolution: {integrity: sha512-pk1EJaIzt8xQZYA47xvwA2mA+ajGd73mDSIdYeAxYRuyifLVZGhTf1FpuTktjPYGarkdLjWKzDSijGfJnn6lEA==}
+    peerDependencies:
+      cypress: '>=15.10.0'
 
   '@cypress/request@4.0.1':
     resolution: {integrity: sha512-y20e+e6dFYkOUUJLVUZTsJRuTiXZaUQ32WD+R/ux/HBybbTx4ge7cNINcua0pU8+SNkKuRbOF12mBmzuzM8n5w==}
@@ -6723,6 +6734,13 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  cypress-axe@1.7.0:
+    resolution: {integrity: sha512-zzJpvAAjauEB3GZl0KYXb8i3w6MztWAt2WM3czYTFyNVC30alDmqCm9E7GwZ4bgkldZJlmHakaVEyu73R5St4w==}
+    engines: {node: '>=10'}
+    peerDependencies:
+      axe-core: ^3 || ^4
+      cypress: ^10 || ^11 || ^12 || ^13 || ^14 || ^15
 
   cypress-file-upload@5.0.8:
     resolution: {integrity: sha512-+8VzNabRk3zG6x8f8BWArF/xA/W0VK4IZNx3MV0jFWrJS/qKn8eHfa5nU73P9fOQAgwHFJx7zjg4lwOnljMO8g==}
@@ -13507,6 +13525,16 @@ snapshots:
 
   '@cucumber/tag-expressions@11.0.1': {}
 
+  '@cypress/grep@7.0.0(@babel/core@7.29.16(supports-color@8.1.1))(cypress@16.5.0)(supports-color@8.1.1)':
+    dependencies:
+      cypress: 16.5.0
+      debug: 4.4.3(supports-color@8.1.1)
+      find-test-names: 1.29.19(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1)
+      globby: 11.1.0
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
+
   '@cypress/request@4.0.1':
     dependencies:
       aws-sign2: 0.7.0
@@ -19015,6 +19043,11 @@ snapshots:
       clsx: 2.1.1
     optionalDependencies:
       typescript: 7.0.2
+
+  cypress-axe@1.7.0(axe-core@4.14.1)(cypress@16.5.0):
+    dependencies:
+      axe-core: 4.14.1
+      cypress: 16.5.0
 
   cypress-file-upload@5.0.8(cypress@16.5.0):
     dependencies:

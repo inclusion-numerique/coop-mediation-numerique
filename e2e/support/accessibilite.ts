@@ -1,10 +1,10 @@
-import type axe from 'axe-core'
+import type { Result } from 'axe-core'
 import { defautsDesTableaux, textesSansBalise } from './balisage'
 
-type PageAvecAxe = Cypress.AUTWindow & { axe: typeof axe }
-
-const LARGEUR_REDUITE = 320
+const GRAND_ECRAN = { largeur: 1280, hauteur: 800 }
+const PETIT_ECRAN = { largeur: 320, hauteur: 800 }
 const REGLES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
+const AXE = 'node_modules/axe-core/axe.min.js'
 
 const decrire = (element: Element) =>
   element.outerHTML.replaceAll(/\s+/g, ' ').slice(0, 160)
@@ -32,7 +32,10 @@ const sautsDeTitre = (document: Document): readonly string[] =>
 
 const navigationsSansNom = (document: Document): readonly string[] =>
   [...document.querySelectorAll('nav')]
-    .filter((nav) => !nav.matches('[aria-label], [aria-labelledby]'))
+    .filter(
+      (nav) =>
+        !nav.matches('[aria-label]:not([aria-label=""]), [aria-labelledby]'),
+    )
     .map((nav) => `navigation sans nom : ${decrire(nav)}`)
 
 const ZONES = [
@@ -60,6 +63,17 @@ const evitementManquant = (document: Document): readonly string[] =>
     ? ['aucun lien d’évitement']
     : []
 
+const defautsDeStructure = (document: Document): readonly string[] => [
+  ...titrePrincipalUnique(document),
+  ...sautsDeTitre(document),
+  ...navigationsSansNom(document),
+  ...zonesSansRole(document),
+  ...contenuPrincipalUnique(document),
+  ...evitementManquant(document),
+  ...defautsDesTableaux(document.body),
+  ...textesSansBalise(document.body),
+]
+
 const TEXTE_ESPACE =
   '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }'
 
@@ -69,49 +83,70 @@ const espacerLeTexte = (document: Document) => {
   document.head.append(style)
 }
 
-const debordement = (document: Document): readonly string[] => {
-  const largeur = document.documentElement.scrollWidth
-  return largeur <= LARGEUR_REDUITE + 1
-    ? []
-    : [`déborde à ${LARGEUR_REDUITE} px (${largeur} px)`]
+const defile = (element: Element) =>
+  element === element.ownerDocument.documentElement ||
+  ['auto', 'scroll'].includes(getComputedStyle(element).overflowX)
+
+const HORS_TABLEAUX_ET_CODE = 'body :not(:has(table, pre))'
+
+const horsTableauxEtCode = (element: Element) =>
+  element.closest('table, pre') === null
+
+const debordements = (document: Document): readonly string[] =>
+  [
+    document.documentElement,
+    ...[...document.querySelectorAll(HORS_TABLEAUX_ET_CODE)].filter(
+      horsTableauxEtCode,
+    ),
+  ]
+    .filter(
+      (element) =>
+        estVisible(element) &&
+        defile(element) &&
+        element.scrollWidth > element.clientWidth + 1,
+    )
+    .map(
+      (element) =>
+        `déborde de ${element.scrollWidth - element.clientWidth} px : ${decrire(element)}`,
+    )
+
+const debordementsEnTexteEspace = (document: Document): readonly string[] => {
+  espacerLeTexte(document)
+  return debordements(document).map((defaut) => `en texte espacé, ${defaut}`)
 }
 
-const violations = async (page: PageAvecAxe): Promise<readonly string[]> => {
-  const { violations } = await page.axe.run(page.document, {
-    runOnly: REGLES,
-  })
-  return violations.flatMap(({ id, nodes }) =>
+const defautsDAxe = (violations: readonly Result[]): readonly string[] =>
+  violations.flatMap(({ id, nodes }) =>
     nodes.map(({ html }) => `${id} : ${html}`),
+  )
+
+const aLaLargeur = (largeur: number) => (defaut: string) =>
+  `à ${largeur} px, ${defaut}`
+
+const controlerALaLargeur = ({
+  largeur,
+  hauteur,
+}: typeof GRAND_ECRAN): void => {
+  cy.viewport(largeur, hauteur)
+  cy.document()
+    .then((document) => defautsDeStructure(document).map(aLaLargeur(largeur)))
+    .should('deep.equal', [])
+  cy.checkA11y(undefined, { runOnly: REGLES }, (violations) =>
+    expect(defautsDAxe(violations).map(aLaLargeur(largeur))).to.deep.equal([]),
   )
 }
 
-const pageAvecAxe = () =>
-  cy
-    .readFile('node_modules/axe-core/axe.min.js', { log: false })
-    .then((source: string) =>
-      cy.window().then((page) => {
-        page.eval(source)
-        return page as PageAvecAxe
-      }),
-    )
-
-export const defautsDAccessibilite = () =>
-  pageAvecAxe().then(async (page) => [
-    ...titrePrincipalUnique(page.document),
-    ...sautsDeTitre(page.document),
-    ...navigationsSansNom(page.document),
-    ...zonesSansRole(page.document),
-    ...contenuPrincipalUnique(page.document),
-    ...evitementManquant(page.document),
-    ...defautsDesTableaux(page.document.body),
-    ...textesSansBalise(page.document.body),
-    ...(await violations(page)),
-  ])
-
-export const defautsSurPetitEcran = () =>
-  cy.document().then((document) => {
-    const texteNormal = debordement(document)
-    if (texteNormal.length > 0) return texteNormal
-    espacerLeTexte(document)
-    return debordement(document)
-  })
+export const controlerLAccessibilite = (): void => {
+  cy.injectAxe({ axeCorePath: AXE })
+  controlerALaLargeur(GRAND_ECRAN)
+  controlerALaLargeur(PETIT_ECRAN)
+  cy.document()
+    .then((document) => {
+      const texteNormal = debordements(document)
+      return texteNormal.length > 0
+        ? texteNormal
+        : debordementsEnTexteEspace(document)
+    })
+    .then((defauts) => defauts.map(aLaLargeur(PETIT_ECRAN.largeur)))
+    .should('deep.equal', [])
+}

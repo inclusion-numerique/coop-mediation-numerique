@@ -65,6 +65,9 @@
     "activites/abilities/compter-les-thematiques-abordees/implementations/prisma",
     "activites/implementations/prisma"
   ],
+  "configuration/ban": [
+    "inscription/abilities/ajouter-structure-employeuse-en-lieu/implementations/ban"
+  ],
   "configuration/environnement": [
     "authentification/implementations/email",
     "authentification/implementations/proconnect",

@@ -173,7 +173,7 @@ export const AjouterDesLieuxActivitePage = ({
 
   return (
     <form.AppForm>
-      <form onSubmit={handleSubmit(form)}>
+      <form noValidate onSubmit={handleSubmit(form)}>
         <form.Field name="lieux" mode="array">
           {(field) => (
             <PanierDeLieux

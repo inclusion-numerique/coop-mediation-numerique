@@ -106,6 +106,7 @@ export const ConfidentialitePage = () => (
           className="data-table"
           data-fr-js-table-element="true"
           aria-labelledby="durees-de-conservation"
+          tabIndex={0}
         >
           <thead>
             <tr>

@@ -91,6 +91,7 @@ const InviterMembreForm = () => {
   return (
     <form.AppForm>
       <form
+        noValidate
         onSubmit={handleSubmit(form)}
         onKeyDown={pasDeSoumissionDepuisLaRecherche}
       >
