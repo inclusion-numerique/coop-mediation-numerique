@@ -4,6 +4,8 @@ import { deflate, inflate } from 'pako'
 import superjson from 'superjson'
 import { z } from 'zod'
 
+const REMPLISSAGE_FINAL = /=+$/
+
 /**
  * Utility functions to encode and decode form state for safe transmission via URL.
  *
@@ -32,7 +34,7 @@ const uint8ArrayToBase64 = (uint8Array: Uint8Array): string => {
   return btoa(binaryString)
     .replaceAll('+', '-') // Replace "+" with "-"
     .replaceAll('/', '_') // Replace "/" with "_"
-    .replace(/=+$/, '') // Remove "=" padding
+    .replace(REMPLISSAGE_FINAL, '') // Remove "=" padding
 }
 
 /**

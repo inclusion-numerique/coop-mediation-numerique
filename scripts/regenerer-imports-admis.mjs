@@ -1,6 +1,14 @@
 import { spawnSync } from 'node:child_process'
 import { readFile, writeFile } from 'node:fs/promises'
 
+const CIBLE_NOMMEE_PAR_SON_CHEMIN = /^src\/(?:features|styles)\//
+const CIBLE_NOMMEE_PAR_SON_ENTREE =
+  /^src\/(?:libraries|configuration|generated)\//
+const PREFIXE_NODE = /^node:/
+const DOSSIER_DE_LA_COUCHE =
+  /^src\/features\/([^/]+\/(?:abilities\/[^/]+\/)?(?:domain|action|middlewares|implementations\/[^/]+|ui\/[^/]+))\//
+const FIXTURES_D_UNE_FEATURE = /^src\/features\/[^/]+\/fixtures\//
+
 const DOSSIER = '.dependency-cruiser'
 
 const TABLES_VIDES = {
@@ -37,29 +45,25 @@ const nomDeLaCible = (cible, configurationExacte) => {
     return paquet(cible)
   }
   if (
-    /^src\/(?:features|styles)\//.test(cible) ||
+    CIBLE_NOMMEE_PAR_SON_CHEMIN.test(cible) ||
     (configurationExacte && cible.startsWith('src/configuration/'))
   ) {
     return cible.slice(PREFIXE_DES_SOURCES.length)
   }
-  return /^src\/(?:libraries|configuration|generated)\//.test(cible)
+  return CIBLE_NOMMEE_PAR_SON_ENTREE.test(cible)
     ? cible
         .split('/')
         .slice(1, 1 + SEGMENTS_D_UNE_ENTREE)
         .join('/')
-    : `node:${cible.replace(/^node:/, '')}`
+    : `node:${cible.replace(PREFIXE_NODE, '')}`
 }
 
-const dossierDeLaCouche = (source) =>
-  source.match(
-    /^src\/features\/([^/]+\/(?:abilities\/[^/]+\/)?(?:domain|action|middlewares|implementations\/[^/]+|ui\/[^/]+))\//,
-  )[1]
+const dossierDeLaCouche = (source) => source.match(DOSSIER_DE_LA_COUCHE)[1]
 
 const premierSegment = (source) => source.split('/')[2]
 
 const fixtureAdmiseDuCli = ({ from, to }) =>
-  from.startsWith('src/cli/fixtures/') &&
-  /^src\/features\/[^/]+\/fixtures\//.test(to)
+  from.startsWith('src/cli/fixtures/') && FIXTURES_D_UNE_FEATURE.test(to)
 
 const LIGNES = [
   {

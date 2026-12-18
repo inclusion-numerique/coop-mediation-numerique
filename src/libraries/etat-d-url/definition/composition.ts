@@ -10,6 +10,8 @@ import {
 import type { PaginationLue } from './pagination'
 import type { TriParmi } from './tri-parmi'
 
+const POINT_D_INTERROGATION_INITIAL = /^\?/
+
 export const CLES_REMISES_A_ZERO = ['page'] as const
 
 type ParametresDe<F> = F extends { readonly parametres: infer P } ? P : never
@@ -354,7 +356,10 @@ export const composerLEtat = <const Fs extends readonly PieceQuelconque[]>(
     charger,
     adresse,
     requete: (valeurs: object): string =>
-      serialiser(enBrutes(valeurs) as never).replace(/^\?/, ''),
+      serialiser(enBrutes(valeurs) as never).replace(
+        POINT_D_INTERROGATION_INITIAL,
+        '',
+      ),
     parametresDe: (valeurs: object): Readonly<Record<string, string>> =>
       Object.fromEntries(
         new URLSearchParams(serialiser(enBrutes(valeurs) as never)),

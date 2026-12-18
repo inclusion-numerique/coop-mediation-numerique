@@ -30,6 +30,8 @@ import type {
 } from '../../domain/liste-des-beneficiaires'
 import type { ListerBeneficiaires } from '../../domain/ports'
 
+const ESPACES = /\s+/
+
 const LIGNES_PAR_PAGE_PAR_DEFAUT = 20
 
 const DEFAULT_PAGE_SIZE = PageSize(LIGNES_PAR_PAGE_PAR_DEFAUT)
@@ -77,7 +79,7 @@ const beneficiaireSelect = {
 
 const toSearchParts = (search?: Search): string[] =>
   (search ?? '')
-    .split(/\s+/)
+    .split(ESPACES)
     .map((part) => part.trim())
     .filter(Boolean)
 

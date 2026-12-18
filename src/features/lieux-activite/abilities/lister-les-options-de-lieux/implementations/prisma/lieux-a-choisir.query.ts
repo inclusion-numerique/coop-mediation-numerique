@@ -3,6 +3,8 @@ import type { Prisma } from '@/generated/prisma/client'
 import type { OptionChoisie } from '../../../../domain/option-de-lieu'
 import { lieuExploitable } from '../../../../implementations/prisma/lieu-exploitable.sql'
 
+const ESPACES = /\s+/
+
 const lieuSelect = {
   id: true,
   nom: true,
@@ -48,7 +50,7 @@ export const rechercherDesLieuxAChoisir = async ({
       where: {
         ...lieuExploitable,
         AND: recherche
-          .split(/\s+/)
+          .split(ESPACES)
           .filter((mot) => mot !== '')
           .map((mot) => ({
             OR: [

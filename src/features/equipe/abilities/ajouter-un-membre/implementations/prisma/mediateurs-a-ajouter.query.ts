@@ -12,6 +12,8 @@ import {
 import { facultative } from '../../../../implementations/prisma/lue.transfer'
 import type { EquipeAComplementer, MediateurAAjouter } from '../../domain'
 
+const ESPACES = /\s+/
+
 const LIMITE = 20
 
 const correspondA = (mot: string): Prisma.UserWhereInput => ({
@@ -40,7 +42,7 @@ export const mediateursAAjouter = async ({
       user: {
         deleted: null,
         AND: recherche
-          .split(/\s+/)
+          .split(ESPACES)
           .filter((mot) => mot !== '')
           .map(correspondA),
       },

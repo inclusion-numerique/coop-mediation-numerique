@@ -3,6 +3,8 @@ import { parse } from 'libpg-query'
 const RANG_DU_NOEUD_QUI_TYPE = -3
 const LONGUEUR_MAXIMALE_D_UN_EXTRAIT = 160
 
+const POINT_VIRGULE_FINAL = /;$/
+
 export type EcritureDansMain = {
   readonly ligne: number
   readonly instruction: string
@@ -128,7 +130,7 @@ const texteDe = (
     )
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/;$/, '')
+    .replace(POINT_VIRGULE_FINAL, '')
     .slice(0, LONGUEUR_MAXIMALE_D_UN_EXTRAIT)
 
 const instructionsDe = async (
