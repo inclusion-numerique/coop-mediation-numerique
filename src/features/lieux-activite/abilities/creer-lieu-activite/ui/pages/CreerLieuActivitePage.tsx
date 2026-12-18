@@ -7,15 +7,22 @@ import {
   donneesDeCreation,
 } from '@/features/lieux-activite/ui/forms/creer-lieu-activite.form-data'
 import {
+  type MesureDesLieux,
+  mesureDeLAjout,
+} from '@/features/lieux-activite/ui/presenters/mesures-des-lieux.presenter'
+import {
   ContenuPrincipal,
   SkipLinksPortal,
 } from '@/libraries/liens-d-evitement/composants'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { CoopBreadcrumbs } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { hrefDuLieu } from '../../../../ui/presenters/href-du-lieu.presenter'
 import { CREER_UN_LIEU_ACTIVITE_ACTION_KEY } from '../../action/creer-lieu-activite.key'
 import { CREER_LIEU_ACTIVITE_ECHECS } from '../labels/creer-lieu-activite-echecs.labels'
+
+const mesurerLesLieux: Mesurer<MesureDesLieux> = mesurer
 
 const CreerLieuActivitePage = ({
   lienDePriseDeRendezVous,
@@ -41,6 +48,7 @@ const CreerLieuActivitePage = ({
       return
     }
 
+    mesurerLesLieux(mesureDeLAjout({ provenance: 'new', nombre: 1 }))
     createToast({
       priority: 'success',
       message: 'Le lieu d’activité a bien été créé.',

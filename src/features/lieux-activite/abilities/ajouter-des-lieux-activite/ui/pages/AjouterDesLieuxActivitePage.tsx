@@ -10,6 +10,10 @@ import {
   type CreerLieuActiviteFormData,
   donneesDeCreation,
 } from '@/features/lieux-activite/ui/forms/creer-lieu-activite.form-data'
+import {
+  type MesureDesLieux,
+  mesureDeLAjout,
+} from '@/features/lieux-activite/ui/presenters/mesures-des-lieux.presenter'
 import { geocoderPrecisement } from '@/libraries/ban'
 import {
   handleSubmit,
@@ -18,6 +22,7 @@ import {
 } from '@/libraries/formulaire/hooks'
 import { routeConstruite } from '@/libraries/nextjs'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { createToast } from '@/libraries/ui/toast'
 import { AJOUTER_DES_LIEUX_ACTIVITE_ACTION_KEY } from '../../action/ajouter-des-lieux-activite.key'
 import { CREER_UN_LIEU_KEY } from '../../action/creer-un-lieu.key'
@@ -43,6 +48,8 @@ export type IssueDeLaSelection =
   | { readonly _tag: 'Ajout'; readonly retourHref: string }
   | { readonly _tag: 'Selection'; readonly suivantHref: string }
 
+const mesurerLesLieux: Mesurer<MesureDesLieux> = mesurer
+
 const erreur = (message: string) => createToast({ priority: 'error', message })
 
 const enregistrerLAjout = async (
@@ -57,6 +64,10 @@ const enregistrerLAjout = async (
     erreur(AJOUTER_DES_LIEUX_ACTIVITE_ECHECS[resultat.error.code])
     return null
   }
+
+  mesurerLesLieux(
+    mesureDeLAjout({ provenance: 'existing', nombre: lieux.length }),
+  )
 
   createToast({
     priority: 'success',
@@ -137,6 +148,7 @@ export const AjouterDesLieuxActivitePage = ({
       return
     }
 
+    mesurerLesLieux(mesureDeLAjout({ provenance: 'new', nombre: 1 }))
     form.pushFieldValue(
       'lieux',
       lieuCree({ id: resultat.data.id, nom: donnees.nom, adresseBan }),
