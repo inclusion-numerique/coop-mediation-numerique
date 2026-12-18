@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { SituationApresRupture } from '../../domain/rupture/confirmation-attendue'
 import { etatDuContrat } from '../../domain/rupture/rupture-sans-contrat'
 import { employeuseToDomain } from './employeuse.transfer'
-import { type SituationApresRupturePayload } from './situation-apres-rupture.select'
+import type { SituationApresRupturePayload } from './situation-apres-rupture.select'
 import { situationApresRuptureToDomain } from './situation-apres-rupture.transfer'
 
 type Personne = NonNullable<SituationApresRupturePayload['personneMain']>

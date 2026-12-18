@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type PersonneEmployeusePayload } from './employeuse.select'
+import type { PersonneEmployeusePayload } from './employeuse.select'
 import {
   contratsLus,
   emploiActuelLu,
