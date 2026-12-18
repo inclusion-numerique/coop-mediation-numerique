@@ -30,7 +30,9 @@ const etapeFranchie = (
   step: EtapeDInscription,
   etat: InscriptionEtat,
 ): boolean => {
-  if (etat._tag === 'NonDemarree') return false
+  if (etat._tag === 'NonDemarree') {
+    return false
+  }
   const value: ValeurDEtapeDInscription = step
   return porteFranchie[value]?.(etat.progression) ?? false
 }

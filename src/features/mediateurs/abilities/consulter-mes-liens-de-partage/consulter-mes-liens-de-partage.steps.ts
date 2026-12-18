@@ -19,11 +19,15 @@ const estUnRole = (role: string): role is Role => Object.hasOwn(roles, role)
 const consultation: { liens: readonly LienDuPerimetre[] } = { liens: [] }
 
 const lienDu = (role: string): LienDuPerimetre => {
-  if (!estUnRole(role)) throw new Error(`Rôle inconnu : ${role}`)
+  if (!estUnRole(role)) {
+    throw new Error(`Rôle inconnu : ${role}`)
+  }
   const trouve = consultation.liens.find(
     ({ perimetre }) => perimetre === roles[role].perimetre,
   )
-  if (trouve === undefined) throw new Error(`Aucun périmètre ${role} proposé`)
+  if (trouve === undefined) {
+    throw new Error(`Aucun périmètre ${role} proposé`)
+  }
   return trouve
 }
 

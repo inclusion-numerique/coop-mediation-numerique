@@ -18,6 +18,8 @@ import {
   webAppImagePrefix,
 } from './scaleway-registry'
 
+const BRANCHES_PAR_PAGE = 100
+
 const permanentBranches = ['main', 'dev']
 
 type Removal =
@@ -35,11 +37,11 @@ const remoteBranches = async (
   const { data } = await octokit.rest.repos.listBranches({
     owner,
     repo,
-    per_page: 100,
+    per_page: BRANCHES_PAR_PAGE,
     page,
   })
   const all = [...collected, ...data.map(({ name }) => name)]
-  return data.length < 100 ? all : remoteBranches(page + 1, all)
+  return data.length < BRANCHES_PAR_PAGE ? all : remoteBranches(page + 1, all)
 }
 
 const tagsToRemove = async (
@@ -50,7 +52,9 @@ const tagsToRemove = async (
   const image = images.find(
     ({ name }) => name === imageNameForBranch(webAppImagePrefix, branch),
   )
-  if (!image) return []
+  if (!image) {
+    return []
+  }
   const tags = await listImageTags(image.id)
   return tagsBeyondTheMostRecent(tags, kept).map((tag) => ({
     kind: 'tag',
@@ -119,7 +123,9 @@ export const pruneRegistry = new Command()
       `${orphans.length} orphan image(s), ${oldTags.length} old tag(s) of main and dev${apply ? '' : ' (dry run)'}`,
     )
 
-    if (!apply) return
+    if (!apply) {
+      return
+    }
 
     await removals.reduce<Promise<void>>(
       (previous, removal) => previous.then(() => remove(removal)),

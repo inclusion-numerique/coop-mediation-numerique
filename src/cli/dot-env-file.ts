@@ -10,7 +10,7 @@ const appendTextToDotEnvFile = async (text: string) => {
   await appendFile(dotenvFile, `\n${text}\n`)
 }
 
-export const appendEnvVariablesToDotEnvFile = async ({
+export const appendEnvVariablesToDotEnvFile = ({
   comment,
   environmentVariables,
 }: {

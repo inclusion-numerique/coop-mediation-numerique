@@ -30,7 +30,9 @@ const LieuActiviteListPage = async ({
   const { tri } = triDesLieuxLu.charger(await searchParams)
   const user = await authenticateUser()
 
-  if (user.mediateur == null) return redirect('/')
+  if (user.mediateur == null) {
+    return redirect('/')
+  }
 
   const mediateur = user.mediateur
 

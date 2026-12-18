@@ -14,9 +14,13 @@ import {
 import { output } from '@/libraries/console'
 import { attraperEnEchecTechnique } from '@/libraries/result'
 
-const TAILLE_DES_IMPORTS_BREVO = TailleDeLot(1000)
+const CONTACTS_PAR_IMPORT_BREVO = 1000
 
-const TAILLE_DES_RETRAITS_BREVO = TailleDeLot(150)
+const CONTACTS_PAR_RETRAIT_BREVO = 150
+
+const TAILLE_DES_IMPORTS_BREVO = TailleDeLot(CONTACTS_PAR_IMPORT_BREVO)
+
+const TAILLE_DES_RETRAITS_BREVO = TailleDeLot(CONTACTS_PAR_RETRAIT_BREVO)
 
 const importerUnLot = attraperEnEchecTechnique(
   async (lot: readonly ContactAImporter[]) =>
@@ -53,11 +57,12 @@ export const executeSynchroniserLesRolesBrevo = async () => {
     `Rôles Brevo : ${bilan.inscrits} inscrits, ${bilan.importes} importés, ${bilan.retires} retirés, ${bilan.illisibles.length} illisibles, ${bilan.echecs.length} lots en échec`,
   )
 
-  if (bilan.echecs.length > 0)
+  if (bilan.echecs.length > 0) {
     errorReporter.captureMessage({
       message: `Synchronisation Brevo : ${bilan.echecs.length} lots en échec`,
       level: 'error',
     })
+  }
 
   return bilan
 }

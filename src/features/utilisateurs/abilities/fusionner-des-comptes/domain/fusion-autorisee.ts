@@ -28,12 +28,18 @@ export const autoriserFusion = (
   cible: CompteAFusionner,
   maintenant: Date,
 ): Result<FusionAutorisee, EchecDeFusionnerDesComptes> => {
-  if (source.id === cible.id) return failure(FusionSurLeMemeCompte())
-  if (cible.supprime) return failure(CibleSupprimee())
-  if (estRoleProtege(source.role))
+  if (source.id === cible.id) {
+    return failure(FusionSurLeMemeCompte())
+  }
+  if (cible.supprime) {
+    return failure(CibleSupprimee())
+  }
+  if (estRoleProtege(source.role)) {
     return failure(RoleProtege(source.id, source.role))
-  if (estRoleProtege(cible.role))
+  }
+  if (estRoleProtege(cible.role)) {
     return failure(RoleProtege(cible.id, cible.role))
+  }
   return success({
     source,
     cible,

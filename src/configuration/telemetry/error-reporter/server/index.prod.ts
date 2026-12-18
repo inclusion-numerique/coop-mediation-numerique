@@ -3,7 +3,12 @@ import {
   createSentryReporter,
   type ErrorReporter,
 } from '@arckit/telemetry/error-reporter'
-import * as Sentry from '@sentry/nextjs'
+import {
+  captureRequestError,
+  type Scope,
+  flush as viderSentry,
+  withScope,
+} from '@sentry/nextjs'
 import { ENTETE_DE_L_IDENTIFIANT_DE_REQUETE } from '../../requete'
 import { initialiserSentry } from '../initialiser-sentry'
 
@@ -16,21 +21,22 @@ const identifiantDuContexte = (): string | undefined => {
 
 const etiqueter =
   (identifiant: unknown) =>
-  (scope: Sentry.Scope): void => {
-    if (typeof identifiant === 'string')
+  (scope: Scope): void => {
+    if (typeof identifiant === 'string') {
       scope.setTag(ETIQUETTE_DE_LA_REQUETE, identifiant)
+    }
   }
 
 const sentry = createSentryReporter({ getScope })
 
 export const errorReporter: ErrorReporter = {
   captureException: (capture) =>
-    Sentry.withScope((scope) => {
+    withScope((scope) => {
       etiqueter(identifiantDuContexte())(scope)
       return sentry.captureException(capture)
     }),
   captureMessage: (capture) =>
-    Sentry.withScope((scope) => {
+    withScope((scope) => {
       etiqueter(identifiantDuContexte())(scope)
       return sentry.captureMessage(capture)
     }),
@@ -38,14 +44,14 @@ export const errorReporter: ErrorReporter = {
 
 export const register = async (): Promise<void> => initialiserSentry()
 
-export const onRequestError: typeof Sentry.captureRequestError = (
+export const onRequestError: typeof captureRequestError = (
   error,
   request,
   contexte,
 ) =>
-  Sentry.withScope((scope) => {
+  withScope((scope) => {
     etiqueter(request.headers[ENTETE_DE_L_IDENTIFIANT_DE_REQUETE])(scope)
-    Sentry.captureRequestError(error, request, contexte)
+    captureRequestError(error, request, contexte)
   })
 
-export const flush = (delai: number): Promise<boolean> => Sentry.flush(delai)
+export const flush = (delai: number): Promise<boolean> => viderSentry(delai)

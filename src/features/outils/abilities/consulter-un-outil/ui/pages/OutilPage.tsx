@@ -68,7 +68,7 @@ export const OutilPage = ({
             {emplacements.acces ?? (access ? <Access {...access} /> : null)}
           </div>
         </div>
-        {!!more && <div className=" fr-col-12">{more}</div>}
+        {Boolean(more) && <div className=" fr-col-12">{more}</div>}
       </section>
     </ContenuPrincipal>
   </CoopPageContainer>

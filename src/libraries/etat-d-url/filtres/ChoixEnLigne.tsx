@@ -4,7 +4,7 @@ import classNames from 'classnames'
 import type { ParserMap } from 'nuqs'
 import { type ReactNode, useState } from 'react'
 import type { FiltreQuelconque } from '../definition'
-import { useChampDeFiltre } from './conteneur-de-filtres'
+import { useChampDeFiltre } from './registre-de-filtres'
 import { useFiltre } from './use-filtre'
 
 type FiltreAChoisir = FiltreQuelconque & {
@@ -13,8 +13,22 @@ type FiltreAChoisir = FiltreQuelconque & {
   readonly unique: boolean
 }
 
-const enListe = (valeur: unknown): readonly string[] =>
-  Array.isArray(valeur) ? valeur : typeof valeur === 'string' ? [valeur] : []
+const enListe = (valeur: unknown): readonly string[] => {
+  if (Array.isArray(valeur)) {
+    return valeur
+  }
+  return typeof valeur === 'string' ? [valeur] : []
+}
+
+const choixUnique = (valeur: string, coche: boolean): readonly string[] =>
+  coche ? [valeur] : []
+
+const choixMultiple = (
+  choisies: readonly string[],
+  valeur: string,
+  coche: boolean,
+): readonly string[] =>
+  coche ? [...choisies, valeur] : choisies.filter((autre) => autre !== valeur)
 
 export const ChoixEnLigne = ({
   filtre,
@@ -40,12 +54,8 @@ export const ChoixEnLigne = ({
   const basculer = (valeur: string, coche: boolean) =>
     setChoisies(
       filtre.unique
-        ? coche
-          ? [valeur]
-          : []
-        : coche
-          ? [...choisies, valeur]
-          : choisies.filter((autre) => autre !== valeur),
+        ? choixUnique(valeur, coche)
+        : choixMultiple(choisies, valeur, coche),
     )
 
   return (

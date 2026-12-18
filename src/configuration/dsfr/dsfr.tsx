@@ -3,7 +3,6 @@
 import {
   DsfrProviderBase,
   type DsfrProviderProps,
-  StartDsfrOnHydration,
 } from '@codegouvfr/react-dsfr/next-app-router'
 import Link from 'next/link'
 import { defaultColorScheme } from './default-color-scheme'
@@ -17,4 +16,4 @@ export const DsfrProvider = (props: DsfrProviderProps) => (
 )
 
 export { default as Display } from '@codegouvfr/react-dsfr/Display/Display'
-export { StartDsfrOnHydration }
+export { StartDsfrOnHydration } from '@codegouvfr/react-dsfr/next-app-router'

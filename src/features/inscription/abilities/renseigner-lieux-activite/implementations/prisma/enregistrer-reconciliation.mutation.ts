@@ -31,7 +31,9 @@ export const enregistrerReconciliation =
       async (transaction): Promise<ReconciliationEnregistree> => {
         const disparu = await lieuDisparu(transaction, destinations)
 
-        if (disparu !== null) return { _tag: 'LieuDisparu', lieuId: disparu }
+        if (disparu !== null) {
+          return { _tag: 'LieuDisparu', lieuId: disparu }
+        }
 
         await transaction.mediateurEnActivite.updateMany({
           where: { id: { in: [...aCloturer] } },

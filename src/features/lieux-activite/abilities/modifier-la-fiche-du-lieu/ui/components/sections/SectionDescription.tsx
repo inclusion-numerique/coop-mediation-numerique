@@ -14,6 +14,15 @@ import type { DescriptionAffichee } from '../../presenters/description.presenter
 import { EtatVide } from '../EtatVide'
 import { VueDescription } from '../vues/VueDescription'
 
+const valeursDeLaSection = (
+  description: DescriptionAffichee,
+): ValeursDeDescription => ({
+  section: 'Description',
+  presentationResume: description.presentationResume,
+  presentationDetail: description.presentationDetail,
+  formationsLabels: [...description.formationsLabels],
+})
+
 export const SectionDescription = ({
   id,
   description,
@@ -28,16 +37,9 @@ export const SectionDescription = ({
     enregistrer,
   )
 
-  const defaultValues: ValeursDeDescription = {
-    section: 'Description',
-    presentationResume: description.presentationResume,
-    presentationDetail: description.presentationDetail,
-    formationsLabels: [...description.formationsLabels],
-  }
-
   const form = useAppForm({
     validators: { onSubmit: DescriptionSaisie },
-    defaultValues,
+    defaultValues: valeursDeLaSection(description),
     onSubmit: async ({ value }) => soumettre(DescriptionSaisie.parse(value)),
   })
 

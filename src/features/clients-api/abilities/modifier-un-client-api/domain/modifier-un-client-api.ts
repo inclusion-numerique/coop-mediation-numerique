@@ -20,12 +20,14 @@ export const modifierUnClientApi =
     readonly definition: DefinitionDuClientApi
     readonly maintenant: Date
   }): Promise<Result<ModificationDuClientApi, EchecDeModifierUnClientApi>> => {
-    if (clientApiId === null || !(await clientApiExiste(clientApiId)))
+    if (clientApiId === null || !(await clientApiExiste(clientApiId))) {
       return failure(ClientApiIntrouvable())
+    }
     if (
       await leNomEstPris({ nom: definition.nom, saufClientApiId: clientApiId })
-    )
+    ) {
       return failure(NomDejaPris(definition.nom))
+    }
 
     const modification = { id: clientApiId, definition, maintenant }
     await enregistrer(modification)

@@ -15,7 +15,9 @@ const aConfirmer = async () =>
 
 const nomAConfirmer = async (): Promise<string | null> => {
   const resultat = await aConfirmer()
-  if (!resultat.success) return null
+  if (!resultat.success) {
+    return null
+  }
   const { employeuse } = resultat.data
   return employeuse._tag === 'Rattachee'
     ? employeuse.employeuse.denomination

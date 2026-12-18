@@ -2,7 +2,7 @@
 
 import { ElementDuMenu } from '../../../../ui/components/ElementDuMenu'
 import type { TagAffiche } from '../../../../ui/presenters/tag-affiche.presenter'
-import { ModificationDUnTag } from './ModaleDeModification.slot'
+import { ModificationDUnTag } from '../modales/modification-d-un-tag.modale'
 
 export const BoutonModifier = ({ tag }: { tag: TagAffiche }) => {
   const ouvrir = ModificationDUnTag.useOpen()

@@ -13,7 +13,9 @@ export const etatDuLieu: LireLEtatDuLieu = async (lieuId) => {
     select: { suppression: true },
   })
 
-  if (lieu === null) return null
+  if (lieu === null) {
+    return null
+  }
 
   return { _tag: lieu.suppression === null ? 'Actif' : 'Inactif' }
 }

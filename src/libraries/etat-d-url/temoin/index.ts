@@ -1,1 +1,2 @@
-export { AdresseTemoin, adressesEcrites } from './adresse-temoin'
+export { AdresseTemoin } from './adresse-temoin'
+export { adressesEcrites } from './adresses-ecrites'

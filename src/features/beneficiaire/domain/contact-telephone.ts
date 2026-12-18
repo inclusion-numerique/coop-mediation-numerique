@@ -8,9 +8,9 @@ export type ContactTelephone =
 export const ContactTelephone = (
   telephone: Telephone | undefined,
   pasDeTelephone: boolean | null | undefined,
-): ContactTelephone =>
-  telephone
-    ? { _tag: 'disponible', numero: telephone }
-    : pasDeTelephone
-      ? { _tag: 'pasDeTelephone' }
-      : { _tag: 'nonRenseigne' }
+): ContactTelephone => {
+  if (telephone) {
+    return { _tag: 'disponible', numero: telephone }
+  }
+  return pasDeTelephone ? { _tag: 'pasDeTelephone' } : { _tag: 'nonRenseigne' }
+}

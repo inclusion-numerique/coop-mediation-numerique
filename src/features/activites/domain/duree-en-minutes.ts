@@ -1,7 +1,11 @@
 import { z } from 'zod'
+import { MINUTES_PAR_HEURE } from '@/libraries/date'
 import { defineModel, type Model } from '@/libraries/model'
 
-const DUREE_MAXIMALE_EN_MINUTES = 23 * 60 + 59
+const DERNIERE_HEURE_DU_JOUR = 23
+const DERNIERE_MINUTE_DE_L_HEURE = 59
+const DUREE_MAXIMALE_EN_MINUTES =
+  DERNIERE_HEURE_DU_JOUR * MINUTES_PAR_HEURE + DERNIERE_MINUTE_DE_L_HEURE
 
 export const DureeEnMinutes = defineModel(
   z

@@ -69,6 +69,22 @@ const Illustration = ({
   return null
 }
 
+const libelleDeLOption = (
+  option: RadioButtonsProps['options'][number],
+): ReactNode =>
+  typeof option.extra?.stars === 'number' ? (
+    <>
+      <Stars
+        count={option.extra.stars}
+        max={option.extra.maxStars}
+        className="fr-mb-1v"
+      />
+      {option.label}
+    </>
+  ) : (
+    option.label
+  )
+
 export const RadioButtons = ({
   isPending,
   isTiled = true,
@@ -101,19 +117,7 @@ export const RadioButtons = ({
       disabled={isPending}
       name={name}
       options={options.map((option) => ({
-        label:
-          typeof option.extra?.stars === 'number' ? (
-            <>
-              <Stars
-                count={option.extra.stars}
-                max={option.extra.maxStars}
-                className="fr-mb-1v"
-              />
-              {option.label}
-            </>
-          ) : (
-            option.label
-          ),
+        label: libelleDeLOption(option),
         value: option.value,
         ...(option.extra?.illustration != null
           ? { illustration: <Illustration extra={option.extra} /> }
@@ -127,7 +131,9 @@ export const RadioButtons = ({
           disabled: option.extra?.disabled,
           onBlur: handleBlur,
           onClick: (e) => {
-            if (e.currentTarget.value !== state.value) return
+            if (e.currentTarget.value !== state.value) {
+              return
+            }
             handleChange(undefined)
           },
           onChange: (e: ChangeEvent<HTMLInputElement>) =>

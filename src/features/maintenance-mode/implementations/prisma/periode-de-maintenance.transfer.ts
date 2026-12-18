@@ -6,7 +6,9 @@ import {
 
 const messageLu = (message: string | null): MessageDeMaintenance | null => {
   const lu = MessageDeMaintenance.schema.nullable().safeParse(message)
-  if (lu.success) return lu.data
+  if (lu.success) {
+    return lu.data
+  }
 
   signaler(lu.error)
   return null

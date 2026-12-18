@@ -13,10 +13,17 @@ const appliquer =
     changerLeMessage,
     cloreLaPeriode,
   }: EcrituresDuReglage) =>
-  async (reglage: Reglage): Promise<void> => {
-    if (reglage._tag === 'Ouvrir') return ouvrirUnePeriode(reglage)
-    if (reglage._tag === 'ChangerLeMessage') return changerLeMessage(reglage)
-    if (reglage._tag === 'Clore') return cloreLaPeriode(reglage)
+  (reglage: Reglage): Promise<void> => {
+    if (reglage._tag === 'Ouvrir') {
+      return ouvrirUnePeriode(reglage)
+    }
+    if (reglage._tag === 'ChangerLeMessage') {
+      return changerLeMessage(reglage)
+    }
+    if (reglage._tag === 'Clore') {
+      return cloreLaPeriode(reglage)
+    }
+    return Promise.resolve()
   }
 
 export const reglerLaMaintenance =

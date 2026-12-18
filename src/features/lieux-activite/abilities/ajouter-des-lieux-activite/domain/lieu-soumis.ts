@@ -23,7 +23,9 @@ export type LieuSoumis = LieuExistant | LieuNouveauSoumis
 const lieuDemande = (
   lieu: LieuSoumis,
 ): Result<LieuDemande, AdresseNonValidee> => {
-  if (lieu._tag === 'LieuExistant') return success(lieu)
+  if (lieu._tag === 'LieuExistant') {
+    return success(lieu)
+  }
 
   const { adresse, localisation, banId } = lieu
 
@@ -37,7 +39,9 @@ export const lieuxDemandes = (
 ): Result<readonly LieuDemande[], AdresseNonValidee> =>
   lieux.reduce<Result<readonly LieuDemande[], AdresseNonValidee>>(
     (precedents, lieu) => {
-      if (!precedents.success) return precedents
+      if (!precedents.success) {
+        return precedents
+      }
 
       const demande = lieuDemande(lieu)
 

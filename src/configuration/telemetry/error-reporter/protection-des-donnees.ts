@@ -16,9 +16,15 @@ const nettoyerLeTexte = (texte: string): string =>
   masquerLesLiensPersonnels(texte.replace(PARAMETRES_D_ADRESSE, ''))
 
 const nettoyer = (valeur: unknown): unknown => {
-  if (typeof valeur === 'string') return nettoyerLeTexte(valeur)
-  if (Array.isArray(valeur)) return valeur.map(nettoyer)
-  if (valeur == null || typeof valeur !== 'object') return valeur
+  if (typeof valeur === 'string') {
+    return nettoyerLeTexte(valeur)
+  }
+  if (Array.isArray(valeur)) {
+    return valeur.map(nettoyer)
+  }
+  if (valeur == null || typeof valeur !== 'object') {
+    return valeur
+  }
 
   return Object.fromEntries(
     Object.entries(valeur)

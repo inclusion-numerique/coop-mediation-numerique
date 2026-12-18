@@ -17,7 +17,9 @@ export const lireUneInvitation: LireUneInvitation<CleDInvitation> = async ({
     where: { email: { equals: email, mode: 'insensitive' }, coordinateurId },
     select: invitationSelect,
   })
-  if (ligne === null) return null
+  if (ligne === null) {
+    return null
+  }
 
   return {
     invitation: toInvitation(ligne),

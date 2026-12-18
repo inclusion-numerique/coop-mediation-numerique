@@ -18,7 +18,7 @@ describe('validation de la recherche de bénéficiaires', () => {
     expect(
       RechercherBeneficiairesValidation.safeParse({
         query: 'Ada',
-        excludeIds: identifiants(1_000),
+        excludeIds: identifiants(1000),
       }).success,
     ).toBe(true)
   })
@@ -27,7 +27,7 @@ describe('validation de la recherche de bénéficiaires', () => {
     expect(
       RechercherBeneficiairesValidation.safeParse({
         query: 'Ada',
-        excludeIds: identifiants(1_001),
+        excludeIds: identifiants(1001),
       }).success,
     ).toBe(false)
   })

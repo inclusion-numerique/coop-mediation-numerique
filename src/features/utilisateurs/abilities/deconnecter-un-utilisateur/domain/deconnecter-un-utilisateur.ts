@@ -20,8 +20,9 @@ export const deconnecterUnUtilisateur =
   }): Promise<
     Result<UtilisateurDeconnecte, EchecDeDeconnecterUnUtilisateur>
   > => {
-    if (utilisateurId === null || !(await compteExiste(utilisateurId)))
+    if (utilisateurId === null || !(await compteExiste(utilisateurId))) {
       return failure(UtilisateurIntrouvable())
+    }
 
     return success({
       utilisateurId,

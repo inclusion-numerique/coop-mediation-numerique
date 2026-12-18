@@ -31,11 +31,12 @@ When(
         validite: { debut: jour(debut), fin: null },
       },
     })
-    if (creation.resultat.success)
+    if (creation.resultat.success) {
       retenirLeClient(nom, {
         id: creation.resultat.data.client.id,
         secret: creation.resultat.data.secret,
       })
+    }
   },
 )
 

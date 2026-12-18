@@ -21,8 +21,9 @@ export const afficherRdvsDansActivites =
     readonly utilisateurId: UtilisateurCoopId
     readonly afficher: boolean
   }): Promise<Result<AffichageDesRdvs, EchecDAfficherRdvsDansActivites>> => {
-    if (!(await compteRdvExiste(utilisateurId)))
+    if (!(await compteRdvExiste(utilisateurId))) {
       return failure(CompteRdvIntrouvable(utilisateurId))
+    }
 
     const affichage: AffichageDesRdvs = { utilisateurId, afficher }
 

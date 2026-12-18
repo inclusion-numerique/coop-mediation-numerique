@@ -1,6 +1,10 @@
 import Link from 'next/link'
 import { Fragment, type ReactNode } from 'react'
 import { hrefDeLEquipe } from '@/features/navigation/ui/presenters/liens.presenter'
+import { IdentiteDuCompte } from './IdentiteDuCompte'
+import { LienDuCompte } from './LienDuCompte'
+import { MaStructureEmployeuseDuCompte } from './MaStructureEmployeuseDuCompte'
+import { MesEquipes } from './MesEquipes'
 
 type CoordinationDuMediateur = {
   readonly coordinateur: {
@@ -47,6 +51,32 @@ const onlyTeamsWith =
       .map(toMediateurId)
       .includes(user.mediateur.id)
 
+const lienVersMonEquipe = (
+  estCoordinateur: boolean,
+  coordinations: readonly CoordinationDuMediateur[],
+): '/coop/mon-equipe' | ReturnType<typeof hrefDeLEquipe> | null => {
+  if (estCoordinateur) {
+    return '/coop/mon-equipe'
+  }
+  const [coordinationUnique, ...autres] = coordinations
+  return coordinationUnique !== undefined && autres.length === 0
+    ? hrefDeLEquipe(coordinationUnique.coordinateur.id)
+    : null
+}
+
+const DECONNEXION = (
+  <li>
+    <Link className="fr-nav__link fr-display-block" href="/deconnexion">
+      <span
+        className="fr-icon-logout-box-r-line fr-icon--sm fr-mr-1w"
+        style={{ color: 'var(--blue-france-sun-113-625)' }}
+        aria-hidden
+      />
+      Se déconnecter
+    </Link>
+  </li>
+)
+
 export const LiensDuCompte = ({
   user,
   terminerUsurpation,
@@ -61,175 +91,74 @@ export const LiensDuCompte = ({
   const mediateurCoordinations = user.mediateur?.coordinations.filter(
     onlyTeamsWith(user),
   )
-  const [coordinationUnique, ...autresCoordinations] =
-    mediateurCoordinations ?? []
+  const lienDeMonEquipe = lienVersMonEquipe(
+    user.coordinateur !== null,
+    mediateurCoordinations ?? [],
+  )
 
   return (
     <ul className="fr-menu__list">
-      <li>
-        <span className="fr-nav__link fr-display-block fr-pt-4v fr-pb-2v">
-          {!!user.name && (
-            <span className="fr-text--medium fr-text--sm fr-display-block">
-              {user.name}
-            </span>
-          )}
-          <span className="fr-text--sm fr-text-default--grey">
-            {user.email}
-          </span>
-        </span>
-      </li>
+      <IdentiteDuCompte name={user.name} email={user.email} />
       {!restricted && (
         <li>
-          <Link
+          <LienDuCompte
             className="fr-nav__link fr-display-block"
             href="/coop/mon-profil"
-            style={{ boxShadow: 'none' }}
+            icone="ri-account-circle-line fr-mr-1w"
           >
-            <span
-              className="ri-account-circle-line fr-mr-1w"
-              style={{ color: 'var(--blue-france-sun-113-625)' }}
-              aria-hidden
-            />
             Voir mon profil
-          </Link>
+          </LienDuCompte>
         </li>
       )}
       {!restricted && user.mediateur && (
         <li>
-          <Link
+          <LienDuCompte
             className="fr-nav__link fr-display-block"
             href="/coop/lieux-activite"
-            style={{ boxShadow: 'none' }}
+            icone="ri-home-office-line fr-mr-1w"
           >
-            <span
-              className="ri-home-office-line fr-mr-1w"
-              style={{ color: 'var(--blue-france-sun-113-625)' }}
-              aria-hidden
-            />
             Voir mes lieux d’activités ·{' '}
             <span className="fr-text--bold">
               {user.mediateur?._count.enActivite}
             </span>
-          </Link>
+          </LienDuCompte>
         </li>
       )}
-      {!restricted && user.coordinateur && (
+      {!restricted && lienDeMonEquipe !== null && (
         <li>
-          <Link
+          <LienDuCompte
             className="fr-nav__link fr-display-block fr-border--bottom-0"
-            href="/coop/mon-equipe"
-            style={{ boxShadow: 'none' }}
+            href={lienDeMonEquipe}
+            icone="ri-group-2-line fr-mr-1w"
           >
-            <span
-              className="ri-group-2-line fr-mr-1w"
-              style={{ color: 'var(--blue-france-sun-113-625)' }}
-              aria-hidden
-            />
             Voir mon équipe
-          </Link>
+          </LienDuCompte>
         </li>
       )}
-      {!restricted &&
-        !user.coordinateur &&
-        coordinationUnique !== undefined &&
-        autresCoordinations.length === 0 && (
-          <li>
-            <Link
-              className="fr-nav__link fr-display-block fr-border--bottom-0"
-              href={hrefDeLEquipe(coordinationUnique.coordinateur.id)}
-              style={{ boxShadow: 'none' }}
-            >
-              <span
-                className="ri-group-2-line fr-mr-1w"
-                style={{ color: 'var(--blue-france-sun-113-625)' }}
-                aria-hidden
-              />
-              Voir mon équipe
-            </Link>
-          </li>
-        )}
       {!restricted && (user.mediateur || user.coordinateur) && (
         <li>
-          <Link
+          <LienDuCompte
             className="fr-nav__link fr-display-block"
             href="/coop/tags"
-            style={{ boxShadow: 'none' }}
+            icone="ri-price-tag-3-line fr-mr-2v"
           >
-            <span
-              className="ri-price-tag-3-line fr-mr-2v"
-              style={{ color: 'var(--blue-france-sun-113-625)' }}
-              aria-hidden
-            />
             Voir mes tags
-          </Link>
+          </LienDuCompte>
         </li>
       )}
-      {!restricted &&
-        !user.coordinateur &&
+      {!(restricted || user.coordinateur) &&
         (mediateurCoordinations?.length ?? 0) > 1 && (
-          <li className="fr-border--top">
-            <span className="fr-nav__link fr-display-block fr-pb-0 fr-text-mention--grey fr-text--medium fr-text--sm">
-              Mes équipes
-            </span>
-            {mediateurCoordinations?.map((coordination, index) => (
-              <Link
-                key={coordination.coordinateur.id}
-                className="fr-nav__link fr-display-block"
-                href={hrefDeLEquipe(coordination.coordinateur.id)}
-                style={{ boxShadow: 'none' }}
-              >
-                <span className="fr-flex fr-align-items-center fr-width-full">
-                  <span
-                    className="ri-group-2-line fr-mr-1w"
-                    style={{ color: 'var(--blue-france-sun-113-625)' }}
-                    aria-hidden
-                  />
-                  <span className="fr-display-block fr-overflow-hidden">
-                    <span className="fr-display-block">Équipe {index + 1}</span>
-                    <span
-                      title={`Coordonnée par ${coordination.coordinateur.user.name}`}
-                      className="fr-display-block fr-text--xs fr-mb-0 fr-text-mention--grey fr-width-full fr-overflow-hidden fr-text--nowrap fr-text-overflow--ellipsis"
-                    >
-                      Coordonnée par {coordination.coordinateur.user.name}
-                    </span>
-                  </span>
-                </span>
-              </Link>
-            ))}
-          </li>
+          <MesEquipes coordinations={mediateurCoordinations ?? []} />
         )}
       {!restricted && structureEmployeuse && (
-        <li className="fr-border--top">
-          <span className="fr-nav__link fr-display-block fr-pb-0 fr-text-mention--grey fr-text--medium fr-text--sm">
-            Ma structure employeuse
-          </span>
-          <Link
-            className="fr-nav__link fr-display-block fr-border--bottom"
-            href="/coop/ma-structure-employeuse"
-            style={{ boxShadow: 'none' }}
-          >
-            <span
-              className="ri-home-smile-2-line fr-mr-1w"
-              style={{ color: 'var(--blue-france-sun-113-625)' }}
-              aria-hidden
-            />
-            {structureEmployeuse.structure.nom}
-          </Link>
-        </li>
+        <MaStructureEmployeuseDuCompte
+          nom={structureEmployeuse.structure.nom}
+        />
       )}
       {user.usurper && (
         <Fragment key="terminer-usurpation">{terminerUsurpation}</Fragment>
       )}
-      <li>
-        <Link className="fr-nav__link fr-display-block" href="/deconnexion">
-          <span
-            className="fr-icon-logout-box-r-line fr-icon--sm fr-mr-1w"
-            style={{ color: 'var(--blue-france-sun-113-625)' }}
-            aria-hidden
-          />
-          Se déconnecter
-        </Link>
-      </li>
+      {DECONNEXION}
     </ul>
   )
 }

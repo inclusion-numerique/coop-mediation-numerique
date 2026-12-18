@@ -63,7 +63,7 @@ const ParsedBeneficiaireRowSchema = z.object({
 
 export type ParsedBeneficiaireRow = z.infer<typeof ParsedBeneficiaireRowSchema>
 
-export const LIGNES_IMPORTEES_MAXIMUM = 5_000
+export const LIGNES_IMPORTEES_MAXIMUM = 5000
 
 export const AnalysisSchema = z.object({
   rows: z.array(ParsedBeneficiaireRowSchema).max(LIGNES_IMPORTEES_MAXIMUM),
@@ -131,7 +131,20 @@ const getCellValueAsNumber = (
   return valeur !== null && !Number.isNaN(nombre) ? nombre : null
 }
 
-export const NOMBRE_DE_COLONNES_IMPORTEES = 10
+const COLONNE = {
+  nom: 1,
+  prenom: 2,
+  anneeNaissance: 3,
+  communeNom: 4,
+  communeCodeInsee: 5,
+  communeCodePostal: 6,
+  numeroTelephone: 7,
+  email: 8,
+  genre: 9,
+  notesSupplementaires: 10,
+} as const
+
+export const NOMBRE_DE_COLONNES_IMPORTEES = COLONNE.notesSupplementaires
 
 const rowIsEmpty = (feuille: FeuilleImport, rowNumber: number): boolean =>
   Array.from({ length: NOMBRE_DE_COLONNES_IMPORTEES }, (_, index) =>
@@ -159,42 +172,71 @@ const memesCodesPostaux = (
 ): boolean =>
   saisie != null && codesPostauxTries(saisie) === codesPostauxTries(codePostal)
 
+const erreursDeLaCommuneTrouvee = (
+  commune: Commune | null,
+  communeCodePostal: string | null,
+  communeNom: string | null,
+) =>
+  commune
+    ? {
+        ...(memesCodesPostaux(communeCodePostal, commune)
+          ? {}
+          : {
+              communeCodePostal:
+                'Le code postal de la commune ne correspond pas',
+            }),
+        ...(designeLaCommune(communeNom, commune)
+          ? {}
+          : { communeNom: 'Le nom de la commune ne correspond pas' }),
+      }
+    : { communeCodeInsee: 'Code commune non trouvé' }
+
+const valeursDeLaLigne = (feuille: FeuilleImport, rowNumber: number) => {
+  const texte = (colonne: number) =>
+    getCellValueAsString(feuille, rowNumber, colonne)
+  return {
+    nom: texte(COLONNE.nom),
+    prenom: texte(COLONNE.prenom),
+    anneeNaissance: getCellValueAsNumber(
+      feuille,
+      rowNumber,
+      COLONNE.anneeNaissance,
+    ),
+    numeroTelephone: texte(COLONNE.numeroTelephone),
+    communeCodeInsee: texte(COLONNE.communeCodeInsee),
+    communeNom: texte(COLONNE.communeNom),
+    communeCodePostal: texte(COLONNE.communeCodePostal),
+    email: texte(COLONNE.email),
+    genre: texte(COLONNE.genre),
+    notesSupplementaires: texte(COLONNE.notesSupplementaires),
+  }
+}
+
 const parseBeneficiaireRow = (
   feuille: FeuilleImport,
   rowNumber: number,
   communesClient: CommunesClient,
   maintenant: Date,
 ) => {
-  const nom = getCellValueAsString(feuille, rowNumber, 1)
-  const prenom = getCellValueAsString(feuille, rowNumber, 2)
-  const anneeNaissance = getCellValueAsNumber(feuille, rowNumber, 3)
-  const communeNom = getCellValueAsString(feuille, rowNumber, 4)
-  const communeCodeInsee = getCellValueAsString(feuille, rowNumber, 5)
-  const communeCodePostal = getCellValueAsString(feuille, rowNumber, 6)
-  const numeroTelephone = getCellValueAsString(feuille, rowNumber, 7)
-  const email = getCellValueAsString(feuille, rowNumber, 8)
-  const genre = getCellValueAsString(feuille, rowNumber, 9)
-  const notesSupplementaires = getCellValueAsString(feuille, rowNumber, 10)
+  const values = valeursDeLaLigne(feuille, rowNumber)
+  const {
+    nom,
+    prenom,
+    anneeNaissance,
+    communeNom,
+    communeCodeInsee,
+    communeCodePostal,
+    genre,
+    notesSupplementaires,
+  } = values
 
   const commune = communeCodeInsee
     ? communesClient.findCommuneByInsee(communeCodeInsee)
     : null
 
-  const erreursDeCommune = !communeCodeInsee
-    ? {}
-    : commune
-      ? {
-          ...(memesCodesPostaux(communeCodePostal, commune)
-            ? {}
-            : {
-                communeCodePostal:
-                  'Le code postal de la commune ne correspond pas',
-              }),
-          ...(designeLaCommune(communeNom, commune)
-            ? {}
-            : { communeNom: 'Le nom de la commune ne correspond pas' }),
-        }
-      : { communeCodeInsee: 'Code commune non trouvé' }
+  const erreursDeCommune = communeCodeInsee
+    ? erreursDeLaCommuneTrouvee(commune, communeCodePostal, communeNom)
+    : {}
 
   const parsedGenre = parseGenre(genre)
 
@@ -214,18 +256,7 @@ const parseBeneficiaireRow = (
   }
 
   return {
-    values: {
-      nom,
-      prenom,
-      anneeNaissance,
-      numeroTelephone,
-      communeCodeInsee,
-      communeNom,
-      communeCodePostal,
-      email,
-      genre,
-      notesSupplementaires,
-    },
+    values,
     parsed: {
       genre: parsedGenre.value ?? null,
       commune,
@@ -241,7 +272,7 @@ const premiereLigneBeneficiaires = 4
 
 const numerosLignesBeneficiaires = (
   feuille: FeuilleImport,
-): ReadonlyArray<number> => {
+): readonly number[] => {
   // Stryker disable next-line MethodExpression: les lignes d'en-tête comptées en trop finissent vides, et la lecture s'arrête à la première ligne vide
   const numerosLignes = feuille
     .slice(premiereLigneBeneficiaires - 1)

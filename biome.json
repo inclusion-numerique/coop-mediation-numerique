@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -21,13 +21,18 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "none",
+      "preset": "recommended",
       "a11y": {
         "recommended": true,
         "noRedundantRoles": "off"
       },
       "performance": {
-        "noReExportAll": "error"
+        "noReExportAll": "error",
+        "noImgElement": "off",
+        "noDelete": "error",
+        "noAccumulatingSpread": "error",
+        "noNamespaceImport": "error",
+        "useTopLevelRegex": "error"
       },
       "complexity": {
         "noExtraBooleanCast": "error",
@@ -50,7 +55,12 @@
         "noAdjacentSpacesInRegex": "error",
         "noArguments": "error",
         "noCommaOperator": "error",
-        "useNumericLiterals": "error"
+        "useNumericLiterals": "error",
+        "noUselessUndefined": "error",
+        "noImplicitCoercions": "error",
+        "useSimplifiedLogicExpression": "error",
+        "noExcessiveCognitiveComplexity": "error",
+        "noExcessiveLinesPerFunction": "error"
       },
       "correctness": {
         "noConstAssign": "error",
@@ -83,7 +93,9 @@
         "useIsNan": "error",
         "useValidForDirection": "error",
         "useYield": "error",
-        "useValidTypeof": "error"
+        "useValidTypeof": "error",
+        "noNestedComponentDefinitions": "error",
+        "noUnusedFunctionParameters": "error"
       },
       "security": {
         "noGlobalEval": "error"
@@ -163,7 +175,7 @@
           }
         },
         "noYodaExpression": "error",
-        "useBlockStatements": "off",
+        "useBlockStatements": "error",
         "useCollapsedElseIf": "error",
         "useConsistentBuiltinInstantiation": "error",
         "useConst": "error",
@@ -179,14 +191,47 @@
         "useTemplate": "error",
         "useThrowNewError": "error",
         "useArrayLiterals": "error",
-        "noProcessEnv": "error"
+        "noProcessEnv": "error",
+        "useConsistentArrayType": "error",
+        "useNumericSeparators": "error",
+        "noInferrableTypes": "error",
+        "useAtIndex": "error",
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": {
+            "style": "type"
+          }
+        },
+        "noNestedTernary": "error",
+        "noMagicNumbers": "error",
+        "noExportedImports": "error",
+        "useComponentExportOnlyModules": {
+          "level": "error",
+          "options": {
+            "allowExportNames": [
+              "metadata",
+              "generateMetadata",
+              "generateStaticParams",
+              "viewport",
+              "dynamic",
+              "revalidate",
+              "maxDuration"
+            ]
+          }
+        },
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case", "export"]
+          }
+        }
       },
       "suspicious": {
         "noAsyncPromiseExecutor": "error",
         "noCatchAssign": "error",
         "noClassAssign": "error",
         "noCompareNegZero": "error",
-        "noConsole": "warn",
+        "noConsole": "error",
         "noControlCharactersInRegex": "error",
         "noDebugger": "error",
         "noDoubleEquals": "error",
@@ -208,14 +253,19 @@
         "noSparseArray": "error",
         "noThenProperty": "error",
         "noUnsafeNegation": "error",
-        "useAwait": "off",
+        "useAwait": "error",
         "useDefaultSwitchClauseLast": "error",
         "useErrorMessage": "error",
         "useGetterReturn": "error",
         "useIsArray": "error",
         "useNumberToFixedDigitsArgument": "error",
         "noWith": "error",
-        "noVar": "error"
+        "noVar": "error",
+        "noFocusedTests": "error",
+        "noSkippedTests": "error",
+        "noConfusingVoidType": "error",
+        "noEvolvingTypes": "error",
+        "useStaticResponseMethods": "error"
       }
     }
   },
@@ -228,7 +278,7 @@
   "overrides": [
     {
       "includes": [
-        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ImportBeneficiairesAnalyseContent.tsx"
+        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/TableauDeLAnalyse.tsx"
       ],
       "linter": {
         "rules": {
@@ -239,12 +289,228 @@
       }
     },
     {
-      "includes": ["src/features/navigation/ui/slots/Header.slot.tsx"],
+      "includes": [
+        "src/features/navigation/ui/slots/Header.slot.tsx",
+        "src/features/navigation/ui/components/en-tete/MenuMobile.tsx"
+      ],
       "linter": {
         "rules": {
           "a11y": {
             "noInteractiveElementToNoninteractiveRole": "off",
             "useAriaPropsSupportedByRole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/app/coop/(sidemenu-layout)/(accueil-coop)/page.tsx"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noComponentHookFactories": "off",
+            "noNestedComponentDefinitions": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/features/utilisateurs/abilities/fusionner-des-comptes/implementations/prisma/fusionner.mutation.ts",
+        "src/libraries/ui/components/modal/create-dynamic-modal.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noComponentHookFactories": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/features/activites/ui/components/detail/NotesDuDetail.tsx",
+        "src/features/beneficiaire/abilities/consulter-beneficiaire/ui/components/BeneficiaireNotes.tsx",
+        "src/features/lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/components/vues/VueDescription.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "security": {
+            "noDangerouslySetInnerHtml": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/features/activites/abilities/enregistrer-une-activite-de-coordination/ui/forms/StructuresPartenairesFields.tsx",
+        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/TableauDeLAnalyse.tsx",
+        "src/libraries/ui/components/Stars.tsx",
+        "src/libraries/ui/components/administration/AdministrationInlineLabelsValues.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noArrayIndexKey": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/styles/components/graphique.css"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnknownProperty": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/styles/**/*.css", "docs/documentation.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/configuration/dsfr/react-dsfr.d.ts",
+        "src/configuration/telemetry/event-tracker/Matomo.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConsistentTypeDefinitions": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "**/*.spec.ts",
+        "**/*.spec.tsx",
+        "**/*.integration.ts",
+        "**/*.test.ts",
+        "**/*.steps.ts",
+        "**/*.cucumber.ts",
+        "**/*.stories.tsx",
+        "**/fixtures/**",
+        ".storybook/**"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off"
+          },
+          "performance": {
+            "useTopLevelRegex": "off"
+          },
+          "style": {
+            "noMagicNumbers": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.steps.ts", "**/*.cucumber.ts"],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noDelete": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/libraries/ban/reponses-de-l-api-adresse.ts",
+        "src/libraries/etat-d-url/definition/tailles-de-page.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "**/*.stories.tsx",
+        ".storybook/preview.tsx",
+        "**/*.email.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "useComponentExportOnlyModules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/features/activites/ui/forms/saisie/TagComboBox.tsx",
+        "src/features/equipe/abilities/inviter-des-membres/ui/forms/PersonneAInviterComboBox.tsx",
+        "src/features/lieux-activite/abilities/rechercher-un-lieu-a-fusionner/ui/forms/LieuAFusionnerComboBox.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "useComponentExportOnlyModules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.stories.tsx", ".storybook/preview.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "filenameCases": ["kebab-case", "PascalCase"],
+                "strictCase": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/cli/commands/infrastructure/locally-restore-latest-main-backup.ts",
+        "src/libraries/pictograms/services/AbcDiagLogo.tsx",
+        "src/libraries/pictograms/services/CartographieLogo.tsx",
+        "src/libraries/pictograms/services/PixOrgaLogo.tsx",
+        "src/libraries/etat-d-url/definition/composition.ts",
+        "src/libraries/formulaire/fields-components/ComboBox.tsx",
+        "src/libraries/ui/primitives/Options.tsx",
+        "src/libraries/ui/primitives/form/ComboBox.tsx",
+        "src/libraries/ui/components/CompactNavigationSideMenu.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/libraries/ui/primitives/form/Input.tsx"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off",
+            "noExcessiveCognitiveComplexity": "off"
           }
         }
       }

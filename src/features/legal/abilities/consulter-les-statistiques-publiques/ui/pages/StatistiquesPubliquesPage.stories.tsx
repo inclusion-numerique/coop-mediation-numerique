@@ -24,56 +24,56 @@ export const Nominal: Story = {
   args: {
     chiffresCles,
     accompagnements: {
-      total: 1250000,
+      total: 1_250_000,
       series: [
         {
           key: 'mediateurs',
           label: 'Médiateurs numériques',
-          value: 450000,
+          value: 450_000,
           percentage: 36,
         },
         {
           key: 'conseillers',
           label: 'Conseillers numériques',
-          value: 800000,
+          value: 800_000,
           percentage: 64,
         },
       ],
       perMonth: [
-        { mois: 'Janv. 26', mediateurs: 30000, conseillers: 60000 },
-        { mois: 'Févr. 26', mediateurs: 35000, conseillers: 62000 },
-        { mois: 'Mars 26', mediateurs: 41000, conseillers: 70000 },
+        { mois: 'Janv. 26', mediateurs: 30_000, conseillers: 60_000 },
+        { mois: 'Févr. 26', mediateurs: 35_000, conseillers: 62_000 },
+        { mois: 'Mars 26', mediateurs: 41_000, conseillers: 70_000 },
       ],
       runningTotalPerMonth: [
-        { mois: 'Janv. 26', mediateurs: 30000, conseillers: 60000 },
-        { mois: 'Févr. 26', mediateurs: 65000, conseillers: 122000 },
-        { mois: 'Mars 26', mediateurs: 106000, conseillers: 192000 },
+        { mois: 'Janv. 26', mediateurs: 30_000, conseillers: 60_000 },
+        { mois: 'Févr. 26', mediateurs: 65_000, conseillers: 122_000 },
+        { mois: 'Mars 26', mediateurs: 106_000, conseillers: 192_000 },
       ],
     },
     beneficiaires: {
-      total: 320000,
+      total: 320_000,
       series: [
         {
           key: 'suivis',
           label: 'Bénéficiaires suivis',
-          value: 120000,
+          value: 120_000,
           percentage: 38,
         },
         {
           key: 'anonymes',
           label: 'Bénéficiaires anonymes',
-          value: 200000,
+          value: 200_000,
           percentage: 62,
         },
       ],
       perMonth: [
-        { mois: 'Janv. 26', suivis: 9000, anonymes: 15000 },
-        { mois: 'Févr. 26', suivis: 9500, anonymes: 17000 },
-        { mois: 'Mars 26', suivis: 11000, anonymes: 18000 },
+        { mois: 'Janv. 26', suivis: 9000, anonymes: 15_000 },
+        { mois: 'Févr. 26', suivis: 9500, anonymes: 17_000 },
+        { mois: 'Mars 26', suivis: 11_000, anonymes: 18_000 },
       ],
     },
     suiviBeneficiaires: {
-      moyenneAccompagnements: { total: 120000, value: 3 },
+      moyenneAccompagnements: { total: 120_000, value: 3 },
       mediateursAvecBeneficiaires: {
         total: 8300,
         value: 4200,

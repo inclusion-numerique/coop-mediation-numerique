@@ -8,6 +8,8 @@ import {
 } from '@/features/clients-api/domain'
 import { TexteCourt } from '@/libraries/saisie'
 
+const NOMBRE_MAXIMAL_DE_PERMISSIONS = 100
+
 const date = z.iso
   .date('Veuillez renseigner une date valide. Exemple : 31/01/2026')
   .transform((jour) => new Date(jour))
@@ -24,7 +26,7 @@ export const champsDuClientApi = z.object({
   portees: z
     .array(PorteeApi.schema)
     .min(1, 'Veuillez renseigner au moins une permission')
-    .max(100),
+    .max(NOMBRE_MAXIMAL_DE_PERMISSIONS),
 })
 
 export const periodeCoherente = {

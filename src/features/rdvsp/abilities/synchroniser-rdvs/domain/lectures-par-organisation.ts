@@ -23,7 +23,7 @@ export const rassemblerLectures = (
     .map(({ resultat }) => resultat)
     .find(
       (resultat): resultat is Failure<ErreurRdvApi> =>
-        !resultat.success && !estAccesRefuse(resultat),
+        !(resultat.success || estAccesRefuse(resultat)),
     )
 
   if (echecBloquant !== undefined) {

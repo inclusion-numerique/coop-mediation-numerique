@@ -40,7 +40,9 @@ const semerUnMediateurDuCantal = async ({
   ...acteur
 }: ActeurASemer & { termine?: boolean }) => {
   const { mediateurId } = await semerUnActeur(acteur)
-  if (mediateurId === null) throw new Error('Médiateur non semé')
+  if (mediateurId === null) {
+    throw new Error('Médiateur non semé')
+  }
   await exercerDansLeLieu({
     mediateurId,
     lieuId: await semerUnLieu(),

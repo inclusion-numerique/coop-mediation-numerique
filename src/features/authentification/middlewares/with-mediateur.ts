@@ -12,7 +12,9 @@ export const withMediateur =
     MediateurContext,
     unknown
   > =>
-  async (ctx, _rawInput, next): Promise<ServerActionResult<unknown>> => {
-    if (!ctx.user.mediateur?.id) return ServerActionError('ActionInterdite')
+  (ctx, _rawInput, next): Promise<ServerActionResult<unknown>> => {
+    if (!ctx.user.mediateur?.id) {
+      return Promise.resolve(ServerActionError('ActionInterdite'))
+    }
     return next({ mediateur: { id: ctx.user.mediateur.id } })
   }

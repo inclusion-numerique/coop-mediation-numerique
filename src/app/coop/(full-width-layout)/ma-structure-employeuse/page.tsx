@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const Page = async () => {
   const user = await authenticateUser()
 
-  if (!user.mediateur && !user.coordinateur) {
+  if (!(user.mediateur || user.coordinateur)) {
     return redirect('/')
   }
 

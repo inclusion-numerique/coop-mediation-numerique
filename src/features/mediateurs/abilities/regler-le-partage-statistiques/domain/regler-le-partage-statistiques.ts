@@ -25,7 +25,9 @@ export const reglerLePartageStatistiques =
     readonly maintenant: Date
   }): Promise<Result<ReglageDuPartage, EchecDeReglerLePartageStatistiques>> => {
     const proprietaire = proprietaireChoisi(rattachements, perimetre)
-    if (!proprietaire.success) return proprietaire
+    if (!proprietaire.success) {
+      return proprietaire
+    }
 
     const reglage: ReglageDuPartage = {
       proprietaire: proprietaire.data,

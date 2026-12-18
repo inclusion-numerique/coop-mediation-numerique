@@ -1,6 +1,6 @@
 import { headerFooterDisplayItem } from '@codegouvfr/react-dsfr/Display'
 import { FooterBottomItem } from '@codegouvfr/react-dsfr/Footer'
-import { publicFooterProps } from '@/features/navigation/ui/slots/PublicFooter.slot'
+import { publicFooterProps } from '@/features/navigation/ui/labels/pied-de-page.labels'
 
 const MinimalFooter = () => {
   return (
@@ -10,8 +10,11 @@ const MinimalFooter = () => {
       className="fr-footer__bottom fr-px-8v fr-no-print fr-mt-0"
     >
       <ul className="fr-footer__bottom-list">
-        {...publicFooterProps.bottomItems.map((bottomItem, index) => (
-          <li className="fr-footer__bottom-item" key={index}>
+        {...publicFooterProps.bottomItems.map((bottomItem) => (
+          <li
+            className="fr-footer__bottom-item"
+            key={bottomItem.linkProps.href}
+          >
             {'text' in bottomItem ? (
               <FooterBottomItem bottomItem={bottomItem} />
             ) : (

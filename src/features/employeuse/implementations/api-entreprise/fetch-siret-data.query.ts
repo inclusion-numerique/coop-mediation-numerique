@@ -90,7 +90,7 @@ export const fetchSiretApiData = async (
         page: 1,
         per_page: 1,
       },
-      { retries: 2, factor: 2, minTimeout: 500, maxTimeout: 2_000 },
+      { retries: 2, factor: 2, minTimeout: 500, maxTimeout: 2000 },
     )
 
     const uniteLegale = results.at(0)
@@ -98,7 +98,7 @@ export const fetchSiretApiData = async (
       (matchingEtablissement) => matchingEtablissement.siret === siret,
     )
 
-    if (!uniteLegale || !etablissement) {
+    if (!(uniteLegale && etablissement)) {
       return {
         error: {
           statusCode: 404,

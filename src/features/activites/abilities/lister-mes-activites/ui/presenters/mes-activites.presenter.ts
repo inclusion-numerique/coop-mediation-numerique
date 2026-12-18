@@ -55,23 +55,20 @@ export const joursDeLaListe = (
   elements: readonly ElementDeChronologie[],
   fuseau: string,
 ): readonly JourDeLaListe[] =>
-  elements.reduce<readonly JourDeLaListe[]>((jours, element) => {
-    const cle = jourDe(element, fuseau)
-    const carte = carteDe(element, fuseau)
-    const dernier = jours.at(-1)
-    return dernier?.cle === cle
-      ? [
-          ...jours.slice(0, -1),
-          { ...dernier, cartes: [...dernier.cartes, carte] },
-        ]
-      : [...jours, { cle, jour: formatActiviteDayDate(cle), cartes: [carte] }]
-  }, [])
+  [...Map.groupBy(elements, (element) => jourDe(element, fuseau))].map(
+    ([cle, elementsDuJour]) => ({
+      cle,
+      jour: formatActiviteDayDate(cle),
+      cartes: elementsDuJour.map((element) => carteDe(element, fuseau)),
+    }),
+  )
 
 export const titreDuDecompte = (nombre: number, filtree: boolean): string => {
-  if (nombre === 0)
+  if (nombre === 0) {
     return filtree
       ? 'Aucune activité ne correspond à votre recherche'
       : 'Aucune activité enregistrée'
+  }
   const activites = pluriel(nombre, 'activité', 'activités')
   return filtree
     ? `${nombre} ${activites} ${pluriel(nombre, 'correspond', 'correspondent')} à votre recherche`

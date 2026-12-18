@@ -1,3 +1,4 @@
+import { MILLISECONDES_PAR_JOUR } from '@/libraries/date'
 import { type Result, success } from '@/libraries/result'
 import type { ActiviteRecalee, UtilisateurId } from '../../../domain'
 import type { RecalerLaSituationDesActivitesPorts } from './ports'
@@ -7,7 +8,7 @@ import { recalageDuMediateur } from './recalage'
 // des écritures de l'Entrepôt est inconnue : on reprend un jour avant la
 // dernière exécution réussie. Retraiter une personne ne coûte rien, le
 // recalage n'écrivant que ce qui change.
-const MARGE_DE_REPRISE_EN_MILLISECONDES = 24 * 60 * 60 * 1000
+const MARGE_DE_REPRISE_EN_MILLISECONDES = MILLISECONDES_PAR_JOUR
 
 export type PointDeDepart =
   | { readonly _tag: 'PremierPassage' }
@@ -93,7 +94,9 @@ export const recalerLaSituationDesActivites =
           await activitesARecaler(utilisateurId),
           await calendrierDuMediateur(utilisateurId),
         )
-        if (recaleesDuMediateur.length === 0) return total
+        if (recaleesDuMediateur.length === 0) {
+          return total
+        }
         await recalerLesActivites({
           utilisateurId,
           recalees: recaleesDuMediateur,

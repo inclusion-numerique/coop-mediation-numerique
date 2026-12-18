@@ -207,12 +207,15 @@ After(async () => {
   delete semis.inscriptionId
   delete semis.inventaire
 
-  if (inscriptionId != null)
+  if (inscriptionId != null) {
     await prismaClient.lieuInclusionRegistreMain.deleteMany({
       where: { id: inscriptionId },
     })
+  }
 
-  if (!id) return
+  if (!id) {
+    return
+  }
 
   await effacerDuRegistre([id])
   await prismaClient.lieuInclusion.deleteMany({ where: { id } })

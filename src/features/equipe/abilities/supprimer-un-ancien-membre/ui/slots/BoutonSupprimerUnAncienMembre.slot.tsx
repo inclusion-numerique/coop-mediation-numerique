@@ -3,15 +3,11 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import Notice from '@codegouvfr/react-dsfr/Notice'
-import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { dateAsDayConventional } from '@/libraries/date'
-import { inject } from '@/libraries/nextjs/injection'
-import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
-import { SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY } from '../../action/supprimer-un-ancien-membre.key'
-import { SUPPRIMER_UN_ANCIEN_MEMBRE_ECHECS } from '../labels/supprimer-un-ancien-membre-echecs.labels'
+import { useSuppressionDeLAncienMembre } from '../hooks/use-suppression-de-l-ancien-membre'
 
 const BoutonSupprimerUnAncienMembre = ({
   mediateurId,
@@ -27,8 +23,6 @@ const BoutonSupprimerUnAncienMembre = ({
   jusquA: Date
 }) => {
   const [estMonte, setEstMonte] = useState(false)
-  const [enCours, setEnCours] = useState(false)
-  const router = useRouter()
 
   useEffect(() => setEstMonte(true), [])
 
@@ -41,29 +35,12 @@ const BoutonSupprimerUnAncienMembre = ({
     isOpenedByDefault: false,
   })
 
-  const supprimer = async () => {
-    setEnCours(true)
-    const resultat = await inject(SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY)({
-      mediateurId,
-      coordinateurId,
-    })
-    setEnCours(false)
-    close()
-
-    if (!resultat.success) {
-      createToast({
-        priority: 'error',
-        message: SUPPRIMER_UN_ANCIEN_MEMBRE_ECHECS[resultat.error.code],
-      })
-      return
-    }
-
-    router.refresh()
-    createToast({
-      priority: 'success',
-      message: `${nomAffiche} a bien été supprimé définitivement de vos archives`,
-    })
-  }
+  const { enCours, supprimer } = useSuppressionDeLAncienMembre({
+    mediateurId,
+    coordinateurId,
+    nomAffiche,
+    fermer: close,
+  })
 
   return (
     <>

@@ -24,6 +24,31 @@ const envoyerAvec =
       ? null
       : invitation.reference.email
 
+const envoyerLesInvitations =
+  (ports: EnvoiDesInvitationsPorts) =>
+  async ({
+    enregistrement,
+    de,
+    ecartees,
+  }: Pick<
+    InvitationsDecidees,
+    'enregistrement' | 'de' | 'ecartees'
+  >): Promise<InvitationsDecidees> => {
+    const echecs = (
+      await Promise.all(enregistrement.invitations.map(envoyerAvec(ports)(de)))
+    ).filter((email): email is Courriel => email !== null)
+
+    return {
+      enregistrement,
+      de,
+      envoyees: enregistrement.invitations
+        .map(({ reference }) => reference.email)
+        .filter((email) => !echecs.includes(email)),
+      ecartees,
+      echecs,
+    }
+  }
+
 export const inviterDesMembres =
   <Cles>({
     lireLeCoordinateur,
@@ -42,13 +67,16 @@ export const inviterDesMembres =
     readonly auteurId: UtilisateurId
     readonly maintenant: Date
   }): Promise<Result<InvitationsDecidees, EchecDeInviterDesMembres>> => {
-    if (inviteur.type === 'NonCoordinateur')
+    if (inviteur.type === 'NonCoordinateur') {
       return failure(ActionNonAutorisee())
+    }
 
     const { coordinateurId } = inviteur
 
     const coordinateur = await lireLeCoordinateur(coordinateurId)
-    if (coordinateur === null) return failure(CoordinateurIntrouvable())
+    if (coordinateur === null) {
+      return failure(CoordinateurIntrouvable())
+    }
 
     const { existant, cles } = await lireLExistant({
       coordinateurId,
@@ -62,7 +90,9 @@ export const inviterDesMembres =
       existant,
       maintenant,
     })
-    if (!planification.success) return planification
+    if (!planification.success) {
+      return planification
+    }
 
     const { aEnvoyer, ecartes } = planification.data
 
@@ -74,19 +104,11 @@ export const inviterDesMembres =
 
     await enregistrerLesInvitations({ ...enregistrement, cles })
 
-    const de = coordinateur.nom
-
-    const echecs = (
-      await Promise.all(aEnvoyer.map(envoyerAvec({ envoyerUneInvitation })(de)))
-    ).filter((email): email is Courriel => email !== null)
-
-    return success({
-      enregistrement,
-      de,
-      envoyees: aEnvoyer
-        .map(({ reference }) => reference.email)
-        .filter((email) => !echecs.includes(email)),
-      ecartees: ecartes,
-      echecs,
-    })
+    return success(
+      await envoyerLesInvitations({ envoyerUneInvitation })({
+        enregistrement,
+        de: coordinateur.nom,
+        ecartees: ecartes,
+      }),
+    )
   }

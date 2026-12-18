@@ -17,7 +17,9 @@ export const statutDeConseillerNumerique: LireLeStatutDeConseillerNumerique =
       },
     })
 
-    if (user === null) return { _tag: 'CompteInconnu' }
+    if (user === null) {
+      return { _tag: 'CompteInconnu' }
+    }
 
     return user.personneMain?.conseillerNumeriqueEnPoste == null
       ? { _tag: 'HorsPoste' }

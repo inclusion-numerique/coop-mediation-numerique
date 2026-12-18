@@ -10,6 +10,24 @@ import { prismaClient } from '@/configuration/prisma'
 import { createVarDirectory, varDirectory } from '@/libraries/chemins'
 import { output } from '@/libraries/console'
 
+import {
+  MILLISECONDES_PAR_SECONDE,
+  SECONDES_PAR_HEURE,
+  SECONDES_PAR_MINUTE,
+} from '@/libraries/date'
+import { OCTETS_PAR_MIO } from '@/libraries/nombre'
+import { POURCENTAGE_DE_L_ENSEMBLE } from '@/libraries/proportions'
+
+const ATTENTE_ENTRE_DEUX_VERIFICATIONS_DE_L_EXPORT_EN_MS = 3000
+const INTERVALLE_D_AFFICHAGE_DE_LA_PROGRESSION_EN_MS = 500
+const SORTIE_MAXIMALE_DE_PG_RESTORE_EN_MIO = 10
+
+const DEBUT_D_UNE_ERREUR_DE_PG_RESTORE = /(?=pg_restore: error: )/
+const SCHEMA_ABSENT = /schema "([^"]+)" does not exist/
+const RELATION_D_UN_SCHEMA_ABSENT = /relation "([^".]+)\.[^"]+" does not exist/
+const MENTION_DE_PROD = /prod/i
+const SSL_EXIGE = /[?&]sslmode=require\b/i
+
 const exec = promisify(callbackExec)
 
 // Depuis la bascule de la prod sur la base de l'Entrepôt, le schéma `coop` cohabite avec les
@@ -35,7 +53,7 @@ const entrepotSchemas = ['coop', 'admin', 'main', 'reference', 'audit']
 // celles-là.
 const restoreErrorBlocks = (stderr: string): readonly string[] =>
   stderr
-    .split(/(?=pg_restore: error: )/)
+    .split(DEBUT_D_UNE_ERREUR_DE_PG_RESTORE)
     .filter((block) => block.startsWith('pg_restore: error: '))
     .map((block) => block.trim())
 
@@ -44,8 +62,8 @@ const restoreErrorBlocks = (stderr: string): readonly string[] =>
 // à un tour précédent, ou créé par ailleurs) mais pas la table. Les deux formes désignent le même
 // cas, il faut donc reconnaître les deux.
 const missingSchema = (block: string): string | null =>
-  block.match(/schema "([^"]+)" does not exist/)?.[1] ??
-  block.match(/relation "([^".]+)\.[^"]+" does not exist/)?.[1] ??
+  block.match(SCHEMA_ABSENT)?.[1] ??
+  block.match(RELATION_D_UN_SCHEMA_ABSENT)?.[1] ??
   null
 
 const classifyRestoreErrors = (
@@ -69,14 +87,17 @@ const classifyRestoreErrors = (
 // récupère pour l'analyser ; si l'échec n'a pas produit de stderr, c'est que pg_restore n'a même
 // pas tourné (binaire absent, fichier illisible) et on laisse remonter.
 const stderrOfFailure = (error: unknown): string | null => {
-  if (typeof error !== 'object' || error === null || !('stderr' in error))
+  if (typeof error !== 'object' || error === null || !('stderr' in error)) {
     return null
+  }
   const { stderr } = error
   return typeof stderr === 'string' && stderr !== '' ? stderr : null
 }
 
 const formatBytes = (bytes: number): string => {
-  if (bytes === 0) return '0 B'
+  if (bytes === 0) {
+    return '0 B'
+  }
   const units = ['B', 'KB', 'MB', 'GB', 'TB']
   const k = 1024
   const i = Math.floor(Math.log(bytes) / Math.log(k))
@@ -85,14 +106,18 @@ const formatBytes = (bytes: number): string => {
 }
 
 const formatDuration = (seconds: number): string => {
-  if (seconds < 60) return `${Math.round(seconds)}s`
-  if (seconds < 3600) {
-    const minutes = Math.floor(seconds / 60)
-    const secs = Math.round(seconds % 60)
+  if (seconds < SECONDES_PAR_MINUTE) {
+    return `${Math.round(seconds)}s`
+  }
+  if (seconds < SECONDES_PAR_HEURE) {
+    const minutes = Math.floor(seconds / SECONDES_PAR_MINUTE)
+    const secs = Math.round(seconds % SECONDES_PAR_MINUTE)
     return `${minutes}m ${secs}s`
   }
-  const hours = Math.floor(seconds / 3600)
-  const minutes = Math.floor((seconds % 3600) / 60)
+  const hours = Math.floor(seconds / SECONDES_PAR_HEURE)
+  const minutes = Math.floor(
+    (seconds % SECONDES_PAR_HEURE) / SECONDES_PAR_MINUTE,
+  )
   return `${hours}h ${minutes}m`
 }
 
@@ -235,12 +260,14 @@ const exportTermine = async (
   attentes = 0,
 ): Promise<SauvegardeExportee> => {
   const { download_url } = backup
-  if (download_url) return { ...backup, download_url }
+  if (download_url) {
+    return { ...backup, download_url }
+  }
   if (attentes > attenteMaximale) {
     throw new Error('Timeout waiting for backup export')
   }
   await new Promise((resolve) => {
-    setTimeout(resolve, 3000)
+    setTimeout(resolve, ATTENTE_ENTRE_DEUX_VERIFICATIONS_DE_L_EXPORT_EN_MS)
   })
   const statusResponse =
     await getAvecNouvellesTentatives<ScalewayDatabaseBackup>(
@@ -279,18 +306,24 @@ const exportAndDownloadBackup = async (
 
   const afficherLaProgression = () => {
     const downloadedBytes = writeStream.bytesWritten
-    const elapsedSeconds = (Date.now() - startTime) / 1000
+    const elapsedSeconds = (Date.now() - startTime) / MILLISECONDES_PAR_SECONDE
     const speed = downloadedBytes / elapsedSeconds
     const remainingBytes = totalSize - downloadedBytes
     const estimatedRemaining = remainingBytes / speed
-    const percentage = ((downloadedBytes / totalSize) * 100).toFixed(1)
+    const percentage = (
+      (downloadedBytes / totalSize) *
+      POURCENTAGE_DE_L_ENSEMBLE
+    ).toFixed(1)
 
     process.stdout.write(
       `\r  ${formatBytes(downloadedBytes)} / ${formatBytes(totalSize)} (${percentage}%) - ${formatBytes(speed)}/s - ${formatDuration(estimatedRemaining)} remaining`,
     )
   }
 
-  const progression = setInterval(afficherLaProgression, 500)
+  const progression = setInterval(
+    afficherLaProgression,
+    INTERVALLE_D_AFFICHAGE_DE_LA_PROGRESSION_EN_MS,
+  )
 
   downloadResponse.data.pipe(writeStream)
 
@@ -298,7 +331,7 @@ const exportAndDownloadBackup = async (
     writeStream.on('finish', () => {
       clearInterval(progression)
       const downloadedBytes = writeStream.bytesWritten
-      const totalTime = (Date.now() - startTime) / 1000
+      const totalTime = (Date.now() - startTime) / MILLISECONDES_PAR_SECONDE
       const avgSpeed = downloadedBytes / totalTime
       process.stdout.write('\n')
       output(
@@ -377,8 +410,8 @@ const targetLooksLikeProduction = (
   const production = productionDatabaseName.trim().toLowerCase()
   return (
     (production !== '' && target === production) ||
-    /prod/i.test(target) ||
-    /[?&]sslmode=require\b/i.test(databaseUrl)
+    MENTION_DE_PROD.test(target) ||
+    SSL_EXIGE.test(databaseUrl)
   )
 }
 
@@ -391,7 +424,9 @@ const assertRestoreTargetIsNotProduction = ({
   productionDatabaseName: string
   confirmProduction?: string | undefined
 }): void => {
-  if (!targetLooksLikeProduction(databaseUrl, productionDatabaseName)) return
+  if (!targetLooksLikeProduction(databaseUrl, productionDatabaseName)) {
+    return
+  }
 
   const target = databaseNameFromUrl(databaseUrl)
   const host = new URL(databaseUrl).hostname
@@ -448,13 +483,15 @@ const restoreEntrepotBackup = async (
   const restoreStderr = await exec(
     `pg_restore --no-owner --no-acl ${schemaFlags} -d "${databaseUrl}" "${entrepotBackupFile}"`,
     {
-      maxBuffer: 10 * 1024 * 1024,
+      maxBuffer: SORTIE_MAXIMALE_DE_PG_RESTORE_EN_MIO * OCTETS_PAR_MIO,
     },
   ).then(
     ({ stderr }) => stderr,
     (error: unknown) => {
       const stderr = stderrOfFailure(error)
-      if (stderr === null) throw error
+      if (stderr === null) {
+        throw error
+      }
       return stderr
     },
   )
@@ -571,14 +608,14 @@ export const locallyRestoreLatestMainBackup = new Command(
       const groupedByDate = Map.groupBy(elligibleBackups, (backup) =>
         backup.created_at.slice(0, 10),
       )
-      const typeDeSauvegarde = (backup: ScalewayDatabaseBackup): string =>
-        backup.name.includes('_weekly_')
-          ? 'weekly'
-          : backup.name.includes('_daily_')
-            ? 'daily'
-            : 'hourly'
+      const typeDeSauvegarde = (backup: ScalewayDatabaseBackup): string => {
+        if (backup.name.includes('_weekly_')) {
+          return 'weekly'
+        }
+        return backup.name.includes('_daily_') ? 'daily' : 'hourly'
+      }
       const sortedDates = [...groupedByDate.keys()].sort().reverse()
-      if (sortedDates.length > 0)
+      if (sortedDates.length > 0) {
         output(
           sortedDates
             .map((date) => {
@@ -591,6 +628,7 @@ export const locallyRestoreLatestMainBackup = new Command(
             })
             .join('\n'),
         )
+      }
       output(
         `\nTotal: ${elligibleBackups.length} backups across ${sortedDates.length} dates`,
       )

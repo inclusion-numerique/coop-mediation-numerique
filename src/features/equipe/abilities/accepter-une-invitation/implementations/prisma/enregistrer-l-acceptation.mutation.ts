@@ -20,13 +20,17 @@ const enregistrerLAdhesion = async (
   prisma: TransactionPrisma,
   adhesion: AdhesionALAcceptation,
 ): Promise<boolean> => {
-  if (adhesion._tag === 'DejaMembre') return false
+  if (adhesion._tag === 'DejaMembre') {
+    return false
+  }
 
   const nouvelle: NouvelleAdhesion = {
     mediateurId: adhesion.mediateurId,
     coordinateurId: adhesion.coordinateurId,
   }
-  if (await adhesionActiveExiste(prisma, nouvelle)) return false
+  if (await adhesionActiveExiste(prisma, nouvelle)) {
+    return false
+  }
 
   await prisma.mediateurCoordonne.create({ data: nouvelle })
   return true

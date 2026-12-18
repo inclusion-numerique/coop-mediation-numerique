@@ -3,6 +3,7 @@ import {
   composerLEtat,
   pagination,
   rechercheLibre,
+  TAILLES_DE_PAGE_D_ADMINISTRATION,
   triParmi,
 } from '@/libraries/etat-d-url'
 import type { ColonneDesEmployeuses } from '../../domain/employeuse-listee'
@@ -18,7 +19,7 @@ const triDesEmployeuses = triParmi({
 })
 
 export const paginationDesEmployeuses = pagination({
-  lignes: [10, 20, 50, 100, 250, 500, 1000],
+  lignes: TAILLES_DE_PAGE_D_ADMINISTRATION,
   parDefaut: 100,
 })
 

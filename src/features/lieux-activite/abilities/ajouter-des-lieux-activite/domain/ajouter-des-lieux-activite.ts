@@ -11,13 +11,54 @@ import { type LieuSoumis, lieuxDemandes } from './lieu-soumis'
 import { lieuxAMaterialiser } from './lieux-a-materialiser'
 import type { AjouterDesLieuxActivitePorts } from './ports'
 
-export const ajouterDesLieuxActivite =
+const rattacherLesLieux =
   ({
-    lireLieuxDejaRattaches,
     trouverStructuresCarto,
     rattacherAuxLieux,
     ...portsDePlanification
-  }: AjouterDesLieuxActivitePorts) =>
+  }: Omit<AjouterDesLieuxActivitePorts, 'lireLieuxDejaRattaches'>) =>
+  async ({
+    lieux,
+    utilisateurId,
+    mediateurId,
+    maintenant,
+  }: {
+    readonly lieux: ReturnType<typeof lieuxAMaterialiser>
+    readonly utilisateurId: UtilisateurId
+    readonly mediateurId: MediateurId
+    readonly maintenant: Date
+  }): Promise<Result<LieuxAjoutes, EchecDeAjouterDesLieuxActivite>> => {
+    const destinations = await planifierLesRattachements(portsDePlanification)({
+      lieux,
+      structuresCarto: await trouverStructuresCarto(identifiantsCarto(lieux)),
+      maintenant,
+    })
+
+    if (!destinations.success) {
+      return destinations
+    }
+
+    const ajout: AjoutDeLieux = {
+      utilisateurId,
+      mediateurId,
+      destinations: destinations.data,
+      ajouteLe: maintenant,
+    }
+
+    const rattachement = await rattacherAuxLieux(ajout)
+
+    if (rattachement._tag === 'LieuDisparu') {
+      return failure(LieuIntrouvable(rattachement.lieuId))
+    }
+
+    return success({
+      ...ajout,
+      lieuxRattaches: destinations.data.map(({ id }) => id),
+    })
+  }
+
+export const ajouterDesLieuxActivite =
+  ({ lireLieuxDejaRattaches, ...ports }: AjouterDesLieuxActivitePorts) =>
   async ({
     demandes,
     utilisateurId,
@@ -31,51 +72,36 @@ export const ajouterDesLieuxActivite =
   }): Promise<Result<LieuxAjoutes, EchecDeAjouterDesLieuxActivite>> => {
     const demandesSituees = lieuxDemandes(demandes)
 
-    if (!demandesSituees.success) return demandesSituees
+    if (!demandesSituees.success) {
+      return demandesSituees
+    }
 
     const demande = demandeDAjout({
       mediateurId,
       demandes: demandesSituees.data,
     })
 
-    if (!demande.success) return demande
+    if (!demande.success) {
+      return demande
+    }
 
     const lieux = lieuxAMaterialiser(
       await lireLieuxDejaRattaches(demande.data.mediateurId),
       demande.data.demandes,
     )
 
-    if (lieux.length === 0)
-      return success({
-        utilisateurId,
-        mediateurId: demande.data.mediateurId,
-        destinations: [],
-        ajouteLe: maintenant,
-        lieuxRattaches: [],
-      })
-
-    const destinations = await planifierLesRattachements(portsDePlanification)({
-      lieux,
-      structuresCarto: await trouverStructuresCarto(identifiantsCarto(lieux)),
-      maintenant,
-    })
-
-    if (!destinations.success) return destinations
-
-    const ajout: AjoutDeLieux = {
-      utilisateurId,
-      mediateurId: demande.data.mediateurId,
-      destinations: destinations.data,
-      ajouteLe: maintenant,
-    }
-
-    const rattachement = await rattacherAuxLieux(ajout)
-
-    if (rattachement._tag === 'LieuDisparu')
-      return failure(LieuIntrouvable(rattachement.lieuId))
-
-    return success({
-      ...ajout,
-      lieuxRattaches: destinations.data.map(({ id }) => id),
-    })
+    return lieux.length === 0
+      ? success({
+          utilisateurId,
+          mediateurId: demande.data.mediateurId,
+          destinations: [],
+          ajouteLe: maintenant,
+          lieuxRattaches: [],
+        })
+      : rattacherLesLieux(ports)({
+          lieux,
+          utilisateurId,
+          mediateurId: demande.data.mediateurId,
+          maintenant,
+        })
   }

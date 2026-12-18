@@ -2,7 +2,18 @@ import type { Contact } from '@gouvfr-anct/lieux-de-mediation-numerique'
 import { serialiserIdsCartographieNationale } from '../../../domain/cartographie-nationale/ids-cartographie-nationale'
 import { estPublie } from '../../../domain/cartographie-nationale/visibilite-cartographie'
 import type { Lieu } from '../../../domain/lieu'
-import * as vocabulaire from '../vocabulaire.transfer'
+import {
+  formationLabel,
+  fraisACharge,
+  itinerance,
+  modaliteAcces,
+  modaliteAccompagnement,
+  priseEnChargeSpecifique,
+  publicSpecifiquementAdresse,
+  service,
+  traduites,
+  typologie,
+} from '../vocabulaire.transfer'
 import type { LigneDuRegistre } from './ligne-du-registre.payload'
 
 const SEPARATEUR_LISTE = '|'
@@ -67,41 +78,26 @@ export const lieuVersRegistre = (lieu: Lieu): ColonnesDuRegistre => {
       idsCartographieNationale == null
         ? null
         : serialiserIdsCartographieNationale(idsCartographieNationale),
-    typologies: vocabulaire.traduites(
-      fiche.typologies,
-      vocabulaire.typologie.versCoop,
-    ),
-    services: vocabulaire.traduites(
-      fiche.services,
-      vocabulaire.service.versCoop,
-    ),
-    publicsSpecifiquementAdresses: vocabulaire.traduites(
+    typologies: traduites(fiche.typologies, typologie.versCoop),
+    services: traduites(fiche.services, service.versCoop),
+    publicsSpecifiquementAdresses: traduites(
       fiche.publicsSpecifiquementAdresses,
-      vocabulaire.publicSpecifiquementAdresse.versCoop,
+      publicSpecifiquementAdresse.versCoop,
     ),
-    priseEnChargeSpecifique: vocabulaire.traduites(
+    priseEnChargeSpecifique: traduites(
       fiche.priseEnChargeSpecifique,
-      vocabulaire.priseEnChargeSpecifique.versCoop,
+      priseEnChargeSpecifique.versCoop,
     ),
-    modalitesAcces: vocabulaire.traduites(
-      fiche.modalitesAcces,
-      vocabulaire.modaliteAcces.versCoop,
-    ),
-    fraisACharge: vocabulaire.traduites(
-      fiche.fraisACharge,
-      vocabulaire.fraisACharge.versCoop,
-    ),
-    itinerance: vocabulaire.traduites(
-      fiche.itinerance,
-      vocabulaire.itinerance.versCoop,
-    ),
-    formationsLabels: vocabulaire.traduites(
+    modalitesAcces: traduites(fiche.modalitesAcces, modaliteAcces.versCoop),
+    fraisACharge: traduites(fiche.fraisACharge, fraisACharge.versCoop),
+    itinerance: traduites(fiche.itinerance, itinerance.versCoop),
+    formationsLabels: traduites(
       fiche.formationsLabels,
-      vocabulaire.formationLabel.versCoop,
+      formationLabel.versCoop,
     ),
-    modalitesAccompagnement: vocabulaire.traduites(
+    modalitesAccompagnement: traduites(
       fiche.modalitesAccompagnement,
-      vocabulaire.modaliteAccompagnement.versCoop,
+      modaliteAccompagnement.versCoop,
     ),
   }
 }

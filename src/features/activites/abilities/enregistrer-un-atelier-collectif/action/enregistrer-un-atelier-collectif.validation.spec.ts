@@ -130,7 +130,7 @@ describe('validation d’un atelier collectif', () => {
     ],
     [
       'plus de 5 000 participants anonymes',
-      anonymes({ total: 5_001 }),
+      anonymes({ total: 5001 }),
       'Le nombre de participants anonymes ne doit pas dépasser 5 000',
     ],
   ])('signale %s', (_, entree, message) => {

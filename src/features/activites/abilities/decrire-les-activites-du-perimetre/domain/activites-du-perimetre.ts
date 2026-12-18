@@ -13,12 +13,14 @@ export type ActivitesDuPerimetre = {
 
 export const perimetreDesActivitesDe = (
   perimetre: PerimetreDesStatistiques,
-): PerimetreDesActivites | null =>
-  perimetre.type === 'National'
-    ? null
-    : perimetre.type === 'Mediateur'
-      ? { mediateurs: [perimetre.mediateur], coordinateurId: null }
-      : {
-          mediateurs: perimetre.membres,
-          coordinateurId: perimetre.coordinateur,
-        }
+): PerimetreDesActivites | null => {
+  if (perimetre.type === 'National') {
+    return null
+  }
+  return perimetre.type === 'Mediateur'
+    ? { mediateurs: [perimetre.mediateur], coordinateurId: null }
+    : {
+        mediateurs: perimetre.membres,
+        coordinateurId: perimetre.coordinateur,
+      }
+}

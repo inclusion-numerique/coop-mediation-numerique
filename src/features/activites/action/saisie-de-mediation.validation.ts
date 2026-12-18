@@ -22,6 +22,10 @@ import {
   thematiquesDeMediation,
 } from '../domain'
 
+const NOMBRE_MAXIMAL_DE_CHOIX = 100
+const NOMBRE_MAXIMAL_DE_TAGS = 100
+const PRECISIONS_MAX_LENGTH = 5000
+
 const AIDE_AUX_DEMARCHES = 'AideAuxDemarchesAdministratives'
 
 export const CommuneSaisie = z.object({
@@ -37,13 +41,13 @@ export const saisieDeMediation = {
   typeLieu: TypeDeLieu.schema,
   lieuActiviteId: z.guid().nullish(),
   lieuCommune: CommuneSaisie.nullish(),
-  thematiques: z.array(TexteCourt).max(100),
-  precisionsDemarche: z.string().max(5_000).nullish(),
+  thematiques: z.array(TexteCourt).max(NOMBRE_MAXIMAL_DE_CHOIX),
+  precisionsDemarche: z.string().max(PRECISIONS_MAX_LENGTH).nullish(),
   materiel: z
     .array(z.union([Materiel.schema, z.literal('Aucun')]))
-    .max(100)
+    .max(NOMBRE_MAXIMAL_DE_CHOIX)
     .default([]),
-  tags: z.array(z.guid()).max(100).default([]),
+  tags: z.array(z.guid()).max(NOMBRE_MAXIMAL_DE_TAGS).default([]),
   notes: NotesSaisies,
   rdvId: z.int32().positive().nullish(),
 }
@@ -68,7 +72,9 @@ export const communeSaisie = (
   commune == null ? null : Commune.safe(commune)
 
 const lieuSaisi = (saisie: Saisie, contexte: Contexte): LieuSaisi | null => {
-  if (saisie.typeLieu === 'ADistance') return { _tag: 'ADistance' }
+  if (saisie.typeLieu === 'ADistance') {
+    return { _tag: 'ADistance' }
+  }
   if (saisie.typeLieu === 'LieuActivite') {
     return saisie.lieuActiviteId == null
       ? signaler(

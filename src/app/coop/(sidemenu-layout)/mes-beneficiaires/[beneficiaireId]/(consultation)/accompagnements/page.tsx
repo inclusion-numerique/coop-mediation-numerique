@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import type { ReactNode } from 'react'
 import { supprimerUneActiviteDeMediationAction } from '@/app/_actions/activites/supprimer-une-activite-de-mediation.action'
 import { creerActiviteDepuisRdvAction } from '@/app/_actions/rdvsp/creer-activite-depuis-rdv.action'
 import { mettreAJourStatutRdvAction } from '@/app/_actions/rdvsp/mettre-a-jour-statut-rdv.action'
@@ -35,6 +36,25 @@ export const metadata: Metadata = {
 }
 
 type Parametres = Record<string, string | string[] | undefined>
+
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
+    to={supprimerUneActiviteDeMediationAction}
+  >
+    <ActionBinder
+      bind={CREER_ACTIVITE_DEPUIS_RDV_ACTION_KEY}
+      to={creerActiviteDepuisRdvAction}
+    >
+      <ActionBinder
+        bind={METTRE_A_JOUR_STATUT_RDV_ACTION_KEY}
+        to={mettreAJourStatutRdvAction}
+      >
+        {contenu}
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
 
 const BeneficiaireAccompagnementsPage = async (props: {
   params: Promise<{ beneficiaireId: string }>
@@ -76,41 +96,24 @@ const BeneficiaireAccompagnementsPage = async (props: {
     rendezVousLies,
   })
 
-  return (
-    <ActionBinder
-      bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
-      to={supprimerUneActiviteDeMediationAction}
-    >
-      <ActionBinder
-        bind={CREER_ACTIVITE_DEPUIS_RDV_ACTION_KEY}
-        to={creerActiviteDepuisRdvAction}
-      >
-        <ActionBinder
-          bind={METTRE_A_JOUR_STATUT_RDV_ACTION_KEY}
-          to={mettreAJourStatutRdvAction}
-        >
-          <ViewBeneficiaireAccompagnementsPage
-            beneficiaireId={beneficiaire.id}
-            nombreDAccompagnements={
-              chronologie.total.activites + chronologie.total.rendezVous
-            }
-            accompagnements={
-              <HistoriqueDesAccompagnements
-                jours={joursDeLaListe(chronologie.elements, user.timezone)}
-                total={
-                  chronologie.total.activites + chronologie.total.rendezVous
-                }
-                lignesParPage={pagination.pageSize}
-                adresse={`/coop/mes-beneficiaires/${beneficiaire.id}/accompagnements`}
-                parametres={parametresDePagination(parametres)}
-                saisieDuStatutDesRendezVous={<SaisieDuStatutDuRdv />}
-                renseignerLeStatut={(rdv) => <RenseignerLeStatut rdv={rdv} />}
-              />
-            }
-          />
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
+  return avecLesActions(
+    <ViewBeneficiaireAccompagnementsPage
+      beneficiaireId={beneficiaire.id}
+      nombreDAccompagnements={
+        chronologie.total.activites + chronologie.total.rendezVous
+      }
+      accompagnements={
+        <HistoriqueDesAccompagnements
+          jours={joursDeLaListe(chronologie.elements, user.timezone)}
+          total={chronologie.total.activites + chronologie.total.rendezVous}
+          lignesParPage={pagination.pageSize}
+          adresse={`/coop/mes-beneficiaires/${beneficiaire.id}/accompagnements`}
+          parametres={parametresDePagination(parametres)}
+          saisieDuStatutDesRendezVous={<SaisieDuStatutDuRdv />}
+          renseignerLeStatut={(rdv) => <RenseignerLeStatut rdv={rdv} />}
+        />
+      }
+    />,
   )
 }
 

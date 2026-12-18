@@ -297,6 +297,50 @@ const compte = (
   estDuGroupe: (beneficiaire: BeneficiaireRow) => boolean,
 ): Effectif => Effectif(anonymes.filter(estDuGroupe).length)
 
+const tranchesDAgeDe = (anonymes: readonly BeneficiaireRow[]) => ({
+  moinsDeDouze: compte(
+    anonymes,
+    ({ trancheAge }) => trancheAge === 'MoinsDeDouze',
+  ),
+  douzeDixHuit: compte(
+    anonymes,
+    ({ trancheAge }) => trancheAge === 'DouzeDixHuit',
+  ),
+  dixHuitVingtQuatre: compte(
+    anonymes,
+    ({ trancheAge }) => trancheAge === 'DixHuitVingtQuatre',
+  ),
+  vingtCinqTrenteNeuf: compte(
+    anonymes,
+    ({ trancheAge }) => trancheAge === 'VingtCinqTrenteNeuf',
+  ),
+  quaranteCinquanteNeuf: compte(
+    anonymes,
+    ({ trancheAge }) => trancheAge === 'QuaranteCinquanteNeuf',
+  ),
+  soixanteSoixanteNeuf: compte(
+    anonymes,
+    ({ trancheAge }) => trancheAge === 'SoixanteSoixanteNeuf',
+  ),
+  soixanteDixPlus: compte(
+    anonymes,
+    ({ trancheAge }) => trancheAge === 'SoixanteDixPlus',
+  ),
+})
+
+const statutsSociauxDe = (anonymes: readonly BeneficiaireRow[]) => ({
+  scolarise: compte(
+    anonymes,
+    ({ statutSocial }) => statutSocial === 'Scolarise',
+  ),
+  sansEmploi: compte(
+    anonymes,
+    ({ statutSocial }) => statutSocial === 'SansEmploi',
+  ),
+  enEmploi: compte(anonymes, ({ statutSocial }) => statutSocial === 'EnEmploi'),
+  retraite: compte(anonymes, ({ statutSocial }) => statutSocial === 'Retraite'),
+})
+
 const participantsAnonymesDeLaLigne = (
   row: ActiviteDeMediationRow,
 ): ParticipantsAnonymes => {
@@ -318,54 +362,8 @@ const participantsAnonymesDeLaLigne = (
         masculin: compte(anonymes, ({ genre }) => genre === 'Masculin'),
         feminin: compte(anonymes, ({ genre }) => genre === 'Feminin'),
       },
-      tranchesDAge: {
-        moinsDeDouze: compte(
-          anonymes,
-          ({ trancheAge }) => trancheAge === 'MoinsDeDouze',
-        ),
-        douzeDixHuit: compte(
-          anonymes,
-          ({ trancheAge }) => trancheAge === 'DouzeDixHuit',
-        ),
-        dixHuitVingtQuatre: compte(
-          anonymes,
-          ({ trancheAge }) => trancheAge === 'DixHuitVingtQuatre',
-        ),
-        vingtCinqTrenteNeuf: compte(
-          anonymes,
-          ({ trancheAge }) => trancheAge === 'VingtCinqTrenteNeuf',
-        ),
-        quaranteCinquanteNeuf: compte(
-          anonymes,
-          ({ trancheAge }) => trancheAge === 'QuaranteCinquanteNeuf',
-        ),
-        soixanteSoixanteNeuf: compte(
-          anonymes,
-          ({ trancheAge }) => trancheAge === 'SoixanteSoixanteNeuf',
-        ),
-        soixanteDixPlus: compte(
-          anonymes,
-          ({ trancheAge }) => trancheAge === 'SoixanteDixPlus',
-        ),
-      },
-      statutsSociaux: {
-        scolarise: compte(
-          anonymes,
-          ({ statutSocial }) => statutSocial === 'Scolarise',
-        ),
-        sansEmploi: compte(
-          anonymes,
-          ({ statutSocial }) => statutSocial === 'SansEmploi',
-        ),
-        enEmploi: compte(
-          anonymes,
-          ({ statutSocial }) => statutSocial === 'EnEmploi',
-        ),
-        retraite: compte(
-          anonymes,
-          ({ statutSocial }) => statutSocial === 'Retraite',
-        ),
-      },
+      tranchesDAge: tranchesDAgeDe(anonymes),
+      statutsSociaux: statutsSociauxDe(anonymes),
     }),
   )
 }

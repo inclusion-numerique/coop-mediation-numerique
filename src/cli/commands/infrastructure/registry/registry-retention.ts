@@ -1,5 +1,7 @@
 import { computeBranchNamespace } from '@/cli/branch-namespace'
 
+const ENTIER_STRICTEMENT_POSITIF = /^[1-9]\d*$/
+
 export type RegistryTag = {
   readonly id: string
   readonly name: string
@@ -12,7 +14,7 @@ export type RegistryImage = {
 }
 
 export const retentionCount = (value: string, option: string): number => {
-  if (!/^[1-9]\d*$/.test(value)) {
+  if (!ENTIER_STRICTEMENT_POSITIF.test(value)) {
     throw new Error(`${option} must be a positive integer, got "${value}"`)
   }
   return Number(value)

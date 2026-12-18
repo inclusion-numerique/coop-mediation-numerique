@@ -16,6 +16,16 @@ const aiguillerSansRdv = aiguillerNotificationWebhook<unknown>({
   journaliser: () => undefined,
 })
 
+const journalEnPanne = (): never => {
+  throw new Error('journal en panne')
+}
+
+const aiguillerSansJournal = aiguillerNotificationWebhook<unknown>({
+  traiterRdv: async () => 'rendez-vous',
+  traiterUsager: async () => 'usager',
+  journaliser: journalEnPanne,
+})
+
 describe('aiguillerNotificationWebhook', () => {
   it('confie une notification de rendez-vous au traitement des rendez-vous', async () => {
     expect(
@@ -61,5 +71,29 @@ describe('aiguillerNotificationWebhook', () => {
     expect(
       await aiguillerSansRdv({ _tag: 'nonDatee', modele: 'Rdv' }),
     ).toBeNull()
+  })
+
+  it('journalise une notification ignorée', () => {
+    expect(() =>
+      aiguillerSansJournal({ _tag: 'ignoree', modele: 'agent' }),
+    ).toThrow('journal en panne')
+  })
+
+  it('journalise une notification sans date', () => {
+    expect(() =>
+      aiguillerSansJournal({ _tag: 'nonDatee', modele: 'Rdv' }),
+    ).toThrow('journal en panne')
+  })
+
+  it('journalise une notification confiée à un traitement', () => {
+    expect(() =>
+      aiguillerSansJournal({
+        _tag: 'rdv',
+        evenement: EvenementWebhook('created'),
+        donnees: { modele: 'rdv' },
+        etatDu,
+        modifieLe: null,
+      }),
+    ).toThrow('journal en panne')
   })
 })

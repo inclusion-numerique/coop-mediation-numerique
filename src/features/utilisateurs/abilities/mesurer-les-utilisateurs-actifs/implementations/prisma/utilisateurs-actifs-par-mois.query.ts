@@ -32,18 +32,16 @@ const moisVide = (mois: string): UtilisateursActifsParMois => ({
 const parMois = (
   lignes: readonly UtilisateursActifsRaw[],
 ): UtilisateursActifsParMois[] =>
-  Object.values(
-    lignes.reduce<Readonly<Record<string, UtilisateursActifsParMois>>>(
-      (mois, { role, month, value }) => ({
-        ...mois,
-        [month]: {
-          ...(mois[month] ?? moisVide(month)),
-          [cleParRole[role]]: value,
-        },
-      }),
-      {},
-    ),
-  ).toSorted((premier, second) => premier.mois.localeCompare(second.mois))
+  [...Map.groupBy(lignes, ({ month }) => month)]
+    .map(([mois, lignesDuMois]) => ({
+      ...moisVide(mois),
+      ...Object.fromEntries(
+        lignesDuMois.map(
+          ({ role, value }) => [cleParRole[role], value] as const,
+        ),
+      ),
+    }))
+    .toSorted((premier, second) => premier.mois.localeCompare(second.mois))
 
 export const utilisateursActifsParMois = async (): Promise<
   UtilisateursActifsParMois[]

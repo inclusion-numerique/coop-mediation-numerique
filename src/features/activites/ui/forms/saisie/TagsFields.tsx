@@ -1,11 +1,11 @@
 import Button from '@codegouvfr/react-dsfr/Button'
-import { CreationDeTagDuCra } from '@/features/activites/ui/components/saisie/ModaleDeCreationDeTag'
 import type { CraData } from '@/features/activites/ui/forms/cra.validation'
 import {
   TagComboBox,
   TagOptions,
   TagSelectedItems,
-} from '@/features/activites/ui/forms/saisie/TagsComboBox'
+} from '@/features/activites/ui/forms/saisie/TagComboBox'
+import { CreationDeTagDuCra } from '@/features/activites/ui/modales/creation-de-tag-du-cra.modale'
 import type { Tag } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { withFieldGroup } from '@/libraries/formulaire/hooks'

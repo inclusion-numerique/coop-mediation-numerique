@@ -95,7 +95,9 @@ Given('seul le lieu conservé est publié sur la carte nationale', async () => {
 })
 
 const poserUnReferent = (id: string | undefined, nom: string) => {
-  if (id === undefined) throw new Error('Aucun lieu semé pour le référent')
+  if (id === undefined) {
+    throw new Error('Aucun lieu semé pour le référent')
+  }
   return prismaClient.lieuInclusion.updateMany({
     where: { id },
     data: {
@@ -287,7 +289,9 @@ After(async () => {
   delete fusion.issue
 
   const ids = [absorbeId, conserveId].filter((id): id is string => id != null)
-  if (ids.length === 0) return
+  if (ids.length === 0) {
+    return
+  }
 
   await prismaClient.mediateurEnActivite.deleteMany({
     where: { structureId: { in: ids } },
@@ -296,9 +300,12 @@ After(async () => {
     where: { structureCoopId: { in: ids } },
   })
   await prismaClient.lieuInclusion.deleteMany({ where: { id: { in: ids } } })
-  if (mediateurId)
+  if (mediateurId) {
     await prismaClient.mediateur.deleteMany({ where: { id: mediateurId } })
-  if (userId) await prismaClient.user.deleteMany({ where: { id: userId } })
+  }
+  if (userId) {
+    await prismaClient.user.deleteMany({ where: { id: userId } })
+  }
 })
 
 When(

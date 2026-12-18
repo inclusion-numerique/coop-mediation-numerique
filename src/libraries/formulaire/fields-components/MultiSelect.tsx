@@ -28,6 +28,9 @@ const correspondA =
 
 const cle = (valeur: string): string => valeur
 
+const COTE_DU_BOUTON = 48
+const COTE_DU_GRAND_BOUTON = 56
+
 const MultiSelect = ({
   isPending,
   label,
@@ -37,7 +40,7 @@ const MultiSelect = ({
   grand = false,
   options,
 }: MultiSelectProps) => {
-  const cote = grand ? 56 : 48
+  const cote = grand ? COTE_DU_GRAND_BOUTON : COTE_DU_BOUTON
   const libelleDe = (valeur: string): string =>
     options.find(({ value }) => value === valeur)?.label ?? valeur
 

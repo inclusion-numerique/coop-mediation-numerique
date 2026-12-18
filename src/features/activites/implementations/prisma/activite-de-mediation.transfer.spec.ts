@@ -302,7 +302,7 @@ describe('transfer de l’activité de médiation', () => {
           suivis: [],
           anonymes: anonymesDe({
             ...aucuneParticipationAnonyme,
-            total: Effectif(5_000),
+            total: Effectif(5000),
           }),
         },
       },

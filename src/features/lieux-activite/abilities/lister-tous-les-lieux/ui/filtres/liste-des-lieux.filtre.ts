@@ -4,6 +4,7 @@ import {
   composerLEtat,
   pagination,
   rechercheLibre,
+  TAILLES_DE_PAGE_D_ADMINISTRATION,
   triParmi,
 } from '@/libraries/etat-d-url'
 import type {
@@ -22,7 +23,7 @@ const COLONNES_TRIABLES = [
 const CHEMIN_DES_LIEUX = '/administration/lieux-activite'
 
 export const paginationDesLieux = pagination({
-  lignes: [10, 20, 50, 100, 250, 500, 1000],
+  lignes: TAILLES_DE_PAGE_D_ADMINISTRATION,
   parDefaut: 100,
 })
 

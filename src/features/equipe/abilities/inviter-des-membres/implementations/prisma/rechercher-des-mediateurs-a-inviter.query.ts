@@ -13,10 +13,12 @@ import {
 import { facultative } from '../../../../implementations/prisma/lue.transfer'
 import type { MediateursAInviter } from '../../domain'
 
+const ESPACES = /\s+/
+
 const NOMBRE_DE_PROPOSITIONS = 50
 
 const motsDe = (recherche: string): readonly string[] =>
-  recherche.split(/\s+/).filter((mot) => mot.length > 0)
+  recherche.split(ESPACES).filter((mot) => mot.length > 0)
 
 const correspondA = (mot: string): Prisma.UserWhereInput => ({
   OR: [

@@ -39,12 +39,12 @@ type AnyPipeMiddleware = PipeMiddleware<
 >
 
 type ActionFunction<TInput, TResult, TError extends string> = [TInput] extends [
-  void,
+  undefined,
 ]
   ? () => Promise<ServerActionResult<TResult, TError>>
   : (input: TInput) => Promise<ServerActionResult<TResult, TError>>
 
-interface ActionBuilder<TCtx extends object, TInput = void> {
+type ActionBuilder<TCtx extends object, TInput = undefined> = {
   use<TCtxOut extends object, TIn = TInput>(
     middleware: PipeMiddleware<TCtx, TCtxOut, unknown, never> & {
       readonly [actionInput]?: TIn
@@ -119,7 +119,7 @@ const enErreur = (erreur: unknown): Error =>
 export const actionBuilder = (
   options: ActionBuilderOptions,
 ): ActionBuilder<object> => {
-  const createBuilder = <TCtx extends object, TInput = void>(
+  const createBuilder = <TCtx extends object, TInput = undefined>(
     middlewares: AnyPipeMiddleware[],
   ): ActionBuilder<TCtx, TInput> => ({
     use: (middleware) =>
@@ -144,7 +144,9 @@ export const actionBuilder = (
           return await pipeline({}, rawInput)
         } catch (error: unknown) {
           const { isRedirectError } = await import('./action-error')
-          if (isRedirectError(error)) throw error
+          if (isRedirectError(error)) {
+            throw error
+          }
 
           options.errorReporter.captureException({ error: enErreur(error) })
 

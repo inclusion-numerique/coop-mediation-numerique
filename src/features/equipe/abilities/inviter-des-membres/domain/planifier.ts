@@ -1,3 +1,4 @@
+import { MILLISECONDES_PAR_HEURE } from '@/libraries/date'
 import { failure, type Result, success } from '@/libraries/result'
 import {
   type CoordinateurId,
@@ -13,7 +14,7 @@ import { RaisonDEcart } from './raison-d-ecart'
 
 const PLAFOND_D_ENVOIS_EN_VINGT_QUATRE_HEURES = 200
 
-const DELAI_ENTRE_DEUX_ENVOIS_EN_MS = 60 * 60 * 1000
+const DELAI_ENTRE_DEUX_ENVOIS_EN_MS = MILLISECONDES_PAR_HEURE
 
 type EnvoisRecents = {
   readonly depuisVingtQuatreHeures: number
@@ -45,15 +46,18 @@ const envoyeIlYAMoinsDUneHeure =
 const raisonDEcart =
   ({ invitations, membresActifs, envois }: Existant, maintenant: Date) =>
   (email: Courriel): RaisonDEcart | null => {
-    if (membresActifs.has(email)) return RaisonDEcart('DejaMembre')
+    if (membresActifs.has(email)) {
+      return RaisonDEcart('DejaMembre')
+    }
     if (
       invitations.some(
         (invitation) =>
           invitation.reference.email === email &&
           invitation.statut === 'EnAttente',
       )
-    )
+    ) {
       return RaisonDEcart('DejaInvitee')
+    }
     return envoyeIlYAMoinsDUneHeure(envois, maintenant)(email)
       ? RaisonDEcart('EnvoiTropRecent')
       : null
@@ -105,7 +109,9 @@ export const planifier = ({
     .filter((email) => ecarter(email) === null)
     .map(nouvelleInvitation(coordinateurId, existant, maintenant))
 
-  if (aEnvoyer.length === 0) return failure(AucuneInvitationAEnvoyer(ecartes))
+  if (aEnvoyer.length === 0) {
+    return failure(AucuneInvitationAEnvoyer(ecartes))
+  }
 
   return existant.envois.depuisVingtQuatreHeures + aEnvoyer.length >
     PLAFOND_D_ENVOIS_EN_VINGT_QUATRE_HEURES

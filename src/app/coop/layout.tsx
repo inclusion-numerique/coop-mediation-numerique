@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import type { PropsWithChildren } from 'react'
+import type { PropsWithChildren, ReactNode } from 'react'
 import { confirmerLEmployeuseApresRuptureAction } from '@/app/_actions/employeuse/confirmer-l-employeuse-apres-rupture.action'
 import { choisirLaVisibiliteApresRuptureAction } from '@/app/_actions/mediateurs/choisir-la-visibilite-apres-rupture.action'
 import { authenticateUser } from '@/configuration/authentification/serveur'
@@ -32,6 +32,45 @@ import PublicFooter from '@/features/navigation/ui/slots/PublicFooter.slot'
 import TerminerUsurpationHeaderUserMenuItem from '@/features/utilisateurs/abilities/terminer-l-usurpation/ui/slots/TerminerUsurpationHeaderUserMenuItem.slot'
 import { ActionBinder } from '@/libraries/nextjs/injection'
 
+const enEtape = (
+  user: Awaited<ReturnType<typeof authenticateUser>>,
+  contenu: ReactNode,
+) => (
+  <CoopShellLayout
+    cadre="etape"
+    entete={
+      <Header
+        user={user}
+        accueil={pageDAccueil(user)}
+        terminerUsurpation={<TerminerUsurpationHeaderUserMenuItem />}
+        fullWidth
+        variant="coop"
+      />
+    }
+    pied={<PublicFooter />}
+  >
+    <InscriptionStepsLayout>{contenu}</InscriptionStepsLayout>
+  </CoopShellLayout>
+)
+
+type Utilisateur = Awaited<ReturnType<typeof authenticateUser>>
+
+const ruptureEnAttenteDe = (user: Utilisateur) =>
+  user.mediateur == null
+    ? null
+    : consulterLaRuptureEnAttente({ lireMediateurEtContrats })({
+        mediateurId: MediateurId(user.mediateur.id),
+        maintenant: new Date(),
+      })
+
+const employeuseAConfirmerDe = (user: Utilisateur) =>
+  user.mediateur == null
+    ? null
+    : consulterLEmployeuseAConfirmer({ lireLaSituationApresRupture })({
+        utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
+        maintenant: new Date(),
+      })
+
 const Layout = async ({ children }: PropsWithChildren) => {
   const user = await authenticateUser()
   const acces = accesALaCoop({
@@ -40,105 +79,45 @@ const Layout = async ({ children }: PropsWithChildren) => {
   })
 
   if (acces._tag === 'ReserveAuxUtilisateurs') {
-    return (
-      <CoopShellLayout
-        cadre="etape"
-        entete={
-          <Header
-            user={user}
-            accueil={pageDAccueil(user)}
-            terminerUsurpation={<TerminerUsurpationHeaderUserMenuItem />}
-            fullWidth
-            variant="coop"
-          />
-        }
-        pied={<PublicFooter />}
-      >
-        <InscriptionStepsLayout>
-          <AccesReserveAuxUtilisateurs role={acces.role} />
-        </InscriptionStepsLayout>
-      </CoopShellLayout>
-    )
+    return enEtape(user, <AccesReserveAuxUtilisateurs role={acces.role} />)
   }
 
   if (acces._tag === 'InscriptionInachevee') {
     redirect('/inscription')
   }
 
-  const ruptureEnAttente =
-    user.mediateur == null
-      ? null
-      : await consulterLaRuptureEnAttente({ lireMediateurEtContrats })({
-          mediateurId: MediateurId(user.mediateur.id),
-          maintenant: new Date(),
-        })
+  const ruptureEnAttente = await ruptureEnAttenteDe(user)
 
   if (ruptureEnAttente?.success) {
-    return (
-      <CoopShellLayout
-        cadre="etape"
-        entete={
-          <Header
-            user={user}
-            accueil={pageDAccueil(user)}
-            terminerUsurpation={<TerminerUsurpationHeaderUserMenuItem />}
-            fullWidth
-            variant="coop"
-          />
-        }
-        pied={<PublicFooter />}
+    return enEtape(
+      user,
+      <ActionBinder
+        bind={CHOISIR_LA_VISIBILITE_APRES_RUPTURE_ACTION_KEY}
+        to={choisirLaVisibiliteApresRuptureAction}
       >
-        <InscriptionStepsLayout>
-          <ActionBinder
-            bind={CHOISIR_LA_VISIBILITE_APRES_RUPTURE_ACTION_KEY}
-            to={choisirLaVisibiliteApresRuptureAction}
-          >
-            <ChoixDeVisibiliteApresRupture />
-          </ActionBinder>
-        </InscriptionStepsLayout>
-      </CoopShellLayout>
+        <ChoixDeVisibiliteApresRupture />
+      </ActionBinder>,
     )
   }
 
-  const employeuseAConfirmer =
-    user.mediateur == null
-      ? null
-      : await consulterLEmployeuseAConfirmer({ lireLaSituationApresRupture })({
-          utilisateurId: UtilisateurIdDeLEmployeuse(user.id),
-          maintenant: new Date(),
-        })
+  const employeuseAConfirmer = await employeuseAConfirmerDe(user)
 
   if (employeuseAConfirmer?.success) {
-    return (
-      <CoopShellLayout
-        cadre="etape"
-        entete={
-          <Header
-            user={user}
-            accueil={pageDAccueil(user)}
-            terminerUsurpation={<TerminerUsurpationHeaderUserMenuItem />}
-            fullWidth
-            variant="coop"
-          />
-        }
-        pied={<PublicFooter />}
+    return enEtape(
+      user,
+      <ActionBinder
+        bind={CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY}
+        to={confirmerLEmployeuseApresRuptureAction}
       >
-        <InscriptionStepsLayout>
-          <ActionBinder
-            bind={CONFIRMER_L_EMPLOYEUSE_APRES_RUPTURE_ACTION_KEY}
-            to={confirmerLEmployeuseApresRuptureAction}
-          >
-            <LierLaDeconnexion>
-              <ConfirmationDeLEmployeuseApresRupture
-                aConfirmer={employeuseAConfirmer.data.employeuse}
-                gestionDesOrganisations={gestionDesOrganisations(
-                  proConnectHostname,
-                )}
-              />
-            </LierLaDeconnexion>
-          </ActionBinder>
-        </InscriptionStepsLayout>
-      </CoopShellLayout>
+        <LierLaDeconnexion>
+          <ConfirmationDeLEmployeuseApresRupture
+            aConfirmer={employeuseAConfirmer.data.employeuse}
+            gestionDesOrganisations={gestionDesOrganisations(
+              proConnectHostname,
+            )}
+          />
+        </LierLaDeconnexion>
+      </ActionBinder>,
     )
   }
 

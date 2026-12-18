@@ -55,6 +55,21 @@ const roleOptions = [
   },
 ]
 
+const OPTIONS_D_ACCEPTATION_DES_CGU = [
+  {
+    label: (
+      <span>
+        J’ai lu et j’accepte les{' '}
+        <a href="/cgu" className="fr-link" target="_blank" rel="noreferrer">
+          conditions générales d’utilisation du service
+        </a>{' '}
+        <RedAsterisk />
+      </span>
+    ),
+    value: true,
+  },
+]
+
 const defaultValues: DefaultValues<ChoisirProfilFormData> = {
   cguAcceptee: false,
 }
@@ -124,25 +139,7 @@ const ChoisirRolePage = ({ save }: { save: EnregistrerProfil }) => {
               <field.Checkbox
                 isPending={isPending}
                 isTiled={false}
-                options={[
-                  {
-                    label: (
-                      <span>
-                        J’ai lu et j’accepte les{' '}
-                        <a
-                          href="/cgu"
-                          className="fr-link"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          conditions générales d’utilisation du service
-                        </a>{' '}
-                        <RedAsterisk />
-                      </span>
-                    ),
-                    value: true,
-                  },
-                ]}
+                options={OPTIONS_D_ACCEPTATION_DES_CGU}
               />
             )}
           </form.AppField>

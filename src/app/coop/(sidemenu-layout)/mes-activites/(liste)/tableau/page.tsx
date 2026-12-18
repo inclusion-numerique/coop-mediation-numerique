@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import { rechercherEmployeusesDesActivitesAction } from '@/app/_actions/activites/rechercher-employeuses-des-activites.action'
 import { rechercherLesLieuxDeMesActivitesAction } from '@/app/_actions/activites/rechercher-les-lieux-de-mes-activites.action'
 import { supprimerUneActiviteDeMediationAction } from '@/app/_actions/activites/supprimer-une-activite-de-mediation.action'
@@ -40,6 +41,51 @@ export const metadata: Metadata = {
 
 type Parametres = Record<string, string | string[] | undefined>
 
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
+    to={rechercherLesLieuxDeMesActivitesAction}
+  >
+    <ActionBinder
+      bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
+      to={rechercherDesTagsAction}
+    >
+      <ActionBinder
+        bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
+        to={supprimerUneActiviteDeMediationAction}
+      >
+        <ActionBinder
+          bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
+          to={rechercherEmployeusesDesActivitesAction}
+        >
+          {contenu}
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
+
+const tableauDesActivites = (
+  user: Awaited<ReturnType<typeof authenticateMediateur>>,
+  valeurs: ReturnType<typeof filtresDeMesActivites.charger>,
+  parametres: Parametres,
+) =>
+  monTableauDActivites({
+    mediateurId: MediateurId(user.mediateur.id),
+    parametres,
+    criteres: criteresDesFiltres(valeurs),
+    parametresDesFiltres: filtresDeMesActivites.parametresDe(valeurs),
+    compteRdv: user.rdvAccount,
+    timezone: user.timezone,
+    chronologie: chronologieAvec({
+      rendezVous: {
+        selection: rendezVousAListerSql,
+        parIds: rendezVousParIds,
+      },
+      rendezVousLies,
+    }),
+  })
+
 const MesActivitesTableauRoute = async ({
   searchParams,
 }: {
@@ -79,62 +125,28 @@ const MesActivitesTableauRoute = async ({
   })
 
   const tableau = options.aDesActivites
-    ? monTableauDActivites({
-        mediateurId,
-        parametres,
-        criteres: criteresDesFiltres(valeurs),
-        parametresDesFiltres: filtresDeMesActivites.parametresDe(valeurs),
-        compteRdv: user.rdvAccount,
-        timezone: user.timezone,
-        chronologie: chronologieAvec({
-          rendezVous: {
-            selection: rendezVousAListerSql,
-            parIds: rendezVousParIds,
-          },
-          rendezVousLies,
-        }),
-      })
+    ? tableauDesActivites(user, valeurs, parametres)
     : null
 
-  return (
-    <ActionBinder
-      bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
-      to={rechercherLesLieuxDeMesActivitesAction}
-    >
-      <ActionBinder
-        bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
-        to={rechercherDesTagsAction}
-      >
-        <ActionBinder
-          bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
-          to={supprimerUneActiviteDeMediationAction}
-        >
-          <ActionBinder
-            bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
-            to={rechercherEmployeusesDesActivitesAction}
-          >
-            <TableauDeMesActivitesPage
-              tableau={tableau}
-              barreDeFiltres={
-                tableau && (
-                  <BarreDeMesActivites
-                    barre={barre}
-                    rendezVousFiltrables={tableau.rendezVousFiltrables}
-                    exportDesAccompagnements={
-                      <ExportDeMesAccompagnements
-                        {...barre.export}
-                        nombreDAccompagnements={tableau.nombreDAccompagnements}
-                      />
-                    }
-                  />
-                )
-              }
-              aussiCoordinateur={estCoordinateur(user) && estMediateur(user)}
-            />
-          </ActionBinder>
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
+  return avecLesActions(
+    <TableauDeMesActivitesPage
+      tableau={tableau}
+      barreDeFiltres={
+        tableau && (
+          <BarreDeMesActivites
+            barre={barre}
+            rendezVousFiltrables={tableau.rendezVousFiltrables}
+            exportDesAccompagnements={
+              <ExportDeMesAccompagnements
+                {...barre.export}
+                nombreDAccompagnements={tableau.nombreDAccompagnements}
+              />
+            }
+          />
+        )
+      }
+      aussiCoordinateur={estCoordinateur(user) && estMediateur(user)}
+    />,
   )
 }
 

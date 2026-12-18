@@ -1,8 +1,10 @@
 import type { TransactionPrisma } from '@/configuration/prisma'
 import type { Lieu } from '../../../domain/lieu'
 
+const CODE_DE_CINQ_CARACTERES = /^\w{5}$/
+
 const codeAdressable = (valeur: string | null | undefined): string | null =>
-  valeur != null && /^\w{5}$/.test(valeur) ? valeur : null
+  valeur != null && CODE_DE_CINQ_CARACTERES.test(valeur) ? valeur : null
 
 export const adresseDuRegistre = async (
   transaction: TransactionPrisma,
@@ -10,12 +12,16 @@ export const adresseDuRegistre = async (
 ): Promise<number | null> => {
   const { adresse, localisation } = lieu.fiche
 
-  if (adresse == null) return null
+  if (adresse == null) {
+    return null
+  }
 
   const codePostal = codeAdressable(adresse.code_postal)
   const codeInsee = codeAdressable(adresse.code_insee)
 
-  if (codePostal == null || codeInsee == null) return null
+  if (codePostal == null || codeInsee == null) {
+    return null
+  }
 
   const [resolue] = await transaction.$queryRaw<{ id: number | null }[]>`
     SELECT main.trouver_ou_creer_adresse_lieu(

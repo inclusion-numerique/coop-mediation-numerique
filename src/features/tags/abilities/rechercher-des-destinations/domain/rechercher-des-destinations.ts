@@ -17,7 +17,9 @@ export const rechercherDesDestinations =
     readonly limite: number
   }): Promise<Result<readonly DestinationDeFusion[], never>> => {
     const source = await lireUnTagActif(sourceId)
-    if (source === null) return success([])
+    if (source === null) {
+      return success([])
+    }
 
     const candidates = await lireLesCandidates({
       acteur,

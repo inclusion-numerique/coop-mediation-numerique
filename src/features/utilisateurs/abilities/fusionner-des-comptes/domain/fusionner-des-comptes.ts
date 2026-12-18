@@ -26,19 +26,29 @@ export const fusionnerDesComptes =
     readonly cibleId: UtilisateurId | null
     readonly maintenant: Date
   }): Promise<Result<FusionEffectuee, EchecDeFusionnerDesComptes>> => {
-    if (sourceId === null) return failure(SourceIntrouvable())
-    if (cibleId === null) return failure(CibleIntrouvable())
+    if (sourceId === null) {
+      return failure(SourceIntrouvable())
+    }
+    if (cibleId === null) {
+      return failure(CibleIntrouvable())
+    }
 
     const { source, cible } = await lireLesComptesAFusionner({
       sourceId,
       cibleId,
     })
 
-    if (source === null) return failure(SourceIntrouvable())
-    if (cible === null) return failure(CibleIntrouvable())
+    if (source === null) {
+      return failure(SourceIntrouvable())
+    }
+    if (cible === null) {
+      return failure(CibleIntrouvable())
+    }
 
     const autorisation = autoriserFusion(source, cible, maintenant)
-    if (!autorisation.success) return autorisation
+    if (!autorisation.success) {
+      return autorisation
+    }
 
     await fusionner(autorisation.data)
     const retrait = await retirerLeContactDesListes({

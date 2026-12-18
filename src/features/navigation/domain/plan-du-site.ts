@@ -57,9 +57,15 @@ const RUBRIQUES: readonly Rubrique[] = [
 ]
 
 export const visiteurDuSite = (compte: CompteConnecte | null): Visiteur => {
-  if (compte === null) return { _tag: 'NonConnecte' }
-  if (compte.role === 'Admin') return { _tag: 'Administrateur' }
-  if (!compte.inscriptionAchevee) return { _tag: 'InscriptionInachevee' }
+  if (compte === null) {
+    return { _tag: 'NonConnecte' }
+  }
+  if (compte.role === 'Admin') {
+    return { _tag: 'Administrateur' }
+  }
+  if (!compte.inscriptionAchevee) {
+    return { _tag: 'InscriptionInachevee' }
+  }
   return {
     _tag: 'Inscrit',
     mediateur: compte.mediateur,

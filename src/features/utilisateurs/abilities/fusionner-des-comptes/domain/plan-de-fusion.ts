@@ -127,9 +127,12 @@ const sortDeLaPersonne = (
   source: CompteAFusionner,
   cible: CompteAFusionner,
 ): SortDeLaPersonne => {
-  if (source.personne === null) return { _tag: 'SansPersonne' }
-  if (cible.personne === null)
+  if (source.personne === null) {
+    return { _tag: 'SansPersonne' }
+  }
+  if (cible.personne === null) {
     return { _tag: 'Rattacher', personneId: source.personne.id }
+  }
   return fusionDesPersonnes(source.personne, cible.personne)
 }
 
@@ -137,7 +140,9 @@ const sortDuCompteRdv = (
   source: CompteAFusionner,
   cible: CompteAFusionner,
 ): SortDuCompteRdv => {
-  if (source.compteRdv === null) return { _tag: 'SansCompteRdv' }
+  if (source.compteRdv === null) {
+    return { _tag: 'SansCompteRdv' }
+  }
   return cible.compteRdv === null
     ? { _tag: 'Transferer', compteRdvId: source.compteRdv }
     : { _tag: 'Supprimer', compteRdvId: source.compteRdv }

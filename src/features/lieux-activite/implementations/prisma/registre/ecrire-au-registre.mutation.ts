@@ -96,16 +96,18 @@ export const ecrireAuRegistre = async (
   const choisies = { ...colonnes(toutes), ...signature }
   const visee = await inscriptionVisee(transaction, lieu)
 
-  if (visee._tag === 'DejaInscrite')
+  if (visee._tag === 'DejaInscrite') {
     return mettreAJour(transaction, visee.id, {
       ...choisies,
       ...(reecrireLAdresse ? await adresseDuLieu(transaction, lieu) : {}),
     })
+  }
 
   const adresse = await adresseDuLieu(transaction, lieu)
 
-  if (visee._tag === 'AAdopter')
+  if (visee._tag === 'AAdopter') {
     return adopter(transaction, visee.id, lieu, { ...choisies, ...adresse })
+  }
 
   return inscrire(
     transaction,

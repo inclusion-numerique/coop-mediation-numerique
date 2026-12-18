@@ -16,16 +16,15 @@ const VisibiliteCarto = ({
   visiblePourCartographieNationale,
   structureCartographieNationaleId,
   nom,
-}: LigneDeLaListe) =>
-  !visiblePourCartographieNationale ? (
-    <Badge small severity="warning">
-      Non partagé
-    </Badge>
-  ) : !structureCartographieNationaleId ? (
-    <Badge small severity="info">
-      En cours d'ajout
-    </Badge>
-  ) : (
+}: LigneDeLaListe) => {
+  if (!visiblePourCartographieNationale) {
+    return (
+      <Badge small severity="warning">
+        Non partagé
+      </Badge>
+    )
+  }
+  return structureCartographieNationaleId ? (
     <div className="fr-flex fr-direction-column fr-flex-gap-2v fr-position-relative">
       <Badge small severity="success">
         Visible
@@ -46,7 +45,12 @@ const VisibiliteCarto = ({
         <span className="fr-sr-only">&nbsp;: {nom}</span>
       </Button>
     </div>
+  ) : (
+    <Badge small severity="info">
+      En cours d'ajout
+    </Badge>
   )
+}
 
 export const LieuTableRow = ({ ligne }: { ligne: LigneDeLaListe }) => (
   <tr className={classNames('fr-enlarge-link', 'fr-table-row--link')}>

@@ -10,6 +10,8 @@ import type {
   RechercherBeneficiaires,
 } from '../../domain/ports'
 
+const ESPACES = /\s+/
+
 const searchSelect = {
   id: true,
   prenom: true,
@@ -32,7 +34,7 @@ const searchWhere = (
   excludeIds: readonly string[],
 ): Prisma.BeneficiaireWhereInput => {
   const parts = query
-    .split(/\s+/)
+    .split(ESPACES)
     .map((p) => p.trim())
     .filter(Boolean)
 

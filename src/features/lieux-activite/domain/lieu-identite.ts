@@ -108,7 +108,9 @@ export const correler = <Candidat extends LieuCandidat>(
 
   const elu = meilleur(juges)
 
-  if (!elu) return null
+  if (!elu) {
+    return null
+  }
 
   return {
     id: elu.candidat.id,

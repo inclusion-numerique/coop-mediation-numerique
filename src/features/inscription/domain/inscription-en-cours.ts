@@ -30,7 +30,9 @@ export const anomalieDInscription = ({
   readonly inscriptionValidee: string | Date | null
   readonly aUnCompteDeRole: boolean
 }): AnomalieDInscription | null => {
-  if (role === ADMINISTRATEUR || aUnCompteDeRole) return null
+  if (role === ADMINISTRATEUR || aUnCompteDeRole) {
+    return null
+  }
 
   return inscriptionEnCours({ role, inscriptionValidee })
     ? { _tag: 'ResteeALaPremiereEtape' }

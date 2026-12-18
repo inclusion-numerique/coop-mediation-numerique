@@ -54,7 +54,7 @@ const enTetes: FeuilleImport = [
 ]
 
 const feuilleDepuisLignes = (
-  lignes: ReadonlyArray<ReadonlyArray<ValeurCellule>>,
+  lignes: ReadonlyArray<readonly ValeurCellule[]>,
 ): FeuilleImport => [...enTetes, ...lignes]
 
 const ligneDExemple = [
@@ -241,7 +241,7 @@ describe('analyse de la feuille d’import', () => {
             1970,
             'Blaziert',
             '32057',
-            32100,
+            32_100,
             '0102030405',
             'lea@exemple.fr',
             'Féminin',

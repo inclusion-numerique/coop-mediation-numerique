@@ -9,7 +9,7 @@ const RdvServicePublicConnexionCard = ({
   header?: boolean
 }>) => (
   <div className="fr-width-full fr-border-radius--8 fr-background-default--grey fr-border">
-    {!!header && (
+    {Boolean(header) && (
       <div className="fr-flex fr-align-items-center fr-width-full fr-justify-content-center fr-pt-4v fr-pb-2v fr-px-12v fr-border--bottom">
         <img src="/images/services/pro-connect-logo.svg" alt="" />
         <p className="fr-m-0 fr-text--bold fr-text--xs fr-text--uppercase">

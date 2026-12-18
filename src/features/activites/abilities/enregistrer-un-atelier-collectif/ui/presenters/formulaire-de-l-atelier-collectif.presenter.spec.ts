@@ -38,7 +38,9 @@ const anonymes = participantsAnonymesDe({
 const camille = BeneficiaireId('e0000000-0000-4000-8000-000000000001')
 
 const atelier = (): AtelierCollectif => {
-  if (!anonymes.success) throw new Error(anonymes.error._tag)
+  if (!anonymes.success) {
+    throw new Error(anonymes.error._tag)
+  }
   return {
     _tag: 'Collectif',
     id: ActiviteId('b0000000-0000-4000-8000-000000000001'),

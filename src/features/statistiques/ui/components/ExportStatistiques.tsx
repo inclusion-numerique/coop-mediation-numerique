@@ -2,7 +2,6 @@
 
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
-import Tag from '@codegouvfr/react-dsfr/Tag'
 import { use } from 'react'
 import {
   hrefDeLExportDesAccompagnements,
@@ -11,12 +10,39 @@ import {
 import { routeConstruite } from '@/libraries/nextjs'
 import { numberToString } from '@/libraries/nombre'
 import { createToast } from '@/libraries/ui/toast'
-import { useImpressionPrete } from './ImpressionPrete'
+import { useImpressionPrete } from '../hooks/use-impression-prete'
+import { FiltresDeLExport } from './FiltresDeLExport'
+import { FormatDExportDesStatistiques } from './FormatDExportDesStatistiques'
 
 const ExportStatistiquesModal = createModal({
   id: 'export-statistiques',
   isOpenedByDefault: false,
 })
+
+const lienDeTelechargement = (
+  requete: string,
+  exportPath: string,
+  message: string,
+) => ({
+  href: routeConstruite(
+    requete === '' ? exportPath : `${exportPath}?${requete}`,
+  ),
+  download: true,
+  prefetch: false,
+  onClick: () => {
+    ExportStatistiquesModal.close()
+    createToast({ priority: 'success', message })
+  },
+})
+
+const onExportStatistiquesPdf = () => {
+  ExportStatistiquesModal.close()
+  window.print()
+  createToast({
+    priority: 'success',
+    message: 'Le téléchargement de vos statistiques est en cours.',
+  })
+}
 
 export const ExportStatistiques = ({
   libelles,
@@ -39,36 +65,16 @@ export const ExportStatistiques = ({
 }) => {
   const nombreDAccompagnements = use(accompagnementsCount)
   const impressionPrete = useImpressionPrete()
-  const lienDeTelechargement = (exportPath: string, message: string) => ({
-    href: routeConstruite(
-      requete === '' ? exportPath : `${exportPath}?${requete}`,
-    ),
-    download: true,
-    prefetch: false,
-    onClick: () => {
-      ExportStatistiquesModal.close()
-      createToast({ priority: 'success', message })
-    },
-  })
-
   const exportDesAccompagnements = lienDeTelechargement(
+    requete,
     hrefDeLExportDesAccompagnements(publicExportId),
     `Le téléchargement de vos ${numberToString(nombreDAccompagnements)} accompagnements est en cours.`,
   )
-
   const exportDesStatistiques = lienDeTelechargement(
+    requete,
     hrefDeLExportDesStatistiques(publicExportId),
     'Le téléchargement de vos statistiques est en cours.',
   )
-
-  const onExportStatistiquesPdf = () => {
-    ExportStatistiquesModal.close()
-    window.print()
-    createToast({
-      priority: 'success',
-      message: 'Le téléchargement de vos statistiques est en cours.',
-    })
-  }
 
   return (
     <>
@@ -82,38 +88,20 @@ export const ExportStatistiques = ({
         Exporter
       </Button>
       <ExportStatistiquesModal.Component title={title}>
-        {libelles.length > 0 ? (
-          <div className="fr-my-6v">
-            <p className="fr-mb-2v">
-              Vous avez appliqué les filtres suivants&nbsp;:
-            </p>
-            <ul className="fr-tags-group">
-              {libelles.map((libelle) => (
-                <li className="fr-line-height-1" key={libelle}>
-                  <Tag small>{libelle}</Tag>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <p className="fr-my-6v">{emptyFilterMessage}</p>
-        )}
+        <FiltresDeLExport
+          libelles={libelles}
+          messageSansFiltre={emptyFilterMessage}
+        />
         {exportListAccompagnements && (
           <>
             <p className="fr-text-label--blue-france fr-text--sm">
               <strong>{nombreDAccompagnements}</strong> accompagnements prêts à
               être exportés
             </p>
-            <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
-              <div
-                className="fr-background-alt--blue-france fr-p-3v fr-border-radius--8 fr-flex"
-                aria-hidden="true"
-              >
-                <div className="fr-icon-table-line fr-line-height-1 fr-text-label--blue-france"></div>
-              </div>
-              <p className="fr-flex fr-align-items-center fr-justify-content-start fr-text--medium fr-mb-0 fr-flex-grow-1">
-                Liste des accompagnements
-              </p>
+            <FormatDExportDesStatistiques
+              icone="fr-icon-table-line"
+              titre="Liste des accompagnements"
+            >
               <Button
                 priority="tertiary no outline"
                 iconId="fr-icon-download-line"
@@ -125,20 +113,14 @@ export const ExportStatistiques = ({
                   &nbsp;: liste des accompagnements
                 </span>
               </Button>
-            </div>
+            </FormatDExportDesStatistiques>
           </>
         )}
         {exportStatistiques && (
-          <div className="fr-border fr-py-4v fr-px-6v fr-flex fr-flex-wrap fr-align-items-center fr-flex-gap-4v fr-flex-grow-1 fr-mt-4v fr-border-radius--8">
-            <div
-              className="fr-background-alt--blue-france fr-p-3v fr-border-radius--8 fr-flex"
-              aria-hidden="true"
-            >
-              <div className="fr-icon-chat-poll-fill fr-line-height-1 fr-text-label--blue-france"></div>
-            </div>
-            <p className="fr-flex fr-align-items-center fr-justify-content-start fr-text--medium fr-mb-0 fr-flex-grow-1">
-              Statistiques
-            </p>
+          <FormatDExportDesStatistiques
+            icone="fr-icon-chat-poll-fill"
+            titre="Statistiques"
+          >
             <Button
               priority="tertiary no outline"
               iconId="fr-icon-download-line"
@@ -156,7 +138,7 @@ export const ExportStatistiques = ({
               Tableur (xlsx)
               <span className="fr-sr-only">&nbsp;: statistiques</span>
             </Button>
-          </div>
+          </FormatDExportDesStatistiques>
         )}
       </ExportStatistiquesModal.Component>
     </>

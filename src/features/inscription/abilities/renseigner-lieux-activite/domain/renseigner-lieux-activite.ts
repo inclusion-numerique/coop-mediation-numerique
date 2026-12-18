@@ -21,6 +21,19 @@ const identifiantsCarto = <Adresse>(
       : [structureCartographieNationaleId],
   )
 
+type DemandeDeRenseignement<Adresse> = {
+  readonly command: {
+    readonly userId: UtilisateurId
+    readonly lieuxActivite: readonly LieuSoumis<Adresse>[]
+  }
+  readonly maintenant: Date
+}
+
+type Issue<Adresse, Destination> = Result<
+  LieuxActiviteRenseignes<Adresse, Destination>,
+  EchecDeRenseignerLieuxActivite
+>
+
 export const renseignerLieuxActivite =
   <Adresse extends object, StructuresCarto, Destination>({
     lireLEtat,
@@ -32,21 +45,12 @@ export const renseignerLieuxActivite =
   async ({
     command: { userId, lieuxActivite },
     maintenant,
-  }: {
-    readonly command: {
-      readonly userId: UtilisateurId
-      readonly lieuxActivite: readonly LieuSoumis<Adresse>[]
-    }
-    readonly maintenant: Date
-  }): Promise<
-    Result<
-      LieuxActiviteRenseignes<Adresse, Destination>,
-      EchecDeRenseignerLieuxActivite
-    >
-  > => {
+  }: DemandeDeRenseignement<Adresse>): Promise<Issue<Adresse, Destination>> => {
     const desires = lieuxDesires(lieuxActivite)
 
-    if (!desires.success) return desires
+    if (!desires.success) {
+      return desires
+    }
 
     const etatFranchi = deciderLesLieux({
       etat: await lireLEtat(userId),
@@ -54,7 +58,9 @@ export const renseignerLieuxActivite =
       maintenant,
     })
 
-    if (!etatFranchi.success) return etatFranchi
+    if (!etatFranchi.success) {
+      return etatFranchi
+    }
 
     const { aCloturer, aCreer } = reconcilierLieuxActivite(
       await lireLieuxActiviteExistants(userId),
@@ -67,7 +73,9 @@ export const renseignerLieuxActivite =
       maintenant,
     })
 
-    if (!destinations.success) return destinations
+    if (!destinations.success) {
+      return destinations
+    }
 
     const enregistrement = await enregistrerReconciliation({
       etatFranchi: etatFranchi.data,
@@ -77,8 +85,9 @@ export const renseignerLieuxActivite =
       maintenant,
     })
 
-    if (enregistrement._tag === 'LieuDisparu')
+    if (enregistrement._tag === 'LieuDisparu') {
       return failure(LieuIntrouvable(enregistrement.lieuId))
+    }
 
     return success({
       etatFranchi: etatFranchi.data,

@@ -49,10 +49,16 @@ const porteePour = (
   seulementSansWebhook: boolean,
   relanceAutorisee: boolean,
 ): PorteeDeclenchement => {
-  if (compte._tag === 'enErreur' && (seulementSansWebhook || !relanceAutorisee))
+  if (
+    compte._tag === 'enErreur' &&
+    (seulementSansWebhook || !relanceAutorisee)
+  ) {
     return { _tag: 'sansObjet' }
+  }
 
-  if (!seulementSansWebhook) return toutesOrganisations
+  if (!seulementSansWebhook) {
+    return toutesOrganisations
+  }
 
   return compte.organisationIdsSansWebhook.length === 0
     ? { _tag: 'sansObjet' }
@@ -74,6 +80,37 @@ const causeASignaler = (echec: EchecDeSynchronisation): Error =>
     : new Error(
         `Impossible de synchroniser le compte RDV (${diagnosticErreur(echec)})`,
       )
+
+const constaterLEchec =
+  ({
+    marquerEchec,
+    signaler,
+  }: Pick<DeclencherSynchronisationPorts, 'marquerEchec' | 'signaler'>) =>
+  async ({
+    echec,
+    compte,
+    maintenant,
+  }: {
+    readonly echec: EchecDeSynchronisation
+    readonly compte: Parameters<
+      DeclencherSynchronisationPorts['synchroniser']
+    >[0]['compte']
+    readonly maintenant: Date
+  }): Promise<Result<never, EchecDeDeclencherSynchronisation>> => {
+    signaler(causeASignaler(echec))
+
+    const marquage: MarquageDEchec | null = motifsDefinitifs.includes(
+      echec._tag,
+    )
+      ? { agentId: compte.agentId, message: MESSAGE_ECHEC, le: maintenant }
+      : null
+
+    if (marquage !== null) {
+      await marquerEchec(marquage)
+    }
+
+    return failure(SynchronisationEchouee(marquage))
+  }
 
 export const declencherSynchronisation =
   ({
@@ -135,15 +172,9 @@ export const declencherSynchronisation =
       })
     }
 
-    signaler(causeASignaler(synchronisation.error))
-
-    const marquage: MarquageDEchec | null = motifsDefinitifs.includes(
-      synchronisation.error._tag,
-    )
-      ? { agentId: compte.agentId, message: MESSAGE_ECHEC, le: maintenant }
-      : null
-
-    if (marquage !== null) await marquerEchec(marquage)
-
-    return failure(SynchronisationEchouee(marquage))
+    return constaterLEchec({ marquerEchec, signaler })({
+      echec: synchronisation.error,
+      compte,
+      maintenant,
+    })
   }

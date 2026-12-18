@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { HttpStatusCode } from 'axios'
 import { failure, messageDe, success } from '@/libraries/result'
 import { ApiIndisponible } from '../../domain/errors'
 import type { RevoquerJetons } from '../../domain/ports'
@@ -31,7 +31,9 @@ export const revoquerJetons =
     } catch (erreur) {
       return failure(
         ApiIndisponible(
-          axios.isAxiosError(erreur) ? (erreur.response?.status ?? 500) : 500,
+          axios.isAxiosError(erreur)
+            ? (erreur.response?.status ?? HttpStatusCode.InternalServerError)
+            : HttpStatusCode.InternalServerError,
           messageDe(erreur),
         ),
       )

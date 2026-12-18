@@ -30,7 +30,7 @@ rules:
       - "!src/features/*/fixtures/*"
       - "!src/features/**/implementations/*"
       - "!src/features/**/implementations/*/*"
-      - "!src/features/**/ui/{columns,components,filtres,forms,hooks,labels,layouts,pages,presenters,search-params,slots}"
+      - "!src/features/**/ui/{columns,components,filtres,forms,hooks,labels,layouts,modales,pages,presenters,search-params,slots}"
       - "!src/features/**/ui/{components,forms,labels,presenters}/*"
 
   - id: racine-d-une-feature
@@ -173,6 +173,13 @@ rules:
     select: "src/features/**/ui/filtres"
     allow: ["*.filtre.ts", "*.filtre.spec.ts"]
 
+  - id: modales
+    kind: dir_only_contains
+    level: error
+    message: "modales/ ne contient que des <nom>.modale.ts (UI-7)"
+    select: "src/features/**/ui/modales"
+    allow: ["*.modale.ts"]
+
   - id: hooks
     kind: dir_only_contains
     level: error
@@ -227,12 +234,13 @@ rules:
     level: error
     message: "Une catégorie ne vit que dans le dossier de son rôle (ST-5, UI-7)"
     paths:
-      - "src/**/*.{presenter,labels,search-params,columns,filtre,slot,key,form-data,form-options,action,job,execution}.{ts,tsx}"
+      - "src/**/*.{presenter,labels,search-params,columns,filtre,modale,slot,key,form-data,form-options,action,job,execution}.{ts,tsx}"
       - "!src/features/**/ui/presenters/**/*.presenter.ts"
       - "!src/features/**/ui/labels/**/*.labels.{ts,tsx}"
       - "!src/features/**/ui/search-params/*.search-params.ts"
       - "!src/features/**/ui/columns/*.columns.{ts,tsx}"
       - "!src/features/**/ui/filtres/*.filtre.ts"
+      - "!src/features/**/ui/modales/*.modale.ts"
       - "!src/features/**/ui/slots/*.slot.tsx"
       - "!src/features/**/action/*.key.ts"
       - "!src/features/**/ui/forms/**/*.{form-data,form-options}.ts"
@@ -635,6 +643,13 @@ rules:
       - "src/**/hooks/*.{ts,tsx}"
       - "!src/**/*.{spec,stories}.{ts,tsx}"
       - "!src/**/index.ts"
+    prefix: "'use client'"
+
+  - id: modale-client
+    kind: file_starts_with
+    level: error
+    message: "Une modale est du code client : elle commence par 'use client'"
+    paths: ["src/features/**/ui/modales/*.modale.ts"]
     prefix: "'use client'"
 
   - id: specification-en-francais

@@ -57,7 +57,9 @@ export const presentationSaisie = (
   const resumeSaisi = nonVide(resume)
   const detailSaisi = nonVide(detail)
 
-  if (resumeSaisi == null && detailSaisi == null) return null
+  if (resumeSaisi == null && detailSaisi == null) {
+    return null
+  }
 
   return Presentation.safe({
     ...(resumeSaisi == null ? {} : { resume: resumeSaisi }),
@@ -143,12 +145,12 @@ export const localisationSaisie = (ban: AdresseSaisie): Localisation | null => {
 
 export const itineranceSaisie = (
   itinerant: boolean | null | undefined,
-): Itinerance[] =>
-  itinerant == null
-    ? []
-    : itinerant
-      ? [Itinerance.Itinerant]
-      : [Itinerance.Fixe]
+): Itinerance[] => {
+  if (itinerant == null) {
+    return []
+  }
+  return itinerant ? [Itinerance.Itinerant] : [Itinerance.Fixe]
+}
 
 export const horairesSaisis = (
   grille: Schedule,

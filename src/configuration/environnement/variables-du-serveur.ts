@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+const PORT_PAR_DEFAUT_DU_SERVEUR = 3000
+
 const texte = z.string().min(1)
 
 const active = z
@@ -17,7 +19,7 @@ const schemaServeur = z.object({
     .optional()
     .transform((valeur) => valeur === 'true' || valeur === '1'),
   BASE_URL: z.string().optional(),
-  PORT: z.coerce.number().int().positive().default(3000),
+  PORT: z.coerce.number().int().positive().default(PORT_PAR_DEFAUT_DU_SERVEUR),
   DATABASE_URL: texte,
   ENTREPOT_DATABASE_URL: z.string().optional(),
   PRISMA_ENABLE_LOGGING: active,

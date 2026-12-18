@@ -30,6 +30,11 @@ export type SituationDansLeDispositif = Model.TypeOf<
   typeof SituationDansLeDispositif
 >
 
+const situationDuDispositif = (
+  coordinateurDeclare: boolean,
+): 'CoordinateurDuDispositif' | 'ConseillerNumerique' =>
+  coordinateurDeclare ? 'CoordinateurDuDispositif' : 'ConseillerNumerique'
+
 export const situationDansLeDispositif = (
   dispositif: Dispositif,
   coordinateurDeclare: boolean,
@@ -37,9 +42,7 @@ export const situationDansLeDispositif = (
   SituationDansLeDispositif(
     dispositif === 'HorsDispositif'
       ? 'HorsDispositif'
-      : coordinateurDeclare
-        ? 'CoordinateurDuDispositif'
-        : 'ConseillerNumerique',
+      : situationDuDispositif(coordinateurDeclare),
   )
 
 export type DatesDeContrat = {
@@ -125,7 +128,9 @@ export const contactASynchroniser = (
 export const contactAInscrire = (
   inscrit: InscritDeLaListe | null,
 ): ContactAImporter | null => {
-  if (inscrit === null) return null
+  if (inscrit === null) {
+    return null
+  }
   const contact = contactASynchroniser(inscrit)
   return contact._tag === 'AImporter' ? contact.contact : null
 }

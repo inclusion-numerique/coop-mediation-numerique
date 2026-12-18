@@ -114,7 +114,9 @@ After(async () => {
   const semis = contexte.semis
   delete contexte.semis
   delete contexte.accepte
-  if (!semis) return
+  if (!semis) {
+    return
+  }
   await prismaClient.mediateurEnActivite.deleteMany({
     where: { mediateurId: semis.mediateurId },
   })

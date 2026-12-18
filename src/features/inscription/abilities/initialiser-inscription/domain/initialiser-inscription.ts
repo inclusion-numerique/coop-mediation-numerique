@@ -23,6 +23,15 @@ const rattacherParSiret = async <Rattachement, Echec>(
     : { _tag: 'NonRattache', siret, echec: rattachement.error }
 }
 
+const rattacherLeSiretTrouve = <Rattachement, Echec>(
+  rattacherDepuisSiret: RattacherDepuisSiret<Rattachement, Echec>,
+  userId: UtilisateurId,
+  siret: Siret | null,
+): Promise<RattachementParSiret<Rattachement, Echec>> =>
+  siret === null
+    ? Promise.resolve({ _tag: 'SansSiret' })
+    : rattacherParSiret(rattacherDepuisSiret, userId, siret)
+
 export const initialiserInscription =
   <Rattachement, Echec>({
     lireLeDispositif,
@@ -41,8 +50,9 @@ export const initialiserInscription =
     const dispositif = await lireLeDispositif(userId)
     const profilDuDispositif = profilDepuisDispositif(dispositif)
 
-    if (profilDuDispositif !== null)
+    if (profilDuDispositif !== null) {
       await enregistrerLeProfil({ userId, profil: profilDuDispositif })
+    }
 
     const { data: roleCoordinateur } = await garantirLeRoleCoordinateur({
       utilisateurId: userId,
@@ -51,16 +61,16 @@ export const initialiserInscription =
     const mediateurGaranti =
       dispositif.estConseillerNumerique && !dispositif.estCoordinateur
 
-    if (mediateurGaranti) await garantirLeMediateur(userId)
+    if (mediateurGaranti) {
+      await garantirLeMediateur(userId)
+    }
 
     const { siret, aUneEmployeuse } = await lireLeSiretARattacher(userId)
 
     const rattachementParSiret: RattachementParSiret<Rattachement, Echec> =
       aUneEmployeuse
         ? { _tag: 'EmployeuseDejaConnue' }
-        : siret === null
-          ? { _tag: 'SansSiret' }
-          : await rattacherParSiret(rattacherDepuisSiret, userId, siret)
+        : await rattacherLeSiretTrouve(rattacherDepuisSiret, userId, siret)
 
     const etat = await lireEtatPourEtapeSuivante(userId)
 

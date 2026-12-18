@@ -24,6 +24,30 @@ const emploisDeLaSession = (
       ]
     : []
 
+const rdvAccountDeLaSession = (
+  rdvAccount: UtilisateurDeLaSessionRow['rdvAccount'],
+) =>
+  rdvAccount
+    ? {
+        id: rdvAccount.id,
+        hasOauthTokens: Boolean(
+          rdvAccount.accessToken && rdvAccount.refreshToken,
+        ),
+        error: rdvAccount.error ?? null,
+        deconnexion: rdvAccount.deleted?.toISOString() ?? null,
+        jetonDAcces: (rdvAccount.accessToken ?? '').trim() !== '',
+        includeRdvsInActivitesList: rdvAccount.includeRdvsInActivitesList,
+        created: rdvAccount.created.toISOString(),
+        updated: rdvAccount.updated.toISOString(),
+        syncFrom: rdvAccount.syncFrom?.toISOString() ?? null,
+        lastSynced: rdvAccount.lastSynced?.toISOString() ?? null,
+        organisations: rdvAccount.organisations.map(
+          ({ organisation }) => organisation,
+        ),
+        invalidWebhookOrganisationIds: rdvAccount.invalidWebhookOrganisationIds,
+      }
+    : null
+
 export const serializePrismaSessionUser = (
   prismaSessionUser: UtilisateurDeLaSessionRow,
   usurper?: PrismaSessionUsupper,
@@ -57,30 +81,5 @@ export const serializePrismaSessionUser = (
   lieuxActiviteRenseignes:
     prismaSessionUser.lieuxActiviteRenseignes?.toISOString() ?? null,
   usurper: usurper ?? null,
-  rdvAccount: prismaSessionUser.rdvAccount
-    ? {
-        id: prismaSessionUser.rdvAccount.id,
-        hasOauthTokens: !!(
-          prismaSessionUser.rdvAccount.accessToken &&
-          prismaSessionUser.rdvAccount.refreshToken
-        ),
-        error: prismaSessionUser.rdvAccount.error ?? null,
-        deconnexion:
-          prismaSessionUser.rdvAccount.deleted?.toISOString() ?? null,
-        jetonDAcces:
-          (prismaSessionUser.rdvAccount.accessToken ?? '').trim() !== '',
-        includeRdvsInActivitesList:
-          prismaSessionUser.rdvAccount.includeRdvsInActivitesList,
-        created: prismaSessionUser.rdvAccount.created.toISOString(),
-        updated: prismaSessionUser.rdvAccount.updated.toISOString(),
-        syncFrom: prismaSessionUser.rdvAccount.syncFrom?.toISOString() ?? null,
-        lastSynced:
-          prismaSessionUser.rdvAccount.lastSynced?.toISOString() ?? null,
-        organisations: prismaSessionUser.rdvAccount.organisations.map(
-          ({ organisation }) => organisation,
-        ),
-        invalidWebhookOrganisationIds:
-          prismaSessionUser.rdvAccount.invalidWebhookOrganisationIds,
-      }
-    : null,
+  rdvAccount: rdvAccountDeLaSession(prismaSessionUser.rdvAccount),
 })

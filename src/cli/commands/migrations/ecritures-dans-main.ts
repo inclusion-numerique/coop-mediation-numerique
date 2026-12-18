@@ -1,5 +1,10 @@
 import { parse } from 'libpg-query'
 
+const RANG_DU_NOEUD_QUI_TYPE = -3
+const LONGUEUR_MAXIMALE_D_UN_EXTRAIT = 160
+
+const POINT_VIRGULE_FINAL = /;$/
+
 export type EcritureDansMain = {
   readonly ligne: number
   readonly instruction: string
@@ -58,7 +63,7 @@ const lectureDeTable = (chemin: Chemin): boolean =>
 const typeDeColonneOuConversion = (chemin: Chemin): boolean =>
   chemin.at(-1) === 'names' &&
   chemin.at(-2) === 'typeName' &&
-  NOEUDS_QUI_TYPENT.has(String(chemin.at(-3)))
+  NOEUDS_QUI_TYPENT.has(String(chemin.at(RANG_DU_NOEUD_QUI_TYPE)))
 
 const mentionInterdite = (noeud: Noeud, chemin: Chemin): boolean =>
   (estTableDeMain(noeud) && !lectureDeTable(chemin)) ||
@@ -66,12 +71,12 @@ const mentionInterdite = (noeud: Noeud, chemin: Chemin): boolean =>
 
 const enfants = (
   noeud: Noeud,
-): readonly (readonly [string | number, Noeud])[] =>
-  Array.isArray(noeud)
-    ? noeud.map((enfant, rang) => [rang, enfant] as const)
-    : estObjet(noeud)
-      ? Object.entries(noeud)
-      : []
+): readonly (readonly [string | number, Noeud])[] => {
+  if (Array.isArray(noeud)) {
+    return noeud.map((enfant, rang) => [rang, enfant] as const)
+  }
+  return estObjet(noeud) ? Object.entries(noeud) : []
+}
 
 const contientUneMentionInterdite = (noeud: Noeud, chemin: Chemin): boolean =>
   mentionInterdite(noeud, chemin) ||
@@ -125,8 +130,8 @@ const texteDe = (
     )
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/;$/, '')
-    .slice(0, 160)
+    .replace(POINT_VIRGULE_FINAL, '')
+    .slice(0, LONGUEUR_MAXIMALE_D_UN_EXTRAIT)
 
 const instructionsDe = async (
   sql: string,
@@ -143,13 +148,14 @@ export const ecrituresDansMain = async (
 ): Promise<readonly EcritureDansMain[]> => {
   const instructions = await instructionsDe(sql)
 
-  if (instructions instanceof Error)
+  if (instructions instanceof Error) {
     return [
       {
         ligne: 1,
         instruction: `illisible par PostgreSQL : ${instructions.message}`,
       },
     ]
+  }
 
   return instructions
     .filter(({ stmt }) => ecritDansMain(stmt))

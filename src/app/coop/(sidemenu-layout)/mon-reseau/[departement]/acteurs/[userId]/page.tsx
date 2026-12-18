@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import type { ReactNode } from 'react'
 import { inviterDesMembresAction } from '@/app/_actions/equipe/inviter-des-membres.action'
 import { retirerUnMembreAction } from '@/app/_actions/equipe/retirer-un-membre.action'
 import { supprimerUnAncienMembreAction } from '@/app/_actions/equipe/supprimer-un-ancien-membre.action'
@@ -98,26 +99,22 @@ const lireLesStatistiquesSur30Jours = async (
   }
 }
 
-const Page = async ({ params }: Parametres) => {
-  const quiConsulte = await authenticateMediateurOrCoordinateur()
-  const { userId, departement: code } = await params
-  const departement = departementDuCode(code)
-  const maintenant = new Date()
-  const consultation = await consulterUnActeur({
-    lireLActeur,
-    lireLesLiensDEquipe,
-    lireLaDerniereActivite: derniereActiviteDeLUtilisateur,
-    lireLesStatistiquesSur30Jours,
-  })({
-    lecteur: lecteurDeLaSession(quiConsulte),
-    acteurId: ActeurId.safe(userId),
-    maintenant,
-  })
+const CONSULTATION_DE_L_ACTEUR = {
+  lireLActeur,
+  lireLesLiensDEquipe,
+  lireLaDerniereActivite: derniereActiviteDeLUtilisateur,
+  lireLesStatistiquesSur30Jours,
+}
 
-  if (!departement.success || !consultation.success) return notFound()
+type FicheDeLActeur = Extract<
+  Awaited<ReturnType<ReturnType<typeof consulterUnActeur>>>,
+  { success: true }
+>['data']
 
-  const fiche = consultation.data
-  const { acteur, regard } = fiche
+const situationDeLActeur = async (
+  { acteur, regard }: FicheDeLActeur,
+  maintenant: Date,
+) => {
   const mediation = acteur.profil.mediation
   const [employeuse, lieux, consultationDuContrat] = await Promise.all([
     consulterLaSituationAUneDate({ lireLEmploiActuel })({
@@ -137,74 +134,117 @@ const Page = async ({ params }: Parametres) => {
         })
       : null,
   ])
-  const contrat = consultationDuContrat?.success
-    ? consultationDuContrat.data
-    : null
-  const ancienMembre = ancienMembreDe(regard)
-  const encart = encartDeLEmployeuse(acteur, regard)
+  return {
+    employeuse,
+    lieux,
+    contrat: consultationDuContrat?.success ? consultationDuContrat.data : null,
+  }
+}
 
-  return (
+const structureEmployeuse = (
+  employeuse: NonNullable<
+    Awaited<ReturnType<typeof situationDeLActeur>>['employeuse']
+  >,
+  encart: ReturnType<typeof encartDeLEmployeuse>,
+) => (
+  <ActeurStructureEmployeuse
+    emploi={{
+      structure: emploiEmployeuseAffichage(employeuse),
+    }}
+    showIsLieuActiviteNotice={false}
+    showReferentStructure={encart.referentVisible}
+    showReferentStructureConseillerNumeriqueSupportNotice={
+      encart.avisAuxConseillersNumeriques
+    }
+    title={
+      <TitreDeSection icone="ri-home-smile-2-line">
+        Structure employeuse
+      </TitreDeSection>
+    }
+  />
+)
+
+const suppressionDesArchives = (
+  acteur: FicheDeLActeur['acteur'],
+  ancienMembre: ReturnType<typeof ancienMembreDe>,
+) =>
+  ancienMembre === null || acteur.profil.mediation === null ? undefined : (
+    <BoutonSupprimerUnAncienMembre
+      mediateurId={acteur.profil.mediation.mediateurId}
+      coordinateurId={ancienMembre.coordinateurId}
+      nomAffiche={acteur.nomAffiche}
+      depuis={ancienMembre.depuis}
+      jusquA={ancienMembre.fin}
+    />
+  )
+
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={RETIRER_L_ACTEUR_DE_L_EQUIPE_KEY}
+    to={retirerUnMembreAction}
+  >
     <ActionBinder
-      bind={RETIRER_L_ACTEUR_DE_L_EQUIPE_KEY}
-      to={retirerUnMembreAction}
+      bind={INVITER_L_ACTEUR_DANS_L_EQUIPE_KEY}
+      to={inviterDesMembresAction}
     >
       <ActionBinder
-        bind={INVITER_L_ACTEUR_DANS_L_EQUIPE_KEY}
-        to={inviterDesMembresAction}
+        bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
+        to={supprimerUnAncienMembreAction}
       >
-        <ActionBinder
-          bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
-          to={supprimerUnAncienMembreAction}
-        >
-          <FicheActeurPage
-            fiche={fiche}
-            departement={departement.data}
-            contrat={
-              contrat === null ? undefined : (
-                <CarteContrat contrat={contrat} coordinateur={false} />
-              )
-            }
-            employeuse={
-              employeuse === null ? undefined : (
-                <ActeurStructureEmployeuse
-                  emploi={{
-                    structure: emploiEmployeuseAffichage(employeuse),
-                  }}
-                  showIsLieuActiviteNotice={false}
-                  showReferentStructure={encart.referentVisible}
-                  showReferentStructureConseillerNumeriqueSupportNotice={
-                    encart.avisAuxConseillersNumeriques
-                  }
-                  title={
-                    <TitreDeSection icone="ri-home-smile-2-line">
-                      Structure employeuse
-                    </TitreDeSection>
-                  }
-                />
-              )
-            }
-            lieux={
-              lieux === null ? undefined : (
-                <LieuxRepliables
-                  lieux={lieux.map(({ lieuInclusion }) => lieuInclusion)}
-                />
-              )
-            }
-            suppressionDesArchives={
-              ancienMembre === null || mediation === null ? undefined : (
-                <BoutonSupprimerUnAncienMembre
-                  mediateurId={mediation.mediateurId}
-                  coordinateurId={ancienMembre.coordinateurId}
-                  nomAffiche={acteur.nomAffiche}
-                  depuis={ancienMembre.depuis}
-                  jusquA={ancienMembre.fin}
-                />
-              )
-            }
-          />
-        </ActionBinder>
+        {contenu}
       </ActionBinder>
     </ActionBinder>
+  </ActionBinder>
+)
+
+const Page = async ({ params }: Parametres) => {
+  const quiConsulte = await authenticateMediateurOrCoordinateur()
+  const { userId, departement: code } = await params
+  const departement = departementDuCode(code)
+  const maintenant = new Date()
+  const consultation = await consulterUnActeur(CONSULTATION_DE_L_ACTEUR)({
+    lecteur: lecteurDeLaSession(quiConsulte),
+    acteurId: ActeurId.safe(userId),
+    maintenant,
+  })
+
+  if (!(departement.success && consultation.success)) {
+    return notFound()
+  }
+
+  const fiche = consultation.data
+  const { acteur, regard } = fiche
+  const { employeuse, lieux, contrat } = await situationDeLActeur(
+    fiche,
+    maintenant,
+  )
+
+  return avecLesActions(
+    <FicheActeurPage
+      fiche={fiche}
+      departement={departement.data}
+      contrat={
+        contrat === null ? undefined : (
+          <CarteContrat contrat={contrat} coordinateur={false} />
+        )
+      }
+      employeuse={
+        employeuse === null
+          ? undefined
+          : structureEmployeuse(employeuse, encartDeLEmployeuse(acteur, regard))
+      }
+      lieux={
+        lieux === null ? undefined : (
+          <LieuxRepliables
+            lieux={lieux.map(({ lieuInclusion }) => lieuInclusion)}
+          />
+        )
+      }
+      suppressionDesArchives={suppressionDesArchives(
+        fiche.acteur,
+        ancienMembreDe(fiche.regard),
+      )}
+    />,
   )
 }
 

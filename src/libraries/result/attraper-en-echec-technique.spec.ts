@@ -10,9 +10,9 @@ describe('attraper en échec technique', () => {
 
   it('rend en échec technique l’exception levée par l’effet', async () => {
     expect(
-      await attraperEnEchecTechnique(async (_: number) => {
-        throw new Error('base indisponible')
-      })(41),
+      await attraperEnEchecTechnique((_: number) =>
+        Promise.reject(new Error('base indisponible')),
+      )(41),
     ).toEqual({
       success: false,
       error: { _tag: 'EchecTechnique', cause: 'base indisponible' },

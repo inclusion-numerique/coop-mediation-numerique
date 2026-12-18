@@ -194,6 +194,12 @@ type ValeursDesFiltres = {
   readonly beneficiaires?: readonly BeneficiaireId[]
 }
 
+const siRenseigne = <Valeur, Critere>(
+  valeur: Valeur | null | undefined,
+  critere: (valeur: Valeur) => Critere,
+): Critere | null =>
+  valeur === undefined || valeur === null ? null : critere(valeur)
+
 export const criteresDesFiltres = (
   valeurs: ValeursDesFiltres,
 ): CriteresDesActivites => ({
@@ -211,26 +217,12 @@ export const criteresDesFiltres = (
     ...(valeurs.thematiqueNonAdministratives ?? []),
     ...(valeurs.thematiqueAdministratives ?? []),
   ].map((thematique) => ThematiqueRecherchee(thematique)),
-  demarche:
-    valeurs.demarches_administratives === undefined ||
-    valeurs.demarches_administratives === null
-      ? null
-      : FiltreDeDemarche(valeurs.demarches_administratives),
+  demarche: siRenseigne(valeurs.demarches_administratives, FiltreDeDemarche),
   tags: valeurs.tags ?? [],
   employeuses: valeurs.structuresEmployeuses ?? [],
-  dispositif:
-    valeurs.conseiller_numerique === undefined ||
-    valeurs.conseiller_numerique === null
-      ? null
-      : FiltreDeDispositif(valeurs.conseiller_numerique),
-  origine:
-    valeurs.rdv === undefined || valeurs.rdv === null
-      ? null
-      : FiltreDOrigine(valeurs.rdv),
-  source:
-    valeurs.source === undefined || valeurs.source === null
-      ? null
-      : SourceDeLActivite(valeurs.source),
+  dispositif: siRenseigne(valeurs.conseiller_numerique, FiltreDeDispositif),
+  origine: siRenseigne(valeurs.rdv, FiltreDOrigine),
+  source: siRenseigne(valeurs.source, SourceDeLActivite),
 })
 
 const jourDe = (date: Date | null): Jour | null =>

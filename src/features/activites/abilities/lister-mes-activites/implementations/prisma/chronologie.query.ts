@@ -82,6 +82,41 @@ type Element = {
   readonly id: string
 }
 
+const activitesRetenuesDe = (
+  contenu: ContenuDeLaChronologie,
+  mediateurId: MediateurId,
+  criteres: CriteresDesActivites,
+): Prisma.Sql => Prisma.sql`
+    SELECT act.id::text AS id, act.date AS moment, act.creation AS creation,
+           act.accompagnements_count AS accompagnements
+    FROM activites act
+      LEFT JOIN lieu_inclusion str ON str.id = act.structure_id
+    WHERE ${lit(contenu, 'Activites')}
+      AND act.mediateur_id = ${mediateurId}::uuid
+      AND act.suppression IS NULL
+      AND ${filtreDesActivites(criteres)}`
+
+const rendezVousRetenusDe = (
+  rendezVous: RendezVousALister | null,
+  contenu: ContenuDeLaChronologie,
+  criteres: CriteresDesActivites,
+): Prisma.Sql => {
+  const selectionDesRendezVous =
+    rendezVous === null || !lit(contenu, 'RendezVous')
+      ? AUCUN_RENDEZ_VOUS
+      : rendezVous.selection({
+          comptes: rendezVous.comptes,
+          periode: criteres.periode,
+          statuts: criteres.statutsDeRendezVous.map(
+            (statut: StatutDeRendezVous) => statutFourni(STATUT_FOURNI)(statut),
+          ),
+        })
+  return Prisma.sql`
+    SELECT r.id::text AS id, r.moment, r.creation
+    FROM (${selectionDesRendezVous}) r
+    WHERE NOT EXISTS (SELECT 1 FROM activites a WHERE a.rdv_id = r.id)`
+}
+
 export const listerMesActivites = async ({
   mediateurId,
   criteres,
@@ -100,29 +135,8 @@ export const listerMesActivites = async ({
   readonly rendezVousLies: RendezVousLies
 }): Promise<ChronologieDesActivites> => {
   const sens = SENS[ordre.direction]
-  const activitesRetenues = Prisma.sql`
-    SELECT act.id::text AS id, act.date AS moment, act.creation AS creation,
-           act.accompagnements_count AS accompagnements
-    FROM activites act
-      LEFT JOIN lieu_inclusion str ON str.id = act.structure_id
-    WHERE ${lit(contenu, 'Activites')}
-      AND act.mediateur_id = ${mediateurId}::uuid
-      AND act.suppression IS NULL
-      AND ${filtreDesActivites(criteres)}`
-  const selectionDesRendezVous =
-    rendezVous === null || !lit(contenu, 'RendezVous')
-      ? AUCUN_RENDEZ_VOUS
-      : rendezVous.selection({
-          comptes: rendezVous.comptes,
-          periode: criteres.periode,
-          statuts: criteres.statutsDeRendezVous.map(
-            (statut: StatutDeRendezVous) => statutFourni(STATUT_FOURNI)(statut),
-          ),
-        })
-  const rendezVousRetenus = Prisma.sql`
-    SELECT r.id::text AS id, r.moment, r.creation
-    FROM (${selectionDesRendezVous}) r
-    WHERE NOT EXISTS (SELECT 1 FROM activites a WHERE a.rdv_id = r.id)`
+  const activitesRetenues = activitesRetenuesDe(contenu, mediateurId, criteres)
+  const rendezVousRetenus = rendezVousRetenusDe(rendezVous, contenu, criteres)
 
   const [elements, [activites], [rendezVousComptes]] = await Promise.all([
     prismaClient.$queryRaw<Element[]>`
@@ -166,12 +180,14 @@ export const listerMesActivites = async ({
     const rdv = rendezVousDeLaPage.find(
       (candidat) => String(candidat.id) === id,
     )
-    if (nature === 'Activite' && ligne !== undefined)
+    if (nature === 'Activite' && ligne !== undefined) {
       return [{ _tag: 'Activite', activite: activiteConsulteeDe(ligne, lies) }]
-    if (nature === 'RendezVous' && rdv !== undefined)
+    }
+    if (nature === 'RendezVous' && rdv !== undefined) {
       return [
         { _tag: 'RendezVous', rendezVous: rendezVousDeLaChronologie(rdv) },
       ]
+    }
     return []
   }
 

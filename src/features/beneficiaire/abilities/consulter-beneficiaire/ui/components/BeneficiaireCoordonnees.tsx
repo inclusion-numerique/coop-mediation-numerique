@@ -2,6 +2,10 @@ import { telephoneDisplayString } from '@/libraries/telephone'
 import { InfoLabelValue } from '@/libraries/ui/components'
 import type { BeneficiaireInformations } from '../../domain/beneficiaire-informations'
 
+const telephoneAffiche = (
+  telephone: BeneficiaireInformations['telephone'],
+): string => (telephone ? telephoneDisplayString(telephone) : '-')
+
 const BeneficiaireCoordonnees = ({
   beneficiaire: { telephone, pasDeTelephone, email },
 }: {
@@ -19,11 +23,7 @@ const BeneficiaireCoordonnees = ({
         <InfoLabelValue
           label="Numéro de téléphone"
           value={
-            pasDeTelephone
-              ? 'Pas de téléphone'
-              : telephone
-                ? telephoneDisplayString(telephone)
-                : '-'
+            pasDeTelephone ? 'Pas de téléphone' : telephoneAffiche(telephone)
           }
         />
       </div>

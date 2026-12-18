@@ -31,14 +31,18 @@ export const relancerLesInscriptionsInachevees =
           const effacement = await effacerLInscription(
             destinataire.utilisateurId,
           )
-          if (!effacement.success) return effacement
+          if (!effacement.success) {
+            return effacement
+          }
 
           const retrait = await retirerLeContactDesListes({
             retirerLeContactDeLaListe,
             lireLaPresenceDuContact,
             supprimerLeContact,
           })({ courriel: destinataire.courriel })
-          if (!retrait.success) return retrait
+          if (!retrait.success) {
+            return retrait
+          }
 
           return envoyerLAvisDEffacement(destinataire)
         },

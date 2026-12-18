@@ -94,7 +94,7 @@ export const HistoriqueDesEmployeuses = ({
 }: {
   emplois: readonly EmployeuseHistoriqueAffichage[]
 }) => {
-  if (emplois.length === 0)
+  if (emplois.length === 0) {
     return (
       <AdministrationInfoCard title="Structure employeuse">
         <Notice
@@ -103,6 +103,7 @@ export const HistoriqueDesEmployeuses = ({
         />
       </AdministrationInfoCard>
     )
+  }
 
   const enCours = emplois.filter(({ estActive }) => estActive)
   const termines = emplois.filter(({ estActive }) => !estActive)

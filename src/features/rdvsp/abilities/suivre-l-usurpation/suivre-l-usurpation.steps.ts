@@ -55,11 +55,12 @@ const suivre = suivreLUsurpation({
   compteTenuPar,
   tientUnCompte,
   rattacher,
-  demanderLaSynchronisation: async ({ utilisateurId }) => {
+  demanderLaSynchronisation: ({ utilisateurId }) => {
     suivi.synchronisationsDemandees = [
       ...suivi.synchronisationsDemandees,
       utilisateurId,
     ]
+    return Promise.resolve()
   },
 })
 

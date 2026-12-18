@@ -27,7 +27,7 @@ const ActionsDuMembre = ({
 }) => {
   const { statut, personne } = ligne
 
-  if (statut.type === 'Invitation')
+  if (statut.type === 'Invitation') {
     return (
       <GererUneInvitation
         email={ligne.email}
@@ -35,15 +35,19 @@ const ActionsDuMembre = ({
         envoyeeLe={statut.envoyeeLe}
       />
     )
+  }
 
-  if (personne.type === 'SansCompte') return null
+  if (personne.type === 'SansCompte') {
+    return null
+  }
 
-  if (statut.type === 'Actif' || statut.type === 'Inactif')
+  if (statut.type === 'Actif' || statut.type === 'Inactif') {
     return retirer({
       mediateurId: personne.mediateurId,
       coordinateurId,
       nomAffiche: nomAffiche(ligne),
     })
+  }
 
   return statut.type === 'AncienMembre'
     ? supprimer({

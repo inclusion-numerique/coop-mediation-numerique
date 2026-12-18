@@ -5,7 +5,9 @@ import type { LieuDesire, LieuSoumis } from './lieu-soumis'
 const lieuDesire = <Adresse extends object>(
   lieu: LieuSoumis<Adresse>,
 ): Result<LieuDesire<Adresse>, AdresseNonValidee> => {
-  if (lieu._tag === 'LieuExistant') return success(lieu)
+  if (lieu._tag === 'LieuExistant') {
+    return success(lieu)
+  }
 
   const { adresseValidee, ...identite } = lieu
 
@@ -19,7 +21,9 @@ export const lieuxDesires = <Adresse extends object>(
 ): Result<readonly LieuDesire<Adresse>[], AdresseNonValidee> =>
   lieux.reduce<Result<readonly LieuDesire<Adresse>[], AdresseNonValidee>>(
     (precedents, lieu) => {
-      if (!precedents.success) return precedents
+      if (!precedents.success) {
+        return precedents
+      }
 
       const desire = lieuDesire(lieu)
 

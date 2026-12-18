@@ -31,7 +31,9 @@ const semerUnCoordinateur = async () => {
 
 const coordinateurCompte = () => {
   const [premier] = etat.coordinateurs
-  if (!premier) throw new Error('Aucun coordinateur semé')
+  if (!premier) {
+    throw new Error('Aucun coordinateur semé')
+  }
   return premier.coordinateurId
 }
 
@@ -101,7 +103,9 @@ After(async () => {
   const semes = etat.coordinateurs
   etat.coordinateurs = []
   etat.resultat = undefined
-  if (semes.length === 0) return
+  if (semes.length === 0) {
+    return
+  }
 
   const coordinateurIds = semes.map(({ coordinateurId }) => coordinateurId)
   await prismaClient.activiteCoordination.deleteMany({

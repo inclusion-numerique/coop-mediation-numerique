@@ -20,7 +20,9 @@ export const listerLesActeursDuDepartement =
   }): Promise<
     Result<ActeursDuDepartement<Communes>, EchecDeListerLesActeursDuDepartement>
   > => {
-    if (departement === null) return failure(DepartementInconnu())
+    if (departement === null) {
+      return failure(DepartementInconnu())
+    }
 
     const [lus, communes] = await Promise.all([
       acteursDuDepartement(departement.code, criteres),

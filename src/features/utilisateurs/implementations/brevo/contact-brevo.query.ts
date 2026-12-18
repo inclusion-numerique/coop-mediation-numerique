@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { HttpStatusCode } from 'axios'
 import { brevoActif } from '@/configuration/brevo'
 import { signaler } from '@/configuration/telemetry/serveur'
 import { cleApiBrevo } from '@/features/utilisateurs/implementations/brevo/brevo-api.client'
@@ -20,18 +20,23 @@ const lireLesListes = brevoApiThrottle(async (courriel: string) => {
 })
 
 const estIntrouvable = (erreur: unknown): boolean =>
-  axios.isAxiosError(erreur) && erreur.response?.status === 404
+  axios.isAxiosError(erreur) &&
+  erreur.response?.status === HttpStatusCode.NotFound
 
 export const lireLaPresenceDuContact: LireLaPresenceDuContact = async (
   courriel,
 ) => {
-  if (!brevoActif()) return success({ _tag: 'Introuvable' })
+  if (!brevoActif()) {
+    return success({ _tag: 'Introuvable' })
+  }
   await patienter(ATTENTE_DE_LA_MISE_A_JOUR_DES_LISTES)
   try {
     const listes = await lireLesListes(courriel)
     return success({ _tag: 'Present', listes: listes.length })
   } catch (erreur) {
-    if (estIntrouvable(erreur)) return success({ _tag: 'Introuvable' })
+    if (estIntrouvable(erreur)) {
+      return success({ _tag: 'Introuvable' })
+    }
     signaler(erreur)
     return failure(enEchecTechnique(erreur))
   }

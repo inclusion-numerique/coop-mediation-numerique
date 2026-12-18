@@ -68,10 +68,15 @@ const operationsDuMediateur = (
   mediateur: MediateurAReaffecter | null,
   demande: RolesDemandes,
 ): Result<readonly OperationRole[], EchecDuChangementDeRoles> => {
-  if (demande.mediateur)
+  if (demande.mediateur) {
     return success(mediateur === null ? [{ _tag: 'AjouterMediateur' }] : [])
-  if (mediateur === null) return success([])
-  if (!mediateurEstVierge(mediateur)) return failure(RoleNonVierge('Mediateur'))
+  }
+  if (mediateur === null) {
+    return success([])
+  }
+  if (!mediateurEstVierge(mediateur)) {
+    return failure(RoleNonVierge('Mediateur'))
+  }
   return success([{ _tag: 'RetirerMediateur', mediateurId: mediateur.id }])
 }
 
@@ -79,13 +84,17 @@ const operationsDuCoordinateur = (
   coordinateur: CoordinateurAReaffecter | null,
   demande: RolesDemandes,
 ): Result<readonly OperationRole[], EchecDuChangementDeRoles> => {
-  if (demande.coordinateur)
+  if (demande.coordinateur) {
     return success(
       coordinateur === null ? [{ _tag: 'AjouterCoordinateur' }] : [],
     )
-  if (coordinateur === null) return success([])
-  if (!coordinateurEstVierge(coordinateur))
+  }
+  if (coordinateur === null) {
+    return success([])
+  }
+  if (!coordinateurEstVierge(coordinateur)) {
     return failure(RoleNonVierge('Coordinateur'))
+  }
   return success([
     { _tag: 'RetirerCoordinateur', coordinateurId: coordinateur.id },
   ])
@@ -102,21 +111,28 @@ export const planDeChangement = (
   compte: CompteAReaffecter,
   demande: RolesDemandes,
 ): Result<PlanDeChangement, EchecDuChangementDeRoles> => {
-  if (estRoleProtege(compte.role))
+  if (estRoleProtege(compte.role)) {
     return failure(RoleProtege(compte.id, compte.role))
-  if (compte.supprime) return failure(CompteSupprime(compte.id))
+  }
+  if (compte.supprime) {
+    return failure(CompteSupprime(compte.id))
+  }
 
   const mediateur = operationsDuMediateur(
     mediateurDe(compte.rattachements),
     demande,
   )
-  if (!mediateur.success) return mediateur
+  if (!mediateur.success) {
+    return mediateur
+  }
 
   const coordinateur = operationsDuCoordinateur(
     coordinateurDe(compte.rattachements),
     demande,
   )
-  if (!coordinateur.success) return coordinateur
+  if (!coordinateur.success) {
+    return coordinateur
+  }
 
   return success({
     operations: [...mediateur.data, ...coordinateur.data].toSorted(

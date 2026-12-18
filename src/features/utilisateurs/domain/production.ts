@@ -23,14 +23,14 @@ export type Production = Rattachements<
 export const mediateurEstVierge = ({
   activites,
   beneficiaires,
-}: ProductionMediateur): boolean => !activites && !beneficiaires
+}: ProductionMediateur): boolean => !(activites || beneficiaires)
 
 export const coordinateurEstVierge = ({
   equipe,
   activitesCoordination,
   invitationsEnAttente,
 }: ProductionCoordinateur): boolean =>
-  !equipe && !activitesCoordination && !invitationsEnAttente
+  !(equipe || activitesCoordination || invitationsEnAttente)
 
 export const aProduit = (production: Production): boolean => {
   const mediateur = mediateurDe(production)

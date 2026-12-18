@@ -64,9 +64,9 @@ const connecterPour = (monde: Monde) =>
       monde.echangeRefuse
         ? failure(CodeAutorisationRefuse('invalid_grant'))
         : success(jetonsEchanges),
-    identifierAgent: async () => {
+    identifierAgent: () => {
       assert.ok(monde.agentAttendu, 'Aucun agent RDV Service Public défini')
-      return success(monde.agentAttendu)
+      return Promise.resolve(success(monde.agentAttendu))
     },
     compteDeLAgent,
     compteTenuPar,

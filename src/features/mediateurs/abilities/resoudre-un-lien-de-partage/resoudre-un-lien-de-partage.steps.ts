@@ -11,7 +11,9 @@ type Issue = Awaited<ReturnType<ReturnType<typeof resoudreUnLienDePartage>>>
 const derniere: { resolution?: Issue } = {}
 
 const ouvrir = async (lien: string | undefined) => {
-  if (lien === undefined) throw new Error('Aucun partage semé pour ce rôle')
+  if (lien === undefined) {
+    throw new Error('Aucun partage semé pour ce rôle')
+  }
   derniere.resolution = await resoudreUnLienDePartage({
     lirePartage: lireLePartage,
   })({ lien: LienDePartageId.safe(lien) })

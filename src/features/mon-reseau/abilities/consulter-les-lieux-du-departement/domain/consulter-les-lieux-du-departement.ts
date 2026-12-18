@@ -23,7 +23,9 @@ export const consulterLesLieuxDuDepartement =
       EchecDeConsulterLesLieuxDuDepartement
     >
   > => {
-    if (departement === null) return failure(DepartementInconnu())
+    if (departement === null) {
+      return failure(DepartementInconnu())
+    }
 
     const [lieux, communes] = await Promise.all([
       lieuxDuDepartement({ departementCode: departement.code, criteres }),

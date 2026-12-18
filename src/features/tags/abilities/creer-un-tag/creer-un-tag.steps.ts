@@ -39,7 +39,9 @@ const creer = async (nom: string, visibilite: VisibiliteChoisie) => {
     description: null,
     visibilite,
   })
-  if (contexte.issue.success) retenirLeTag(contexte.issue.data.id)
+  if (contexte.issue.success) {
+    retenirLeTag(contexte.issue.data.id)
+  }
 }
 
 const tagCree = async (nom: string) => {

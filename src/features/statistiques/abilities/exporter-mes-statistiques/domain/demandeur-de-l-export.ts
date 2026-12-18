@@ -15,8 +15,12 @@ export type DemandeurDeLExport =
 const mediateursAutorises = (
   demandeur: DemandeurDeLExport,
 ): readonly MediateurId[] => {
-  if (demandeur._tag === 'Mediateur') return [demandeur.mediateurId]
-  if (demandeur._tag === 'Coordinateur') return demandeur.coordonnes
+  if (demandeur._tag === 'Mediateur') {
+    return [demandeur.mediateurId]
+  }
+  if (demandeur._tag === 'Coordinateur') {
+    return demandeur.coordonnes
+  }
   return [demandeur.mediateurId, ...demandeur.coordonnes]
 }
 

@@ -1,7 +1,7 @@
 'use client'
 
 import Button from '@codegouvfr/react-dsfr/Button'
-import { GererRdvServicePublicModalInstance } from './GererRdvServicePublicModal'
+import { GererRdvServicePublicModalInstance } from '../modales/gerer-rdv-service-public.modale'
 
 const GererRdvServicePublicButton = () => (
   <Button

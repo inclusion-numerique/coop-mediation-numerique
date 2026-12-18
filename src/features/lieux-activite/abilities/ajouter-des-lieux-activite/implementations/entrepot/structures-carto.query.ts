@@ -134,7 +134,9 @@ const toLieuCarto = (lieu: LieuRow): LieuCarto | null => {
       ? null
       : IdsCartographieNationale.safe(lieu.structureCartographieNationaleId)
 
-  if (ids == null || Nom.safe(lieu.nom) == null) return null
+  if (ids == null || Nom.safe(lieu.nom) == null) {
+    return null
+  }
 
   return {
     idsCartographieNationale: ids,
@@ -146,7 +148,9 @@ const toLieuCarto = (lieu: LieuRow): LieuCarto | null => {
 export const structuresCartoParIds = async (
   cartoIds: readonly string[],
 ): Promise<ReadonlyMap<string, LieuCarto>> => {
-  if (cartoIds.length === 0) return new Map()
+  if (cartoIds.length === 0) {
+    return new Map()
+  }
 
   const lieux = await entrepotPrismaClient.lieuInclusion.findMany({
     where: { structureCartographieNationaleId: { in: [...cartoIds] } },

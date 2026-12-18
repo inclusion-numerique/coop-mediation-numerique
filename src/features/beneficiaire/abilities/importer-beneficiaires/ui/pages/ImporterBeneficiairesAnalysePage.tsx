@@ -3,9 +3,8 @@ import {
   SkipLinksPortal,
 } from '@/libraries/liens-d-evitement/composants'
 import { BackButton, CoopBreadcrumbs } from '@/libraries/ui/components'
-import ImportBeneficiairesAnalyseContent, {
-  type ImporterBeneficiaires,
-} from '../components/ImportBeneficiairesAnalyseContent'
+import ImportBeneficiairesAnalyseContent from '../components/ImportBeneficiairesAnalyseContent'
+import type { ImporterBeneficiaires } from '../hooks/use-confirmation-de-l-import'
 
 export const ImporterBeneficiairesAnalysePage = ({
   analysisId,

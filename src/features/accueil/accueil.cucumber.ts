@@ -45,7 +45,9 @@ export const semerUnVisiteur = async ({
 After(async () => {
   const userIds = [...utilisateursSemes]
   utilisateursSemes.clear()
-  if (userIds.length === 0) return
+  if (userIds.length === 0) {
+    return
+  }
 
   await prismaClient.coordinateur.deleteMany({
     where: { userId: { in: userIds } },

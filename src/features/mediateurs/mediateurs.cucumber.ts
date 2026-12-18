@@ -21,7 +21,9 @@ type CompteSeme = {
 const compte: { seme?: CompteSeme } = {}
 
 export const compteSeme = (): CompteSeme => {
-  if (!compte.seme) throw new Error('Aucun compte semé')
+  if (!compte.seme) {
+    throw new Error('Aucun compte semé')
+  }
   return compte.seme
 }
 
@@ -154,7 +156,9 @@ Given('le compte de ce partage est supprimé', async () => {
 After(async () => {
   const seme = compte.seme
   delete compte.seme
-  if (!seme) return
+  if (!seme) {
+    return
+  }
 
   await prismaClient.mutation.deleteMany({ where: { userId: seme.userId } })
   await prismaClient.partageStatistiques.deleteMany({
@@ -186,7 +190,9 @@ type VisibiliteSemee = {
 const visibilite: { semee?: VisibiliteSemee } = {}
 
 export const visibiliteSemee = (): VisibiliteSemee => {
-  if (!visibilite.semee) throw new Error('Aucun médiateur semé')
+  if (!visibilite.semee) {
+    throw new Error('Aucun médiateur semé')
+  }
   return visibilite.semee
 }
 
@@ -232,7 +238,9 @@ export const semerUnMediateurVisible = async (): Promise<VisibiliteSemee> => {
 After(async () => {
   const semee = visibilite.semee
   delete visibilite.semee
-  if (!semee) return
+  if (!semee) {
+    return
+  }
 
   const userIds = [semee.mediateurUserId, semee.administrateurUserId]
 
@@ -250,7 +258,9 @@ type ExConseillerSeme = {
 const exConseiller: { seme?: ExConseillerSeme } = {}
 
 export const exConseillerSeme = (): ExConseillerSeme => {
-  if (!exConseiller.seme) throw new Error('Aucun ex-conseiller semé')
+  if (!exConseiller.seme) {
+    throw new Error('Aucun ex-conseiller semé')
+  }
   return exConseiller.seme
 }
 
@@ -305,7 +315,9 @@ const semerUnContratDeLExConseiller = async ({
 After(async () => {
   const seme = exConseiller.seme
   delete exConseiller.seme
-  if (!seme) return
+  if (!seme) {
+    return
+  }
 
   await prismaClient.contratMain.deleteMany({
     where: { personneId: seme.personneId },

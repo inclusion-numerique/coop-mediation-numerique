@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { TexteDeRecherche } from '@/libraries/saisie'
+import { RECHERCHE_MIN_LENGTH, TexteDeRecherche } from '@/libraries/saisie'
 
 export const RechercherDesEmployeusesValidation = z.object({
-  recherche: TexteDeRecherche.trim().min(3),
+  recherche: TexteDeRecherche.trim().min(RECHERCHE_MIN_LENGTH),
 })

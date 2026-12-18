@@ -2,13 +2,16 @@ import { dureeAsString } from '@/libraries/date'
 
 export const dureeAccompagnementPersonnaliseeValue = 'personnaliser' as const
 
+const libelleDeLaDuree = (minutes: string): string =>
+  dureeAsString(Number(minutes))
+
 export const dureeAccompagnementParDefautLabels = {
-  '15': dureeAsString(15),
-  '30': dureeAsString(30),
-  '45': dureeAsString(45),
-  '60': dureeAsString(60),
-  '90': dureeAsString(90),
-  '120': dureeAsString(120),
+  '15': libelleDeLaDuree('15'),
+  '30': libelleDeLaDuree('30'),
+  '45': libelleDeLaDuree('45'),
+  '60': libelleDeLaDuree('60'),
+  '90': libelleDeLaDuree('90'),
+  '120': libelleDeLaDuree('120'),
   [dureeAccompagnementPersonnaliseeValue]: 'Personnaliser',
 } as const
 

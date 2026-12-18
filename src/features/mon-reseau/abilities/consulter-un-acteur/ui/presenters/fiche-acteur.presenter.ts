@@ -37,10 +37,14 @@ const AUCUNE_ACTION: ActionsDEquipe = {
 }
 
 export const actionsDEquipe = (regard: RegardDuLecteur): ActionsDEquipe => {
-  if (regard._tag === 'Mediateur') return AUCUNE_ACTION
+  if (regard._tag === 'Mediateur') {
+    return AUCUNE_ACTION
+  }
 
   const { relation } = regard
-  if (relation._tag === 'HorsEquipe') return { ...AUCUNE_ACTION, inviter: true }
+  if (relation._tag === 'HorsEquipe') {
+    return { ...AUCUNE_ACTION, inviter: true }
+  }
   if (relation._tag === 'Invite') {
     return { ...AUCUNE_ACTION, invitationEnvoyeeLe: relation.invitationLe }
   }

@@ -25,7 +25,7 @@ export const CraIndividuelValidation = CraValidation.extend({
   .refine(
     (data) =>
       (data.typeLieu !== 'Autre' && data.typeLieu !== 'Domicile') ||
-      !!data.lieuCommuneData,
+      Boolean(data.lieuCommuneData),
     {
       message: 'Veuillez renseigner la commune',
       path: ['lieuCommuneData'],

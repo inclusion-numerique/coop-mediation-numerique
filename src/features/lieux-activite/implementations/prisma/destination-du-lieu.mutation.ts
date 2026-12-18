@@ -62,9 +62,11 @@ export const preparerLeLieu = async <Creation>(
     ) => Promise<{ readonly id: string }>
   },
 ): Promise<void> => {
-  if (destination._tag === 'LieuARelever')
+  if (destination._tag === 'LieuARelever') {
     await releverLeLieu(transaction, destination.id, maintenant)
+  }
 
-  if (destination._tag === 'LieuACreer')
+  if (destination._tag === 'LieuACreer') {
     await creer(destination.id, destination.creation)
+  }
 }

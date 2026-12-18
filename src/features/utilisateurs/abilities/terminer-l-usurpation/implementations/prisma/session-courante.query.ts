@@ -11,7 +11,9 @@ export const sessionCourante = async (
     select: { usurper: { select: { id: true, role: true } } },
   })
 
-  if (session === null) return null
+  if (session === null) {
+    return null
+  }
 
   return {
     empreinte,

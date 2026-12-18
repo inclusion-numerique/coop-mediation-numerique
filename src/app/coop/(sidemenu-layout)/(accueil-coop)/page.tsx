@@ -44,50 +44,72 @@ type SectionsDeLAccueil = {
   readonly activites: ReactNode
 }
 
+const sectionsDeLAccueil = (
+  profil: Parameters<typeof selonLeProfil>[0],
+  timezone: string,
+) =>
+  selonLeProfil<Promise<SectionsDeLAccueil>>(profil, {
+    Coordinateur: async ({ coordinateurId }) => {
+      const [membres, activitesDeCoordination] = await Promise.all([
+        compterLesMembres({ coordinateurId }),
+        compterLesActivitesDeCoordination({ activitesDuCoordinateur })({
+          coordinateurId,
+        }),
+      ])
+      return {
+        equipe: <ResumeDeLEquipe statistiques={membres} />,
+        activites: (
+          <ActivitesDeCoordination
+            activites={activitesDeCoordinationPresentees(
+              activitesDeCoordination.data,
+            )}
+          />
+        ),
+      }
+    },
+    Mediateur: async ({ mediateurId }) => ({
+      equipe: null,
+      activites: (
+        <DernieresActivites
+          activites={dernieresActivitesPresentees(
+            await listerLesDernieresActivites({
+              mediateurId,
+              rendezVousLies,
+            }),
+            timezone,
+          )}
+        />
+      ),
+    }),
+  })
+
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={RAFRAICHIR_ACCUEIL_RDV_ACTION_KEY}
+    to={rafraichirAccueilRdvAction}
+  >
+    <ActionBinder
+      bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
+      to={supprimerUneActiviteDeMediationAction}
+    >
+      {contenu}
+    </ActionBinder>
+  </ActionBinder>
+)
+
 const Page = async () => {
   const user = await authenticateMediateurOrCoordinateur()
   const consultation = await consulterLAccueil({ lireLeVisiteur })({
     utilisateurId: UtilisateurId(user.id),
   })
-  if (!consultation.success) notFound()
+  if (!consultation.success) {
+    notFound()
+  }
 
   const accueil = consultation.data
 
   const [{ equipe, activites }, consultationRdv] = await Promise.all([
-    selonLeProfil<Promise<SectionsDeLAccueil>>(accueil.profil, {
-      Coordinateur: async ({ coordinateurId }) => {
-        const [membres, activitesDeCoordination] = await Promise.all([
-          compterLesMembres({ coordinateurId }),
-          compterLesActivitesDeCoordination({ activitesDuCoordinateur })({
-            coordinateurId,
-          }),
-        ])
-        return {
-          equipe: <ResumeDeLEquipe statistiques={membres} />,
-          activites: (
-            <ActivitesDeCoordination
-              activites={activitesDeCoordinationPresentees(
-                activitesDeCoordination.data,
-              )}
-            />
-          ),
-        }
-      },
-      Mediateur: async ({ mediateurId }) => ({
-        equipe: null,
-        activites: (
-          <DernieresActivites
-            activites={dernieresActivitesPresentees(
-              await listerLesDernieresActivites({
-                mediateurId,
-                rendezVousLies,
-              }),
-              user.timezone,
-            )}
-          />
-        ),
-      }),
-    }),
+    sectionsDeLAccueil(accueil.profil, user.timezone),
     consulterRdvsAccueil({
       compteDuMediateur,
       lireDonnees: lireDonneesAccueilRdv,
@@ -96,36 +118,26 @@ const Page = async () => {
 
   const rdv = consultationRdv.data
 
-  return (
-    <ActionBinder
-      bind={RAFRAICHIR_ACCUEIL_RDV_ACTION_KEY}
-      to={rafraichirAccueilRdvAction}
-    >
-      <ActionBinder
-        bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
-        to={supprimerUneActiviteDeMediationAction}
-      >
-        <AccueilPage
-          accueil={accueil}
-          equipe={equipe}
-          activites={activites}
-          enregistrerUneActivite={<BoutonEnregistrerUneActivite />}
-          rendezVous={
-            <RdvsAccueil
-              widget={rdv.widget}
-              user={{ timezone: user.timezone }}
-              synchroniserAuChargement={rdv.synchroniserAuChargement}
-              liens={liensVersMesRendezVous()}
-              alerte={
-                <RdvIntegrationErreurAlerte
-                  lienDeConnexion={lienDeConnexionARdvServicePublic()}
-                />
-              }
+  return avecLesActions(
+    <AccueilPage
+      accueil={accueil}
+      equipe={equipe}
+      activites={activites}
+      enregistrerUneActivite={<BoutonEnregistrerUneActivite />}
+      rendezVous={
+        <RdvsAccueil
+          widget={rdv.widget}
+          user={{ timezone: user.timezone }}
+          synchroniserAuChargement={rdv.synchroniserAuChargement}
+          liens={liensVersMesRendezVous()}
+          alerte={
+            <RdvIntegrationErreurAlerte
+              lienDeConnexion={lienDeConnexionARdvServicePublic()}
             />
           }
         />
-      </ActionBinder>
-    </ActionBinder>
+      }
+    />,
   )
 }
 

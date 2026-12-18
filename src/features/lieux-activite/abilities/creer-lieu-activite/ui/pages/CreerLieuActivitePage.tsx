@@ -26,7 +26,9 @@ const CreerLieuActivitePage = ({
 
   const onCreer = async (value: CreerLieuActiviteFormData) => {
     const { adresseBan, ...data } = donneesDeCreation(value)
-    if (adresseBan == null) return
+    if (adresseBan == null) {
+      return
+    }
 
     const resultat = await inject(CREER_UN_LIEU_ACTIVITE_ACTION_KEY)({
       ...data,

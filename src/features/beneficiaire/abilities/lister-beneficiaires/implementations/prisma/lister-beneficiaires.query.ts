@@ -30,7 +30,11 @@ import type {
 } from '../../domain/liste-des-beneficiaires'
 import type { ListerBeneficiaires } from '../../domain/ports'
 
-const DEFAULT_PAGE_SIZE = PageSize(20)
+const ESPACES = /\s+/
+
+const LIGNES_PAR_PAGE_PAR_DEFAUT = 20
+
+const DEFAULT_PAGE_SIZE = PageSize(LIGNES_PAR_PAGE_PAR_DEFAUT)
 
 const orderByFor: Record<
   ColonneTriableDesBeneficiaires,
@@ -75,9 +79,24 @@ const beneficiaireSelect = {
 
 const toSearchParts = (search?: Search): string[] =>
   (search ?? '')
-    .split(/\s+/)
+    .split(ESPACES)
     .map((part) => part.trim())
     .filter(Boolean)
+
+const communeResidenceDe = (row: {
+  commune: string | null
+  communeCodePostal: string | null
+  communeCodeInsee: string | null
+  adresse: string | null
+}): CommuneResidence | null =>
+  row.commune && row.communeCodePostal && row.communeCodeInsee
+    ? CommuneResidence({
+        commune: row.commune,
+        codePostal: row.communeCodePostal,
+        codeInsee: row.communeCodeInsee,
+        ...(row.adresse ? { adresse: row.adresse } : {}),
+      })
+    : null
 
 const toListItem =
   (maintenant: Date) =>
@@ -112,15 +131,7 @@ const toListItem =
     trancheAge: TrancheAge(row.trancheAge),
     genre: Genre(row.genre),
     statutSocial: StatutSocial(row.statutSocial),
-    communeResidence:
-      row.commune && row.communeCodePostal && row.communeCodeInsee
-        ? CommuneResidence({
-            commune: row.commune,
-            codePostal: row.communeCodePostal,
-            codeInsee: row.communeCodeInsee,
-            ...(row.adresse ? { adresse: row.adresse } : {}),
-          })
-        : null,
+    communeResidence: communeResidenceDe(row),
     creation: row.creation,
     accompagnementsCount: row.accompagnementsCount,
     notes: row.notes ? Notes(row.notes) : null,

@@ -66,12 +66,13 @@ const inviter = async ({
   contexte.coordinateur = await semerUnCoordinateur()
   contexte.invite = await semerUnMediateurDEquipe({ inscriptionValidee })
   contexte.inscriptionValidee = inscriptionValidee
-  if (ancienMembre)
+  if (ancienMembre) {
     await semerUneAdhesion({
       coordinateurId: coordinateur().coordinateurId,
       mediateurId: invite().mediateurId,
       archivee: true,
     })
+  }
   await semerUneInvitation({
     coordinateurId: coordinateur().coordinateurId,
     email: invite().email,

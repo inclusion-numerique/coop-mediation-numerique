@@ -11,16 +11,71 @@ import type {
   WebhookUsagerTraite,
 } from './webhook-usager-traite'
 
-export const recevoirWebhookUsager =
+type UsagerRecu = Extract<
+  ReturnType<RecevoirWebhookUsagerPorts['lireNotification']>,
+  { readonly success: true }
+>['data']
+
+type UsagerConnu = Awaited<
+  ReturnType<RecevoirWebhookUsagerPorts['usagerConnu']>
+>
+
+const mettreAJourLUsager =
+  ({ mettreAJour, propagerLaModification }: RecevoirWebhookUsagerPorts) =>
+  async ({
+    usager,
+    connu,
+    etatDu,
+    modifieLe,
+    maintenant,
+  }: {
+    readonly usager: UsagerRecu
+    readonly connu: UsagerConnu
+    readonly etatDu: Date
+    readonly modifieLe: Date | null
+    readonly maintenant: Date
+  }): Promise<WebhookUsagerTraite> => {
+    await mettreAJour({ usager, etatDu })
+
+    const modification =
+      connu === null
+        ? null
+        : modificationDeLUsager({
+            reference: connu.usager,
+            recu: usager,
+            modifieLe,
+          })
+
+    if (modification !== null) {
+      await propagerLaModification({ modification, maintenant })
+    }
+
+    return { _tag: 'misAJour', usager, modification }
+  }
+
+const anonymiserLUsager =
   ({
-    lireNotification,
-    beneficiairesLies,
-    usagerConnu,
-    mettreAJour,
-    anonymiserEtSupprimer,
     tracerLaSuppression,
-    propagerLaModification,
+    anonymiserEtSupprimer,
   }: RecevoirWebhookUsagerPorts) =>
+  async (
+    anonymisation: AnonymisationDeLUsager,
+    etatDu: Date,
+  ): Promise<WebhookUsagerTraite> => {
+    const trace: SuppressionNotifiee = {
+      modele: 'usager',
+      id: anonymisation.usagerId,
+      supprimeLe: etatDu,
+    }
+
+    await tracerLaSuppression(trace)
+    await anonymiserEtSupprimer(anonymisation)
+
+    return { _tag: 'anonymiseEtSupprime', ...anonymisation, trace }
+  }
+
+export const recevoirWebhookUsager =
+  (ports: RecevoirWebhookUsagerPorts) =>
   async ({
     evenement,
     payload,
@@ -34,15 +89,15 @@ export const recevoirWebhookUsager =
     readonly etatDu: Date
     readonly modifieLe: Date | null
   }): Promise<Result<WebhookUsagerTraite, EchecDeRecevoirWebhookUsager>> => {
-    const notification = lireNotification(payload)
+    const notification = ports.lireNotification(payload)
 
     if (!notification.success) {
       return notification
     }
 
     const usager = notification.data
-    const beneficiaires = await beneficiairesLies(usager.id)
-    const connu = await usagerConnu(usager.id)
+    const beneficiaires = await ports.beneficiairesLies(usager.id)
+    const connu = await ports.usagerConnu(usager.id)
 
     const decision = decisionPourWebhookUsager({
       evenement,
@@ -55,39 +110,18 @@ export const recevoirWebhookUsager =
       return success({ _tag: 'ignore', raison: decision.raison })
     }
 
-    if (decision._tag === 'mettreAJour') {
-      await mettreAJour({ usager, etatDu })
-
-      const modification =
-        connu === null
-          ? null
-          : modificationDeLUsager({
-              reference: connu.usager,
-              recu: usager,
-              modifieLe,
-            })
-
-      if (modification !== null) {
-        await propagerLaModification({ modification, maintenant })
-      }
-
-      return success({ _tag: 'misAJour', usager, modification })
-    }
-
-    const anonymisation: AnonymisationDeLUsager = {
-      usagerId: usager.id,
-      beneficiaires,
-      anonymiseLe: maintenant,
-    }
-
-    const trace: SuppressionNotifiee = {
-      modele: 'usager',
-      id: usager.id,
-      supprimeLe: etatDu,
-    }
-
-    await tracerLaSuppression(trace)
-    await anonymiserEtSupprimer(anonymisation)
-
-    return success({ _tag: 'anonymiseEtSupprime', ...anonymisation, trace })
+    return success(
+      decision._tag === 'mettreAJour'
+        ? await mettreAJourLUsager(ports)({
+            usager,
+            connu,
+            etatDu,
+            modifieLe,
+            maintenant,
+          })
+        : await anonymiserLUsager(ports)(
+            { usagerId: usager.id, beneficiaires, anonymiseLe: maintenant },
+            etatDu,
+          ),
+    )
   }

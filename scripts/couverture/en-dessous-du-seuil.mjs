@@ -17,12 +17,14 @@ const cheminsMesures = new Map(
   carte.files().map((fichier) => [relative(process.cwd(), fichier), fichier]),
 )
 
+const POURCENTAGE_DE_L_ENSEMBLE = 100
+
 const estEntierementCouvert = (chemin) =>
   cheminsMesures.has(chemin) &&
   MESURES.every(
     (mesure) =>
       carte.fileCoverageFor(cheminsMesures.get(chemin)).toSummary()[mesure]
-        .pct === 100,
+        .pct === POURCENTAGE_DE_L_ENSEMBLE,
   )
 
 const enDessous = fichiersCouvertsParFichier().filter(

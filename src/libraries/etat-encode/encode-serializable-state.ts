@@ -32,7 +32,7 @@ const uint8ArrayToBase64 = (uint8Array: Uint8Array): string => {
   return btoa(binaryString)
     .replaceAll('+', '-') // Replace "+" with "-"
     .replaceAll('/', '_') // Replace "/" with "_"
-    .replace(/=+$/, '') // Remove "=" padding
+    .replaceAll('=', '')
 }
 
 /**
@@ -44,13 +44,7 @@ const base64ToUint8Array = (base64String: string): Uint8Array => {
       .replaceAll('-', '+') // Replace "-" with "+"
       .replaceAll('_', '/'), // Replace "_" with "/"
   )
-  return Uint8Array.from(binaryString, (char) => {
-    const code = char.codePointAt(0)
-    if (code === undefined) {
-      throw new Error('Invalid character in Base64 string')
-    }
-    return code
-  })
+  return Uint8Array.from(binaryString, (char) => char.charCodeAt(0))
 }
 
 export const encodeSerializableState = <T>(state: T): EncodedState<T> => {

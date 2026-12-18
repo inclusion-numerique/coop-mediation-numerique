@@ -32,8 +32,9 @@ export const presentMesBeneficiaires = (
   result: Paginated<BeneficiaireListItem>,
   recherche?: string,
 ): VueDeMesBeneficiaires => {
-  if (result.totalItems === 0)
+  if (result.totalItems === 0) {
     return recherche ? { tag: 'noResults', recherche } : { tag: 'empty' }
+  }
 
   const totalPages = Math.max(1, Math.ceil(result.totalItems / result.pageSize))
 

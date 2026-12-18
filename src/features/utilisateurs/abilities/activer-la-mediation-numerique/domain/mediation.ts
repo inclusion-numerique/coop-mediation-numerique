@@ -26,7 +26,9 @@ export const activationDe = (
   rattachements: RattachementsDuCompte,
 ): Result<DecisionDActivation, NonCoordinateur> => {
   const coordinateurId = coordinateurDe(rattachements)
-  if (coordinateurId === null) return failure(NonCoordinateur())
+  if (coordinateurId === null) {
+    return failure(NonCoordinateur())
+  }
   return success(
     mediateurDe(rattachements) === null
       ? { _tag: 'AActiver', coordinateurId }

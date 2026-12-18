@@ -17,12 +17,13 @@ import {
 const chargerLesSuggestions =
   (dejaChoisis: () => readonly PersonneAInviter[]) =>
   async (recherche: string) => {
-    if (rechercheTropCourte(recherche))
+    if (rechercheTropCourte(recherche)) {
       return suggestionsDe({
         recherche,
         trouves: null,
         dejaChoisis: dejaChoisis(),
       })
+    }
 
     const resultat = await inject(
       RECHERCHER_DES_MEDIATEURS_A_INVITER_ACTION_KEY,
@@ -35,7 +36,7 @@ const chargerLesSuggestions =
     })
   }
 
-export const personneAInviterComboBox = (
+export const PersonneAInviterComboBox = (
   dejaChoisis: () => readonly PersonneAInviter[],
 ): ComboBoxData<PersonneAInviter, EtatDeLaRecherche> => ({
   itemToString: (personne) => (personne ? libelleDe(personne) : ''),

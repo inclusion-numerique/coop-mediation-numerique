@@ -1,3 +1,12 @@
+const DOSSIER_PARTAGE_DE_SRC =
+  /^(?:libraries|configuration|features|generated|styles)\//
+const EXTENSION_FINALE = /[.][a-z]+$/
+const BARRE_FINALE = /\/$/
+const FICHIER_TYPESCRIPT = /[.]tsx?$/
+const DIRECTIVE_USE_CLIENT = /^\s*['"]use client['"]/
+const EMPLACEMENT_DANS_UNE_FEATURE =
+  /^([^/]+)\/(?:abilities\/([^/]+)\/)?(domain|action|middlewares|implementations|ui)(?:\/([^/]+))?$/
+
 const FICHIER_DE_TEST =
   '[.](?:spec|integration|stories|steps|cucumber|test)[.]tsx?$|/fixtures/'
 
@@ -60,31 +69,35 @@ const PAQUET = (noms) => `node_modules/(?:${noms.join('|')})/`
 const cheminExact = (chemin) =>
   `^${chemin.replace(/[.()[\]$^+?*{}|\\]/g, (caractere) => (caractere === ']' ? '\\]' : `[${caractere}]`))}$`
 
-const cible = (nom) =>
-  nom.startsWith('node:')
-    ? `^(?:node:)?${nom.slice(5)}$`
-    : /^(?:libraries|configuration|features|generated|styles)\//.test(nom)
-      ? /[.][a-z]+$/.test(nom)
-        ? cheminExact(`src/${nom}`)
-        : `^src/${nom}/`
-      : `node_modules/${nom}/`
+const cibleDansSrc = (nom) =>
+  EXTENSION_FINALE.test(nom) ? cheminExact(`src/${nom}`) : `^src/${nom}/`
 
-const parModule = (table) =>
-  Object.entries(table).reduce(
-    (parNom, [cibleAdmise, modules]) =>
-      modules.reduce(
-        (acc, module) => ({
-          ...acc,
-          [module]: [...(acc[module] ?? []), cibleAdmise],
-        }),
-        parNom,
+const PREFIXE_DES_MODULES_DE_NODE = 'node:'
+
+const cible = (nom) => {
+  if (nom.startsWith(PREFIXE_DES_MODULES_DE_NODE)) {
+    return `^(?:node:)?${nom.slice(PREFIXE_DES_MODULES_DE_NODE.length)}$`
+  }
+  return DOSSIER_PARTAGE_DE_SRC.test(nom)
+    ? cibleDansSrc(nom)
+    : `node_modules/${nom}/`
+}
+
+const inverser = (table) =>
+  Object.fromEntries(
+    [
+      ...Map.groupBy(
+        Object.entries(table).flatMap(([cle, valeurs]) =>
+          valeurs.map((valeur) => [valeur, cle]),
+        ),
+        ([valeur]) => valeur,
       ),
-    {},
+    ].map(([valeur, paires]) => [valeur, paires.map(([, cle]) => cle)]),
   )
 
-const FICHIERS_DES_ROUTES_ADMISES = parModule(ROUTES_ADMISES)
+const FICHIERS_DES_ROUTES_ADMISES = inverser(ROUTES_ADMISES)
 
-const FICHIERS_DES_SERVER_ACTIONS_ADMISES = parModule(SERVER_ACTIONS_ADMISES)
+const FICHIERS_DES_SERVER_ACTIONS_ADMISES = inverser(SERVER_ACTIONS_ADMISES)
 
 const DANS_UNE_FEATURE = (suite) => [
   `^src/features/[^/]+/${suite}`,
@@ -469,8 +482,16 @@ const SOCLES = {
     'zod',
   ],
   'ui/labels': ['react', 'libraries/ui', 'libraries/pictograms'],
+  'ui/modales': ['@codegouvfr/react-dsfr', 'libraries/ui'],
   'ui/filtres': ['libraries/etat-d-url', '@arckit/resultset'],
-  'ui/hooks': ['react', 'libraries/nextjs'],
+  'ui/hooks': [
+    'react',
+    'next',
+    'libraries/nextjs',
+    'libraries/formulaire',
+    '@tanstack/react-form',
+    'zod',
+  ],
   'ui/columns': ['react', 'libraries/ui', '@codegouvfr/react-dsfr'],
   'ui/presenters': ['@arckit/resultset'],
   'ui/search-params': [],
@@ -568,18 +589,11 @@ const admisDans = (emplacement, supplementaires) => [
   ...supplementaires.map(cible),
 ]
 
-const DOSSIERS_ADMIS = Object.entries(IMPORTS_ADMIS).reduce(
-  (parDossier, [nom, dossiers]) =>
-    dossiers.reduce(
-      (acc, dossier) => ({ ...acc, [dossier]: [...(acc[dossier] ?? []), nom] }),
-      parDossier,
-    ),
-  {},
-)
+const DOSSIERS_ADMIS = inverser(IMPORTS_ADMIS)
 
 const emplacementDe = (dossier) => {
   const [, feature, ability, couche, sous] = dossier.match(
-    /^([^/]+)\/(?:abilities\/([^/]+)\/)?(domain|action|middlewares|implementations|ui)(?:\/([^/]+))?$/,
+    EMPLACEMENT_DANS_UNE_FEATURE,
   )
   return { feature, ability, couche, sous }
 }
@@ -587,6 +601,26 @@ const emplacementDe = (dossier) => {
 const DOSSIERS_DES_TABLES = cles(DOSSIERS_ADMIS).map(
   (dossier) => `^src/features/${dossier}/`,
 )
+
+const suffixeDuSous = (sous, sousCapture) => {
+  if (sous) {
+    return `-${sous}`
+  }
+  return sousCapture ? '-autre' : ''
+}
+
+const dossierDuSous = (sous, sousCapture) => {
+  if (sousCapture) {
+    return '([^/]+)/'
+  }
+  return sous ? `${sous}/` : ''
+}
+
+const nomDeLaCouche = (couche, sous, sousCapture, ability) =>
+  `couche-${couche}${suffixeDuSous(sous, sousCapture)}${ability ? '-d-une-ability' : '-d-une-feature'}`
+
+const commentaireDeLaCouche = (couche, sous, ability) =>
+  `Ce que la couche ${couche}${sous ? `/${sous}` : ''} ${ability ? "d'une ability" : "d'une feature"} peut importer : ses couches voisines admises, son socle, et les lignes d'IMPORTS_ADMIS`
 
 const coucheGenerique = (couche, sous, autresSous) =>
   [
@@ -604,11 +638,11 @@ const coucheGenerique = (couche, sous, autresSous) =>
         sous: sousCapture ? groupeDuSous : sous,
       }
       return {
-        name: `couche-${couche}${sous ? `-${sous}` : sousCapture ? '-autre' : ''}${ability ? '-d-une-ability' : '-d-une-feature'}`,
+        name: nomDeLaCouche(couche, sous, sousCapture, ability),
         severity: 'error',
-        comment: `Ce que la couche ${couche}${sous ? `/${sous}` : ''} ${ability ? "d'une ability" : "d'une feature"} peut importer : ses couches voisines admises, son socle, et les lignes d'IMPORTS_ADMIS`,
+        comment: commentaireDeLaCouche(couche, sous, ability),
         from: {
-          path: `${chemin}${couche}/${sousCapture ? '([^/]+)/' : sous ? `${sous}/` : ''}`,
+          path: `${chemin}${couche}/${dossierDuSous(sous, sousCapture)}`,
           pathNot: [
             TEST_DE_COMPOSITION,
             ...DOSSIERS_DES_TABLES,
@@ -652,6 +686,19 @@ const COUCHES = [
     },
   },
   {
+    name: 'modale-commandee-par-ses-composants',
+    severity: 'error',
+    comment:
+      "Une modale n'est ouverte, fermée ou affichée que par un composant, un slot, un formulaire ou un hook",
+    from: {
+      pathNot: [
+        '^src/features/.+/ui/(?:components|slots|forms|hooks)/',
+        '[.]stories[.]tsx$',
+      ],
+    },
+    to: { path: '^src/features/.+/ui/modales/' },
+  },
+  {
     name: 'slot-injecte-par-app',
     severity: 'error',
     comment:
@@ -679,7 +726,7 @@ const zoneDeModules = ({
   table,
   metierAdmis = [],
 }) => {
-  const admis = parModule(table)
+  const admis = inverser(table)
   const admisDansLeModule = (module, supplementaires) => [
     `^src/${racine}/${module}/`,
     ...OUTILS_DE_TEST.map(cible),
@@ -695,7 +742,7 @@ const zoneDeModules = ({
         pathNot: metierAdmis.map((module) => `^src/${racine}/${module}/`),
       },
       to: {
-        path: `^src/(?:${interdits.map((zone) => zone.replace(/\/$/, '')).join('|')})/`,
+        path: `^src/(?:${interdits.map((zone) => zone.replace(BARRE_FINALE, '')).join('|')})/`,
       },
     },
     ...sousDossiers(`src/${racine}`).map((module) => ({
@@ -761,7 +808,7 @@ const emplacementDansLEntree = (racine, segment) =>
     : `^src/${racine}/${segment}/`
 
 const zoneDEntree = ({ racine, nom, regle, socle, internes, table }) => {
-  const admis = parModule(table)
+  const admis = inverser(table)
   const admisDans = (segment, supplementaires) => [
     `^src/${racine}/`,
     ...internes(segment),
@@ -832,12 +879,11 @@ const MODULES_CLIENT = require('node:fs')
   .readdirSync('src', { recursive: true })
   .map((chemin) => `src/${chemin}`)
   .filter(
-    (chemin) => /[.]tsx?$/.test(chemin) && !chemin.startsWith('src/generated/'),
+    (chemin) =>
+      FICHIER_TYPESCRIPT.test(chemin) && !chemin.startsWith('src/generated/'),
   )
   .filter((chemin) =>
-    /^\s*['"]use client['"]/.test(
-      require('node:fs').readFileSync(chemin, 'utf8'),
-    ),
+    DIRECTIVE_USE_CLIENT.test(require('node:fs').readFileSync(chemin, 'utf8')),
   )
 
 const ENVIRONNEMENTS = [

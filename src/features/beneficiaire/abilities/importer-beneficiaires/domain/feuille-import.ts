@@ -1,8 +1,8 @@
 export type ValeurCellule = string | number | boolean | null
 
-type LigneImport = ReadonlyArray<ValeurCellule>
+type LigneImport = readonly ValeurCellule[]
 
-export type FeuilleImport = ReadonlyArray<LigneImport>
+export type FeuilleImport = readonly LigneImport[]
 
 export const valeurCellule = (
   feuille: FeuilleImport,

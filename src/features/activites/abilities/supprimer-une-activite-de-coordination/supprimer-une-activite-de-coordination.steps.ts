@@ -45,7 +45,9 @@ const semerUnCoordinateur = async () => {
 }
 
 const semisCourant = (): Semis => {
-  if (!etat.semis) throw new Error('Aucune activité semée')
+  if (!etat.semis) {
+    throw new Error('Aucune activité semée')
+  }
   return etat.semis
 }
 
@@ -161,7 +163,9 @@ After(async () => {
   const seme = etat.semis
   delete etat.semis
   delete etat.resultat
-  if (!seme) return
+  if (!seme) {
+    return
+  }
 
   await prismaClient.activitesCoordinationTags.deleteMany({
     where: { activiteCoordinationId: seme.activiteId },

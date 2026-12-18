@@ -30,7 +30,9 @@ const semerUnCompte = async (): Promise<string> => {
 
 const leMediateur = (): MediateurDuLieu => {
   const [mediateur] = etat.trouves ?? []
-  if (mediateur === undefined) throw new Error('Aucun médiateur référencé')
+  if (mediateur === undefined) {
+    throw new Error('Aucun médiateur référencé')
+  }
   return mediateur
 }
 

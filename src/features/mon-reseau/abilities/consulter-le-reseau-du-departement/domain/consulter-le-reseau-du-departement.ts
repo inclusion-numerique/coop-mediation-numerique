@@ -17,7 +17,9 @@ export const consulterLeReseauDuDepartement =
   }): Promise<
     Result<ReseauDuDepartement, EchecDeConsulterLeReseauDuDepartement>
   > => {
-    if (departement === null) return failure(DepartementInconnu())
+    if (departement === null) {
+      return failure(DepartementInconnu())
+    }
 
     const [acteurs, lieux] = await Promise.all([
       compterLesActeursDuDepartement(departement.code),

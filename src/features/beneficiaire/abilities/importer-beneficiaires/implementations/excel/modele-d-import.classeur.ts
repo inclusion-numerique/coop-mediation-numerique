@@ -6,6 +6,10 @@ import type {
   NomDeCommunesHomonymes,
 } from '../../domain/communes-du-modele'
 
+const ATTRIBUT_COUNT = /\scount="\d+"/
+const ATTRIBUT_UNIQUE_COUNT = /\suniqueCount="\d+"/
+const DIMENSION_DE_LA_FEUILLE = /<dimension ref="[^"]*"\/>/
+
 type Cellule = {
   readonly colonne: 'A' | 'B' | 'C' | 'D' | 'E'
   readonly valeur: string
@@ -89,11 +93,11 @@ const avecLesNouvellesChaines = (
 ): string =>
   xml
     .replace(
-      /\scount="\d+"/,
+      ATTRIBUT_COUNT,
       ` count="${nombreDansLAttribut(xml, 'count') + references}"`,
     )
     .replace(
-      /\suniqueCount="\d+"/,
+      ATTRIBUT_UNIQUE_COUNT,
       ` uniqueCount="${nombreDansLAttribut(xml, 'uniqueCount') + indices.size}"`,
     )
     .replace(
@@ -113,7 +117,7 @@ const avecLesLignes = (
 ): string =>
   xml
     .replace(
-      /<dimension ref="[^"]*"\/>/,
+      DIMENSION_DE_LA_FEUILLE,
       `<dimension ref="A1:XFD${derniereLigne}"/>`,
     )
     .replace('</sheetData>', `${lignes.join('')}</sheetData>`)
@@ -127,12 +131,11 @@ const avecLaListeDesCommunesJusquA = (
     `Communes!$A$${premiereLigneDeCommune}:$A$${derniereLigne}`,
   )
 
-const lirePartie = async (zip: JSZip, nom: string): Promise<string> => {
+const lirePartie = (zip: JSZip, nom: string): Promise<string> => {
   const partie = zip.file(nom)
-  if (partie === null) {
-    throw new Error(`Le modèle d'import n'a pas de partie ${nom}`)
-  }
-  return partie.async('string')
+  return partie === null
+    ? Promise.reject(new Error(`Le modèle d'import n'a pas de partie ${nom}`))
+    : partie.async('string')
 }
 
 export const modeleDImport = async (

@@ -25,7 +25,9 @@ export const repriseExterne = ({
 }: FicheDuLieu): RepriseExterne | null => {
   const { derniereModification } = lieu.tracabilite
 
-  if (derniereModification._tag !== 'ParSource') return null
+  if (derniereModification._tag !== 'ParSource') {
+    return null
+  }
 
   return {
     source: libelleDeLaSource(derniereModification.source),

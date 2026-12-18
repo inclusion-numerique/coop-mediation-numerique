@@ -79,7 +79,7 @@ const sourceDeLaModification = (
 const derniereModification = (ligne: LigneEnListe): ModificationEnListe => {
   const { derniereModificationPar: auteur, modification: date } = ligne
 
-  if (auteur != null)
+  if (auteur != null) {
     return {
       _tag: 'ParUtilisateur',
       date,
@@ -90,6 +90,7 @@ const derniereModification = (ligne: LigneEnListe): ModificationEnListe => {
         courriel: auteur.email,
       }),
     }
+  }
 
   const source = sourceDeLaModification(ligne)
 

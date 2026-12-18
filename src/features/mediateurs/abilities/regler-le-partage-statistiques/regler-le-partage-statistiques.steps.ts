@@ -20,7 +20,9 @@ const momentDuReglage = new Date('2026-06-01T10:00:00.000Z')
 const partageDu = (role: 'mediateur' | 'coordinateur') => {
   const { mediateurId, coordinateurId } = compteSeme()
   const proprietaireId = role === 'mediateur' ? mediateurId : coordinateurId
-  if (proprietaireId === null) return Promise.resolve(null)
+  if (proprietaireId === null) {
+    return Promise.resolve(null)
+  }
   return prismaClient.partageStatistiques.findUnique({
     where:
       role === 'mediateur'

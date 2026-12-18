@@ -1,6 +1,14 @@
 import { z } from 'zod'
 
-const OCTETS_D_UNE_CLE_AES: readonly number[] = [16, 24, 32]
+const OCTETS_D_UNE_CLE_AES_128 = 16
+const OCTETS_D_UNE_CLE_AES_192 = 24
+const OCTETS_D_UNE_CLE_AES_256 = 32
+
+const OCTETS_D_UNE_CLE_AES: readonly number[] = [
+  OCTETS_D_UNE_CLE_AES_128,
+  OCTETS_D_UNE_CLE_AES_192,
+  OCTETS_D_UNE_CLE_AES_256,
+]
 
 const cleAesEnBase64 = z
   .base64()

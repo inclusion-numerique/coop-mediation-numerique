@@ -28,7 +28,9 @@ export const choisirProfil =
       maintenant,
     })
 
-    if (!aEnregistrer.success) return aEnregistrer
+    if (!aEnregistrer.success) {
+      return aEnregistrer
+    }
 
     await enregistrerProfilChoisi(aEnregistrer.data)
 

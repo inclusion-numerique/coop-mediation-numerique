@@ -14,7 +14,9 @@ const telephoneValidation = z
   .string()
   .nullish()
   .transform((saisie, ctx) => {
-    if (saisie == null || saisie.trim() === '') return null
+    if (saisie == null || saisie.trim() === '') {
+      return null
+    }
     const canonique = telephoneCanonique(saisie)
     if (canonique == null) {
       ctx.addIssue({

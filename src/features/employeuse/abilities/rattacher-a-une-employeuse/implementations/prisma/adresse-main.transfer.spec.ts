@@ -16,7 +16,7 @@ const trouvee = (
   },
 ): Feature => ({
   type: 'Feature',
-  geometry: { type: 'Point', coordinates: [2.38603, 48.888467] },
+  geometry: { type: 'Point', coordinates: [2.386_03, 48.888_467] },
   properties: {
     label: '21 Rue des Ardennes 75019 Paris',
     score,
@@ -26,12 +26,12 @@ const trouvee = (
     name: '21 Rue des Ardennes',
     postcode: '75019',
     citycode: '75119',
-    x: 654978.73,
-    y: 6865558.82,
+    x: 654_978.73,
+    y: 6_865_558.82,
     city: 'Paris',
     context: '75, Paris, Île-de-France',
     type: 'housenumber',
-    importance: 0.73895,
+    importance: 0.738_95,
     street: 'Rue des Ardennes',
   },
 })
@@ -50,8 +50,8 @@ describe('adresseMainDepuis — adresse retrouvée par la BAN', () => {
       codeInsee: '75119',
       nomCommune: 'Paris',
       codeBan: 'dc034231-bc6b-4504-8ab8-c7f73880240b',
-      longitude: 2.38603,
-      latitude: 48.888467,
+      longitude: 2.386_03,
+      latitude: 48.888_467,
       banScore: 0.95,
       source: 'ban',
     })

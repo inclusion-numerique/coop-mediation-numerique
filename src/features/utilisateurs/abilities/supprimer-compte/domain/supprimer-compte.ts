@@ -34,8 +34,9 @@ const runStep = async ({
 }: EtapePlanifiee): Promise<StepResult> => {
   const resultat = await runner()
 
-  if (!resultat.success)
+  if (!resultat.success) {
     return { _tag: 'failed', step, cause: failureReasonOf(resultat.error) }
+  }
 
   return resultat.data === 0
     ? { _tag: 'skipped', step }
@@ -70,15 +71,21 @@ export const supprimerCompte =
     readonly auteur: AuteurSuppression
     readonly maintenant: Date
   }): Promise<Result<CompteSupprime, EchecDeSupprimerCompte>> => {
-    if (cible === null) return failure(CompteIntrouvable())
+    if (cible === null) {
+      return failure(CompteIntrouvable())
+    }
 
     const compte = await lireLeCompteASupprimer(cible)
 
-    if (compte === null) return failure(CompteIntrouvable())
+    if (compte === null) {
+      return failure(CompteIntrouvable())
+    }
 
     const autorisation = autoriserSuppression(compte, auteur)
 
-    if (!autorisation.success) return autorisation
+    if (!autorisation.success) {
+      return autorisation
+    }
 
     const identite = identiteAnonyme(hash(`${compte.id}-${compte.courriel}`))
     const dejaAnonymise = estCourrielAnonymise(compte.courriel)
@@ -90,8 +97,9 @@ export const supprimerCompte =
       dejaAnonymise,
     })
 
-    if (!coupure.success)
+    if (!coupure.success) {
       return failure(AccesNonCoupe(compte.id, failureReasonOf(coupure.error)))
+    }
 
     const compteSupprime: CompteSupprime = {
       id: compte.id,

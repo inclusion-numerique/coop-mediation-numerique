@@ -25,7 +25,9 @@ const relationAvec = async (
   { lireLesLiensDEquipe, lireLesStatistiquesSur30Jours }: LecturesDuRegard,
 ): Promise<RelationDEquipe> => {
   const mediation = acteur.profil.mediation
-  if (mediation === null) return { _tag: 'NonCoordonnable' }
+  if (mediation === null) {
+    return { _tag: 'NonCoordonnable' }
+  }
 
   const lien = lienDEquipe({
     lecteur,
@@ -35,7 +37,9 @@ const relationAvec = async (
       mediation.mediateurId,
     )),
   })
-  if (lien._tag !== 'Membre') return lien
+  if (lien._tag !== 'Membre') {
+    return lien
+  }
 
   const statistiques = await lireLesStatistiquesSur30Jours(
     lecteur.coordinateurId,
@@ -78,11 +82,15 @@ export const consulterUnActeur =
     readonly acteurId: ActeurId | null
     readonly maintenant: Date
   }): Promise<Result<FicheActeur, EchecDeConsulterUnActeur>> => {
-    if (acteurId === null) return failure(ActeurIntrouvable())
+    if (acteurId === null) {
+      return failure(ActeurIntrouvable())
+    }
 
     const lu = await lireLActeur(acteurId)
 
-    if (lu === null) return failure(ActeurIntrouvable())
+    if (lu === null) {
+      return failure(ActeurIntrouvable())
+    }
 
     const acteur = situerLesCoordinateurs(lu.acteur)
 

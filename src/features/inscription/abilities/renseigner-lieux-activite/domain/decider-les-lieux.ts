@@ -23,9 +23,15 @@ export const deciderLesLieux = ({
   InscriptionEnCours,
   InscriptionIntrouvable | ProfilNonChoisi | InscriptionDejaValidee
 > => {
-  if (etat === null) return failure(InscriptionIntrouvable(userId))
-  if (estNonDemarree(etat)) return failure(ProfilNonChoisi(userId))
-  if (estValidee(etat)) return failure(InscriptionDejaValidee(userId))
+  if (etat === null) {
+    return failure(InscriptionIntrouvable(userId))
+  }
+  if (estNonDemarree(etat)) {
+    return failure(ProfilNonChoisi(userId))
+  }
+  if (estValidee(etat)) {
+    return failure(InscriptionDejaValidee(userId))
+  }
 
   return success(franchirLieuxActivite(etat, maintenant))
 }

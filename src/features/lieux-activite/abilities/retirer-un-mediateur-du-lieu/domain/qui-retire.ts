@@ -17,10 +17,15 @@ export const quiRetire = ({
   readonly estAdministrateur: boolean
   readonly coordonneLeMediateurRetire: boolean
 }): QuiRetire => {
-  if (mediateurDeLAuteur === mediateurRetire)
+  if (mediateurDeLAuteur === mediateurRetire) {
     return { _tag: 'LeMediateurLuiMeme' }
-  if (estAdministrateur) return { _tag: 'UnAdministrateur' }
-  if (coordonneLeMediateurRetire) return { _tag: 'UnCoordinateur' }
+  }
+  if (estAdministrateur) {
+    return { _tag: 'UnAdministrateur' }
+  }
+  if (coordonneLeMediateurRetire) {
+    return { _tag: 'UnCoordinateur' }
+  }
 
   return { _tag: 'QuelquUnDautre' }
 }

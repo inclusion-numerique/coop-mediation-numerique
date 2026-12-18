@@ -30,11 +30,15 @@ export const rafraichirAccueilRdv =
       maintenant,
     })
 
-    if (!rattrapage.success) return failure(rattrapage.error)
+    if (!rattrapage.success) {
+      return failure(rattrapage.error)
+    }
 
     const { changements } = rattrapage.data
 
-    if (changements === 0) return success({ _tag: 'inchange' })
+    if (changements === 0) {
+      return success({ _tag: 'inchange' })
+    }
 
     const consultation = await consulter({
       utilisateurId: demandeur.id,

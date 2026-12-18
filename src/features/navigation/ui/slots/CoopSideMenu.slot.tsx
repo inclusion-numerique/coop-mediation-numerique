@@ -61,6 +61,40 @@ const coordinationItem = (
   }
 }
 
+const titreAvecIcone = (icone: string, libelle: string) => (
+  <>
+    <span className={`${icone} fr-mr-1w fr-text--regular`} aria-hidden />
+    {libelle}
+  </>
+)
+
+const actionsDuMenu = (saisieDUneActivite: string): SideMenuProps.Item[] => [
+  {
+    text: 'Enregistrer une activité',
+    linkProps: {
+      href: '#',
+      target: undefined,
+      onClick: () =>
+        createModal({
+          id: saisieDUneActivite,
+          isOpenedByDefault: false,
+        }).open(),
+      className:
+        'fr-btn fr-icon-add-line fr-btn--icon-left fr-width-full fr-my-7v',
+    },
+    isActive: false,
+  },
+  {
+    text: 'Contacter le support',
+    linkProps: {
+      href: `mailto:${contactEmail()}`,
+      className:
+        'fr-btn fr-btn--tertiary fr-icon-question-answer-line fr-btn--icon-left fr-width-full',
+    },
+    isActive: false,
+  },
+]
+
 const CoopSideMenu = ({
   user,
   titreDesStatistiques,
@@ -77,28 +111,12 @@ const CoopSideMenu = ({
 
   const items: (SideMenuProps.Item & { mediateurOnly?: true })[] = [
     {
-      text: (
-        <>
-          <span
-            className="ri-home-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          Accueil
-        </>
-      ),
+      text: titreAvecIcone('ri-home-line', 'Accueil'),
       linkProps: { href: '/coop' },
       isActive: pathname === '/coop',
     },
     {
-      text: (
-        <>
-          <span
-            className="ri-chat-poll-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          {titreDesStatistiques}
-        </>
-      ),
+      text: titreAvecIcone('ri-chat-poll-line', titreDesStatistiques),
       linkProps: {
         href: hrefDesStatistiquesDeLaPeriode(firstDayOfThisYear, today),
       },
@@ -106,73 +124,23 @@ const CoopSideMenu = ({
     },
     coordinationItem(user, pathname),
     {
-      text: (
-        <>
-          <span
-            className="ri-user-heart-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          Mes bénéficiaires
-        </>
-      ),
+      text: titreAvecIcone('ri-user-heart-line', 'Mes bénéficiaires'),
       linkProps: { href: '/coop/mes-beneficiaires' },
       isActive: pathname?.startsWith('/coop/mes-beneficiaires'),
       mediateurOnly: true,
     },
     {
-      text: (
-        <>
-          <span
-            className="ri-apps-2-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          Mes outils
-        </>
-      ),
+      text: titreAvecIcone('ri-apps-2-line', 'Mes outils'),
       linkProps: { href: '/coop/mes-outils' },
       isActive: pathname?.startsWith('/coop/mes-outils'),
     },
     {
-      text: (
-        <>
-          <span
-            className="ri-team-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          Mon réseau
-        </>
-      ),
+      text: titreAvecIcone('ri-team-line', 'Mon réseau'),
       linkProps: { href: '/coop/mon-reseau' },
       isActive: pathname?.startsWith('/coop/mon-reseau'),
     },
+    ...actionsDuMenu(saisieDUneActivite),
   ]
-
-  items.push(
-    {
-      text: 'Enregistrer une activité',
-      linkProps: {
-        href: '#',
-        target: undefined,
-        onClick: () =>
-          createModal({
-            id: saisieDUneActivite,
-            isOpenedByDefault: false,
-          }).open(),
-        className:
-          'fr-btn fr-icon-add-line fr-btn--icon-left fr-width-full fr-my-7v',
-      },
-      isActive: false,
-    },
-    {
-      text: 'Contacter le support',
-      linkProps: {
-        href: `mailto:${contactEmail()}`,
-        className:
-          'fr-btn fr-btn--tertiary fr-icon-question-answer-line fr-btn--icon-left fr-width-full',
-      },
-      isActive: false,
-    },
-  )
 
   return (
     <SideMenu

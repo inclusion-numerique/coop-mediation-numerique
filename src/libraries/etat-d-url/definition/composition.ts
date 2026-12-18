@@ -10,6 +10,8 @@ import {
 import type { PaginationLue } from './pagination'
 import type { TriParmi } from './tri-parmi'
 
+const POINT_D_INTERROGATION_INITIAL = /^\?/
+
 export const CLES_REMISES_A_ZERO = ['page'] as const
 
 type ParametresDe<F> = F extends { readonly parametres: infer P } ? P : never
@@ -183,12 +185,12 @@ const depuisLaRequete = (requete: URLSearchParams): ParametresBruts =>
 
 const enParametresBruts = (
   lus: ParametresBruts | URLSearchParams | string,
-): ParametresBruts =>
-  typeof lus === 'string'
-    ? depuisLaRequete(new URLSearchParams(lus))
-    : lus instanceof URLSearchParams
-      ? depuisLaRequete(lus)
-      : lus
+): ParametresBruts => {
+  if (typeof lus === 'string') {
+    return depuisLaRequete(new URLSearchParams(lus))
+  }
+  return lus instanceof URLSearchParams ? depuisLaRequete(lus) : lus
+}
 
 const elements = (valeur: string | readonly string[]): readonly string[] =>
   [valeur]
@@ -197,6 +199,13 @@ const elements = (valeur: string | readonly string[]): readonly string[] =>
     .map((element) => element.trim())
     .filter((element) => element !== '')
 
+const enListe = (
+  cle: string,
+  valeur: string | readonly string[],
+  textes: readonly string[],
+): string | undefined =>
+  textes.includes(cle) ? [valeur].flat().at(0) : elements(valeur).join(',')
+
 const enListes = (
   parametres: ParametresBruts,
   textes: readonly string[],
@@ -204,11 +213,7 @@ const enListes = (
   Object.fromEntries(
     Object.entries(parametres).map(([cle, valeur]) => [
       cle,
-      valeur === undefined
-        ? undefined
-        : textes.includes(cle)
-          ? [valeur].flat().at(0)
-          : elements(valeur).join(','),
+      valeur === undefined ? undefined : enListe(cle, valeur, textes),
     ]),
   )
 
@@ -351,7 +356,10 @@ export const composerLEtat = <const Fs extends readonly PieceQuelconque[]>(
     charger,
     adresse,
     requete: (valeurs: object): string =>
-      serialiser(enBrutes(valeurs) as never).replace(/^\?/, ''),
+      serialiser(enBrutes(valeurs) as never).replace(
+        POINT_D_INTERROGATION_INITIAL,
+        '',
+      ),
     parametresDe: (valeurs: object): Readonly<Record<string, string>> =>
       Object.fromEntries(
         new URLSearchParams(serialiser(enBrutes(valeurs) as never)),

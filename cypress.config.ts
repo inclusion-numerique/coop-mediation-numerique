@@ -3,6 +3,8 @@ import cypressSplit from 'cypress-split'
 import { taskManager } from './e2e/support/task-manager'
 import { cypressProjectId } from './src/configuration/projet'
 
+const PORT_PAR_DEFAUT_DU_SERVEUR = 3000
+
 const cheminLitteral = (chemin: string): string =>
   chemin.replace(/[()[\]]/g, '\\$&')
 
@@ -44,7 +46,7 @@ export default defineConfig({
     },
     baseUrl:
       process.env['CYPRESS_BASE_URL'] ??
-      `http://localhost:${process.env.PORT ?? 3000}`,
+      `http://localhost:${process.env.PORT ?? PORT_PAR_DEFAUT_DU_SERVEUR}`,
     chromeWebSecurity: false,
   },
 })

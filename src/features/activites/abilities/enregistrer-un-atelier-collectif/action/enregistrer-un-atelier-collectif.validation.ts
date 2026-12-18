@@ -15,6 +15,8 @@ import {
 } from '../../../domain'
 import type { SaisieCollective } from '../domain'
 
+const NOMBRE_MAXIMAL_DE_PARTICIPANTS_SUIVIS = 1000
+
 const nombre = z.coerce
   .number<number>()
   .int('Veuillez renseigner un nombre entier')
@@ -33,7 +35,10 @@ export const EnregistrerUnAtelierCollectifValidation = z
     ...saisieDeMediation,
     titreAtelier: TexteCourt.nullish(),
     niveau: NiveauDAtelier.schema.nullish(),
-    participants: z.array(z.guid()).max(1_000).default([]),
+    participants: z
+      .array(z.guid())
+      .max(NOMBRE_MAXIMAL_DE_PARTICIPANTS_SUIVIS)
+      .default([]),
     participantsAnonymes: z.object({
       total: nombre,
       dejaAccompagnes: nombre,
@@ -83,7 +88,9 @@ export const EnregistrerUnAtelierCollectifValidation = z
       return z.NEVER
     }
     // Stryker disable next-line ConditionalExpression: les erreurs déjà signalées font échouer la validation
-    if (commun === null) return z.NEVER
+    if (commun === null) {
+      return z.NEVER
+    }
     return {
       ...commun,
       titre: TitreDAtelier.safe(saisie.titreAtelier ?? ''),

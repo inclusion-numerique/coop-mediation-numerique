@@ -55,7 +55,7 @@ const ListCard = ({
         <div className="fr-flex fr-flex-wrap fr-align-items-center fr-justify-content-start fr-text--sm fr-text--medium fr-mb-0">
           {contentBottom}
         </div>
-        {!!footer && footer}
+        {Boolean(footer) && footer}
       </div>
     </div>
     <div className="fr-text--sm fr-text-mention--grey fr-mb-0 fr-col-12 fr-col-lg-3 fr-flex fr-justify-content-end fr-align-items-center">

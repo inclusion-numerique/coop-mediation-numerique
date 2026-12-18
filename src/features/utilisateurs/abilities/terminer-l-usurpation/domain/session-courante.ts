@@ -30,8 +30,11 @@ export type SessionRendue = {
 export const usurpateurARetrouver = ({
   usurpation,
 }: SessionCourante): Result<UtilisateurId, EchecDeTerminerLUsurpation> => {
-  if (usurpation._tag === 'Aucune') return failure(AucuneUsurpationEnCours())
-  if (usurpation.usurpateurRole !== 'Admin')
+  if (usurpation._tag === 'Aucune') {
+    return failure(AucuneUsurpationEnCours())
+  }
+  if (usurpation.usurpateurRole !== 'Admin') {
     return failure(UsurpateurNonAdministrateur())
+  }
   return success(usurpation.usurpateurId)
 }

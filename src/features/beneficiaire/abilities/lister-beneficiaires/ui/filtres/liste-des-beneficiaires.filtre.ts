@@ -4,6 +4,7 @@ import {
   composerLEtat,
   pagination,
   rechercheLibre,
+  TAILLES_DE_PAGE_COURANTES,
   triParmi,
 } from '@/libraries/etat-d-url'
 import type { ColonneTriableDesBeneficiaires } from '../../domain/liste-des-beneficiaires'
@@ -18,7 +19,7 @@ export const colonnesTriablesDesBeneficiaires = [
 ] as const satisfies readonly ColonneTriableDesBeneficiaires[]
 
 export const paginationDesBeneficiaires = pagination({
-  lignes: [10, 20, 50, 100],
+  lignes: TAILLES_DE_PAGE_COURANTES,
   parDefaut: 20,
 })
 

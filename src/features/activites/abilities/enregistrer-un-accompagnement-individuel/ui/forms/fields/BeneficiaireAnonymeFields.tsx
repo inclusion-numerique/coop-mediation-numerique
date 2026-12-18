@@ -1,10 +1,5 @@
-import Button from '@codegouvfr/react-dsfr/Button'
 import { formOptions } from '@tanstack/react-form'
 import type { CraIndividuelData } from '@/features/activites/abilities/enregistrer-un-accompagnement-individuel/ui/forms/cra-individuel.validation'
-import {
-  CommuneComboBox,
-  CommuneOptions,
-} from '@/features/activites/ui/forms/saisie/commune-combo-box.form-options'
 import type {
   Genre,
   StatutSocial,
@@ -13,7 +8,7 @@ import type {
 import type { DefaultValues } from '@/libraries/formulaire'
 import { withForm } from '@/libraries/formulaire/hooks'
 import type { SelectOption } from '@/libraries/ui'
-import { Options } from '@/libraries/ui/primitives'
+import { CommuneDeResidenceField } from './CommuneDeResidenceField'
 
 const valeursDuFormulaire: DefaultValues<CraIndividuelData> & {
   mediateurId: string
@@ -67,61 +62,11 @@ export const BeneficiaireAnonymeFields = withForm({
             />
           )}
         </form.AppField>
-        <form.AppField name="beneficiaire.communeResidence">
-          {(field) => (
-            <field.ComboBox isPending={isPending} {...CommuneComboBox}>
-              {({
-                getLabelProps,
-                getInputProps,
-                setInputValue,
-                getToggleButtonProps,
-                ...options
-              }) => (
-                <div className="fr-mb-12v">
-                  <field.Input
-                    addonEnd={
-                      <Button
-                        title="Voir la liste des communes"
-                        aria-label="Voir la liste des communes"
-                        className="fr-border-left-0 fr-py-7v fr-pl-4v"
-                        style={{ width: 56, maxWidth: 56, minWidth: 56 }}
-                        iconId="fr-icon-search-line"
-                        {...getToggleButtonProps({ type: 'button' })}
-                      />
-                    }
-                    addinEnd={
-                      field.state.value != null && (
-                        <Button
-                          title="Désélectionner la commune"
-                          aria-label="Désélectionner la commune"
-                          type="button"
-                          iconId="fr-icon-close-line"
-                          priority="tertiary no outline"
-                          className="fr-mr-2v"
-                          onClick={() => {
-                            field.setValue(null)
-                            setInputValue('')
-                          }}
-                        />
-                      )
-                    }
-                    isPending={isPending}
-                    isConnected={false}
-                    nativeLabelProps={getLabelProps()}
-                    classes={{ nativeInputOrTextArea: 'fr-input--tall' }}
-                    nativeInputProps={{
-                      ...getInputProps(),
-                      placeholder:
-                        'Rechercher une commune par son nom ou son code postal',
-                    }}
-                    label="Commune de résidence du bénéficiaire"
-                  />
-                  <Options {...options} {...CommuneOptions} />
-                </div>
-              )}
-            </field.ComboBox>
-          )}
-        </form.AppField>
+        <CommuneDeResidenceField
+          form={form}
+          fields={{ communeResidence: 'beneficiaire.communeResidence' }}
+          isPending={isPending}
+        />
         <form.AppField name="beneficiaire.genre">
           {(field) => (
             <field.RadioButtons

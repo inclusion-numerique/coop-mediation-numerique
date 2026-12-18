@@ -2,15 +2,21 @@ import { prismaClient } from '@/configuration/prisma'
 import { UtilisateurId } from '@/features/utilisateurs/domain'
 import { enPosteWhere } from '@/features/utilisateurs/implementations/prisma/conseiller-numerique-en-poste.where'
 import type { Prisma } from '@/generated/prisma/client'
+import { MILLISECONDES_PAR_JOUR } from '@/libraries/date'
 
-const UN_JOUR = 24 * 60 * 60 * 1000
+const ANCIENNETE_MINIMALE_DE_L_INSCRIPTION_EN_JOURS = 30
 
 const doubleRoleInscritDepuis = (maintenant: Date): Prisma.UserWhereInput => ({
   role: 'User',
   deleted: null,
   mediateur: { isNot: null },
   coordinateur: { isNot: null },
-  inscriptionValidee: { lte: new Date(maintenant.getTime() - 30 * UN_JOUR) },
+  inscriptionValidee: {
+    lte: new Date(
+      maintenant.getTime() -
+        ANCIENNETE_MINIMALE_DE_L_INSCRIPTION_EN_JOURS * MILLISECONDES_PAR_JOUR,
+    ),
+  },
 })
 
 const coordinateurDuDispositif: Prisma.UserWhereInput = {

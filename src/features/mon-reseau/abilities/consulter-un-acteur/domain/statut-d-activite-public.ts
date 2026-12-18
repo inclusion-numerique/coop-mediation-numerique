@@ -15,7 +15,9 @@ export const statutDActivitePublic = (
   derniere: DerniereActivite,
   maintenant: Date,
 ): StatutDActivitePublic => {
-  if (derniere._tag === 'Jamais') return { _tag: 'JamaisActif' }
+  if (derniere._tag === 'Jamais') {
+    return { _tag: 'JamaisActif' }
+  }
   return derniere.date > subDays(maintenant, SEUIL_D_INACTIVITE_EN_JOURS)
     ? { _tag: 'Actif' }
     : { _tag: 'InactifDepuis', derniereActivite: derniere.date }

@@ -16,17 +16,17 @@ export type AiguillageWebhook<T> = {
 
 export const aiguillerNotificationWebhook =
   <T>({ traiterRdv, traiterUsager, journaliser }: AiguillageWebhook<T>) =>
-  async (notification: NotificationWebhook): Promise<T | null> => {
+  (notification: NotificationWebhook): Promise<T | null> => {
     if (notification._tag === 'ignoree') {
       journaliser(`modèle non traité : ${notification.modele}`)
-      return null
+      return Promise.resolve(null)
     }
 
     if (notification._tag === 'nonDatee') {
       journaliser(
         `notification ${notification.modele} ignorée : payloadInexploitable`,
       )
-      return null
+      return Promise.resolve(null)
     }
 
     journaliser(`traitement d'une notification ${notification._tag}`)

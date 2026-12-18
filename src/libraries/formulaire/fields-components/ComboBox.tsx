@@ -7,7 +7,7 @@ import {
 } from '@/libraries/ui/primitives'
 import { useFieldContext } from '../form-context'
 
-export type ComboBoxData<TItem, TPayload = {}> = ComboBoxBaseData<
+export type ComboBoxData<TItem, TPayload = object> = ComboBoxBaseData<
   TItem,
   TPayload
 > & {
@@ -49,7 +49,9 @@ export const ComboBox = <TItem, TPayload extends object>(
   const valeurVide = (comboBoxProps.resetValue ?? null) as TItem
 
   const appendValue = (value: TItem, values: TItem[]): void => {
-    if (values.some(alreadyExist(comboBoxProps)(value))) return
+    if (values.some(alreadyExist(comboBoxProps)(value))) {
+      return
+    }
     setValue([...values, value] as TItem)
   }
 
@@ -121,7 +123,9 @@ export const ComboBox = <TItem, TPayload extends object>(
                 setItems(comboBoxProps.defaultItems ?? [])
                 return
               }
-              if (isEqual(state.value ?? null, valeurVide)) return
+              if (isEqual(state.value ?? null, valeurVide)) {
+                return
+              }
               setValue(valeurVide)
             }
 
@@ -130,19 +134,27 @@ export const ComboBox = <TItem, TPayload extends object>(
               onFocusCapture: resetItemsToDefault,
               onClick: (e: MouseEvent<HTMLInputElement>) => {
                 resetItemsToDefault()
-                if (aUneValeur) e.currentTarget.select()
+                if (aUneValeur) {
+                  e.currentTarget.select()
+                }
               },
               onInput: () => {
-                if (isMultipleSelection) return
+                if (isMultipleSelection) {
+                  return
+                }
                 setSuivi({ ...suivi, saisieEnCours: true })
                 setValue(valeurVide)
               },
               onBlur: () => {
                 setMeta({ ...state.meta, isBlurred: true })
-                if (isMultipleSelection) setItems([])
+                if (isMultipleSelection) {
+                  setItems([])
+                }
               },
               onKeyDown: (e: KeyboardEvent<HTMLInputElement>): void => {
-                if (e.key !== 'Enter' || highlightedItem == null) return
+                if (e.key !== 'Enter' || highlightedItem == null) {
+                  return
+                }
                 isMultipleSelection
                   ? appendValue(highlightedItem, selection)
                   : setValue(highlightedItem)
@@ -157,7 +169,9 @@ export const ComboBox = <TItem, TPayload extends object>(
             getItemProps({
               onClick: () => {
                 const item = options?.item
-                if (item == null) return
+                if (item == null) {
+                  return
+                }
                 isMultipleSelection
                   ? appendValue(item, selection)
                   : setValue(item)

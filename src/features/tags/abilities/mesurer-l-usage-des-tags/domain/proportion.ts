@@ -1,3 +1,4 @@
+import { POURCENTAGE_DE_L_ENSEMBLE } from '@/libraries/proportions'
 import type { Effectif } from '../../../domain'
 import { Pourcentage } from './pourcentage'
 
@@ -12,6 +13,11 @@ export const proportion = (
 ): Proportion => ({
   effectif,
   pourcentage: Pourcentage(
-    ensemble === 0 ? 0 : Math.min(100, Math.round((effectif / ensemble) * 100)),
+    ensemble === 0
+      ? 0
+      : Math.min(
+          POURCENTAGE_DE_L_ENSEMBLE,
+          Math.round((effectif / ensemble) * POURCENTAGE_DE_L_ENSEMBLE),
+        ),
   ),
 })

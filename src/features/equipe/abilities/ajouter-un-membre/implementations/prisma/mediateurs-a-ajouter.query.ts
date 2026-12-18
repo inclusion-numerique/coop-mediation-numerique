@@ -12,6 +12,8 @@ import {
 import { facultative } from '../../../../implementations/prisma/lue.transfer'
 import type { EquipeAComplementer, MediateurAAjouter } from '../../domain'
 
+const ESPACES = /\s+/
+
 const LIMITE = 20
 
 const correspondA = (mot: string): Prisma.UserWhereInput => ({
@@ -30,7 +32,9 @@ export const mediateursAAjouter = async ({
   readonly recherche: string
 }): Promise<readonly MediateurAAjouter[]> => {
   const equipe = CoordinateurId.safe(coordinateurId)
-  if (equipe === null) return []
+  if (equipe === null) {
+    return []
+  }
 
   const trouves = await prismaClient.mediateur.findMany({
     where: {
@@ -38,7 +42,7 @@ export const mediateursAAjouter = async ({
       user: {
         deleted: null,
         AND: recherche
-          .split(/\s+/)
+          .split(ESPACES)
           .filter((mot) => mot !== '')
           .map(correspondA),
       },
@@ -77,7 +81,9 @@ export const equipeAComplementer = async (
   utilisateurId: string,
 ): Promise<EquipeAComplementer | null> => {
   const id = UtilisateurId.safe(utilisateurId)
-  if (id === null) return null
+  if (id === null) {
+    return null
+  }
 
   const coordinateur = await prismaClient.user.findUnique({
     where: { id },
@@ -90,7 +96,9 @@ export const equipeAComplementer = async (
     },
   })
 
-  if (coordinateur?.coordinateur == null) return null
+  if (coordinateur?.coordinateur == null) {
+    return null
+  }
 
   return {
     coordinateurId: CoordinateurId(coordinateur.coordinateur.id),

@@ -89,7 +89,9 @@ type PortefeuilleSeme = {
 }
 
 export const portefeuilleSeme = (): PortefeuilleSeme => {
-  if (!contexte.portefeuille) throw new Error('Aucun portefeuille semé')
+  if (!contexte.portefeuille) {
+    throw new Error('Aucun portefeuille semé')
+  }
   return contexte.portefeuille
 }
 
@@ -136,7 +138,9 @@ export const beneficiaireDUnAutreMediateur = async (): Promise<string> =>
 After(async () => {
   const semé = contexte.portefeuille
   contexte.portefeuille = undefined
-  if (!semé) return
+  if (!semé) {
+    return
+  }
 
   await prismaClient.beneficiaire.deleteMany({
     where: { mediateurId: semé.mediateurId },

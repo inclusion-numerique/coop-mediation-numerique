@@ -68,7 +68,9 @@ export const CreerLieuActiviteFormValidation = z
     const parsed = CreerLieuActiviteValidation.safeParse(
       donneesDeCreation(value),
     )
-    if (parsed.success) return
+    if (parsed.success) {
+      return
+    }
     context.issues.push(
       ...parsed.error.issues.map(({ path, message }) => ({
         code: 'custom' as const,

@@ -31,21 +31,23 @@ export type SuggestionsAffichees = {
 
 const identite = (
   provenance: ProvenanceDeSuggestion,
-): Pick<SuggestionAffichee, 'id' | 'structures' | 'source'> =>
-  provenance._tag === 'Coop'
+): Pick<SuggestionAffichee, 'id' | 'structures' | 'source'> => {
+  if (provenance._tag === 'Coop') {
+    return {
+      id: `structure_${provenance.lieuId}`,
+      structures: [{ id: provenance.lieuId }],
+      source: 'structure_locale',
+    }
+  }
+  return provenance._tag === 'Cartographie'
     ? {
-        id: `structure_${provenance.lieuId}`,
-        structures: [{ id: provenance.lieuId }],
-        source: 'structure_locale',
+        id: provenance.identifiant,
+        structures:
+          provenance.lieuCoop == null ? [] : [{ id: provenance.lieuCoop }],
+        source: 'cartographie_nationale',
       }
-    : provenance._tag === 'Cartographie'
-      ? {
-          id: provenance.identifiant,
-          structures:
-            provenance.lieuCoop == null ? [] : [{ id: provenance.lieuCoop }],
-          source: 'cartographie_nationale',
-        }
-      : { id: `api_${provenance.siret}`, structures: [], source: 'api' }
+    : { id: `api_${provenance.siret}`, structures: [], source: 'api' }
+}
 
 export const suggestionAffichee = ({
   provenance,

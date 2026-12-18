@@ -12,7 +12,9 @@ export const serializeApiRequestParams = (
         const filtered = value.filter(
           (item) => item !== undefined && item !== null,
         )
-        if (filtered.length === 0) return []
+        if (filtered.length === 0) {
+          return []
+        }
         const joined = filtered
           .map((item) => encodeURIComponent(String(item)))
           .join(',')
