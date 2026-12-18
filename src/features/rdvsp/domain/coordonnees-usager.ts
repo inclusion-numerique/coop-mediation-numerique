@@ -21,39 +21,28 @@ export type CoordonneesBrutes = {
   readonly nomDeCommune: string | null
 }
 
-const siPresent =
-  <T>(construire: { safe(valeur: string | null): T | null }) =>
-  (valeur: string | null): T | null =>
-    construire.safe(valeur)
-
 const communeDe = ({
   codeInsee,
   codePostal,
   nomDeCommune,
 }: CoordonneesBrutes): CommuneUsager | null => {
-  const code = siPresent(CodeInseeExterne)(codeInsee)
+  const code = CodeInseeExterne.safe(codeInsee)
   return code === null
     ? null
     : {
         codeInsee: code,
-        codePostal: siPresent(CodePostalExterne)(codePostal),
-        nom: siPresent(NomDeCommuneExterne)(nomDeCommune),
+        codePostal: CodePostalExterne.safe(codePostal),
+        nom: NomDeCommuneExterne.safe(nomDeCommune),
       }
 }
 
 export const coordonneesDeLUsager = (
   brutes: CoordonneesBrutes,
 ): CoordonneesUsager => ({
-  adresse: siPresent(AdresseExterne)(brutes.adresse),
-  complementAdresse: siPresent(ComplementAdresseExterne)(
-    brutes.complementAdresse,
-  ),
-  numeroAllocataire: siPresent(NumeroAllocataireExterne)(
-    brutes.numeroAllocataire,
-  ),
-  caisseAffiliation: siPresent(CaisseAffiliationExterne)(
-    brutes.caisseAffiliation,
-  ),
-  nomNaissance: siPresent(NomExterne)(brutes.nomNaissance),
+  adresse: AdresseExterne.safe(brutes.adresse),
+  complementAdresse: ComplementAdresseExterne.safe(brutes.complementAdresse),
+  numeroAllocataire: NumeroAllocataireExterne.safe(brutes.numeroAllocataire),
+  caisseAffiliation: CaisseAffiliationExterne.safe(brutes.caisseAffiliation),
+  nomNaissance: NomExterne.safe(brutes.nomNaissance),
   commune: communeDe(brutes),
 })
