@@ -119,4 +119,19 @@ describe('la validation du formulaire de création', () => {
       },
     ])
   })
+
+  it('refuse de publier sur la cartographie un lieu sans service', () => {
+    expect(
+      CreerLieuActiviteFormValidation.safeParse({
+        ...complet,
+        visiblePourCartographieNationale: true,
+      }).error?.issues,
+    ).toMatchObject([
+      {
+        path: ['services'],
+        message:
+          'Au moins un service doit être renseigné pour que le lieu d’activité soit visible sur la cartographie.',
+      },
+    ])
+  })
 })
