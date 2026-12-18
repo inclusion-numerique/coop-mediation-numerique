@@ -149,6 +149,7 @@ A failed action returns only a code, never a text (ADR 0028): the domain error's
 - The log (`journal` from `@/configuration/telemetry/serveur`) writes JSON lines to stdout with pino in production, to the console in development, nowhere in CI. Server actions and jobs log through it, never through `console`; an entry carries an event name and closed attributes (failure code, duration), never an input, a name or an e-mail address.
 - `src/proxy.ts` keeps the platform's `x-request-id` when it is well formed, otherwise generates one; server actions put it in the log entries (`requestId`) and in the Sentry tag `request_id`, as `onRequestError` does. What is captured and how to query it is in `docs/exploitation/observabilite.md`.
 - Tests never mock modules nor spy on calls: inject hand-written dependencies and assert on results.
+- Audience events: features measure through the neutral `mesurer` of `@/libraries/nextjs/mesure`, typed by a closed union in a presenter; the root layout binds it to Matomo from `configuration/telemetry`, whose catalogue (`event-tracker/evenements-mesures.ts`) refuses any category, action, name or value outside closed lists. Never send a name, an e-mail, an identifier, a typed input or free text; stories show what is sent with `MesureTemoin`. The events are listed in `docs/exploitation/observabilite.md`.
 
 ### Client/Server Components
 
