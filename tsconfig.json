@@ -11,6 +11,7 @@
     "exactOptionalPropertyTypes": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
+    "noUnusedLocals": true,
     "noEmit": true,
     "esModuleInterop": true,
     "moduleResolution": "bundler",
