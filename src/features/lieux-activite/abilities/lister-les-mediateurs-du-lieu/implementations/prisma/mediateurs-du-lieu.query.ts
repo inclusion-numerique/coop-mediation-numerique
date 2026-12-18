@@ -1,10 +1,8 @@
 import { prismaClient } from '@/configuration/prisma'
 import type { LieuId } from '../../../../domain/identifiants/lieu-id'
 import type { MediateurDuLieu } from '../../domain'
-import {
-  mediateurDuLieuSelect,
-  versMediateurDuLieu,
-} from './mediateur-du-lieu.transfer'
+import { mediateurDuLieuSelect } from './mediateur-du-lieu.select'
+import { versMediateurDuLieu } from './mediateur-du-lieu.transfer'
 
 export const listerLesMediateursDuLieu = async (
   lieuId: LieuId,

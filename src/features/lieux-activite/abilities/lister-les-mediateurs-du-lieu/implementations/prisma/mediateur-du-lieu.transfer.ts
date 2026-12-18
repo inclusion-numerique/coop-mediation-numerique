@@ -1,4 +1,3 @@
-import type { Prisma } from '@/generated/prisma/client'
 import {
   DEPARTEMENT_PAR_DEFAUT,
   departementDeLActeur,
@@ -8,6 +7,7 @@ import { nomAffiche } from '@/libraries/nom-affiche'
 import { MediateurId } from '../../../../domain/identifiants/mediateur-id'
 import { RattachementId } from '../../../../domain/identifiants/rattachement-id'
 import { UtilisateurId } from '../../../../domain/identifiants/utilisateur-id'
+import { siPresent } from '../../../../domain/saisie/saisie'
 import {
   type CoordinateurDuMediateur,
   Courriel,
@@ -16,72 +16,7 @@ import {
   NombreDeLieux,
   profilDuMediateur,
 } from '../../domain'
-
-const identiteSelect = {
-  id: true,
-  firstName: true,
-  lastName: true,
-  name: true,
-  email: true,
-} satisfies Prisma.UserSelect
-
-export const mediateurDuLieuSelect = (lieuId: string) =>
-  ({
-    id: true,
-    mediateur: {
-      select: {
-        id: true,
-        user: {
-          select: {
-            ...identiteSelect,
-            personneMain: {
-              select: {
-                conseillerNumeriqueEnPoste: { select: { personneId: true } },
-              },
-            },
-            coordinateur: { select: { id: true } },
-          },
-        },
-        coordinations: {
-          where: {
-            suppression: null,
-            coordinateur: {
-              user: { deleted: null, inscriptionValidee: { not: null } },
-            },
-          },
-          select: {
-            coordinateur: {
-              select: {
-                user: {
-                  select: {
-                    ...identiteSelect,
-                    personneMain: {
-                      select: {
-                        employeuseActuelle: { select: { codeInsee: true } },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-        _count: {
-          select: { enActivite: { where: { suppression: null, fin: null } } },
-        },
-        activites: {
-          take: 1,
-          orderBy: { date: 'desc' },
-          where: { structureId: lieuId, suppression: null },
-          select: { date: true },
-        },
-      },
-    },
-  }) satisfies Prisma.MediateurEnActiviteSelect
-
-export type LigneMediateurDuLieu = Prisma.MediateurEnActiviteGetPayload<{
-  select: ReturnType<typeof mediateurDuLieuSelect>
-}>
+import type { LigneMediateurDuLieu } from './mediateur-du-lieu.select'
 
 type LigneCoordinateur =
   LigneMediateurDuLieu['mediateur']['coordinations'][number]['coordinateur']['user']
@@ -108,8 +43,8 @@ const departementDuCoordinateur = (
   personneMain: LigneCoordinateur['personneMain'],
 ): CodeDepartement =>
   departementDeLActeur({
-    employeuse: CodeInsee.safe(
-      personneMain?.employeuseActuelle?.codeInsee ?? '',
+    employeuse: siPresent(CodeInsee.safe)(
+      personneMain?.employeuseActuelle?.codeInsee,
     ),
     lieux: [],
   }) ?? DEPARTEMENT_PAR_DEFAUT
