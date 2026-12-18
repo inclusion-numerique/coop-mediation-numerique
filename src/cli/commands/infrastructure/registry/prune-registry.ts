@@ -18,6 +18,8 @@ import {
   webAppImagePrefix,
 } from './scaleway-registry'
 
+const BRANCHES_PAR_PAGE = 100
+
 const permanentBranches = ['main', 'dev']
 
 type Removal =
@@ -35,11 +37,11 @@ const remoteBranches = async (
   const { data } = await octokit.rest.repos.listBranches({
     owner,
     repo,
-    per_page: 100,
+    per_page: BRANCHES_PAR_PAGE,
     page,
   })
   const all = [...collected, ...data.map(({ name }) => name)]
-  return data.length < 100 ? all : remoteBranches(page + 1, all)
+  return data.length < BRANCHES_PAR_PAGE ? all : remoteBranches(page + 1, all)
 }
 
 const tagsToRemove = async (

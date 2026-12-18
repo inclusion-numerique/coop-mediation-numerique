@@ -1,3 +1,4 @@
+import { MILLISECONDES_PAR_HEURE } from '@/libraries/date'
 import { failure, type Result, success } from '@/libraries/result'
 import { InvitationDejaTraitee, RelanceTropRecente } from '../errors'
 import type { MediateurId } from '../identifiants/mediateur-id'
@@ -40,7 +41,7 @@ export const exigerEnAttente = (
     ? success(invitation)
     : failure(InvitationDejaTraitee(invitation.reference, invitation.statut))
 
-const DELAI_ENTRE_DEUX_ENVOIS_EN_MS = 60 * 60 * 1000
+const DELAI_ENTRE_DEUX_ENVOIS_EN_MS = MILLISECONDES_PAR_HEURE
 
 const dernierEnvoi = (invitation: InvitationEnAttente): Date =>
   invitation.renvoyeeLe ?? invitation.envoyeeLe

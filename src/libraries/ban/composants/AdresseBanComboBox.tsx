@@ -2,12 +2,13 @@ import type { AdresseBanData } from '@/libraries/adresse'
 import { searchAdresses, siIndisponible } from '@/libraries/ban/api-adresse'
 import { banFeatureToAdresseBanData } from '@/libraries/ban/ban-feature-to-adresse-ban-data'
 import type { ComboBoxData } from '@/libraries/formulaire/fields-components'
+import { RECHERCHE_MIN_LENGTH } from '@/libraries/saisie'
 import type { OptionsData } from '@/libraries/ui/primitives'
 
 const loadSuggestions = async (
   input: string,
 ): Promise<{ items: AdresseBanData[] }> => {
-  if (input.trim().length < 3) {
+  if (input.trim().length < RECHERCHE_MIN_LENGTH) {
     return { items: [] }
   }
 

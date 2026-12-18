@@ -1,6 +1,7 @@
 import { prismaClient } from '@/configuration/prisma'
 import { santeDuCompte } from '@/features/rdvsp/domain/compte/sante-compte'
 import { compteRdvToDomain } from '@/features/rdvsp/implementations/prisma/compte-rdv.transfer'
+import { MILLISECONDES_PAR_SECONDE } from '@/libraries/date'
 import type { ComptesAdministres } from '../../domain/comptes-administres'
 
 export const comptesRdv = async (): Promise<ComptesAdministres> => {
@@ -88,7 +89,7 @@ export const comptesRdv = async (): Promise<ComptesAdministres> => {
               ? Math.round(
                   (lastSyncRaw.ended.getTime() -
                     lastSyncRaw.started.getTime()) /
-                    1000,
+                    MILLISECONDES_PAR_SECONDE,
                 )
               : null,
           }

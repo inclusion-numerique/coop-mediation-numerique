@@ -1,5 +1,8 @@
 import { parse } from 'libpg-query'
 
+const RANG_DU_NOEUD_QUI_TYPE = -3
+const LONGUEUR_MAXIMALE_D_UN_EXTRAIT = 160
+
 export type EcritureDansMain = {
   readonly ligne: number
   readonly instruction: string
@@ -58,7 +61,7 @@ const lectureDeTable = (chemin: Chemin): boolean =>
 const typeDeColonneOuConversion = (chemin: Chemin): boolean =>
   chemin.at(-1) === 'names' &&
   chemin.at(-2) === 'typeName' &&
-  NOEUDS_QUI_TYPENT.has(String(chemin.at(-3)))
+  NOEUDS_QUI_TYPENT.has(String(chemin.at(RANG_DU_NOEUD_QUI_TYPE)))
 
 const mentionInterdite = (noeud: Noeud, chemin: Chemin): boolean =>
   (estTableDeMain(noeud) && !lectureDeTable(chemin)) ||
@@ -126,7 +129,7 @@ const texteDe = (
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/;$/, '')
-    .slice(0, 160)
+    .slice(0, LONGUEUR_MAXIMALE_D_UN_EXTRAIT)
 
 const instructionsDe = async (
   sql: string,

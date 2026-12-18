@@ -1,10 +1,11 @@
 import { getServerBaseUrl } from '@/configuration/projet/serveur'
+import { SECONDES_PAR_JOUR, SECONDES_PAR_MINUTE } from '@/libraries/date'
 
 export const ID_TOKEN = 'proconnect-id-token'
 export const DECONNEXION_EN_COURS = 'proconnect-deconnexion'
 
-const TRENTE_JOURS_EN_SECONDES = 30 * 24 * 60 * 60
-const DIX_MINUTES_EN_SECONDES = 10 * 60
+const CONSERVATION_DE_L_ID_TOKEN_EN_JOURS = 30
+const DUREE_DE_LA_DECONNEXION_EN_MINUTES = 10
 
 const reserveAuServeur = () =>
   ({
@@ -16,10 +17,10 @@ const reserveAuServeur = () =>
 
 export const cookieDeLIdToken = () => ({
   ...reserveAuServeur(),
-  maxAge: TRENTE_JOURS_EN_SECONDES,
+  maxAge: CONSERVATION_DE_L_ID_TOKEN_EN_JOURS * SECONDES_PAR_JOUR,
 })
 
 export const cookieDeLaDeconnexion = () => ({
   ...reserveAuServeur(),
-  maxAge: DIX_MINUTES_EN_SECONDES,
+  maxAge: DUREE_DE_LA_DECONNEXION_EN_MINUTES * SECONDES_PAR_MINUTE,
 })

@@ -1,0 +1,1 @@
+export const POURCENTAGE_DE_L_ENSEMBLE = 100

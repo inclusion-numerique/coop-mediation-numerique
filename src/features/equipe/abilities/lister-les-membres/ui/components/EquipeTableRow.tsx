@@ -6,6 +6,8 @@ import type { LigneEquipe } from '../../../../domain'
 import type { LigneAffichee } from '../presenters/lister-les-membres.presenter'
 import { BadgeActivite } from './BadgeActivite'
 
+const LONGUEUR_AFFICHEE_DE_L_ADRESSE = 30
+
 const largeurMaximale = { maxWidth: 300 }
 
 const Icone = ({ icone }: Pick<LigneAffichee, 'icone'>) => {
@@ -54,7 +56,9 @@ const Email = ({ email }: Pick<LigneAffichee, 'email'>) =>
     '/'
   ) : (
     <span className="fr-position-relative fr-index-10" title={email}>
-      {email.length > 30 ? `${email.slice(0, 30)}…` : email}
+      {email.length > LONGUEUR_AFFICHEE_DE_L_ADRESSE
+        ? `${email.slice(0, LONGUEUR_AFFICHEE_DE_L_ADRESSE)}…`
+        : email}
     </span>
   )
 

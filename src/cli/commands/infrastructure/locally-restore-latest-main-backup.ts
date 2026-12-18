@@ -10,6 +10,18 @@ import { prismaClient } from '@/configuration/prisma'
 import { createVarDirectory, varDirectory } from '@/libraries/chemins'
 import { output } from '@/libraries/console'
 
+import {
+  MILLISECONDES_PAR_SECONDE,
+  SECONDES_PAR_HEURE,
+  SECONDES_PAR_MINUTE,
+} from '@/libraries/date'
+import { OCTETS_PAR_MIO } from '@/libraries/nombre'
+import { POURCENTAGE_DE_L_ENSEMBLE } from '@/libraries/proportions'
+
+const ATTENTE_ENTRE_DEUX_VERIFICATIONS_DE_L_EXPORT_EN_MS = 3000
+const INTERVALLE_D_AFFICHAGE_DE_LA_PROGRESSION_EN_MS = 500
+const SORTIE_MAXIMALE_DE_PG_RESTORE_EN_MIO = 10
+
 const exec = promisify(callbackExec)
 
 // Depuis la bascule de la prod sur la base de l'Entrepôt, le schéma `coop` cohabite avec les
@@ -88,16 +100,18 @@ const formatBytes = (bytes: number): string => {
 }
 
 const formatDuration = (seconds: number): string => {
-  if (seconds < 60) {
+  if (seconds < SECONDES_PAR_MINUTE) {
     return `${Math.round(seconds)}s`
   }
-  if (seconds < 3600) {
-    const minutes = Math.floor(seconds / 60)
-    const secs = Math.round(seconds % 60)
+  if (seconds < SECONDES_PAR_HEURE) {
+    const minutes = Math.floor(seconds / SECONDES_PAR_MINUTE)
+    const secs = Math.round(seconds % SECONDES_PAR_MINUTE)
     return `${minutes}m ${secs}s`
   }
-  const hours = Math.floor(seconds / 3600)
-  const minutes = Math.floor((seconds % 3600) / 60)
+  const hours = Math.floor(seconds / SECONDES_PAR_HEURE)
+  const minutes = Math.floor(
+    (seconds % SECONDES_PAR_HEURE) / SECONDES_PAR_MINUTE,
+  )
   return `${hours}h ${minutes}m`
 }
 
@@ -247,7 +261,7 @@ const exportTermine = async (
     throw new Error('Timeout waiting for backup export')
   }
   await new Promise((resolve) => {
-    setTimeout(resolve, 3000)
+    setTimeout(resolve, ATTENTE_ENTRE_DEUX_VERIFICATIONS_DE_L_EXPORT_EN_MS)
   })
   const statusResponse =
     await getAvecNouvellesTentatives<ScalewayDatabaseBackup>(
@@ -286,18 +300,24 @@ const exportAndDownloadBackup = async (
 
   const afficherLaProgression = () => {
     const downloadedBytes = writeStream.bytesWritten
-    const elapsedSeconds = (Date.now() - startTime) / 1000
+    const elapsedSeconds = (Date.now() - startTime) / MILLISECONDES_PAR_SECONDE
     const speed = downloadedBytes / elapsedSeconds
     const remainingBytes = totalSize - downloadedBytes
     const estimatedRemaining = remainingBytes / speed
-    const percentage = ((downloadedBytes / totalSize) * 100).toFixed(1)
+    const percentage = (
+      (downloadedBytes / totalSize) *
+      POURCENTAGE_DE_L_ENSEMBLE
+    ).toFixed(1)
 
     process.stdout.write(
       `\r  ${formatBytes(downloadedBytes)} / ${formatBytes(totalSize)} (${percentage}%) - ${formatBytes(speed)}/s - ${formatDuration(estimatedRemaining)} remaining`,
     )
   }
 
-  const progression = setInterval(afficherLaProgression, 500)
+  const progression = setInterval(
+    afficherLaProgression,
+    INTERVALLE_D_AFFICHAGE_DE_LA_PROGRESSION_EN_MS,
+  )
 
   downloadResponse.data.pipe(writeStream)
 
@@ -305,7 +325,7 @@ const exportAndDownloadBackup = async (
     writeStream.on('finish', () => {
       clearInterval(progression)
       const downloadedBytes = writeStream.bytesWritten
-      const totalTime = (Date.now() - startTime) / 1000
+      const totalTime = (Date.now() - startTime) / MILLISECONDES_PAR_SECONDE
       const avgSpeed = downloadedBytes / totalTime
       process.stdout.write('\n')
       output(
@@ -457,7 +477,7 @@ const restoreEntrepotBackup = async (
   const restoreStderr = await exec(
     `pg_restore --no-owner --no-acl ${schemaFlags} -d "${databaseUrl}" "${entrepotBackupFile}"`,
     {
-      maxBuffer: 10 * 1024 * 1024,
+      maxBuffer: SORTIE_MAXIMALE_DE_PG_RESTORE_EN_MIO * OCTETS_PAR_MIO,
     },
   ).then(
     ({ stderr }) => stderr,

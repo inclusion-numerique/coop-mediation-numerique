@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { z } from 'zod'
+import { MILLISECONDES_PAR_SECONDE } from '@/libraries/date'
 import { failure, messageDe, success } from '@/libraries/result'
 import {
   JetonAcces,
@@ -68,7 +69,9 @@ export const echangerCodeAutorisation =
         acces: JetonAcces(access_token),
         rafraichissement:
           refresh_token === null ? null : JetonRafraichissement(refresh_token),
-        expiration: new Date(maintenant().getTime() + expires_in * 1000),
+        expiration: new Date(
+          maintenant().getTime() + expires_in * MILLISECONDES_PAR_SECONDE,
+        ),
         portee: scope === null ? null : PorteeOAuth(scope),
       })
     } catch (erreur) {

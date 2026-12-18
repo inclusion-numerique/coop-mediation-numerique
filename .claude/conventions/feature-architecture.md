@@ -114,6 +114,7 @@ Rien d'autre à la racine d'une feature : ni `index.ts`, ni `server.ts`, ni fich
 | CS-7 | Extraire pour **nommer** (le « quoi »), pas pour la taille.                                                                                                               | INFO     | —                                                |
 | CS-8 | Helper pluriel : `libraries/pluriel` (Intl.PluralRules), **pas** `sPluriel`/`pluralize` (bug du 0 en français).                                                           | WARN     | `rg "sPluriel\|pluralize"`                       |
 | CS-9 | Pas de variante **faiblement typée** en doublon d'un helper domaine. Extraire la règle commune en primitive basse-altitude ; le helper brandé y délègue (1 seule source). | WARN     | deux helpers même rôle, l'un à entrée `{a?, b?}` |
+| CS-10 | **Nombres nommés** : hors tests, stories, fixtures et étapes, un nombre que Biome ne tient pas pour évident (0, 1…) est une constante dont le nom dit ce qu'il signifie (`DUREE_DE_LA_DECONNEXION_EN_MINUTES`), jamais sa valeur (`DIX`). Les durées partent des constantes de `@/libraries/date`. | BLOCKER | `pnpm lint` (Biome, `noMagicNumbers`) |
 
 > Note : `tsc` n'attrape pas tout (ex. frontière client/serveur d'un barrel `libraries/data-table` casse en build prod) → vérifier `pnpm build` en cas de doute sur les barils mixtes ; les hooks portent `'use client'`.
 

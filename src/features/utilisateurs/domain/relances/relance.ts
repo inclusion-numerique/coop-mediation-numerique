@@ -1,5 +1,12 @@
 import { z } from 'zod'
+import { MILLISECONDES_PAR_JOUR } from '@/libraries/date'
 import { defineModel, type Model } from '@/libraries/model'
+import {
+  AVERTISSEMENT_EN_JOURS,
+  DEUXIEME_RELANCE_EN_JOURS,
+  PREMIERE_RELANCE_EN_JOURS,
+  TROISIEME_RELANCE_EN_JOURS,
+} from './paliers'
 
 export const relances = [
   'Aucune',
@@ -15,7 +22,10 @@ export type Relance = Model.TypeOf<typeof Relance>
 
 export type PhaseDeRelance = 'Inscription' | 'Nouveau'
 
-export type PalierDeRelance = 7 | 30 | 60
+export type PalierDeRelance =
+  | typeof PREMIERE_RELANCE_EN_JOURS
+  | typeof DEUXIEME_RELANCE_EN_JOURS
+  | typeof TROISIEME_RELANCE_EN_JOURS
 
 export type ActionDeRelance =
   | { readonly _tag: 'Rien' }
@@ -36,8 +46,7 @@ export type SituationDeRelance = {
   readonly aProduit: boolean
 }
 
-const UN_JOUR = 24 * 60 * 60 * 1000
-const AVERTISSEMENT = 90
+const AVERTISSEMENT = AVERTISSEMENT_EN_JOURS
 const EFFACEMENT = 105
 const PREAVIS = 14
 
@@ -55,14 +64,16 @@ const avertir = (
   maintenant: Date,
 ): ActionDeRelance => {
   const echeance = Math.max(
-    depuis.getTime() + EFFACEMENT * UN_JOUR,
-    maintenant.getTime() + PREAVIS * UN_JOUR,
+    depuis.getTime() + EFFACEMENT * MILLISECONDES_PAR_JOUR,
+    maintenant.getTime() + PREAVIS * MILLISECONDES_PAR_JOUR,
   )
 
   return {
     _tag: 'Avertir',
     suppressionLe: new Date(echeance),
-    joursRestants: Math.ceil((echeance - maintenant.getTime()) / UN_JOUR),
+    joursRestants: Math.ceil(
+      (echeance - maintenant.getTime()) / MILLISECONDES_PAR_JOUR,
+    ),
   }
 }
 
@@ -97,9 +108,21 @@ const reglesParPhase: Record<PhaseDeRelance, readonly Regle[]> = {
       apresJours: AVERTISSEMENT,
       relancesAttendues: [R('Aucune'), R('J60')],
     },
-    { action: relancer(60), apresJours: 60, relancesAttendues: [R('J30')] },
-    { action: relancer(30), apresJours: 30, relancesAttendues: [R('J7')] },
-    { action: relancer(7), apresJours: 7, relancesAttendues: [R('Aucune')] },
+    {
+      action: relancer(TROISIEME_RELANCE_EN_JOURS),
+      apresJours: TROISIEME_RELANCE_EN_JOURS,
+      relancesAttendues: [R('J30')],
+    },
+    {
+      action: relancer(DEUXIEME_RELANCE_EN_JOURS),
+      apresJours: DEUXIEME_RELANCE_EN_JOURS,
+      relancesAttendues: [R('J7')],
+    },
+    {
+      action: relancer(PREMIERE_RELANCE_EN_JOURS),
+      apresJours: PREMIERE_RELANCE_EN_JOURS,
+      relancesAttendues: [R('Aucune')],
+    },
   ],
   Nouveau: [
     {
@@ -113,20 +136,24 @@ const reglesParPhase: Record<PhaseDeRelance, readonly Regle[]> = {
       relancesAttendues: [R('Aucune'), R('J60')],
     },
     {
-      action: relancer(60),
-      apresJours: 60,
+      action: relancer(TROISIEME_RELANCE_EN_JOURS),
+      apresJours: TROISIEME_RELANCE_EN_JOURS,
       relancesAttendues: [R('Aucune'), R('J30')],
     },
     {
-      action: relancer(30),
-      apresJours: 30,
+      action: relancer(DEUXIEME_RELANCE_EN_JOURS),
+      apresJours: DEUXIEME_RELANCE_EN_JOURS,
       relancesAttendues: [R('Aucune'), R('J7')],
     },
-    { action: relancer(7), apresJours: 7, relancesAttendues: [R('Aucune')] },
+    {
+      action: relancer(PREMIERE_RELANCE_EN_JOURS),
+      apresJours: PREMIERE_RELANCE_EN_JOURS,
+      relancesAttendues: [R('Aucune')],
+    },
   ],
 }
 
-const DELAI_DE_REINITIALISATION = 7
+const DELAI_DE_REINITIALISATION = PREMIERE_RELANCE_EN_JOURS
 
 export const actionDeRelance = (
   situation: SituationDeRelance,
@@ -136,7 +163,8 @@ export const actionDeRelance = (
     return { _tag: 'Rien' }
   }
 
-  const jours = (maintenant.getTime() - situation.depuis.getTime()) / UN_JOUR
+  const jours =
+    (maintenant.getTime() - situation.depuis.getTime()) / MILLISECONDES_PAR_JOUR
 
   const regle = reglesParPhase[situation.phase].find(
     ({ apresJours, relancesAttendues }) =>
@@ -152,12 +180,16 @@ export const actionDeRelance = (
     : { _tag: 'Rien' }
 }
 
+const RELANCE_DU_PALIER = {
+  [PREMIERE_RELANCE_EN_JOURS]: 'J7',
+  [DEUXIEME_RELANCE_EN_JOURS]: 'J30',
+  [TROISIEME_RELANCE_EN_JOURS]: 'J60',
+} as const satisfies Record<PalierDeRelance, (typeof relances)[number]>
+
 type ActionANoter = Extract<
   ActionDeRelance,
   { readonly _tag: 'Relancer' | 'Avertir' | 'Reinitialiser' }
 >
-
-const RELANCE_DU_PALIER = { 7: 'J7', 30: 'J30', 60: 'J60' } as const
 
 export const relanceApres = (action: ActionANoter): Relance => {
   if (action._tag === 'Relancer') {

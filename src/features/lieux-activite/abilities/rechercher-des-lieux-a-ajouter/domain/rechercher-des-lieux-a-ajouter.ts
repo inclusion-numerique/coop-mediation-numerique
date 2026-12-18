@@ -17,7 +17,11 @@ import type {
 import type { RechercheDeLieu } from './recherche-de-lieu'
 import type { TermeDeRecherche } from './terme-de-recherche'
 
-export const LIMITE_DES_SUGGESTIONS = NombreDeLieux(50)
+const NOMBRE_MAXIMAL_DE_SUGGESTIONS = 50
+
+export const LIMITE_DES_SUGGESTIONS = NombreDeLieux(
+  NOMBRE_MAXIMAL_DE_SUGGESTIONS,
+)
 
 const AUCUNE_SUGGESTION: SuggestionsDeLieux = {
   suggestions: [],

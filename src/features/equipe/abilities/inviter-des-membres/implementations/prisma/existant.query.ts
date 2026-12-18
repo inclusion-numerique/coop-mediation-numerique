@@ -1,4 +1,5 @@
 import { prismaClient } from '@/configuration/prisma'
+import { MILLISECONDES_PAR_JOUR } from '@/libraries/date'
 import { Courriel, MediateurId } from '../../../../domain'
 import {
   invitationSelect,
@@ -9,7 +10,7 @@ import type { LireLExistant } from '../../domain/ports'
 
 export type EmailsStockes = ReadonlyMap<Courriel, string>
 
-export const VINGT_QUATRE_HEURES_EN_MS = 24 * 60 * 60 * 1000
+export const VINGT_QUATRE_HEURES_EN_MS = MILLISECONDES_PAR_JOUR
 
 export const lireLExistant: LireLExistant<EmailsStockes> = async ({
   coordinateurId,

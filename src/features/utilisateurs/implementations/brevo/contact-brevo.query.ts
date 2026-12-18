@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { HttpStatusCode } from 'axios'
 import { brevoActif } from '@/configuration/brevo'
 import { signaler } from '@/configuration/telemetry/serveur'
 import { cleApiBrevo } from '@/features/utilisateurs/implementations/brevo/brevo-api.client'
@@ -20,7 +20,8 @@ const lireLesListes = brevoApiThrottle(async (courriel: string) => {
 })
 
 const estIntrouvable = (erreur: unknown): boolean =>
-  axios.isAxiosError(erreur) && erreur.response?.status === 404
+  axios.isAxiosError(erreur) &&
+  erreur.response?.status === HttpStatusCode.NotFound
 
 export const lireLaPresenceDuContact: LireLaPresenceDuContact = async (
   courriel,

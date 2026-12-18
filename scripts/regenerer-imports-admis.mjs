@@ -26,6 +26,12 @@ const paquet = (cible) => {
     : segments[0]
 }
 
+const PREFIXE_DES_SOURCES = 'src/'
+const SEGMENTS_D_UNE_ENTREE = 2
+const OCTETS_PAR_KIO = 1024
+const SORTIE_MAXIMALE_EN_OCTETS =
+  OCTETS_PAR_KIO * OCTETS_PAR_KIO * OCTETS_PAR_KIO
+
 const nomDeLaCible = (cible, configurationExacte) => {
   if (cible.includes('node_modules/')) {
     return paquet(cible)
@@ -34,10 +40,13 @@ const nomDeLaCible = (cible, configurationExacte) => {
     /^src\/(?:features|styles)\//.test(cible) ||
     (configurationExacte && cible.startsWith('src/configuration/'))
   ) {
-    return cible.slice(4)
+    return cible.slice(PREFIXE_DES_SOURCES.length)
   }
   return /^src\/(?:libraries|configuration|generated)\//.test(cible)
-    ? cible.split('/').slice(1, 3).join('/')
+    ? cible
+        .split('/')
+        .slice(1, 1 + SEGMENTS_D_UNE_ENTREE)
+        .join('/')
     : `node:${cible.replace(/^node:/, '')}`
 }
 
@@ -61,12 +70,18 @@ const LIGNES = [
   {
     regle: /^imports-d-une-route/,
     table: 'routes',
-    ligne: ({ from, to }) => [nomDeLaCible(to, true), from.slice(4)],
+    ligne: ({ from, to }) => [
+      nomDeLaCible(to, true),
+      from.slice(PREFIXE_DES_SOURCES.length),
+    ],
   },
   {
     regle: /^imports-d-une-server-action$/,
     table: 'server-actions',
-    ligne: ({ from, to }) => [nomDeLaCible(to, true), from.slice(4)],
+    ligne: ({ from, to }) => [
+      nomDeLaCible(to, true),
+      from.slice(PREFIXE_DES_SOURCES.length),
+    ],
   },
   {
     regle: /^imports-d-une-library$/,
@@ -121,7 +136,7 @@ await Promise.all(
 const cruise = spawnSync(
   'pnpm',
   ['--silent', 'lint:imports', '--output-type', 'json'],
-  { encoding: 'utf8', maxBuffer: 1024 * 1024 * 1024 },
+  { encoding: 'utf8', maxBuffer: SORTIE_MAXIMALE_EN_OCTETS },
 )
 
 const violations = JSON.parse(cruise.stdout).summary.violations.filter(

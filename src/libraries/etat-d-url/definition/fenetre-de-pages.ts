@@ -22,6 +22,8 @@ const range =
   (length: number): number[] =>
     Array.from({ length }, (_, index) => index + start)
 
+const PAGE_COURANTE_ET_SES_DEUX_ELLIPSES = 3
+
 const debutDeLaFenetreApresLeDebut = ({
   isInEndBoundary,
   lastPage,
@@ -73,7 +75,10 @@ export const paginate = ({
   const previousPage = Math.max(1, currentPageNumber - 1)
   const nextPage = Math.min(lastPage, currentPageNumber + 1)
 
-  if (lastPage <= (boundaryCount + siblingCount) * 2 + 3) {
+  if (
+    lastPage <=
+    (boundaryCount + siblingCount) * 2 + PAGE_COURANTE_ET_SES_DEUX_ELLIPSES
+  ) {
     return {
       pages: range(1)(lastPage).map(toPage(currentPageNumber)),
       lastPage,

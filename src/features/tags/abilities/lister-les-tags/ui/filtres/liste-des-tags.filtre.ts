@@ -1,5 +1,10 @@
 import { Sort } from '@arckit/resultset'
-import { composerLEtat, pagination, triParmi } from '@/libraries/etat-d-url'
+import {
+  composerLEtat,
+  pagination,
+  TAILLES_DE_PAGE_COURANTES,
+  triParmi,
+} from '@/libraries/etat-d-url'
 import type { ColonneDesTags } from '../../domain'
 
 export const triDesTags = triParmi({
@@ -8,7 +13,7 @@ export const triDesTags = triParmi({
 })
 
 export const paginationDesTags = pagination({
-  lignes: [10, 20, 50, 100],
+  lignes: TAILLES_DE_PAGE_COURANTES,
   parDefaut: 50,
 })
 

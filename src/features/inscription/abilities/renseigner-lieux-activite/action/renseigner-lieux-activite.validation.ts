@@ -1,5 +1,8 @@
 import { z } from 'zod'
+import { LATITUDE_MAXIMALE, LONGITUDE_MAXIMALE } from '@/libraries/adresse'
 import { TexteCourt } from '@/libraries/saisie'
+
+const NOMBRE_MAXIMAL_DE_LIEUX = 500
 
 const LieuActiviteInputValidation = z.object({
   id: z.guid().nullish(),
@@ -17,8 +20,12 @@ const LieuActiviteInputValidation = z.object({
   codePostal: TexteCourt.min(1),
   codeInsee: TexteCourt.nullish(),
   banId: TexteCourt.nullish(),
-  latitude: z.number().min(-90).max(90).nullish(),
-  longitude: z.number().min(-180).max(180).nullish(),
+  latitude: z.number().min(-LATITUDE_MAXIMALE).max(LATITUDE_MAXIMALE).nullish(),
+  longitude: z
+    .number()
+    .min(-LONGITUDE_MAXIMALE)
+    .max(LONGITUDE_MAXIMALE)
+    .nullish(),
 })
 
 export const RenseignerLieuxActiviteValidation = z.object({
@@ -27,7 +34,7 @@ export const RenseignerLieuxActiviteValidation = z.object({
       error: 'Veuillez renseigner au moins un lieu d’activité',
     })
     .min(1, 'Veuillez renseigner au moins un lieu d’activité')
-    .max(500),
+    .max(NOMBRE_MAXIMAL_DE_LIEUX),
 })
 
 export type RenseignerLieuxActiviteData = z.infer<

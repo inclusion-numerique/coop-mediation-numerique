@@ -150,7 +150,9 @@
   ],
   "libraries/adresse": [
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/action",
-    "lieux-activite/action"
+    "lieux-activite/action",
+    "inscription/abilities/renseigner-lieux-activite/action",
+    "lieux-activite/abilities/ajouter-des-lieux-activite/action"
   ],
   "libraries/ban": [
     "activites/ui/forms",
@@ -181,7 +183,13 @@
     "mediateurs/domain",
     "mon-reseau/abilities/consulter-un-acteur/domain",
     "rdvsp/abilities/supprimer-les-usagers-sans-suivi/domain",
-    "utilisateurs/abilities/anonymiser-les-comptes-inactifs/domain"
+    "utilisateurs/abilities/anonymiser-les-comptes-inactifs/domain",
+    "activites/abilities/recaler-la-situation-des-activites/domain",
+    "equipe/abilities/inviter-des-membres/domain",
+    "equipe/domain",
+    "rdvsp/abilities/synchroniser-tous-les-comptes-rdv/domain",
+    "rdvsp/domain",
+    "utilisateurs/domain"
   ],
   "libraries/departement": [
     "activites/abilities/exporter-les-accompagnements-par-departement/domain",
@@ -249,16 +257,25 @@
     "mon-reseau/domain",
     "utilisateurs/domain"
   ],
-  "libraries/nombre": ["statistiques/implementations/excel"],
+  "libraries/nombre": [
+    "statistiques/implementations/excel",
+    "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
+  ],
   "libraries/proportions": [
     "legal/abilities/consulter-les-statistiques-publiques/implementations/prisma",
-    "statistiques/implementations/excel"
+    "statistiques/implementations/excel",
+    "tags/abilities/mesurer-l-usage-des-tags/domain",
+    "utilisateurs/abilities/mesurer-les-utilisateurs-actifs/domain"
   ],
   "libraries/result": [
     "lieux-activite/abilities/ajouter-des-lieux-activite/ui/forms",
     "rdvsp/abilities/consulter-rdvs-accueil/ui/slots"
   ],
-  "libraries/saisie": ["activites/ui/forms"],
+  "libraries/saisie": [
+    "activites/ui/forms",
+    "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/forms",
+    "lieux-activite/abilities/rechercher-des-lieux-a-ajouter/domain"
+  ],
   "libraries/tableur": [
     "statistiques/ui/presenters",
     "utilisateurs/ui/presenters"

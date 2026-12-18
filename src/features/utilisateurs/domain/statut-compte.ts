@@ -1,10 +1,35 @@
+import { MILLISECONDES_PAR_JOUR } from '@/libraries/date'
 import { derniereActiviteDe, type SituationDActivite } from './activite'
 import type { CycleDeVie } from './relances/cycle-de-vie'
+import {
+  AVERTISSEMENT_EN_JOURS,
+  DEUXIEME_RELANCE_EN_JOURS,
+  PREMIERE_RELANCE_EN_JOURS,
+  TROISIEME_RELANCE_EN_JOURS,
+} from './relances/paliers'
 import type { RoleUtilisateur } from './role-utilisateur'
 
-export const paliersInscription = [7, 30, 60, 90] as const
-export const paliersNouveau = [7, 30, 60, 90] as const
-export const paliersInactivite = [30, 90, 180] as const
+const INACTIVITE_D_UN_MOIS_EN_JOURS = 30
+const INACTIVITE_DE_TROIS_MOIS_EN_JOURS = 90
+const INACTIVITE_DE_SIX_MOIS_EN_JOURS = 180
+
+export const paliersInscription = [
+  PREMIERE_RELANCE_EN_JOURS,
+  DEUXIEME_RELANCE_EN_JOURS,
+  TROISIEME_RELANCE_EN_JOURS,
+  AVERTISSEMENT_EN_JOURS,
+] as const
+export const paliersNouveau = [
+  PREMIERE_RELANCE_EN_JOURS,
+  DEUXIEME_RELANCE_EN_JOURS,
+  TROISIEME_RELANCE_EN_JOURS,
+  AVERTISSEMENT_EN_JOURS,
+] as const
+export const paliersInactivite = [
+  INACTIVITE_D_UN_MOIS_EN_JOURS,
+  INACTIVITE_DE_TROIS_MOIS_EN_JOURS,
+  INACTIVITE_DE_SIX_MOIS_EN_JOURS,
+] as const
 
 export type PalierInscription = 0 | (typeof paliersInscription)[number]
 export type PalierNouveau = 0 | (typeof paliersNouveau)[number]
@@ -24,10 +49,8 @@ export type SituationDuCompte = {
   readonly activite: SituationDActivite
 }
 
-const UN_JOUR = 24 * 60 * 60 * 1000
-
 const joursDepuis = (date: Date, maintenant: Date): number =>
-  (maintenant.getTime() - date.getTime()) / UN_JOUR
+  (maintenant.getTime() - date.getTime()) / MILLISECONDES_PAR_JOUR
 
 const palierAtteint = <P extends number>(
   paliers: readonly P[],

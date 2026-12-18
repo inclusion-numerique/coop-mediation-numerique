@@ -6,6 +6,8 @@ import type { LigneAffichee } from '../presenters/lister-les-membres.presenter'
 import { EquipeTableHead } from './EquipeTableHead'
 import { EquipeTableRow } from './EquipeTableRow'
 
+const COLONNES_SANS_ACTIONS = 6
+
 const AucunResultat = ({ colonnes }: { colonnes: number }) => (
   <tr>
     <td colSpan={colonnes}>Aucun résultat</td>
@@ -31,7 +33,11 @@ export const EquipeTable = ({
         <EquipeTableRow key={ligne.cle} ligne={ligne} actions={actions} />
       ))}
       {lignes.length === 0 && (
-        <AucunResultat colonnes={actions === null ? 6 : 7} />
+        <AucunResultat
+          colonnes={
+            actions === null ? COLONNES_SANS_ACTIONS : COLONNES_SANS_ACTIONS + 1
+          }
+        />
       )}
     </tbody>
   </DataTable>

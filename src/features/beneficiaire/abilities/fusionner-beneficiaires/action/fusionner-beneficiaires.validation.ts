@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 
+const NOMBRE_MAXIMAL_DE_BENEFICIAIRES_FUSIONNES = 10_000
+
 export const FusionnerBeneficiairesValidation = z.object({
   fusions: z
     .array(
@@ -10,5 +12,5 @@ export const FusionnerBeneficiairesValidation = z.object({
       }),
     )
     .min(1)
-    .max(10_000),
+    .max(NOMBRE_MAXIMAL_DE_BENEFICIAIRES_FUSIONNES),
 })

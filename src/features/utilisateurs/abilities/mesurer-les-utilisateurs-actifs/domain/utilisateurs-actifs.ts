@@ -1,3 +1,5 @@
+import { POURCENTAGE_DE_L_ENSEMBLE } from '@/libraries/proportions'
+
 const categoriesStatistiques = [
   'mediateurs',
   'conseillers',
@@ -25,7 +27,8 @@ export const actifsDeLaCategorie = ({
 }): ActifsDeLaCategorie => ({
   value: actifs,
   total,
-  percentage: total > 0 ? Math.round((actifs / total) * 100) : 0,
+  percentage:
+    total > 0 ? Math.round((actifs / total) * POURCENTAGE_DE_L_ENSEMBLE) : 0,
 })
 
 export const utilisateursActifs = (

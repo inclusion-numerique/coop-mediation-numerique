@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MILLISECONDES_PAR_JOUR } from '@/libraries/date'
 import { defineModel, type Model } from '@/libraries/model'
 import {
   type PalierInactivite,
@@ -74,10 +75,8 @@ export type CritereStatut =
   | { readonly _tag: 'Actif'; readonly activiteApres: Date }
   | { readonly _tag: 'Inactif'; readonly activite: Intervalle }
 
-const UN_JOUR = 24 * 60 * 60 * 1000
-
 const ilYA = (jours: number, maintenant: Date): Date =>
-  new Date(maintenant.getTime() - jours * UN_JOUR)
+  new Date(maintenant.getTime() - jours * MILLISECONDES_PAR_JOUR)
 
 const intervalleDuPalier = <P extends number>(
   paliers: readonly P[],

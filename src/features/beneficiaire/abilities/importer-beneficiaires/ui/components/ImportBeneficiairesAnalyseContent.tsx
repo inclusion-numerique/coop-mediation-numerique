@@ -37,6 +37,7 @@ const analysisTableHeaders = [
 ]
 
 const communeHeaderIndex = 4
+const COLONNES_DE_LA_COMMUNE = 3
 
 const AnalysisTableCell = ({
   error,
@@ -189,7 +190,11 @@ const ImportBeneficiairesAnalyseContent = ({
                         <th
                           scope="col"
                           key={header}
-                          colSpan={communeHeaderIndex === index ? 3 : undefined}
+                          colSpan={
+                            communeHeaderIndex === index
+                              ? COLONNES_DE_LA_COMMUNE
+                              : undefined
+                          }
                         >
                           {header}
                         </th>

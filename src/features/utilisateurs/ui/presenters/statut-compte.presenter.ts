@@ -23,11 +23,14 @@ export const libelleDuStatut = (statut: StatutCompte): string => {
   return `Inactif${suffixe(statut.palier)}`
 }
 
+const PALIER_EN_ERREUR = 90
+const PALIER_EN_AVERTISSEMENT = 30
+
 const severiteDuPalier = (palier: number): SeveriteDuStatut | null => {
-  if (palier >= 90) {
+  if (palier >= PALIER_EN_ERREUR) {
     return 'error'
   }
-  if (palier >= 30) {
+  if (palier >= PALIER_EN_AVERTISSEMENT) {
     return 'warning'
   }
   return null

@@ -1,3 +1,6 @@
 import { randomBytes } from 'node:crypto'
 
-export const stateAleatoire = (): string => randomBytes(32).toString('hex')
+const OCTETS_D_ALEA_DU_STATE = 32
+
+export const stateAleatoire = (): string =>
+  randomBytes(OCTETS_D_ALEA_DU_STATE).toString('hex')

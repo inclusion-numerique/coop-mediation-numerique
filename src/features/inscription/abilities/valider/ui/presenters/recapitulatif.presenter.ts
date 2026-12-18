@@ -2,6 +2,8 @@ import type { ProfilInscriptionValue } from '@/features/inscription/domain/profi
 import { cheminDeLEtape } from '@/features/inscription/ui/presenters/chemin-de-l-etape.presenter'
 import type { EmployeuseAffichee } from '@/features/inscription/ui/presenters/employeuse-affichee.presenter'
 
+const NOMBRE_D_ETAPES_DE_L_INSCRIPTION = 3
+
 type InscritDuRecapitulatif = {
   readonly id: string
   readonly email: string
@@ -72,7 +74,7 @@ export const recapitulatifPresente = <Lieu>({
   showInscriptionSteps:
     user.profilInscription === 'Mediateur' ||
     (user.profilInscription === 'ConseillerNumerique' && !lieuxImportesLe)
-      ? 3
+      ? NOMBRE_D_ETAPES_DE_L_INSCRIPTION
       : null,
 })
 

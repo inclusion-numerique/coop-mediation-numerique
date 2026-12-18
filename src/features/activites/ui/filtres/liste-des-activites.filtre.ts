@@ -3,11 +3,12 @@ import {
   type AdresseCourante,
   composerLEtat,
   pagination,
+  TAILLES_DE_PAGE_COURANTES,
   triParmi,
 } from '@/libraries/etat-d-url'
 
 export const paginationDesActivites = pagination({
-  lignes: [10, 20, 50, 100],
+  lignes: TAILLES_DE_PAGE_COURANTES,
   parDefaut: 50,
 })
 

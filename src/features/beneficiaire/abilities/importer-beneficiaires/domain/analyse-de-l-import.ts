@@ -133,7 +133,20 @@ const getCellValueAsNumber = (
   return valeur !== null && !Number.isNaN(nombre) ? nombre : null
 }
 
-export const NOMBRE_DE_COLONNES_IMPORTEES = 10
+const COLONNE = {
+  nom: 1,
+  prenom: 2,
+  anneeNaissance: 3,
+  communeNom: 4,
+  communeCodeInsee: 5,
+  communeCodePostal: 6,
+  numeroTelephone: 7,
+  email: 8,
+  genre: 9,
+  notesSupplementaires: 10,
+} as const
+
+export const NOMBRE_DE_COLONNES_IMPORTEES = COLONNE.notesSupplementaires
 
 const rowIsEmpty = (feuille: FeuilleImport, rowNumber: number): boolean =>
   Array.from({ length: NOMBRE_DE_COLONNES_IMPORTEES }, (_, index) =>
@@ -186,16 +199,40 @@ const parseBeneficiaireRow = (
   communesClient: CommunesClient,
   maintenant: Date,
 ) => {
-  const nom = getCellValueAsString(feuille, rowNumber, 1)
-  const prenom = getCellValueAsString(feuille, rowNumber, 2)
-  const anneeNaissance = getCellValueAsNumber(feuille, rowNumber, 3)
-  const communeNom = getCellValueAsString(feuille, rowNumber, 4)
-  const communeCodeInsee = getCellValueAsString(feuille, rowNumber, 5)
-  const communeCodePostal = getCellValueAsString(feuille, rowNumber, 6)
-  const numeroTelephone = getCellValueAsString(feuille, rowNumber, 7)
-  const email = getCellValueAsString(feuille, rowNumber, 8)
-  const genre = getCellValueAsString(feuille, rowNumber, 9)
-  const notesSupplementaires = getCellValueAsString(feuille, rowNumber, 10)
+  const nom = getCellValueAsString(feuille, rowNumber, COLONNE.nom)
+  const prenom = getCellValueAsString(feuille, rowNumber, COLONNE.prenom)
+  const anneeNaissance = getCellValueAsNumber(
+    feuille,
+    rowNumber,
+    COLONNE.anneeNaissance,
+  )
+  const communeNom = getCellValueAsString(
+    feuille,
+    rowNumber,
+    COLONNE.communeNom,
+  )
+  const communeCodeInsee = getCellValueAsString(
+    feuille,
+    rowNumber,
+    COLONNE.communeCodeInsee,
+  )
+  const communeCodePostal = getCellValueAsString(
+    feuille,
+    rowNumber,
+    COLONNE.communeCodePostal,
+  )
+  const numeroTelephone = getCellValueAsString(
+    feuille,
+    rowNumber,
+    COLONNE.numeroTelephone,
+  )
+  const email = getCellValueAsString(feuille, rowNumber, COLONNE.email)
+  const genre = getCellValueAsString(feuille, rowNumber, COLONNE.genre)
+  const notesSupplementaires = getCellValueAsString(
+    feuille,
+    rowNumber,
+    COLONNE.notesSupplementaires,
+  )
 
   const commune = communeCodeInsee
     ? communesClient.findCommuneByInsee(communeCodeInsee)

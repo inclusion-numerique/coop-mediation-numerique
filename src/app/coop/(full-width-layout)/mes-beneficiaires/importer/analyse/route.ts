@@ -14,6 +14,7 @@ import {
 import type { FeuilleImport } from '@/features/beneficiaire/abilities/importer-beneficiaires/domain/feuille-import'
 import { clientDesCommunes } from '@/features/beneficiaire/abilities/importer-beneficiaires/implementations/decoupage-administratif/communes.query'
 import { getBeneficiaireImportSheet } from '@/features/beneficiaire/abilities/importer-beneficiaires/implementations/excel/feuille-d-import.classeur'
+import { OCTETS_PAR_MIO } from '@/libraries/nombre'
 
 const analyseImportBeneficiairesExcel = (feuille: FeuilleImport): Analysis =>
   analyserLaFeuille(clientDesCommunes())({
@@ -21,7 +22,9 @@ const analyseImportBeneficiairesExcel = (feuille: FeuilleImport): Analysis =>
     maintenant: new Date(),
   })
 
-const tailleMaximaleDuFichier = 5 * 1024 * 1024
+const TAILLE_MAXIMALE_DU_FICHIER_EN_MIO = 5
+const tailleMaximaleDuFichier =
+  TAILLE_MAXIMALE_DU_FICHIER_EN_MIO * OCTETS_PAR_MIO
 
 export const POST = async (request: NextRequest) => {
   const user = await utilisateurDeLaSessionOuverte(

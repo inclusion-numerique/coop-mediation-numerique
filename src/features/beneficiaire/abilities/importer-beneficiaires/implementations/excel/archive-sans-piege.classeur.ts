@@ -1,9 +1,13 @@
 import { Readable } from 'node:stream'
 import JSZip, { type JSZipObject } from 'jszip'
+import { OCTETS_PAR_MIO } from '@/libraries/nombre'
 
 const FICHIERS_MAXIMUM = 200
 
-const TAILLE_DECOMPRESSEE_MAXIMALE = 30 * 1024 * 1024
+const TAILLE_DECOMPRESSEE_MAXIMALE_EN_MIO = 30
+
+const TAILLE_DECOMPRESSEE_MAXIMALE =
+  TAILLE_DECOMPRESSEE_MAXIMALE_EN_MIO * OCTETS_PAR_MIO
 
 const CELLULES_MAXIMUM = 300_000
 
