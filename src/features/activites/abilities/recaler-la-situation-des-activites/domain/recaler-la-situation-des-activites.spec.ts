@@ -35,6 +35,8 @@ const chezLAncienne: ContratDuJour = {
   employeuse: { id: ancienne, commune: lyon },
 }
 
+const ecritureInattendue = new Error('Écriture inattendue')
+
 const premierPassage: PointDeDepart = { _tag: 'PremierPassage' }
 const depuisHier: PointDeDepart = {
   _tag: 'Depuis',
@@ -164,5 +166,29 @@ describe('recaler la situation des activités', () => {
         portsPour(saisieDistanteHorsDispositif, chezLaNouvelle),
       )({ pointDeDepart: depuisHier }),
     ).toEqual(success(attendu))
+  })
+
+  it('n’écrit rien pour un médiateur dont aucune activité ne change', async () => {
+    expect(
+      await recalerLaSituationDesActivites({
+        ...portsPour(v1Conum, chezLaNouvelle),
+        recalerLesActivites: () => Promise.reject(ecritureInattendue),
+      })({ pointDeDepart: premierPassage }),
+    ).toEqual(
+      success({
+        pointDeDepart: premierPassage,
+        mediateursExamines: 1,
+        recalees: aucune,
+      }),
+    )
+  })
+
+  it('laisse remonter l’échec de l’écriture des activités recalées', async () => {
+    await expect(
+      recalerLaSituationDesActivites({
+        ...portsPour(v1HorsDispositif, chezLaNouvelle),
+        recalerLesActivites: () => Promise.reject(ecritureInattendue),
+      })({ pointDeDepart: premierPassage }),
+    ).rejects.toBe(ecritureInattendue)
   })
 })

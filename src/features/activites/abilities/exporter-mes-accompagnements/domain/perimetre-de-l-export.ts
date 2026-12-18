@@ -25,7 +25,4 @@ export const perimetreDeLExport = (
 export const estUnExportPersonnel = (
   { mediateurId }: Demandeur,
   autorises: readonly MediateurId[],
-): boolean =>
-  mediateurId !== null &&
-  autorises.length === 1 &&
-  autorises.includes(mediateurId)
+): boolean => autorises.length === 1 && autorises[0] === mediateurId

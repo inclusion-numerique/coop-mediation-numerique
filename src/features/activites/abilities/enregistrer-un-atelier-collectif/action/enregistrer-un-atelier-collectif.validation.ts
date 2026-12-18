@@ -82,6 +82,7 @@ export const EnregistrerUnAtelierCollectifValidation = z
       })
       return z.NEVER
     }
+    // Stryker disable next-line ConditionalExpression: les erreurs déjà signalées font échouer la validation
     if (commun === null) return z.NEVER
     return {
       ...commun,
