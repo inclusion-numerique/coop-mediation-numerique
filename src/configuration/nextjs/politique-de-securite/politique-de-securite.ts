@@ -26,7 +26,7 @@ const adresseDesRapports = ({
   sentryDsn,
   sentryEnvironment,
 }: ServicesDeLaPolitique): string | null => {
-  if (!production || !sentryDsn || !URL.canParse(sentryDsn)) {
+  if (!(production && sentryDsn && URL.canParse(sentryDsn))) {
     return null
   }
   const { origin, pathname, username } = new URL(sentryDsn)
