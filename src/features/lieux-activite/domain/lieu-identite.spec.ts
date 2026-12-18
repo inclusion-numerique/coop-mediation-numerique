@@ -239,6 +239,20 @@ describe('correler', () => {
       })
     })
 
+    it('parmi les supprimés, préfère celui dont l’adresse correspond exactement', () => {
+      const suppression = new Date('2026-01-01')
+      const parProximite = candidat({
+        id: 'par-proximite',
+        adresse: 'PL DU HUIT MAI 1945',
+        suppression,
+      })
+      const memeAdresse = candidat({ id: 'meme-adresse', suppression })
+
+      expect(correler([parProximite, memeAdresse], lieu())).toMatchObject({
+        id: 'meme-adresse',
+      })
+    })
+
     it('à défaut d’actif, rend le lieu supprimé et son état', () => {
       const suppression = new Date('2026-01-01')
       const supprime = candidat({ id: 'supprime', suppression })
