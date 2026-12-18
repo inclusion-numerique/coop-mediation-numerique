@@ -22,6 +22,7 @@ export const DocumentationDeLApiPage = ({
       withDefaultFonts: false,
       agent: { disabled: true },
       showDeveloperTools: 'never',
+      customCss: '.light-mode { --scalar-color-3: #6b6b6b; }',
     }}
   />
 )
