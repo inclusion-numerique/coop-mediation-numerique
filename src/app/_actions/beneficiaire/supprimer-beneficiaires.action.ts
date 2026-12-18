@@ -14,7 +14,9 @@ import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-ma
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const supprimerBeneficiairesAction = actionBuilder()
+export const supprimerBeneficiairesAction = actionBuilder(
+  'beneficiaire:supprimer-beneficiaires',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withMediateur())

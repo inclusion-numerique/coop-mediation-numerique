@@ -14,7 +14,9 @@ const deconnecter = deconnecterCompteRdv({
   enregistrer: enregistrerLeCompteDeconnecte,
 })
 
-export const deconnecterCompteRdvAction = actionBuilder()
+export const deconnecterCompteRdvAction = actionBuilder(
+  'rdvsp:deconnecter-compte-rdv',
+)
   .use(withAuth())
   .use(withMaintenance())
   .execute(

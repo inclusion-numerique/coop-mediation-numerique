@@ -13,7 +13,9 @@ import { nouveauSecret } from '@/features/clients-api/implementations/secret/sec
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const creerUnClientApiAction = actionBuilder()
+export const creerUnClientApiAction = actionBuilder(
+  'clients-api:creer-un-client-api',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(ClientApiValidation))

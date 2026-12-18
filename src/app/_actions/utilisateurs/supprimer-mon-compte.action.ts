@@ -134,7 +134,9 @@ const supprimerComptePorts: EffacementsDuCompte = {
   supprimerLeContact,
 }
 
-export const supprimerMonCompteAction = actionBuilder()
+export const supprimerMonCompteAction = actionBuilder(
+  'utilisateurs:supprimer-mon-compte',
+)
   .use(withAuth())
   .use(withMaintenance())
   .execute(

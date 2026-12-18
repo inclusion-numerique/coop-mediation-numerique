@@ -76,7 +76,9 @@ const marquerLeRendezVousHonore =
     }
   }
 
-export const enregistrerUnAccompagnementIndividuelAction = actionBuilder()
+export const enregistrerUnAccompagnementIndividuelAction = actionBuilder(
+  'activites:enregistrer-un-accompagnement-individuel',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(EnregistrerUnAccompagnementIndividuelValidation))

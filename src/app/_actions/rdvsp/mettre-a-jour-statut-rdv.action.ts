@@ -25,7 +25,9 @@ const mettreAJourLeStatutDuRdv = mettreAJourStatutRdv({
   enregistrer: enregistrerStatutRdv,
 })
 
-export const mettreAJourStatutRdvAction = actionBuilder()
+export const mettreAJourStatutRdvAction = actionBuilder(
+  'rdvsp:mettre-a-jour-statut-rdv',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(MettreAJourStatutRdvValidation))

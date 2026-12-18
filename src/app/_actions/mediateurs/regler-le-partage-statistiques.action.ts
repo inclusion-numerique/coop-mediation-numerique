@@ -23,7 +23,9 @@ const rattachementsDe = (user: UtilisateurDeLaSession): Rattachements => ({
     : null,
 })
 
-export const reglerLePartageStatistiquesAction = actionBuilder()
+export const reglerLePartageStatistiquesAction = actionBuilder(
+  'mediateurs:regler-le-partage-statistiques',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(ReglerLePartageStatistiquesValidation))

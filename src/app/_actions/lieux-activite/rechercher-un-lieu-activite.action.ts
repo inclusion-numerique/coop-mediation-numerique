@@ -7,7 +7,9 @@ import { rechercherUnLieuActivite } from '@/features/lieux-activite/abilities/re
 import { MediateurId } from '@/features/lieux-activite/domain/identifiants/mediateur-id'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherUnLieuActiviteAction = actionBuilder()
+export const rechercherUnLieuActiviteAction = actionBuilder(
+  'lieux-activite:rechercher-un-lieu-activite',
+)
   .use(withAuth())
   .use(withInput(RechercherUnLieuActiviteValidation))
   .execute(async ({ user, input }) =>

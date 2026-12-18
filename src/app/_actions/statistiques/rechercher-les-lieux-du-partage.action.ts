@@ -16,7 +16,9 @@ import { LienDePartageId } from '@/features/mediateurs/domain'
 import { utilisateurDuPartage } from '@/features/statistiques/implementations/session/utilisateur-du-partage.transfer'
 import { withInput } from '@/libraries/nextjs'
 
-const rechercherDansLePartage = actionBuilder()
+const rechercherDansLePartage = actionBuilder(
+  'statistiques:rechercher-les-lieux-du-partage',
+)
   .use(withInput(RechercherLesLieuxDuPartageValidation))
   .execute(async ({ input: { partage, genre, recherche } }) => {
     const lien = await resoudreUnLienDePartage({ lirePartage: lireLePartage })({

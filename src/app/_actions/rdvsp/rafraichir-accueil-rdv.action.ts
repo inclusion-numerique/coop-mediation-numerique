@@ -134,7 +134,9 @@ const rafraichir = rafraichirAccueilRdv({
   }),
 })
 
-export const rafraichirAccueilRdvAction = actionBuilder()
+export const rafraichirAccueilRdvAction = actionBuilder(
+  'rdvsp:rafraichir-accueil-rdv',
+)
   .use(withAuth())
   .use(withMaintenance())
   .execute(

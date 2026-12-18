@@ -7,7 +7,9 @@ import { employeuseAffichage } from '@/features/employeuse/ui/presenters/employe
 import { RechercherDesEmployeusesValidation } from '@/features/utilisateurs/abilities/lister-les-utilisateurs/action/rechercher-des-employeuses.validation'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherDesEmployeusesAction = actionBuilder()
+export const rechercherDesEmployeusesAction = actionBuilder(
+  'utilisateurs:rechercher-des-employeuses',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RechercherDesEmployeusesValidation))

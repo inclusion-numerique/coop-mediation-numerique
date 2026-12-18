@@ -6,7 +6,9 @@ import { RechercherDesMediateursAAjouterValidation } from '@/features/equipe/abi
 import { mediateursAAjouter } from '@/features/equipe/abilities/ajouter-un-membre/implementations/prisma/mediateurs-a-ajouter.query'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherDesMediateursAAjouterAction = actionBuilder()
+export const rechercherDesMediateursAAjouterAction = actionBuilder(
+  'equipe:rechercher-des-mediateurs-a-ajouter',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RechercherDesMediateursAAjouterValidation))

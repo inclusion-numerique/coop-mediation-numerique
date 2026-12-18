@@ -16,7 +16,9 @@ const afficher = afficherRdvsDansActivites({
   enregistrerLAffichage,
 })
 
-export const afficherRdvsDansActivitesAction = actionBuilder()
+export const afficherRdvsDansActivitesAction = actionBuilder(
+  'rdvsp:afficher-rdvs-dans-activites',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(AfficherRdvsDansActivitesValidation))

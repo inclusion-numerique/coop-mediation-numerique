@@ -14,7 +14,7 @@ import { lireLesAdhesionsDeLaPaire } from '@/features/equipe/implementations/pri
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const ajouterUnMembreAction = actionBuilder()
+export const ajouterUnMembreAction = actionBuilder('equipe:ajouter-un-membre')
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(AjouterUnMembreValidation))

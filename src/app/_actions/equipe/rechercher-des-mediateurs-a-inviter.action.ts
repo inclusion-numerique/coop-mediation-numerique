@@ -7,7 +7,9 @@ import { rechercherDesMediateursAInviter } from '@/features/equipe/abilities/inv
 import { CoordinateurId } from '@/features/equipe/domain'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherDesMediateursAInviterAction = actionBuilder()
+export const rechercherDesMediateursAInviterAction = actionBuilder(
+  'equipe:rechercher-des-mediateurs-a-inviter',
+)
   .use(withAuth())
   .use(withInput(RechercherDesMediateursAInviterValidation))
   .execute(async ({ user, input }) =>

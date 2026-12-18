@@ -9,7 +9,9 @@ import { structuresTrouveesAffichees } from '@/features/employeuse/abilities/rec
 import { rechercherEmployeuse } from '@/features/employeuse/implementations/prisma/rechercher-employeuse.query'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherUneStructureEmployeuseAction = actionBuilder()
+export const rechercherUneStructureEmployeuseAction = actionBuilder(
+  'employeuse:rechercher-une-structure-employeuse',
+)
   .use(withAuth())
   .use(withInput(RechercherUneStructureEmployeuseValidation))
   .execute(async ({ input: { query } }) => {

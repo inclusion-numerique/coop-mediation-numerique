@@ -47,7 +47,7 @@ const validerLInscription = valider({
   signaler,
 })
 
-export const validerAction = actionBuilder()
+export const validerAction = actionBuilder('inscription:valider')
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(ValiderValidation))

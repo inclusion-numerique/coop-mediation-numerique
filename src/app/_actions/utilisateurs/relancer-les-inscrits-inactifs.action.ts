@@ -185,7 +185,9 @@ const supprimerComptePorts: EffacementsDuCompte = {
   supprimerLeContact,
 }
 
-export const relancerLesInscritsInactifsAction = actionBuilder()
+export const relancerLesInscritsInactifsAction = actionBuilder(
+  'utilisateurs:relancer-les-inscrits-inactifs',
+)
   .use(withAuth())
   .use(withAdmin())
   .execute(async () => {

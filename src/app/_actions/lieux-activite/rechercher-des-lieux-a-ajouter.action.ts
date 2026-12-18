@@ -19,7 +19,9 @@ const rechercherDesLieuxAAjouter = rechercher({
   chercherDansLAnnuaireDesEntreprises,
 })
 
-export const rechercherDesLieuxAAjouterAction = actionBuilder()
+export const rechercherDesLieuxAAjouterAction = actionBuilder(
+  'lieux-activite:rechercher-des-lieux-a-ajouter',
+)
   .use(withAuth())
   .use(withInput(RechercherDesLieuxAAjouterValidation))
   .execute(async ({ input }) => {

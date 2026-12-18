@@ -164,7 +164,9 @@ const usurperUnUtilisateur = usurper({
   ouvrirLUsurpation,
 })
 
-export const usurperUnUtilisateurAction = actionBuilder()
+export const usurperUnUtilisateurAction = actionBuilder(
+  'utilisateurs:usurper-un-utilisateur',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(UsurperUnUtilisateurValidation))

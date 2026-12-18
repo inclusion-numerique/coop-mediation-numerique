@@ -14,7 +14,9 @@ import { AuteurId } from '@/features/maintenance-mode/domain'
 import { consulterLaMaintenance } from '@/features/maintenance-mode/implementations/prisma/etat-de-maintenance.query'
 import { withInput } from '@/libraries/nextjs'
 
-export const reglerLaMaintenanceAction = actionBuilder()
+export const reglerLaMaintenanceAction = actionBuilder(
+  'maintenance-mode:regler-la-maintenance',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(ReglerLaMaintenanceValidation))

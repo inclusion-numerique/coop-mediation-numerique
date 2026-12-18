@@ -1,4 +1,5 @@
 import { createNoopReporter } from '@arckit/telemetry/error-reporter'
+import { noopLogger } from '@arckit/telemetry/logger'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { actionBuilder as baseActionBuilder } from './action-builder'
@@ -6,7 +7,12 @@ import { withInput } from './middlewares'
 
 const errorReporter = createNoopReporter()
 
-const actionBuilder = () => baseActionBuilder({ errorReporter })
+const actionBuilder = () =>
+  baseActionBuilder({
+    nom: 'essai:agir',
+    errorReporter,
+    journal: noopLogger(),
+  })
 
 const InputValidation = z.object({ nom: z.string().min(1) })
 

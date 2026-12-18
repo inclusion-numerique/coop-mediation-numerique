@@ -9,7 +9,9 @@ import { optionDeLieu } from '@/features/activites/abilities/rechercher-les-lieu
 import { PERIMETRE_NATIONAL } from '@/features/activites/domain'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherLesLieuxNationauxAction = actionBuilder()
+export const rechercherLesLieuxNationauxAction = actionBuilder(
+  'statistiques:rechercher-les-lieux-nationaux',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RechercherLesLieuxDesStatistiquesValidation))

@@ -16,7 +16,9 @@ import { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
 import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-maintenance'
 import { ServerActionError, withInput } from '@/libraries/nextjs'
 
-export const fusionnerBeneficiairesAction = actionBuilder()
+export const fusionnerBeneficiairesAction = actionBuilder(
+  'beneficiaire:fusionner-beneficiaires',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withMediateur())

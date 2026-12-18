@@ -17,7 +17,9 @@ import { lireUneInvitation } from '@/features/equipe/implementations/prisma/invi
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const refuserUneInvitationAction = actionBuilder()
+export const refuserUneInvitationAction = actionBuilder(
+  'equipe:refuser-une-invitation',
+)
   .use(withInput(RefuserUneInvitationValidation))
   .execute(
     fromResult(async ({ input }) => {

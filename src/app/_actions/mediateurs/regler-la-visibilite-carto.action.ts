@@ -11,7 +11,9 @@ import { synchroniserPersonne } from '@/features/registre-des-personnes/implemen
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const reglerLaVisibiliteCartoAction = actionBuilder()
+export const reglerLaVisibiliteCartoAction = actionBuilder(
+  'mediateurs:regler-la-visibilite-carto',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(ReglerLaVisibiliteCartoValidation))

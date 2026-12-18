@@ -10,7 +10,9 @@ import { nouveauSecret } from '@/features/clients-api/implementations/secret/sec
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const renouvelerLeSecretAction = actionBuilder()
+export const renouvelerLeSecretAction = actionBuilder(
+  'clients-api:renouveler-le-secret',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RenouvelerLeSecretValidation))

@@ -39,7 +39,7 @@ const garderLesTagsDeLEquipe: GarderLesTagsDeLEquipe = async (paire) => {
   }
 }
 
-export const quitterUneEquipeAction = actionBuilder()
+export const quitterUneEquipeAction = actionBuilder('equipe:quitter-une-equipe')
   .use(withAuth())
   .use(withMaintenance())
   .use(withMediateur())

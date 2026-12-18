@@ -14,7 +14,9 @@ const terminerLUsurpation = terminer({
   rendreLaSession,
 })
 
-export const terminerLUsurpationAction = actionBuilder()
+export const terminerLUsurpationAction = actionBuilder(
+  'utilisateurs:terminer-l-usurpation',
+)
   .use(withAuth())
   .execute(
     fromResult(async () => {

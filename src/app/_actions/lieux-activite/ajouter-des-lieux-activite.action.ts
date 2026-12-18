@@ -20,7 +20,9 @@ import { withMaintenance } from '@/features/maintenance-mode/middlewares/with-ma
 import { fromResult, withInput } from '@/libraries/nextjs'
 import { success } from '@/libraries/result'
 
-export const ajouterDesLieuxActiviteAction = actionBuilder()
+export const ajouterDesLieuxActiviteAction = actionBuilder(
+  'lieux-activite:ajouter-des-lieux-activite',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(LieuxAAjouterValidation))

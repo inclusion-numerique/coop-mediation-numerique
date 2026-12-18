@@ -76,7 +76,9 @@ const marquerLeRendezVousHonore =
     }
   }
 
-export const enregistrerUnAtelierCollectifAction = actionBuilder()
+export const enregistrerUnAtelierCollectifAction = actionBuilder(
+  'activites:enregistrer-un-atelier-collectif',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(EnregistrerUnAtelierCollectifValidation))

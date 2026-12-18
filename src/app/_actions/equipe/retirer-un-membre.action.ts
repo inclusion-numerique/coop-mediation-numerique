@@ -34,7 +34,7 @@ const garderLesTagsDeLEquipe: GarderLesTagsDeLEquipe = async (paire) => {
   }
 }
 
-export const retirerUnMembreAction = actionBuilder()
+export const retirerUnMembreAction = actionBuilder('equipe:retirer-un-membre')
   .use(withAuth())
   .use(withMaintenance())
   .use(withInput(RetirerUnMembreValidation))

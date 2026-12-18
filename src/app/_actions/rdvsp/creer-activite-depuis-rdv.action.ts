@@ -49,7 +49,9 @@ const creerUneActiviteDepuisUnRdv = creerActiviteDepuisRdv({
   ),
 })
 
-export const creerActiviteDepuisRdvAction = actionBuilder()
+export const creerActiviteDepuisRdvAction = actionBuilder(
+  'rdvsp:creer-activite-depuis-rdv',
+)
   .use(withAuth())
   .use(withMaintenance())
   .use(withMediateur())

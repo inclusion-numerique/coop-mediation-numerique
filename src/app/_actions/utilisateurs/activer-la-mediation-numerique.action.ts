@@ -24,7 +24,9 @@ const activerLaMediationNumeriqueAvec = (
     inscrireALaListeDeDiffusion: inscrireLeContactALaListe,
   })
 
-export const activerLaMediationNumeriqueAction = actionBuilder()
+export const activerLaMediationNumeriqueAction = actionBuilder(
+  'utilisateurs:activer-la-mediation-numerique',
+)
   .use(withAuth())
   .use(withMaintenance())
   .execute(

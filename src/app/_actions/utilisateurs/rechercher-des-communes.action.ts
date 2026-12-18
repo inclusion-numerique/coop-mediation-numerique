@@ -7,7 +7,9 @@ import { optionsDesCommunes } from '@/features/employeuse/abilities/rechercher-e
 import { RechercherDesCommunesValidation } from '@/features/utilisateurs/abilities/lister-les-utilisateurs/action/rechercher-des-communes.validation'
 import { withInput } from '@/libraries/nextjs'
 
-export const rechercherDesCommunesAction = actionBuilder()
+export const rechercherDesCommunesAction = actionBuilder(
+  'utilisateurs:rechercher-des-communes',
+)
   .use(withAuth())
   .use(withAdmin())
   .use(withInput(RechercherDesCommunesValidation))

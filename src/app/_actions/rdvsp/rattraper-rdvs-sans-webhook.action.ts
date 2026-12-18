@@ -122,7 +122,9 @@ const declencher = declencherSynchronisation({
   signaler,
 })
 
-export const rattraperRdvsSansWebhookAction = actionBuilder()
+export const rattraperRdvsSansWebhookAction = actionBuilder(
+  'rdvsp:rattraper-rdvs-sans-webhook',
+)
   .use(withAuth())
   .use(withMaintenance())
   .execute(
