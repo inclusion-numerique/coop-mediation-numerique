@@ -52,8 +52,8 @@ export const classeurDesCoordinations = ({
     rows: lignes.map((ligne) => [...ligne]),
   })
 
-  feuille.getColumn(1).eachCell({ includeEmpty: true }, (cellule, rang) => {
-    if (rang >= debutDuTableau && cellule.value) {
+  feuille.getColumn(1).eachCell((cellule, rang) => {
+    if (rang > debutDuTableau && cellule.value) {
       cellule.numFmt = 'dd/mm/yyyy'
     }
   })
