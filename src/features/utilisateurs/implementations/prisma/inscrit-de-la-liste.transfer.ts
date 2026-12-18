@@ -83,6 +83,7 @@ export const inscritDeLaListeToDomain = (
         ),
         dispositif: situationDansLeDispositif(
           dispositifDe(estEnPoste(row.personneMain)),
+          // Stryker disable next-line BooleanLiteral: sans personne, le compte est hors dispositif et la déclaration est ignorée
           row.personneMain?.isCoordinateur ?? false,
         ),
         contrat: datesDuContratLePlusRecent(row.personneMain?.contrats ?? []),

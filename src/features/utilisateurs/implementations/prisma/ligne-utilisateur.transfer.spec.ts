@@ -152,6 +152,75 @@ describe('ligne de la liste des utilisateurs lue en base', () => {
     expect(employeuseDe(null)).toBeNull()
   })
 
+  it('lit actif un médiateur inscrit qui a enregistré une activité récente', () => {
+    expect(
+      ligneUtilisateurToDomain(
+        {
+          ...minimale,
+          created: inscritLe,
+          inscriptionValidee: inscritLe,
+          mediateur: complete.mediateur,
+        },
+        maintenant,
+      ).statut,
+    ).toEqual({ _tag: 'Actif' })
+  })
+
+  it.each([
+    [
+      'avec une équipe, sans activité de coordination',
+      { derniereCreationActivite: null, _count: { mediateursCoordonnes: 1 } },
+      { _tag: 'Actif' },
+    ],
+    [
+      'sans équipe, avec une activité de coordination',
+      {
+        derniereCreationActivite: derniereActivite,
+        _count: { mediateursCoordonnes: 0 },
+      },
+      { _tag: 'Actif' },
+    ],
+    [
+      'sans équipe ni activité de coordination',
+      { derniereCreationActivite: null, _count: { mediateursCoordonnes: 0 } },
+      { _tag: 'Nouveau', palier: 60 },
+    ],
+  ])(
+    'lit le statut d’un coordinateur venu récemment %s',
+    (_, coordinateur, statut) => {
+      expect(
+        ligneUtilisateurToDomain(
+          {
+            ...minimale,
+            created: inscritLe,
+            inscriptionValidee: inscritLe,
+            lastSeen: derniereVisite,
+            coordinateur,
+          },
+          maintenant,
+        ).statut,
+      ).toEqual(statut)
+    },
+  )
+
+  it('ne tient pas pour coordonnant un coordinateur sans activité de coordination', () => {
+    expect(
+      ligneUtilisateurToDomain(
+        {
+          ...minimale,
+          coordinateur: {
+            derniereCreationActivite: null,
+            _count: { mediateursCoordonnes: 3 },
+          },
+        },
+        maintenant,
+      ).rattachements,
+    ).toEqual({
+      _tag: 'coordinateur',
+      coordinateur: { aCoordonne: false, mediateursCoordonnes: 3 },
+    })
+  })
+
   it.each([
     ['un identifiant', { ...minimale, id: 'pas-un-identifiant' }],
     ['un courriel', { ...minimale, email: 'pas un courriel' }],

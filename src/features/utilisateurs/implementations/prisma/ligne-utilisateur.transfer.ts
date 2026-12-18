@@ -86,6 +86,7 @@ const employeuseToDomain = (
     ? null
     : {
         nom: NomEmployeuse.safe(actuelle.nom ?? ''),
+        // Stryker disable next-line StringLiteral: toute chaîne de remplacement est refusée comme code INSEE
         codeInsee: CodeInsee.safe(actuelle.codeInsee ?? ''),
       }
 }

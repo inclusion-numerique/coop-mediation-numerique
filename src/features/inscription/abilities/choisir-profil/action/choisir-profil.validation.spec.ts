@@ -17,6 +17,12 @@ describe('ChoisirProfilValidation', () => {
     ).toBe(false)
   })
 
+  it('rejette un choix de rôle qui ne dit rien des CGU', () => {
+    expect(
+      ChoisirProfilValidation.safeParse({ role: 'Mediateur' }).success,
+    ).toBe(false)
+  })
+
   it('rejette un rôle non choisissable', () => {
     expect(
       ChoisirProfilValidation.safeParse({

@@ -80,4 +80,16 @@ describe('transfert d’une invitation', () => {
       toInvitation({ ...fromInvitation(invitationEnAttente), ...invalide }),
     ).toThrow()
   })
+
+  it('écrit une invitation en attente ni acceptée ni refusée', () => {
+    expect(fromInvitation(invitationEnAttente)).toEqual({
+      email: 'invite@example.com',
+      coordinateurId,
+      mediateurId: null,
+      creation: new Date('2026-01-01T09:00:00Z'),
+      acceptee: null,
+      refusee: null,
+      renvoyee: null,
+    })
+  })
 })

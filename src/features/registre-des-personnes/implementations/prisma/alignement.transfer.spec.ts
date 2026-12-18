@@ -121,6 +121,19 @@ describe('alignement d’une ligne du registre sur son compte Coop', () => {
       },
     )
 
+    it('complète un nom vide d’une ligne venue d’idposte', () => {
+      expect(
+        aligner(
+          { firstName: 'Alex', lastName: 'Durand' },
+          { nom: '', prenom: 'Sacha', cnPgId: 12 },
+        ),
+      ).toEqual({ nom: 'DURAND', editedBy: 'coop', updatedAtCoop: maintenant })
+    })
+
+    it('ne touche pas au prénom quand la Coop n’en a pas', () => {
+      expect(aligner({ firstName: null }, {})).toBeNull()
+    })
+
     it('reprend l’identité d’une ligne venue seulement d’Aidants Connect', () => {
       expect(
         aligner(
@@ -164,6 +177,25 @@ describe('alignement d’une ligne du registre sur son compte Coop', () => {
         ...contactIdposte,
         telephone: '+33100000000',
         coop: { email: 'nouveau@example.org' },
+      })
+    })
+
+    it('réécrit un bloc coop qui porte une clé de trop', () => {
+      expect(
+        aligner(
+          {},
+          {
+            contact: {
+              coop: {
+                email: 'camille@example.org',
+                telephone: '+33612345678',
+                fax: '+33412345678',
+              },
+            },
+          },
+        )?.contact,
+      ).toEqual({
+        coop: { email: 'camille@example.org', telephone: '+33612345678' },
       })
     })
 
@@ -252,6 +284,38 @@ describe('alignement d’une ligne du registre sur son compte Coop', () => {
       })
     })
 
+    it('garde l’identité d’une ligne venue aussi d’Aidants Connect', () => {
+      expect(
+        aligner(anonyme, { aidantConnectId: 34, deletedBy: ['coop'] }),
+      ).not.toHaveProperty('nom')
+    })
+
+    it('avance la date d’une suppression plus ancienne d’une autre source', () => {
+      expect(
+        aligner(anonyme, {
+          contact: { coop: { email: anonyme.email } },
+          aidantConnectId: 34,
+          deletedAt: new Date('2026-10-01T12:00:00.000Z'),
+          deletedBy: ['aidants-connect', 'coop'],
+        }),
+      ).toEqual({
+        deletedAt: supprimeLe,
+        editedBy: 'coop',
+        updatedAtCoop: maintenant,
+      })
+    })
+
+    it('ne réécrit pas une date de suppression identique', () => {
+      expect(
+        aligner(anonyme, {
+          contact: { coop: { email: anonyme.email } },
+          aidantConnectId: 34,
+          deletedAt: supprimeLe,
+          deletedBy: ['aidants-connect', 'coop'],
+        }),
+      ).toBeNull()
+    })
+
     it('s’ajoute à la suppression d’une autre source sans reculer la date', () => {
       const plusRecent = new Date('2026-11-03T12:00:00.000Z')
 
@@ -272,7 +336,7 @@ describe('alignement d’une ligne du registre sur son compte Coop', () => {
       ).toMatchObject({ deletedAt: null, deletedBy: [] })
     })
 
-    it('laisse la marque d’une autre source', () => {
+    it('retire sa seule marque quand une autre source a aussi supprimé la ligne', () => {
       expect(
         aligner(
           {},
@@ -281,8 +345,14 @@ describe('alignement d’une ligne du registre sur son compte Coop', () => {
             deletedBy: ['aidants-connect', 'coop'],
           },
         ),
-      ).toMatchObject({ deletedBy: ['aidants-connect'] })
+      ).toEqual({
+        deletedBy: ['aidants-connect'],
+        editedBy: 'coop',
+        updatedAtCoop: maintenant,
+      })
+    })
 
+    it('laisse la marque d’une autre source', () => {
       expect(
         aligner({}, { deletedAt: supprimeLe, deletedBy: ['aidants-connect'] }),
       ).toBeNull()

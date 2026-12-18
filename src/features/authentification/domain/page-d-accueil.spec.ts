@@ -27,6 +27,15 @@ describe('pageDAccueil', () => {
     expect(pageDAccueil(utilisateur)).toBe('/inscription')
   })
 
+  it('renvoie l’inscription d’un médiateur qui ne l’a pas validée', () => {
+    expect(
+      pageDAccueil({
+        ...utilisateur,
+        mediateur: { id: '00000000-0000-4000-8000-000000000001' },
+      }),
+    ).toBe('/inscription')
+  })
+
   it('renvoie l’inscription quand elle est validée sans aucun profil de rôle', () => {
     expect(
       pageDAccueil({ ...utilisateur, inscriptionValidee: new Date() }),

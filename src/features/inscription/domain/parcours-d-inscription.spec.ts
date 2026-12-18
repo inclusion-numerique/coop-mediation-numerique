@@ -102,6 +102,17 @@ describe('etapeSuivante — flow sans Dataspace (ou non conseiller numérique)',
     ).toBeNull()
   })
 
+  it('emprunte le flow entier pour un conseiller numérique sans Dataspace', () => {
+    expect(
+      premiereEtape({
+        ...sansDataspace,
+        profil: ProfilInscription('ConseillerNumerique'),
+        hasLieuxActivite: true,
+        isConseillerNumerique: true,
+      }),
+    ).toBe('choisir-role')
+  })
+
   it('emprunte le flow entier même en Dataspace si non conseiller numérique', () => {
     expect(premiereEtape(avecDataspaceNonConseillerNumerique)).toBe(
       'choisir-role',

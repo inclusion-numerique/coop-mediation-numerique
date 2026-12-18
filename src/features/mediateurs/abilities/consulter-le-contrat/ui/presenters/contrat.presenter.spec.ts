@@ -42,4 +42,48 @@ describe('présentation du contrat', () => {
         ?.libelle ?? null,
     ).toBe(libelle)
   })
+
+  it.each(['CDI', 'PEC'] as const)(
+    'nomme le contrat %s par son sigle',
+    (type) => {
+      expect(
+        contratAffiche(contrat({ type: TypeDeContrat(type), fin: null })).type,
+      ).toBe(type)
+    },
+  )
+
+  it('n’affiche ni durée ni date de début pour un contrat sans début', () => {
+    expect(contratAffiche(contrat({ debut: null }))).toEqual({
+      type: 'CDD',
+      debut: null,
+      fin: '31/12/2027',
+      badge: null,
+    })
+  })
+
+  it('n’affiche ni durée ni date de fin pour un contrat sans fin', () => {
+    expect(contratAffiche(contrat({ fin: null }))).toEqual({
+      type: 'CDD',
+      debut: '01/01/2026',
+      fin: null,
+      badge: null,
+    })
+  })
+
+  it('avertit d’une fin prochaine par une icône', () => {
+    expect(
+      contratAffiche(contrat({ echeance: EcheanceDuContrat('FinProchaine') }))
+        .badge,
+    ).toEqual({
+      libelle: 'Fin de contrat prochaine',
+      severite: 'warning',
+      icone: true,
+    })
+  })
+
+  it('signale un contrat terminé comme une erreur, sans icône', () => {
+    expect(
+      contratAffiche(contrat({ echeance: EcheanceDuContrat('Termine') })).badge,
+    ).toEqual({ libelle: 'Contrat terminé', severite: 'error', icone: false })
+  })
 })

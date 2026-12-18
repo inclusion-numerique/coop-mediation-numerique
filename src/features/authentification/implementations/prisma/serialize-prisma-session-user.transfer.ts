@@ -80,7 +80,7 @@ export const serializePrismaSessionUser = (
           ({ organisation }) => organisation,
         ),
         invalidWebhookOrganisationIds:
-          prismaSessionUser.rdvAccount.invalidWebhookOrganisationIds ?? [],
+          prismaSessionUser.rdvAccount.invalidWebhookOrganisationIds,
       }
     : null,
 })
