@@ -36,7 +36,14 @@
   "linter": {
     "rules": {
       "style": {
-        "noProcessEnv": "off"
+        "noProcessEnv": "off",
+        "noMagicNumbers": "off"
+      },
+      "complexity": {
+        "noExcessiveLinesPerFunction": "off"
+      },
+      "performance": {
+        "useTopLevelRegex": "off"
       }
     }
   }
