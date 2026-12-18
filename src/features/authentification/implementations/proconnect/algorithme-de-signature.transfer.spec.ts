@@ -16,6 +16,18 @@ describe('algorithme de signature lu dans l’en-tête du jeton', () => {
     expect(algorithmeDeSignature(jetonSigneEn('ES256'))).toBe('ES256')
   })
 
+  it('lit l’en-tête même quand la charge n’est pas du JSON', () => {
+    expect(
+      algorithmeDeSignature(
+        `${enBase64Url({ alg: 'RS256', typ: 'JWT' })}.bm90LWpzb24.signature`,
+      ),
+    ).toBe('RS256')
+  })
+
+  it('dit illisible quand l’en-tête n’est pas du JSON', () => {
+    expect(algorithmeDeSignature('bm90LWpzb24.e30.signature')).toBe('illisible')
+  })
+
   it('dit illisible pour ce qui n’est pas un jeton', () => {
     expect(algorithmeDeSignature('pas un jeton')).toBe('illisible')
   })
