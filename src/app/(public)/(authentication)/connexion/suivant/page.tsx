@@ -9,8 +9,6 @@ const Page = async () => {
   const user = await getSessionUser()
 
   redirect(adresseDeRetourApresConnexion(user))
-
-  return null
 }
 
 export default Page
