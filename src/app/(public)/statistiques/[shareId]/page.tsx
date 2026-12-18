@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import type { ReactNode } from 'react'
 import { rechercherLesEmployeusesDuPartageAction } from '@/app/_actions/statistiques/rechercher-les-employeuses-du-partage.action'
 import { rechercherLesLieuxDuPartageAction } from '@/app/_actions/statistiques/rechercher-les-lieux-du-partage.action'
 import { rechercherLesTagsDuPartageAction } from '@/app/_actions/statistiques/rechercher-les-tags-du-partage.action'
@@ -121,6 +122,152 @@ const statistiquesDesActivites = statistiquesAvec({
     ),
 })
 
+type StatistiquesEnCours = Parameters<typeof statistiquesDesActivites.toutes>[0]
+
+type StatistiquesFournies = Awaited<
+  ReturnType<typeof statistiquesDesActivites.toutes>
+>
+
+const activitesImprimees = (fournies: StatistiquesFournies) => ({
+  types: (
+    <TypesDActiviteImprimes
+      typeActivites={fournies.activites.typeActivites}
+      ateliers={fournies.totalCounts.activites.collectifs.total}
+    />
+  ),
+  thematiques: <BlocDesThematiques repartition={fournies.activites} />,
+  demarches: <BlocDesDemarches repartition={fournies.activites} />,
+  tags: <BlocDesTags tags={fournies.activites.tags} />,
+  materiels: <MaterielsImprimes materiels={fournies.activites.materiels} />,
+  canaux: <CanauxImprimes typeLieu={fournies.activites.typeLieu} />,
+  durees: <DureesImprimees durees={fournies.activites.durees} />,
+  lieux: <LieuxImprimes structures={fournies.structures} />,
+})
+
+const sectionsImprimees = (fournies: StatistiquesFournies) => ({
+  generale: {
+    chiffresCles: <ChiffresClesImprimes totalCounts={fournies.totalCounts} />,
+    graphiques: (
+      <GraphiquesImprimes
+        accompagnementsParJour={fournies.accompagnementsParJour}
+        accompagnementsParMois={fournies.accompagnementsParMois}
+      />
+    ),
+  },
+  beneficiaires: {
+    profil: <ProfilImprime beneficiaires={fournies.beneficiaires} />,
+    communes: (
+      <CommunesDeResidenceImprimees
+        communes={fournies.beneficiaires.communes}
+        total={fournies.beneficiaires.total}
+      />
+    ),
+  },
+  activites: activitesImprimees(fournies),
+})
+
+const blocsDesActivites = (statistiques: StatistiquesEnCours) => ({
+  types: (
+    <BlocDesTypesDActivite
+      repartition={statistiques.repartition}
+      totaux={statistiques.totalCounts}
+    />
+  ),
+  thematiques: <BlocDesThematiques repartition={statistiques.repartition} />,
+  demarches: <BlocDesDemarches repartition={statistiques.repartition} />,
+  tags: <BlocDesTags tags={statistiques.tags} />,
+  materiels: <BlocDesMateriels repartition={statistiques.repartition} />,
+  canauxEtDurees: (
+    <BlocDesCanauxEtDurees repartition={statistiques.repartition} />
+  ),
+  lieux: <BlocDesLieux structures={statistiques.structures} />,
+  communes: <BlocDesCommunes communes={statistiques.communes} />,
+})
+
+const AVEC_LE_VOCABULAIRE_GENERIQUE = { wording: 'generique' } as const
+
+const sections = (statistiques: StatistiquesEnCours) => ({
+  generale: sectionGenerale(
+    {
+      chiffresCles: <BlocDesChiffresCles totaux={statistiques.totalCounts} />,
+      graphique: <BlocDuGraphique periode={statistiques.periode} />,
+    },
+    AVEC_LE_VOCABULAIRE_GENERIQUE,
+  ),
+  activites: sectionActivites(
+    blocsDesActivites(statistiques),
+    AVEC_LE_VOCABULAIRE_GENERIQUE,
+  ),
+  beneficiaires: sectionBeneficiaires(
+    {
+      profil: <BlocDuProfil profil={statistiques.profil} />,
+      communes: (
+        <BlocDesCommunesDeResidence residences={statistiques.residences} />
+      ),
+    },
+    AVEC_LE_VOCABULAIRE_GENERIQUE,
+  ),
+})
+
+const avecLesActionsDuPartage = (shareId: string, contenu: ReactNode) => (
+  <ActionBinder
+    bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
+    to={rechercherLesEmployeusesDuPartageAction.bind(null, shareId)}
+  >
+    <ActionBinder
+      bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
+      to={rechercherLesLieuxDuPartageAction.bind(null, shareId)}
+    >
+      <ActionBinder
+        bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
+        to={rechercherLesTagsDuPartageAction.bind(null, shareId)}
+      >
+        {contenu}
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
+
+const chargerLesStatistiques = async (
+  perimetre: NonNullable<ReturnType<typeof perimetreDeLUtilisateur>>,
+  shareId: string,
+  parametres: Record<string, string | string[] | undefined>,
+) => {
+  const lues = filtresDesStatistiques.charger(parametres)
+  const valeurs = { ...lues, au: lues.au ?? new Date() }
+  const statistiques = statistiquesDuPerimetre(
+    statistiquesDesActivites.lancer,
+    rendezVousAuxStatutsSql,
+  )({
+    perimetre,
+    criteres: criteresDesStatistiquesDesFiltres(valeurs),
+    fin: valeurs.au,
+  })
+
+  const [{ hasCrasV1 }, activitesDuPerimetre] = await Promise.all([
+    statistiques.hasCrasV1,
+    decrireLesActivitesDuPerimetre(perimetre),
+  ])
+
+  const barre = await barreDesStatistiquesAvec({
+    lieux: (choisis) =>
+      lieuxDuFiltre(perimetre, choisis).then(lieuxDuFiltrePresentes),
+    tagsSuggeres: () => tagsLesPlusUtilisesDuPerimetre(perimetre),
+    tagsChoisis,
+    employeuses: async () =>
+      employeusesEnOptions(activitesDuPerimetre.employeuses),
+    mediateurs: async () => [],
+  })({ chemin: `/statistiques/${shareId}`, parametres }, lues)
+
+  return {
+    statistiques,
+    toutes: statistiquesDesActivites.toutes(statistiques),
+    hasCrasV1,
+    activitesDuPerimetre,
+    barre,
+  }
+}
+
 type PageProps = {
   params: Promise<{
     shareId: string
@@ -149,178 +296,37 @@ const Page = async ({ params, searchParams }: PageProps) => {
     return notFound()
   }
 
-  const lues = filtresDesStatistiques.charger(parametres)
-  const valeurs = { ...lues, au: lues.au ?? new Date() }
-  const statistiques = statistiquesDuPerimetre(
-    statistiquesDesActivites.lancer,
-    rendezVousAuxStatutsSql,
-  )({
-    perimetre,
-    criteres: criteresDesStatistiquesDesFiltres(valeurs),
-    fin: valeurs.au,
-  })
-  const toutes = statistiquesDesActivites.toutes(statistiques)
+  const { statistiques, toutes, hasCrasV1, activitesDuPerimetre, barre } =
+    await chargerLesStatistiques(perimetre, shareId, parametres)
 
-  const [{ hasCrasV1 }, activitesDuPerimetre] = await Promise.all([
-    statistiques.hasCrasV1,
-    decrireLesActivitesDuPerimetre(perimetre),
-  ])
-
-  const barre = await barreDesStatistiquesAvec({
-    lieux: (choisis) =>
-      lieuxDuFiltre(perimetre, choisis).then(lieuxDuFiltrePresentes),
-    tagsSuggeres: () => tagsLesPlusUtilisesDuPerimetre(perimetre),
-    tagsChoisis,
-    employeuses: async () =>
-      employeusesEnOptions(activitesDuPerimetre.employeuses),
-    mediateurs: async () => [],
-  })({ chemin: `/statistiques/${shareId}`, parametres }, lues)
-
-  return (
-    <ActionBinder
-      bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
-      to={rechercherLesEmployeusesDuPartageAction.bind(null, shareId)}
-    >
-      <ActionBinder
-        bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
-        to={rechercherLesLieuxDuPartageAction.bind(null, shareId)}
-      >
-        <ActionBinder
-          bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
-          to={rechercherLesTagsDuPartageAction.bind(null, shareId)}
-        >
-          <StatistiquesPartageesPage
-            barreDeFiltres={(actions) => (
-              <BarreDesStatistiques
-                barre={barre}
-                periode={{
-                  derniere: activitesDuPerimetre.derniere
-                    ? new Date(activitesDuPerimetre.derniere)
-                    : undefined,
-                }}
-                coordinateur={false}
-                importsV1={hasCrasV1}
-                actions={actions}
-              />
-            )}
-            filtres={barre.filtres}
-            username={user.name ?? ''}
-            shareId={shareId}
-            hasCrasV1={hasCrasV1}
-            accompagnementsCount={nombreDAccompagnements(toutes)}
-            impression={impressionDesStatistiques({
-              libelles: barre.filtres.libelles,
-              imprimees: (fournies) => ({
-                generale: {
-                  chiffresCles: (
-                    <ChiffresClesImprimes totalCounts={fournies.totalCounts} />
-                  ),
-                  graphiques: (
-                    <GraphiquesImprimes
-                      accompagnementsParJour={fournies.accompagnementsParJour}
-                      accompagnementsParMois={fournies.accompagnementsParMois}
-                    />
-                  ),
-                },
-                beneficiaires: {
-                  profil: (
-                    <ProfilImprime beneficiaires={fournies.beneficiaires} />
-                  ),
-                  communes: (
-                    <CommunesDeResidenceImprimees
-                      communes={fournies.beneficiaires.communes}
-                      total={fournies.beneficiaires.total}
-                    />
-                  ),
-                },
-                activites: {
-                  types: (
-                    <TypesDActiviteImprimes
-                      typeActivites={fournies.activites.typeActivites}
-                      ateliers={fournies.totalCounts.activites.collectifs.total}
-                    />
-                  ),
-                  thematiques: (
-                    <BlocDesThematiques repartition={fournies.activites} />
-                  ),
-                  demarches: (
-                    <BlocDesDemarches repartition={fournies.activites} />
-                  ),
-                  tags: <BlocDesTags tags={fournies.activites.tags} />,
-                  materiels: (
-                    <MaterielsImprimes
-                      materiels={fournies.activites.materiels}
-                    />
-                  ),
-                  canaux: (
-                    <CanauxImprimes typeLieu={fournies.activites.typeLieu} />
-                  ),
-                  durees: (
-                    <DureesImprimees durees={fournies.activites.durees} />
-                  ),
-                  lieux: <LieuxImprimes structures={fournies.structures} />,
-                },
-              }),
-              statistiques: toutes,
-            })}
-            generale={sectionGenerale(
-              {
-                chiffresCles: (
-                  <BlocDesChiffresCles totaux={statistiques.totalCounts} />
-                ),
-                graphique: <BlocDuGraphique periode={statistiques.periode} />,
-              },
-              {
-                wording: 'generique',
-              },
-            )}
-            activites={sectionActivites(
-              {
-                types: (
-                  <BlocDesTypesDActivite
-                    repartition={statistiques.repartition}
-                    totaux={statistiques.totalCounts}
-                  />
-                ),
-                thematiques: (
-                  <BlocDesThematiques repartition={statistiques.repartition} />
-                ),
-                demarches: (
-                  <BlocDesDemarches repartition={statistiques.repartition} />
-                ),
-                tags: <BlocDesTags tags={statistiques.tags} />,
-                materiels: (
-                  <BlocDesMateriels repartition={statistiques.repartition} />
-                ),
-                canauxEtDurees: (
-                  <BlocDesCanauxEtDurees
-                    repartition={statistiques.repartition}
-                  />
-                ),
-                lieux: <BlocDesLieux structures={statistiques.structures} />,
-                communes: <BlocDesCommunes communes={statistiques.communes} />,
-              },
-              {
-                wording: 'generique',
-              },
-            )}
-            beneficiaires={sectionBeneficiaires(
-              {
-                profil: <BlocDuProfil profil={statistiques.profil} />,
-                communes: (
-                  <BlocDesCommunesDeResidence
-                    residences={statistiques.residences}
-                  />
-                ),
-              },
-              {
-                wording: 'generique',
-              },
-            )}
-          />
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
+  return avecLesActionsDuPartage(
+    shareId,
+    <StatistiquesPartageesPage
+      barreDeFiltres={(actions) => (
+        <BarreDesStatistiques
+          barre={barre}
+          periode={{
+            derniere: activitesDuPerimetre.derniere
+              ? new Date(activitesDuPerimetre.derniere)
+              : undefined,
+          }}
+          coordinateur={false}
+          importsV1={hasCrasV1}
+          actions={actions}
+        />
+      )}
+      filtres={barre.filtres}
+      username={user.name ?? ''}
+      shareId={shareId}
+      hasCrasV1={hasCrasV1}
+      accompagnementsCount={nombreDAccompagnements(toutes)}
+      impression={impressionDesStatistiques({
+        libelles: barre.filtres.libelles,
+        imprimees: sectionsImprimees,
+        statistiques: toutes,
+      })}
+      {...sections(statistiques)}
+    />,
   )
 }
 

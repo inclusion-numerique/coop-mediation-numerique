@@ -93,200 +93,304 @@ const organisationsDeLaPasse = (
         }),
       )
 
-export const synchroniserCompteRdv =
-  ({
-    reconcilierOrganisations,
-    reconcilierRdvs,
-    listerWebhooksDeLaCoop,
-    poserWebhook,
-    relireWebhooksDeLaCoop,
-    reconfigurerWebhook,
-    destinationDesWebhooksJoignable,
-    noterLesWebhooksInvalides,
-    detacherOrganisations,
-    ouvrirJournal,
-    cloturerJournal,
-    echouerJournal,
-    noterLaSynchronisationReussie,
-    aDejaReussiUnePasse,
-  }: SynchroniserCompteRdvPorts) =>
+type ContexteDeLaPasse = {
+  readonly compte: CompteRdvUtilisable
+  readonly mediateurId: MediateurId | null
+  readonly portee: PorteeDeSynchronisation
+  readonly maintenant: Date
+}
+
+type EchecDUneEtape = {
+  readonly echec: EchecDeSynchronisation
+  readonly trace: readonly string[]
+}
+
+type DonneesDe<Port extends (...parametres: never[]) => Promise<unknown>> =
+  Extract<Awaited<ReturnType<Port>>, { readonly success: true }>['data']
+
+type DonneesReconciliees = {
+  readonly organisations: DonneesDe<
+    SynchroniserCompteRdvPorts['reconcilierOrganisations']
+  >
+  readonly rdvs: DonneesDe<ReconcilierRdvs>
+  readonly trace: readonly string[]
+}
+
+type WebhooksInstalles = {
+  readonly webhooks: DonneesDe<ReturnType<typeof poserLesWebhooks>>
+  readonly trace: readonly string[]
+}
+
+const echecDeLEtape = (
+  echec: EchecDeSynchronisation,
+  trace: readonly string[],
+): Result<never, EchecDUneEtape> => failure({ echec, trace })
+
+const reconcilierLesDonnees =
+  (ports: SynchroniserCompteRdvPorts) =>
   async ({
     compte,
     mediateurId,
     portee,
     maintenant,
-  }: {
-    readonly compte: CompteRdvUtilisable
-    readonly mediateurId: MediateurId | null
-    readonly portee: PorteeDeSynchronisation
-    readonly maintenant: Date
-  }): Promise<Result<CompteSynchronise, EchecDeSynchroniserCompteRdv>> => {
-    const synchronisation = estSansObjet(portee)
-      ? success(sansObjet(maintenant))
-      : await (async (): Promise<
-          Result<CompteSynchronise, EchecDeSynchroniserCompteRdv>
-        > => {
-          const dejaReussie = await aDejaReussiUnePasse(compte.agentId)
+  }: ContexteDeLaPasse): Promise<
+    Result<DonneesReconciliees, EchecDUneEtape>
+  > => {
+    const traceOrganisations = [
+      portee._tag === 'toutesOrganisations'
+        ? 'réconciliation des organisations'
+        : 'organisations non réconciliées (passe restreinte)',
+    ]
 
-          if (!dejaReussie.success) {
-            return dejaReussie
-          }
+    const organisations = await organisationsDeLaPasse(
+      portee,
+      ports.reconcilierOrganisations,
+      compte,
+    )
 
-          const ouverture = await ouvrirJournal({
+    if (!organisations.success) {
+      return echecDeLEtape(organisations.error, traceOrganisations)
+    }
+
+    const traceRdvs = [
+      ...traceOrganisations,
+      'organisations réconciliées',
+      'réconciliation des rendez-vous',
+    ]
+
+    const rdvs = await rdvsDuMediateur(
+      ports.reconcilierRdvs,
+      compte,
+      portee,
+      mediateurId,
+      maintenant,
+      organisations.data.organisationIdsRattachees,
+    )
+
+    return rdvs.success
+      ? success({
+          organisations: organisations.data,
+          rdvs: rdvs.data,
+          trace: [...traceRdvs, 'rendez-vous réconciliés'],
+        })
+      : echecDeLEtape(rdvs.error, traceRdvs)
+  }
+
+const detacherLesOrganisationsInaccessibles =
+  (ports: SynchroniserCompteRdvPorts) =>
+  async (
+    compte: CompteRdvUtilisable,
+    organisationIdsInaccessibles: readonly OrganisationId[],
+    traceAnterieure: readonly string[],
+  ): Promise<Result<readonly string[], EchecDUneEtape>> => {
+    const trace = [
+      ...traceAnterieure,
+      ...(organisationIdsInaccessibles.length > 0
+        ? [
+            `organisations inaccessibles détachées : ${organisationIdsInaccessibles.join(', ')}`,
+          ]
+        : []),
+    ]
+
+    const detachement =
+      organisationIdsInaccessibles.length > 0
+        ? await ports.detacherOrganisations({
             compte,
-            portee,
-            ouvertLe: maintenant,
+            organisationIds: organisationIdsInaccessibles,
           })
+        : success(undefined)
 
-          if (!ouverture.success) {
-            return ouverture
-          }
+    return detachement.success
+      ? success(trace)
+      : echecDeLEtape(detachement.error, trace)
+  }
 
-          const { journalId } = ouverture.data
+const installerLesWebhooks =
+  (ports: SynchroniserCompteRdvPorts) =>
+  async (
+    { compte, portee }: ContexteDeLaPasse,
+    { organisations, rdvs }: DonneesReconciliees,
+    traceAnterieure: readonly string[],
+  ): Promise<Result<WebhooksInstalles, EchecDUneEtape>> => {
+    const trace = [...traceAnterieure, 'installation des webhooks']
 
-          const echouer = async (
-            echec: EchecDeSynchronisation,
-            lignes: readonly string[],
-          ): Promise<Result<never, EchecDeSynchroniserCompteRdv>> => {
-            const consigne = await echouerJournal({
-              journalId,
-              message: messageDeLEchec(echec),
-              journal: lignes.join('\n'),
-            })
+    const webhooks = await poserLesWebhooks(ports)({
+      compte: {
+        ...compte,
+        organisationIds: organisations.organisationIdsRecues,
+      },
+      portee: porteeAccessible(portee, rdvs.organisationIdsInaccessibles),
+    })
 
-            return consigne.success ? failure(echec) : consigne
-          }
+    return webhooks.success
+      ? success({
+          webhooks: webhooks.data,
+          trace: [...trace, 'webhooks installés'],
+        })
+      : echecDeLEtape(webhooks.error, trace)
+  }
 
-          const traceOrganisations = [
-            portee._tag === 'toutesOrganisations'
-              ? 'réconciliation des organisations'
-              : 'organisations non réconciliées (passe restreinte)',
-          ]
+const resultatDeLaPasse = (
+  dejaReussie: boolean,
+  { organisations, rdvs }: DonneesReconciliees,
+  { webhooks }: WebhooksInstalles,
+): ResultatSynchronisation => {
+  const bilan: BilanSynchronisation = {
+    organisations: organisations.bilan,
+    rdvs: rdvs.rdvs,
+    users: rdvs.usagers,
+    motifs: rdvs.motifs,
+    lieux: rdvs.lieux,
+    webhooks: webhooks.bilan,
+  }
 
-          const organisations = await organisationsDeLaPasse(
-            portee,
-            reconcilierOrganisations,
-            compte,
-          )
+  return {
+    bilan,
+    derive: dejaReussie ? deriveTotale(bilan) : 0,
+    changements: changementsTotaux(bilan),
+    organisationsSansWebhook: webhooks.organisationsSansWebhook,
+  }
+}
 
-          if (!organisations.success) {
-            return echouer(organisations.error, traceOrganisations)
-          }
+type PasseTerminee = {
+  readonly donnees: DonneesReconciliees
+  readonly installation: WebhooksInstalles
+}
 
-          const traceRdvs = [
-            ...traceOrganisations,
-            'organisations réconciliées',
-            'réconciliation des rendez-vous',
-          ]
+const derouterLaPasse =
+  (ports: SynchroniserCompteRdvPorts) =>
+  async (
+    contexte: ContexteDeLaPasse,
+  ): Promise<Result<PasseTerminee, EchecDUneEtape>> => {
+    const donnees = await reconcilierLesDonnees(ports)(contexte)
 
-          const rdvs = await rdvsDuMediateur(
-            reconcilierRdvs,
-            compte,
-            portee,
-            mediateurId,
-            maintenant,
-            organisations.data.organisationIdsRattachees,
-          )
+    if (!donnees.success) {
+      return donnees
+    }
 
-          if (!rdvs.success) {
-            return echouer(rdvs.error, traceRdvs)
-          }
+    const detachement = await detacherLesOrganisationsInaccessibles(ports)(
+      contexte.compte,
+      donnees.data.rdvs.organisationIdsInaccessibles,
+      donnees.data.trace,
+    )
 
-          const { organisationIdsInaccessibles } = rdvs.data
+    if (!detachement.success) {
+      return detachement
+    }
 
-          const traceDetachement = [
-            ...traceRdvs,
-            'rendez-vous réconciliés',
-            ...(organisationIdsInaccessibles.length > 0
-              ? [
-                  `organisations inaccessibles détachées : ${organisationIdsInaccessibles.join(', ')}`,
-                ]
-              : []),
-          ]
+    const installation = await installerLesWebhooks(ports)(
+      contexte,
+      donnees.data,
+      detachement.data,
+    )
 
-          const detachement =
-            organisationIdsInaccessibles.length > 0
-              ? await detacherOrganisations({
-                  compte,
-                  organisationIds: organisationIdsInaccessibles,
-                })
-              : success(undefined)
+    return installation.success
+      ? success({ donnees: donnees.data, installation: installation.data })
+      : installation
+  }
 
-          if (!detachement.success) {
-            return echouer(detachement.error, traceDetachement)
-          }
+const consignerLEchec =
+  (ports: SynchroniserCompteRdvPorts, journalId: string) =>
+  async ({
+    echec,
+    trace,
+  }: EchecDUneEtape): Promise<Result<never, EchecDeSynchroniserCompteRdv>> => {
+    const consigne = await ports.echouerJournal({
+      journalId,
+      message: messageDeLEchec(echec),
+      journal: trace.join('\n'),
+    })
 
-          const traceWebhooks = [
-            ...traceDetachement,
-            'installation des webhooks',
-          ]
+    return consigne.success ? failure(echec) : consigne
+  }
 
-          const webhooks = await poserLesWebhooks({
-            listerWebhooksDeLaCoop,
-            poserWebhook,
-            relireWebhooksDeLaCoop,
-            reconfigurerWebhook,
-            destinationDesWebhooksJoignable,
-            noterLesWebhooksInvalides,
-          })({
-            compte: {
-              ...compte,
-              organisationIds: organisations.data.organisationIdsRecues,
-            },
-            portee: porteeAccessible(portee, organisationIdsInaccessibles),
-          })
+const synchroniserDansLeJournal =
+  (ports: SynchroniserCompteRdvPorts) =>
+  async (
+    contexte: ContexteDeLaPasse,
+    dejaReussie: boolean,
+    journalId: string,
+  ): Promise<Result<CompteSynchronise, EchecDeSynchroniserCompteRdv>> => {
+    const passe = await derouterLaPasse(ports)(contexte)
 
-          if (!webhooks.success) {
-            return echouer(webhooks.error, traceWebhooks)
-          }
+    if (!passe.success) {
+      return consignerLEchec(ports, journalId)(passe.error)
+    }
 
-          const traceCloture = [...traceWebhooks, 'webhooks installés']
+    const { donnees, installation } = passe.data
+    const resultat = resultatDeLaPasse(dejaReussie, donnees, installation)
+    const journal = installation.trace.join('\n')
 
-          const bilan: BilanSynchronisation = {
-            organisations: organisations.data.bilan,
-            rdvs: rdvs.data.rdvs,
-            users: rdvs.data.usagers,
-            motifs: rdvs.data.motifs,
-            lieux: rdvs.data.lieux,
-            webhooks: webhooks.data.bilan,
-          }
+    const cloture = await ports.cloturerJournal({
+      journalId,
+      resultat,
+      journal,
+    })
 
-          const resultat: ResultatSynchronisation = {
-            bilan,
-            derive: dejaReussie.data ? deriveTotale(bilan) : 0,
-            changements: changementsTotaux(bilan),
-            organisationsSansWebhook: webhooks.data.organisationsSansWebhook,
-          }
+    if (!cloture.success) {
+      return consignerLEchec(
+        ports,
+        journalId,
+      )({
+        echec: cloture.error,
+        trace: installation.trace,
+      })
+    }
 
-          const journal = traceCloture.join('\n')
+    return success({
+      _tag: 'synchronise',
+      ...resultat,
+      synchroniseeLe: contexte.maintenant,
+      organisationIdsDetachees: donnees.rdvs.organisationIdsInaccessibles,
+      webhooks: installation.webhooks.poses,
+      rapprochements: donnees.rdvs.rapprochements,
+      journal,
+    })
+  }
 
-          const cloture = await cloturerJournal({
-            journalId,
-            resultat,
-            journal,
-          })
+const synchroniserLaPorteeUtile =
+  (ports: SynchroniserCompteRdvPorts) =>
+  async (
+    contexte: ContexteDeLaPasse,
+  ): Promise<Result<CompteSynchronise, EchecDeSynchroniserCompteRdv>> => {
+    const dejaReussie = await ports.aDejaReussiUnePasse(contexte.compte.agentId)
 
-          if (!cloture.success) {
-            return echouer(cloture.error, traceCloture)
-          }
+    if (!dejaReussie.success) {
+      return dejaReussie
+    }
 
-          return success({
-            _tag: 'synchronise',
-            ...resultat,
-            synchroniseeLe: maintenant,
-            organisationIdsDetachees: organisationIdsInaccessibles,
-            webhooks: webhooks.data.poses,
-            rapprochements: rdvs.data.rapprochements,
-            journal,
-          })
-        })()
+    const ouverture = await ports.ouvrirJournal({
+      compte: contexte.compte,
+      portee: contexte.portee,
+      ouvertLe: contexte.maintenant,
+    })
+
+    if (!ouverture.success) {
+      return ouverture
+    }
+
+    return synchroniserDansLeJournal(ports)(
+      contexte,
+      dejaReussie.data,
+      ouverture.data.journalId,
+    )
+  }
+
+export const synchroniserCompteRdv =
+  (ports: SynchroniserCompteRdvPorts) =>
+  async (
+    contexte: ContexteDeLaPasse,
+  ): Promise<Result<CompteSynchronise, EchecDeSynchroniserCompteRdv>> => {
+    const synchronisation = estSansObjet(contexte.portee)
+      ? success(sansObjet(contexte.maintenant))
+      : await synchroniserLaPorteeUtile(ports)(contexte)
 
     if (!synchronisation.success) {
       return synchronisation
     }
 
-    const reussite = await noterLaSynchronisationReussie({
-      agentId: compte.agentId,
+    const reussite = await ports.noterLaSynchronisationReussie({
+      agentId: contexte.compte.agentId,
       synchroniseeLe: synchronisation.data.synchroniseeLe,
     })
 

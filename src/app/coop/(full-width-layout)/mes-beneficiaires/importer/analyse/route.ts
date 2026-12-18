@@ -26,6 +26,48 @@ const TAILLE_MAXIMALE_DU_FICHIER_EN_MIO = 5
 const tailleMaximaleDuFichier =
   TAILLE_MAXIMALE_DU_FICHIER_EN_MIO * OCTETS_PAR_MIO
 
+const analyserLeFichier = async (file: File): Promise<Response> => {
+  if (file.size > tailleMaximaleDuFichier) {
+    return new Response(null, {
+      status: 413,
+      statusText: 'Le fichier dépasse 5 Mo',
+    })
+  }
+
+  const arrayBuffer = await file.arrayBuffer()
+
+  const sheet = await getBeneficiaireImportSheet(Buffer.from(arrayBuffer))
+
+  const analysis = analyseImportBeneficiairesExcel(sheet)
+
+  if (
+    analysis.rows.length === 0 ||
+    (analysis.status === 'error' && analysis.rows.length === 0)
+  ) {
+    return new Response(null, {
+      status: 400,
+      statusText: 'Fichier invalide ou vide',
+    })
+  }
+
+  if (analysis.rows.length > LIGNES_IMPORTEES_MAXIMUM) {
+    return new Response(null, {
+      status: 413,
+      statusText: `Le fichier contient plus de ${LIGNES_IMPORTEES_MAXIMUM} bénéficiaires`,
+    })
+  }
+
+  const responseData: AnalyseResponse = {
+    analysis,
+    id: v4(),
+  }
+
+  return new Response(JSON.stringify(responseData), {
+    headers: { 'Content-Type': 'application/json' },
+    status: 200,
+  })
+}
+
 export const POST = async (request: NextRequest) => {
   const user = await utilisateurDeLaSessionOuverte(
     empreinteDeSessionDesCookies(request.cookies),
@@ -48,45 +90,7 @@ export const POST = async (request: NextRequest) => {
       })
     }
 
-    if (file.size > tailleMaximaleDuFichier) {
-      return new Response(null, {
-        status: 413,
-        statusText: 'Le fichier dépasse 5 Mo',
-      })
-    }
-
-    const arrayBuffer = await file.arrayBuffer()
-
-    const sheet = await getBeneficiaireImportSheet(Buffer.from(arrayBuffer))
-
-    const analysis = analyseImportBeneficiairesExcel(sheet)
-
-    if (
-      analysis.rows.length === 0 ||
-      (analysis.status === 'error' && analysis.rows.length === 0)
-    ) {
-      return new Response(null, {
-        status: 400,
-        statusText: 'Fichier invalide ou vide',
-      })
-    }
-
-    if (analysis.rows.length > LIGNES_IMPORTEES_MAXIMUM) {
-      return new Response(null, {
-        status: 413,
-        statusText: `Le fichier contient plus de ${LIGNES_IMPORTEES_MAXIMUM} bénéficiaires`,
-      })
-    }
-
-    const responseData: AnalyseResponse = {
-      analysis,
-      id: v4(),
-    }
-
-    return new Response(JSON.stringify(responseData), {
-      headers: { 'Content-Type': 'application/json' },
-      status: 200,
-    })
+    return await analyserLeFichier(file)
   } catch (error) {
     // biome-ignore lint/suspicious/noConsole: need to log this output for debug in container logs
     console.error(error)

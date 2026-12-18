@@ -190,17 +190,29 @@ const demandePourBeneficiaire = (
   urlDossier: urlDossierBeneficiaire,
 })
 
-export const prendreRendezVous =
-  ({
+const beneficiaireVerifie = async (
+  {
     beneficiaireADemander,
-    compteDuMediateur,
-    creerDemandeRdv,
-    lierUsager,
-    urlDossierBeneficiaire,
-    usagerDeReference,
-    champsAEnvoyer,
-    modifierUsager,
-  }: PrendreRendezVousPorts) =>
+  }: Pick<PrendreRendezVousPorts, 'beneficiaireADemander'>,
+  {
+    mediateurId,
+    beneficiaireId,
+  }: {
+    readonly mediateurId: MediateurProprietaireId
+    readonly beneficiaireId: BeneficiaireCibleId
+  },
+) =>
+  verifierBeneficiaire({
+    beneficiaire: await beneficiaireADemander({
+      id: beneficiaireId,
+      mediateurId,
+    }),
+    mediateurId,
+    beneficiaireId,
+  })
+
+export const prendreRendezVous =
+  (ports: PrendreRendezVousPorts) =>
   async ({
     utilisateurId,
     mediateurId,
@@ -212,11 +224,7 @@ export const prendreRendezVous =
     readonly beneficiaireId: BeneficiaireCibleId
     readonly maintenant: Date
   }): Promise<Result<RendezVousDemande, EchecDePrendreRendezVous>> => {
-    const verifie = verifierBeneficiaire({
-      beneficiaire: await beneficiaireADemander({
-        id: beneficiaireId,
-        mediateurId,
-      }),
+    const verifie = await beneficiaireVerifie(ports, {
       mediateurId,
       beneficiaireId,
     })
@@ -225,7 +233,7 @@ export const prendreRendezVous =
       return verifie
     }
 
-    const compte = verifierCompte(await compteDuMediateur(utilisateurId))
+    const compte = verifierCompte(await ports.compteDuMediateur(utilisateurId))
 
     if (!compte.success) {
       return compte
@@ -235,9 +243,7 @@ export const prendreRendezVous =
       verifie.data.usagerId === null
         ? null
         : await mettreAJourLUsager({
-            usagerDeReference,
-            champsAEnvoyer,
-            modifierUsager,
+            ...ports,
             compte: compte.data,
             beneficiaire: verifie.data,
             usagerId: verifie.data.usagerId,
@@ -246,10 +252,10 @@ export const prendreRendezVous =
 
     const demande = demandePourBeneficiaire(
       verifie.data,
-      urlDossierBeneficiaire(beneficiaireId),
+      ports.urlDossierBeneficiaire(beneficiaireId),
     )
 
-    const creee = await creerDemandeRdv(compte.data, demande)
+    const creee = await ports.creerDemandeRdv(compte.data, demande)
 
     if (!creee.success) {
       return creee
@@ -260,7 +266,7 @@ export const prendreRendezVous =
       usagerId: creee.data.usagerId,
     }
 
-    await lierUsager(liaison)
+    await ports.lierUsager(liaison)
 
     return success({ demande, creee: creee.data, liaison, miseAJourDeLUsager })
   }

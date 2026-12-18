@@ -2,13 +2,59 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
-import { defineConfig } from 'vitest/config'
+import { defineConfig, type ViteUserConfig } from 'vitest/config'
 import { bilanDesStories } from './.storybook/bilan-des-stories.reporter'
 import { validiteDuHtml } from './.storybook/validite-du-html.reporter'
 import { FICHIERS_EXCLUS } from './scripts/couverture/perimetre'
 
 const depuisIci = (chemin: string) =>
   fileURLToPath(new URL(chemin, import.meta.url))
+
+type ReglagesDesTests = NonNullable<ViteUserConfig['test']>
+
+const navigateur = (
+  safari: boolean,
+): NonNullable<ReglagesDesTests['browser']> => ({
+  enabled: true,
+  headless: true,
+  provider: playwright({
+    contextOptions: {
+      locale: 'fr-FR',
+      reducedMotion: 'reduce',
+      timezoneId: 'Europe/Paris',
+    },
+  }),
+  instances: [{ browser: safari ? 'webkit' : 'chromium' }],
+  screenshotFailures: false,
+  expect: {
+    toMatchScreenshot: {
+      comparatorName: 'pixelmatch',
+      comparatorOptions: { allowedMismatchedPixels: 25 },
+      resolveScreenshotPath: ({
+        arg,
+        ext,
+        root,
+        testFileDirectory,
+        testFileName,
+      }) =>
+        resolve(
+          root,
+          'captures',
+          testFileDirectory,
+          testFileName,
+          `${arg}${ext}`,
+        ),
+    },
+  },
+})
+
+const COUVERTURE: NonNullable<ReglagesDesTests['coverage']> = {
+  provider: 'v8',
+  exclude: [...FICHIERS_EXCLUS, '.storybook/**', resolve('.')],
+  excludeAfterRemap: true,
+  reporter: ['lcov', 'text-summary'],
+  reportsDirectory: depuisIci('./coverage-interactions'),
+}
 
 export default defineConfig(({ mode }) => {
   const captures = mode === 'captures'
@@ -44,46 +90,8 @@ export default defineConfig(({ mode }) => {
       ],
       onConsoleLog: (journal) => !journal.startsWith('dsfr :'),
       api: { allowWrite: true },
-      browser: {
-        enabled: true,
-        headless: true,
-        provider: playwright({
-          contextOptions: {
-            locale: 'fr-FR',
-            reducedMotion: 'reduce',
-            timezoneId: 'Europe/Paris',
-          },
-        }),
-        instances: [{ browser: safari ? 'webkit' : 'chromium' }],
-        screenshotFailures: false,
-        expect: {
-          toMatchScreenshot: {
-            comparatorName: 'pixelmatch',
-            comparatorOptions: { allowedMismatchedPixels: 25 },
-            resolveScreenshotPath: ({
-              arg,
-              ext,
-              root,
-              testFileDirectory,
-              testFileName,
-            }) =>
-              resolve(
-                root,
-                'captures',
-                testFileDirectory,
-                testFileName,
-                `${arg}${ext}`,
-              ),
-          },
-        },
-      },
-      coverage: {
-        provider: 'v8',
-        exclude: [...FICHIERS_EXCLUS, '.storybook/**', resolve('.')],
-        excludeAfterRemap: true,
-        reporter: ['lcov', 'text-summary'],
-        reportsDirectory: depuisIci('./coverage-interactions'),
-      },
+      browser: navigateur(safari),
+      coverage: COUVERTURE,
       reporters: interactions
         ? ['default', validationDuHtml]
         : [

@@ -126,22 +126,37 @@ const analyser = <T>(
       )
 }
 
-export const rdvServicePublicApi = ({
-  hostname,
-  clientId,
-  clientSecret,
-  webhookUrl,
-  webhookSecret,
-  onJetonsRenouveles,
-  jetonsCourants,
-  maintenant = () => new Date(),
-}: RdvServicePublicApiConfig): RdvServicePublicApi => {
-  const jetonsAJour = async (
-    compte: CompteRdvUtilisable,
-  ): Promise<JetonsOAuth> =>
+type Configuration = RdvServicePublicApiConfig & {
+  readonly maintenant: () => Date
+}
+
+type Operation<Nom extends keyof RdvServicePublicApi> = (
+  configuration: Configuration,
+) => RdvServicePublicApi[Nom]
+
+const jetonsAJour =
+  ({ jetonsCourants }: Configuration) =>
+  async (compte: CompteRdvUtilisable): Promise<JetonsOAuth> =>
     (await jetonsCourants?.(compte.agentId)) ?? compte.jetons
 
-  const echangerRefreshToken = async (
+const demanderDesJetons = (
+  { hostname, clientId, clientSecret }: Configuration,
+  rafraichissement: string,
+) =>
+  axios.post(
+    `https://${hostname}/oauth/token`,
+    new URLSearchParams({
+      client_id: clientId,
+      client_secret: clientSecret,
+      grant_type: 'refresh_token',
+      refresh_token: rafraichissement,
+    }).toString(),
+    { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } },
+  )
+
+const echangerRefreshToken =
+  (configuration: Configuration) =>
+  async (
     compte: CompteRdvUtilisable,
     jetonsUtilises: JetonsOAuth,
   ): Promise<Result<JetonsOAuth, ErreurRdvApi>> => {
@@ -152,16 +167,7 @@ export const rdvServicePublicApi = ({
     }
 
     try {
-      const reponse = await axios.post(
-        `https://${hostname}/oauth/token`,
-        new URLSearchParams({
-          client_id: clientId,
-          client_secret: clientSecret,
-          grant_type: 'refresh_token',
-          refresh_token: rafraichissement,
-        }).toString(),
-        { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } },
-      )
+      const reponse = await demanderDesJetons(configuration, rafraichissement)
 
       const analyse = analyser(jetonsPayload, '/oauth/token', reponse.data)
 
@@ -169,9 +175,13 @@ export const rdvServicePublicApi = ({
         return analyse
       }
 
-      const jetons = jetonsToDomain(analyse.data, jetonsUtilises, maintenant())
+      const jetons = jetonsToDomain(
+        analyse.data,
+        jetonsUtilises,
+        configuration.maintenant(),
+      )
 
-      await onJetonsRenouveles?.(compte.agentId, jetons)
+      await configuration.onJetonsRenouveles?.(compte.agentId, jetons)
 
       return success(jetons)
     } catch {
@@ -179,17 +189,19 @@ export const rdvServicePublicApi = ({
     }
   }
 
-  const renouveler = async (
+const renouveler =
+  (configuration: Configuration) =>
+  async (
     compte: CompteRdvUtilisable,
     jetons: JetonsOAuth,
   ): Promise<Result<JetonsOAuth, ErreurRdvApi>> => {
-    const echange = await echangerRefreshToken(compte, jetons)
+    const echange = await echangerRefreshToken(configuration)(compte, jetons)
 
     if (echange.success) {
       return echange
     }
 
-    const courants = await jetonsCourants?.(compte.agentId)
+    const courants = await configuration.jetonsCourants?.(compte.agentId)
 
     return courants !== undefined &&
       courants !== null &&
@@ -198,7 +210,9 @@ export const rdvServicePublicApi = ({
       : echange
   }
 
-  const requeteHttp = async (
+const requeteHttp =
+  ({ hostname }: Configuration) =>
+  async (
     jetons: JetonsOAuth,
     requete: Requete,
     agentId: RdvAgentId | null,
@@ -220,14 +234,20 @@ export const rdvServicePublicApi = ({
     }
   }
 
-  const appeler = async <T>(
+const appeler =
+  (configuration: Configuration) =>
+  async <T>(
     compte: CompteRdvUtilisable,
     requete: Requete,
     schema: z.ZodType<T, unknown>,
     jetons: JetonsOAuth,
     renouvellementPossible: boolean,
   ): Promise<Result<T, ErreurRdvApi>> => {
-    const reponse = await requeteHttp(jetons, requete, compte.agentId)
+    const reponse = await requeteHttp(configuration)(
+      jetons,
+      requete,
+      compte.agentId,
+    )
 
     if (reponse.success) {
       return analyser(schema, requete.chemin, reponse.data)
@@ -237,34 +257,50 @@ export const rdvServicePublicApi = ({
       return failure(reponse.error)
     }
 
-    const renouveles = await renouveler(compte, jetons)
+    const renouveles = await renouveler(configuration)(compte, jetons)
 
     if (!renouveles.success) {
       return renouveles
     }
 
-    return await appeler(compte, requete, schema, renouveles.data, false)
+    return await appeler(configuration)(
+      compte,
+      requete,
+      schema,
+      renouveles.data,
+      false,
+    )
   }
 
-  const executer = async <T>(
+const executer =
+  (configuration: Configuration) =>
+  async <T>(
     compte: CompteRdvUtilisable,
     requete: Requete,
     schema: z.ZodType<T, unknown>,
   ): Promise<Result<T, ErreurRdvApi>> => {
-    const jetons = await jetonsAJour(compte)
+    const jetons = await jetonsAJour(configuration)(compte)
 
-    if (!jetonsARenouveler(jetons, maintenant())) {
-      return await appeler(compte, requete, schema, jetons, true)
+    if (!jetonsARenouveler(jetons, configuration.maintenant())) {
+      return await appeler(configuration)(compte, requete, schema, jetons, true)
     }
 
-    const renouveles = await renouveler(compte, jetons)
+    const renouveles = await renouveler(configuration)(compte, jetons)
 
     return renouveles.success
-      ? await appeler(compte, requete, schema, renouveles.data, false)
+      ? await appeler(configuration)(
+          compte,
+          requete,
+          schema,
+          renouveles.data,
+          false,
+        )
       : renouveles
   }
 
-  const collecter = async <
+const collecter =
+  (configuration: Configuration) =>
+  async <
     Page extends { readonly meta: { readonly next_page: number | null } },
     Element,
   >(
@@ -276,7 +312,7 @@ export const rdvServicePublicApi = ({
     page: number,
     acquis: readonly Element[],
   ): Promise<Result<readonly Element[], ErreurRdvApi>> => {
-    const reponse = await executer(
+    const reponse = await executer(configuration)(
       compte,
       { ...requete, params: { ...requete.params, page } },
       schema,
@@ -291,7 +327,7 @@ export const rdvServicePublicApi = ({
 
     return premierePageSeulement || suivante === null
       ? success(cumul)
-      : await collecter(
+      : await collecter(configuration)(
           compte,
           requete,
           schema,
@@ -302,283 +338,309 @@ export const rdvServicePublicApi = ({
         )
   }
 
-  return {
-    identifierAgent: async (jetons) => {
-      const reponse = await requeteHttp(
-        jetons,
-        { chemin: '/agents/me', methode: 'GET' },
-        null,
-      )
+const estIntrouvable = (erreur: ErreurRdvApi): boolean =>
+  erreur._tag === 'ApiIndisponible' &&
+  erreur.statusCode === HttpStatusCode.NotFound
 
-      if (!reponse.success) {
-        return reponse
-      }
+const identifierAgent: Operation<'identifierAgent'> =
+  (configuration) => async (jetons) => {
+    const reponse = await requeteHttp(configuration)(
+      jetons,
+      { chemin: '/agents/me', methode: 'GET' },
+      null,
+    )
 
-      const analyse = analyser(mePayload, '/agents/me', reponse.data)
+    if (!reponse.success) {
+      return reponse
+    }
 
-      return analyse.success
-        ? success(agentToDomain(analyse.data.agent))
-        : analyse
-    },
+    const analyse = analyser(mePayload, '/agents/me', reponse.data)
 
-    listerOrganisations: async (compte) => {
-      const reponse = await collecter(
-        compte,
-        { chemin: '/organisations', methode: 'GET' },
-        organisationsPagePayload,
-        (page) => page.organisations,
-        false,
-        1,
-        [],
-      )
+    return analyse.success
+      ? success(agentToDomain(analyse.data.agent))
+      : analyse
+  }
 
-      return reponse.success
-        ? success(reponse.data.map(organisationToDomain))
-        : reponse
-    },
-
-    listerRdvs: async (compte, filtres: FiltresRdvs = {}) => {
-      const params = {
-        agent_id: filtres.agentId,
-        user_id: filtres.usagerId,
-        starts_after: filtres.debutApres?.toISOString(),
-        starts_before: filtres.debutAvant?.toISOString(),
-      }
-
-      const organisations: readonly OrganisationId[] =
-        filtres.organisationIds ?? []
-
-      const requetes: readonly Requete[] =
-        organisations.length === 0
-          ? [{ chemin: '/rdvs', methode: 'GET', params }]
-          : organisations.map((organisationId) => ({
-              chemin: '/rdvs',
-              methode: 'GET',
-              params: { ...params, organisation_id: organisationId },
-              organisationId,
-            }))
-
-      const resultats = await Promise.all(
-        requetes.map((requete) =>
-          collecter(
-            compte,
-            requete,
-            rdvsPagePayload,
-            (page) => page.rdvs,
-            filtres.premierePageSeulement ?? false,
-            1,
-            [],
-          ),
-        ),
-      )
-
-      const echec = resultats.find(
-        (resultat): resultat is Failure<ErreurRdvApi> => !resultat.success,
-      )
-
-      if (echec) {
-        return echec
-      }
-
-      return success(
-        resultats
-          .flatMap((resultat) => (resultat.success ? resultat.data : []))
-          .map((payload) => rdvToDomain(payload, compte.agentId)),
-      )
-    },
-
-    listerUsagers: async (compte, filtres: FiltresUsagers = {}) => {
-      const reponse = await collecter(
-        compte,
-        {
-          chemin: '/users',
-          methode: 'GET',
-          ...(filtres.ids ? { params: { ids: [...filtres.ids] } } : {}),
-        },
-        usagersPagePayload,
-        (page) => page.users,
-        filtres.premierePageSeulement ?? false,
-        1,
-        [],
-      )
-
-      return reponse.success
-        ? success(reponse.data.map(usagerToDomain))
-        : reponse
-    },
-
-    recupererUsager: async (compte, id: UsagerId) => {
-      const reponse = await executer(
-        compte,
-        { chemin: `/users/${id}`, methode: 'GET' },
-        usagerUniquePayload,
-      )
-
-      if (!reponse.success) {
-        return reponse.error._tag === 'ApiIndisponible' &&
-          reponse.error.statusCode === HttpStatusCode.NotFound
-          ? success(null)
-          : reponse
-      }
-
-      return success(
-        reponse.data.user === null ? null : usagerToDomain(reponse.data.user),
-      )
-    },
-
-    creerDemandeRdv: async (compte, demande: DemandeRdv) => {
-      const usager =
-        demande.usager._tag === 'existant'
-          ? { id: demande.usager.id }
-          : {
-              first_name: demande.usager.prenom ?? undefined,
-              last_name: demande.usager.nom ?? undefined,
-              email: demande.usager.email ?? undefined,
-              phone_number: demande.usager.telephone ?? undefined,
-              address: demande.usager.adresse ?? undefined,
-              birth_date: demande.usager.dateNaissance
-                ?.toISOString()
-                .slice(0, 10),
-            }
-
-      const reponse = await executer(
-        compte,
-        {
-          chemin: '/rdv_plans',
-          methode: 'POST',
-          corps: {
-            user: usager,
-            return_url: demande.urlRetour ?? undefined,
-            dossier_url: demande.urlDossier ?? undefined,
-          },
-        },
-        demandeRdvPayload,
-      )
-
-      return reponse.success
-        ? success(demandeRdvToDomain(reponse.data))
-        : reponse
-    },
-
-    modifierUsager: async (compte, id: UsagerId, champs: ChampsAEnvoyer) => {
-      const reponse = await executer(
-        compte,
-        {
-          chemin: `/users/${id}`,
-          methode: 'PATCH',
-          corps: {
-            first_name: champs.prenom,
-            last_name: champs.nom,
-            email: champs.email,
-            phone_number: champs.telephone,
-            address: champs.adresse,
-            city_code: champs.commune?.codeInsee,
-            post_code: champs.commune?.codePostal ?? undefined,
-            city_name: champs.commune?.nom ?? undefined,
-          },
-        },
-        usagerUniquePayload,
-      )
-
-      return reponse.success ? success(undefined) : reponse
-    },
-
-    changerStatutRdv: async (compte, id: RdvId, statut) => {
-      const reponse = await executer(
-        compte,
-        {
-          chemin: `/rdvs/${id}/update_status`,
-          methode: 'PATCH',
-          corps: { status: statut },
-        },
-        statutRdvPayload,
-      )
-
-      if (!reponse.success) {
-        return reponse.error._tag === 'ApiIndisponible' &&
-          reponse.error.statusCode === HttpStatusCode.NotFound
-          ? failure(RdvIntrouvable(id))
-          : reponse
-      }
-
-      return success(StatutPresence(reponse.data.status))
-    },
-
-    listerWebhooksDeLaCoop: async (compte, organisationId) => {
-      const reponse = await collecter(
-        compte,
-        {
-          chemin: `/organisations/${organisationId}/webhook_endpoints`,
-          methode: 'GET',
-          organisationId,
-          params: { target_url: webhookUrl },
-        },
-        webhooksPagePayload,
-        (page) => page.webhook_endpoints,
-        false,
-        1,
-        [],
-      )
-
-      if (!reponse.success) {
-        return reponse
-      }
-
-      return success(
-        reponse.data
-          .filter((webhook) => webhook.target_url === webhookUrl)
-          .map(webhookToDomain),
-      )
-    },
-
-    poserWebhook: async (compte, organisationId, abonnements) => {
-      const reponse = await executer(
-        compte,
-        {
-          chemin: `/organisations/${organisationId}/webhook_endpoints`,
-          methode: 'POST',
-          organisationId,
-          corps: {
-            target_url: webhookUrl,
-            subscriptions: [...abonnements],
-            secret: webhookSecret,
-          },
-        },
-        webhookUniquePayload,
-      )
-
-      return reponse.success
-        ? success(webhookToDomain(reponse.data.webhook_endpoint))
-        : reponse
-    },
-
-    reconfigurerWebhook: async (
+const listerOrganisations: Operation<'listerOrganisations'> =
+  (configuration) => async (compte) => {
+    const reponse = await collecter(configuration)(
       compte,
-      organisationId,
-      webhookId,
-      abonnements,
-    ) => {
-      const reponse = await executer(
-        compte,
-        {
-          chemin: `/organisations/${organisationId}/webhook_endpoints/${webhookId}`,
-          methode: 'PATCH',
-          organisationId,
-          corps: {
-            target_url: webhookUrl,
-            subscriptions: [...abonnements],
-            secret: webhookSecret,
-          },
+      { chemin: '/organisations', methode: 'GET' },
+      organisationsPagePayload,
+      (page) => page.organisations,
+      false,
+      1,
+      [],
+    )
+
+    return reponse.success
+      ? success(reponse.data.map(organisationToDomain))
+      : reponse
+  }
+
+const requetesDesRdvs = (filtres: FiltresRdvs): readonly Requete[] => {
+  const params = {
+    agent_id: filtres.agentId,
+    user_id: filtres.usagerId,
+    starts_after: filtres.debutApres?.toISOString(),
+    starts_before: filtres.debutAvant?.toISOString(),
+  }
+
+  const organisations: readonly OrganisationId[] = filtres.organisationIds ?? []
+
+  return organisations.length === 0
+    ? [{ chemin: '/rdvs', methode: 'GET', params }]
+    : organisations.map((organisationId) => ({
+        chemin: '/rdvs',
+        methode: 'GET',
+        params: { ...params, organisation_id: organisationId },
+        organisationId,
+      }))
+}
+
+const listerRdvs: Operation<'listerRdvs'> =
+  (configuration) =>
+  async (compte, filtres: FiltresRdvs = {}) => {
+    const resultats = await Promise.all(
+      requetesDesRdvs(filtres).map((requete) =>
+        collecter(configuration)(
+          compte,
+          requete,
+          rdvsPagePayload,
+          (page) => page.rdvs,
+          filtres.premierePageSeulement ?? false,
+          1,
+          [],
+        ),
+      ),
+    )
+
+    const echec = resultats.find(
+      (resultat): resultat is Failure<ErreurRdvApi> => !resultat.success,
+    )
+
+    if (echec) {
+      return echec
+    }
+
+    return success(
+      resultats
+        .flatMap((resultat) => (resultat.success ? resultat.data : []))
+        .map((payload) => rdvToDomain(payload, compte.agentId)),
+    )
+  }
+
+const listerUsagers: Operation<'listerUsagers'> =
+  (configuration) =>
+  async (compte, filtres: FiltresUsagers = {}) => {
+    const reponse = await collecter(configuration)(
+      compte,
+      {
+        chemin: '/users',
+        methode: 'GET',
+        ...(filtres.ids ? { params: { ids: [...filtres.ids] } } : {}),
+      },
+      usagersPagePayload,
+      (page) => page.users,
+      filtres.premierePageSeulement ?? false,
+      1,
+      [],
+    )
+
+    return reponse.success ? success(reponse.data.map(usagerToDomain)) : reponse
+  }
+
+const recupererUsager: Operation<'recupererUsager'> =
+  (configuration) => async (compte, id: UsagerId) => {
+    const reponse = await executer(configuration)(
+      compte,
+      { chemin: `/users/${id}`, methode: 'GET' },
+      usagerUniquePayload,
+    )
+
+    if (!reponse.success) {
+      return estIntrouvable(reponse.error) ? success(null) : reponse
+    }
+
+    return success(
+      reponse.data.user === null ? null : usagerToDomain(reponse.data.user),
+    )
+  }
+
+const usagerDeLaDemande = (demande: DemandeRdv) =>
+  demande.usager._tag === 'existant'
+    ? { id: demande.usager.id }
+    : {
+        first_name: demande.usager.prenom ?? undefined,
+        last_name: demande.usager.nom ?? undefined,
+        email: demande.usager.email ?? undefined,
+        phone_number: demande.usager.telephone ?? undefined,
+        address: demande.usager.adresse ?? undefined,
+        birth_date: demande.usager.dateNaissance?.toISOString().slice(0, 10),
+      }
+
+const creerDemandeRdv: Operation<'creerDemandeRdv'> =
+  (configuration) => async (compte, demande: DemandeRdv) => {
+    const reponse = await executer(configuration)(
+      compte,
+      {
+        chemin: '/rdv_plans',
+        methode: 'POST',
+        corps: {
+          user: usagerDeLaDemande(demande),
+          return_url: demande.urlRetour ?? undefined,
+          dossier_url: demande.urlDossier ?? undefined,
         },
-        webhookUniquePayload,
-      )
+      },
+      demandeRdvPayload,
+    )
 
-      return reponse.success
-        ? success(webhookToDomain(reponse.data.webhook_endpoint))
+    return reponse.success ? success(demandeRdvToDomain(reponse.data)) : reponse
+  }
+
+const modifierUsager: Operation<'modifierUsager'> =
+  (configuration) => async (compte, id: UsagerId, champs: ChampsAEnvoyer) => {
+    const reponse = await executer(configuration)(
+      compte,
+      {
+        chemin: `/users/${id}`,
+        methode: 'PATCH',
+        corps: {
+          first_name: champs.prenom,
+          last_name: champs.nom,
+          email: champs.email,
+          phone_number: champs.telephone,
+          address: champs.adresse,
+          city_code: champs.commune?.codeInsee,
+          post_code: champs.commune?.codePostal ?? undefined,
+          city_name: champs.commune?.nom ?? undefined,
+        },
+      },
+      usagerUniquePayload,
+    )
+
+    return reponse.success ? success(undefined) : reponse
+  }
+
+const changerStatutRdv: Operation<'changerStatutRdv'> =
+  (configuration) => async (compte, id: RdvId, statut) => {
+    const reponse = await executer(configuration)(
+      compte,
+      {
+        chemin: `/rdvs/${id}/update_status`,
+        methode: 'PATCH',
+        corps: { status: statut },
+      },
+      statutRdvPayload,
+    )
+
+    if (!reponse.success) {
+      return estIntrouvable(reponse.error)
+        ? failure(RdvIntrouvable(id))
         : reponse
-    },
+    }
 
-    renouvelerJetons: async (compte) =>
-      await renouveler(compte, await jetonsAJour(compte)),
+    return success(StatutPresence(reponse.data.status))
+  }
+
+const listerWebhooksDeLaCoop: Operation<'listerWebhooksDeLaCoop'> =
+  (configuration) => async (compte, organisationId) => {
+    const reponse = await collecter(configuration)(
+      compte,
+      {
+        chemin: `/organisations/${organisationId}/webhook_endpoints`,
+        methode: 'GET',
+        organisationId,
+        params: { target_url: configuration.webhookUrl },
+      },
+      webhooksPagePayload,
+      (page) => page.webhook_endpoints,
+      false,
+      1,
+      [],
+    )
+
+    if (!reponse.success) {
+      return reponse
+    }
+
+    return success(
+      reponse.data
+        .filter((webhook) => webhook.target_url === configuration.webhookUrl)
+        .map(webhookToDomain),
+    )
+  }
+
+const corpsDuWebhook = (
+  { webhookUrl, webhookSecret }: Configuration,
+  abonnements: Parameters<RdvServicePublicApi['poserWebhook']>[2],
+) => ({
+  target_url: webhookUrl,
+  subscriptions: [...abonnements],
+  secret: webhookSecret,
+})
+
+const poserWebhook: Operation<'poserWebhook'> =
+  (configuration) => async (compte, organisationId, abonnements) => {
+    const reponse = await executer(configuration)(
+      compte,
+      {
+        chemin: `/organisations/${organisationId}/webhook_endpoints`,
+        methode: 'POST',
+        organisationId,
+        corps: corpsDuWebhook(configuration, abonnements),
+      },
+      webhookUniquePayload,
+    )
+
+    return reponse.success
+      ? success(webhookToDomain(reponse.data.webhook_endpoint))
+      : reponse
+  }
+
+const reconfigurerWebhook: Operation<'reconfigurerWebhook'> =
+  (configuration) => async (compte, organisationId, webhookId, abonnements) => {
+    const reponse = await executer(configuration)(
+      compte,
+      {
+        chemin: `/organisations/${organisationId}/webhook_endpoints/${webhookId}`,
+        methode: 'PATCH',
+        organisationId,
+        corps: corpsDuWebhook(configuration, abonnements),
+      },
+      webhookUniquePayload,
+    )
+
+    return reponse.success
+      ? success(webhookToDomain(reponse.data.webhook_endpoint))
+      : reponse
+  }
+
+const renouvelerJetons: Operation<'renouvelerJetons'> =
+  (configuration) => async (compte) =>
+    await renouveler(configuration)(
+      compte,
+      await jetonsAJour(configuration)(compte),
+    )
+
+export const rdvServicePublicApi = ({
+  maintenant = () => new Date(),
+  ...reglages
+}: RdvServicePublicApiConfig): RdvServicePublicApi => {
+  const configuration: Configuration = { ...reglages, maintenant }
+
+  return {
+    identifierAgent: identifierAgent(configuration),
+    listerOrganisations: listerOrganisations(configuration),
+    listerRdvs: listerRdvs(configuration),
+    listerUsagers: listerUsagers(configuration),
+    recupererUsager: recupererUsager(configuration),
+    creerDemandeRdv: creerDemandeRdv(configuration),
+    modifierUsager: modifierUsager(configuration),
+    changerStatutRdv: changerStatutRdv(configuration),
+    listerWebhooksDeLaCoop: listerWebhooksDeLaCoop(configuration),
+    poserWebhook: poserWebhook(configuration),
+    reconfigurerWebhook: reconfigurerWebhook(configuration),
+    renouvelerJetons: renouvelerJetons(configuration),
   }
 }

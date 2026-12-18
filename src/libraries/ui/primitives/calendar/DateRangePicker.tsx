@@ -29,6 +29,28 @@ type CustomNavProps = {
 
 const BornesDeLaNavigation = createContext<CustomNavProps>({})
 
+const boutonDeNavigation = ({
+  libelle,
+  icone,
+  desactive,
+  onClick,
+}: {
+  libelle: string
+  icone: string
+  desactive: boolean
+  onClick: () => void
+}) => (
+  <button
+    type="button"
+    className="selecteur-de-periode__navigation fr-px-1v"
+    onClick={onClick}
+    aria-disabled={desactive}
+    aria-label={libelle}
+  >
+    <span className={icone} />
+  </button>
+)
+
 const CustomNav = () => {
   const { selected, minDate, defaultEndDate } = useContext(BornesDeLaNavigation)
   const { goToMonth, previousMonth, nextMonth, months } = useDayPicker()
@@ -66,44 +88,32 @@ const CustomNav = () => {
   return (
     <div className="selecteur-de-periode__fleches fr-flex fr-justify-content-space-between fr-width-full fr-text-label--blue-france">
       <div>
-        <button
-          type="button"
-          className="selecteur-de-periode__navigation fr-px-1v"
-          onClick={goToSelectionStart}
-          aria-disabled={!canGoToStart}
-          aria-label="Aller au début de la sélection"
-        >
-          <span className="ri-arrow-left-double-line" />
-        </button>
-        <button
-          type="button"
-          className="selecteur-de-periode__navigation fr-px-1v"
-          onClick={() => previousMonth && goToMonth(previousMonth)}
-          aria-disabled={!previousMonth}
-          aria-label="Mois précédent"
-        >
-          <span className="ri-arrow-left-s-line" />
-        </button>
+        {boutonDeNavigation({
+          libelle: 'Aller au début de la sélection',
+          icone: 'ri-arrow-left-double-line',
+          desactive: !canGoToStart,
+          onClick: goToSelectionStart,
+        })}
+        {boutonDeNavigation({
+          libelle: 'Mois précédent',
+          icone: 'ri-arrow-left-s-line',
+          desactive: !previousMonth,
+          onClick: () => previousMonth && goToMonth(previousMonth),
+        })}
       </div>
       <div>
-        <button
-          type="button"
-          className="selecteur-de-periode__navigation fr-px-1v"
-          onClick={() => nextMonth && goToMonth(nextMonth)}
-          aria-disabled={!nextMonth}
-          aria-label="Mois suivant"
-        >
-          <span className="ri-arrow-right-s-line" />
-        </button>
-        <button
-          type="button"
-          className="selecteur-de-periode__navigation fr-px-1v"
-          onClick={goToSelectionEnd}
-          aria-disabled={!canGoToEnd}
-          aria-label="Aller à la fin de la sélection"
-        >
-          <span className="ri-arrow-right-double-line" />
-        </button>
+        {boutonDeNavigation({
+          libelle: 'Mois suivant',
+          icone: 'ri-arrow-right-s-line',
+          desactive: !nextMonth,
+          onClick: () => nextMonth && goToMonth(nextMonth),
+        })}
+        {boutonDeNavigation({
+          libelle: 'Aller à la fin de la sélection',
+          icone: 'ri-arrow-right-double-line',
+          desactive: !canGoToEnd,
+          onClick: goToSelectionEnd,
+        })}
       </div>
     </div>
   )

@@ -3,13 +3,9 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import { createModal } from '@codegouvfr/react-dsfr/Modal'
 import classNames from 'classnames'
-import { useRouter } from 'next/navigation'
-import { Fragment, useState } from 'react'
-import { inject } from '@/libraries/nextjs/injection'
-import { createToast } from '@/libraries/ui/toast'
-import { APPLIQUER_LES_DIFFERENCES_ACTION_KEY } from '../../action/appliquer-les-differences.key'
+import { Fragment } from 'react'
 import { OrigineDuChoix } from '../../domain'
-import { APPLIQUER_LES_DIFFERENCES_ECHECS } from '../labels/appliquer-les-differences-echecs.labels'
+import { useApplicationDesDifferences } from '../hooks/use-application-des-differences'
 import type { DifferenceAffichee } from '../presenters/reprise-externe.presenter'
 import type { ValeurAffichee } from '../presenters/valeur-affichee.presenter'
 import { HorairesDOuverture } from './vues/HorairesDOuverture'
@@ -142,43 +138,12 @@ export const ModaleDesDifferences = ({
   lieuId: string
   differences: readonly DifferenceAffichee[]
 }) => {
-  const router = useRouter()
-  const [choix, setChoix] = useState<Record<string, OrigineDuChoix>>({})
-  const [enCours, setEnCours] = useState(false)
-
-  const origineDe = (champ: string): OrigineDuChoix => choix[champ] ?? REGISTRE
-
-  const appliquer = async () => {
-    setEnCours(true)
-
-    try {
-      const resultat = await inject(APPLIQUER_LES_DIFFERENCES_ACTION_KEY)({
-        id: lieuId,
-        choix: Object.fromEntries(
-          differences
-            .filter(({ aTrancher }) => aTrancher)
-            .map(({ champ }) => [champ, origineDe(champ)]),
-        ),
-      })
-
-      if (!resultat.success) {
-        createToast({
-          priority: 'error',
-          message: APPLIQUER_LES_DIFFERENCES_ECHECS[resultat.error.code],
-        })
-        return
-      }
-
-      createToast({
-        priority: 'success',
-        message: 'La fiche a été mise à jour',
-      })
-      router.refresh()
-    } finally {
-      setEnCours(false)
-      modale.close()
-    }
-  }
+  const { origineDe, choisir, enCours, appliquer } =
+    useApplicationDesDifferences({
+      lieuId,
+      differences,
+      fermer: () => modale.close(),
+    })
 
   return (
     <modale.Component
@@ -209,12 +174,7 @@ export const ModaleDesDifferences = ({
             <Ecart
               difference={difference}
               choisi={origineDe(difference.champ)}
-              choisir={(origine) =>
-                setChoix((precedents) => ({
-                  ...precedents,
-                  [difference.champ]: origine,
-                }))
-              }
+              choisir={choisir(difference.champ)}
             />
           ) : (
             <EcartSignale difference={difference} />

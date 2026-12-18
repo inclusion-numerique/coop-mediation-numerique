@@ -2,7 +2,11 @@
 
 import { useStore } from '@tanstack/react-form'
 import type { ParserMap } from 'nuqs'
-import { useRef } from 'react'
+import { type RefObject, useRef } from 'react'
+import {
+  type ComboBoxProps,
+  Input,
+} from '@/libraries/formulaire/fields-components'
 import { useAppForm, useHydrated } from '@/libraries/formulaire/hooks'
 import type { SelectOption } from '@/libraries/ui'
 import { Options } from '@/libraries/ui/primitives'
@@ -12,6 +16,7 @@ import {
   messageDeLaRecherche,
   OptionsDeRecherche,
   type Rechercher,
+  type SuiviDeLaRecherche,
 } from './combo-box-de-recherche'
 import { FilterSelection } from './FilterSelection'
 import { suggestionsNonAffichees } from './non-affichees'
@@ -25,6 +30,106 @@ type Troncature = {
     enRecherche: boolean
   }) => string
 }
+
+const troncatureDe =
+  ({
+    troncature,
+    suggestions,
+    choisies,
+  }: {
+    troncature: Troncature | undefined
+    suggestions: readonly SelectOption[]
+    choisies: readonly SelectOption[]
+  }) =>
+  (saisie: string, trouveesEnPlus: number): string | undefined => {
+    if (troncature === undefined) {
+      return undefined
+    }
+    const enRecherche = saisie.trim() !== ''
+    const nombre = enRecherche
+      ? trouveesEnPlus
+      : suggestionsNonAffichees({
+          total: troncature.total,
+          suggestions,
+          choisies,
+        })
+    return nombre > 0 ? troncature.message({ nombre, enRecherche }) : undefined
+  }
+
+type RenduDuComboBox = Parameters<
+  ComboBoxProps<SelectOption, SuiviDeLaRecherche>['children']
+>[0]
+
+const champDeRecherche = ({
+  rendu: {
+    getLabelProps,
+    getInputProps,
+    getToggleButtonProps: _,
+    payload,
+    ...optionsProps
+  },
+  precision,
+  champRef,
+  enAttente,
+  libelle,
+  placeholder,
+  longueurMinimale,
+}: {
+  rendu: RenduDuComboBox
+  precision: string | undefined
+  champRef: RefObject<HTMLDivElement | null>
+  enAttente: boolean
+  libelle: string
+  placeholder: string
+  longueurMinimale: number
+}) => (
+  <>
+    <div ref={champRef}>
+      <Input
+        isConnected={false}
+        isPending={enAttente}
+        nativeLabelProps={getLabelProps()}
+        nativeInputProps={{ ...getInputProps(), placeholder }}
+        label={libelle}
+      />
+    </div>
+    <Options
+      {...optionsProps}
+      {...OptionsDeRecherche}
+      showEmpty={payload.etat !== undefined}
+      precision={precision}
+      footer={
+        precision === undefined ? null : (
+          <p className="fr-text--sm fr-text-mention--grey fr-mb-0">
+            {precision}
+          </p>
+        )
+      }
+      anchorRef={champRef}
+      className="fr-index-2000"
+    >
+      {payload.etat === undefined ? null : (
+        <p className="fr-text-mention--grey fr-mb-0">
+          {messageDeLaRecherche(payload.etat, longueurMinimale)}
+        </p>
+      )}
+    </Options>
+  </>
+)
+
+const selectionAffichee = (
+  choisies: SelectOption[],
+  selection: { singular: string; plural: string },
+  garder: (restantes: SelectOption[]) => void,
+) => (
+  <FilterSelection
+    options={[...choisies]}
+    onRemoveFilter={({ value }) =>
+      garder(choisies.filter((option) => option.value !== value))
+    }
+    label={selection}
+  />
+)
 
 export const RechercheEnLigne = ({
   filtre,
@@ -64,23 +169,11 @@ export const RechercheEnLigne = ({
     effacer: () => ecrire(enUrl([])),
   })
 
-  const messageDeTroncature = (
-    saisie: string,
-    trouveesEnPlus: number,
-  ): string | undefined => {
-    if (troncature === undefined) {
-      return undefined
-    }
-    const enRecherche = saisie.trim() !== ''
-    const nombre = enRecherche
-      ? trouveesEnPlus
-      : suggestionsNonAffichees({
-          total: troncature.total,
-          suggestions,
-          choisies,
-        })
-    return nombre > 0 ? troncature.message({ nombre, enRecherche }) : undefined
-  }
+  const messageDeTroncature = troncatureDe({
+    troncature,
+    suggestions,
+    choisies,
+  })
 
   return (
     <>
@@ -97,71 +190,31 @@ export const RechercheEnLigne = ({
                 suggestions,
               )}
             >
-              {({
-                getLabelProps,
-                getInputProps,
-                getToggleButtonProps: _,
-                payload,
-                ...optionsProps
-              }) => {
-                const precision =
-                  optionsProps.items.length > 0
-                    ? messageDeTroncature(
-                        optionsProps.inputValue,
-                        payload.nonAffichees ?? 0,
-                      )
-                    : undefined
-                return (
-                  <>
-                    <div ref={champRef}>
-                      <field.Input
-                        isConnected={false}
-                        isPending={enAttente}
-                        nativeLabelProps={getLabelProps()}
-                        nativeInputProps={{ ...getInputProps(), placeholder }}
-                        label={libelle}
-                      />
-                    </div>
-                    <Options
-                      {...optionsProps}
-                      {...OptionsDeRecherche}
-                      showEmpty={payload.etat !== undefined}
-                      precision={precision}
-                      footer={
-                        precision === undefined ? null : (
-                          <p className="fr-text--sm fr-text-mention--grey fr-mb-0">
-                            {precision}
-                          </p>
+              {(rendu) =>
+                champDeRecherche({
+                  rendu,
+                  precision:
+                    rendu.items.length > 0
+                      ? messageDeTroncature(
+                          rendu.inputValue,
+                          rendu.payload.nonAffichees ?? 0,
                         )
-                      }
-                      anchorRef={champRef}
-                      className="fr-index-2000"
-                    >
-                      {payload.etat === undefined ? null : (
-                        <p className="fr-text-mention--grey fr-mb-0">
-                          {messageDeLaRecherche(payload.etat, longueurMinimale)}
-                        </p>
-                      )}
-                    </Options>
-                  </>
-                )
-              }}
+                      : undefined,
+                  champRef,
+                  enAttente,
+                  libelle,
+                  placeholder,
+                  longueurMinimale,
+                })
+              }
             </field.ComboBox>
           )}
         </form.AppField>
       </form.AppForm>
-      {choisies.length > 0 && (
-        <FilterSelection
-          options={[...choisies]}
-          onRemoveFilter={({ value }) =>
-            form.setFieldValue(
-              'choix',
-              choisies.filter((option) => option.value !== value),
-            )
-          }
-          label={selection}
-        />
-      )}
+      {choisies.length > 0 &&
+        selectionAffichee(choisies, selection, (restantes) =>
+          form.setFieldValue('choix', restantes),
+        )}
     </>
   )
 }

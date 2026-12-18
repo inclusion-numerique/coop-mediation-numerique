@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import type { ReactNode } from 'react'
 import { rechercherUneStructureEmployeuseAction } from '@/app/_actions/employeuse/rechercher-une-structure-employeuse.action'
 import { appliquerLesDifferencesAction } from '@/app/_actions/lieux-activite/appliquer-les-differences.action'
 import { modifierLaFicheDuLieuAction } from '@/app/_actions/lieux-activite/modifier-la-fiche-du-lieu.action'
@@ -29,6 +30,25 @@ export const metadata: Metadata = {
   title: metadataTitle('Fiche d’un lieu d’activité'),
 }
 
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={APPLIQUER_LES_DIFFERENCES_ACTION_KEY}
+    to={appliquerLesDifferencesAction}
+  >
+    <ActionBinder
+      bind={RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY}
+      to={retirerUnMediateurDuLieuAction}
+    >
+      <ActionBinder
+        bind={RECHERCHER_UN_ETABLISSEMENT_KEY}
+        to={rechercherUneStructureEmployeuseAction}
+      >
+        {contenu}
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
+
 const LieuActiviteDetailPage = async (props: {
   params: Promise<{ id: string; departement: string }>
 }) => {
@@ -55,56 +75,39 @@ const LieuActiviteDetailPage = async (props: {
   const mediateurs = await listerLesMediateursDuLieu(lieuId)
   const peutRetirerUnMediateur = user.coordinateur !== null
 
-  return (
-    <ActionBinder
-      bind={APPLIQUER_LES_DIFFERENCES_ACTION_KEY}
-      to={appliquerLesDifferencesAction}
-    >
-      <ActionBinder
-        bind={RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY}
-        to={retirerUnMediateurDuLieuAction}
-      >
-        <ActionBinder
-          bind={RECHERCHER_UN_ETABLISSEMENT_KEY}
-          to={rechercherUneStructureEmployeuseAction}
-        >
-          <LieuDuReseauPage>
-            <FicheDuLieuPage
-              fiche={fiche}
-              enregistrer={modifierLaFicheDuLieuAction}
-              creerUnLieuHref={
-                user.mediateur == null
-                  ? undefined
-                  : '/coop/lieux-activite/creer'
-              }
-              entete={
-                <EnteteDuLieuDuReseau
-                  departement={departement.data.code}
-                  nom={fiche.nom}
-                />
-              }
-              mediateurs={
-                <>
-                  <MediateursDuLieu
-                    mediateurs={mediateurs}
-                    departement={departement.data.code}
-                    retraits={
-                      peutRetirerUnMediateur
-                        ? retraitsDesMediateurs(
-                            { id: lieuId, nom: fiche.nom },
-                            mediateurs,
-                          )
-                        : undefined
-                    }
-                  />
-                  {peutRetirerUnMediateur && <ModaleDeRetrait />}
-                </>
+  return avecLesActions(
+    <LieuDuReseauPage>
+      <FicheDuLieuPage
+        fiche={fiche}
+        enregistrer={modifierLaFicheDuLieuAction}
+        creerUnLieuHref={
+          user.mediateur == null ? undefined : '/coop/lieux-activite/creer'
+        }
+        entete={
+          <EnteteDuLieuDuReseau
+            departement={departement.data.code}
+            nom={fiche.nom}
+          />
+        }
+        mediateurs={
+          <>
+            <MediateursDuLieu
+              mediateurs={mediateurs}
+              departement={departement.data.code}
+              retraits={
+                peutRetirerUnMediateur
+                  ? retraitsDesMediateurs(
+                      { id: lieuId, nom: fiche.nom },
+                      mediateurs,
+                    )
+                  : undefined
               }
             />
-          </LieuDuReseauPage>
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
+            {peutRetirerUnMediateur && <ModaleDeRetrait />}
+          </>
+        }
+      />
+    </LieuDuReseauPage>,
   )
 }
 

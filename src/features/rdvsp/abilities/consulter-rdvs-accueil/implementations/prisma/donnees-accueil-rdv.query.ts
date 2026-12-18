@@ -46,30 +46,43 @@ const toRdvEnUneLigne = (row: LigneRdv): RdvEnUneLigne => ({
   statutPresence: StatutPresence(row.status),
 })
 
+const criteresDesRdvs = (rdvAccountId: number, maintenant: Date) =>
+  ({
+    echuSansPresence: {
+      rdvAccountId,
+      status: 'unknown',
+      endsAt: { lte: maintenant },
+    },
+    aVenirCriteres: {
+      rdvAccountId,
+      status: 'unknown',
+      startsAt: { gte: maintenant },
+    },
+    honoreSansCompteRendu: {
+      rdvAccountId,
+      status: 'seen',
+      activite: null,
+      compteRenduRegle: false,
+    },
+  }) as const
+
+const organisationPrincipale = (organisationIds: readonly number[]) => {
+  const organisationId = organisationIds.at(0) ?? null
+
+  return organisationId === null
+    ? Promise.resolve(null)
+    : prismaClient.rdvOrganisation.findUnique({
+        where: { id: organisationId },
+        select: { id: true, name: true },
+      })
+}
+
 export const lireDonneesAccueilRdv: LireDonneesAccueilRdv = async ({
   compte,
   maintenant,
 }) => {
-  const rdvAccountId = compte.agentId
-
-  const echuSansPresence = {
-    rdvAccountId,
-    status: 'unknown',
-    endsAt: { lte: maintenant },
-  } as const
-
-  const aVenirCriteres = {
-    rdvAccountId,
-    status: 'unknown',
-    startsAt: { gte: maintenant },
-  } as const
-
-  const honoreSansCompteRendu = {
-    rdvAccountId,
-    status: 'seen',
-    activite: null,
-    compteRenduRegle: false,
-  } as const
+  const { echuSansPresence, aVenirCriteres, honoreSansCompteRendu } =
+    criteresDesRdvs(compte.agentId, maintenant)
 
   const [aVenir, prochain, passes, honores, dernier] = await Promise.all([
     prismaClient.rdv.count({ where: aVenirCriteres }),
@@ -87,15 +100,7 @@ export const lireDonneesAccueilRdv: LireDonneesAccueilRdv = async ({
     }),
   ])
 
-  const organisationId = compte.organisationIds.at(0) ?? null
-
-  const organisation =
-    organisationId === null
-      ? null
-      : await prismaClient.rdvOrganisation.findUnique({
-          where: { id: organisationId },
-          select: { id: true, name: true },
-        })
+  const organisation = await organisationPrincipale(compte.organisationIds)
 
   return {
     aVenir,

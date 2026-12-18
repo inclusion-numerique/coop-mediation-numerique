@@ -19,6 +19,40 @@ import { RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY } from '@/features/rdvsp/action/
 import RefreshRdvDataOnLoad from '@/features/rdvsp/ui/slots/RefreshRdvDataOnLoad.slot'
 import { ActionBinder } from '@/libraries/nextjs/injection'
 
+const actionsDeRendezVous = (
+  beneficiaireCraData: { id: string; prenom: string; nom: string },
+  user: Awaited<ReturnType<typeof authenticateMediateur>>,
+) => (
+  <>
+    <BeneficiaireEnregistrerUneActivite
+      beneficiaire={beneficiaireCraData}
+      size="small"
+      label="Enregistrer un accompagnement individuel"
+    />
+    <ActionBinder
+      bind={PRENDRE_RENDEZ_VOUS_ACTION_KEY}
+      to={prendreRendezVousAction}
+    >
+      <PrendreRendezVousAvecBeneficiaireButton
+        beneficiaire={beneficiaireCraData}
+        user={user}
+      />
+    </ActionBinder>
+  </>
+)
+
+const modaleDeSuppression = (beneficiaireId: string, displayName: string) => (
+  <ActionBinder
+    bind={SUPPRIMER_BENEFICIAIRES_ACTION_KEY}
+    to={supprimerBeneficiairesAction}
+  >
+    <DeleteBeneficiaireModalContent
+      beneficiaireId={beneficiaireId}
+      displayName={displayName}
+    />
+  </ActionBinder>
+)
+
 const BeneficiaireLayout = async (
   props: PropsWithChildren<{
     params: Promise<{ beneficiaireId: string }>
@@ -66,35 +100,8 @@ const BeneficiaireLayout = async (
           beneficiaire={beneficiaireCraData}
         />
       }
-      rdvActions={
-        <>
-          <BeneficiaireEnregistrerUneActivite
-            beneficiaire={beneficiaireCraData}
-            size="small"
-            label="Enregistrer un accompagnement individuel"
-          />
-          <ActionBinder
-            bind={PRENDRE_RENDEZ_VOUS_ACTION_KEY}
-            to={prendreRendezVousAction}
-          >
-            <PrendreRendezVousAvecBeneficiaireButton
-              beneficiaire={beneficiaireCraData}
-              user={user}
-            />
-          </ActionBinder>
-        </>
-      }
-      deleteModal={
-        <ActionBinder
-          bind={SUPPRIMER_BENEFICIAIRES_ACTION_KEY}
-          to={supprimerBeneficiairesAction}
-        >
-          <DeleteBeneficiaireModalContent
-            beneficiaireId={beneficiaire.id}
-            displayName={displayName}
-          />
-        </ActionBinder>
-      }
+      rdvActions={actionsDeRendezVous(beneficiaireCraData, user)}
+      deleteModal={modaleDeSuppression(beneficiaire.id, displayName)}
       refreshRdvs={
         hasRdvIntegration &&
         user.rdvAccount &&

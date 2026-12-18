@@ -60,6 +60,70 @@ const etatDeLaBarre = ({ editor }: { editor: Editor }) => ({
   lienPossible: editor.isActive('link') || isSelectionOkForLink(editor),
 })
 
+type ChaineDeCommandes = ReturnType<ReturnType<Editor['chain']>['focus']>
+
+type MiseEnForme = {
+  title: string
+  icon: string
+  commande: (chaine: ChaineDeCommandes) => ChaineDeCommandes
+  actif: keyof ReturnType<typeof etatDeLaBarre>
+}
+
+const NIVEAU_DU_TITRE_1 = 2
+const NIVEAU_DU_TITRE_2 = 3
+const NIVEAU_DU_TITRE_3 = 4
+
+const GROUPES_DE_MISE_EN_FORME: readonly (readonly MiseEnForme[])[] = [
+  [
+    {
+      title: 'Titre 1',
+      icon: 'fr-icon-h-1',
+      commande: (chaine) => chaine.toggleHeading({ level: NIVEAU_DU_TITRE_1 }),
+      actif: 'titre1',
+    },
+    {
+      title: 'Titre 2',
+      icon: 'fr-icon-h-2',
+      commande: (chaine) => chaine.toggleHeading({ level: NIVEAU_DU_TITRE_2 }),
+      actif: 'titre2',
+    },
+    {
+      title: 'Titre 3',
+      icon: 'fr-icon-h-3',
+      commande: (chaine) => chaine.toggleHeading({ level: NIVEAU_DU_TITRE_3 }),
+      actif: 'titre3',
+    },
+  ],
+  [
+    {
+      title: 'Gras',
+      icon: 'fr-icon-bold',
+      commande: (chaine) => chaine.toggleBold(),
+      actif: 'gras',
+    },
+    {
+      title: 'Italique',
+      icon: 'fr-icon-italic',
+      commande: (chaine) => chaine.toggleItalic(),
+      actif: 'italique',
+    },
+  ],
+  [
+    {
+      title: 'Liste ordonnée',
+      icon: 'fr-icon-list-ordered',
+      commande: (chaine) => chaine.toggleOrderedList(),
+      actif: 'listeOrdonnee',
+    },
+    {
+      title: 'Liste non ordonnée',
+      icon: 'fr-icon-list-unordered',
+      commande: (chaine) => chaine.toggleBulletList(),
+      actif: 'listeNonOrdonnee',
+    },
+  ],
+]
+
 const RichTextFormMenuBar = ({
   editor,
   disabled = false,
@@ -81,71 +145,28 @@ const RichTextFormMenuBar = ({
         className="texte-riche__barre-d-outils"
         aria-label="Mise en forme"
       >
-        <MenuButton
-          title="Titre 1"
-          icon="fr-icon-h-1"
-          onClick={() => {
-            editor.chain().focus().toggleHeading({ level: 2 }).run()
-          }}
-          disabled={disabled}
-          active={etat.titre1}
-        />
-        <MenuButton
-          title="Titre 2"
-          icon="fr-icon-h-2"
-          onClick={() => {
-            editor.chain().focus().toggleHeading({ level: 3 }).run()
-          }}
-          disabled={disabled}
-          active={etat.titre2}
-        />
-        <MenuButton
-          title="Titre 3"
-          icon="fr-icon-h-3"
-          onClick={() => {
-            editor.chain().focus().toggleHeading({ level: 4 }).run()
-          }}
-          disabled={disabled}
-          active={etat.titre3}
-        />
-        <div className="texte-riche__separateur" />
-        <MenuButton
-          title="Gras"
-          icon="fr-icon-bold"
-          onClick={() => {
-            editor.chain().focus().toggleBold().run()
-          }}
-          disabled={disabled}
-          active={etat.gras}
-        />
-        <MenuButton
-          title="Italique"
-          icon="fr-icon-italic"
-          onClick={() => {
-            editor.chain().focus().toggleItalic().run()
-          }}
-          disabled={disabled}
-          active={etat.italique}
-        />
-        <div className="texte-riche__separateur" />
-        <MenuButton
-          title="Liste ordonnée"
-          icon="fr-icon-list-ordered"
-          onClick={() => {
-            editor.chain().focus().toggleOrderedList().run()
-          }}
-          disabled={disabled}
-          active={etat.listeOrdonnee}
-        />
-        <MenuButton
-          title="Liste non ordonnée"
-          icon="fr-icon-list-unordered"
-          onClick={() => {
-            editor.chain().focus().toggleBulletList().run()
-          }}
-          disabled={disabled}
-          active={etat.listeNonOrdonnee}
-        />
+        {GROUPES_DE_MISE_EN_FORME.flatMap((groupe, rang) => [
+          ...(rang > 0
+            ? [
+                <div
+                  className="texte-riche__separateur"
+                  key={`avant-${groupe[0]?.title}`}
+                />,
+              ]
+            : []),
+          ...groupe.map(({ title, icon, commande, actif }) => (
+            <MenuButton
+              key={title}
+              title={title}
+              icon={icon}
+              onClick={() => {
+                commande(editor.chain().focus()).run()
+              }}
+              disabled={disabled}
+              active={etat[actif]}
+            />
+          )),
+        ])}
         <div className="texte-riche__separateur" />
         <MenuButton
           title="Lien"

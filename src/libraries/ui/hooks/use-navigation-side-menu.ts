@@ -22,6 +22,54 @@ const getIdsFromItem = (item: SideMenuProps.Item): string[] => {
     : item.items.flatMap(getIdsFromItem)
 }
 
+const observerLaNavigation = (
+  navigableItemIds: readonly string[],
+  intersectionThreshold: number,
+  setActiveId: (id: string) => void,
+): (() => void) | undefined => {
+  const hasIOSupport = Boolean(window.IntersectionObserver)
+
+  if (!hasIOSupport) {
+    return undefined
+  }
+
+  const elements = navigableItemIds
+    .map((id) => (id === '' ? document.body : document.getElementById(id)))
+    .filter(onlyDefinedAndNotNull)
+
+  if (elements.length === 0) {
+    return undefined
+  }
+
+  const visibilites = {
+    courantes: new Map(navigableItemIds.map((id) => [id, false])),
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      visibilites.courantes = new Map([
+        ...visibilites.courantes,
+        ...entries.map((entry): [string, boolean] => [
+          entry.target.id,
+          entry.isIntersecting,
+        ]),
+      ])
+
+      const premierVisible = [...visibilites.courantes].find(
+        ([, isVisible]) => isVisible,
+      )
+      if (premierVisible) {
+        setActiveId(premierVisible[0])
+      }
+    },
+    {
+      threshold: intersectionThreshold,
+    },
+  )
+  elements.map((element) => observer.observe(element))
+  return () => observer.disconnect()
+}
+
 /**
  * This will use all the link items with an href starting with # to compute the active item
  */
@@ -60,49 +108,11 @@ export const useNavigationSideMenu = ({
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: we want the effect to run when contentEllement or navigaleItemsMemoKey change
   useEffect(() => {
-    const hasIOSupport = Boolean(window.IntersectionObserver)
-
-    if (!hasIOSupport) {
-      return
-    }
-
-    const elements = navigableItemIds
-      // No id means the empty '#' anchor, which is the top of the page, so we use the body
-      .map((id) => (id === '' ? document.body : document.getElementById(id)))
-      .filter(onlyDefinedAndNotNull)
-
-    if (elements.length === 0) {
-      return
-    }
-
-    const visibilites = {
-      courantes: new Map(navigableItemIds.map((id) => [id, false])),
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        visibilites.courantes = new Map([
-          ...visibilites.courantes,
-          ...entries.map((entry): [string, boolean] => [
-            entry.target.id,
-            entry.isIntersecting,
-          ]),
-        ])
-
-        // Set first visible element as active
-        const premierVisible = [...visibilites.courantes].find(
-          ([, isVisible]) => isVisible,
-        )
-        if (premierVisible) {
-          setActiveId(premierVisible[0])
-        }
-      },
-      {
-        threshold: intersectionThreshold,
-      },
+    return observerLaNavigation(
+      navigableItemIds,
+      intersectionThreshold,
+      setActiveId,
     )
-    elements.map((element) => observer.observe(element))
-    return () => observer.disconnect()
   }, [contentElement, navigableItemsMemoKey, intersectionThreshold])
 
   return { activeId, activeHref: `#${activeId}` }

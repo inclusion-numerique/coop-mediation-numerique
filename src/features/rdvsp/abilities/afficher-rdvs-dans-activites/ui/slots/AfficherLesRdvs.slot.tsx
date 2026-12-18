@@ -1,14 +1,14 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { type ChangeEvent, useEffect, useRef, useState } from 'react'
-import { RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY } from '@/features/rdvsp/action/rattraper-rdvs-sans-webhook.key'
+import { type ChangeEvent, useState } from 'react'
 import { routeConstruite } from '@/libraries/nextjs'
 import { inject } from '@/libraries/nextjs/injection'
 import { RDVServicePublicLogo } from '@/libraries/pictograms/services'
 import { Spinner } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { AFFICHER_RDVS_DANS_ACTIVITES_ACTION_KEY } from '../../action/afficher-rdvs-dans-activites.key'
+import { useRattrapageDesRdvs } from '../hooks/use-rattrapage-des-rdvs'
 import { AFFICHER_RDVS_DANS_ACTIVITES_ECHECS } from '../labels/afficher-rdvs-dans-activites-echecs.labels'
 
 const AfficherLesRdvs = ({
@@ -24,26 +24,7 @@ const AfficherLesRdvs = ({
 
   const [value, setValue] = useState(affiches)
 
-  const [synchronisationEnCours, setSynchronisationEnCours] = useState(false)
-
-  const rattrapageLance = useRef(false)
-
-  useEffect(() => {
-    if (!syncDataOnLoad || rattrapageLance.current) {
-      return
-    }
-
-    rattrapageLance.current = true
-    setSynchronisationEnCours(true)
-
-    inject(RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY)().then((resultat) => {
-      setSynchronisationEnCours(false)
-
-      if (resultat.success && resultat.data.changements > 0) {
-        router.refresh()
-      }
-    })
-  }, [syncDataOnLoad, router])
+  const synchronisationEnCours = useRattrapageDesRdvs(syncDataOnLoad)
 
   const onChange = async (option: ChangeEvent<HTMLInputElement>) => {
     const afficher = option.target.checked

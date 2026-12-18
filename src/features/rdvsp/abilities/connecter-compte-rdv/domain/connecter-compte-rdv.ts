@@ -129,33 +129,33 @@ const rattachementDeLAgent = async ({
   return rattachement.success ? rattachement : dejaLie
 }
 
-export const connecterCompteRdv =
+type AgentAuthentifie = {
+  readonly jetons: JetonsOAuth
+  readonly agent: Extract<
+    Awaited<ReturnType<ConnecterCompteRdvPorts['identifierAgent']>>,
+    { readonly success: true }
+  >['data']
+  readonly demonstration: Awaited<ReturnType<typeof emailDeDemonstration>>
+}
+
+const authentifierLAgent =
   ({
     echangerCode,
     identifierAgent,
-    compteDeLAgent,
-    compteTenuPar,
-    tientUnCompte,
-    rattacher,
-    compteExistant,
-    enregistrer,
     emailDeLUsurpateur,
-  }: ConnecterCompteRdvPorts) =>
+  }: Pick<
+    ConnecterCompteRdvPorts,
+    'echangerCode' | 'identifierAgent' | 'emailDeLUsurpateur'
+  >) =>
   async ({
-    utilisateurId,
-    emailUtilisateur,
     code,
-    maintenant,
     usurpation,
-    enProduction,
+    emailUtilisateur,
   }: {
-    readonly utilisateurId: UtilisateurCoopId
-    readonly emailUtilisateur: EmailExterne
     readonly code: CodeAutorisation
-    readonly maintenant: Date
     readonly usurpation: Usurpation
-    readonly enProduction: boolean
-  }): Promise<Result<CompteConnecte, EchecDeConnecterCompteRdv>> => {
+    readonly emailUtilisateur: EmailExterne
+  }): Promise<Result<AgentAuthentifie, EchecDeConnecterCompteRdv>> => {
     const jetons = await echangerCode(code)
 
     if (!jetons.success) {
@@ -173,55 +173,127 @@ export const connecterCompteRdv =
       emailDeLUsurpateur,
     })
 
-    if (
-      agent.data.email !== emailUtilisateur &&
-      agent.data.email !== demonstration
-    ) {
-      return failure(EmailAgentDifferent(emailUtilisateur, agent.data.email))
+    return agent.data.email === emailUtilisateur ||
+      agent.data.email === demonstration
+      ? success({ jetons: jetons.data, agent: agent.data, demonstration })
+      : failure(EmailAgentDifferent(emailUtilisateur, agent.data.email))
+  }
+
+const rattacherLAgent =
+  (ports: ConnecterCompteRdvPorts) =>
+  async ({
+    agentId,
+    utilisateurId,
+    liaison,
+  }: {
+    readonly agentId: RdvAgentId
+    readonly utilisateurId: UtilisateurCoopId
+    readonly liaison: LiaisonDuCompte
+  }): Promise<Result<Rattachement | null, AgentDejaLie>> => {
+    const rattachement = await rattachementDeLAgent({
+      compte: await ports.compteDeLAgent(agentId),
+      utilisateurId,
+      liaison,
+      compteTenuPar: ports.compteTenuPar,
+      tientUnCompte: ports.tientUnCompte,
+    })
+
+    if (rattachement.success && rattachement.data !== null) {
+      await ports.rattacher(rattachement.data)
     }
+
+    return rattachement
+  }
+
+const enregistrerLaConnexion =
+  ({ compteExistant, enregistrer }: ConnecterCompteRdvPorts) =>
+  async ({
+    agentId,
+    utilisateurId,
+    jetons,
+    maintenant,
+    liaison,
+    rattachement,
+  }: Pick<CompteConnecte, 'liaison' | 'rattachement'> & {
+    readonly agentId: RdvAgentId
+    readonly utilisateurId: UtilisateurCoopId
+    readonly jetons: JetonsOAuth
+    readonly maintenant: Date
+  }): Promise<CompteConnecte> => {
+    const existant = await compteExistant({ agentId, utilisateurId })
+
+    const connexion: CompteConnecte = {
+      compte: compteApresConnexion({
+        existant,
+        agentId,
+        utilisateurId,
+        jetons,
+        maintenant,
+      }),
+      agentIdPrecedent: existant?.agentId ?? null,
+      liaison,
+      rattachement,
+    }
+
+    await enregistrer(connexion)
+
+    return connexion
+  }
+
+export const connecterCompteRdv =
+  (ports: ConnecterCompteRdvPorts) =>
+  async ({
+    utilisateurId,
+    emailUtilisateur,
+    code,
+    maintenant,
+    usurpation,
+    enProduction,
+  }: {
+    readonly utilisateurId: UtilisateurCoopId
+    readonly emailUtilisateur: EmailExterne
+    readonly code: CodeAutorisation
+    readonly maintenant: Date
+    readonly usurpation: Usurpation
+    readonly enProduction: boolean
+  }): Promise<Result<CompteConnecte, EchecDeConnecterCompteRdv>> => {
+    const authentification = await authentifierLAgent(ports)({
+      code,
+      usurpation,
+      emailUtilisateur,
+    })
+
+    if (!authentification.success) {
+      return authentification
+    }
+
+    const { jetons, agent, demonstration } = authentification.data
 
     const liaison = liaisonDeLaConnexion({
       usurpation,
-      emailAgent: agent.data.email,
+      emailAgent: agent.email,
       demonstration,
       enProduction,
     })
 
-    const rattachement = await rattachementDeLAgent({
-      compte: await compteDeLAgent(agent.data.id),
+    const rattachement = await rattacherLAgent(ports)({
+      agentId: agent.id,
       utilisateurId,
       liaison,
-      compteTenuPar,
-      tientUnCompte,
     })
 
     if (!rattachement.success) {
       return rattachement
     }
 
-    if (rattachement.data !== null) {
-      await rattacher(rattachement.data)
-    }
-
-    const existant = await compteExistant({
-      agentId: agent.data.id,
-      utilisateurId,
-    })
-
-    const connexion: CompteConnecte = {
-      compte: compteApresConnexion({
-        existant,
-        agentId: agent.data.id,
+    return success(
+      await enregistrerLaConnexion(ports)({
+        agentId: agent.id,
         utilisateurId,
-        jetons: jetons.data,
+        jetons,
         maintenant,
+        liaison,
+        rattachement: rattachement.data,
       }),
-      agentIdPrecedent: existant?.agentId ?? null,
-      liaison,
-      rattachement: rattachement.data,
-    }
-
-    await enregistrer(connexion)
-
-    return success(connexion)
+    )
   }

@@ -52,6 +52,17 @@ export type RichTextareaProps = {
   onBlur?: ((text: string) => void) | undefined
 }
 
+const libelleDuChamp = (
+  libelleId: string,
+  label: ReactNode,
+  hint: ReactNode,
+) => (
+  <div id={libelleId} className="fr-label fr-mb-1v fr-text--medium fr-mb-3v">
+    {typeof label === 'string' ? <p className="fr-mb-0">{label}</p> : label}
+    {hint && <p className="fr-mt-1v fr-mb-0 fr-hint-text">{hint}</p>}
+  </div>
+)
+
 export const RichTextarea = ({
   id,
   label,
@@ -105,19 +116,7 @@ export const RichTextarea = ({
 
   return (
     <div className={className}>
-      {label && (
-        <div
-          id={libelleId}
-          className="fr-label fr-mb-1v fr-text--medium fr-mb-3v"
-        >
-          {typeof label === 'string' ? (
-            <p className="fr-mb-0">{label}</p>
-          ) : (
-            label
-          )}
-          {hint && <p className="fr-mt-1v fr-mb-0 fr-hint-text">{hint}</p>}
-        </div>
-      )}
+      {label && libelleDuChamp(libelleId, label, hint)}
       {editor ? (
         <div className="fr-position-relative">
           <RichTextFormMenuBar editor={editor} disabled={disabled} />
