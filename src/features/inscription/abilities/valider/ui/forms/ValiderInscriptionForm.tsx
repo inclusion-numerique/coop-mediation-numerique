@@ -8,6 +8,10 @@ import {
   type ValiderFormData,
   ValiderValidation,
 } from '@/features/inscription/abilities/valider/action/valider.validation'
+import {
+  type MesureDeLInscription,
+  mesureDeLEtape,
+} from '@/features/inscription/ui/presenters/etape-franchie.presenter'
 import type { DefaultValues } from '@/libraries/formulaire'
 import {
   handleSubmit,
@@ -15,9 +19,12 @@ import {
   useHydrated,
 } from '@/libraries/formulaire/hooks'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { createToast } from '@/libraries/ui/toast'
 import { VALIDER_ACTION_KEY } from '../../action/valider.key'
 import { VALIDER_ECHECS } from '../labels/valider-echecs.labels'
+
+const mesurerLInscription: Mesurer<MesureDeLInscription> = mesurer
 
 const ValiderInscriptionForm = ({
   mustAcceptCgu = false,
@@ -36,6 +43,7 @@ const ValiderInscriptionForm = ({
     validators: { onSubmit: ValiderValidation },
     defaultValues,
     onSubmit: async ({ value }) => {
+      mesurerLInscription(mesureDeLEtape('summary'))
       const result = await inject(VALIDER_ACTION_KEY)(
         ValiderValidation.parse(value),
       )
@@ -48,6 +56,7 @@ const ValiderInscriptionForm = ({
         return
       }
 
+      mesurerLInscription(mesureDeLEtape('validation'))
       router.push('/en-savoir-plus')
       router.refresh()
       createToast({
