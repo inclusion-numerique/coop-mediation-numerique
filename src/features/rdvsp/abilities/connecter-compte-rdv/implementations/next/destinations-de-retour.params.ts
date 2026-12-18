@@ -5,9 +5,7 @@ import {
 } from '@/libraries/etat-encode'
 import type { DestinationsDeRetour } from '../../domain/retour-connexion'
 
-const etatEncode = z.custom<EncodedState<unknown>>(
-  (valeur) => typeof valeur === 'string',
-)
+const etatEncode = z.custom<EncodedState<unknown>>()
 
 const destinations = z.object({
   redirectToSuccess: z.string().optional(),
@@ -17,12 +15,8 @@ const destinations = z.object({
 const aucuneDestination: DestinationsDeRetour = {}
 
 export const destinationsDeRetour = (state: string): DestinationsDeRetour => {
-  const etat = etatEncode.safeParse(state)
-
-  if (!etat.success) return aucuneDestination
-
   const lues = destinations.safeParse(
-    decodeSerializableState<unknown>(etat.data, null),
+    decodeSerializableState<unknown>(etatEncode.parse(state), null),
   )
 
   return lues.success ? lues.data : aucuneDestination
