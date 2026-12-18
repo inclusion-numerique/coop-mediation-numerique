@@ -2,12 +2,12 @@
 
 import Alert from '@codegouvfr/react-dsfr/Alert'
 import type { Route } from 'next'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { DisplayOnCartography } from '@/features/lieux-activite/ui/components/DisplayOnCartography'
 import { LieuAccueillantPublicTitle } from '@/features/lieux-activite/ui/components/LieuAccueillantPublicTitle'
 import { ServiceInclusionNumeriqueTitle } from '@/features/lieux-activite/ui/components/ServiceInclusionNumeriqueTitle'
 import { formatDate } from '@/libraries/date'
+import { AvisDePartage } from '../components/AvisDePartage'
 import { BandeauRepriseExterne } from '../components/BandeauRepriseExterne'
 import { BasculeVisibiliteCartographie } from '../components/BasculeVisibiliteCartographie'
 import { SectionDescription } from '../components/sections/SectionDescription'
@@ -48,22 +48,9 @@ export const FicheDuLieuPage = ({
     <h1 className="fr-page-title fr-h2">{fiche.nom}</h1>
 
     {fiche.partage != null && (
-      <Alert
-        className="fr-mb-6v"
-        severity="info"
-        small
-        as="h2"
-        title="D’autres personnes travaillent sur ce lieu"
-        description={
-          <>
-            {fiche.partage.message} Une modification de sa fiche vaut pour tous.{' '}
-            {creerUnLieuHref != null && (
-              <Link href={creerUnLieuHref} className="fr-link">
-                Ce n’est plus le même lieu ? Créez un nouveau lieu
-              </Link>
-            )}
-          </>
-        }
+      <AvisDePartage
+        message={fiche.partage.message}
+        creerUnLieuHref={creerUnLieuHref}
       />
     )}
 

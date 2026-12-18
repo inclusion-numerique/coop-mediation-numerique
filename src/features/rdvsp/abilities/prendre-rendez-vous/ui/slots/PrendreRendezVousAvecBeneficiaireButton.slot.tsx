@@ -1,6 +1,5 @@
 'use client'
 
-import Alert from '@codegouvfr/react-dsfr/Alert'
 import Button from '@codegouvfr/react-dsfr/Button'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -13,6 +12,7 @@ import { inject } from '@/libraries/nextjs/injection'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
 import { PRENDRE_RENDEZ_VOUS_ACTION_KEY } from '../../action/prendre-rendez-vous.key'
+import { DepartVersRdvServicePublic } from '../components/DepartVersRdvServicePublic'
 import { PRENDRE_RENDEZ_VOUS_ECHECS } from '../labels/prendre-rendez-vous-echecs.labels'
 import { avertissementDesRefus } from '../presenters/refus-de-mise-a-jour.presenter'
 
@@ -20,8 +20,6 @@ type DepartEnAttente = {
   readonly url: string
   readonly avertissement: string
 }
-
-const prendreLeFocus = (bouton: HTMLButtonElement | null) => bouton?.focus()
 
 const PrendreRendezVousAvecBeneficiaireButton = ({
   beneficiaire,
@@ -75,24 +73,10 @@ const PrendreRendezVousAvecBeneficiaireButton = ({
 
   if (departEnAttente !== null) {
     return (
-      <div className="fr-width-full">
-        <Alert
-          severity="warning"
-          small
-          description={departEnAttente.avertissement}
-        />
-        <Button
-          className="fr-mt-4v"
-          size="small"
-          iconId="fr-icon-arrow-right-line"
-          iconPosition="right"
-          type="button"
-          ref={prendreLeFocus}
-          onClick={() => router.push(routeConstruite(departEnAttente.url))}
-        >
-          Continuer vers RDV Service Public
-        </Button>
-      </div>
+      <DepartVersRdvServicePublic
+        avertissement={departEnAttente.avertissement}
+        onContinuer={() => router.push(routeConstruite(departEnAttente.url))}
+      />
     )
   }
 

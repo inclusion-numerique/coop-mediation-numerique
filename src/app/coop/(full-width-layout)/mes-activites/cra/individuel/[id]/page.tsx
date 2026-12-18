@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import type { ReactNode } from 'react'
 import { enregistrerUnAccompagnementIndividuelAction } from '@/app/_actions/activites/enregistrer-un-accompagnement-individuel.action'
 import { rechercherBeneficiairesAction } from '@/app/_actions/beneficiaire/rechercher-beneficiaires.action'
 import { rechercherUnLieuActiviteAction } from '@/app/_actions/lieux-activite/rechercher-un-lieu-activite.action'
@@ -37,6 +38,32 @@ import { ActionBinder } from '@/libraries/nextjs/injection'
 export const metadata: Metadata = {
   title: metadataTitle('Modifier un accompagnement individuel'),
 }
+
+const avecLesActionsDuCra = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ACTION_KEY}
+    to={enregistrerUnAccompagnementIndividuelAction}
+  >
+    <ActionBinder
+      bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
+      to={rechercherDesTagsDuCraAction}
+    >
+      <ActionBinder bind={CREER_UN_TAG_DU_CRA_KEY} to={creerUnTagAction}>
+        <ActionBinder
+          bind={RECHERCHER_DES_LIEUX_DU_CRA_KEY}
+          to={rechercherUnLieuActiviteAction}
+        >
+          <ActionBinder
+            bind={RECHERCHER_DES_BENEFICIAIRES_DU_CRA_KEY}
+            to={rechercherBeneficiairesAction}
+          >
+            {contenu}
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
 
 const UpdateCraIndividuelPage = async ({
   params,
@@ -96,31 +123,7 @@ const UpdateCraIndividuelPage = async ({
     return notFound()
   }
 
-  return (
-    <ActionBinder
-      bind={ENREGISTRER_UN_ACCOMPAGNEMENT_INDIVIDUEL_ACTION_KEY}
-      to={enregistrerUnAccompagnementIndividuelAction}
-    >
-      <ActionBinder
-        bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
-        to={rechercherDesTagsDuCraAction}
-      >
-        <ActionBinder bind={CREER_UN_TAG_DU_CRA_KEY} to={creerUnTagAction}>
-          <ActionBinder
-            bind={RECHERCHER_DES_LIEUX_DU_CRA_KEY}
-            to={rechercherUnLieuActiviteAction}
-          >
-            <ActionBinder
-              bind={RECHERCHER_DES_BENEFICIAIRES_DU_CRA_KEY}
-              to={rechercherBeneficiairesAction}
-            >
-              <CraIndividuelPage {...saisie} retour={retour} />
-            </ActionBinder>
-          </ActionBinder>
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
-  )
+  return avecLesActionsDuCra(<CraIndividuelPage {...saisie} retour={retour} />)
 }
 
 export default UpdateCraIndividuelPage

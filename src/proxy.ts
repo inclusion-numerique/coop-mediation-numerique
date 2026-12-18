@@ -91,41 +91,54 @@ const entetesTransmis = (
     ['content-security-policy-report-only', politique],
   ])
 
-const proxy = (request: NextRequest) => {
+const redirectionNecessaire = (request: NextRequest): NextResponse | null => {
   const forwardedProto = request.headers.get('X-Forwarded-Proto')
   const requestHost = request.headers.get('host')
   const baseUrl = environnementServeur().BASE_URL ?? ''
 
-  /**
-   * https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
-   * The MDN documentation states "Note: This is more secure than simply
-   * configuring a HTTP to HTTPS (301) redirect on your server, where the
-   * initial HTTP connection is still vulnerable to a man-in-the-middle attack."
-   * But they keep applying this redirect in recommended SSL configs: https://ssl-config.mozilla.org/
-   */
   if (shouldRedirectToHttps({ forwardedProto })) {
-    // Always redirect to same domain as we may have custom rules for each domain
-    const httpsBase = `https://${requestHost ?? ''}`
-    const requestUrl = new URL(request.url)
-
     return redirectToHttps({
-      httpsBase,
-      requestUrl,
+      httpsBase: `https://${requestHost ?? ''}`,
+      requestUrl: new URL(request.url),
     })
   }
 
-  /**
-   * If we have different domain pointed to our service, redirect to the base domain by default
-   */
   if (shouldRedirectToBaseDomain({ baseUrl, requestHost })) {
-    const httpsBase = `https://${baseUrl ?? ''}`
-    const requestUrl = new URL(request.url)
-
     return redirectToBaseDomain({
-      httpsBase,
-      requestUrl,
+      httpsBase: `https://${baseUrl}`,
+      requestUrl: new URL(request.url),
       requestHost,
     })
+  }
+
+  return null
+}
+
+const ajouterLesEntetesDeSecurite = (
+  response: NextResponse,
+  { enRapport, rapports }: { enRapport: string; rapports: string | null },
+) => {
+  response.headers.append('X-Frame-Options', 'DENY')
+  response.headers.append('X-Content-Type-Options', 'nosniff')
+  response.headers.append('X-XSS-Protection', '1; mode=block')
+  response.headers.append('Referrer-Policy', 'strict-origin-when-cross-origin')
+  response.headers.append(
+    'Permissions-Policy',
+    'camera=(), microphone=(), payment=(), usb=(), geolocation=(self)',
+  )
+  response.headers.append('Strict-Transport-Security', 'max-age=63072000')
+
+  response.headers.append('Content-Security-Policy-Report-Only', enRapport)
+
+  if (rapports !== null) {
+    response.headers.append('Reporting-Endpoints', rapports)
+  }
+}
+
+const proxy = (request: NextRequest) => {
+  const redirection = redirectionNecessaire(request)
+  if (redirection !== null) {
+    return redirection
   }
 
   const identifiant = identifiantDeRequete(
@@ -136,7 +149,6 @@ const proxy = (request: NextRequest) => {
   const nonce = nouveauNonce()
   const services = servicesDeLaPolitique()
   const enRapport = politiqueEnRapport(services, nonce)
-  const rapports = pointsDeRapport(services)
 
   const response = NextResponse.next({
     request: {
@@ -155,21 +167,10 @@ const proxy = (request: NextRequest) => {
     response.headers.append('Access-Control-Allow-Origin', '*')
   }
 
-  response.headers.append('X-Frame-Options', 'DENY')
-  response.headers.append('X-Content-Type-Options', 'nosniff')
-  response.headers.append('X-XSS-Protection', '1; mode=block')
-  response.headers.append('Referrer-Policy', 'strict-origin-when-cross-origin')
-  response.headers.append(
-    'Permissions-Policy',
-    'camera=(), microphone=(), payment=(), usb=(), geolocation=(self)',
-  )
-  response.headers.append('Strict-Transport-Security', 'max-age=63072000')
-
-  response.headers.append('Content-Security-Policy-Report-Only', enRapport)
-
-  if (rapports !== null) {
-    response.headers.append('Reporting-Endpoints', rapports)
-  }
+  ajouterLesEntetesDeSecurite(response, {
+    enRapport,
+    rapports: pointsDeRapport(services),
+  })
 
   return response
 }

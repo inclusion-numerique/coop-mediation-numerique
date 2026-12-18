@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import { enregistrerUnAtelierCollectifAction } from '@/app/_actions/activites/enregistrer-un-atelier-collectif.action'
 import { rechercherBeneficiairesAction } from '@/app/_actions/beneficiaire/rechercher-beneficiaires.action'
 import { rechercherUnLieuActiviteAction } from '@/app/_actions/lieux-activite/rechercher-un-lieu-activite.action'
@@ -35,6 +36,32 @@ import { ActionBinder } from '@/libraries/nextjs/injection'
 export const metadata: Metadata = {
   title: metadataTitle('Enregistrer un atelier collectif'),
 }
+
+const avecLesActionsDuCra = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={ENREGISTRER_UN_ATELIER_COLLECTIF_ACTION_KEY}
+    to={enregistrerUnAtelierCollectifAction}
+  >
+    <ActionBinder
+      bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
+      to={rechercherDesTagsDuCraAction}
+    >
+      <ActionBinder bind={CREER_UN_TAG_DU_CRA_KEY} to={creerUnTagAction}>
+        <ActionBinder
+          bind={RECHERCHER_DES_LIEUX_DU_CRA_KEY}
+          to={rechercherUnLieuActiviteAction}
+        >
+          <ActionBinder
+            bind={RECHERCHER_DES_BENEFICIAIRES_DU_CRA_KEY}
+            to={rechercherBeneficiairesAction}
+          >
+            {contenu}
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
 
 const CreateCraCollectifPage = async ({
   searchParams,
@@ -89,31 +116,7 @@ const CreateCraCollectifPage = async ({
     },
   })
 
-  return (
-    <ActionBinder
-      bind={ENREGISTRER_UN_ATELIER_COLLECTIF_ACTION_KEY}
-      to={enregistrerUnAtelierCollectifAction}
-    >
-      <ActionBinder
-        bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
-        to={rechercherDesTagsDuCraAction}
-      >
-        <ActionBinder bind={CREER_UN_TAG_DU_CRA_KEY} to={creerUnTagAction}>
-          <ActionBinder
-            bind={RECHERCHER_DES_LIEUX_DU_CRA_KEY}
-            to={rechercherUnLieuActiviteAction}
-          >
-            <ActionBinder
-              bind={RECHERCHER_DES_BENEFICIAIRES_DU_CRA_KEY}
-              to={rechercherBeneficiairesAction}
-            >
-              <CraCollectifPage {...saisie} retour={retour} />
-            </ActionBinder>
-          </ActionBinder>
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
-  )
+  return avecLesActionsDuCra(<CraCollectifPage {...saisie} retour={retour} />)
 }
 
 export default CreateCraCollectifPage

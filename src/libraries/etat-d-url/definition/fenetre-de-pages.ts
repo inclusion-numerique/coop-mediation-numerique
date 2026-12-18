@@ -43,6 +43,77 @@ const debutDeLaFenetreApresLeDebut = ({
     ? lastPage - boundaryCount - windowSize
     : currentPageNumber - siblingCount
 
+const pagesDesBornes = ({
+  isInStartBoundary,
+  isInEndBoundary,
+  lastPage,
+  boundaryCount,
+  currentPageNumber,
+}: {
+  isInStartBoundary: boolean
+  isInEndBoundary: boolean
+  lastPage: number
+  boundaryCount: number
+  currentPageNumber: number
+}): { debut: PaginationPageItem[]; fin: PaginationPageItem[] } => ({
+  debut: isInStartBoundary
+    ? []
+    : range(1)(boundaryCount).map(toPage(currentPageNumber)),
+  fin: isInEndBoundary
+    ? []
+    : range(lastPage - boundaryCount + 1)(boundaryCount).map(
+        toPage(currentPageNumber),
+      ),
+})
+
+const pagesAvecEllipses = ({
+  lastPage,
+  currentPageNumber,
+  siblingCount,
+  boundaryCount,
+}: {
+  lastPage: number
+  currentPageNumber: number
+  siblingCount: number
+  boundaryCount: number
+}): (PaginationPageItem | PaginationSpacer)[] => {
+  const isInStartBoundary =
+    currentPageNumber <= boundaryCount + siblingCount + 2
+  const isInEndBoundary =
+    currentPageNumber >= lastPage - boundaryCount - siblingCount - 1
+
+  const windowSize = siblingCount * 2 + 1
+
+  const startIndex = isInStartBoundary
+    ? 1
+    : debutDeLaFenetreApresLeDebut({
+        isInEndBoundary,
+        lastPage,
+        boundaryCount,
+        windowSize,
+        currentPageNumber,
+        siblingCount,
+      })
+
+  const windowPages = range(startIndex)(
+    windowSize + (isInStartBoundary || isInEndBoundary ? boundaryCount + 1 : 0),
+  ).map(toPage(currentPageNumber))
+
+  const { debut, fin } = pagesDesBornes({
+    isInStartBoundary,
+    isInEndBoundary,
+    lastPage,
+    boundaryCount,
+    currentPageNumber,
+  })
+
+  return [
+    ...(debut.length > 0 ? [...debut, spacer('start')] : []),
+    ...windowPages,
+    ...(fin.length > 0 ? [spacer('end'), ...fin] : []),
+  ]
+}
+
 export const paginate = ({
   itemsCount,
   pageSize,
@@ -87,48 +158,13 @@ export const paginate = ({
     }
   }
 
-  const isInStartBoundary =
-    currentPageNumber <= boundaryCount + siblingCount + 2
-  const isInEndBoundary =
-    currentPageNumber >= lastPage - boundaryCount - siblingCount - 1
-
-  const windowSize = siblingCount * 2 + 1
-
-  const startIndex = isInStartBoundary
-    ? 1
-    : debutDeLaFenetreApresLeDebut({
-        isInEndBoundary,
-        lastPage,
-        boundaryCount,
-        windowSize,
-        currentPageNumber,
-        siblingCount,
-      })
-
-  const windowPages = range(startIndex)(
-    windowSize + (isInStartBoundary || isInEndBoundary ? boundaryCount + 1 : 0),
-  ).map(toPage(currentPageNumber))
-
-  const startBoundaryPages: PaginationPageItem[] = isInStartBoundary
-    ? []
-    : range(1)(boundaryCount).map(toPage(currentPageNumber))
-
-  const endBoundaryPages: PaginationPageItem[] = isInEndBoundary
-    ? []
-    : range(lastPage - boundaryCount + 1)(boundaryCount).map(
-        toPage(currentPageNumber),
-      )
-
   return {
-    pages: [
-      ...(startBoundaryPages.length > 0
-        ? [...startBoundaryPages, spacer('start')]
-        : []),
-      ...windowPages,
-      ...(endBoundaryPages.length > 0
-        ? [spacer('end'), ...endBoundaryPages]
-        : []),
-    ],
+    pages: pagesAvecEllipses({
+      lastPage,
+      currentPageNumber,
+      siblingCount,
+      boundaryCount,
+    }),
     lastPage,
     previousPage,
     nextPage,

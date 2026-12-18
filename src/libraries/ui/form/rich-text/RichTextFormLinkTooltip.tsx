@@ -5,45 +5,43 @@ import { useOnDiff } from '@/libraries/ui/hooks'
 
 const tooltipTopOffset = 40
 
+type Infobulle = {
+  url: string
+  top: number
+  left: number
+  right: number
+}
+
+const positionDeLInfobulle = (element: HTMLAnchorElement): Infobulle | null => {
+  const parent = element.offsetParent
+  if (!parent) {
+    return null
+  }
+  const parentRect = parent.getBoundingClientRect()
+  const elementRect = element.getBoundingClientRect()
+
+  return {
+    url: element.getAttribute('href') ?? '',
+    top:
+      tooltipTopOffset + elementRect.height + elementRect.top - parentRect.top,
+    left: elementRect.left - parentRect.left,
+    right: parentRect.right - elementRect.right,
+  }
+}
+
 const RichTextFormLinkTooltip = ({
   element,
 }: {
   element: HTMLAnchorElement | null
 }) => {
-  const [tooltipInfo, setTooltipInfo] = useState<{
-    url: string
-    top: number
-    left: number
-    right: number
-  } | null>(null)
+  const [tooltipInfo, setTooltipInfo] = useState<Infobulle | null>(null)
   const [isHover, setIsHover] = useState(false)
 
   useOnDiff(element, () => {
-    if (!element) {
-      return
+    const position = element ? positionDeLInfobulle(element) : null
+    if (position) {
+      setTooltipInfo(position)
     }
-    const parent = element.offsetParent
-    if (!parent) {
-      return
-    }
-    const parentRect = parent.getBoundingClientRect()
-
-    // We cannot use offsetLeft as it does not work for wrapping (multiline) elements
-    // We use boundingRects to compute a valid offsetLeft and offsetTop
-    const elementRect = element.getBoundingClientRect()
-
-    const top =
-      tooltipTopOffset + elementRect.height + elementRect.top - parentRect.top
-    const left = elementRect.left - parentRect.left
-
-    const right = parentRect.right - elementRect.right
-
-    setTooltipInfo({
-      url: element.getAttribute('href') ?? '',
-      top,
-      left,
-      right,
-    })
   })
 
   if (!(tooltipInfo && (element || isHover))) {
@@ -55,7 +53,6 @@ const RichTextFormLinkTooltip = ({
     <div
       className="texte-riche__infobulle-de-lien"
       style={
-        // To prevent overflow of container, we place the tooltip on the side where there is most room
         left > right
           ? { top, right }
           : {

@@ -6,6 +6,7 @@ import {
   type OsmDaysOfWeek,
 } from '@gouvfr-anct/timetable-to-osm-opening-hours'
 import { useSelector } from '@tanstack/react-form'
+import classNames from 'classnames'
 import {
   daysTexts,
   type Period,
@@ -30,6 +31,61 @@ const proprietesDeLaDemiJournee: {
 
 const proprietesDeLaGrille: { isPending: boolean } = { isPending: false }
 
+const proprietesDeLHeure: {
+  isPending: boolean
+  day: OsmDaysOfWeek
+  period: Period
+  borne: 'startTime' | 'endTime'
+  intitule: string
+  libelle: string
+  className?: string
+} = {
+  isPending: false,
+  day: 'Mo',
+  period: 'am',
+  borne: 'startTime',
+  intitule: '',
+  libelle: '',
+}
+
+const HeureDeLaDemiJournee = withForm({
+  ...informationsPratiquesFormOptions,
+  props: proprietesDeLHeure,
+  render: ({
+    form,
+    isPending,
+    day,
+    period,
+    borne,
+    intitule,
+    libelle,
+    className,
+  }) => (
+    <form.AppField name={`openingHours.${day}.${period}.${borne}`}>
+      {(field) => (
+        <field.Input
+          isPending={isPending}
+          label={
+            <>
+              {intitule}
+              <span className="fr-sr-only"> du {libelle}</span>
+            </>
+          }
+          className={classNames(
+            'fr-flex-grow-1 fr-flex-basis-0 fr-min-width-0 fr-m-0',
+            className,
+          )}
+          classes={{
+            label: 'fr-text--center fr-text--xs fr-mb-0 fr-pt-2v',
+            nativeInputOrTextArea: 'fr-input--clear fr-text--center',
+          }}
+          nativeInputProps={{ type: 'time' }}
+        />
+      )}
+    </form.AppField>
+  ),
+})
+
 const DemiJournee = withForm({
   ...informationsPratiquesFormOptions,
   props: proprietesDeLaDemiJournee,
@@ -52,44 +108,25 @@ const DemiJournee = withForm({
           }`}
         >
           <div className="fr-flex fr-border-bottom">
-            <form.AppField name={`openingHours.${day}.${period}.startTime`}>
-              {(field) => (
-                <field.Input
-                  isPending={isPending || !isOpen}
-                  label={
-                    <>
-                      Ouverture
-                      <span className="fr-sr-only"> du {libelle}</span>
-                    </>
-                  }
-                  className="fr-flex-grow-1 fr-flex-basis-0 fr-min-width-0 fr-border-right fr-m-0"
-                  classes={{
-                    label: 'fr-text--center fr-text--xs fr-mb-0 fr-pt-2v',
-                    nativeInputOrTextArea: 'fr-input--clear fr-text--center',
-                  }}
-                  nativeInputProps={{ type: 'time' }}
-                />
-              )}
-            </form.AppField>
-            <form.AppField name={`openingHours.${day}.${period}.endTime`}>
-              {(field) => (
-                <field.Input
-                  isPending={isPending || !isOpen}
-                  label={
-                    <>
-                      Fermeture
-                      <span className="fr-sr-only"> du {libelle}</span>
-                    </>
-                  }
-                  className="fr-flex-grow-1 fr-flex-basis-0 fr-min-width-0 fr-m-0"
-                  classes={{
-                    label: 'fr-text--center fr-text--xs fr-mb-0 fr-pt-2v',
-                    nativeInputOrTextArea: 'fr-input--clear fr-text--center',
-                  }}
-                  nativeInputProps={{ type: 'time' }}
-                />
-              )}
-            </form.AppField>
+            <HeureDeLaDemiJournee
+              form={form}
+              isPending={isPending || !isOpen}
+              day={day}
+              period={period}
+              borne="startTime"
+              intitule="Ouverture"
+              libelle={libelle}
+              className="fr-border-right"
+            />
+            <HeureDeLaDemiJournee
+              form={form}
+              isPending={isPending || !isOpen}
+              day={day}
+              period={period}
+              borne="endTime"
+              intitule="Fermeture"
+              libelle={libelle}
+            />
           </div>
           <div className="fr-px-4v fr-py-2v fr-toggle-centre">
             <ToggleSwitch

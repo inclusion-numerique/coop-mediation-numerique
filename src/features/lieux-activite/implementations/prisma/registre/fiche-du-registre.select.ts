@@ -124,23 +124,7 @@ export const reperageDeLInscription = (
   banId: BanId.safe(inscription.adresse?.clefInterop ?? ''),
 })
 
-export const ficheDuRegistre = (
-  inscription: InscriptionPourLaFiche,
-  horsDuRegistre: Pick<Fiche, 'pivot' | 'localisation' | 'adresse'>,
-): Fiche => ({
-  nom: Nom(inscription.nom),
-  pivot: horsDuRegistre.pivot,
-  adresse: horsDuRegistre.adresse,
-  localisation: horsDuRegistre.localisation,
-  typologies: Typologies(
-    traduites(inscription.typologies, typologie.versStandard),
-  ),
-  contact: contactDuRegistre(inscription.contact),
-  horaires: horairesDeLaSource(inscription.horaires),
-  presentation: presentationSaisie(
-    inscription.presentationResume,
-    inscription.presentationDetail,
-  ),
+const offreDuRegistre = (inscription: InscriptionPourLaFiche) => ({
   services: Services(traduites(inscription.services, service.versStandard)),
   publicsSpecifiquementAdresses: PublicsSpecifiquementAdresses(
     traduites(
@@ -172,13 +156,33 @@ export const ficheDuRegistre = (
   formationsLabels: FormationsLabels(
     traduites(inscription.formationsLabels, formationLabel.versStandard),
   ),
-  autresFormationsLabels: labelsLibres(inscription.autresFormationsLabels),
   modalitesAccompagnement: ModalitesAccompagnement(
     traduites(
       inscription.modalitesAccompagnement,
       modaliteAccompagnement.versStandard,
     ),
   ),
+})
+
+export const ficheDuRegistre = (
+  inscription: InscriptionPourLaFiche,
+  horsDuRegistre: Pick<Fiche, 'pivot' | 'localisation' | 'adresse'>,
+): Fiche => ({
+  nom: Nom(inscription.nom),
+  pivot: horsDuRegistre.pivot,
+  adresse: horsDuRegistre.adresse,
+  localisation: horsDuRegistre.localisation,
+  typologies: Typologies(
+    traduites(inscription.typologies, typologie.versStandard),
+  ),
+  contact: contactDuRegistre(inscription.contact),
+  horaires: horairesDeLaSource(inscription.horaires),
+  presentation: presentationSaisie(
+    inscription.presentationResume,
+    inscription.presentationDetail,
+  ),
+  ...offreDuRegistre(inscription),
+  autresFormationsLabels: labelsLibres(inscription.autresFormationsLabels),
   ficheAccesLibre: ficheAccesLibreSaisie(inscription.ficheAccesLibre),
   priseRdv: urlSaisie(inscription.priseRdv),
 })

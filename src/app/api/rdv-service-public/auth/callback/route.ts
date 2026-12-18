@@ -19,7 +19,10 @@ import { usagerModifie } from '@/features/beneficiaire/abilities/mettre-a-jour-l
 import { signalerLEchecDeMiseAJour } from '@/features/beneficiaire/abilities/mettre-a-jour-les-fiches-liees/implementations/telemetrie/echec-de-mise-a-jour.adapter'
 import { mettreAJourLaFicheLiee } from '@/features/beneficiaire/implementations/prisma/fiche-liee.mutation'
 import { CodeAutorisation } from '@/features/rdvsp/abilities/connecter-compte-rdv/domain/code-autorisation'
-import { connecterCompteRdv } from '@/features/rdvsp/abilities/connecter-compte-rdv/domain/connecter-compte-rdv'
+import {
+  connecterCompteRdv,
+  type Usurpation,
+} from '@/features/rdvsp/abilities/connecter-compte-rdv/domain/connecter-compte-rdv'
 import {
   issuesDuRetour,
   motifDiagnostic,
@@ -145,8 +148,52 @@ const declencher = declencherSynchronisation({
   signaler,
 })
 
+const connecterLeCompte = () =>
+  connecterCompteRdv({
+    echangerCode: echangerCodeAutorisation({
+      hostname: rdvspOAuthHostname,
+      clientId: rdvServicePublicOAuthConfig.clientId,
+      clientSecret:
+        environnementServeur().RDV_SERVICE_PUBLIC_OAUTH_CLIENT_SECRET,
+      redirectUri: rdvServicePublicOauthCallbackUrl,
+    }),
+    identifierAgent: rdvServicePublic.identifierAgent,
+    compteDeLAgent,
+    compteTenuPar,
+    tientUnCompte,
+    rattacher,
+    compteExistant: compteRdvExistant,
+    enregistrer: enregistrerCompteConnecte,
+    emailDeLUsurpateur,
+  })
+
+const usurpationDe = (
+  user: NonNullable<Awaited<ReturnType<typeof utilisateurDeLaSessionOuverte>>>,
+): Usurpation =>
+  user.usurper === null
+    ? { _tag: 'aucune' }
+    : {
+        _tag: 'enCours',
+        usurpateurId: UtilisateurCoopId(user.usurper.id),
+        compteDeTest: user.isFixture,
+      }
+
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
+
+const liaisonRefusee = (
+  echec: Parameters<typeof redirection>[0],
+  erreur: Parameters<typeof motifDiagnostic>[0] &
+    Readonly<{ _tag: Parameters<typeof redirection>[1] }>,
+) => {
+  signaler(
+    new Error(
+      `Liaison RDV Service Public refusée : ${motifDiagnostic(erreur)}`,
+    ),
+  )
+
+  return redirection(echec, erreur._tag)
+}
 
 export const GET = async (request: NextRequest) => {
   const empreinte = empreinteDeSessionDesCookies(request.cookies)
@@ -183,46 +230,17 @@ export const GET = async (request: NextRequest) => {
   const utilisateurId = UtilisateurCoopId(user.id)
   const maintenant = new Date()
 
-  const connexion = await connecterCompteRdv({
-    echangerCode: echangerCodeAutorisation({
-      hostname: rdvspOAuthHostname,
-      clientId: rdvServicePublicOAuthConfig.clientId,
-      clientSecret:
-        environnementServeur().RDV_SERVICE_PUBLIC_OAUTH_CLIENT_SECRET,
-      redirectUri: rdvServicePublicOauthCallbackUrl,
-    }),
-    identifierAgent: rdvServicePublic.identifierAgent,
-    compteDeLAgent,
-    compteTenuPar,
-    tientUnCompte,
-    rattacher,
-    compteExistant: compteRdvExistant,
-    enregistrer: enregistrerCompteConnecte,
-    emailDeLUsurpateur,
-  })({
+  const connexion = await connecterLeCompte()({
     utilisateurId,
     emailUtilisateur: EmailExterne(user.email),
     code: CodeAutorisation(code),
     maintenant,
-    usurpation:
-      user.usurper === null
-        ? { _tag: 'aucune' }
-        : {
-            _tag: 'enCours',
-            usurpateurId: UtilisateurCoopId(user.usurper.id),
-            compteDeTest: user.isFixture,
-          },
+    usurpation: usurpationDe(user),
     enProduction: estMain(),
   })
 
   if (!connexion.success) {
-    signaler(
-      new Error(
-        `Liaison RDV Service Public refusée : ${motifDiagnostic(connexion.error)}`,
-      ),
-    )
-
-    return redirection(echec, connexion.error._tag)
+    return liaisonRefusee(echec, connexion.error)
   }
 
   declencher({

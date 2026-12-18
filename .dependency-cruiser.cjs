@@ -608,6 +608,12 @@ const dossierDuSous = (sous, sousCapture) => {
   return sous ? `${sous}/` : ''
 }
 
+const nomDeLaCouche = (couche, sous, sousCapture, ability) =>
+  `couche-${couche}${suffixeDuSous(sous, sousCapture)}${ability ? '-d-une-ability' : '-d-une-feature'}`
+
+const commentaireDeLaCouche = (couche, sous, ability) =>
+  `Ce que la couche ${couche}${sous ? `/${sous}` : ''} ${ability ? "d'une ability" : "d'une feature"} peut importer : ses couches voisines admises, son socle, et les lignes d'IMPORTS_ADMIS`
+
 const coucheGenerique = (couche, sous, autresSous) =>
   [
     { ability: false, chemin: '^src/features/([^/]+)/' },
@@ -624,9 +630,9 @@ const coucheGenerique = (couche, sous, autresSous) =>
         sous: sousCapture ? groupeDuSous : sous,
       }
       return {
-        name: `couche-${couche}${suffixeDuSous(sous, sousCapture)}${ability ? '-d-une-ability' : '-d-une-feature'}`,
+        name: nomDeLaCouche(couche, sous, sousCapture, ability),
         severity: 'error',
-        comment: `Ce que la couche ${couche}${sous ? `/${sous}` : ''} ${ability ? "d'une ability" : "d'une feature"} peut importer : ses couches voisines admises, son socle, et les lignes d'IMPORTS_ADMIS`,
+        comment: commentaireDeLaCouche(couche, sous, ability),
         from: {
           path: `${chemin}${couche}/${dossierDuSous(sous, sousCapture)}`,
           pathNot: [

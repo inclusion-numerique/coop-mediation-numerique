@@ -249,6 +249,122 @@ const sectionStatistiques = async (
   )
 }
 
+type FicheDeLUtilisateur = NonNullable<
+  Awaited<ReturnType<typeof ficheUtilisateur>>
+>
+
+const sectionsDeLaFiche = (
+  fiche: FicheDeLUtilisateur,
+  {
+    equipe,
+    lieux,
+    employeuses,
+    statistiques,
+  }: {
+    equipe: ReactNode
+    lieux: ReactNode
+    employeuses: Parameters<typeof historiqueEmployeusesAffichage>[0]
+    statistiques: ReactNode
+  },
+) => {
+  const mediateur = mediateurDe(fiche.rattachements)
+
+  return {
+    roles: (
+      <BoutonChangerLesRoles
+        utilisateurId={fiche.id}
+        {...rolesModifiables(fiche)}
+      />
+    ),
+    suppression: (
+      <BoutonSupprimerLeCompte
+        utilisateurId={fiche.id}
+        nom={fiche.nomAffiche}
+      />
+    ),
+    avertissements: (
+      <AvertissementsEtatInscription
+        user={{
+          ...etatDeLInscription(fiche),
+          role: RoleDuCompte(fiche.role),
+        }}
+      />
+    ),
+    usurpation: environnementServeur().SUDO_USURPATION ? (
+      <BoutonUsurper
+        utilisateurId={fiche.id}
+        taille="small"
+        className="fr-mr-2v"
+      />
+    ) : null,
+    deconnexion: <BoutonDeconnecter utilisateurId={fiche.id} />,
+    visibiliteCarto:
+      mediateur === null ? null : (
+        <VisibiliteCartoDuMediateur
+          mediateurId={mediateur.id}
+          visible={mediateur.visible}
+        />
+      ),
+    equipe,
+    employeuses: (
+      <HistoriqueDesEmployeuses
+        emplois={historiqueEmployeusesAffichage(employeuses)}
+      />
+    ),
+    lieux,
+    statistiques,
+  }
+}
+
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={RELANCER_UNE_INVITATION_ACTION_KEY}
+    to={relancerUneInvitationAction}
+  >
+    <ActionBinder
+      bind={ANNULER_UNE_INVITATION_ACTION_KEY}
+      to={annulerUneInvitationAction}
+    >
+      <ActionBinder
+        bind={RETIRER_UN_MEMBRE_ACTION_KEY}
+        to={retirerUnMembreAction}
+      >
+        <ActionBinder
+          bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
+          to={supprimerUnAncienMembreAction}
+        >
+          <ActionBinder
+            bind={REGLER_LA_VISIBILITE_CARTO_ACTION_KEY}
+            to={reglerLaVisibiliteCartoAction}
+          >
+            <ActionBinder
+              bind={SUPPRIMER_LE_COMPTE_ACTION_KEY}
+              to={supprimerCompteAction}
+            >
+              <ActionBinder
+                bind={DECONNECTER_UN_UTILISATEUR_ACTION_KEY}
+                to={deconnecterUnUtilisateurAction}
+              >
+                <ActionBinder
+                  bind={CHANGER_LES_ROLES_ACTION_KEY}
+                  to={changerLesRolesAction}
+                >
+                  <ActionBinder
+                    bind={USURPER_UN_UTILISATEUR_ACTION_KEY}
+                    to={usurperUnUtilisateurAction}
+                  >
+                    {contenu}
+                  </ActionBinder>
+                </ActionBinder>
+              </ActionBinder>
+            </ActionBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
+
 const Page = async (props: {
   params: Promise<{ id: string }>
   searchParams: Promise<ParametresDeLaListe & PeriodeChoisie>
@@ -273,8 +389,6 @@ const Page = async (props: {
     notFound()
   }
 
-  const mediateur = mediateurDe(fiche.rattachements)
-
   const [equipe, lieux, employeuses, statistiques] = await Promise.all([
     sectionEquipe(fiche, searchParams, maintenant),
     sectionLieux(fiche),
@@ -285,104 +399,16 @@ const Page = async (props: {
     sectionStatistiques(fiche, periodeChoisieDans(searchParams), maintenant),
   ])
 
-  return (
-    <ActionBinder
-      bind={RELANCER_UNE_INVITATION_ACTION_KEY}
-      to={relancerUneInvitationAction}
-    >
-      <ActionBinder
-        bind={ANNULER_UNE_INVITATION_ACTION_KEY}
-        to={annulerUneInvitationAction}
-      >
-        <ActionBinder
-          bind={RETIRER_UN_MEMBRE_ACTION_KEY}
-          to={retirerUnMembreAction}
-        >
-          <ActionBinder
-            bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
-            to={supprimerUnAncienMembreAction}
-          >
-            <ActionBinder
-              bind={REGLER_LA_VISIBILITE_CARTO_ACTION_KEY}
-              to={reglerLaVisibiliteCartoAction}
-            >
-              <ActionBinder
-                bind={SUPPRIMER_LE_COMPTE_ACTION_KEY}
-                to={supprimerCompteAction}
-              >
-                <ActionBinder
-                  bind={DECONNECTER_UN_UTILISATEUR_ACTION_KEY}
-                  to={deconnecterUnUtilisateurAction}
-                >
-                  <ActionBinder
-                    bind={CHANGER_LES_ROLES_ACTION_KEY}
-                    to={changerLesRolesAction}
-                  >
-                    <ActionBinder
-                      bind={USURPER_UN_UTILISATEUR_ACTION_KEY}
-                      to={usurperUnUtilisateurAction}
-                    >
-                      <FicheUtilisateurPage
-                        fiche={fiche}
-                        sections={{
-                          roles: (
-                            <BoutonChangerLesRoles
-                              utilisateurId={fiche.id}
-                              {...rolesModifiables(fiche)}
-                            />
-                          ),
-                          suppression: (
-                            <BoutonSupprimerLeCompte
-                              utilisateurId={fiche.id}
-                              nom={fiche.nomAffiche}
-                            />
-                          ),
-                          avertissements: (
-                            <AvertissementsEtatInscription
-                              user={{
-                                ...etatDeLInscription(fiche),
-                                role: RoleDuCompte(fiche.role),
-                              }}
-                            />
-                          ),
-                          usurpation: environnementServeur().SUDO_USURPATION ? (
-                            <BoutonUsurper
-                              utilisateurId={fiche.id}
-                              taille="small"
-                              className="fr-mr-2v"
-                            />
-                          ) : null,
-                          deconnexion: (
-                            <BoutonDeconnecter utilisateurId={fiche.id} />
-                          ),
-                          visibiliteCarto:
-                            mediateur === null ? null : (
-                              <VisibiliteCartoDuMediateur
-                                mediateurId={mediateur.id}
-                                visible={mediateur.visible}
-                              />
-                            ),
-                          equipe,
-                          employeuses: (
-                            <HistoriqueDesEmployeuses
-                              emplois={historiqueEmployeusesAffichage(
-                                employeuses,
-                              )}
-                            />
-                          ),
-                          lieux,
-                          statistiques,
-                        }}
-                      />
-                    </ActionBinder>
-                  </ActionBinder>
-                </ActionBinder>
-              </ActionBinder>
-            </ActionBinder>
-          </ActionBinder>
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
+  return avecLesActions(
+    <FicheUtilisateurPage
+      fiche={fiche}
+      sections={sectionsDeLaFiche(fiche, {
+        equipe,
+        lieux,
+        employeuses,
+        statistiques,
+      })}
+    />,
   )
 }
 

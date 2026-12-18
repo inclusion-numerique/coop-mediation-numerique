@@ -184,27 +184,27 @@ const Case = <T,>({
   </div>
 )
 
-export const Checkbox = <T,>({
-  isPending,
-  legend,
-  hintText,
-  orientation = 'vertical',
+const casesDuChamp = <T,>({
+  id,
+  champ: { name, state, handleBlur, handleChange },
   options,
-  isTiled = true,
-  small = false,
-  exclusives = [],
-  className,
-  classes,
-}: CheckboxProps<T>) => {
-  const { name, state, handleBlur, handleChange } = useChamp<T | T[] | null>()
-  const id = `fr-fieldset-checkbox-${useId()}`
-  const errors: Error[] = state.meta.errors
-  const hasErrors = errors.length > 0 && state.meta.isTouched
-  const isSingleCheckbox = options.length === 1
-  const message = hasErrors ? errors[0]?.message : undefined
-  const classe = classNames(isTiled && 'fr-checkbox-buttons', className)
-
-  const cases = options.map((option, index) => ({
+  isTiled,
+  small,
+  isPending,
+  exclusives,
+  isSingleCheckbox,
+}: Pick<CheckboxProps<T>, 'options' | 'isPending'> & {
+  id: string
+  champ: Pick<
+    ReturnType<typeof useChamp<T | T[] | null>>,
+    'name' | 'state' | 'handleBlur' | 'handleChange'
+  >
+  isTiled: boolean
+  small: boolean
+  exclusives: NonNullable<CheckboxProps<T>['exclusives']>
+  isSingleCheckbox: boolean
+}) =>
+  options.map((option, index) => ({
     id: `${id}-${index}`,
     option,
     isTiled,
@@ -225,15 +225,70 @@ export const Checkbox = <T,>({
     },
   }))
 
+const legende = (id: string, legend: ReactNode, hintText: ReactNode) => (
+  <legend id={`${id}-legend`} className="fr-fieldset__legend fr-text--regular">
+    <span className="fr-label fr-text--medium">{legend}</span>
+    {hintText !== undefined && <span className="fr-hint-text">{hintText}</span>}
+  </legend>
+)
+
+const messagesDuGroupe = (id: string, message: string | undefined) => (
+  <div className="fr-messages-group" id={`${id}-messages`}>
+    {message !== undefined && (
+      <p role="alert" className="fr-message fr-message--error">
+        {message}
+      </p>
+    )}
+  </div>
+)
+
+const casesSansLegende = <T,>(
+  cases: ReturnType<typeof casesDuChamp<T>>,
+  classe: string,
+  message: string | undefined,
+) =>
+  cases.map((proprietes) => (
+    <Case
+      key={proprietes.id}
+      {...proprietes}
+      className={classe}
+      erreur={message}
+    />
+  ))
+
+export const Checkbox = <T,>({
+  isPending,
+  legend,
+  hintText,
+  orientation = 'vertical',
+  options,
+  isTiled = true,
+  small = false,
+  exclusives = [],
+  className,
+  classes,
+}: CheckboxProps<T>) => {
+  const champ = useChamp<T | T[] | null>()
+  const id = `fr-fieldset-checkbox-${useId()}`
+  const errors: Error[] = champ.state.meta.errors
+  const hasErrors = errors.length > 0 && champ.state.meta.isTouched
+  const isSingleCheckbox = options.length === 1
+  const message = hasErrors ? errors[0]?.message : undefined
+  const classe = classNames(isTiled && 'fr-checkbox-buttons', className)
+
+  const cases = casesDuChamp({
+    id,
+    champ,
+    options,
+    isTiled,
+    small,
+    isPending,
+    exclusives,
+    isSingleCheckbox,
+  })
+
   if (!legend && isSingleCheckbox) {
-    return cases.map((proprietes) => (
-      <Case
-        key={proprietes.id}
-        {...proprietes}
-        className={classe}
-        erreur={message}
-      />
-    ))
+    return casesSansLegende(cases, classe, message)
   }
 
   return (
@@ -252,17 +307,7 @@ export const Checkbox = <T,>({
       )}
       role={hasErrors ? 'group' : undefined}
     >
-      {legend && (
-        <legend
-          id={`${id}-legend`}
-          className="fr-fieldset__legend fr-text--regular"
-        >
-          <span className="fr-label fr-text--medium">{legend}</span>
-          {hintText !== undefined && (
-            <span className="fr-hint-text">{hintText}</span>
-          )}
-        </legend>
-      )}
+      {legend && legende(id, legend, hintText)}
       <div
         className={classNames(
           'fr-fieldset__content',
@@ -274,13 +319,7 @@ export const Checkbox = <T,>({
           <Case key={proprietes.id} {...proprietes} />
         ))}
       </div>
-      <div className="fr-messages-group" id={`${id}-messages`}>
-        {message !== undefined && (
-          <p role="alert" className="fr-message fr-message--error">
-            {message}
-          </p>
-        )}
-      </div>
+      {messagesDuGroupe(id, message)}
     </fieldset>
   )
 }

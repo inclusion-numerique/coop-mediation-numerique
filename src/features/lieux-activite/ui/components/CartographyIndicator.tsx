@@ -8,6 +8,7 @@ import {
   TexteDInformation,
 } from '@/libraries/ui/components'
 import type { StatutCartographie } from '../presenters/statut-cartographie.presenter'
+import { LienVersLaCartographie } from './LienVersLaCartographie'
 
 const EtatExplique = ({
   nom,
@@ -50,25 +51,11 @@ const CartographyIndicator = ({
 }) => {
   if (status === 'visible' && structureCartographieNationaleId) {
     return (
-      <Link
-        className={classNames(
-          'fr-tag fr-tag--sm',
-          'fr-tag--carto-visible',
-          className,
-        )}
-        href={lienDuLieuDansLaCartographie({
-          structureCartographieNationaleId,
-        })}
-        target="_blank"
-        rel="noreferrer"
-      >
-        <span
-          className="fr-icon-france-fill fr-icon--sm fr-mr-1v"
-          aria-hidden
-        />
-        Voir sur la cartographie
-        <span className="fr-sr-only">&nbsp;: {nom}</span>
-      </Link>
+      <LienVersLaCartographie
+        nom={nom}
+        structureCartographieNationaleId={structureCartographieNationaleId}
+        className={className}
+      />
     )
   }
 

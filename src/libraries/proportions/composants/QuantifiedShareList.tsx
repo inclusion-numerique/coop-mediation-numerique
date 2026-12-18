@@ -23,21 +23,11 @@ const orderQuantifiedShares = (
   })
 }
 
-export const QuantifiedShareList = ({
-  quantifiedShares,
-  limit,
-  order,
-  colors,
-  color,
-  classes,
-  style,
-}: {
+type ProprietesDeLaListe = {
   quantifiedShares: QuantifiedShare[]
   order?: 'asc' | 'desc' | undefined
   colors?: string[] | undefined
   color?: string | undefined
-  // If limit is defined, the list will be truncated to the first limit.count items
-  // and a button will be displayed to display the full list
   limit?:
     | {
         showLabel: string
@@ -61,7 +51,23 @@ export const QuantifiedShareList = ({
         progressBar?: CSSProperties | undefined
       }
     | undefined
-}) => {
+}
+
+const proportionMaximale = (quantifiedShares: QuantifiedShare[]) =>
+  quantifiedShares.reduce(
+    (max, quantifiedShare) => Math.max(quantifiedShare.proportion, max),
+    0,
+  )
+
+export const QuantifiedShareList = ({
+  quantifiedShares,
+  limit,
+  order,
+  colors,
+  color,
+  classes,
+  style,
+}: ProprietesDeLaListe) => {
   const listShouldBeTruncacted =
     limit !== undefined &&
     limit.count > 0 &&
@@ -70,11 +76,7 @@ export const QuantifiedShareList = ({
   const [displayFullList, setdisplayFullList] = useState(false)
 
   const maxProportion = useMemo(
-    () =>
-      quantifiedShares.reduce(
-        (max, quantifiedShare) => Math.max(quantifiedShare.proportion, max),
-        0,
-      ),
+    () => proportionMaximale(quantifiedShares),
     [quantifiedShares],
   )
 

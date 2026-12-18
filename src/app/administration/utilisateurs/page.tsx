@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { rechercherDesCommunesAction } from '@/app/_actions/utilisateurs/rechercher-des-communes.action'
 import { rechercherDesCoordinateursAction } from '@/app/_actions/utilisateurs/rechercher-des-coordinateurs.action'
 import { rechercherDesEmployeusesAction } from '@/app/_actions/utilisateurs/rechercher-des-employeuses.action'
@@ -35,6 +36,30 @@ export const metadata = {
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={RECHERCHER_DES_COMMUNES_ACTION_KEY}
+    to={rechercherDesCommunesAction}
+  >
+    <ActionBinder
+      bind={RECHERCHER_DES_LIEUX_ACTION_KEY}
+      to={rechercherDesLieuxAction}
+    >
+      <ActionBinder
+        bind={RECHERCHER_DES_EMPLOYEUSES_ACTION_KEY}
+        to={rechercherDesEmployeusesAction}
+      >
+        <ActionBinder
+          bind={RECHERCHER_DES_COORDINATEURS_ACTION_KEY}
+          to={rechercherDesCoordinateursAction}
+        >
+          {contenu}
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
+
 const Page = async (props: {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) => {
@@ -71,42 +96,22 @@ const Page = async (props: {
     options,
   })
 
-  return (
-    <ActionBinder
-      bind={RECHERCHER_DES_COMMUNES_ACTION_KEY}
-      to={rechercherDesCommunesAction}
-    >
-      <ActionBinder
-        bind={RECHERCHER_DES_LIEUX_ACTION_KEY}
-        to={rechercherDesLieuxAction}
-      >
-        <ActionBinder
-          bind={RECHERCHER_DES_EMPLOYEUSES_ACTION_KEY}
-          to={rechercherDesEmployeusesAction}
-        >
-          <ActionBinder
-            bind={RECHERCHER_DES_COORDINATEURS_ACTION_KEY}
-            to={rechercherDesCoordinateursAction}
-          >
-            <UtilisateursPage
-              trouves={trouves}
-              barreDeFiltres={(actions) => (
-                <BarreDesUtilisateurs barre={barre} actions={actions} />
-              )}
-              liens={liensDeLaListe(searchParams, trouves)}
-              actions={
-                <BoutonExporterLesUtilisateurs
-                  requete={barre.export.requete}
-                  libelles={barre.export.libelles}
-                  nombre={trouves.totalItems}
-                  recherche={barre.export.recherche}
-                />
-              }
-            />
-          </ActionBinder>
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
+  return avecLesActions(
+    <UtilisateursPage
+      trouves={trouves}
+      barreDeFiltres={(actions) => (
+        <BarreDesUtilisateurs barre={barre} actions={actions} />
+      )}
+      liens={liensDeLaListe(searchParams, trouves)}
+      actions={
+        <BoutonExporterLesUtilisateurs
+          requete={barre.export.requete}
+          libelles={barre.export.libelles}
+          nombre={trouves.totalItems}
+          recherche={barre.export.recherche}
+        />
+      }
+    />,
   )
 }
 

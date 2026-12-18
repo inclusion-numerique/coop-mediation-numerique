@@ -1,12 +1,11 @@
 'use client'
 
 import type { PublicSpecifiquementAdresse } from '@gouvfr-anct/lieux-de-mediation-numerique'
-import {
-  priseEnChargeSpecifiqueOptions,
-  publicSpecifiquementAdresseOptions,
-} from '@/features/lieux-activite/ui/labels/options-du-lieu.labels'
+import { publicSpecifiquementAdresseOptions } from '@/features/lieux-activite/ui/labels/options-du-lieu.labels'
 import { withForm } from '@/libraries/formulaire/hooks'
+import { IntroductionDesPublicsAccueillis } from '../../components/IntroductionDesPublicsAccueillis'
 import { creerLieuActiviteFormOptions } from '../creer-lieu-activite.form-options'
+import { PriseEnChargeSpecifiqueField } from './PriseEnChargeSpecifiqueField'
 
 const tousLesPublics: PublicSpecifiquementAdresse[] =
   publicSpecifiquementAdresseOptions.map(({ value }) => value)
@@ -21,14 +20,7 @@ export const TypesDePublicsAccueillisFields = withForm({
   props: proprietes,
   render: ({ form, isPending }) => (
     <>
-      <p className="fr-mb-1v fr-mt-1w">
-        Précisez les publics accueillis dans ce lieu
-      </p>
-      <p className="fr-text-mention--grey fr-text--sm fr-mb-0">
-        Par défaut, un lieu d’inclusion numérique est inclusif et peut
-        accueillir tout public. Malgré tout, certains lieux sont habilités à
-        recevoir exclusivement certains publics. Vous pouvez le préciser ici.
-      </p>
+      <IntroductionDesPublicsAccueillis />
 
       <form.AppField
         name="toutPublic"
@@ -86,19 +78,7 @@ export const TypesDePublicsAccueillisFields = withForm({
         )}
       </form.AppField>
 
-      <form.AppField name="priseEnChargeSpecifique">
-        {(field) => (
-          <field.Checkbox
-            className="fr-mb-0 fr-mt-6v"
-            classes={{ content: 'fr-checkboxes-compact' }}
-            isPending={isPending}
-            isTiled={false}
-            legend="Prise en charge spécifique"
-            hintText="Indiquez si le lieu est en mesure d’accompagner et soutenir des publics ayant des besoins particuliers."
-            options={priseEnChargeSpecifiqueOptions}
-          />
-        )}
-      </form.AppField>
+      <PriseEnChargeSpecifiqueField form={form} isPending={isPending} />
     </>
   ),
 })

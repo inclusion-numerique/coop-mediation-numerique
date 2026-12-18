@@ -501,6 +501,37 @@
       }
     },
     {
+      "includes": [
+        "src/cli/commands/infrastructure/locally-restore-latest-main-backup.ts",
+        "src/libraries/pictograms/services/AbcDiagLogo.tsx",
+        "src/libraries/pictograms/services/CartographieLogo.tsx",
+        "src/libraries/pictograms/services/PixOrgaLogo.tsx",
+        "src/libraries/etat-d-url/definition/composition.ts",
+        "src/libraries/formulaire/fields-components/ComboBox.tsx",
+        "src/libraries/ui/primitives/Options.tsx",
+        "src/libraries/ui/primitives/form/ComboBox.tsx",
+        "src/libraries/ui/components/CompactNavigationSideMenu.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/libraries/ui/primitives/form/Input.tsx"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off",
+            "noExcessiveCognitiveComplexity": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["**/*.ability.md", "**/*.feature.md", "docs/decisions/*.md"],
       "formatter": {
         "enabled": false

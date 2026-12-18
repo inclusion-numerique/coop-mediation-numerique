@@ -1,5 +1,6 @@
 'use client'
 
+import type { ModalProps } from '@codegouvfr/react-dsfr/Modal'
 import { type FormEvent, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import z from 'zod'
@@ -19,26 +20,54 @@ const RichTextLinkValidation = z.object({
 })
 export type RichTextLink = z.infer<typeof RichTextLinkValidation>
 
+const LIBELLES_DE_MODIFICATION = {
+  title: 'Modifier le lien',
+  cancelLabel: 'Supprimer le lien',
+  confirmLabel: 'Modifier',
+}
+
+const LIBELLES_D_AJOUT = {
+  title: 'Ajouter un lien',
+  cancelLabel: 'Annuler',
+  confirmLabel: 'Ajouter',
+}
+
+type ProprietesDuFormulaire = {
+  onSubmit: (data: RichTextLink) => void
+  onCancel?: (() => void) | undefined
+  url?: string | undefined
+}
+
+const boutonsDuLien = (
+  cancelLabel: string,
+  confirmLabel: string,
+  onCancel: (() => void) | undefined,
+): NonNullable<ModalProps['buttons']> => [
+  {
+    title: cancelLabel,
+    priority: 'secondary',
+    doClosesModal: true,
+    children: cancelLabel,
+    type: 'button',
+    ...(onCancel === undefined ? {} : { onClick: onCancel }),
+  },
+  {
+    type: 'submit',
+    priority: 'primary',
+    title: confirmLabel,
+    doClosesModal: false,
+    children: confirmLabel,
+  },
+]
+
 const RichTextLinkModalForm = ({
   onSubmit: onSubmitProperty,
   onCancel: onCancelProperty,
   url,
-}: {
-  onSubmit: (data: RichTextLink) => void
-  onCancel?: (() => void) | undefined
-  url?: string | undefined
-}) => {
+}: ProprietesDuFormulaire) => {
   const { title, cancelLabel, confirmLabel } = url
-    ? {
-        title: 'Modifier le lien',
-        cancelLabel: 'Supprimer le lien',
-        confirmLabel: 'Modifier',
-      }
-    : {
-        title: 'Ajouter un lien',
-        cancelLabel: 'Annuler',
-        confirmLabel: 'Ajouter',
-      }
+    ? LIBELLES_DE_MODIFICATION
+    : LIBELLES_D_AJOUT
 
   const [saisie, setSaisie] = useState<string | undefined>(url)
   const [erreur, setErreur] = useState<string | undefined>(undefined)
@@ -69,25 +98,7 @@ const RichTextLinkModalForm = ({
     <form onSubmit={soumettre}>
       <RichTextLinkModal.Component
         title={title}
-        buttons={[
-          {
-            title: cancelLabel,
-            priority: 'secondary',
-            doClosesModal: true,
-            children: cancelLabel,
-            type: 'button',
-            ...(onCancelProperty === undefined
-              ? {}
-              : { onClick: onCancelProperty }),
-          },
-          {
-            type: 'submit',
-            priority: 'primary',
-            title: confirmLabel,
-            doClosesModal: false,
-            children: confirmLabel,
-          },
-        ]}
+        buttons={boutonsDuLien(cancelLabel, confirmLabel, onCancelProperty)}
       >
         <Input
           label="Copier le lien ici"

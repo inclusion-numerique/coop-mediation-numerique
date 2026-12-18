@@ -42,6 +42,46 @@ export type InscriptionFlowE2eExpectedStep =
 const mutationAndNavigationTimeout = 15_000
 const cguLabelMatch = /J’ai lu et j’accepte/
 
+const validerLeRecapitulatif = (
+  step: Extract<InscriptionFlowE2eExpectedStep, { step: 'recapitulatif' }>,
+) => {
+  if (step.acceptCgu === undefined) {
+    cy.findByRole('checkbox', { name: cguLabelMatch }).should('not.exist')
+  } else if (step.acceptCgu) {
+    cy.findByRole('checkbox', { name: cguLabelMatch })
+      .should('be.enabled', { timeout: mutationAndNavigationTimeout })
+      .check({ force: true })
+  } else {
+    cy.findByRole('checkbox', { name: cguLabelMatch }).should('be.visible')
+  }
+
+  cy.appUrlShouldBe(cheminDeLEtape('recapitulatif'), {
+    timeout: mutationAndNavigationTimeout,
+  })
+
+  if (step.conseillerNumeriqueRoleNotice === 'conseiller-numerique') {
+    cy.contains(
+      `Vous avez été identifié en tant que ${profilInscriptionLabels.ConseillerNumerique.toLowerCase()}`,
+    ).should('be.visible')
+  } else if (
+    step.conseillerNumeriqueRoleNotice === 'coordinateur-conseiller-numerique'
+  ) {
+    cy.contains(
+      `Vous avez été identifié en tant que ${profilInscriptionLabels.CoordinateurConseillerNumerique.toLowerCase()}`,
+    ).should('be.visible')
+  } else {
+    cy.contains('Vous avez été identifié en tant que').should('not.exist')
+  }
+
+  step.check?.()
+  cy.contains('Valider mon inscription').click()
+
+  cy.url({ timeout: mutationAndNavigationTimeout }).should(
+    'not.contain',
+    cheminDeLEtape('recapitulatif'),
+  )
+}
+
 const handleStep = (step: InscriptionFlowE2eExpectedStep) => {
   if (step.step === 'choisir-role') {
     cy.appUrlShouldBe(cheminDeLEtape('choisir-role'), {
@@ -152,52 +192,7 @@ const handleStep = (step: InscriptionFlowE2eExpectedStep) => {
   }
 
   if (step.step === 'recapitulatif') {
-    if (step.acceptCgu === undefined) {
-      cy.findByRole('checkbox', { name: cguLabelMatch }).should('not.exist')
-    } else if (step.acceptCgu) {
-      // Le formulaire se désactive tant que la page n'est pas hydratée : cocher
-      // avant serait effacé par le premier rendu client, sans aucun signe visible
-      // — et la validation des CGU bloquerait ensuite la soumission. On attend
-      // donc qu'il soit actif, comme à l'étape choisir-role. Cas atteint quand on
-      // arrive au récapitulatif par un chargement complet (raccourci Dataspace).
-      cy.findByRole('checkbox', { name: cguLabelMatch })
-        .should('be.enabled', { timeout: mutationAndNavigationTimeout })
-        .check({ force: true })
-    } else {
-      cy.findByRole('checkbox', { name: cguLabelMatch }).should('be.visible')
-    }
-
-    cy.appUrlShouldBe(cheminDeLEtape('recapitulatif'), {
-      timeout: mutationAndNavigationTimeout,
-    })
-
-    if (step.conseillerNumeriqueRoleNotice === 'conseiller-numerique') {
-      cy.contains(
-        `Vous avez été identifié en tant que ${profilInscriptionLabels.ConseillerNumerique.toLowerCase()}`,
-      ).should('be.visible')
-    } else if (
-      step.conseillerNumeriqueRoleNotice === 'coordinateur-conseiller-numerique'
-    ) {
-      cy.contains(
-        `Vous avez été identifié en tant que ${profilInscriptionLabels.CoordinateurConseillerNumerique.toLowerCase()}`,
-      ).should('be.visible')
-    } else {
-      cy.contains('Vous avez été identifié en tant que').should('not.exist')
-    }
-
-    step.check?.()
-    cy.contains('Valider mon inscription').click()
-
-    // Valider passe par une server action, pas par tRPC : il n'y a aucune requête
-    // nommée à intercepter. On synchronise sur la navigation hors du récapitulatif
-    // (poussée par le succès de l'action), sinon le toast de succès vérifié après
-    // la boucle serait cherché avant même que l'action, plus lente sur certaines
-    // fixtures, ait abouti — sa fenêtre de retry par défaut (4s) perdrait la course.
-    cy.url({ timeout: mutationAndNavigationTimeout }).should(
-      'not.contain',
-      cheminDeLEtape('recapitulatif'),
-    )
-
+    validerLeRecapitulatif(step)
     return
   }
 
