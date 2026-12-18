@@ -54,7 +54,7 @@ jobs:
           WEB_CONTAINER_IMAGE="$IMAGE" pnpm --silent cli infrastructure:vars-from-env
           pnpm --silent with-env tofu -chdir=infrastructure plan -input=false -var-file=.tfvars.json -var "branch=$ENVIRONNEMENT" -var "namespace=$ENVIRONNEMENT" -out=plan.tfplan
           pnpm --silent with-env tofu -chdir=infrastructure show -json plan.tfplan > plan.json
-          pip install --quiet argon2-cffi
+          pip install --quiet --require-hashes --only-binary :all: -r .github/scripts/requirements.txt
           STATUS=0
           python3 .github/scripts/infrastructure-plan-check.py plan.json > plan-check.txt || STATUS=$?
           cat plan-check.txt
