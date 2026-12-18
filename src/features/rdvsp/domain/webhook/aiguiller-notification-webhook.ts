@@ -33,9 +33,7 @@ export const aiguillerNotificationWebhook =
 
     const { evenement, donnees, etatDu, modifieLe } = notification
 
-    return Promise.resolve(
-      notification._tag === 'rdv'
-        ? traiterRdv({ evenement, donnees, etatDu, modifieLe })
-        : traiterUsager({ evenement, donnees, etatDu, modifieLe }),
-    )
+    return notification._tag === 'rdv'
+      ? traiterRdv({ evenement, donnees, etatDu, modifieLe })
+      : traiterUsager({ evenement, donnees, etatDu, modifieLe })
   }
