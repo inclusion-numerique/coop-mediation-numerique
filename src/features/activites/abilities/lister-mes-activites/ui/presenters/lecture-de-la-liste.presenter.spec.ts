@@ -144,6 +144,26 @@ describe('bascule des rendez-vous', () => {
   })
 })
 
+describe('bascule des rendez-vous demandés par l’affichage', () => {
+  it('coche la bascule quand l’URL demande d’afficher les rendez-vous', () => {
+    expect(
+      basculeDesRendezVous(compte, {
+        chemin: '/coop/mes-activites',
+        parametres: { 'voir-rdvs': '1' },
+      })?.affiches,
+    ).toBe(true)
+  })
+
+  it('ne synchronise pas au chargement sans webhook en échec', () => {
+    expect(
+      basculeDesRendezVous(compte, {
+        chemin: '/coop/mes-activites',
+        parametres: {},
+      })?.syncDataOnLoad,
+    ).toBe(false)
+  })
+})
+
 describe('sous-titre de mes activités', () => {
   it('précise la médiation numérique à qui coordonne aussi', () => {
     expect(sousTitreDeMesActivites(true)).toBe('Médiation numérique')

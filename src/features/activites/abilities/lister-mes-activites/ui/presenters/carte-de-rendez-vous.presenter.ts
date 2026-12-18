@@ -28,7 +28,7 @@ const descriptionDe = ({
   const collectif = motif?.collectif ?? false
   return [
     motif?.nom ?? '',
-    collectif && titre !== null ? titre : '',
+    collectif ? titre : '',
     collectif
       ? places === null
         ? ''

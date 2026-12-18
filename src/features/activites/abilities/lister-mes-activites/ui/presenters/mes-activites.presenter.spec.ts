@@ -12,8 +12,10 @@ import {
   type ElementDeChronologie,
   EmployeuseId,
   LienAgent,
+  LieuActiviteId,
   MediateurId,
   NomDeFamille,
+  NomDeStructure,
   NomDeTag,
   Notes,
   Prenom,
@@ -26,6 +28,7 @@ import {
   TitreDAtelier,
 } from '../../../../domain'
 import {
+  decompteDeLaListe,
   joursDeLaListe,
   lignesDuTableau,
   titreDuDecompte,
@@ -212,5 +215,78 @@ describe('page Mes activités', () => {
         lieu: '-',
       },
     ])
+  })
+
+  const chronologieDe = (
+    elements: readonly ElementDeChronologie[],
+  ): Parameters<typeof lignesDuTableau>[0] => ({
+    elements,
+    total: {
+      activites: Effectif(2),
+      rendezVous: Effectif(1),
+      accompagnements: Effectif(2),
+    },
+    pages: Effectif(1),
+  })
+
+  it('distingue les cartes d’activité et de rendez-vous', () => {
+    expect(
+      joursDeLaListe(
+        [
+          { _tag: 'Activite', activite: atelierMixte() },
+          rendezVousDu('2026-03-05T09:00:00.000Z'),
+        ],
+        'Europe/Paris',
+      ).flatMap(({ cartes }) => cartes.map(({ _tag }) => _tag)),
+    ).toEqual(['Activite', 'RendezVous'])
+  })
+
+  it('décompte ensemble les activités et les rendez-vous', () => {
+    expect(decompteDeLaListe(chronologieDe([]), false)).toBe(
+      '3 activités enregistrées',
+    )
+  })
+
+  it('nomme le bénéficiaire d’un accompagnement individuel dans le tableau', () => {
+    expect(
+      lignesDuTableau(
+        chronologieDe([{ _tag: 'Activite', activite: accompagnementSuivi() }]),
+        'Europe/Paris',
+      ).map(({ personnes }) => personnes),
+    ).toEqual(['Camille Martin'])
+  })
+
+  it('nomme le lieu d’activité dans le tableau', () => {
+    const consultee = accompagnementSuivi()
+    expect(
+      lignesDuTableau(
+        chronologieDe([
+          {
+            _tag: 'Activite',
+            activite: {
+              activite: {
+                ...consultee.activite,
+                lieu: {
+                  _tag: 'LieuActivite',
+                  lieuActiviteId: LieuActiviteId(
+                    'e0000000-0000-4000-8000-000000000001',
+                  ),
+                },
+              },
+              affichage: {
+                ...consultee.affichage,
+                lieu: {
+                  id: LieuActiviteId('e0000000-0000-4000-8000-000000000001'),
+                  nom: NomDeStructure('Médiathèque'),
+                  adresse: null,
+                  localite: null,
+                },
+              },
+            },
+          },
+        ]),
+        'Europe/Paris',
+      ).map(({ lieu }) => lieu),
+    ).toEqual(['Médiathèque'])
   })
 })
