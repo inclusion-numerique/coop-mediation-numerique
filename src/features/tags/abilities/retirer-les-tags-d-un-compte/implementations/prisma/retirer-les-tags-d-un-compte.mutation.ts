@@ -1,11 +1,10 @@
-import { prismaClient } from '@/configuration/prisma'
-import type { Prisma } from '@/generated/prisma/client'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type { CopieDeTag, RepriseDeTag } from '../../../../domain'
 import { essaimer } from '../../../../implementations/prisma/essaimage.mutation'
 import type { AppliquerLeRetraitDesTags } from '../../domain/ports'
 import type { RetraitDesTags } from '../../domain/retrait-des-tags'
 
-type Transaction = Prisma.TransactionClient
+type Transaction = TransactionPrisma
 
 const supprimerLesTagsActifs = async (
   transaction: Transaction,

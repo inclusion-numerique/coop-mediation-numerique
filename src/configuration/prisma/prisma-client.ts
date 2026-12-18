@@ -36,20 +36,19 @@ const createPrismaClient = () =>
       : {}),
   }).$extends(timestampExtension)
 
-// https://www.prisma.io/docs/guides/other/troubleshooting-orm/help-articles/nextjs-prisma-client-dev-practices
-const globalForPrisma = global as unknown as {
-  prismaClient: ReturnType<typeof createPrismaClient> | undefined
+declare global {
+  var clientPrismaPartage: ReturnType<typeof createPrismaClient> | undefined
 }
 
-export const extendedPrismaClient =
-  globalForPrisma.prismaClient ?? createPrismaClient()
+export const prismaClient =
+  globalThis.clientPrismaPartage ?? createPrismaClient()
 
-// `timestampExtension` n'ajoute qu'un hook `query` (aucune méthode/type supplémentaire sur le
-// client) : la surface de type reste identique à `PrismaClient`. On conserve donc ce type pour
-// l'export afin de ne pas propager le type du client étendu à toutes les signatures
-// consommatrices (`tx: Prisma.TransactionClient`, etc.) ; le hook s'exécute bien au runtime.
-export const prismaClient = extendedPrismaClient as unknown as PrismaClient
+type ClientPrisma = typeof prismaClient
+
+export type TransactionPrisma = Parameters<
+  Parameters<ClientPrisma['$transaction']>[0]
+>[0]
 
 if (environnementServeur().NODE_ENV !== 'production') {
-  globalForPrisma.prismaClient = extendedPrismaClient
+  globalThis.clientPrismaPartage = prismaClient
 }

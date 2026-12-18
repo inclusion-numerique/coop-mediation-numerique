@@ -1,12 +1,15 @@
-import { addMutationLog, prismaClient } from '@/configuration/prisma'
-import type { Prisma } from '@/generated/prisma/client'
+import {
+  addMutationLog,
+  prismaClient,
+  type TransactionPrisma,
+} from '@/configuration/prisma'
 import type { NouvelleAdhesion } from '../../../../domain'
 import type { CleDInvitation } from '../../../../implementations/prisma/invitation.query'
 import type { AdhesionALAcceptation } from '../../domain/acceptation'
 import type { EnregistrerLAcceptation } from '../../domain/ports'
 
 const adhesionActiveExiste = async (
-  prisma: Prisma.TransactionClient,
+  prisma: TransactionPrisma,
   adhesion: NouvelleAdhesion,
 ): Promise<boolean> =>
   (await prisma.mediateurCoordonne.count({
@@ -14,7 +17,7 @@ const adhesionActiveExiste = async (
   })) > 0
 
 const enregistrerLAdhesion = async (
-  prisma: Prisma.TransactionClient,
+  prisma: TransactionPrisma,
   adhesion: AdhesionALAcceptation,
 ): Promise<boolean> => {
   if (adhesion._tag === 'DejaMembre') return false

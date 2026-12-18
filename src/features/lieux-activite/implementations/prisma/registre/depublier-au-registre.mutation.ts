@@ -1,8 +1,8 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import { depublicationCoop } from '../../../domain/registre/signature-coop'
 
 export const depublierAuRegistre = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   {
     lieuId,
     maintenant,

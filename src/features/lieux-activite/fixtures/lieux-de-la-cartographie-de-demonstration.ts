@@ -1,3 +1,4 @@
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { Prisma } from '@/generated/prisma/client'
 import { enSerie } from '@/libraries/fixtures'
 
@@ -75,7 +76,7 @@ const ligneDuRegistre = ({
   }) satisfies Prisma.LieuInclusionRegistreMainCreateInput
 
 export const semerLesLieuxDeLaCartographieDeDemonstration = (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
 ) =>
   enSerie(lieuxDeLaCartographieDeDemonstration.map(ligneDuRegistre), (ligne) =>
     transaction.lieuInclusionRegistreMain.upsert({

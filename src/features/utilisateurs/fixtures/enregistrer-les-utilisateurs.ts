@@ -1,3 +1,4 @@
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { Prisma } from '@/generated/prisma/client'
 import { enSerie, output } from '@/libraries/fixtures'
 
@@ -23,7 +24,7 @@ const relationsRattachees = (user: UtilisateurAEnregistrer) =>
   RELATIONS_UNIQUES.filter((relation) => user[relation] != null)
 
 const idsExistantsParEmail = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   fixtures: UtilisateurAEnregistrer[],
 ) => {
   const existants = await transaction.user.findMany({
@@ -35,7 +36,7 @@ const idsExistantsParEmail = async (
 }
 
 const upsertUserFixture =
-  (transaction: Prisma.TransactionClient, libelle: string) =>
+  (transaction: TransactionPrisma, libelle: string) =>
   (user: UtilisateurAEnregistrer, idExistant?: string) => {
     const ligne = sansDrapeauDispositif(user)
 
@@ -72,7 +73,7 @@ const upsertUserFixture =
   }
 
 export const enregistrerLesUtilisateurs =
-  (transaction: Prisma.TransactionClient) =>
+  (transaction: TransactionPrisma) =>
   async (libelle: string, fixtures: UtilisateurAEnregistrer[]) => {
     const idsExistants = await idsExistantsParEmail(transaction, fixtures)
 

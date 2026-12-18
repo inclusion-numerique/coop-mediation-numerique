@@ -1,6 +1,5 @@
-import { prismaClient } from '@/configuration/prisma'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type { SynchroniserLaPersonne } from '@/features/utilisateurs/implementations/prisma/registre-des-personnes.mutation'
-import type { Prisma } from '@/generated/prisma/client'
 import type {
   FusionAutorisee,
   InvitationReprise,
@@ -9,7 +8,7 @@ import type {
   SortDuCompteRdv,
 } from '../../domain'
 
-type Tx = Prisma.TransactionClient
+type Tx = TransactionPrisma
 
 type ParRole = Readonly<Record<RoleDeFusion['_tag'], () => Promise<unknown>>>
 

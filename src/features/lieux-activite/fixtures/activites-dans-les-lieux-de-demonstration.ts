@@ -1,4 +1,4 @@
-import { prismaClient } from '@/configuration/prisma'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type { Prisma } from '@/generated/prisma/client'
 import { mergeUuids } from '@/libraries/fixtures'
 import { centreSocial, mediateque } from './lieux-de-demonstration'
@@ -172,7 +172,7 @@ export const activitesDesEquipesProduit = (
   )
 
 const mediateursPresents = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   activites: readonly ActiviteDansUnLieu[],
 ): Promise<ReadonlySet<string>> =>
   new Set(
@@ -185,7 +185,7 @@ const mediateursPresents = async (
   )
 
 export const semerLesActivitesDansLesLieux = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   activites: readonly ActiviteDansUnLieu[],
 ) => {
   const presents = await mediateursPresents(transaction, activites)

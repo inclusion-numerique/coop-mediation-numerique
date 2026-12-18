@@ -20,7 +20,7 @@ import {
   reponseRecue,
   saisieEnCours,
 } from '../../suggestions'
-import { champDecrit } from './champ-decrit'
+import { champDecrit, type ProprietesDuChampDecrit } from './champ-decrit'
 import { descriptionDeLaListe } from './description-de-la-liste'
 
 const SELECTIONS_PAR_L_UTILISATEUR: ReadonlySet<UseComboboxStateChangeTypes> =
@@ -46,7 +46,7 @@ export type ComboBoxData<TItem, TPayload = {}> = {
 
 export type ComboBoxProps<TItem, TPayload extends object> = {
   defaultItems?: TItem[]
-  defaultValue?: Partial<TItem>
+  defaultValue?: TItem | null
   clearOnSelect?: boolean
   proposable?: ((item: TItem) => boolean) | undefined
   onSelect?: ((item: TItem) => void) | undefined
@@ -54,7 +54,7 @@ export type ComboBoxProps<TItem, TPayload extends object> = {
     getLabelProps: UseComboboxReturnValue<TItem>['getLabelProps']
     getMenuProps: UseComboboxReturnValue<TItem>['getMenuProps']
     getToggleButtonProps: UseComboboxReturnValue<TItem>['getToggleButtonProps']
-    getInputProps: UseComboboxReturnValue<TItem>['getInputProps']
+    getInputProps: ProprietesDuChampDecrit
     // downshift 9.4 type `getItemProps` comme une signature générique dont le type de retour
     // dépend des options reçues. Un consommateur qui l'enveloppe — pour greffer son propre
     // `onClick` — ré-instancie ce générique et ne peut alors plus satisfaire la signature
@@ -77,7 +77,7 @@ export type ComboBoxProps<TItem, TPayload extends object> = {
     highlightedItem: TItem | null
     items: TItem[]
     setItems: Dispatch<SetStateAction<TItem[]>>
-    payload: Omit<TPayload, 'items'>
+    payload: Partial<TPayload>
   }) => ReactNode
 } & ComboBoxData<TItem, TPayload>
 
@@ -93,8 +93,8 @@ export const ComboBox = <TItem, TPayload extends object>({
   children,
 }: ComboBoxProps<TItem, TPayload>) => {
   const [{ items: suggestions, payload }, setEtat] = useState<
-    EtatDesSuggestions<TItem, TPayload>
-  >({ saisie: '', items: defaultItems, payload: {} as TPayload })
+    EtatDesSuggestions<TItem, Partial<TPayload>>
+  >({ saisie: '', items: defaultItems, payload: {} })
 
   const items = suggestions.filter(proposable)
   const descriptionId = useId()
@@ -126,13 +126,17 @@ export const ComboBox = <TItem, TPayload extends object>({
       type: UseComboboxStateChangeTypes
     }): Promise<void> => {
       if (CHANGEMENTS_PAR_SELECTION.has(type)) return
-      setEtat(saisieEnCours(inputValue, beforeLoadSuggestions?.(inputValue)))
-      const { items: newItems, ...newPayload } =
-        await loadSuggestions(inputValue)
       setEtat(
-        reponseRecue(inputValue, {
-          items: newItems,
-          payload: newPayload as TPayload,
+        saisieEnCours<TItem, Partial<TPayload>>(
+          inputValue,
+          beforeLoadSuggestions?.(inputValue),
+        ),
+      )
+      const reponse = await loadSuggestions(inputValue)
+      setEtat(
+        reponseRecue<TItem, Partial<TPayload>>(inputValue, {
+          items: reponse.items,
+          payload: reponse,
         }),
       )
     },
@@ -146,7 +150,7 @@ export const ComboBox = <TItem, TPayload extends object>({
       setItems(defaultItems)
     },
     ...(clearOnSelect ? { selectedItem: null } : {}),
-    defaultInputValue: itemToString((defaultValue as TItem) ?? null),
+    defaultInputValue: itemToString(defaultValue ?? null),
   })
 
   return (

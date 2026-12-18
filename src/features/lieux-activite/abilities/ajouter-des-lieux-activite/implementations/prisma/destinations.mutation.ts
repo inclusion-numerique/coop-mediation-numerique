@@ -1,9 +1,9 @@
 import { v4 } from 'uuid'
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { LieuId } from '../../../../domain/identifiants/lieu-id'
 
 export const rattacherSiAbsent = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   {
     utilisateurId,
     lieuId,

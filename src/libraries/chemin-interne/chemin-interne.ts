@@ -1,4 +1,5 @@
 import type { Route } from 'next'
+import { routeConstruite } from '@/libraries/nextjs/route'
 
 const ORIGINE_FICTIVE = 'https://chemin-interne.invalid'
 
@@ -13,7 +14,7 @@ const resoudre = (chemin: string): URL | null => {
 const cheminResolu = (chemin: string): Route | null => {
   const url = resoudre(chemin)
   return url?.origin === ORIGINE_FICTIVE
-    ? (`${url.pathname}${url.search}${url.hash}` as Route)
+    ? routeConstruite(`${url.pathname}${url.search}${url.hash}`)
     : null
 }
 
@@ -21,6 +22,5 @@ export const cheminInterne = <T extends string = '/'>(
   chemin: string | null | undefined,
   repli?: Route<T>,
 ): Route =>
-  ((chemin?.startsWith('/') ? cheminResolu(chemin) : null) ??
-    repli ??
-    '/') as Route
+  (chemin?.startsWith('/') ? cheminResolu(chemin) : null) ??
+  routeConstruite(repli ?? '/')

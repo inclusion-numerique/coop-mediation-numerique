@@ -1,5 +1,6 @@
 export type {
   MatchingEtablissement,
+  RechercheApiResponse,
   UniteLegale,
 } from './api-entreprise-api-models'
 
@@ -10,6 +11,5 @@ export {
 export type {
   RechercheApiEntrepriseQueryParams,
   RechercheApiEntrepriseRetryOptions,
-  RechercheApiResponse,
 } from './recherche-api-entreprise'
 export { rechercheApiEntreprise } from './recherche-api-entreprise'

@@ -15,31 +15,34 @@ const getMaxStringLength = (strings: (string | null | undefined)[]) =>
       .map((value) => value?.length ?? defaultCellLength),
   ) || defaultCellLength
 
-// Adjust column width automatically based on content
+const textesDeLaColonne = (worksheet: Worksheet, numero: number): string[] =>
+  (worksheet.getRows(1, worksheet.rowCount) ?? [])
+    .map((row) => row.findCell(numero))
+    .filter(onlyDefinedAndNotNull)
+    .filter((cell) => cell.value !== null)
+    .map((cell) => cell.text)
+
+const largeurDuContenu = (
+  worksheet: Worksheet,
+  numero: number,
+  largeurMinimale: number,
+): number =>
+  textesDeLaColonne(worksheet, numero)
+    .map((texte) => getMaxStringLength(texte.split('\n')))
+    .reduce(
+      (plusLarge, largeur) => Math.max(plusLarge, largeur),
+      largeurMinimale,
+    )
+
 export const autosizeColumns = (
   worksheet: Worksheet,
   options?: AutosizeColumnsOptions,
-) => {
-  for (const column of worksheet.columns) {
-    const fixedWidth = column.number
-      ? options?.fixedColumns?.[column.number]
-      : undefined
-    if (fixedWidth) {
-      column.width = fixedWidth
-      continue
-    }
-
-    let columnMaxLength = options?.minWidth ?? 10
-
-    if (!column.eachCell) continue
-
-    column.eachCell({ includeEmpty: false }, (cell) => {
-      const cellLength = getMaxStringLength(cell.text.split('\n'))
-
-      if (cellLength > columnMaxLength) {
-        columnMaxLength = cellLength
-      }
-    })
-    column.width = columnMaxLength + (options?.extraPadding ?? 0)
-  }
-}
+) =>
+  worksheet.columns.map((column) => {
+    if (!column.number) return column
+    column.width =
+      options?.fixedColumns?.[column.number] ||
+      largeurDuContenu(worksheet, column.number, options?.minWidth ?? 10) +
+        (options?.extraPadding ?? 0)
+    return column
+  })

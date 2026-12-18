@@ -1,9 +1,9 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { Lieu } from '../../../domain/lieu'
 import { identifiantCarto } from './inscription-correlee.query'
 
 export const identifiantCartoRevendique = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieu: Lieu,
   inscriptionId: number | null,
 ): Promise<string | null> => {

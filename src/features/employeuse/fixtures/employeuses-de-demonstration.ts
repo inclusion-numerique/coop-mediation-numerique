@@ -1,3 +1,4 @@
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { Prisma } from '@/generated/prisma/client'
 import { enSerie } from '@/libraries/fixtures'
 
@@ -42,7 +43,7 @@ const employeuse = (
 })
 
 export const semerLesEmployeusesDeDemonstration = (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieux: LieuxEmployeurs,
 ) =>
   enSerie(

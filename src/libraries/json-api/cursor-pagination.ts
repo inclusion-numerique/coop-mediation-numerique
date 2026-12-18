@@ -5,8 +5,8 @@
 import { ZodError, z } from 'zod'
 import {
   decodeSerializableState,
-  type EncodedState,
   encodeSerializableState,
+  etatEncode,
 } from '@/libraries/etat-encode'
 import { apiV1Url } from '@/libraries/json-api/api-v1-url'
 import type { JsonApiListMeta } from '@/libraries/json-api/json-api-types'
@@ -21,8 +21,8 @@ export const JsonApiCursorPaginationQueryParamsValidation = z.object({
         .min(1)
         .max(maxJsonApiCursorPaginationSize)
         .default(defaultJsonApiCursorPaginationSize),
-      after: z.string().optional(),
-      before: z.string().optional(),
+      after: etatEncode<string>().optional(),
+      before: etatEncode<string>().optional(),
     })
     .prefault({}),
 })
@@ -36,8 +36,8 @@ export const prismaCursorPagination = (
 ) => {
   const take = cursorQueryParams.page.size
 
-  const encodedCursor = (cursorQueryParams.page.after ||
-    cursorQueryParams.page.before) as EncodedState<string> | undefined
+  const encodedCursor =
+    cursorQueryParams.page.after || cursorQueryParams.page.before
 
   if (!encodedCursor) return { take, skip: undefined, cursor: undefined }
 

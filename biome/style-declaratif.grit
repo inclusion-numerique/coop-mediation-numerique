@@ -1,0 +1,39 @@
+language js
+
+or {
+  JsVariableDeclaration() as $x where {
+    $x <: r"^let[\s\S]*",
+    register_diagnostic(span=$x, message="CS-1 : pas de let : une valeur se calcule une fois, en const.")
+  },
+  JsElseClause() as $x where {
+    register_diagnostic(span=$x, message="CS-2 : pas de else : un retour anticipé, un ternaire ou une table.")
+  },
+  JsForStatement() as $x where {
+    register_diagnostic(span=$x, message="CS-3 : pas de boucle : map, filter, flatMap, reduce ou find.")
+  },
+  JsForOfStatement() as $x where {
+    register_diagnostic(span=$x, message="CS-3 : pas de boucle : map, filter, flatMap, reduce ou find.")
+  },
+  JsForInStatement() as $x where {
+    register_diagnostic(span=$x, message="CS-3 : pas de boucle : map, filter, flatMap, reduce ou find.")
+  },
+  JsWhileStatement() as $x where {
+    register_diagnostic(span=$x, message="CS-3 : pas de boucle : map, filter, flatMap, reduce ou find.")
+  },
+  JsDoWhileStatement() as $x where {
+    register_diagnostic(span=$x, message="CS-3 : pas de boucle : map, filter, flatMap, reduce ou find.")
+  },
+  TsAsExpression() as $x where {
+    $x <: not r"[\s\S]* as const$",
+    $x <: not or {
+      and { within JsPropertyObjectMember(name=`props`, value=$x),
+      or {
+        within `withForm($_)`,
+        within `withFieldGroup($_)`
+      } },
+      and { within JsPropertyObjectMember(name=`defaultValues`, value=$x),
+      within `formOptions($_)` }
+    },
+    register_diagnostic(span=$x, message="CS-5 : pas de as : annoter la valeur, la lire avec un schéma Zod ou la construire.")
+  }
+}

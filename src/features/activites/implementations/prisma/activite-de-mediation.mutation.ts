@@ -1,6 +1,9 @@
 import { v4 } from 'uuid'
-import { addMutationLog, prismaClient } from '@/configuration/prisma'
-import type { Prisma } from '@/generated/prisma/client'
+import {
+  addMutationLog,
+  prismaClient,
+  type TransactionPrisma,
+} from '@/configuration/prisma'
 import type {
   ActiviteDeMediation,
   CreerLActiviteDeMediation,
@@ -45,7 +48,7 @@ const lignesDe = (activite: ActiviteDeMediation) => {
 }
 
 const rattacher = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lignes: ReturnType<typeof lignesDe>,
 ): Promise<void> => {
   await transaction.accompagnement.createMany({ data: lignes.accompagnements })

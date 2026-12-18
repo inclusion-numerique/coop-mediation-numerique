@@ -1,7 +1,19 @@
-import type { UseComboboxReturnValue } from 'downshift'
+import type {
+  GetPropsCommonOptions,
+  Overwrite,
+  UseComboboxGetInputPropsOptions,
+  UseComboboxGetInputPropsReturnValue,
+  UseComboboxReturnValue,
+} from 'downshift'
 import type { FocusEvent } from 'react'
 
-type ProprietesDuChamp<TItem> = UseComboboxReturnValue<TItem>['getInputProps']
+export type ProprietesDuChampDecrit = (
+  options?: UseComboboxGetInputPropsOptions,
+  autresOptions?: GetPropsCommonOptions,
+) => Overwrite<
+  UseComboboxGetInputPropsReturnValue,
+  UseComboboxGetInputPropsOptions
+>
 
 type SortieDuChamp = FocusEvent<HTMLInputElement> & {
   nativeEvent: { preventDownshiftDefault?: boolean }
@@ -24,9 +36,9 @@ const rejointLesPropositions = ({
 
 export const champDecrit =
   <TItem>(
-    getInputProps: ProprietesDuChamp<TItem>,
+    getInputProps: UseComboboxReturnValue<TItem>['getInputProps'],
     descriptionId: string,
-  ): ProprietesDuChamp<TItem> =>
+  ): ProprietesDuChampDecrit =>
   (options, autresOptions) => ({
     ...sansReferenceVide(
       getInputProps(
@@ -39,7 +51,7 @@ export const champDecrit =
             }
             options?.onBlur?.(evenement)
           },
-        } as typeof options,
+        },
         autresOptions,
       ),
     ),

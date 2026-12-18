@@ -12,6 +12,6 @@ export const useEtiquettesActives = (
   )
 
   return filtres.flatMap((filtre) =>
-    etiquettesDe(filtre, lues as object, {}).map(({ libelle }) => libelle),
+    etiquettesDe(filtre, lues, {}).map(({ libelle }) => libelle),
   )
 }

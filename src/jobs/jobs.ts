@@ -43,8 +43,23 @@ export type Job = z.infer<typeof JobValidation>
 
 export type JobName = Job['name']
 
-type JobPayload<Name extends JobName> = Extract<Job, { name: Name }>['payload']
+type JobsParNom = {
+  [Name in JobName]: Extract<Job, { name: Name }>
+}
 
-export type JobExecutor<Name extends JobName, Result = unknown> = (
-  job: Job & { name: Name; payload: JobPayload<Name> },
-) => Promise<Result>
+export type JobDe<Name extends JobName> = JobsParNom[Name]
+
+type ValeurJson =
+  | string
+  | number
+  | boolean
+  | null
+  | readonly ValeurJson[]
+  | { readonly [cle: string]: ValeurJson }
+
+type ResultatDeJob = Exclude<ValeurJson, null>
+
+export type JobExecutor<
+  Name extends JobName,
+  Result extends ResultatDeJob = ResultatDeJob,
+> = (job: JobDe<Name>) => Promise<Result>

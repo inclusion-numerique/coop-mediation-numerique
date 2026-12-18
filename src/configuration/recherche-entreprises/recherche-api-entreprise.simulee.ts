@@ -20,47 +20,14 @@ import type {
  * elle la raconte de façon reproductible.
  */
 
-/**
- * Le modèle déclare ces drapeaux obligatoires alors que l'API ne les émet pas
- * pour ces établissements — ils sont absents de la charge utile réelle. Aucun
- * appelant ne les lit ; `false` satisfait le type sans rien affirmer.
- */
-const drapeaux = {
-  convention_collective_renseignee: false,
-  egapro_renseignee: false,
-  est_association: false,
-  est_bio: false,
-  est_entrepreneur_individuel: false,
-  est_entrepreneur_spectacle: false,
-  est_ess: false,
-  est_finess: false,
-  est_organisme_formation: false,
-  est_qualiopi: false,
-  est_rge: false,
-  est_siae: false,
-  est_service_public: false,
-  est_societe_mission: false,
-  est_uai: false,
-  liste_id_organisme_formation: [],
-  statut_bio: false,
-}
-
 const etablissementSegur = {
-  ...drapeaux,
   activite_principale: '84.12Z',
   adresse: '20 AVENUE DE SEGUR 75007 PARIS',
-  caractere_employeur: 'O',
   code_postal: '75007',
   commune: '75107',
   est_siege: true,
   etat_administratif: 'A',
-  latitude: '48.850466845484',
-  liste_idcc: [],
-  liste_rge: [],
-  liste_uai: [],
-  longitude: '2.30845866278063',
   libelle_commune: 'PARIS',
-  dirigeants: [],
 } satisfies Omit<MatchingEtablissement, 'siret'>
 
 const uniteLegale = ({
@@ -81,25 +48,10 @@ const uniteLegale = ({
   siren,
   nom_complet: nomComplet,
   nom_raison_sociale: raisonSociale,
-  nombre_etablissements: 1,
-  nombre_etablissements_ouverts: 1,
-  siege: { siret } as UniteLegale['siege'],
-  date_creation: '2020-01-01',
-  tranche_effectif_salarie: 'NN',
-  annee_tranche_effectif_salarie: '2024',
-  date_mise_a_jour: '2024-01-01',
-  categorie_entreprise: 'GE',
-  caractere_employeur: 'O',
-  annee_categorie_entreprise: '2024',
-  etat_administratif: 'A',
   nature_juridique: natureJuridique,
-  activite_principale: activitePrincipale,
-  section_activite_principale: 'O',
-  statut_diffusion: 'O',
   matching_etablissements: [
     { ...etablissementSegur, activite_principale: activitePrincipale, siret },
   ],
-  dirigeants: [],
 })
 
 /** Les seuls SIRET que les fixtures e2e exercent. */
@@ -128,9 +80,6 @@ const uniteLegaleParSiret: Record<string, UniteLegale> = {
 const reponse = (results: UniteLegale[]): RechercheApiResponse => ({
   results,
   total_results: results.length,
-  page: 1,
-  per_page: 25,
-  total_pages: results.length === 0 ? 0 : 1,
 })
 
 /**

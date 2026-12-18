@@ -47,7 +47,7 @@ const reponsesEnvoyees = ({ canvas }: Scenario, attendues: unknown) =>
 
 export const Apparaitre: Story = {
   name: 'Répondre oui demande à réapparaître sur la cartographie',
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await repondre(scenario, 'Oui')
 
@@ -57,7 +57,7 @@ export const Apparaitre: Story = {
 
 export const ResterMasque: Story = {
   name: 'Répondre non laisse le profil masqué',
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await repondre(scenario, 'Non')
 

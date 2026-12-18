@@ -1,10 +1,10 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { DestinationDuLieu } from '../../domain/destination-du-lieu'
 import type { LieuId } from '../../domain/identifiants/lieu-id'
 import { depublierAuRegistre } from './registre/depublier-au-registre.mutation'
 
 const releverLeLieu = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieuId: LieuId,
   maintenant: Date,
 ): Promise<void> => {
@@ -28,7 +28,7 @@ const estAVerifier = <Creation>(
   destination._tag === 'LieuActif' || destination._tag === 'LieuARelever'
 
 export const lieuDisparu = async <Creation>(
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   destinations: readonly DestinationDuLieu<Creation>[],
 ): Promise<LieuId | null> => {
   const aVerifier = destinations.filter(estAVerifier)
@@ -49,7 +49,7 @@ export const lieuDisparu = async <Creation>(
 }
 
 export const preparerLeLieu = async <Creation>(
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   destination: DestinationDuLieu<Creation>,
   {
     maintenant,

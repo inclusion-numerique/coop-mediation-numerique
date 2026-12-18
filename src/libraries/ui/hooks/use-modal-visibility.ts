@@ -56,11 +56,11 @@ export const useModalVisibility = (
           }
 
           const isModalOpen = modal.classList.contains('fr-modal--opened')
-          if (isModalOpen && onOpened) {
-            onOpened()
-          } else if (!isModalOpen && onClosed) {
-            onClosed()
+          if (isModalOpen) {
+            onOpened?.()
+            return
           }
+          onClosed?.()
         }
         modal.addEventListener('transitionend', listenerCallback)
 

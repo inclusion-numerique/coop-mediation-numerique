@@ -1,4 +1,4 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { Lieu } from '../../../domain/lieu'
 import { signatureCoop } from '../../../domain/registre/signature-coop'
 import { lieuCoopToDomain } from '../lieu.transfer'
@@ -14,7 +14,7 @@ type SignatureCoop = ReturnType<typeof signatureCoop>
 type AdresseDuLieu = { readonly adresseId: number | null }
 
 const adresseDuLieu = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieu: Lieu,
 ): Promise<AdresseDuLieu> => ({
   adresseId: await adresseDuRegistre(transaction, lieu),
@@ -27,7 +27,7 @@ type ColonnesSignees = Partial<ColonnesDuRegistre> &
 type LigneSignee = ColonnesDuRegistre & SignatureCoop & AdresseDuLieu
 
 const mettreAJour = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   id: number,
   colonnes: ColonnesSignees,
 ): Promise<void> => {
@@ -38,7 +38,7 @@ const mettreAJour = async (
 }
 
 const adopter = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   id: number,
   lieu: Lieu,
   colonnes: ColonnesSignees,
@@ -58,7 +58,7 @@ const adopter = async (
 }
 
 const inscrire = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieu: Lieu,
   ligne: LigneSignee,
   maintenant: Date,
@@ -78,7 +78,7 @@ const inscrire = async (
 }
 
 export const ecrireAuRegistre = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   {
     lieu,
     colonnes,
@@ -116,7 +116,7 @@ export const ecrireAuRegistre = async (
 }
 
 export const ecrireLeLieuAuRegistre = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   {
     ligne,
     colonnes,

@@ -46,5 +46,13 @@ type DateFormatter = {
 export const dateFormatter = (
   format: string,
   options?: FormatOptions,
-): DateFormatter =>
-  ((date) => formatDate(date, format, options)) as DateFormatter
+): DateFormatter => {
+  function formatter(date: Date): string
+  function formatter(date: Date | null): string | null
+  function formatter(date: Date | undefined): string | undefined
+  function formatter(date: Date | null | undefined): string | null | undefined
+  function formatter(date: Date | null | undefined): string | null | undefined {
+    return formatDate(date, format, options)
+  }
+  return formatter
+}

@@ -37,7 +37,7 @@ export type EtablissementDepuisUniteLegale = {
 
 const NON_DIFFUSIBLE = /^\[non[\s-]?diffusible]$/i
 
-const valeurDiffusable = (valeur: string | undefined): string =>
+const valeurDiffusable = (valeur: string | null | undefined): string =>
   valeur && !NON_DIFFUSIBLE.test(valeur.trim()) ? valeur : ''
 
 /**
@@ -73,7 +73,7 @@ export const etablissementsDepuisUniteLegale = ({
   matching_etablissements,
 }: UniteLegale): EtablissementDepuisUniteLegale[] => {
   const typologie = getTypologieFromApiEntreprise({
-    ...(complements === undefined ? {} : { complements }),
+    complements,
     nature_juridique,
   })
 
@@ -91,15 +91,13 @@ export const etablissementsDepuisUniteLegale = ({
       }) => {
         const nomEnseigne = liste_enseignes?.at(0)
 
-        let nom = est_siege
+        const nomDeLEtablissement = est_siege
           ? nom_raison_sociale
           : nomEnseigne && nomEnseigne !== nom_raison_sociale
             ? `${nomEnseigne} · ${nom_raison_sociale}`
             : nom_raison_sociale
 
-        if (!nom) {
-          nom = nom_complet
-        }
+        const nom = nomDeLEtablissement || nom_complet
 
         const codePostal = valeurDiffusable(code_postal)
         const voie = valeurDiffusable(adresse)

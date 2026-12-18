@@ -107,7 +107,7 @@ export const ComboBox = <TItem, TPayload extends object>(
           getLabelProps,
           getToggleButtonProps,
           getMenuProps,
-          getInputProps: <TOptions,>(options: TOptions) => {
+          getInputProps: (options) => {
             const aUneValeur =
               !isMultipleSelection &&
               comboBoxProps.itemToString(state.value) !== ''

@@ -158,7 +158,7 @@ const quiRepond =
     </ActionTemoin>
   )
 
-const suppressionReussie = quiRepond(ServerActionSuccess())
+const suppressionReussie = quiRepond(ServerActionSuccess(undefined))
 
 const dansLaModale = async ({ canvas }: Scenario) =>
   within(await canvas.findByRole('dialog'))

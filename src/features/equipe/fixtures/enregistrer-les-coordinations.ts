@@ -1,4 +1,4 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import { enSerie, mergeUuids } from '@/libraries/fixtures'
 
 export type Coordination = {
@@ -7,8 +7,7 @@ export type Coordination = {
 }
 
 export const enregistrerLesCoordinations =
-  (transaction: Prisma.TransactionClient) =>
-  async (coordinations: Coordination[]) => {
+  (transaction: TransactionPrisma) => async (coordinations: Coordination[]) => {
     await enSerie(coordinations, async ({ coordinateurId, mediateurIds }) =>
       enSerie(mediateurIds, (mediateurId) => {
         const id = mergeUuids(coordinateurId, mediateurId)

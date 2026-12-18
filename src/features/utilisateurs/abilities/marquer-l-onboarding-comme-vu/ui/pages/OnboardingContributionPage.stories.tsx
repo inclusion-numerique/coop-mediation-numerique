@@ -35,7 +35,7 @@ export const Fin: Story = {
     (Story) => (
       <ActionTemoin
         bind={MARQUER_L_ONBOARDING_COMME_VU_ACTION_KEY}
-        reponse={ServerActionSuccess()}
+        reponse={ServerActionSuccess(undefined)}
       >
         {Story()}
       </ActionTemoin>

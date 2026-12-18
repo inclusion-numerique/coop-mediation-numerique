@@ -1,31 +1,32 @@
 import { describe, expect, it } from 'vitest'
-import type { UniteLegale } from '@/libraries/recherche-entreprises/api-entreprise-api-models'
+import type {
+  MatchingEtablissement,
+  UniteLegale,
+} from '@/libraries/recherche-entreprises/api-entreprise-api-models'
 import { etablissementsDepuisUniteLegale } from '@/libraries/recherche-entreprises/etablissements-depuis-unite-legale'
 
 // Réponse de l'API Recherche d'entreprises réduite à ce que l'adaptateur lit.
 const uniteLegale = (
-  etablissement: {
-    readonly [K in keyof UniteLegale['matching_etablissements'][number]]?:
-      | UniteLegale['matching_etablissements'][number][K]
-      | undefined
-  },
-): UniteLegale =>
-  ({
-    nom_raison_sociale: 'FONDATION NATIONALE DES SCIENCES POLITIQUES',
-    nom_complet: 'FONDATION NATIONALE DES SCIENCES POLITIQUES',
-    matching_etablissements: [
-      {
-        adresse: '27 RUE SAINT-GUILLAUME 75007 PARIS',
-        code_postal: '75007',
-        commune: '75107',
-        libelle_commune: 'PARIS',
-        est_siege: true,
-        etat_administratif: 'A',
-        siret: '78430824900019',
-        ...etablissement,
-      },
-    ],
-  }) as unknown as UniteLegale
+  etablissement: Partial<MatchingEtablissement>,
+): UniteLegale => ({
+  siren: '784308249',
+  nom_raison_sociale: 'FONDATION NATIONALE DES SCIENCES POLITIQUES',
+  nom_complet: 'FONDATION NATIONALE DES SCIENCES POLITIQUES',
+  nature_juridique: '9220',
+  matching_etablissements: [
+    {
+      activite_principale: '85.42Z',
+      adresse: '27 RUE SAINT-GUILLAUME 75007 PARIS',
+      code_postal: '75007',
+      commune: '75107',
+      libelle_commune: 'PARIS',
+      est_siege: true,
+      etat_administratif: 'A',
+      siret: '78430824900019',
+      ...etablissement,
+    },
+  ],
+})
 
 describe('etablissementsDepuisUniteLegale', () => {
   // Cas de production : le code postal était le seul composant d'adresse jamais

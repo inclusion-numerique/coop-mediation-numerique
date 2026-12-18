@@ -13,9 +13,8 @@ export type EditLinkOptions = {
 export const linkCommandHandler =
   (editor: Editor, setEditLink: (options: EditLinkOptions) => void) => () => {
     const command = editor.chain().focus()
-    const currentUrl = editor.getAttributes('link')['href'] as
-      | string
-      | undefined
+    const href: unknown = editor.getAttributes('link')['href']
+    const currentUrl = typeof href === 'string' ? href : undefined
 
     const removeLink = () => command.unsetLink()
     const setLinkUrl = (url: string) =>
@@ -29,11 +28,8 @@ export const linkCommandHandler =
         onSubmit: (data) => {
           RichTextLinkModal.close()
 
-          if (data.url) {
-            setLinkUrl(data.url)
-          } else {
-            removeLink()
-          }
+          if (data.url) setLinkUrl(data.url)
+          if (!data.url) removeLink()
 
           command.run()
         },

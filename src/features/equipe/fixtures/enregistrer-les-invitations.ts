@@ -1,4 +1,4 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import { enSerie } from '@/libraries/fixtures'
 
 export type InvitationEquipeFixture = {
@@ -8,7 +8,7 @@ export type InvitationEquipeFixture = {
 }
 
 export const enregistrerLesInvitations =
-  (transaction: Prisma.TransactionClient) =>
+  (transaction: TransactionPrisma) =>
   async (invitations: InvitationEquipeFixture[]) => {
     await enSerie(invitations, ({ email, coordinateurId, mediateurId }) =>
       transaction.invitationEquipe.upsert({

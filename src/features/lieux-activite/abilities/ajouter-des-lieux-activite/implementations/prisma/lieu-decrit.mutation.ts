@@ -1,4 +1,8 @@
-import { addMutationLog, prismaClient } from '@/configuration/prisma'
+import {
+  addMutationLog,
+  prismaClient,
+  type TransactionPrisma,
+} from '@/configuration/prisma'
 import type { Prisma } from '@/generated/prisma/client'
 import type { LieuId } from '../../../../domain/identifiants/lieu-id'
 import type { LieuDecritGeocode } from '../../../../domain/lieu-decrit'
@@ -29,7 +33,7 @@ const colonnesDuLieuDecrit = (
 })
 
 const creerLeLieuDecrit =
-  (transaction: Prisma.TransactionClient) =>
+  (transaction: TransactionPrisma) =>
   async (
     id: LieuId,
     lieu: LieuDecritGeocode,

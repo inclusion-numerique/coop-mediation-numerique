@@ -71,7 +71,7 @@ const modaleFermee = ({ canvas }: Scenario) =>
 
 export const Ajout: Story = {
   name: 'Ajouter un rôle garde celui qu’on a déjà',
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await ouvrirLaModale(scenario)
     await basculer(scenario, /^Coordinateur/)
@@ -89,7 +89,7 @@ export const Ajout: Story = {
 
 export const Remplacement: Story = {
   name: 'Remplacer un rôle envoie celui qui est retiré',
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await ouvrirLaModale(scenario)
     await basculer(scenario, /^Médiateur/)
@@ -121,7 +121,7 @@ export const RoleVerrouille: Story = {
 
 export const Annulation: Story = {
   name: 'Annuler ne change aucun rôle',
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await ouvrirLaModale(scenario)
     await basculer(scenario, /^Coordinateur/)

@@ -62,7 +62,7 @@ const modaleFermee = ({ canvas }: Scenario) =>
 
 export const Avertissement: Story = {
   name: 'L’activation, définitive, attend une confirmation',
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await ouvrirLaModale(scenario)
 
@@ -75,7 +75,7 @@ export const Avertissement: Story = {
 
 export const Confirmation: Story = {
   name: 'Confirmer active les fonctionnalités et referme la modale',
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await ouvrirLaModale(scenario)
     await cliquerDansLaModale(scenario, 'Activer les fonctionnalités')
@@ -89,7 +89,7 @@ export const Confirmation: Story = {
 
 export const Annulation: Story = {
   name: 'Annuler n’active rien',
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await ouvrirLaModale(scenario)
     await cliquerDansLaModale(scenario, 'Annuler')

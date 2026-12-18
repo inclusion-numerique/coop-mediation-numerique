@@ -132,37 +132,41 @@ const scalewayRdbClient = (secretKey: string) => {
   return client
 }
 
+type SauvegardeExportee = ScalewayDatabaseBackup & { download_url: string }
+
+const pageSize = 100
+
 const fetchAllBackups = async (
   client: ReturnType<typeof axios.create>,
   databaseInstanceId: string,
   backupDatabaseName: string,
+  page = 1,
 ): Promise<ScalewayDatabaseBackup[]> => {
-  const allBackups: ScalewayDatabaseBackup[] = []
-  let page = 1
-  const pageSize = 100
+  const response = await getAvecNouvellesTentatives<{
+    database_backups: ScalewayDatabaseBackup[]
+  }>(client, '/backups', {
+    params: {
+      order_by: 'created_at_desc',
+      page_size: pageSize,
+      page,
+      instance_id: databaseInstanceId,
+      database_name: backupDatabaseName,
+    },
+  })
 
-  while (true) {
-    const response = await getAvecNouvellesTentatives<{
-      database_backups: ScalewayDatabaseBackup[]
-    }>(client, '/backups', {
-      params: {
-        order_by: 'created_at_desc',
-        page_size: pageSize,
-        page,
-        instance_id: databaseInstanceId,
-        database_name: backupDatabaseName,
-      },
-    })
+  const backups = response.data.database_backups
 
-    allBackups.push(...response.data.database_backups)
-
-    if (response.data.database_backups.length < pageSize) {
-      break
-    }
-    page++
-  }
-
-  return allBackups
+  return backups.length < pageSize
+    ? backups
+    : [
+        ...backups,
+        ...(await fetchAllBackups(
+          client,
+          databaseInstanceId,
+          backupDatabaseName,
+          page + 1,
+        )),
+      ]
 }
 
 const selectBackup = (
@@ -208,43 +212,53 @@ const selectBackup = (
   return matchingBackup
 }
 
+const exportDemande = async (
+  client: ReturnType<typeof axios.create>,
+  backup: ScalewayDatabaseBackup,
+): Promise<ScalewayDatabaseBackup> => {
+  if (backup.download_url) {
+    output('Backup already exported')
+    return backup
+  }
+  output('Exporting backup')
+  const exportResponse = await client.post<ScalewayDatabaseBackup>(
+    `/backups/${backup.id}/export`,
+  )
+  return exportResponse.data
+}
+
+const attenteMaximale = 10
+
+const exportTermine = async (
+  client: ReturnType<typeof axios.create>,
+  backup: ScalewayDatabaseBackup,
+  attentes = 0,
+): Promise<SauvegardeExportee> => {
+  const { download_url } = backup
+  if (download_url) return { ...backup, download_url }
+  if (attentes > attenteMaximale) {
+    throw new Error('Timeout waiting for backup export')
+  }
+  await new Promise((resolve) => {
+    setTimeout(resolve, 3000)
+  })
+  const statusResponse =
+    await getAvecNouvellesTentatives<ScalewayDatabaseBackup>(
+      client,
+      `/backups/${backup.id}`,
+    )
+  return exportTermine(client, statusResponse.data, attentes + 1)
+}
+
 const exportAndDownloadBackup = async (
   client: ReturnType<typeof axios.create>,
   backup: ScalewayDatabaseBackup,
   targetFile: string,
 ): Promise<void> => {
-  let selectedBackup = backup
-
-  if (selectedBackup.download_url) {
-    output('Backup already exported')
-  } else {
-    output('Exporting backup')
-    const exportResponse = await client.post<ScalewayDatabaseBackup>(
-      `/backups/${selectedBackup.id}/export`,
-    )
-    selectedBackup = exportResponse.data
-  }
-
-  let waitCount = 0
-  while (!selectedBackup.download_url) {
-    if (waitCount > 10) {
-      throw new Error('Timeout waiting for backup export')
-    }
-    await new Promise((resolve) => {
-      setTimeout(resolve, 3000)
-    })
-    const statusResponse =
-      await getAvecNouvellesTentatives<ScalewayDatabaseBackup>(
-        client,
-        `/backups/${selectedBackup.id}`,
-      )
-    selectedBackup = statusResponse.data
-    waitCount += 1
-  }
-
-  if (!selectedBackup.download_url) {
-    throw new Error('No download url available')
-  }
+  const selectedBackup = await exportTermine(
+    client,
+    await exportDemande(client, backup),
+  )
 
   const totalSize = selectedBackup.size
   output(
@@ -261,32 +275,29 @@ const exportAndDownloadBackup = async (
 
   const writeStream = createWriteStream(targetFile)
 
-  let downloadedBytes = 0
   const startTime = Date.now()
-  let lastProgressOutput = 0
 
-  downloadResponse.data.on('data', (chunk: Buffer) => {
-    downloadedBytes += chunk.length
-    const now = Date.now()
+  const afficherLaProgression = () => {
+    const downloadedBytes = writeStream.bytesWritten
+    const elapsedSeconds = (Date.now() - startTime) / 1000
+    const speed = downloadedBytes / elapsedSeconds
+    const remainingBytes = totalSize - downloadedBytes
+    const estimatedRemaining = remainingBytes / speed
+    const percentage = ((downloadedBytes / totalSize) * 100).toFixed(1)
 
-    if (now - lastProgressOutput >= 500) {
-      lastProgressOutput = now
-      const elapsedSeconds = (now - startTime) / 1000
-      const speed = downloadedBytes / elapsedSeconds
-      const remainingBytes = totalSize - downloadedBytes
-      const estimatedRemaining = remainingBytes / speed
-      const percentage = ((downloadedBytes / totalSize) * 100).toFixed(1)
+    process.stdout.write(
+      `\r  ${formatBytes(downloadedBytes)} / ${formatBytes(totalSize)} (${percentage}%) - ${formatBytes(speed)}/s - ${formatDuration(estimatedRemaining)} remaining`,
+    )
+  }
 
-      process.stdout.write(
-        `\r  ${formatBytes(downloadedBytes)} / ${formatBytes(totalSize)} (${percentage}%) - ${formatBytes(speed)}/s - ${formatDuration(estimatedRemaining)} remaining`,
-      )
-    }
-  })
+  const progression = setInterval(afficherLaProgression, 500)
 
   downloadResponse.data.pipe(writeStream)
 
   await new Promise((resolve, reject) => {
     writeStream.on('finish', () => {
+      clearInterval(progression)
+      const downloadedBytes = writeStream.bytesWritten
       const totalTime = (Date.now() - startTime) / 1000
       const avgSpeed = downloadedBytes / totalTime
       process.stdout.write('\n')
@@ -295,7 +306,10 @@ const exportAndDownloadBackup = async (
       )
       resolve(true)
     })
-    writeStream.on('error', reject)
+    writeStream.on('error', (erreur) => {
+      clearInterval(progression)
+      reject(erreur)
+    })
   })
 }
 
@@ -421,9 +435,13 @@ const restoreEntrepotBackup = async (
     'DROP TABLE IF EXISTS public._prisma_migrations CASCADE',
   )
 
-  for (const schema of entrepotSchemas) {
-    await prismaClient.$executeRawUnsafe(`CREATE SCHEMA "${schema}"`)
-  }
+  await entrepotSchemas.reduce<Promise<unknown>>(
+    (precedente, schema) =>
+      precedente.then(() =>
+        prismaClient.$executeRawUnsafe(`CREATE SCHEMA "${schema}"`),
+      ),
+    Promise.resolve(),
+  )
 
   output('Restoring coop + Dataspace schemas from the Entrepôt backup file')
   const schemaFlags = entrepotSchemas.map((schema) => `-n ${schema}`).join(' ')
@@ -529,10 +547,9 @@ export const locallyRestoreLatestMainBackup = new Command(
       host,
     }
 
-    for (const [key, value] of Object.entries(variables)) {
-      if (!value) {
-        throw new Error(`Missing env var ${key}`)
-      }
+    const manquante = Object.entries(variables).find(([, value]) => !value)
+    if (manquante) {
+      throw new Error(`Missing env var ${manquante[0]}`)
     }
 
     if (options.list) {
@@ -551,24 +568,29 @@ export const locallyRestoreLatestMainBackup = new Command(
       ).filter(({ status }) => status === 'ready' || status === 'exporting')
 
       output('\nAvailable backups:')
-      const groupedByDate = new Map<string, string[]>()
-      for (const backup of elligibleBackups) {
-        const date = backup.created_at.slice(0, 10)
-        const type = backup.name.includes('_weekly_')
+      const groupedByDate = Map.groupBy(elligibleBackups, (backup) =>
+        backup.created_at.slice(0, 10),
+      )
+      const typeDeSauvegarde = (backup: ScalewayDatabaseBackup): string =>
+        backup.name.includes('_weekly_')
           ? 'weekly'
           : backup.name.includes('_daily_')
             ? 'daily'
             : 'hourly'
-        if (!groupedByDate.has(date)) {
-          groupedByDate.set(date, [])
-        }
-        groupedByDate.get(date)?.push(type)
-      }
       const sortedDates = [...groupedByDate.keys()].sort().reverse()
-      for (const date of sortedDates) {
-        const types = [...new Set(groupedByDate.get(date))].join(', ')
-        output(`  ${date} (${types})`)
-      }
+      if (sortedDates.length > 0)
+        output(
+          sortedDates
+            .map((date) => {
+              const types = [
+                ...new Set(
+                  (groupedByDate.get(date) ?? []).map(typeDeSauvegarde),
+                ),
+              ].join(', ')
+              return `  ${date} (${types})`
+            })
+            .join('\n'),
+        )
       output(
         `\nTotal: ${elligibleBackups.length} backups across ${sortedDates.length} dates`,
       )

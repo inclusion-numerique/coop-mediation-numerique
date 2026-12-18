@@ -1,9 +1,4 @@
-import type {
-  ChangeEvent,
-  DetailedHTMLProps,
-  HTMLInputTypeAttribute,
-  LabelHTMLAttributes,
-} from 'react'
+import type { ChangeEvent, HTMLInputTypeAttribute } from 'react'
 import {
   Input as DsfrInput,
   type InputProps as DsfrInputProps,
@@ -52,12 +47,7 @@ export const Input = ({
             handleChange(e.target.value),
           ...nativeTextAreaProps,
         },
-        nativeLabelProps: nativeLabelProps as
-          | DetailedHTMLProps<
-              LabelHTMLAttributes<HTMLTextAreaElement>,
-              HTMLTextAreaElement
-            >
-          | undefined,
+        nativeLabelProps,
       }
     : {
         textArea: false as const,
@@ -69,34 +59,19 @@ export const Input = ({
             handleChange(valeurSaisie(nativeInputProps?.type, e.target.value)),
           ...nativeInputProps,
         },
-        nativeLabelProps: nativeLabelProps as
-          | DetailedHTMLProps<
-              LabelHTMLAttributes<HTMLInputElement>,
-              HTMLInputElement
-            >
-          | undefined,
+        nativeLabelProps,
       }
 
   const nativeDisconnectedProps = textArea
     ? {
         textArea: true as const,
         nativeTextAreaProps,
-        nativeLabelProps: nativeLabelProps as
-          | DetailedHTMLProps<
-              LabelHTMLAttributes<HTMLTextAreaElement>,
-              HTMLTextAreaElement
-            >
-          | undefined,
+        nativeLabelProps,
       }
     : {
         textArea: false as const,
         nativeInputProps,
-        nativeLabelProps: nativeLabelProps as
-          | DetailedHTMLProps<
-              LabelHTMLAttributes<HTMLInputElement>,
-              HTMLInputElement
-            >
-          | undefined,
+        nativeLabelProps,
       }
 
   return isConnected ? (

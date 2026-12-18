@@ -81,7 +81,7 @@ const envoyees = ({ canvas }: Scenario, attendues: unknown) =>
 export const Activation: Story = {
   name: 'Activer le partage est confirmé',
   args: { liens: [sansPartage] },
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await ouvrirLaModale(scenario)
     await basculer(scenario)
@@ -94,7 +94,7 @@ export const Activation: Story = {
 export const Desactivation: Story = {
   name: 'Désactiver le partage est confirmé',
   args: { liens: [partage] },
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await ouvrirLaModale(scenario)
     await basculer(scenario)
@@ -107,7 +107,7 @@ export const Desactivation: Story = {
 export const PartageDeLEquipe: Story = {
   name: 'Chaque interrupteur règle son propre périmètre',
   args: { liens: [partage, equipeSansPartage] },
-  decorators: [quiRepond(ServerActionSuccess())],
+  decorators: [quiRepond(ServerActionSuccess(undefined))],
   play: async (scenario) => {
     await ouvrirLaModale(scenario)
     await basculer(

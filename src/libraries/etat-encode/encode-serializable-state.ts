@@ -2,6 +2,7 @@
 // importée est `undefined` à l'exécution — ce que le build ne signale qu'en avertissement.
 import { deflate, inflate } from 'pako'
 import superjson from 'superjson'
+import { z } from 'zod'
 
 /**
  * Utility functions to encode and decode form state for safe transmission via URL.
@@ -17,6 +18,9 @@ import superjson from 'superjson'
  */
 
 export type EncodedState<T> = string & { __encodedStateType: T }
+
+export const etatEncode = <T>() =>
+  z.custom<EncodedState<T>>((valeur) => typeof valeur === 'string')
 
 /**
  * Converts a Uint8Array to a url safe Base64 string.
@@ -53,7 +57,7 @@ export const encodeSerializableState = <T>(state: T): EncodedState<T> => {
   const jsonString = superjson.stringify(state)
   const compressed = deflate(jsonString)
 
-  return uint8ArrayToBase64(compressed) as EncodedState<T> // Base64-URL-safe encoding
+  return etatEncode<T>().parse(uint8ArrayToBase64(compressed))
 }
 
 export const decodeSerializableState = <T>(

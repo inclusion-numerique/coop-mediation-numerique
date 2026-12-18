@@ -1,10 +1,9 @@
-import { prismaClient } from '@/configuration/prisma'
-import type { Prisma } from '@/generated/prisma/client'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type { EnregistrerLaFusion } from '../../domain/ports'
 import { donneesDeLaDestinationEnBase } from './donnees-de-la-destination.transfer'
 
 export type RecalculerLesPremiersAccompagnements = (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   beneficiaireIds: readonly string[],
 ) => Promise<void>
 

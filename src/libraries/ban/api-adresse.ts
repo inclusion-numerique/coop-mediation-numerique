@@ -1,54 +1,50 @@
 /**
  * Documentation: https://adresse.data.gouv.fr/api-doc/adresse
  */
+import { z } from 'zod'
+
 const apiAdresseEndpoint = 'https://data.geopf.fr/geocodage/search'
 
-type FeatureCollection = {
-  type: 'FeatureCollection' // Type de la collection de fonctionnalités
-  version: string // Version de la collection de fonctionnalités
-  features: Array<Feature> // Liste des fonctionnalités
-  attribution: string // Attribution de la source des données
-  licence: string // Licence des données
-  query: string // Requête initiale
-  limit: number // Limite des résultats
-}
+const ADRESSE_TYPES = [
+  'housenumber',
+  'street',
+  'locality',
+  'municipality',
+] as const
 
-export type Feature = {
-  type: 'Feature' // Type de la fonctionnalité
-  geometry: Geometry // Géométrie de la fonctionnalité
-  properties: Properties // Propriétés de la fonctionnalité
-}
+type AdresseType = (typeof ADRESSE_TYPES)[number]
 
-type Geometry = {
-  type: 'Point' // Type de la géométrie
-  coordinates: [number, number] // Coordonnées géographiques (longitude, latitude)
-}
+const featureSchema = z.object({
+  type: z.literal('Feature'),
+  geometry: z.object({
+    type: z.literal('Point'),
+    coordinates: z.tuple([z.number(), z.number()]),
+  }),
+  properties: z.object({
+    label: z.string(),
+    score: z.number(),
+    housenumber: z.string().optional(),
+    id: z.string(),
+    banId: z.string().optional(),
+    type: z.enum(ADRESSE_TYPES),
+    name: z.string(),
+    postcode: z.string(),
+    citycode: z.string(),
+    x: z.number(),
+    y: z.number(),
+    city: z.string(),
+    context: z.string(),
+    importance: z.number(),
+    street: z.string().optional(),
+  }),
+})
 
-/**
- * housenumber : numéro « à la plaque »
- * street : position « à la voie », placé approximativement au centre de celle-ci
- * locality : lieu-dit
- * municipality : numéro « à la commune »
- */
-type AdresseType = 'housenumber' | 'street' | 'locality' | 'municipality'
+const featureCollectionSchema = z.object({
+  type: z.literal('FeatureCollection'),
+  features: z.array(featureSchema).optional(),
+})
 
-type Properties = {
-  label: string // Adresse complète
-  score: number // Score de correspondance
-  housenumber: string // Numéro de la maison
-  id: string // Identifiant BAN de l'adresse (clé "codeInsee_voie_numero", PAS un uuid)
-  banId?: string // Identifiant BAN pérenne au format uuid (destiné à main.adresse.code_ban)
-  type: AdresseType // Type de la fonctionnalité (e.g., "housenumber")
-  name: string // Nom de la rue avec le numéro de la maison
-  postcode: string // Code postal
-  citycode: string // Code INSEE de la ville
-  x: number // Coordonnée X (projection)
-  y: number // Coordonnée Y (projection)
-  city: string // Nom de la ville
-  context: string // Contexte géographique (e.g., département, région)
-  importance: number // Importance de la correspondance
-  street: string // Nom de la rue
-}
+export type Feature = z.infer<typeof featureSchema>
 
 export type SearchAdresseOptions = {
   limit?: number
@@ -104,9 +100,11 @@ export const urlDeRecherche = (
 export const lireLaReponse = async (response: Response): Promise<Feature[]> => {
   if (!response.ok) throw new AdresseIndisponible(`HTTP ${response.status}`)
 
-  const body = (await response.json()) as FeatureCollection
+  const body = featureCollectionSchema.safeParse(await response.json())
 
-  return body.features ?? []
+  if (!body.success) throw new AdresseIndisponible('réponse illisible')
+
+  return body.data.features ?? []
 }
 
 export const searchAdresses = async (

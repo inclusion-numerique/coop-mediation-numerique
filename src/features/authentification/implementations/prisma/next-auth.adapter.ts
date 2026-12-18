@@ -6,7 +6,7 @@ import type {
   AdapterUser,
 } from 'next-auth/adapters'
 import { v4 } from 'uuid'
-import { extendedPrismaClient, prismaClient } from '@/configuration/prisma'
+import { prismaClient } from '@/configuration/prisma'
 import type { SynchroniserLaPersonne } from '@/features/authentification/implementations/prisma/synchroniser-la-personne.mutation'
 
 const adapterAvecLesMethodesRequises = (): Adapter & {
@@ -16,7 +16,7 @@ const adapterAvecLesMethodesRequises = (): Adapter & {
   updateSession: Exclude<Adapter['updateSession'], undefined>
   deleteSession: Exclude<Adapter['deleteSession'], undefined>
 } => {
-  const prismaAdapter = PrismaAdapter(extendedPrismaClient)
+  const prismaAdapter = PrismaAdapter(prismaClient)
 
   const {
     createUser,

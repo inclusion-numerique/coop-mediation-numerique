@@ -1,9 +1,8 @@
-import { prismaClient } from '@/configuration/prisma'
-import type { Prisma } from '@/generated/prisma/client'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 
 const COOP_SOURCE = 'coop'
 
-type PrismaLike = Prisma.TransactionClient
+type PrismaLike = TransactionPrisma
 
 export const ensureAffectationEmploiMain = async (
   {

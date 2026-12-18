@@ -8,7 +8,6 @@ import {
   LieuAFusionnerOptions,
   type LieuChoisi,
   lieuAFusionnerComboBox,
-  type RechercheDeFusion,
   rechercheMinimum,
 } from '../forms/LieuAFusionnerComboBox'
 
@@ -45,10 +44,13 @@ const RechercheDUnLieu = ({
               payload,
               ...optionsProps
             }) => {
-              const { recherche, enCours, nonAffiches }: RechercheDeFusion =
-                payload
+              const {
+                recherche = '',
+                enCours = false,
+                nonAffiches = 0,
+              } = payload
               const rechercheFaite =
-                !enCours && (recherche?.trim().length ?? 0) >= rechercheMinimum
+                !enCours && recherche.trim().length >= rechercheMinimum
 
               const sansResultat =
                 rechercheFaite && optionsProps.items.length === 0

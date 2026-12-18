@@ -1,5 +1,4 @@
-import { prismaClient } from '@/configuration/prisma'
-import type { Prisma } from '@/generated/prisma/client'
+import { prismaClient, type TransactionPrisma } from '@/configuration/prisma'
 import type { LieuId } from '../../../../domain/identifiants/lieu-id'
 import { colonnesDeLEcriture } from '../../../../implementations/prisma/registre/colonnes-a-ecrire.select'
 import { ecrireLeLieuAuRegistre } from '../../../../implementations/prisma/registre/ecrire-au-registre.mutation'
@@ -9,7 +8,7 @@ import type { FicheFusionnable, FusionDeLieux } from '../../domain'
 import type { FusionDesLieux, FusionnerLesLieux } from '../../domain/ports'
 import { colonnesDeLaFicheFusionnee } from './fiche-fusionnable.transfer'
 
-type PrismaTransaction = Prisma.TransactionClient
+type PrismaTransaction = TransactionPrisma
 
 const DELAI_DE_TRANSACTION_MS = 300_000
 

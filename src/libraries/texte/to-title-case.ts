@@ -21,16 +21,10 @@ type ToTitleCaseOptions = {
   noUpper?: boolean // Only lowercase relevent letter, never uppercase
 }
 
-export const toTitleCase: {
-  (input: string, options?: ToTitleCaseOptions): string
-  (input: null, options?: ToTitleCaseOptions): null
-  (input: undefined, options?: ToTitleCaseOptions): undefined
-  (input: string | null, options?: ToTitleCaseOptions): string | null
-  (input: string | undefined, options?: ToTitleCaseOptions): string | undefined
-  (input: undefined | null, options?: ToTitleCaseOptions): undefined | null
-} = (input, options?: ToTitleCaseOptions) => {
-  if (input === null) return null as never
-  if (input === undefined) return undefined as never
+export const toTitleCase = (
+  input: string,
+  options?: ToTitleCaseOptions,
+): string => {
   // Split the input into words and process each one
   const words = input.split(/(\s+|['()*[\]’-])/) // Include whitespace, special characters, and brackets in the split array to preserve them
 
@@ -51,5 +45,5 @@ export const toTitleCase: {
         word.slice(1).toLowerCase()
       )
     })
-    .join('') as never
+    .join('')
 }

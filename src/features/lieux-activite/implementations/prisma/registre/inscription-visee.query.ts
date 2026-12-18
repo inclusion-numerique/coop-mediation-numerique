@@ -1,4 +1,4 @@
-import type { Prisma } from '@/generated/prisma/client'
+import type { TransactionPrisma } from '@/configuration/prisma'
 import type { Lieu } from '../../../domain/lieu'
 import { inscriptionCorrelee } from './inscription-correlee.query'
 
@@ -8,7 +8,7 @@ export type InscriptionVisee =
   | { readonly _tag: 'Absente' }
 
 export const inscriptionVisee = async (
-  transaction: Prisma.TransactionClient,
+  transaction: TransactionPrisma,
   lieu: Lieu,
 ): Promise<InscriptionVisee> => {
   const sousLeLienCoop = await transaction.lieuInclusionRegistreMain.findUnique(

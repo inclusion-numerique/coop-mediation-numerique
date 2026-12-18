@@ -1,8 +1,3 @@
-import {
-  type ChangeObjectKeysCaseRecursive,
-  changeObjectKeysCaseRecursive,
-} from '@/libraries/collections'
-
 type NombreDuJour = { label: string; count: number }
 
 type Part = { value: string; label: string; count: number; proportion: number }
@@ -77,12 +72,30 @@ export const statistiquesExposees = ({
 
 export type StatistiquesExposees = ReturnType<typeof statistiquesExposees>
 
-export type StatistiquesAttributes = ChangeObjectKeysCaseRecursive<
-  StatistiquesExposees,
-  'snake'
->
-
-export const statistiquesAttributes = (
-  statistiques: StatistiquesExposees,
-): StatistiquesAttributes =>
-  changeObjectKeysCaseRecursive(statistiques, 'snake')
+export const statistiquesAttributes = ({
+  accompagnementsParJour,
+  accompagnementsParMois,
+  beneficiaires,
+  activites,
+  totaux,
+}: StatistiquesExposees) => ({
+  accompagnements_par_jour: accompagnementsParJour,
+  accompagnements_par_mois: accompagnementsParMois,
+  beneficiaires: {
+    total: beneficiaires.total,
+    genres: beneficiaires.genres,
+    tranche_ages: beneficiaires.trancheAges,
+    statuts_social: beneficiaires.statutsSocial,
+  },
+  activites: {
+    total: activites.total,
+    type_activites: activites.typeActivites,
+    durees: activites.durees,
+    type_lieu: activites.typeLieu,
+    thematiques: activites.thematiques,
+    thematiques_demarches: activites.thematiquesDemarches,
+    materiels: activites.materiels,
+    tags: activites.tags,
+  },
+  totaux,
+})

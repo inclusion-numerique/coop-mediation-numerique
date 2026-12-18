@@ -105,11 +105,11 @@ Rien d'autre à la racine d'une feature : ni `index.ts`, ni `server.ts`, ni fich
 
 | ID   | Règle                                                                                                                                                                     | Sévérité | Détection                                        |
 |------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|--------------------------------------------------|
-| CS-1 | **Zéro `let`** — tout `const`.                                                                                                                                            | BLOCKER  | `rg "\blet \b" <diff>`                           |
-| CS-2 | **Zéro `else`** — early returns, ternaires, pattern matching.                                                                                                             | WARN     | `rg "\} else" <diff>`                            |
-| CS-3 | **Zéro `for`/`for...of`** — `map`/`filter`/`reduce`/`find`.                                                                                                               | WARN     | `rg "\bfor *\(" <diff>`                          |
+| CS-1 | **Zéro `let`** — tout `const`.                                                                                                                                            | BLOCKER  | `pnpm lint` (Biome, `style-declaratif.grit`) |
+| CS-2 | **Zéro `else`** — early returns, ternaires, pattern matching.                                                                                                             | BLOCKER  | `pnpm lint` (Biome, `style-declaratif.grit`) |
+| CS-3 | **Zéro boucle** (`for`, `for...of`, `for...in`, `while`, `do`) — `map`/`filter`/`reduce`/`find`.                                                                                                               | BLOCKER  | `pnpm lint` (Biome, `style-declaratif.grit`) |
 | CS-4 | **Zéro mutation** — spread / méthodes fonctionnelles.                                                                                                                     | WARN     | `push(`, `splice(`, réassignation                |
-| CS-5 | **Zéro `as`** (sauf `as const`) et **zéro `!`** (non-null).                                                                                                               | BLOCKER  | `rg " as [A-Z]\| as '\|!\." `                    |
+| CS-5 | **Zéro `as`** (sauf `as const`) et **zéro `!`** (non-null).                                                                                                               | BLOCKER  | `pnpm lint` (Biome, `style-declaratif.grit`) pour `as` ; `!` reste à la relecture | as '\|!\." `                    |
 | CS-6 | Tables de données déclaratives > cascades if/else.                                                                                                                        | INFO     | —                                                |
 | CS-7 | Extraire pour **nommer** (le « quoi »), pas pour la taille.                                                                                                               | INFO     | —                                                |
 | CS-8 | Helper pluriel : `libraries/pluriel` (Intl.PluralRules), **pas** `sPluriel`/`pluralize` (bug du 0 en français).                                                           | WARN     | `rg "sPluriel\|pluralize"`                       |
@@ -235,7 +235,7 @@ Pas d'`index.ts` à la racine d'une ability ; pas de `commands/`, `queries/` ni 
 | DV-5 | Injection (`piqure`) adoptée **progressivement**                                                   | Introduite là où elle sert, pas imposée partout d'un coup (ADR-006)                         |
 | DV-6 | Pas (encore) de mapping erreur → clé i18n                                                          | À venir, non bloquant                                                                       |
 | DV-7 | Vitest (`.spec.ts` / `.integration.ts`) + Cucumber, sans isolation, sans mock ni espion            | `.integration.ts` reste une convention du dépôt (ADR-008)                                   |
-| DV-8 | `defaultValues: {} as TFormData` dans `formOptions(…)`, `props: {} as {…}` dans `withForm(…)`        | Imposé par la signature de TanStack Form : ces options ne portent qu'un type, la valeur n'est jamais lue. Seule exception tolérée à CS-5 ; tout autre `as` reste BLOCKER (ADR-009). |
+| DV-8 | `defaultValues: {} as TFormData` dans `formOptions(…)`, `props: {} as {…}` dans `withForm(…)` et `withFieldGroup(…)`        | Imposé par la signature de TanStack Form : ces options ne portent qu'un type, la valeur n'est jamais lue. Seule exception tolérée à CS-5, que `style-declaratif.grit` laisse passer ; tout autre `as` reste BLOCKER (ADR-009). |
 
 
 ---
