@@ -52,4 +52,16 @@ describe('paginate', () => {
     expect(spacers(pages)).toHaveLength(2)
     expect(numbers(pages)[0]).toMatchObject({ number: 1 })
   })
+
+  it('mène à la dernière page depuis une page au-delà de la fin', () => {
+    expect(
+      paginate({ itemsCount: 100, pageSize: 10, currentPage: 30 }).previousPage,
+    ).toBe(9)
+  })
+
+  it('mène à la deuxième page depuis une page avant le début', () => {
+    expect(
+      paginate({ itemsCount: 100, pageSize: 10, currentPage: -5 }).nextPage,
+    ).toBe(2)
+  })
 })

@@ -51,9 +51,9 @@ export const paginate = ({
   }
 
   const lastPage = Math.ceil(itemsCount / pageSize)
-  const previousPage = Math.max(1, currentPage - 1)
-  const nextPage = Math.min(lastPage, currentPage + 1)
   const currentPageNumber = clamp(1, lastPage)(currentPage)
+  const previousPage = Math.max(1, currentPageNumber - 1)
+  const nextPage = Math.min(lastPage, currentPageNumber + 1)
 
   if (lastPage <= (boundaryCount + siblingCount) * 2 + 3) {
     return {
