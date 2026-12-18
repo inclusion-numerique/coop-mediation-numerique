@@ -1,9 +1,10 @@
 import { createSentryReporter } from '@arckit/telemetry/error-reporter'
 import * as Sentry from '@sentry/nextjs'
-import { initialiserSentry } from '../initialiser-sentry'
+import { CHEMIN_DU_TUNNEL, initialiserSentry } from '../initialiser-sentry'
 
 export const errorReporter = createSentryReporter()
 
-export const register = (): void => initialiserSentry()
+export const register = (): void =>
+  initialiserSentry({ tunnel: { path: CHEMIN_DU_TUNNEL } })
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart

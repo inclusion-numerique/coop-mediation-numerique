@@ -32,7 +32,6 @@ const nextConfig: NextConfig = {
 
 export default withSentryConfig(nextConfig, {
   silent: false,
-  tunnelRoute: '/monitoring',
   widenClientFileUpload: true,
   ...(outillage.SENTRY_CI_TOKEN === undefined
     ? {}
