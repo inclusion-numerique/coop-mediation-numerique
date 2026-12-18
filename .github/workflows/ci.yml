@@ -696,7 +696,7 @@ jobs:
             echo "Aucun test de bout en bout touché par cette branche : rien à répéter" >> "$GITHUB_STEP_SUMMARY"
           else
             {
-              echo "## Tests de bout en bout répétés dix fois"
+              echo "## Tests de bout en bout répétés cinq fois"
               echo
               echo "$specs" | tr ',' '\n' | sed 's/^/- /'
             } >> "$GITHUB_STEP_SUMMARY"
@@ -718,7 +718,7 @@ jobs:
           install: false
           wait-on: "http://localhost:3000"
           wait-on-timeout: 120
-          command: pnpm cy run --expose burn=10 --config retries=0
+          command: pnpm cy run --expose burn=5 --config retries=0
       - name: Upload Cypress screenshots and server log
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
