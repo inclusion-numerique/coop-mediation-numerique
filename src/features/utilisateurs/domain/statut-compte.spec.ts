@@ -107,6 +107,7 @@ describe('statut d’un compte', () => {
 
   it.each<[number, number]>([
     [0, 0],
+    [7, 7],
     [8, 7],
     [31, 30],
     [61, 60],
