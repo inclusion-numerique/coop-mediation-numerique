@@ -8,6 +8,10 @@ on:
         description: "Branch whose environment to deploy"
         type: string
         required: true
+      ref:
+        description: "Git reference to deploy, the commit of the event when empty"
+        type: string
+        default: ""
       namespace:
         description: "Namespace of the environment: main, dev or the preview's"
         type: string
@@ -46,7 +50,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ inputs.ref || github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Setup
         uses: ./.github/actions/setup

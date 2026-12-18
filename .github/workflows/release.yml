@@ -14,18 +14,55 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm exec semantic-release
+      - name: Read released version
+        id: version
+        run: |
+          VERSION="$(git describe --tags --match 'v*' --always)"
+          {
+            echo "tag=$(git tag --points-at HEAD --list 'v*' | head -1)"
+            echo "version=$VERSION"
+          } >> "$GITHUB_OUTPUT"
+          echo "Version déployée : $VERSION" >> "$GITHUB_STEP_SUMMARY"
+
   build-dev:
     name: Build dev
+    needs: release
     uses: ./.github/workflows/build.reusable.yml
     with:
       environnement: dev
+      ref: ${{ needs.release.outputs.tag || github.sha }}
+      version: ${{ needs.release.outputs.version }}
     secrets: inherit
 
   build-production:
     name: Build production
+    needs: release
     uses: ./.github/workflows/build.reusable.yml
     with:
       environnement: main
+      ref: ${{ needs.release.outputs.tag || github.sha }}
+      version: ${{ needs.release.outputs.version }}
     secrets: inherit
 
   plan-dev:
@@ -64,7 +101,7 @@ jobs:
 
   deploy-dev:
     name: Deploy dev
-    needs: [build-dev, plan-dev, approve-dev]
+    needs: [release, build-dev, plan-dev, approve-dev]
     if: >-
       !cancelled()
       && needs.build-dev.result == 'success'
@@ -73,6 +110,7 @@ jobs:
     uses: ./.github/workflows/deploy.reusable.yml
     with:
       environnement: dev
+      ref: ${{ needs.release.outputs.tag || github.sha }}
       namespace: ${{ needs.build-dev.outputs.environnement }}
       image: ${{ needs.build-dev.outputs.image }}
     permissions:
@@ -82,7 +120,12 @@ jobs:
 
   deploy-production:
     name: Deploy production
-    needs: [build-production, plan-production, approve-production, deploy-dev]
+    needs:
+      - release
+      - build-production
+      - plan-production
+      - approve-production
+      - deploy-dev
     if: >-
       !cancelled()
       && needs.build-production.result == 'success'
@@ -92,6 +135,7 @@ jobs:
     uses: ./.github/workflows/deploy.reusable.yml
     with:
       environnement: main
+      ref: ${{ needs.release.outputs.tag || github.sha }}
       namespace: ${{ needs.build-production.outputs.environnement }}
       image: ${{ needs.build-production.outputs.image }}
     permissions:
