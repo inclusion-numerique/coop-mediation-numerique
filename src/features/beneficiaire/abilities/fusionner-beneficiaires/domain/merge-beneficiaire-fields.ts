@@ -33,14 +33,11 @@ export const mergeBeneficiaireFields = (
   source: MergeableBeneficiaire,
   destination: MergeableBeneficiaire,
 ): Partial<MergeableBeneficiaire> =>
-  fieldsToMerge.reduce<Partial<MergeableBeneficiaire>>(
-    (merged, field) => ({
-      ...merged,
-      ...(estRenseignee(destination[field])
-        ? { [field]: destination[field] }
-        : estRenseignee(source[field])
-          ? { [field]: source[field] }
-          : {}),
-    }),
-    {},
+  Object.fromEntries(
+    fieldsToMerge.flatMap((field) =>
+      [destination[field], source[field]]
+        .filter(estRenseignee)
+        .slice(0, 1)
+        .map((valeur) => [field, valeur] as const),
+    ),
   )

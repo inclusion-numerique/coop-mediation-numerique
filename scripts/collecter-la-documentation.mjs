@@ -422,10 +422,10 @@ const grapheDesRessources = (dot) => {
   const libelles = new Map(
     [...dot.matchAll(NOEUD)].map(([, noeud, libelle]) => [noeud, libelle]),
   )
-  const successeurs = [...dot.matchAll(ARETE)].reduce(
-    (graphe, [, depuis, vers]) =>
-      new Map([...graphe, [depuis, [...(graphe.get(depuis) ?? []), vers]]]),
-    new Map(),
+  const successeurs = new Map(
+    [...Map.groupBy([...dot.matchAll(ARETE)], ([, depuis]) => depuis)].map(
+      ([depuis, aretes]) => [depuis, aretes.map(([, , vers]) => vers)],
+    ),
   )
   const ressources = [...libelles.keys()].filter((noeud) =>
     RESSOURCE.test(libelles.get(noeud)),

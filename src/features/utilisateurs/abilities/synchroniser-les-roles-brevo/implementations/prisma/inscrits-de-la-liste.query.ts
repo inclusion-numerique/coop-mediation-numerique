@@ -15,16 +15,17 @@ export const inscritsDeLaListe = async (): Promise<LectureDesInscrits> => {
     orderBy: { id: 'asc' },
   })
 
-  return lignes.reduce<LectureDesInscrits>(
-    (lecture, ligne) => {
-      const inscrit = inscritDeLaListeToDomain(ligne)
-      return inscrit === null
-        ? {
-            ...lecture,
-            illisibles: [...lecture.illisibles, UtilisateurId(ligne.id)],
-          }
-        : { ...lecture, inscrits: [...lecture.inscrits, inscrit] }
-    },
-    { inscrits: [], illisibles: [] },
-  )
+  const lues = lignes.map((ligne) => ({
+    ligne,
+    inscrit: inscritDeLaListeToDomain(ligne),
+  }))
+
+  return {
+    inscrits: lues.flatMap(({ inscrit }) =>
+      inscrit === null ? [] : [inscrit],
+    ),
+    illisibles: lues.flatMap(({ ligne, inscrit }) =>
+      inscrit === null ? [UtilisateurId(ligne.id)] : [],
+    ),
+  }
 }

@@ -69,22 +69,21 @@ const cible = (nom) =>
         : `^src/${nom}/`
       : `node_modules/${nom}/`
 
-const parModule = (table) =>
-  Object.entries(table).reduce(
-    (parNom, [cibleAdmise, modules]) =>
-      modules.reduce(
-        (acc, module) => ({
-          ...acc,
-          [module]: [...(acc[module] ?? []), cibleAdmise],
-        }),
-        parNom,
+const inverser = (table) =>
+  Object.fromEntries(
+    [
+      ...Map.groupBy(
+        Object.entries(table).flatMap(([cle, valeurs]) =>
+          valeurs.map((valeur) => [valeur, cle]),
+        ),
+        ([valeur]) => valeur,
       ),
-    {},
+    ].map(([valeur, paires]) => [valeur, paires.map(([, cle]) => cle)]),
   )
 
-const FICHIERS_DES_ROUTES_ADMISES = parModule(ROUTES_ADMISES)
+const FICHIERS_DES_ROUTES_ADMISES = inverser(ROUTES_ADMISES)
 
-const FICHIERS_DES_SERVER_ACTIONS_ADMISES = parModule(SERVER_ACTIONS_ADMISES)
+const FICHIERS_DES_SERVER_ACTIONS_ADMISES = inverser(SERVER_ACTIONS_ADMISES)
 
 const DANS_UNE_FEATURE = (suite) => [
   `^src/features/[^/]+/${suite}`,
@@ -568,14 +567,7 @@ const admisDans = (emplacement, supplementaires) => [
   ...supplementaires.map(cible),
 ]
 
-const DOSSIERS_ADMIS = Object.entries(IMPORTS_ADMIS).reduce(
-  (parDossier, [nom, dossiers]) =>
-    dossiers.reduce(
-      (acc, dossier) => ({ ...acc, [dossier]: [...(acc[dossier] ?? []), nom] }),
-      parDossier,
-    ),
-  {},
-)
+const DOSSIERS_ADMIS = inverser(IMPORTS_ADMIS)
 
 const emplacementDe = (dossier) => {
   const [, feature, ability, couche, sous] = dossier.match(
@@ -679,7 +671,7 @@ const zoneDeModules = ({
   table,
   metierAdmis = [],
 }) => {
-  const admis = parModule(table)
+  const admis = inverser(table)
   const admisDansLeModule = (module, supplementaires) => [
     `^src/${racine}/${module}/`,
     ...OUTILS_DE_TEST.map(cible),
@@ -761,7 +753,7 @@ const emplacementDansLEntree = (racine, segment) =>
     : `^src/${racine}/${segment}/`
 
 const zoneDEntree = ({ racine, nom, regle, socle, internes, table }) => {
-  const admis = parModule(table)
+  const admis = inverser(table)
   const admisDans = (segment, supplementaires) => [
     `^src/${racine}/`,
     ...internes(segment),
