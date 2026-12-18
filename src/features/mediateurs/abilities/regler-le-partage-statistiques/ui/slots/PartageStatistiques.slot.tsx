@@ -10,9 +10,16 @@ import type {
   PerimetrePartage,
 } from '@/features/mediateurs/domain'
 import { inject } from '@/libraries/nextjs/injection'
+import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { createToast } from '@/libraries/ui/toast'
 import { REGLER_LE_PARTAGE_STATISTIQUES_ACTION_KEY } from '../../action/regler-le-partage-statistiques.key'
 import { REGLER_LE_PARTAGE_STATISTIQUES_ECHECS } from '../labels/regler-le-partage-statistiques-echecs.labels'
+import {
+  type MesureDuPartage,
+  mesureDuPartage,
+} from '../presenters/mesure-du-partage.presenter'
+
+const mesurerLePartage: Mesurer<MesureDuPartage> = mesurer
 
 const PartageStatistiquesModal = createModal({
   id: 'partage-statistiques',
@@ -51,6 +58,7 @@ const LigneDePartage = ({
         return
       }
 
+      mesurerLePartage(mesureDuPartage(actif))
       router.refresh()
 
       createToast({

@@ -16,8 +16,8 @@ export const EVENEMENTS_MESURES = {
     'duplicates_merged',
     'exported',
   ],
+  Filters: ['applied'],
   Statistics: [
-    'filter_applied',
     'exported',
     'share_link_created',
     'share_link_revoked',
@@ -31,12 +31,7 @@ export const EVENEMENTS_MESURES = {
     'members_exported',
   ],
   Locations: ['location_added', 'location_updated', 'visibility_set'],
-  Rdvsp: [
-    'account_connected',
-    'account_disconnected',
-    'appointment_booked',
-    'entry_from_appointment',
-  ],
+  Rdvsp: ['account_connected', 'account_disconnected', 'appointment_booked'],
   Tools: [
     'tool_viewed',
     'learn_more_clicked',
