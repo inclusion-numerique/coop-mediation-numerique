@@ -31,6 +31,15 @@ const saisie = (
   situation: { employeuse, conseillerNumerique },
 })
 
+const ecritureInattendue = new Error('Écriture inattendue')
+
+const periode = {
+  utilisateurId,
+  employeuseId: nouvelle,
+  du: DateDActivite('2026-11-01'),
+  au: DateDActivite('2026-12-04'),
+}
+
 const portsPour = (
   activite: ActiviteARecaler,
 ): ReattribuerLesActivitesALEmployeusePorts => ({
@@ -110,5 +119,23 @@ describe('réattribuer les activités à l’employeuse', () => {
         au: DateDActivite('2026-12-04'),
       }),
     ).toEqual(success({ reattribuees }))
+  })
+
+  it('n’écrit rien quand aucune activité ne change', async () => {
+    expect(
+      await reattribuerLesActivitesALEmployeuse({
+        ...portsPour(saisie(false, nouvelle, false)),
+        recalerLesActivites: () => Promise.reject(ecritureInattendue),
+      })(periode),
+    ).toEqual(success({ reattribuees: [] }))
+  })
+
+  it('laisse remonter l’échec de l’écriture des activités réattribuées', async () => {
+    await expect(
+      reattribuerLesActivitesALEmployeuse({
+        ...portsPour(saisie(false, ancienne, false)),
+        recalerLesActivites: () => Promise.reject(ecritureInattendue),
+      })(periode),
+    ).rejects.toBe(ecritureInattendue)
   })
 })

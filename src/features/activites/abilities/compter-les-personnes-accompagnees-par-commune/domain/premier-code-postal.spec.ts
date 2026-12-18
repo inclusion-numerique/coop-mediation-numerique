@@ -9,4 +9,8 @@ describe('premier code postal', () => {
   it('n’invente pas de code postal', () => {
     expect(premierCodePostal(null)).toBeNull()
   })
+
+  it('retire les espaces autour du premier code postal', () => {
+    expect(premierCodePostal(' 06000 , 06100')).toBe('06000')
+  })
 })

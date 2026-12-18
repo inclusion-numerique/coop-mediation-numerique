@@ -314,4 +314,13 @@ describe('validation d’une activité de coordination', () => {
       }).error?.issues[0]?.code,
     ).toBe('custom')
   })
+
+  it('signale un partenariat dont aucune structure partenaire n’est valide', () => {
+    expect(
+      erreurs({
+        ...partenariat,
+        structuresPartenaires: [{ nom: 'Club', type: 'Autre' }],
+      }).map(({ champ }) => champ),
+    ).toEqual(['structuresPartenaires.0.typeAutre', 'structuresPartenaires'])
+  })
 })
