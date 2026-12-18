@@ -85,6 +85,11 @@ const profilSupprime: LigneEquipe = {
   structureEmployeuse: { type: 'Inconnue' },
 }
 
+const invitationDUnInscrit: LigneEquipe = {
+  ...invitation,
+  personne: inscrite,
+}
+
 const DEPARTEMENT = CodeDepartement('69')
 
 describe('affichage d’une ligne de l’équipe', () => {
@@ -176,5 +181,11 @@ describe('affichage d’une ligne de l’équipe', () => {
         lienProfil: `/coop/mon-reseau/69/acteurs/${UTILISATEUR_ID}`,
       },
     ])
+  })
+
+  it('une invitation adressée à un médiateur inscrit ne mène pas encore à son profil', () => {
+    expect(
+      lignesAffichees([invitationDUnInscrit], DEPARTEMENT)[0]?.lienProfil,
+    ).toBeNull()
   })
 })

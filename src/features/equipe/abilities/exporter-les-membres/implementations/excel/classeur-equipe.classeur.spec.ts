@@ -158,6 +158,33 @@ describe('classeur de l’équipe', () => {
     ])
   })
 
+  it('énumère tous les statuts filtrés sans rôle', () => {
+    expect(
+      valeursDe(
+        classeurDe([membreComplet], {
+          ...criteresParDefaut,
+          statuts: [
+            FiltreStatut('actifs'),
+            FiltreStatut('inactifs'),
+            FiltreStatut('invitations'),
+            FiltreStatut('archives'),
+          ],
+        }),
+      )[10],
+    ).toEqual(['Filtres', 'Actifs, Inactifs, Invitations, Archives'])
+  })
+
+  it('nomme le rôle des conseillers numériques filtrés', () => {
+    expect(
+      valeursDe(
+        classeurDe([membreComplet], {
+          ...criteresParDefaut,
+          role: FiltreRole('conseiller-numerique'),
+        }),
+      )[10],
+    ).toEqual(['Filtres', 'Conseiller numérique'])
+  })
+
   it('écrit « - » pour chaque donnée absente d’un membre', () => {
     expect(derniereLigne(classeurDe([membreVide]))).toEqual([
       '-',
