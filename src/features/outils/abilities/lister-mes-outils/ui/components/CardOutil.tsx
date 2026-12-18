@@ -3,8 +3,8 @@ import Badge from '@codegouvfr/react-dsfr/Badge'
 import Button from '@codegouvfr/react-dsfr/Button'
 import classNames from 'classnames'
 import type { ReactNode } from 'react'
-import { hrefDeLOutil } from '@/features/outils/ui/presenters/liens.presenter'
 import type { Pictogram } from '@/libraries/pictograms'
+import { LienEnSavoirPlus } from './LienEnSavoirPlus'
 
 export const CardOutil = ({
   pictogram: Pictogram,
@@ -72,19 +72,10 @@ export const CardOutil = ({
       )}
     >
       {slug != null && (
-        <Button
-          priority="tertiary no outline"
-          size="small"
-          title={`En savoir plus à propos de ${title}`}
-          linkProps={{ href: hrefDeLOutil(slug) }}
-          iconId="fr-icon-information-line"
-          children={
-            <>
-              En savoir plus
-              <span className="fr-sr-only"> à propos de {title}</span>
-            </>
-          }
-          {...actionButton}
+        <LienEnSavoirPlus
+          slug={slug}
+          title={title}
+          actionButton={actionButton}
         />
       )}
       <Button

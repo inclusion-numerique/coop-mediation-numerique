@@ -8,7 +8,7 @@ export type MesureRecue = {
   readonly valeur?: number
 }
 
-const NOM_FERME = /^(?=.{1,40}$)[A-Za-z]+(?:[-_][A-Za-z]+)*$/
+const NOM_FERME = /^(?=.{1,64}$)[A-Za-z]+(?:[-_][A-Za-z]+)*$/
 
 const actionsDe = (categorie: string): readonly string[] =>
   Object.entries(EVENEMENTS_MESURES).find(([nom]) => nom === categorie)?.[1] ??

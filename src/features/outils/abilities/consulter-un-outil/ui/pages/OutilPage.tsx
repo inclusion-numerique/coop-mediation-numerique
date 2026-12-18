@@ -8,14 +8,17 @@ import {
   CoopBreadcrumbs,
   CoopPageContainer,
 } from '@/libraries/ui/components'
+import type { ValeurDeSlugOutil } from '../../domain'
 import { Access } from '../components/Access'
 import { ComingSoon } from '../components/ComingSoon'
 import { Features } from '../components/Features'
 import { Hero } from '../components/Hero'
+import { MesureDeLaConsultation } from '../components/MesureDeLaConsultation'
 import type { FicheOutil } from '../labels/fiches/fiche-outil.labels'
 import type { EmplacementsDeLaFiche } from '../presenters/emplacements-de-l-outil.presenter'
 
 export const OutilPage = ({
+  slug,
   emplacements = {},
   notice,
   title,
@@ -29,7 +32,10 @@ export const OutilPage = ({
   access,
   more,
   classes,
-}: FicheOutil & { emplacements?: EmplacementsDeLaFiche }) => (
+}: FicheOutil & {
+  slug: ValeurDeSlugOutil
+  emplacements?: EmplacementsDeLaFiche
+}) => (
   <CoopPageContainer size={56}>
     <CoopBreadcrumbs
       parents={[
@@ -37,6 +43,7 @@ export const OutilPage = ({
       ]}
       currentPage={title}
     />
+    <MesureDeLaConsultation slug={slug} />
     <SkipLinksPortal />
     <ContenuPrincipal>
       <BackButton />

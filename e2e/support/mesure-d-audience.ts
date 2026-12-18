@@ -4,7 +4,7 @@ type Personne = { readonly name: string | null; readonly email: string }
 
 const COMMANDES_D_EVENEMENT = ['trackEvent', 'setCustomDimension']
 
-const VALEUR_FERMEE = /^(?=.{1,40}$)[A-Za-z]+(?:[-_][A-Za-z]+)*$/
+const VALEUR_FERMEE = /^(?=.{1,64}$)[A-Za-z]+(?:[-_][A-Za-z]+)*$/
 
 export const ecouterLaMesureDAudience = (): (() => readonly Commande[]) => {
   const commandes: Commande[] = []

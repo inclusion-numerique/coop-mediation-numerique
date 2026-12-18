@@ -102,7 +102,7 @@ describe('événement transmis à la mesure d’audience', () => {
     ],
     [
       'un nom trop long',
-      { categorie: 'Failure', action: 'shown', nom: 'a'.repeat(41) },
+      { categorie: 'Failure', action: 'shown', nom: 'a'.repeat(65) },
     ],
     [
       'une valeur négative',
@@ -124,12 +124,12 @@ describe('événement transmis à la mesure d’audience', () => {
     expect(evenementMesure(mesure)).toBeNull()
   })
 
-  it('accepte un nom de quarante caractères', () => {
+  it('accepte un nom de soixante-quatre caractères', () => {
     expect(
       evenementMesure({
         categorie: 'Failure',
         action: 'shown',
-        nom: 'a'.repeat(40),
+        nom: 'a'.repeat(64),
       }),
     ).not.toBeNull()
   })
