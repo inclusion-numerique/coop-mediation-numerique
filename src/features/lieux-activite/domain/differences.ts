@@ -106,14 +106,12 @@ const CHAMPS = [
 
 export type ChampCompare = (typeof CHAMPS)[number]['champ']
 
-const CHAMPS_SIGNALES = ['adresse'] as const satisfies readonly ChampCompare[]
+const CHAMP_SIGNALE = 'adresse' satisfies ChampCompare
 
-type ChampSignale = (typeof CHAMPS_SIGNALES)[number]
-
-export type ChampATrancher = Exclude<ChampCompare, ChampSignale>
+export type ChampATrancher = Exclude<ChampCompare, typeof CHAMP_SIGNALE>
 
 export const estATrancher = (champ: ChampCompare): champ is ChampATrancher =>
-  !CHAMPS_SIGNALES.some((signale) => signale === champ)
+  champ !== CHAMP_SIGNALE
 
 export type ValeurComparee<C extends ChampCompare = ChampCompare> =
   ValeursComparees[C]
@@ -131,30 +129,8 @@ export type Difference = {
   readonly registre: ValeurComparee
 }
 
-const memeValeur = (une: unknown, autre: unknown): boolean => {
-  if (Array.isArray(une) && Array.isArray(autre)) {
-    const rangee = [...autre].sort()
-
-    return (
-      une.length === autre.length &&
-      [...une].sort().every((valeur, index) => valeur === rangee[index])
-    )
-  }
-
-  if (une == null || autre == null) return une == null && autre == null
-
-  if (typeof une === 'object' && typeof autre === 'object')
-    return JSON.stringify(trie(une)) === JSON.stringify(trie(autre))
-
-  return une === autre
-}
-
-const trie = (valeur: object): unknown =>
-  Object.fromEntries(
-    Object.entries(valeur)
-      .filter(([, contenu]) => contenu != null)
-      .sort(([une], [autre]) => une.localeCompare(autre)),
-  )
+const memeValeur = (une: unknown, autre: unknown): boolean =>
+  JSON.stringify(une) === JSON.stringify(autre)
 
 type Egalite<C extends ChampCompare> = (
   une: ValeurComparee<C>,
