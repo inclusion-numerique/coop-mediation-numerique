@@ -88,7 +88,12 @@ jobs:
         env:
           NEXT_DEPLOYMENT_ID: ${{ github.event.pull_request.head.sha || github.sha }}
           SENTRY_ENABLE_RELEASE: ${{ contains(fromJSON('["main", "dev"]'), inputs.environnement) }}
-        run: pnpm --silent build
+        run: |
+          set -o pipefail
+          pnpm --silent build 2>&1 | tee "$RUNNER_TEMP/build.txt"
+      - name: Check source maps
+        if: contains(fromJSON('["main", "dev"]'), inputs.environnement)
+        run: .github/scripts/verifier-source-maps.sh "$RUNNER_TEMP/build.txt"
       - name: Build jobs runner
         run: pnpm --silent build:jobs
       - name: Check jobs runner
