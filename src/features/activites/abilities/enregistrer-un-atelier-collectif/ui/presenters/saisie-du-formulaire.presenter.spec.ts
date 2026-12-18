@@ -94,4 +94,13 @@ describe('saisie d’un atelier collectif depuis le formulaire', () => {
         .lieuCommune,
     ).toBeNull()
   })
+
+  it('ne garde que l’identifiant des tags', () => {
+    expect(
+      saisieDeLAtelierCollectif({
+        ...formulaire,
+        tags: [{ id: 'f0000000-0000-4000-8000-000000000001' }],
+      }).tags,
+    ).toEqual(['f0000000-0000-4000-8000-000000000001'])
+  })
 })

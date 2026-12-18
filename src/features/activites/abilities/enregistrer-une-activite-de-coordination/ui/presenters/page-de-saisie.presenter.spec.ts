@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { encodeSerializableState } from '@/libraries/etat-encode'
 import {
   type ActiviteDeCoordination,
   ActiviteDeCoordinationId,
@@ -92,6 +93,18 @@ describe('page de saisie d’une activité de coordination', () => {
         })
       ).visibilitesDeTag,
     ).toEqual(fournisseurs.visibilitesProposees)
+  })
+
+  it('part des valeurs de l’adresse pour un nouvel évènement', async () => {
+    expect(
+      (
+        await nouvelleSaisieDeCoordination(saisieDEvenement)({
+          coordinateurId: COORDINATEUR,
+          v: encodeSerializableState({ nom: 'Forum' }),
+          fournisseurs,
+        })
+      ).defaultValues,
+    ).toMatchObject({ nom: 'Forum' })
   })
 
   it('part d’une structure partenaire vide pour un nouveau partenariat', async () => {
