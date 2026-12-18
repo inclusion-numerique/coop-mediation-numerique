@@ -1,33 +1,17 @@
 import { set } from 'lodash-es'
 
-/**
- * Json:api query params are given as string in brackets, e.g. "page[size]"
- * So the NextUrl SearchParams looks like { 'page[size]': '10' }
- * This function transforms them to object, e.g. { page: { size: 10 } }
- * To be able to be passed later to zod validation.
- *
- * A parameter with multiple values is given as a comma separated string, e.g. "sort=age,city"
- * and is transformed to an array, e.g. { sort: ['age', 'city'] }
- *
- * See https://jsonapi.org/format/#query-parameters-families
- */
+const clesImbriquees = (cle: string): string[] => cle.match(/[^[\]]+/g) ?? []
+
+const valeurFinale = (valeur: string): string | string[] => {
+  const valeurs = valeur.split(',')
+  return valeurs.length === 1 ? valeur : valeurs
+}
 
 export const transformJsonApiQueryParamsToObject = (
   params: URLSearchParams,
-): Record<string, unknown> => {
-  const result: Record<string, unknown> = {}
-
-  for (const [rawKey, rawValue] of params.entries()) {
-    // split rawKey into nested keys: e.g. "page[size]" -> ["page", "size"]
-    const keys = rawKey.match(/[^[\]]+/g) || []
-
-    // handle multiple values by splitting on comma
-    const values = rawValue.includes(',') ? rawValue.split(',') : [rawValue]
-
-    const finalValue = values.length === 1 ? values[0] : values
-
-    set(result, keys, finalValue)
-  }
-
-  return result
-}
+): Record<string, unknown> =>
+  [...params.entries()].reduce<Record<string, unknown>>(
+    (resultat, [cle, valeur]) =>
+      set(resultat, clesImbriquees(cle), valeurFinale(valeur)),
+    {},
+  )
