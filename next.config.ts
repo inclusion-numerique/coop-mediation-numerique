@@ -5,6 +5,10 @@ import {
   environnementOutillage,
   verifierEnvironnementServeurWeb,
 } from './src/configuration/environnement/serveur'
+import {
+  politiqueAppliquee,
+  servicesDeLaPolitique,
+} from './src/configuration/nextjs/politique-de-securite'
 
 const client = environnementClient()
 verifierEnvironnementServeurWeb()
@@ -25,6 +29,17 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  headers: async () => [
+    {
+      source: '/:chemin*',
+      headers: [
+        {
+          key: 'Content-Security-Policy',
+          value: politiqueAppliquee(servicesDeLaPolitique()),
+        },
+      ],
+    },
+  ],
   ...(outillage.NEXT_DEPLOYMENT_ID === undefined
     ? {}
     : { deploymentId: outillage.NEXT_DEPLOYMENT_ID }),

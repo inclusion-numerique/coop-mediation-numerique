@@ -6,12 +6,14 @@
   "@sentry/node": ["telemetry"],
   "configuration/environnement": [
     "brevo",
+    "nextjs",
     "prisma",
     "projet",
     "recherche-entreprises",
     "smtp",
     "telemetry"
   ],
+  "configuration/nextjs": ["dsfr"],
   "configuration/projet": ["brevo", "recherche-entreprises", "telemetry"],
   "configuration/telemetry": ["ban", "nextjs", "prisma"],
   "features/authentification/domain": ["authentification"],
@@ -20,7 +22,7 @@
   "features/authentification/middlewares": ["authentification"],
   "generated/entrepot": ["prisma"],
   "generated/prisma": ["prisma"],
-  "libraries/ban": ["ban"],
+  "libraries/ban": ["ban", "nextjs"],
   "libraries/chemin-interne": ["projet"],
   "libraries/navigateur": ["projet"],
   "libraries/nextjs": ["nextjs", "projet", "telemetry"],
