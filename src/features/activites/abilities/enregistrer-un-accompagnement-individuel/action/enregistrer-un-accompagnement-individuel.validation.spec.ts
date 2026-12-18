@@ -44,6 +44,43 @@ describe('validation d’un accompagnement individuel', () => {
     })
   })
 
+  it('rattache l’accompagnement au bénéficiaire suivi', () => {
+    expect(
+      EnregistrerUnAccompagnementIndividuelValidation.parse({
+        ...saisie,
+        beneficiaire: { id: 'b0000000-0000-4000-8000-000000000004' },
+      }).beneficiaire.id,
+    ).toBe('b0000000-0000-4000-8000-000000000004')
+  })
+
+  it('note une personne qui n’a pas été orientée', () => {
+    expect(
+      EnregistrerUnAccompagnementIndividuelValidation.parse({
+        ...saisie,
+        orienteVersStructure: false,
+      }).orientation,
+    ).toEqual({ _tag: 'NonOriente' })
+  })
+
+  it('note une personne orientée vers une structure', () => {
+    expect(
+      EnregistrerUnAccompagnementIndividuelValidation.parse({
+        ...saisie,
+        orienteVersStructure: true,
+        structureDeRedirection: 'Administration',
+      }).orientation,
+    ).toEqual({ _tag: 'Oriente', vers: 'Administration' })
+  })
+
+  it('note une personne orientée sans structure précisée', () => {
+    expect(
+      EnregistrerUnAccompagnementIndividuelValidation.parse({
+        ...saisie,
+        orienteVersStructure: true,
+      }).orientation,
+    ).toEqual({ _tag: 'Oriente', vers: null })
+  })
+
   it.each([
     [
       'une thématique administrative sans aide aux démarches',
