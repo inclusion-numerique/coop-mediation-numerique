@@ -145,12 +145,12 @@ export const localisationSaisie = (ban: AdresseSaisie): Localisation | null => {
 
 export const itineranceSaisie = (
   itinerant: boolean | null | undefined,
-): Itinerance[] =>
-  itinerant == null
-    ? []
-    : itinerant
-      ? [Itinerance.Itinerant]
-      : [Itinerance.Fixe]
+): Itinerance[] => {
+  if (itinerant == null) {
+    return []
+  }
+  return itinerant ? [Itinerance.Itinerant] : [Itinerance.Fixe]
+}
 
 export const horairesSaisis = (
   grille: Schedule,

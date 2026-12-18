@@ -51,14 +51,15 @@ const porteeDepuisLaBase = ({
   mediateurId: string | null
   coordinateurId: string | null
   departement: string | null
-}): TypeDePortee =>
-  equipe === true
-    ? 'Equipe'
-    : mediateurId || coordinateurId
-      ? 'Personnel'
-      : departement
-        ? 'Departemental'
-        : 'National'
+}): TypeDePortee => {
+  if (equipe === true) {
+    return 'Equipe'
+  }
+  if (mediateurId || coordinateurId) {
+    return 'Personnel'
+  }
+  return departement ? 'Departemental' : 'National'
+}
 
 const tagsLesPlusUtilises = async (): Promise<TagLePlusUtilise[]> => {
   const usages = await prismaClient.activitesTags.groupBy({

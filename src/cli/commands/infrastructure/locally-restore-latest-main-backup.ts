@@ -582,12 +582,12 @@ export const locallyRestoreLatestMainBackup = new Command(
       const groupedByDate = Map.groupBy(elligibleBackups, (backup) =>
         backup.created_at.slice(0, 10),
       )
-      const typeDeSauvegarde = (backup: ScalewayDatabaseBackup): string =>
-        backup.name.includes('_weekly_')
-          ? 'weekly'
-          : backup.name.includes('_daily_')
-            ? 'daily'
-            : 'hourly'
+      const typeDeSauvegarde = (backup: ScalewayDatabaseBackup): string => {
+        if (backup.name.includes('_weekly_')) {
+          return 'weekly'
+        }
+        return backup.name.includes('_daily_') ? 'daily' : 'hourly'
+      }
       const sortedDates = [...groupedByDate.keys()].sort().reverse()
       if (sortedDates.length > 0) {
         output(

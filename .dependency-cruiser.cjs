@@ -60,14 +60,17 @@ const PAQUET = (noms) => `node_modules/(?:${noms.join('|')})/`
 const cheminExact = (chemin) =>
   `^${chemin.replace(/[.()[\]$^+?*{}|\\]/g, (caractere) => (caractere === ']' ? '\\]' : `[${caractere}]`))}$`
 
-const cible = (nom) =>
-  nom.startsWith('node:')
-    ? `^(?:node:)?${nom.slice(5)}$`
-    : /^(?:libraries|configuration|features|generated|styles)\//.test(nom)
-      ? /[.][a-z]+$/.test(nom)
-        ? cheminExact(`src/${nom}`)
-        : `^src/${nom}/`
-      : `node_modules/${nom}/`
+const cibleDansSrc = (nom) =>
+  /[.][a-z]+$/.test(nom) ? cheminExact(`src/${nom}`) : `^src/${nom}/`
+
+const cible = (nom) => {
+  if (nom.startsWith('node:')) {
+    return `^(?:node:)?${nom.slice(5)}$`
+  }
+  return /^(?:libraries|configuration|features|generated|styles)\//.test(nom)
+    ? cibleDansSrc(nom)
+    : `node_modules/${nom}/`
+}
 
 const inverser = (table) =>
   Object.fromEntries(
@@ -580,6 +583,20 @@ const DOSSIERS_DES_TABLES = cles(DOSSIERS_ADMIS).map(
   (dossier) => `^src/features/${dossier}/`,
 )
 
+const suffixeDuSous = (sous, sousCapture) => {
+  if (sous) {
+    return `-${sous}`
+  }
+  return sousCapture ? '-autre' : ''
+}
+
+const dossierDuSous = (sous, sousCapture) => {
+  if (sousCapture) {
+    return '([^/]+)/'
+  }
+  return sous ? `${sous}/` : ''
+}
+
 const coucheGenerique = (couche, sous, autresSous) =>
   [
     { ability: false, chemin: '^src/features/([^/]+)/' },
@@ -596,11 +613,11 @@ const coucheGenerique = (couche, sous, autresSous) =>
         sous: sousCapture ? groupeDuSous : sous,
       }
       return {
-        name: `couche-${couche}${sous ? `-${sous}` : sousCapture ? '-autre' : ''}${ability ? '-d-une-ability' : '-d-une-feature'}`,
+        name: `couche-${couche}${suffixeDuSous(sous, sousCapture)}${ability ? '-d-une-ability' : '-d-une-feature'}`,
         severity: 'error',
         comment: `Ce que la couche ${couche}${sous ? `/${sous}` : ''} ${ability ? "d'une ability" : "d'une feature"} peut importer : ses couches voisines admises, son socle, et les lignes d'IMPORTS_ADMIS`,
         from: {
-          path: `${chemin}${couche}/${sousCapture ? '([^/]+)/' : sous ? `${sous}/` : ''}`,
+          path: `${chemin}${couche}/${dossierDuSous(sous, sousCapture)}`,
           pathNot: [
             TEST_DE_COMPOSITION,
             ...DOSSIERS_DES_TABLES,

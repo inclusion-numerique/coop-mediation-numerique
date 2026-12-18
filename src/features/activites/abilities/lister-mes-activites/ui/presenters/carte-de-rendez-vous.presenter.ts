@@ -19,6 +19,10 @@ export type CarteDeRendezVous = {
   readonly lien: string
 }
 
+const placesDuCollectif = (
+  places: RendezVousDeLaChronologie['places'],
+): string => (places === null ? '' : `(${numberToString(places)} places)`)
+
 const descriptionDe = ({
   motif,
   titre,
@@ -29,11 +33,7 @@ const descriptionDe = ({
   return [
     motif?.nom ?? '',
     collectif ? titre : '',
-    collectif
-      ? places === null
-        ? ''
-        : `(${numberToString(places)} places)`
-      : `avec ${participants.join(', ')}`,
+    collectif ? placesDuCollectif(places) : `avec ${participants.join(', ')}`,
   ]
     .filter(Boolean)
     .join(' ')

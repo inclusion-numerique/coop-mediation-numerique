@@ -3,15 +3,17 @@ import { paginate } from './fenetre-de-pages'
 
 type Parametres = Parameters<typeof paginate>[0]
 
+const numero = ({
+  number,
+  isCurrent,
+}: {
+  number: number
+  isCurrent: boolean
+}): string => (isCurrent ? `[${number}]` : `${number}`)
+
 const pagesAffichees = (parametres: Parametres): string =>
   paginate(parametres)
-    .pages.map((page) =>
-      'spacer' in page
-        ? page.spacer
-        : page.isCurrent
-          ? `[${page.number}]`
-          : `${page.number}`,
-    )
+    .pages.map((page) => ('spacer' in page ? page.spacer : numero(page)))
     .join(' ')
 
 describe('paginate', () => {

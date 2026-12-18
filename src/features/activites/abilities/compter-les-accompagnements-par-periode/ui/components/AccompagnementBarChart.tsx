@@ -14,6 +14,9 @@ import { pointsDuGraphique } from '../presenters/points-du-graphique.presenter'
 
 const GRADUATION = { fontSize: '0.75rem', fill: 'var(--text-mention-grey)' }
 
+const graduation = (valeur: number): string =>
+  valeur >= 1000 ? `${(valeur / 1000).toFixed(1)}k` : valeur.toString()
+
 const CustomTooltip = ({ active, payload, label }: TooltipContentProps) =>
   active &&
   payload &&
@@ -81,13 +84,7 @@ export const AccompagnementBarChart = ({
           allowDecimals={false}
           {...(isEmpty ? { domain: [0, 1] } : {})}
           tick={GRADUATION}
-          tickFormatter={(value) =>
-            isEmpty
-              ? ''
-              : value >= 1000
-                ? `${(value / 1000).toFixed(1)}k`
-                : value.toString()
-          }
+          tickFormatter={(value) => (isEmpty ? '' : graduation(value))}
         />
         {!isEmpty && <Tooltip content={CustomTooltip} />}
         <Bar

@@ -157,11 +157,11 @@ type ActionANoter = Extract<
   { readonly _tag: 'Relancer' | 'Avertir' | 'Reinitialiser' }
 >
 
+const RELANCE_DU_PALIER = { 7: 'J7', 30: 'J30', 60: 'J60' } as const
+
 export const relanceApres = (action: ActionANoter): Relance => {
   if (action._tag === 'Relancer') {
-    return Relance(
-      action.palier === 7 ? 'J7' : action.palier === 30 ? 'J30' : 'J60',
-    )
+    return Relance(RELANCE_DU_PALIER[action.palier])
   }
   if (action._tag === 'Avertir') {
     return Relance('AvertissementJ90')

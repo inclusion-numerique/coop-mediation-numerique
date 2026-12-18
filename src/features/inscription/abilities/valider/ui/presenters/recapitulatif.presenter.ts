@@ -19,6 +19,32 @@ type RecapitulatifConsulte<Lieu> = {
   readonly lieuxImportesLe: Date | null
 }
 
+const lienDeRetour = (
+  user: InscritDuRecapitulatif,
+): ReturnType<typeof cheminDeLEtape> | null => {
+  if (user.mediateur) {
+    return cheminDeLEtape('lieux-activite')
+  }
+  return user.profilInscription === 'Coordinateur'
+    ? cheminDeLEtape('choisir-role')
+    : null
+}
+
+const ROLES_DE_CONSEILLER_NUMERIQUE = {
+  ConseillerNumerique: 'ConseillerNumerique',
+  CoordinateurConseillerNumerique: 'CoordinateurConseillerNumerique',
+} as const
+
+const roleDeConseillerNumerique = (
+  profil: ProfilInscriptionValue | null,
+):
+  | (typeof ROLES_DE_CONSEILLER_NUMERIQUE)[keyof typeof ROLES_DE_CONSEILLER_NUMERIQUE]
+  | undefined =>
+  profil === 'ConseillerNumerique' ||
+  profil === 'CoordinateurConseillerNumerique'
+    ? ROLES_DE_CONSEILLER_NUMERIQUE[profil]
+    : undefined
+
 export const recapitulatifPresente = <Lieu>({
   user,
   employeuse,
@@ -36,20 +62,11 @@ export const recapitulatifPresente = <Lieu>({
   structureEmployeuse: employeuse ?? undefined,
   lieuxActivite,
   mediateursCoordonnesCount: nombreDeMediateursCoordonnes,
-  backHref: user.mediateur
-    ? cheminDeLEtape('lieux-activite')
-    : user.profilInscription === 'Coordinateur'
-      ? cheminDeLEtape('choisir-role')
-      : null,
+  backHref: lienDeRetour(user),
   mustAcceptCgu: !user.acceptationCgu,
   canCancelInscription:
     user.profilInscription !== 'CoordinateurConseillerNumerique',
-  conseillerNumeriqueRole:
-    user.profilInscription === 'ConseillerNumerique'
-      ? ('ConseillerNumerique' as const)
-      : user.profilInscription === 'CoordinateurConseillerNumerique'
-        ? ('CoordinateurConseillerNumerique' as const)
-        : undefined,
+  conseillerNumeriqueRole: roleDeConseillerNumerique(user.profilInscription),
   showConseillerNumeriqueSupportLink:
     user.profilInscription === 'CoordinateurConseillerNumerique',
   showInscriptionSteps:

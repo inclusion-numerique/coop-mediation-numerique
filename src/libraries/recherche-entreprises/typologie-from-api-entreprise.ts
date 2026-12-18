@@ -37,8 +37,12 @@ const TYPOLOGIE_PAR_NATURE_JURIDIQUE = new Map<string, TypologieAnnuaire>([
 
 const typologieParComplement = (
   complements: CaracteristiquesDeLUniteLegale['complements'],
-): TypologieAnnuaire | null =>
-  complements?.est_ess ? 'ESS' : complements?.est_siae ? 'ACIPHC' : null
+): TypologieAnnuaire | null => {
+  if (complements?.est_ess) {
+    return 'ESS'
+  }
+  return complements?.est_siae ? 'ACIPHC' : null
+}
 
 export const getTypologieFromApiEntreprise = ({
   nature_juridique,
