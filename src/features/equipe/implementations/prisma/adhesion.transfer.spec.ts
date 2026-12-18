@@ -36,4 +36,8 @@ describe('transfert d’une adhésion', () => {
   ])('fait l’aller-retour : %s', (_, adhesion) => {
     expect(toAdhesion(fromAdhesion(adhesion))).toEqual(adhesion)
   })
+
+  it('écrit une adhésion active sans date de suppression', () => {
+    expect(fromAdhesion(adhesionActive).suppression).toBeNull()
+  })
 })
