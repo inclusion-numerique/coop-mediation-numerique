@@ -175,7 +175,8 @@ export const thematiquesDe = (
   }
   const enDouble =
     !sansDoublon(thematiques.mediation) ||
-    !sansDoublon(thematiques.demarche?.thematiques ?? [])
+    (thematiques.demarche !== null &&
+      !sansDoublon(thematiques.demarche.thematiques))
   return enDouble ? failure(ThematiqueEnDouble()) : success(thematiques)
 }
 

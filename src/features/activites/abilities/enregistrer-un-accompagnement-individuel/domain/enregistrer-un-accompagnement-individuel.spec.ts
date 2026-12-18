@@ -54,6 +54,8 @@ type Cas = {
   >
 }
 
+const ecritureInattendue = new Error('Écriture inattendue')
+
 const maintenant = new Date('2026-11-10T08:00:00Z')
 
 const nouvelId = ActiviteId('a0000000-0000-4000-8000-000000000001')
@@ -281,8 +283,8 @@ describe('enregistrer un accompagnement individuel', () => {
       }),
     },
     {
-      cas: 'crée l’accompagnement anonyme sous un nouvel identifiant',
-      ports,
+      cas: 'crée l’accompagnement anonyme sous un nouvel identifiant, sans rien modifier',
+      ports: { ...ports, modifier: () => Promise.reject(ecritureInattendue) },
       entree: { saisie, mediateurId },
       attendu: success({
         ecriture: { _tag: 'Creation', activite: accompagnement },
@@ -290,8 +292,30 @@ describe('enregistrer un accompagnement individuel', () => {
       }),
     },
     {
-      cas: 'modifie l’accompagnement sous son identifiant, à sa date de création',
-      ports,
+      cas: 'ne cherche aucun bénéficiaire suivi pour un accompagnement anonyme',
+      ports: { ...ports, beneficiaireDuMediateur: async () => null },
+      entree: { saisie, mediateurId },
+      attendu: success({
+        ecriture: { _tag: 'Creation', activite: accompagnement },
+        rendezVousHonore: null,
+      }),
+    },
+    {
+      cas: 'ne vérifie ni n’honore aucun rendez-vous pour un accompagnement qui n’en est pas issu',
+      ports: {
+        ...ports,
+        rendezVousDUnAutreMediateur: async () => true,
+        marquerLeRendezVousHonore: () => Promise.reject(ecritureInattendue),
+      },
+      entree: { saisie, mediateurId },
+      attendu: success({
+        ecriture: { _tag: 'Creation', activite: accompagnement },
+        rendezVousHonore: null,
+      }),
+    },
+    {
+      cas: 'modifie l’accompagnement sous son identifiant, à sa date de création, sans rien créer',
+      ports: { ...ports, creer: () => Promise.reject(ecritureInattendue) },
       entree: { saisie: enModification, mediateurId },
       attendu: success({
         ecriture: {
@@ -432,5 +456,14 @@ describe('enregistrer un accompagnement individuel', () => {
         maintenant,
       }),
     ).toEqual(attendu)
+  })
+
+  it('laisse remonter l’échec de l’écriture de l’accompagnement', async () => {
+    await expect(
+      enregistrerUnAccompagnementIndividuel({
+        ...ports,
+        creer: () => Promise.reject(ecritureInattendue),
+      })({ saisie, mediateurId, maintenant }),
+    ).rejects.toBe(ecritureInattendue)
   })
 })

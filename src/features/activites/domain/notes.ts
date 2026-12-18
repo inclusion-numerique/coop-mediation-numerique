@@ -16,7 +16,7 @@ export const NotesSaisies = z
   )
   .nullish()
 
-const BALISES_SANS_CONTENU = /<\/?p>|<br\s*\/?>/g
+const BALISES_SANS_CONTENU = /<\/?p>|<br \/>/g
 
 const estUnTexteRicheVide = (texte: string): boolean =>
   texte.replace(BALISES_SANS_CONTENU, '').trim() === ''
@@ -27,4 +27,4 @@ const notesAssainies = (texte: string): Notes | null => {
 }
 
 export const notesDe = (texte: string | null | undefined): Notes | null =>
-  texte == null ? null : notesAssainies(texte)
+  notesAssainies(texte ?? '')

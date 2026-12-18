@@ -288,4 +288,39 @@ describe('exporter mes accompagnements', () => {
       }),
     ).toEqual(attendu)
   })
+
+  it('ne marque pas comme ancien un membre qui a quitté une seule de ses équipes', async () => {
+    expect(
+      await exporterMesAccompagnements({
+        ...ports,
+        mediateursLus: async () => [
+          {
+            mediateurId: membre,
+            nom: NomDeFiltre('Grace Hopper'),
+            appartenances: [
+              { suppression: new Date('2026-03-06T00:00:00.000Z') },
+              { suppression: null },
+            ],
+          },
+        ],
+      })({
+        demandeur: coordinateurSeul,
+        criteres: { ...CRITERES_VIDES, mediateurs: [membre] },
+      }),
+    ).toEqual(
+      exportDe(
+        {
+          ...sansNom,
+          mediateurs: [
+            {
+              mediateurId: membre,
+              nom: NomDeFiltre('Grace Hopper'),
+              ancien: false,
+            },
+          ],
+        },
+        { personnel: false, source: true },
+      ),
+    )
+  })
 })

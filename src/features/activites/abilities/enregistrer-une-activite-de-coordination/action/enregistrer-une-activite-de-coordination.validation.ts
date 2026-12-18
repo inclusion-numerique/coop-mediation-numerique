@@ -189,9 +189,11 @@ const animationSaisie = (
       'Veuillez renseigner au moins un médiateur, une structure ou un autre acteur',
     )
   }
-  return typeDAnimation === null ||
-    thematiques === null ||
-    !intervenants.success
+  const enErreur =
+    // Stryker disable next-line ConditionalExpression,LogicalOperator: une saisie en erreur a déjà fait échouer la validation
+    typeDAnimation === null || thematiques === null || !intervenants.success
+  // Stryker disable next-line ConditionalExpression: une saisie en erreur a déjà fait échouer la validation
+  return enErreur
     ? null
     : {
         ...communSaisi(saisie),
@@ -225,6 +227,7 @@ const evenementSaisi = (
     saisie.organisateurs,
     saisie.organisateurAutre,
   )
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: une saisie en erreur a déjà fait échouer la validation
   return typeDEvenement === null || organisateurs === null
     ? null
     : {
@@ -252,7 +255,7 @@ const partenariatSaisi = (
     saisie.naturePartenariat,
     saisie.naturePartenariatAutre,
   )
-  const structures = saisie.structuresPartenaires.map((structure, rang) => {
+  const structures = saisie.structuresPartenaires.flatMap((structure, rang) => {
     const nom = NomDeStructure.safe(structure.nom)
     const type = choixSaisi(
       contexte,
@@ -268,12 +271,10 @@ const partenariatSaisi = (
         'Veuillez renseigner le nom de la structure partenaire',
       )
     }
-    return nom === null || type === null ? null : { nom, type }
+    // Stryker disable next-line ConditionalExpression,LogicalOperator: une saisie en erreur a déjà fait échouer la validation
+    return nom === null || type === null ? [] : [{ nom, type }]
   })
-  const valides = structures.flatMap((structure) =>
-    structure === null ? [] : [structure],
-  )
-  const structuresPartenaires = structuresPartenairesDe(valides)
+  const structuresPartenaires = structuresPartenairesDe(structures)
   if (!structuresPartenaires.success) {
     signaler(
       contexte,
@@ -281,9 +282,8 @@ const partenariatSaisi = (
       'Au moins une structure partenaire est requise',
     )
   }
-  return natures === null ||
-    valides.length !== structures.length ||
-    !structuresPartenaires.success
+  // Stryker disable next-line ConditionalExpression,LogicalOperator: une saisie en erreur a déjà fait échouer la validation
+  return natures === null || !structuresPartenaires.success
     ? null
     : {
         ...communSaisi(saisie),

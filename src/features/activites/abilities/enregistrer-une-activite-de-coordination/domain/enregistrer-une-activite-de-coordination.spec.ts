@@ -69,6 +69,8 @@ const ports: EnregistrerUneActiviteDeCoordinationPorts = {
   modifier: async () => undefined,
 }
 
+const ecritureInattendue = new Error('Écriture inattendue')
+
 const typeDEvenement = {
   _tag: 'Liste',
   valeur: TypeDEvenement('NecLocal'),
@@ -152,14 +154,14 @@ describe('enregistrer une activité de coordination', () => {
       attendu: failure(DateTropLointaine(DateDActivite('2028-11-10'))),
     },
     {
-      cas: 'crée l’activité taguée sous un nouvel identifiant',
-      ports,
+      cas: 'crée l’activité taguée sous un nouvel identifiant, sans rien modifier',
+      ports: { ...ports, modifier: () => Promise.reject(ecritureInattendue) },
       entree: { saisie, coordinateurId },
       attendu: success({ _tag: 'Creation', activite: evenement }),
     },
     {
-      cas: 'modifie l’activité sous son identifiant, à sa date de création',
-      ports,
+      cas: 'modifie l’activité sous son identifiant, à sa date de création, sans rien créer',
+      ports: { ...ports, creer: () => Promise.reject(ecritureInattendue) },
       entree: { saisie: enModification, coordinateurId },
       attendu: success({
         _tag: 'Modification',
