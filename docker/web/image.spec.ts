@@ -40,6 +40,7 @@ describe("Image de l'application", () => {
         DATABASE_URL: 'postgresql://localhost/image-test',
         ENTREPOT_DATABASE_URL: '',
         ENTREPOT_BASTION_HOST: '',
+        BASE_URL: '',
         DATABASE_CA: '',
         ENTREPOT_DATABASE_CA: '',
       })
