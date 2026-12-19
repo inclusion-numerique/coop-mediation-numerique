@@ -16,12 +16,22 @@ const optionsAvec = (
     },
     garantirLeRoleCoordinateur: aucuneAction,
     importerLEmployeuseProConnect: aucuneAction,
-    synchroniserLaPersonne: aucuneAction as never,
+    synchroniserLaPersonne: aucuneAction,
     empreinteDuJeton: (jeton) => jeton,
     garderLIdToken: aucuneAction,
     enregistrerLaDerniereConnexion,
     signaler,
   })
+
+const signaleurQuiGarde = () => {
+  const signalees: unknown[] = []
+  return {
+    signalees,
+    signaler: (error: unknown) => {
+      signalees.push(error)
+    },
+  }
+}
 
 const connexionDe = (id: string, isNewUser: boolean) => ({
   user: { id },
@@ -51,17 +61,21 @@ describe('événement de connexion de NextAuth', () => {
     ).toEqual(['compte-existant'])
   })
 
+  it('ne signale aucune erreur à la première connexion', async () => {
+    const { signalees, signaler } = signaleurQuiGarde()
+    const options = optionsAvec(aucuneAction, signaler)
+
+    await options.events?.signIn?.(connexionDe('compte-cree', true))
+
+    expect(signalees).toEqual([])
+  })
+
   it('signale l’erreur quand l’enregistrement échoue', async () => {
-    const signalees: unknown[] = []
+    const { signalees, signaler } = signaleurQuiGarde()
     const echec = new Error('base indisponible')
-    const options = optionsAvec(
-      async () => {
-        throw echec
-      },
-      (error) => {
-        signalees.push(error)
-      },
-    )
+    const options = optionsAvec(async () => {
+      throw echec
+    }, signaler)
 
     await options.events?.signIn?.(connexionDe('compte', true))
 
