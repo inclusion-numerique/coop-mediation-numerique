@@ -6,6 +6,7 @@ import {
   politiqueEnRapport,
   servicesDeLaPolitique,
 } from '@/configuration/nextjs/politique-de-securite'
+import { reponseAuHttp } from '@/configuration/nextjs/refus-du-http'
 import {
   ENTETE_DE_L_IDENTIFIANT_DE_REQUETE,
   identifiantDeRequete,
@@ -25,19 +26,6 @@ const shouldRedirectToHttps = ({
   !isCI &&
   // We redirect if protocol is not secure https
   forwardedProto === 'http'
-
-const redirectToHttps = ({
-  httpsBase,
-  requestUrl,
-}: {
-  httpsBase: string
-  requestUrl: URL
-}) => {
-  const path = `${requestUrl.pathname}${requestUrl.search}`
-  const redirectTo = `${httpsBase}${path}`
-
-  return NextResponse.redirect(redirectTo, { status: 308 })
-}
 
 const shouldRedirectToBaseDomain = ({
   baseUrl,
@@ -108,7 +96,7 @@ const proxy = (request: NextRequest) => {
     const httpsBase = `https://${requestHost ?? ''}`
     const requestUrl = new URL(request.url)
 
-    return redirectToHttps({
+    return reponseAuHttp({
       httpsBase,
       requestUrl,
     })
