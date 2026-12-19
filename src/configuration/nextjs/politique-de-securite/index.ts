@@ -1,3 +1,4 @@
+export { avecLesEntetesDeSecurite } from './entetes-de-securite'
 export {
   ENTETE_DU_NONCE,
   pointsDeRapport,
