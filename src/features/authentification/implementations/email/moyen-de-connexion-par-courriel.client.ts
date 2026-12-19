@@ -27,7 +27,6 @@ export const moyenDeConnexionParCourriel = {
     ({
       garantirLeRoleCoordinateur,
       enregistrerLesDonneesDeLUtilisateur,
-      enregistrerLaDerniereConnexion,
     }: {
       garantirLeRoleCoordinateur: (userId: string) => Promise<unknown>
       enregistrerLesDonneesDeLUtilisateur: (donnees: {
@@ -36,9 +35,6 @@ export const moyenDeConnexionParCourriel = {
         lastName: string
         phone: string | null
         siret: string | null
-      }) => Promise<void>
-      enregistrerLaDerniereConnexion: (connexion: {
-        userId: string
       }) => Promise<void>
     }): CallbacksOptions['signIn'] =>
     async (params) => {
@@ -79,11 +75,6 @@ export const moyenDeConnexionParCourriel = {
         signaler(error)
       })
 
-      enregistrerLaDerniereConnexion({ userId: params.user.id }).catch(
-        (error) => {
-          signaler(error)
-        },
-      )
       return true
     },
   affichage,
