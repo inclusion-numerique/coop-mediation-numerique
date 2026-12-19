@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import { environnementServeur } from '@/configuration/environnement/serveur'
 import {
+  avecLesEntetesDeSecurite,
   ENTETE_DU_NONCE,
   pointsDeRapport,
   politiqueEnRapport,
@@ -36,7 +37,9 @@ const redirectToHttps = ({
   const path = `${requestUrl.pathname}${requestUrl.search}`
   const redirectTo = `${httpsBase}${path}`
 
-  return NextResponse.redirect(redirectTo, { status: 308 })
+  return avecLesEntetesDeSecurite(
+    NextResponse.redirect(redirectTo, { status: 308 }),
+  )
 }
 
 const shouldRedirectToBaseDomain = ({
@@ -64,7 +67,9 @@ const redirectToBaseDomain = ({
     `Secondary domain request ${requestHost} - Redirecting to base domain ${redirectTo}`,
   )
 
-  return NextResponse.redirect(redirectTo, { status: 308 })
+  return avecLesEntetesDeSecurite(
+    NextResponse.redirect(redirectTo, { status: 308 }),
+  )
 }
 
 const ENTETES_POSES_PAR_LE_PROXY = [
@@ -155,23 +160,13 @@ const proxy = (request: NextRequest) => {
     response.headers.append('Access-Control-Allow-Origin', '*')
   }
 
-  response.headers.append('X-Frame-Options', 'DENY')
-  response.headers.append('X-Content-Type-Options', 'nosniff')
-  response.headers.append('X-XSS-Protection', '1; mode=block')
-  response.headers.append('Referrer-Policy', 'strict-origin-when-cross-origin')
-  response.headers.append(
-    'Permissions-Policy',
-    'camera=(), microphone=(), payment=(), usb=(), geolocation=(self)',
-  )
-  response.headers.append('Strict-Transport-Security', 'max-age=63072000')
-
   response.headers.append('Content-Security-Policy-Report-Only', enRapport)
 
   if (rapports !== null) {
     response.headers.append('Reporting-Endpoints', rapports)
   }
 
-  return response
+  return avecLesEntetesDeSecurite(response)
 }
 
 export default proxy
