@@ -1,5 +1,4 @@
 import type { AuthOptions, CallbacksOptions } from 'next-auth'
-import { enregistrerLaDerniereConnexion } from '@/features/authentification/implementations/prisma/derniere-connexion.mutation'
 import { enregistrerLesDonneesDeLUtilisateur } from '@/features/authentification/implementations/prisma/donnees-de-l-utilisateur.mutation'
 import { nextAuthAdapter } from '@/features/authentification/implementations/prisma/next-auth.adapter'
 import type { SynchroniserLaPersonne } from '@/features/authentification/implementations/prisma/synchroniser-la-personne.mutation'
@@ -15,7 +14,6 @@ type ServicesDeLaConnexion = {
     typeof enregistrerLesDonneesDeLUtilisateur
   >
   garderLIdToken: (idToken: string) => Promise<void>
-  enregistrerLaDerniereConnexion: typeof enregistrerLaDerniereConnexion
 }
 
 type MoyenDeConnexion = {
@@ -32,6 +30,8 @@ export const nextAuthOptions = ({
   synchroniserLaPersonne,
   empreinteDuJeton,
   garderLIdToken,
+  enregistrerLaDerniereConnexion,
+  signaler,
 }: {
   moyenDeConnexion: MoyenDeConnexion
   garantirLeRoleCoordinateur: (userId: string) => Promise<unknown>
@@ -42,6 +42,10 @@ export const nextAuthOptions = ({
   synchroniserLaPersonne: SynchroniserLaPersonne
   empreinteDuJeton: (jeton: string) => string
   garderLIdToken: (idToken: string) => Promise<void>
+  enregistrerLaDerniereConnexion: (connexion: {
+    userId: string
+  }) => Promise<void>
+  signaler: (error: unknown) => void
 }): AuthOptions => ({
   adapter: nextAuthAdapter({
     synchroniserLaPersonne,
@@ -55,6 +59,15 @@ export const nextAuthOptions = ({
     verifyRequest: '/connexion/verification',
   },
   providers: moyenDeConnexion.fournisseurs(),
+  events: {
+    signIn: async ({ user }) => {
+      await enregistrerLaDerniereConnexion({ userId: user.id }).catch(
+        (error: unknown) => {
+          signaler(error)
+        },
+      )
+    },
+  },
   callbacks: {
     signIn: moyenDeConnexion.aLaConnexion({
       garantirLeRoleCoordinateur,
@@ -63,7 +76,6 @@ export const nextAuthOptions = ({
         synchroniserLaPersonne,
       ),
       garderLIdToken,
-      enregistrerLaDerniereConnexion,
     }),
     session: ({ session, user }) => {
       if (session.user) {
