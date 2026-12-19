@@ -19,9 +19,9 @@ jeton volé gardait son pouvoir très longtemps.
 Les références du domaine demandent des durées bien plus courtes pour une
 application qui manipule des données personnelles : l'OWASP recommande de
 quinze à trente minutes d'inactivité et quatre à huit heures au plus, et le
-niveau AAL2 du NIST demande une réauthentification après vingt-quatre heures au
-plus et après une heure d'inactivité. La recommandation R12 de l'ANSSI demande
-une durée adaptée au cas d'usage, sans chiffre.
+niveau AAL2 du NIST (SP 800-63B-4) demande une réauthentification après
+vingt-quatre heures au plus et après une heure d'inactivité. La recommandation
+R12 de l'ANSSI demande une durée adaptée au cas d'usage, sans chiffre.
 
 Ces durées sont conçues pour des applications utilisées en continu. Les
 personnes qui utilisent la plateforme sont des médiatrices et des médiateurs
@@ -46,7 +46,9 @@ authentification fédérée qui ne demande pas de mot de passe à retaper.
 
 ## Decision Outcome
 
-Option retenue : « Quatre jours d'inactivité et quatorze jours au plus ». Une
+Option retenue : « Quatre jours d'inactivité et quatorze jours au plus »,
+parce qu'elle borne la durée d'une session sans obliger à se reconnecter les
+personnes qui consultent la plateforme par séquences espacées. Une
 session expire quatre jours après sa dernière activité, et au plus quatorze
 jours après son ouverture, même si la personne l'utilise sans interruption.
 La règle vaut pour toutes les personnes, administrateurs compris.
@@ -66,8 +68,8 @@ ne survit à la fermeture du compte qui l'a ouverte.
 
 ### L'écart aux références est assumé
 
-Les durées retenues sont plus longues que celles de l'OWASP, du NIST et de
-l'ANSSI. L'écart est un choix : des durées de l'ordre de l'heure obligeraient
+Les durées retenues sont plus longues que celles de l'OWASP et du NIST.
+L'écart est un choix : des durées de l'ordre de l'heure obligeraient
 des personnes qui consultent la plateforme à plusieurs jours d'écart à se
 reconnecter à chaque fois, sans que la sécurité y gagne tant que les
 compensations suivantes tiennent.
@@ -133,7 +135,7 @@ utilisateurs.
 ### Références
 
 - [OWASP, Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
-- [NIST SP 800-63B, Authenticator Assurance Level 2](https://pages.nist.gov/800-63-3/sp800-63b.html)
+- [NIST SP 800-63B-4, Authenticator Assurance Level 2](https://pages.nist.gov/800-63-4/sp800-63b.html)
 - [ANSSI, publications et recommandations](https://cyber.gouv.fr/publications)
 
 ### Historique
