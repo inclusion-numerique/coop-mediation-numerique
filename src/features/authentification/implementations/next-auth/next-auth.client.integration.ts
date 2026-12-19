@@ -13,7 +13,7 @@ const options = nextAuthOptions({
   },
   garantirLeRoleCoordinateur: aucuneAction,
   importerLEmployeuseProConnect: aucuneAction,
-  synchroniserLaPersonne: aucuneAction as never,
+  synchroniserLaPersonne: aucuneAction,
   empreinteDuJeton: (jeton) => jeton,
   garderLIdToken: aucuneAction,
   enregistrerLaDerniereConnexion,
