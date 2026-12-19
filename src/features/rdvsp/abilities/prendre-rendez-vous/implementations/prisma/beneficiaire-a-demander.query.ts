@@ -13,9 +13,12 @@ import {
 } from '../../domain/beneficiaire-cible'
 import type { BeneficiaireADemander } from '../../domain/ports'
 
-export const beneficiaireADemander: BeneficiaireADemander = async (id) => {
+export const beneficiaireADemander: BeneficiaireADemander = async ({
+  id,
+  mediateurId,
+}) => {
   const row = await prismaClient.beneficiaire.findUnique({
-    where: { id },
+    where: { id, mediateurId },
     select: {
       id: true,
       mediateurId: true,

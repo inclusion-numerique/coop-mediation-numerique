@@ -2,11 +2,13 @@ import type {
   DescriptionDuTag,
   LireUnTagActif,
   NomDuTag,
+  Portee,
   TagId,
 } from '../../../domain'
 
 export type EnregistrerLaModification = (modification: {
   readonly tagId: TagId
+  readonly portee: Portee
   readonly nom: NomDuTag
   readonly description: DescriptionDuTag | null
 }) => Promise<void>
