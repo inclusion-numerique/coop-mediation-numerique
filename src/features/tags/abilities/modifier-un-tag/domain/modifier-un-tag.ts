@@ -30,7 +30,7 @@ export const modifierUnTag =
     if (tag === null) return failure(TagIntrouvable())
     if (!peutGerer(acteur)(tag.portee)) return failure(ActionNonAutorisee())
 
-    await enregistrer({ tagId, nom, description })
+    await enregistrer({ tagId, portee: tag.portee, nom, description })
 
     return success({ ...tag, nom, description })
   }

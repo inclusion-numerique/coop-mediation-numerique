@@ -85,7 +85,7 @@ export const rendezVousDUnAutreMediateur: RendezVousDUnAutreMediateur = async ({
   (await prismaClient.rdv.count({
     where: {
       id: rdvId,
-      rdvAccount: { user: { mediateur: { id: { not: mediateurId } } } },
+      NOT: { rdvAccount: { user: { mediateur: { id: mediateurId } } } },
     },
   })) > 0
 

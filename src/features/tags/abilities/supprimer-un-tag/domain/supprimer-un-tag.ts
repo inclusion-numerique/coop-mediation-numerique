@@ -24,7 +24,7 @@ export const supprimerUnTag =
     if (tag === null) return failure(TagIntrouvable())
     if (!peutGerer(acteur)(tag.portee)) return failure(ActionNonAutorisee())
 
-    await effacer(tag.id)
+    await effacer({ tagId: tag.id, portee: tag.portee })
 
     return success(tag)
   }

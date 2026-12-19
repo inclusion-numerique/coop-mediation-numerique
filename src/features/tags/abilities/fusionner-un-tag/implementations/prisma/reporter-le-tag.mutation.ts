@@ -1,11 +1,27 @@
 import { prismaClient } from '@/configuration/prisma'
+import { porteeFromDomain } from '@/features/tags/implementations/prisma/tag.transfer'
 import type { ReporterLeTag } from '../../domain/ports'
 
 export const reporterLeTag: ReporterLeTag = async ({
   sourceId,
   destinationId,
+  sourcePortee,
+  destinationPortee,
 }) => {
+  const source = porteeFromDomain(sourcePortee)
+  const destination = porteeFromDomain(destinationPortee)
+
   await prismaClient.$transaction(async (transaction) => {
+    const tagsConcernes = await transaction.tag.count({
+      where: {
+        OR: [
+          { id: sourceId, ...source },
+          { id: destinationId, ...destination },
+        ],
+      },
+    })
+    if (tagsConcernes !== 2) return
+
     const activites = await transaction.activitesTags.findMany({
       where: { tagId: sourceId },
       select: { activiteId: true },
@@ -35,6 +51,6 @@ export const reporterLeTag: ReporterLeTag = async ({
       where: { tagId: sourceId },
     })
 
-    await transaction.tag.delete({ where: { id: sourceId } })
+    await transaction.tag.deleteMany({ where: { id: sourceId, ...source } })
   })
 }
