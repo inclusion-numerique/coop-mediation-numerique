@@ -4,15 +4,17 @@ const estUneRouteDeLApi = (chemin: string) =>
   chemin === RACINE_DE_L_API || chemin.startsWith(`${RACINE_DE_L_API}/`)
 
 export const reponseAuHttp = ({
-  httpsBase,
+  headers,
   requestUrl,
 }: {
-  httpsBase: string
+  headers: Headers
   requestUrl: URL
 }) =>
-  estUneRouteDeLApi(requestUrl.pathname)
-    ? new Response(null, { status: 426 })
-    : Response.redirect(
-        `${httpsBase}${requestUrl.pathname}${requestUrl.search}`,
-        308,
-      )
+  headers.get('X-Forwarded-Proto') !== 'http'
+    ? undefined
+    : estUneRouteDeLApi(requestUrl.pathname)
+      ? new Response(null, { status: 426 })
+      : Response.redirect(
+          `https://${headers.get('host') ?? ''}${requestUrl.pathname}${requestUrl.search}`,
+          308,
+        )
