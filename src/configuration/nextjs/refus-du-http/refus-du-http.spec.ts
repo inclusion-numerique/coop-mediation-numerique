@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { avecLesEntetesDeSecurite } from '../politique-de-securite'
 import { reponseAuHttp } from './refus-du-http'
 
 const reponseDe = (adresse: string, protocole: string | null) =>
@@ -63,5 +64,22 @@ describe('réponse à une requête arrivée en HTTP', () => {
 
   it('laisse passer une page en HTTPS', () => {
     expect(reponseDe('https://coop.example.fr/coop', 'https')).toBeUndefined()
+  })
+
+  it('accepte les en-têtes de sécurité sur la redirection', () => {
+    expect(
+      avecLesEntetesDeSecurite(
+        reponseDe('http://coop.example.fr/coop', 'http') ?? new Response(),
+      ).headers.get('Strict-Transport-Security'),
+    ).toBe('max-age=63072000')
+  })
+
+  it("accepte les en-têtes de sécurité sur le refus de l'API", () => {
+    expect(
+      avecLesEntetesDeSecurite(
+        reponseDe('http://coop.example.fr/api/v1/health', 'http') ??
+          new Response(),
+      ).headers.get('X-Content-Type-Options'),
+    ).toBe('nosniff')
   })
 })
