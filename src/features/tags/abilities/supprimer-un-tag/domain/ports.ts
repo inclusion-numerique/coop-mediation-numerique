@@ -1,6 +1,9 @@
-import type { LireUnTagActif, TagId } from '../../../domain'
+import type { LireUnTagActif, Portee, TagId } from '../../../domain'
 
-export type EffacerUnTag = (tagId: TagId) => Promise<void>
+export type EffacerUnTag = (tag: {
+  readonly tagId: TagId
+  readonly portee: Portee
+}) => Promise<void>
 
 export type SupprimerUnTagPorts = {
   readonly lireUnTagActif: LireUnTagActif

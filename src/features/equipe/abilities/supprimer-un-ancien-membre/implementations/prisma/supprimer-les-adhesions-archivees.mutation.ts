@@ -6,6 +6,8 @@ export const supprimerLesAdhesionsArchivees: SupprimerLesAdhesionsArchivees =
     await prismaClient.mediateurCoordonne.deleteMany({
       where: {
         id: { in: adhesions.map(({ id }) => id) },
+        mediateurId,
+        coordinateurId,
         suppression: { not: null },
       },
     })

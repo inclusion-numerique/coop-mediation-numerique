@@ -6,7 +6,11 @@ export const enregistrerLeDepart: EnregistrerLeDepart = async ({
   auteurId,
 }) => {
   await prismaClient.mediateurCoordonne.update({
-    where: { id: adhesion.id },
+    where: {
+      id: adhesion.id,
+      mediateurId: adhesion.mediateurId,
+      coordinateurId: adhesion.coordinateurId,
+    },
     data: {
       suppression: adhesion.archiveeLe,
       modification: adhesion.archiveeLe,

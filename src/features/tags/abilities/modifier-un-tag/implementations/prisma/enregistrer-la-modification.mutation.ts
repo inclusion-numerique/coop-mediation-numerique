@@ -8,15 +8,8 @@ export const enregistrerLaModification: EnregistrerLaModification = async ({
   nom,
   description,
 }) => {
-  const { mediateurId, coordinateurId, departement } = porteeFromDomain(portee)
   await prismaClient.tag.updateMany({
-    where: {
-      id: tagId,
-      suppression: null,
-      mediateurId,
-      coordinateurId,
-      departement,
-    },
+    where: { id: tagId, suppression: null, ...porteeFromDomain(portee) },
     data: { nom, description, modification: new Date() },
   })
 }
