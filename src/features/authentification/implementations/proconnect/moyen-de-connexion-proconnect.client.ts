@@ -28,7 +28,6 @@ export const moyenDeConnexionProConnect = {
       importerLEmployeuseProConnect,
       enregistrerLesDonneesDeLUtilisateur,
       garderLIdToken,
-      enregistrerLaDerniereConnexion,
     }: {
       garantirLeRoleCoordinateur: (userId: string) => Promise<unknown>
       importerLEmployeuseProConnect: (input: {
@@ -43,9 +42,6 @@ export const moyenDeConnexionProConnect = {
         siret: string | null
       }) => Promise<void>
       garderLIdToken: (idToken: string) => Promise<void>
-      enregistrerLaDerniereConnexion: (connexion: {
-        userId: string
-      }) => Promise<void>
     }): CallbacksOptions['signIn'] =>
     async (params) => {
       const lu = lireLaConnexionProConnect(params)
@@ -88,9 +84,6 @@ export const moyenDeConnexionProConnect = {
           signaler(error)
         })
 
-      enregistrerLaDerniereConnexion({ userId: user.id }).catch((error) => {
-        signaler(error)
-      })
       return true
     },
   affichage,

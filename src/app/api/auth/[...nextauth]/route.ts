@@ -3,9 +3,11 @@ import type { NextRequest } from 'next/server'
 import NextAuth from 'next-auth'
 import { geocoder } from '@/configuration/ban'
 import { connexionParProConnect } from '@/configuration/projet/serveur'
+import { signaler } from '@/configuration/telemetry/serveur'
 import { empreinteDuJeton } from '@/features/authentification/implementations/crypto/empreinte-du-jeton.adapter'
 import { moyenDeConnexionParCourriel } from '@/features/authentification/implementations/email/moyen-de-connexion-par-courriel.client'
 import { nextAuthOptions } from '@/features/authentification/implementations/next-auth/next-auth.client'
+import { enregistrerLaDerniereConnexion } from '@/features/authentification/implementations/prisma/derniere-connexion.mutation'
 import {
   cookieDeLIdToken,
   ID_TOKEN,
@@ -73,6 +75,8 @@ const options = nextAuthOptions({
   },
   synchroniserLaPersonne: synchroniserPersonne,
   empreinteDuJeton,
+  enregistrerLaDerniereConnexion,
+  signaler,
   garderLIdToken: async (idToken) => {
     ;(await cookies()).set(ID_TOKEN, idToken, cookieDeLIdToken())
   },
