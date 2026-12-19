@@ -106,6 +106,7 @@ describe('durée de vie d’une session', () => {
   const sessionTropAncienne = v4()
   const sessionTropAncienneMaisActive = v4()
   const ouvertureRecente = new Date(Date.now() - 3 * JOUR)
+  const expiresProlongee = new Date(Date.now() + 4 * JOUR)
   const ouvertureTropAncienne = new Date(Date.now() - 15 * JOUR)
 
   const dans = (jours: number) => new Date(Date.now() + jours * JOUR)
@@ -123,7 +124,7 @@ describe('durée de vie d’une session', () => {
     })
     await Promise.all(
       [
-        { sessionToken: sessionRecente, expires: dans(4) },
+        { sessionToken: sessionRecente, expires: dans(2) },
         { sessionToken: sessionSansActivite, expires: dans(-1) },
         { sessionToken: sessionTropAncienne, expires: dans(4) },
         { sessionToken: sessionTropAncienneMaisActive, expires: dans(4) },
@@ -147,7 +148,7 @@ describe('durée de vie d’une session', () => {
     await adapter.getSessionAndUser(sessionTropAncienne)
     await adapter.updateSession({
       sessionToken: sessionRecente,
-      expires: dans(4),
+      expires: expiresProlongee,
     })
   })
 
@@ -177,6 +178,16 @@ describe('durée de vie d’une session', () => {
         where: { sessionToken: empreinteDuJeton(sessionTropAncienne) },
       }),
     ).toBe(0)
+  })
+
+  it('une session active depuis moins de 4 jours est prolongée', async () => {
+    expect(
+      (
+        await prismaClient.session.findFirstOrThrow({
+          where: { sessionToken: empreinteDuJeton(sessionRecente) },
+        })
+      ).expires,
+    ).toEqual(expiresProlongee)
   })
 
   it('prolonger une session active ne repousse pas sa date d’ouverture', async () => {

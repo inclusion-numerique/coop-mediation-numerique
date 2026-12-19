@@ -17,11 +17,11 @@ personne revenait au moins une fois par mois, et un poste laissé ouvert ou un
 jeton volé gardait son pouvoir très longtemps.
 
 Les références du domaine demandent des durées bien plus courtes pour une
-application qui manipule des données personnelles : l'OWASP recommande une
-inactivité de quelques minutes à une demi-heure selon le risque, et le niveau
-AAL2 du NIST demande une réauthentification après douze heures au plus et après
-trente minutes d'inactivité. L'ANSSI demande elle aussi de borner la durée des
-sessions.
+application qui manipule des données personnelles : l'OWASP recommande de
+quinze à trente minutes d'inactivité et quatre à huit heures au plus, et le
+niveau AAL2 du NIST demande une réauthentification après vingt-quatre heures au
+plus et après une heure d'inactivité. La recommandation R12 de l'ANSSI demande
+une durée adaptée au cas d'usage, sans chiffre.
 
 Ces durées sont conçues pour des applications utilisées en continu. Les
 personnes qui utilisent la plateforme sont des médiatrices et des médiateurs
@@ -41,7 +41,7 @@ authentification fédérée qui ne demande pas de mot de passe à retaper.
 ## Considered Options
 
 - Quatre jours d'inactivité et quatorze jours au plus (option retenue)
-- Les durées des références, trente minutes d'inactivité et douze heures au plus
+- Les durées des références, une heure et vingt-quatre heures
 - Garder la durée par défaut de la bibliothèque
 
 ## Decision Outcome
@@ -61,7 +61,7 @@ personne se reconnecte par ProConnect.
 
 ### Fermer un compte ferme ses sessions
 
-Supprimer ou désactiver un compte supprime toutes ses sessions : aucune session
+Supprimer un compte supprime toutes ses sessions : aucune session
 ne survit à la fermeture du compte qui l'a ouverte.
 
 ### L'écart aux références est assumé
@@ -109,10 +109,10 @@ de la configuration.
 
 ## Pros and Cons of the Options
 
-### Les durées des références, trente minutes d'inactivité et douze heures au plus
+### Les durées des références, une heure et vingt-quatre heures
 
 Elle suivrait les normes à la lettre. Elle a été écartée parce qu'elle
-obligerait à se reconnecter à chaque pause de plus d'une demi-heure des
+obligerait à se reconnecter à chaque pause de plus d'une heure des
 personnes qui travaillent par séquences, pour un gain de sécurité que les
 compensations apportent déjà en grande partie.
 
