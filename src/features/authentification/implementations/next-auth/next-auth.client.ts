@@ -25,6 +25,9 @@ type MoyenDeConnexion = {
   ) => CallbacksOptions['signIn']
 }
 
+const INACTIVITE_MAXIMALE_EN_SECONDES = 4 * 24 * 60 * 60
+const RENOUVELLEMENT_AU_PLUS_TOUS_LES_EN_SECONDES = 60 * 60
+
 export const nextAuthOptions = ({
   moyenDeConnexion,
   garantirLeRoleCoordinateur,
@@ -53,6 +56,11 @@ export const nextAuthOptions = ({
     signOut: '/deconnexion',
     error: '/connexion/erreur',
     verifyRequest: '/connexion/verification',
+  },
+  session: {
+    strategy: 'database',
+    maxAge: INACTIVITE_MAXIMALE_EN_SECONDES,
+    updateAge: RENOUVELLEMENT_AU_PLUS_TOUS_LES_EN_SECONDES,
   },
   providers: moyenDeConnexion.fournisseurs(),
   callbacks: {

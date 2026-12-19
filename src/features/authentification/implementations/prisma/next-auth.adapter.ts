@@ -69,6 +69,16 @@ const avecLeJeton = <T extends AdapterSession>(
   sessionToken: string,
 ): T => ({ ...session, sessionToken })
 
+const DUREE_MAXIMALE_D_UNE_SESSION_EN_MS = 14 * 24 * 60 * 60 * 1000
+
+const estUneSessionPerimee = (
+  session: { readonly expires: Date; readonly ouverteLe: Date },
+  maintenant: Date,
+): boolean =>
+  session.expires.getTime() <= maintenant.getTime() ||
+  maintenant.getTime() - session.ouverteLe.getTime() >
+    DUREE_MAXIMALE_D_UNE_SESSION_EN_MS
+
 const ENREGISTREMENT_INTROUVABLE = 'P2025'
 
 const estUneSessionDejaSupprimee = (error: unknown): boolean =>
@@ -113,12 +123,20 @@ export const nextAuthAdapter = ({
         session.sessionToken,
       ),
     getSessionAndUser: async (sessionToken) => {
-      const trouvee = await prismaAdapter.getSessionAndUser(
-        empreinteDuJeton(sessionToken),
-      )
-      return trouvee
-        ? { ...trouvee, session: avecLeJeton(trouvee.session, sessionToken) }
-        : null
+      const empreinte = empreinteDuJeton(sessionToken)
+      const trouvee = await prismaClient.session.findUnique({
+        where: { sessionToken: empreinte },
+        include: { user: true },
+      })
+      if (!trouvee) return null
+      const { user, ...session } = trouvee
+      if (estUneSessionPerimee(session, new Date())) {
+        await prismaClient.session.deleteMany({
+          where: { sessionToken: empreinte },
+        })
+        return null
+      }
+      return { user, session: avecLeJeton(session, sessionToken) }
     },
     updateSession: async (session) => {
       const modifiee = await prismaAdapter.updateSession({

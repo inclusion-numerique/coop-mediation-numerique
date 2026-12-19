@@ -48,6 +48,7 @@ model Session {
   sessionToken String   @unique @map("session_token")
   userId       String   @map("user_id") @db.Uuid
   expires      DateTime
+  ouverteLe    DateTime @default(now()) @map("ouverte_le")
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   // Les administrateurs peuvent usurper des utilisateurs de fixtures pour tester des parcours

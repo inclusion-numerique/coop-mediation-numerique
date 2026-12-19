@@ -96,3 +96,101 @@ describe('fin d’une session', () => {
     expect(await prismaClient.session.count({ where: { userId } })).toBe(0)
   })
 })
+
+const JOUR = 24 * 60 * 60 * 1000
+
+describe('durée de vie d’une session', () => {
+  const userId = v4()
+  const sessionRecente = v4()
+  const sessionSansActivite = v4()
+  const sessionTropAncienne = v4()
+  const sessionTropAncienneMaisActive = v4()
+  const ouvertureRecente = new Date(Date.now() - 3 * JOUR)
+  const expiresProlongee = new Date(Date.now() + 4 * JOUR)
+  const ouvertureTropAncienne = new Date(Date.now() - 15 * JOUR)
+
+  const dans = (jours: number) => new Date(Date.now() + jours * JOUR)
+
+  const ouverteLe = async (sessionToken: string) =>
+    (
+      await prismaClient.session.findFirstOrThrow({
+        where: { sessionToken: empreinteDuJeton(sessionToken) },
+      })
+    ).ouverteLe
+
+  beforeAll(async () => {
+    await prismaClient.user.create({
+      data: { id: userId, email: `duree+${userId}@test.gouv.fr` },
+    })
+    await Promise.all(
+      [
+        { sessionToken: sessionRecente, expires: dans(2) },
+        { sessionToken: sessionSansActivite, expires: dans(-1) },
+        { sessionToken: sessionTropAncienne, expires: dans(4) },
+        { sessionToken: sessionTropAncienneMaisActive, expires: dans(4) },
+      ].map((session) => adapter.createSession({ ...session, userId })),
+    )
+    await prismaClient.session.updateMany({
+      where: { sessionToken: empreinteDuJeton(sessionRecente) },
+      data: { ouverteLe: ouvertureRecente },
+    })
+    await prismaClient.session.updateMany({
+      where: {
+        sessionToken: {
+          in: [
+            empreinteDuJeton(sessionTropAncienne),
+            empreinteDuJeton(sessionTropAncienneMaisActive),
+          ],
+        },
+      },
+      data: { ouverteLe: ouvertureTropAncienne },
+    })
+    await adapter.getSessionAndUser(sessionTropAncienne)
+    await adapter.updateSession({
+      sessionToken: sessionRecente,
+      expires: expiresProlongee,
+    })
+  })
+
+  afterAll(async () => {
+    await prismaClient.user.delete({ where: { id: userId } })
+  })
+
+  it('une session ouverte depuis moins de 14 jours et active est valide', async () => {
+    expect(
+      (await adapter.getSessionAndUser(sessionRecente))?.session,
+    ).toMatchObject({ sessionToken: sessionRecente })
+  })
+
+  it('une session sans activité depuis plus de 4 jours n’est plus valide', async () => {
+    expect(await adapter.getSessionAndUser(sessionSansActivite)).toBeNull()
+  })
+
+  it('une session ouverte depuis plus de 14 jours n’est plus valide, même active', async () => {
+    expect(
+      await adapter.getSessionAndUser(sessionTropAncienneMaisActive),
+    ).toBeNull()
+  })
+
+  it('une session refusée parce qu’elle est trop ancienne est supprimée', async () => {
+    expect(
+      await prismaClient.session.count({
+        where: { sessionToken: empreinteDuJeton(sessionTropAncienne) },
+      }),
+    ).toBe(0)
+  })
+
+  it('une session active depuis moins de 4 jours est prolongée', async () => {
+    expect(
+      (
+        await prismaClient.session.findFirstOrThrow({
+          where: { sessionToken: empreinteDuJeton(sessionRecente) },
+        })
+      ).expires,
+    ).toEqual(expiresProlongee)
+  })
+
+  it('prolonger une session active ne repousse pas sa date d’ouverture', async () => {
+    expect(await ouverteLe(sessionRecente)).toEqual(ouvertureRecente)
+  })
+})
