@@ -33,6 +33,39 @@
 * Quand je fusionne la source dans une destination inexistante
 * Alors la fusion échoue avec l'erreur "BeneficiaireDestinationIntrouvable"
 
+## Règle: Une fiche fusionnée ou supprimée entre la lecture et l'écriture fait échouer la fusion sans erreur technique
+
+Les doublons affichés peuvent se chevaucher (trois fiches donnent trois
+paires) et une même fusion peut être envoyée deux fois : la seconde écriture
+trouve alors une fiche qui n'est plus active, et la fusion échoue avec un
+code fermé au lieu de lever une exception.
+
+### Scénario: L'écriture de la fusion d'une source déjà fusionnée échoue
+
+* Étant donné un bénéficiaire destination sans email
+* Et un bénéficiaire source avec l'email "source@example.com"
+* Et la source déjà fusionnée dans la destination
+* Quand l'écriture de la fusion verse la source dans la destination
+* Alors l'écriture de la fusion échoue avec l'erreur "BeneficiaireSourceIntrouvable"
+
+### Scénario: L'écriture de la fusion vers une destination déjà fusionnée échoue
+
+* Étant donné un bénéficiaire destination sans email
+* Et un bénéficiaire source avec l'email "source@example.com"
+* Et la destination déjà fusionnée dans un autre bénéficiaire
+* Quand l'écriture de la fusion verse la source dans la destination
+* Alors l'écriture de la fusion échoue avec l'erreur "BeneficiaireDestinationIntrouvable"
+* Et la source n'est pas fusionnée
+
+### Scénario: La même fusion envoyée deux fois en même temps n'est enregistrée qu'une fois
+
+* Étant donné un bénéficiaire destination sans email
+* Et un bénéficiaire source avec l'email "source@example.com"
+* Quand je fusionne deux fois en même temps la source dans la destination
+* Alors une seule des deux fusions réussit
+* Et l'autre fusion échoue avec l'erreur "BeneficiaireSourceIntrouvable"
+* Et la source est marquée fusionnée vers la destination
+
 ## Règle: Un médiateur ne fusionne jamais le bénéficiaire d'un autre médiateur
 
 ### Scénario: Fusionner le bénéficiaire d'un autre médiateur échoue

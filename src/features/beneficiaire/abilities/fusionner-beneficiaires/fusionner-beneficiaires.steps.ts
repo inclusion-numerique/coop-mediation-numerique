@@ -35,10 +35,16 @@ const fusionnerBeneficiaires = fusionnerAvec(sansRecalcul)
 
 type FusionResult = Awaited<ReturnType<typeof fusionnerBeneficiaires>>
 
+type EcritureResult = Awaited<
+  ReturnType<ReturnType<typeof enregistrerLaFusion>>
+>
+
 const contexte: {
   destinationId?: string | undefined
   sourceId?: string | undefined
   result?: FusionResult | undefined
+  resultatsConcurrents?: readonly FusionResult[] | undefined
+  ecriture?: EcritureResult | undefined
   ecritureRefusee?: boolean
   fusionInterrompue?: boolean
   rdvUserId?: number | undefined
@@ -80,6 +86,81 @@ Given(
     })
   },
 )
+
+Given('la source déjà fusionnée dans la destination', async () => {
+  assert.ok(contexte.sourceId && contexte.destinationId)
+  const fusion = await fusionnerBeneficiaires({
+    sourceId: BeneficiaireId(contexte.sourceId),
+    destinationId: BeneficiaireId(contexte.destinationId),
+    mediateurId: testMediateurId,
+    maintenant: new Date(),
+  })
+  assert.ok(fusion.success, 'La première fusion a échoué')
+})
+
+Given('la destination déjà fusionnée dans un autre bénéficiaire', async () => {
+  assert.ok(contexte.destinationId)
+  const autreId = await seedBeneficiaire({ prenom: 'Jean', nom: 'Dupont' })
+  await prismaClient.beneficiaire.update({
+    where: { id: contexte.destinationId },
+    data: { suppression: new Date(), fusionVersId: autreId },
+  })
+})
+
+When(
+  "l'écriture de la fusion verse la source dans la destination",
+  async () => {
+    assert.ok(contexte.sourceId && contexte.destinationId)
+    contexte.ecriture = await enregistrerLaFusion(sansRecalcul)({
+      sourceId: BeneficiaireId(contexte.sourceId),
+      destinationId: BeneficiaireId(contexte.destinationId),
+      mediateurId: testMediateurId,
+      donneesDeLaDestination: {},
+      creation: new Date(),
+      maintenant: new Date(),
+    })
+  },
+)
+
+When(
+  'je fusionne deux fois en même temps la source dans la destination',
+  async () => {
+    assert.ok(contexte.sourceId && contexte.destinationId)
+    const fusion = {
+      sourceId: BeneficiaireId(contexte.sourceId),
+      destinationId: BeneficiaireId(contexte.destinationId),
+      mediateurId: testMediateurId,
+      maintenant: new Date(),
+    }
+    contexte.resultatsConcurrents = await Promise.all([
+      fusionnerBeneficiaires(fusion),
+      fusionnerBeneficiaires(fusion),
+    ])
+  },
+)
+
+Then("l'écriture de la fusion échoue avec l'erreur {string}", (tag: string) => {
+  assert.ok(
+    contexte.ecriture && !contexte.ecriture.success,
+    "L'écriture de la fusion aurait dû échouer",
+  )
+  assert.strictEqual(contexte.ecriture.error._tag, tag)
+})
+
+Then('une seule des deux fusions réussit', () => {
+  assert.strictEqual(
+    contexte.resultatsConcurrents?.filter(({ success }) => success).length,
+    1,
+  )
+})
+
+Then("l'autre fusion échoue avec l'erreur {string}", (tag: string) => {
+  const echec = contexte.resultatsConcurrents?.find(
+    (resultat) => !resultat.success,
+  )
+  assert.ok(echec && !echec.success, "L'autre fusion aurait dû échouer")
+  assert.strictEqual(echec.error._tag, tag)
+})
 
 When('je fusionne la source dans la destination', async () => {
   assert.ok(contexte.sourceId && contexte.destinationId)
@@ -151,10 +232,7 @@ When(
       donneesDeLaDestination: {},
       creation: new Date(),
       maintenant: new Date(),
-    }).then(
-      () => false,
-      () => true,
-    )
+    }).then(({ success }) => !success)
   },
 )
 

@@ -203,7 +203,9 @@ export const Refus: Story = {
     await toutSelectionner(scenario)
     await fusionner(scenario)
 
-    await scenario.canvas.findByText('Bénéficiaire source introuvable')
+    await scenario.canvas.findByText(
+      'Un des bénéficiaires à fusionner n’existe plus ou a déjà été fusionné. Rechargez la page pour mettre à jour la liste des doublons.',
+    )
     await expect(
       scenario.canvas.getByRole('button', { name: 'Fusionner 2 doublons' }),
     ).toBeEnabled()

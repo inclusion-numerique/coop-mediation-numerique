@@ -183,6 +183,7 @@ const BeneficiaireFusionDoublons = ({
           <Button
             type="button"
             onClick={executeFusion}
+            disabled={pending}
             {...buttonLoadingClassname(pending)}
           >
             Fusionner {numberToString(selectedCount)}{' '}

@@ -32,10 +32,14 @@ export const fusionnerBeneficiairesAction = actionBuilder(
         recalculerLesPremiersAccompagnements,
       ),
     })
-    const results = await Promise.all(
-      fusions.map((fusion) =>
-        fusionner({ ...fusion, mediateurId, maintenant }),
-      ),
+    const results = await fusions.reduce<
+      Promise<readonly Awaited<ReturnType<typeof fusionner>>[]>
+    >(
+      async (precedents, fusion) => [
+        ...(await precedents),
+        await fusionner({ ...fusion, mediateurId, maintenant }),
+      ],
+      Promise.resolve([]),
     )
 
     const firstError = results.find((result) => !result.success)
