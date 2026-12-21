@@ -54,7 +54,7 @@ const contenuPrincipalUnique = (document: Document): readonly string[] => {
   return nombre === 1 ? [] : [`${nombre} zones de contenu principal`]
 }
 
-const evitementManquant = (document: Document): readonly string[] =>
+export const evitementManquant = (document: Document): readonly string[] =>
   document.querySelector('header.fr-header') !== null &&
   document.querySelector('.fr-skiplinks a') === null
     ? ['aucun lien d’évitement']
