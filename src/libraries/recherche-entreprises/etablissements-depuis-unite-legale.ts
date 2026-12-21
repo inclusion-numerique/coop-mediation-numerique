@@ -37,7 +37,7 @@ export type EtablissementDepuisUniteLegale = {
 
 const NON_DIFFUSIBLE = /^\[non[\s-]?diffusible]$/i
 
-const valeurDiffusable = (valeur: string | null | undefined): string =>
+export const valeurDiffusable = (valeur: string | null | undefined): string =>
   valeur && !NON_DIFFUSIBLE.test(valeur.trim()) ? valeur : ''
 
 /**

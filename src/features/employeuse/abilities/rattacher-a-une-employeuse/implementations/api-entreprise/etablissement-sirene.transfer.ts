@@ -1,5 +1,6 @@
 import { IdentiteEmployeuse } from '@/features/employeuse/domain/identite-employeuse'
 import type { SiretApiResponse } from '@/features/employeuse/implementations/api-entreprise/siret.payload'
+import { valeurDiffusable } from '@/libraries/recherche-entreprises'
 import type { EtablissementSirene } from '../../domain/etablissement-sirene'
 
 const ABSENCE_SERIALISEE = 'null'
@@ -20,7 +21,9 @@ const voieDe = ({
     libelle_voie,
     complement_adresse,
   ]
-    .filter((part) => Boolean(part) && part !== ABSENCE_SERIALISEE)
+    .filter(
+      (part) => valeurDiffusable(part) !== '' && part !== ABSENCE_SERIALISEE,
+    )
     .join(' ') || null
 
 export const etablissementSireneDepuis = ({
@@ -39,7 +42,7 @@ export const etablissementSireneDepuis = ({
           adresse: {
             voie: voieDe(adresse),
             commune: adresse.libelle_commune ?? '',
-            codePostal: adresse.code_postal || null,
+            codePostal: valeurDiffusable(adresse.code_postal) || null,
             codeInsee: adresse.code_commune || null,
           },
         }),
