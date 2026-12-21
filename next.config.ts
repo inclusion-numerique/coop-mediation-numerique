@@ -5,6 +5,7 @@ import {
   environnementOutillage,
   verifierEnvironnementServeurWeb,
 } from './src/configuration/environnement/serveur'
+import { LIMITE_DU_CORPS_DES_ACTIONS } from './src/configuration/nextjs/corps-des-actions'
 import {
   politiqueAppliquee,
   servicesDeLaPolitique,
@@ -26,6 +27,11 @@ const nextConfig: NextConfig = {
     'mjml',
     'mjml-core',
   ],
+  experimental: {
+    serverActions: {
+      bodySizeLimit: LIMITE_DU_CORPS_DES_ACTIONS,
+    },
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
