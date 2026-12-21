@@ -134,11 +134,13 @@ que ceux dont le code ou les tests qui les couvrent ont changé.
 
 Après chaque fusion, une passe sur la branche principale repart de la
 référence précédente, mute tout le code pur testé et garde le résultat dans
-le cache de GitHub Actions. Chaque semaine, une passe complète reconstruit
-cette référence de zéro, puisque Stryker ne voit pas ce qui change hors des
-fichiers mutés et des tests : dépendances, modules auxiliaires. Ces passes
-publient les mutants survivants sans échouer : elles mesurent, la branche
-juge.
+le cache de GitHub Actions. Stryker ne voit pas ce qui change hors des
+fichiers mutés et des tests : la référence est donc liée aux dépendances et
+à la configuration de Stryker, et une montée de dépendances repart de zéro.
+Chaque semaine, une passe complète la reconstruit aussi, pour les modules
+auxiliaires ; une passe après fusion ne peut pas évincer cette passe
+complète de la file d'attente. Ces passes publient les mutants survivants
+sans échouer : elles mesurent, la branche juge.
 
 Une branche récupère la dernière référence et n'en garde que ses propres
 fichiers, pour que le seuil de 90 % les juge seuls : sinon Stryker
@@ -193,9 +195,9 @@ local.
 - Bad, because sans fixture, des tests unitaires répètent les mêmes valeurs.
 - Bad, because muter allonge la CI d'une branche qui touche du code pur,
   et une passe complète demande bien plus longtemps qu'une suite de tests.
-- Bad, because une référence incrémentale ne voit pas un changement hors des
-  fichiers mutés et des tests : jusqu'à la reconstruction de la semaine, un
-  mutant peut garder un résultat périmé.
+- Bad, because une référence incrémentale ne voit pas un changement des
+  modules auxiliaires : jusqu'à la reconstruction de la semaine, un mutant
+  peut garder un résultat périmé.
 - Bad, because une référence évincée du cache ramène une branche à la
   mutation entière de ses fichiers, avec le risque de dépasser son délai.
 - Bad, because certains mutants sont équivalents au code d'origine : aucun
