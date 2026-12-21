@@ -5,6 +5,7 @@ export type {
 } from './action'
 export {
   actionBuilder,
+  avecLimiteDuCorps,
   avecRepliReseau,
   ECHECS_TRANSVERSES,
   fromResult,

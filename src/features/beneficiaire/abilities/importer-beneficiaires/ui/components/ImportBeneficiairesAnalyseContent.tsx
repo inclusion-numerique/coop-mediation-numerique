@@ -12,14 +12,15 @@ import {
   mesuresDeLImport,
 } from '@/features/beneficiaire/ui/presenters/mesures-des-beneficiaires.presenter'
 import {
+  avecLimiteDuCorps,
   avecRepliReseau,
-  ECHECS_TRANSVERSES,
   type ServerActionResult,
 } from '@/libraries/nextjs'
 import { type Mesurer, mesurer } from '@/libraries/nextjs/mesure'
 import { pluriel } from '@/libraries/pluriel'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
+import { IMPORTER_BENEFICIAIRES_ECHECS } from '../labels/importer-beneficiaires-echecs.labels'
 
 export type ImporterBeneficiaires = (
   analysis: AnalyseResponse['analysis'],
@@ -102,13 +103,15 @@ const ImportBeneficiairesAnalyseContent = ({
 
   const onConfirm = async () => {
     setPending(true)
-    const result = await avecRepliReseau(importer)(analysisResponse.analysis)
+    const result = await avecLimiteDuCorps(avecRepliReseau(importer))(
+      analysisResponse.analysis,
+    )
 
     if (!result.success) {
       setPending(false)
       createToast({
         priority: 'error',
-        message: ECHECS_TRANSVERSES[result.error.code],
+        message: IMPORTER_BENEFICIAIRES_ECHECS[result.error.code],
       })
       return
     }

@@ -1,0 +1,1 @@
+export const LIMITE_DU_CORPS_DES_ACTIONS = 1024 * 1024
