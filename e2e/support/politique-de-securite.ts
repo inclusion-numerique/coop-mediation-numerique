@@ -8,14 +8,20 @@ const decrire = ({
 }: SecurityPolicyViolationEvent): string =>
   `${effectiveDirective} ${blockedURI || 'en ligne'} (${sourceFile || 'page'}:${lineNumber})`
 
-const retenirSiBloquee = (evenement: SecurityPolicyViolationEvent): void => {
-  if (evenement.disposition === 'enforce') {
+const estRetenue = ({
+  disposition,
+  blockedURI,
+}: SecurityPolicyViolationEvent): boolean =>
+  disposition === 'enforce' || blockedURI === 'eval'
+
+const retenirSiInterdite = (evenement: SecurityPolicyViolationEvent): void => {
+  if (estRetenue(evenement)) {
     violations.push(decrire(evenement))
   }
 }
 
 Cypress.on('window:before:load', (fenetre) =>
-  fenetre.addEventListener('securitypolicyviolation', retenirSiBloquee),
+  fenetre.addEventListener('securitypolicyviolation', retenirSiInterdite),
 )
 
 beforeEach(() => {
