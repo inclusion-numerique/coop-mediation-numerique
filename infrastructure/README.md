@@ -1,6 +1,6 @@
 # Infrastructure
 
-L'infrastructure de chaque environnement (`main`, `dev` et les previews) est décrite en HCL et déployée avec [OpenTofu](https://opentofu.org) sur [Scaleway](https://www.scaleway.com), avec le [fournisseur Scaleway](https://search.opentofu.org/provider/scaleway/scaleway/latest).
+L'infrastructure de chaque environnement (`main`, `dev` et les previews) est décrite en HCL et déployée avec [OpenTofu](https://opentofu.org) sur [Scaleway](https://www.scaleway.com), avec le [fournisseur Scaleway](https://search.opentofu.org/provider/scaleway/scaleway/latest). Les alertes de Sentry de la production sont déclarées au même endroit, avec le [fournisseur Sentry](https://search.opentofu.org/provider/jianyuan/sentry/latest) : voir le [guide d'observabilité](../docs/exploitation/observabilite.md#alertes).
 
 ## 📑 Table des matières
 
@@ -28,6 +28,7 @@ Seuls la production et `dev`, construits depuis `main`, envoient leurs erreurs �
 | `container.tf` | Conteneur serverless de l'application et ses variables d'environnement                                               |
 | `dns.tf`       | Enregistrement DNS et domaine du conteneur                                                                           |
 | `jobs.tf`      | Tâches planifiées et leurs secrets                                                                                   |
+| `alertes.tf`   | Règles d'alerte de Sentry de la production, lues dans `alertes-sentry.json`                                          |
 | `locals.tf`    | Domaines, noms, URL de base de données et planning des tâches de chaque environnement                                |
 | `variables.tf` | Variables d'entrée, lues par `src/cli/commands/infrastructure/infrastructure-variables.ts`                           |
 | `outputs.tf`   | Sorties lues par le CLI                                                                                              |

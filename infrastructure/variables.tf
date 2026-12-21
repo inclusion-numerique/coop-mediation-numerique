@@ -167,3 +167,17 @@ variable "ENTREPOT_DATABASE_URL" {
   sensitive = true
   default   = ""
 }
+
+variable "SENTRY_URL" {
+  type = string
+}
+
+variable "SENTRY_ORG" {
+  type = string
+}
+
+variable "SENTRY_ALERTES_TOKEN" {
+  type      = string
+  sensitive = true
+  default   = ""
+}

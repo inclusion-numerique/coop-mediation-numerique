@@ -368,13 +368,15 @@ const sortieDe = (commande, arguments_, options = {}) => {
 const disponible = (commande) =>
   spawnSync(commande, ['--version'], { stdio: 'ignore' }).status === 0
 
-const RESSOURCE = /^(data\.)?(scaleway|random)_/
+const RESSOURCE = /^(data\.)?(scaleway|random|sentry)_/
 
 const grapheBrutDeLInfrastructure = async () => {
   const copie = await mkdtemp(join(tmpdir(), 'infrastructure-'))
   await Promise.all(
     readdirSync(INFRASTRUCTURE)
-      .filter((fichier) => /\.tf$|^\.terraform\.lock\.hcl$/.test(fichier))
+      .filter((fichier) =>
+        /\.tf$|^\.terraform\.lock\.hcl$|^alertes-sentry\.json$/.test(fichier),
+      )
       .map((fichier) =>
         cp(join(INFRASTRUCTURE, fichier), join(copie, fichier)),
       ),
@@ -470,6 +472,72 @@ const pageDeLInfrastructure = async () => ({
     ].join('\n'),
   }),
 })
+
+const ALERTES_SENTRY = `${INFRASTRUCTURE}/alertes-sentry.json`
+
+const SENTRY = 'https://sentry.incubateur.anct.gouv.fr'
+
+const PERIODES = {
+  '1m': '1 minute',
+  '5m': '5 minutes',
+  '15m': '15 minutes',
+  '1h': '1 heure',
+  '1d': '1 jour',
+  '1w': '1 semaine',
+  '30d': '30 jours',
+}
+
+const DECLENCHEURS = {
+  nouvelle: () => 'une erreur apparaît pour la première fois',
+  regression: () => 'une erreur marquée résolue réapparaît',
+  frequence: ({ occurrences, periode }) =>
+    `une même erreur survient plus de ${occurrences} fois en ${PERIODES[periode]}`,
+}
+
+const declenchement = (declencheurs) =>
+  declencheurs
+    .map(({ type, ...parametres }) => DECLENCHEURS[type](parametres))
+    .join(', ou ')
+
+const espacement = (minutes) =>
+  minutes % 60 === 0 ? `${minutes / 60} h` : `${minutes} min`
+
+const pageDesAlertes = () => {
+  const { equipe, environnement, alertes } = JSON.parse(lire(ALERTES_SENTRY))
+  return {
+    slug: 'exploitation/alertes',
+    contenu: page({
+      titre: 'Alertes',
+      frontmatter: 'tableOfContents: false',
+      corps: [
+        `Les alertes de Sentry sur l’environnement \`${environnement}\`, la production. Elles sont déclarées dans [\`${ALERTES_SENTRY}\`](${DEPOT}${ALERTES_SENTRY}), appliquées par OpenTofu à chaque release, et cette page est générée à partir du même fichier.`,
+        '',
+        '## Les recevoir',
+        '',
+        `Chaque alerte envoie un e-mail aux membres de l’équipe Sentry \`${equipe}\`. Pour la rejoindre : [Settings, Teams](${SENTRY}/settings/sentry/teams/), puis **Request Access** en face de \`${equipe}\` : l’organisation de l’incubateur fait valider chaque arrivée par un administrateur de l’équipe ou de l’organisation. Pour ne plus rien recevoir, quitter l’équipe depuis la même page.`,
+        '',
+        '## Alertes déclarées',
+        '',
+        tableau(
+          ['Alerte', 'But', 'Se déclenche quand', 'Au plus, par erreur'],
+          Object.values(alertes).map(
+            ({ nom, but, declencheurs, frequence_minutes }) => [
+              nom,
+              but,
+              declenchement(declencheurs),
+              `une fois toutes les ${espacement(frequence_minutes)}`,
+            ],
+          ),
+        ),
+        '',
+        '## Ajouter ou modifier une alerte',
+        '',
+        `Modifier [\`${ALERTES_SENTRY}\`](${DEPOT}${ALERTES_SENTRY}) dans une PR. Le plan de la release montre l’alerte créée, modifiée ou supprimée, et l’applique après son approbation. Une alerte déclarée ici et modifiée à la main dans Sentry reprend sa déclaration à la release suivante ; une alerte créée à la main n’est pas gérée et n’apparaît pas ici.`,
+        '',
+      ].join('\n'),
+    }),
+  }
+}
 
 const PAQUET = /node_modules\/((?:@[^/]+\/)?[^/]+)\/(?!.*node_modules\/)/
 
@@ -689,6 +757,7 @@ const pages = [
   pageDesImportsAdmis(),
   pageDeLaBase(),
   pageDesLicences(),
+  pageDesAlertes(),
   ...pagesFacultatives,
   ...(await Promise.all(featuresAvecGraphe.map(pageDArchitecture))),
   pageDesRapports(),

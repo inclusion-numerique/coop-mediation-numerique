@@ -26,6 +26,8 @@ export const requiredInfrastructureVariables = [
   'SMTP_USERNAME',
   'SMTP_MAILDEV_USERNAME',
   'SMTP_MAILDEV_PASSWORD',
+  'SENTRY_URL',
+  'SENTRY_ORG',
 ] as const
 
 export const optionalInfrastructureVariables = [
@@ -36,4 +38,5 @@ export const optionalInfrastructureVariables = [
   'ENTREPOT_BASTION_KNOWN_HOSTS',
   'ENTREPOT_DATABASE_CA',
   'ENTREPOT_DATABASE_URL',
+  'SENTRY_ALERTES_TOKEN',
 ] as const
