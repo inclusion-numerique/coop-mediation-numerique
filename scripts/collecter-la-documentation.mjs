@@ -514,7 +514,7 @@ const pageDesAlertes = () => {
         '',
         '## Les recevoir',
         '',
-        `Chaque alerte envoie un e-mail aux membres de l’équipe Sentry \`${equipe}\`. Pour la rejoindre : [Settings, Teams](${SENTRY}/settings/sentry/teams/), puis **Join Team** en face de \`${equipe}\`. Pour ne plus rien recevoir, la quitter depuis la même page.`,
+        `Chaque alerte envoie un e-mail aux membres de l’équipe Sentry \`${equipe}\`. Pour la rejoindre : [Settings, Teams](${SENTRY}/settings/sentry/teams/), puis **Request Access** en face de \`${equipe}\` : l’organisation de l’incubateur fait valider chaque arrivée par un administrateur de l’équipe ou de l’organisation. Pour ne plus rien recevoir, quitter l’équipe depuis la même page.`,
         '',
         '## Alertes déclarées',
         '',
