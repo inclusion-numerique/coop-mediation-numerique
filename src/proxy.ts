@@ -6,6 +6,7 @@ import {
   politiqueEnRapport,
   servicesDeLaPolitique,
 } from '@/configuration/nextjs/politique-de-securite'
+import { reponseAuHttp } from '@/configuration/nextjs/refus-du-http'
 import {
   ENTETE_DE_L_IDENTIFIANT_DE_REQUETE,
   identifiantDeRequete,
@@ -16,28 +17,7 @@ const isProduction = environnementServeur().NODE_ENV === 'production'
 
 const nouveauNonce = () => btoa(crypto.randomUUID())
 
-const shouldRedirectToHttps = ({
-  forwardedProto,
-}: {
-  forwardedProto: string | null
-}) =>
-  isProduction &&
-  !isCI &&
-  // We redirect if protocol is not secure https
-  forwardedProto === 'http'
-
-const redirectToHttps = ({
-  httpsBase,
-  requestUrl,
-}: {
-  httpsBase: string
-  requestUrl: URL
-}) => {
-  const path = `${requestUrl.pathname}${requestUrl.search}`
-  const redirectTo = `${httpsBase}${path}`
-
-  return NextResponse.redirect(redirectTo, { status: 308 })
-}
+const shouldRefuseHttp = isProduction && !isCI
 
 const shouldRedirectToBaseDomain = ({
   baseUrl,
@@ -92,7 +72,6 @@ const entetesTransmis = (
   ])
 
 const proxy = (request: NextRequest) => {
-  const forwardedProto = request.headers.get('X-Forwarded-Proto')
   const requestHost = request.headers.get('host')
   const baseUrl = environnementServeur().BASE_URL ?? ''
 
@@ -103,15 +82,15 @@ const proxy = (request: NextRequest) => {
    * initial HTTP connection is still vulnerable to a man-in-the-middle attack."
    * But they keep applying this redirect in recommended SSL configs: https://ssl-config.mozilla.org/
    */
-  if (shouldRedirectToHttps({ forwardedProto })) {
-    // Always redirect to same domain as we may have custom rules for each domain
-    const httpsBase = `https://${requestHost ?? ''}`
-    const requestUrl = new URL(request.url)
+  const reponseHttp = shouldRefuseHttp
+    ? reponseAuHttp({
+        headers: request.headers,
+        requestUrl: new URL(request.url),
+      })
+    : undefined
 
-    return redirectToHttps({
-      httpsBase,
-      requestUrl,
-    })
+  if (reponseHttp) {
+    return reponseHttp
   }
 
   /**
