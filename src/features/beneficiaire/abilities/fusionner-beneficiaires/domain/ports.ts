@@ -1,6 +1,8 @@
 import type { BeneficiaireId } from '@/features/beneficiaire/domain/beneficiaire-id'
 import type { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
+import type { Result } from '@/libraries/result'
 import type { BeneficiaireAFusionner } from './beneficiaire-a-fusionner'
+import type { EchecDeFusionnerBeneficiaires } from './errors'
 import type { FusionDeBeneficiaires } from './fusion-de-beneficiaires'
 
 export type LireLesBeneficiairesAFusionner = (cibles: {
@@ -15,7 +17,7 @@ export type LireLesBeneficiairesAFusionner = (cibles: {
 
 export type EnregistrerLaFusion = (
   fusion: FusionDeBeneficiaires,
-) => Promise<void>
+) => Promise<Result<void, EchecDeFusionnerBeneficiaires>>
 
 export type FusionnerBeneficiairesPorts = {
   readonly lireLesBeneficiairesAFusionner: LireLesBeneficiairesAFusionner

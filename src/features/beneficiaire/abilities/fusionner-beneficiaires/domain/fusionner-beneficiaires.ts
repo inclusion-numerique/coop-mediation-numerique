@@ -49,7 +49,7 @@ export const fusionnerBeneficiaires =
       maintenant,
     }
 
-    await enregistrerLaFusion(fusion)
+    const enregistrement = await enregistrerLaFusion(fusion)
 
-    return success(fusion)
+    return enregistrement.success ? success(fusion) : enregistrement
   }

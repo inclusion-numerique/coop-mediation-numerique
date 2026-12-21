@@ -10,6 +10,7 @@ import { Nom } from '@/features/beneficiaire/domain/nom'
 import { Prenom } from '@/features/beneficiaire/domain/prenom'
 import { StatutSocial } from '@/features/beneficiaire/domain/statut-social'
 import { TrancheAge } from '@/features/beneficiaire/domain/tranche-age'
+import { failure, success } from '@/libraries/result'
 import { Telephone } from '@/libraries/telephone'
 import type { BeneficiaireAFusionner } from './beneficiaire-a-fusionner'
 import { fusionnerBeneficiaires } from './fusionner-beneficiaires'
@@ -74,7 +75,7 @@ describe('fusionner des bénéficiaires', () => {
           source: marie,
           destination: jeanne,
         }),
-        enregistrerLaFusion: async () => undefined,
+        enregistrerLaFusion: async () => success(undefined),
       })({ sourceId, destinationId, mediateurId, maintenant }),
     ).toEqual({
       success: true,
@@ -110,7 +111,7 @@ describe('fusionner des bénéficiaires', () => {
           source: jeanne,
           destination: marie,
         }),
-        enregistrerLaFusion: async () => undefined,
+        enregistrerLaFusion: async () => success(undefined),
       })({ sourceId, destinationId, mediateurId, maintenant }),
     ).toMatchObject({
       data: { creation: new Date('2025-01-05T08:00:00.000Z') },
@@ -124,7 +125,7 @@ describe('fusionner des bénéficiaires', () => {
           source: null,
           destination: jeanne,
         }),
-        enregistrerLaFusion: async () => undefined,
+        enregistrerLaFusion: async () => success(undefined),
       })({ sourceId, destinationId, mediateurId, maintenant }),
     ).toEqual({
       success: false,
@@ -139,11 +140,27 @@ describe('fusionner des bénéficiaires', () => {
           source: jeanne,
           destination: null,
         }),
-        enregistrerLaFusion: async () => undefined,
+        enregistrerLaFusion: async () => success(undefined),
       })({ sourceId, destinationId, mediateurId, maintenant }),
     ).toEqual({
       success: false,
       error: { _tag: 'BeneficiaireDestinationIntrouvable', id: destinationId },
+    })
+  })
+
+  it('échoue quand la source n’est plus fusionnable au moment de l’écriture', async () => {
+    expect(
+      await fusionnerBeneficiaires({
+        lireLesBeneficiairesAFusionner: async () => ({
+          source: marie,
+          destination: jeanne,
+        }),
+        enregistrerLaFusion: async () =>
+          failure({ _tag: 'BeneficiaireSourceIntrouvable', id: sourceId }),
+      })({ sourceId, destinationId, mediateurId, maintenant }),
+    ).toEqual({
+      success: false,
+      error: { _tag: 'BeneficiaireSourceIntrouvable', id: sourceId },
     })
   })
 })
