@@ -34,6 +34,8 @@ jobs:
       BRANCHE: ${{ inputs.branche }}
       AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
+      SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+      SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
     steps:
       - name: Refuse to delete a protected branch environment
         if: env.BRANCHE == '' || env.BRANCHE == 'main' || env.BRANCHE == 'dev'
