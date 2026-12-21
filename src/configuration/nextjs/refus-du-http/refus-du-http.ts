@@ -14,7 +14,9 @@ export const reponseAuHttp = ({
     ? undefined
     : estUneRouteDeLApi(requestUrl.pathname)
       ? new Response(null, { status: 426 })
-      : Response.redirect(
-          `https://${headers.get('host') ?? ''}${requestUrl.pathname}${requestUrl.search}`,
-          308,
-        )
+      : new Response(null, {
+          status: 308,
+          headers: {
+            Location: `https://${headers.get('host') ?? ''}${requestUrl.pathname}${requestUrl.search}`,
+          },
+        })
