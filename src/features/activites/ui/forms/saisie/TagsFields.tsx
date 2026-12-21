@@ -9,6 +9,7 @@ import {
 import type { Tag } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { withFieldGroup } from '@/libraries/formulaire/hooks'
+import { RECHERCHE_MAX_LENGTH } from '@/libraries/saisie'
 import { Options } from '@/libraries/ui/primitives'
 
 const valeursDuGroupe: Pick<DefaultValues<CraData>, 'tags'> = {}
@@ -54,6 +55,7 @@ export const TagsFields = withFieldGroup({
                   classes={{ nativeInputOrTextArea: 'fr-input--tall' }}
                   nativeInputProps={{
                     ...getInputProps(),
+                    maxLength: RECHERCHE_MAX_LENGTH,
                     placeholder: 'Sélectionnez un ou plusieurs tags',
                   }}
                   label="Tags spécifiques"

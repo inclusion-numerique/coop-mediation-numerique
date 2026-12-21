@@ -592,6 +592,46 @@ export const TagCreeAuPassage: Story = {
   },
 }
 
+const RECHERCHES_DE_TAGS = 'Recherches de tags'
+
+const recherchesDeTagsTemoins: Decorator = (Story) => (
+  <ActionTemoin
+    bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
+    reponse={ServerActionSuccess([])}
+    libelle={RECHERCHES_DE_TAGS}
+  >
+    {Story()}
+  </ActionTemoin>
+)
+
+const plusLongueRecherche = ({ canvas }: Scenario): number =>
+  Math.max(
+    ...(
+      donneesEnvoyees(canvas, RECHERCHES_DE_TAGS) as { recherche: string }[]
+    ).map(({ recherche }) => recherche.length),
+  )
+
+export const RechercheDeTagTropLongue: Story = {
+  name: 'La recherche de tags s’arrête à 100 caractères',
+  tags: ['interaction'],
+  args: { ...nouvelleSaisie, initialTagsOptions: [] },
+  decorators: [recherchesDeTagsTemoins],
+  play: async (scenario) => {
+    const { canvas, userEvent } = scenario
+    await userEvent.click(
+      await canvas.findByRole('combobox', { name: /Tags spécifiques/ }),
+    )
+    await userEvent.paste('a'.repeat(150))
+    await waitFor(() =>
+      expect(
+        donneesEnvoyees(canvas, RECHERCHES_DE_TAGS) as unknown[],
+      ).not.toHaveLength(0),
+    )
+
+    await expect(plusLongueRecherche(scenario)).toBe(100)
+  },
+}
+
 export const ModificationSansChangement: Story = {
   name: 'Enregistrer sans rien changer renvoie l’activité à l’identique',
   tags: ['interaction'],
