@@ -204,16 +204,28 @@ jobs:
         uses: ./.github/actions/setup
       - name: Create env file
         run: cp .env.example .env
+      - name: Restore the mutation reference of main
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: reports/stryker-incremental.json
+          key: mutation-reference-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.mjs') }}-${{ github.sha }}
+          restore-keys: mutation-reference-${{ hashFiles('pnpm-lock.yaml', 'stryker.config.mjs') }}-
       - name: Mutate the tested pure code changed by the branch
         run: |
           MUTATION_FICHIERS=$(git diff --name-only origin/main...HEAD)
           export MUTATION_FICHIERS
-          nombre=$(node --input-type=module -e "import configuration from './stryker.config.mjs'; console.log(configuration.mutate.length)")
-          if [ "$nombre" = 0 ]; then
+          fichiers=$(node --input-type=module -e "import configuration from './stryker.config.mjs'; console.log(JSON.stringify(configuration.mutate))")
+          if [ "$(jq length <<< "$fichiers")" = 0 ]; then
             echo "Aucun fichier de code pur testé n'est modifié : rien à muter" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          pnpm --silent test:mutation
+          if [ -f reports/stryker-incremental.json ]; then
+            jq --argjson fichiers "$fichiers" '.files |= with_entries(select(.key | IN($fichiers[])))' reports/stryker-incremental.json > "$RUNNER_TEMP/reference.json"
+            mv "$RUNNER_TEMP/reference.json" reports/stryker-incremental.json
+          else
+            echo "Pas de référence de main : les fichiers de la branche sont mutés entièrement" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          pnpm --silent test:mutation --incremental
       - name: Upload mutation report
         if: always() && hashFiles('reports/mutation/mutation.html') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

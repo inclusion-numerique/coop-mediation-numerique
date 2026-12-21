@@ -122,9 +122,37 @@ Seuls les tests unitaires jugent les mutants, jamais l'intégration ni les
 scénarios : ils sont rapides, ils ne touchent pas la base, et c'est d'eux
 que la logique pure attend sa vérification. Sur une branche, seuls les
 fichiers qu'elle modifie sont mutés, et un score sous 90 % fait échouer la
-CI. Une passe complète tourne chaque semaine et publie les mutants
-survivants : un fichier ancien sous le seuil n'est pas une raison de
-baisser la barre, il se corrige quand on le touche.
+CI. Un fichier ancien sous le seuil n'est pas une raison de baisser la
+barre : il se corrige quand on le touche.
+
+### Une mutation incrémentale, adossée à une référence
+
+Une branche qui touchait des centaines de fichiers de code pur dépassait la
+durée de son job : plus de 7 500 mutants pour 30 minutes. La mutation est
+donc incrémentale : Stryker garde le résultat de chaque mutant et ne relance
+que ceux dont le code ou les tests qui les couvrent ont changé.
+
+Après chaque fusion, une passe sur la branche principale repart de la
+référence précédente, mute tout le code pur testé et garde le résultat dans
+le cache de GitHub Actions. Stryker ne voit pas ce qui change hors des
+fichiers mutés et des tests : la référence est donc liée aux dépendances et
+à la configuration de Stryker, et une montée de dépendances repart de zéro.
+Chaque semaine, une passe complète la reconstruit aussi, pour les modules
+auxiliaires ; une passe après fusion ne peut pas évincer cette passe
+complète de la file d'attente. Ces passes publient les mutants survivants
+sans échouer : elles mesurent, la branche juge.
+
+Une branche récupère la dernière référence et n'en garde que ses propres
+fichiers, pour que le seuil de 90 % les juge seuls : sinon Stryker
+reporterait aussi les résultats du reste du code. Sans référence, elle
+mute ses fichiers entièrement. Mesuré en local, la passe complète prend
+23 minutes, une seconde passe sans changement 1 minute, et une branche de
+76 fichiers de librairies passe de 2 min 40 à 25 s.
+
+Le cache est préféré aux artefacts : une branche lit directement le cache de
+la branche principale, et la clé la plus récente se retrouve par préfixe,
+quand un artefact d'un autre workflow demanderait de chercher la dernière
+exécution réussie par l'API.
 
 ### Des seuils de couverture qui ne descendent pas
 
@@ -167,6 +195,11 @@ local.
 - Bad, because sans fixture, des tests unitaires répètent les mêmes valeurs.
 - Bad, because muter allonge la CI d'une branche qui touche du code pur,
   et une passe complète demande bien plus longtemps qu'une suite de tests.
+- Bad, because une référence incrémentale ne voit pas un changement des
+  modules auxiliaires : jusqu'à la reconstruction de la semaine, un mutant
+  peut garder un résultat périmé.
+- Bad, because une référence évincée du cache ramène une branche à la
+  mutation entière de ses fichiers, avec le risque de dépasser son délai.
 - Bad, because certains mutants sont équivalents au code d'origine : aucun
   test ne peut les tuer, et ils pèsent sur le score.
 - Bad, because la table des fichiers sous le seuil est une dette visible,
@@ -226,3 +259,5 @@ normatives sur les tests sont dans la section 7 des
 - 2026-12-11, Marc Gavanier : révision, tests d'interaction des écrans.
 - 2026-12-18, Marc Gavanier : révision, tests unitaires jugés par leurs
   mutants et seuils de couverture de la logique pure.
+- 2026-12-18, Marc Gavanier : révision, mutation incrémentale adossée à une
+  référence de la branche principale.
