@@ -204,7 +204,10 @@ export const prendreRendezVous =
     readonly maintenant: Date
   }): Promise<Result<RendezVousDemande, EchecDePrendreRendezVous>> => {
     const verifie = verifierBeneficiaire({
-      beneficiaire: await beneficiaireADemander(beneficiaireId),
+      beneficiaire: await beneficiaireADemander({
+        id: beneficiaireId,
+        mediateurId,
+      }),
       mediateurId,
       beneficiaireId,
     })
