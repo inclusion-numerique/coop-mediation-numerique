@@ -1,4 +1,5 @@
 import '@testing-library/cypress/add-commands'
+import { evitementManquant } from '@e2e/support/accessibilite'
 import { appUrl } from '@e2e/support/helpers'
 import type { CreateUserInput } from '@e2e/tasks/handlers/user.tasks'
 import type { Tasks as CustomTasks } from '@e2e/tasks/tasks'
@@ -87,6 +88,9 @@ const attendreLaFinDuChargement = (win: Window) =>
 
 Cypress.Commands.add('dsfrShouldBeStarted', () => {
   cy.get('html', { timeout: 15000 }).should('have.attr', 'data-fr-js', 'true')
+  cy.document({ log: false, timeout: 15000 }).should((document) =>
+    expect(evitementManquant(document)).to.deep.equal([]),
+  )
   cy.window({ log: false }).then(attendreLaFinDuChargement)
 })
 
