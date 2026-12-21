@@ -127,12 +127,7 @@ jobs:
       - name: Lint commits
         run: pnpm lint:commit
       - name: Linear history
-        run: |
-          fusions=$(git rev-list --merges origin/main..HEAD)
-          if [ -n "$fusions" ]; then
-            echo "::error::La branche contient des commits de fusion, à rebaser sur main : $fusions"
-            exit 1
-          fi
+        run: pnpm --silent lint:historique
 
   workflows-check:
     name: Workflows check
@@ -254,6 +249,37 @@ jobs:
         run: pnpm --silent build:jobs
       - name: Check jobs runner
         run: pnpm --silent with-env node dist/verifier-le-bundle.cjs
+
+  image-check:
+    name: Image check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-image-check
+      cancel-in-progress: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Create env file
+        run: |
+          cp .env.example .env
+          pnpm --silent cli dotenv:add-next-public --local "${GITHUB_REF_NAME//\//-}"
+      - name: Build cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-image-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**/*.ts', 'src/**/*.tsx') }}
+          restore-keys: ${{ runner.os }}-nextjs-image-${{ hashFiles('pnpm-lock.yaml') }}-
+      - name: Build next app
+        run: pnpm --silent build
+      - name: Build jobs runner
+        run: pnpm --silent build:jobs
+      - name: Build, start and check the image
+        run: pnpm --silent test:image
 
   maildev-image:
     name: MailDev image
@@ -577,6 +603,31 @@ jobs:
           name: storybook
           path: storybook-static
           retention-days: 30
+
+  storybook-publie:
+    name: Published Storybook
+    needs: storybook
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-storybook-publie
+      cancel-in-progress: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - name: Download Storybook
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: storybook
+          path: storybook-static
+      - name: Check that every published story renders
+        run: pnpm --silent test:storybook-publie
 
   e2e:
     name: E2E ${{ matrix.conteneur }}

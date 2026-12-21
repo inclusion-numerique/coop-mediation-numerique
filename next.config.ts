@@ -48,9 +48,9 @@ const nextConfig: NextConfig = {
 export default withSentryConfig(nextConfig, {
   silent: false,
   widenClientFileUpload: true,
-  ...(outillage.SENTRY_CI_TOKEN === undefined
-    ? {}
-    : { authToken: outillage.SENTRY_CI_TOKEN }),
+  ...(outillage.SENTRY_ENABLE_RELEASE && outillage.SENTRY_CI_TOKEN !== undefined
+    ? { authToken: outillage.SENTRY_CI_TOKEN }
+    : {}),
   release: {
     name: client.NEXT_PUBLIC_APP_VERSION,
     create: outillage.SENTRY_ENABLE_RELEASE,

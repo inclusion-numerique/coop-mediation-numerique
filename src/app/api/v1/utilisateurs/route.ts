@@ -231,6 +231,7 @@ import { curseurLu, prismaCursorPagination } from '@/libraries/json-api'
  *                   example: 12345
  * /utilisateurs:
  *   get:
+ *     operationId: listerLesUtilisateurs
  *     summary: liste des utilisateurs
  *     description: >
  *       Retourne la liste des utilisateurs dont l'inscription est terminée, ainsi que

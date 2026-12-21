@@ -40,7 +40,7 @@ pnpm lint:workflows         # GitHub workflows and actions: actionlint (syntax, 
 pnpm tsc                    # TypeScript check only (src, e2e, Storybook)
 ```
 
-Git hooks run the same checks locally: pre-commit formats staged files with Biome, lints changed ADRs and scans for secrets with gitleaks; pre-push refuses merge commits (`pnpm lint:historique`), then runs `pnpm lint` and `pnpm tsc` in parallel (about 12 s, set by dependency-cruiser).
+Git hooks run the same checks locally: pre-commit formats staged files with Biome, checks imports with dependency-cruiser when code is staged (about 14 s), the structure with alint, lints changed ADRs and scans for secrets with gitleaks; pre-push refuses merge commits (`pnpm lint:historique`), then runs `pnpm lint` and `pnpm tsc` in parallel (about 12 s, set by dependency-cruiser).
 
 ### Testing
 
@@ -57,6 +57,8 @@ pnpm test:interactions                           # Plays only the stories tagged
 pnpm test:mutation                               # Mutation testing (Stryker) of the pure code that has a .spec.ts next to it, with the unit tests only; MUTATION_FICHIERS (one path per line) restricts it to those files, as the CI does with the files a branch changes, and then fails under 90 %; `--incremental` reuses the results stored in `reports/stryker-incremental.json` and only reruns the mutants whose code or covering tests changed
 pnpm test:e2e                                    # E2E tests with Cypress, interactive
 pnpm cy run                                      # E2E tests with Cypress, headless
+pnpm test:image                                  # Builds the image of docker/web with testcontainers, starts it and checks its health route and jobs runner; needs Docker and `pnpm build && pnpm build:jobs` first
+pnpm test:storybook-publie                       # Opens every story of storybook-static/ (`pnpm build-storybook` first) with Playwright, except the interaction stories, and fails on a render error, an exception or a failed accessibility report
 ```
 
 The CI mutates incrementally. On every push to `main`, `.github/workflows/mutation.yml` mutates all the tested pure code from the previous reference and saves the result in the GitHub Actions cache (`mutation-reference-*`); Stryker does not see changes outside mutated and test files, so the reference is keyed by `pnpm-lock.yaml` and the Stryker configuration (a dependency upgrade starts from scratch), and every Monday a complete pass rebuilds it for helpers; complete and incremental passes have separate concurrency groups, so a push never replaces a pending complete pass. On a branch, the Mutation test job restores the latest reference, keeps only the files the branch mutates, so that the 90 % threshold judges them alone, and reruns only what changed; without a reference, it mutates those files entirely.

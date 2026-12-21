@@ -4,7 +4,17 @@
     "openapi": "3.0.0",
     "info": {
       "title": "La coop - API",
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "description": "API de La Coop de la médiation numérique : utilisateurs, structures, lieux d'activité, activités et statistiques de la médiation numérique, pour les clients autorisés par l'ANCT.",
+      "contact": {
+        "name": "La Coop de la médiation numérique",
+        "url": "https://coop-numerique.anct.gouv.fr",
+        "email": "support@coop-numerique.anct.gouv.fr"
+      },
+      "license": {
+        "name": "AGPL-3.0-or-later",
+        "url": "https://www.gnu.org/licenses/agpl-3.0.html"
+      }
     },
     "servers": [
       {
@@ -123,6 +133,32 @@
     "security": [
       {
         "ClientAuth": []
+      }
+    ],
+    "tags": [
+      {
+        "name": "Activités",
+        "description": "Les activités de médiation numérique, et les comptes rendus d'activité archivés de la première version."
+      },
+      {
+        "name": "Lieux d'activité",
+        "description": "Les lieux où se tient une activité de médiation numérique, au format du schéma des lieux de médiation numérique."
+      },
+      {
+        "name": "Statistiques",
+        "description": "Les statistiques agrégées des activités de médiation numérique."
+      },
+      {
+        "name": "Structures",
+        "description": "Les structures connues de La Coop."
+      },
+      {
+        "name": "Utilisateurs",
+        "description": "Les utilisateurs de La Coop : médiateurs et coordinateurs."
+      },
+      {
+        "name": "Utilitaires",
+        "description": "L'état de l'API."
       }
     ]
   }

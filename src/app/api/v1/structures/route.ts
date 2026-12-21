@@ -247,6 +247,7 @@ import { curseurLu, prismaCursorPagination } from '@/libraries/json-api'
  *               example: 1
  * /structures:
  *   get:
+ *     operationId: listerLesStructures
  *     summary: liste des structures
  *     description: >
  *       retourne la liste des structures utilisées dans la coop.
@@ -278,10 +279,10 @@ import { curseurLu, prismaCursorPagination } from '@/libraries/json-api'
  *         description: curseur de pagination pour obtenir les éléments précédents
  *       - in: query
  *         name: ids
+ *         description: |
+ *           Liste d'identifiants de structures (uuid) séparés par des virgules. Exemple : ids=uuid1,uuid2. Maximum 100 ids.
  *         schema:
  *           type: string
- *           description: |
- *             Liste d'identifiants de structures (uuid) séparés par des virgules. Exemple : ids=uuid1,uuid2. Maximum 100 ids.
  *         required: false
  *       - in: query
  *         name: filter[creation][depuis]
