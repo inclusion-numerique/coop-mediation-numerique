@@ -73,7 +73,7 @@ const ValiderInscriptionForm = ({
 
   return (
     <form.AppForm>
-      <form onSubmit={handleSubmit(form)}>
+      <form noValidate onSubmit={handleSubmit(form)}>
         {mustAcceptCgu && (
           <form.AppField name="cguAcceptee">
             {(field) => (

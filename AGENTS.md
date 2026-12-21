@@ -59,7 +59,14 @@ pnpm test:e2e                                    # E2E tests with Cypress, inter
 pnpm cy run                                      # E2E tests with Cypress, headless
 ```
 
-E2E tests need the web server running with `IS_E2E=true` (`IS_E2E=true pnpm dev`): it replaces the Recherche d'entreprises API with a reproducible double (`src/configuration/recherche-entreprises`), because sign-up resolves the user's SIRET to find their employer and the real API returns nothing when it is slow or down, and it turns ProConnect sign-in on whatever the deployment. The sign-in test also needs the simulated ProConnect server (`e2e/proconnect-simule/serveur.ts`) and the matching `NEXT_PUBLIC_PROCONNECT_*` variables; `.github/workflows/ci.yml` shows the full setup.
+E2E tests need the web server running with `IS_E2E=true` (`IS_E2E=true pnpm dev`): it replaces the Recherche d'entreprises API with a reproducible double (`src/configuration/recherche-entreprises`), because sign-up resolves the user's SIRET to find their employer and the real API returns nothing when it is slow or down, replaces the Base Adresse Nationale the same way (`src/configuration/ban`), both the geocoding that gives a new employer its address and the precise geocoding that turns it into a place of activity, because the real service is sometimes slow or refuses a shared CI address, and it turns ProConnect sign-in on whatever the deployment. The sign-in test also needs the simulated ProConnect server (`e2e/proconnect-simule/serveur.ts`) and the matching `NEXT_PUBLIC_PROCONNECT_*` variables; `.github/workflows/ci.yml` shows the full setup.
+
+Rules that keep E2E tests stable:
+
+- After a click that changes page, wait for the new address (`cy.appUrlShouldBe`, or `cy.location('pathname').should(…)`) before any assertion on the page: on a loaded runner the old page stays displayed for several seconds, and its elements answer in place of the new page's.
+- Look for a link or a button inside its landmark (`cy.findByRole('navigation', { name }).within(…)`, breadcrumb, list), not in the whole page: the header, the side menu and the breadcrumb carry the same labels.
+- Interact once the DSFR has started (`cy.dsfrShouldBeStarted()`), and a modal once it is bound (`cy.dsfrModalsShouldBeBound()`): before that, a click on a DSFR control does nothing.
+- On a branch, the Burn-in E2E job plays five times, without retry (`@cypress/grep`, `burn=5`), the E2E tests the branch changes or whose imports it changes (`.github/scripts/tests-e2e-touches.sh`, with dependency-cruiser): an unstable test fails there before reaching `main`.
 
 ### Documentation
 
@@ -106,7 +113,7 @@ Architecture decisions and their rationale are recorded in `docs/decisions/`; th
 
 - **src**: the Next.js full-stack application (App Router, React Server Components), imported through the `@/` alias
 - **prisma**: Prisma schemas and migrations
-- **e2e**: Cypress tooling (support files, tasks, fixtures, simulated ProConnect, timings); `cypress.config.ts` sits at the root. `e2e/accessibilite.e2e.ts` scans every page with axe (single `h1` and `main`, no heading gap, named navigations, explicit landmark roles, skip links, named tables, no bare text, no overflow at 320 px): pages of the site map are added by themselves, the others in `e2e/support/pages-controlees.ts`; a route missing from both fails the run. Journeys across several pages live in `e2e/*.e2e.ts`, tests of a single page or route next to it in `src/app` as `page.test.ts` or `route.test.ts`; components are tested in their stories
+- **e2e**: Cypress tooling (support files, tasks, fixtures, simulated ProConnect, timings); `cypress.config.ts` sits at the root. `e2e/accessibilite.e2e.ts` checks every page at 1280 px then at 320 px wide (`e2e/support/accessibilite.ts`): WCAG 2.1 A and AA rules of axe through `cypress-axe`, single `h1` and `main`, no heading gap, named navigations, explicit landmark roles, skip links, named tables and `th` with `scope`, no bare text, and at 320 px no horizontal scrolling, with and without wider text spacing, outside tables and code blocks. Fix the page; only a rendering by a third party is left out, with its reason. Pages of the site map are added by themselves, the others in `e2e/support/pages-controlees.ts`; a route missing from both fails the run. Journeys across several pages live in `e2e/*.e2e.ts`, tests of a single page or route next to it in `src/app` as `page.test.ts` or `route.test.ts`; components are tested in their stories
 - **.storybook**: Storybook configuration; stories live next to their components in `src`
 - **infrastructure**: Infrastructure as code (HCL / OpenTofu for Scaleway)
 - **docker**: images of the application and of PostgreSQL

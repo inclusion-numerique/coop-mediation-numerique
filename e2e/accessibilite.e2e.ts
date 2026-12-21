@@ -1,7 +1,4 @@
-import {
-  defautsDAccessibilite,
-  defautsSurPetitEcran,
-} from '@e2e/support/accessibilite'
+import { controlerLAccessibilite } from '@e2e/support/accessibilite'
 import { appUrl } from '@e2e/support/helpers'
 import {
   comptesNecessaires,
@@ -14,10 +11,7 @@ const controlerLaPage = (chemin: string) =>
   it(chemin, () => {
     cy.visit(appUrl(chemin))
     cy.dsfrShouldBeStarted()
-    defautsDAccessibilite().should('deep.equal', [])
-
-    cy.viewport(320, 800)
-    defautsSurPetitEcran().should('deep.equal', [])
+    controlerLAccessibilite()
   })
 
 describe('Les pages restent accessibles', () => {

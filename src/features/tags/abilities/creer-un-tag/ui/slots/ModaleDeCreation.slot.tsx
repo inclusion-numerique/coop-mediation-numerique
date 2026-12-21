@@ -95,7 +95,7 @@ export const ModaleDeCreation = ({
 
   return (
     <form.AppForm>
-      <form onSubmit={handleSubmit(form)}>
+      <form noValidate onSubmit={handleSubmit(form)}>
         <CreationDUnTag.Component
           title="Créer un tag"
           buttons={[

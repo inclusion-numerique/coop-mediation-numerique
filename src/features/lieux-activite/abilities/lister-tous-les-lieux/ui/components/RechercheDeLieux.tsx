@@ -17,7 +17,7 @@ export const RechercheDeLieux = () => {
 
   return (
     <form.AppForm>
-      <form onSubmit={handleSubmit(form)} className="fr-width-full">
+      <form noValidate onSubmit={handleSubmit(form)} className="fr-width-full">
         <form.AppField name={CHAMP}>
           {(field) => (
             <search className="fr-search-bar fr-search-bar--lg">

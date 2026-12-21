@@ -92,7 +92,9 @@ const parseGenre = (
     return { value: 'NonCommunique' }
   }
 
-  return { error: 'Genre invalide' }
+  return {
+    error: 'Genre invalide. Exemple : Féminin, Masculin ou Non communiqué',
+  }
 }
 
 const parseAnneeNaissance = (

@@ -239,7 +239,9 @@
     },
     {
       "includes": [
-        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ImportBeneficiairesAnalyseContent.tsx"
+        "src/features/beneficiaire/abilities/importer-beneficiaires/ui/components/ImportBeneficiairesAnalyseContent.tsx",
+        "src/libraries/data-table/table/DataTable.tsx",
+        "src/features/legal/ui/pages/ConfidentialitePage.tsx"
       ],
       "linter": {
         "rules": {

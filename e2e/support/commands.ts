@@ -76,7 +76,8 @@ Cypress.Commands.add('dsfrStylesShouldBeLoaded', () => {
 
 const attendreLaFinDuChargement = (win: Window) =>
   new Cypress.Promise<void>((resolve) => {
-    const auRepos = () => win.requestIdleCallback(() => resolve())
+    const auRepos = () =>
+      win.requestIdleCallback(() => resolve(), { timeout: 2000 })
     if (win.document.readyState === 'complete') {
       auRepos()
       return
