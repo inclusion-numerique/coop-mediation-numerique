@@ -255,6 +255,7 @@
     "lieux-activite/abilities/ajouter-des-lieux-activite/ui/forms",
     "rdvsp/abilities/consulter-rdvs-accueil/ui/slots"
   ],
+  "libraries/saisie": ["activites/ui/forms"],
   "libraries/tableur": [
     "statistiques/ui/presenters",
     "utilisateurs/ui/presenters"

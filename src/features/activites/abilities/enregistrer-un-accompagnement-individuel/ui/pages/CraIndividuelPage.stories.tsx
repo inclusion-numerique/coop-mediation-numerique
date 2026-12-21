@@ -518,6 +518,27 @@ export const DemarcheAdministrative: Story = {
   },
 }
 
+export const DemarcheAdministrativeDecochee: Story = {
+  name: 'Décocher l’aide aux démarches sans autre thématique bloque l’envoi',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await choisirLaDuree(scenario, '45')
+    await choisir(scenario, /À distance/)
+    await cocher(scenario, /Aide aux démarches administratives/)
+    await cocher(scenario, /Logement/)
+    await cocher(scenario, /Aide aux démarches administratives/)
+    await enregistrer(scenario)
+
+    await messageDErreur(
+      scenario,
+      'Veuillez renseigner au moins une thématique',
+    )
+    await expect(donneesEnvoyees(scenario.canvas)).toEqual([])
+  },
+}
+
 export const Orientation: Story = {
   name: 'Orienter le bénéficiaire fait choisir une structure',
   tags: ['interaction'],
@@ -568,6 +589,46 @@ export const TagCreeAuPassage: Story = {
     await expect(await premierEnvoi(scenario)).toMatchObject({
       tags: [tagDuCra.id],
     })
+  },
+}
+
+const RECHERCHES_DE_TAGS = 'Recherches de tags'
+
+const recherchesDeTagsTemoins: Decorator = (Story) => (
+  <ActionTemoin
+    bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
+    reponse={ServerActionSuccess([])}
+    libelle={RECHERCHES_DE_TAGS}
+  >
+    {Story()}
+  </ActionTemoin>
+)
+
+const plusLongueRecherche = ({ canvas }: Scenario): number =>
+  Math.max(
+    ...(
+      donneesEnvoyees(canvas, RECHERCHES_DE_TAGS) as { recherche: string }[]
+    ).map(({ recherche }) => recherche.length),
+  )
+
+export const RechercheDeTagTropLongue: Story = {
+  name: 'La recherche de tags s’arrête à 100 caractères',
+  tags: ['interaction'],
+  args: { ...nouvelleSaisie, initialTagsOptions: [] },
+  decorators: [recherchesDeTagsTemoins],
+  play: async (scenario) => {
+    const { canvas, userEvent } = scenario
+    await userEvent.click(
+      await canvas.findByRole('combobox', { name: /Tags spécifiques/ }),
+    )
+    await userEvent.paste('a'.repeat(150))
+    await waitFor(() =>
+      expect(
+        donneesEnvoyees(canvas, RECHERCHES_DE_TAGS) as unknown[],
+      ).not.toHaveLength(0),
+    )
+
+    await expect(plusLongueRecherche(scenario)).toBe(100)
   },
 }
 
