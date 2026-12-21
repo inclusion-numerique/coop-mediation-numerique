@@ -27,6 +27,7 @@ jobs:
     name: Delete preview environment
     if: ${{ !contains(fromJSON('["main", "dev"]'), inputs.branche) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       deployments: write
