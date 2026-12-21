@@ -7,6 +7,7 @@ export const idDeLAdresseMain = (resolved: ResolvedAdresseMain) =>
       OR: [
         {
           codePostal: resolved.codePostal,
+          codeInsee: resolved.codeInsee,
           nomCommune: resolved.nomCommune,
           nomVoie: resolved.nomVoie,
           numeroVoie: null,

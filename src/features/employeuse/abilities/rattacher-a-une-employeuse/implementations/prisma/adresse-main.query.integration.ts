@@ -48,6 +48,14 @@ describe('idDeLAdresseMain — dédup par clé composant', () => {
     expect(found?.id).toBe(state.adresseId)
   })
 
+  it('ne confond pas l’adresse d’une commune homonyme, qui n’a pas le même code INSEE', async () => {
+    const found = await idDeLAdresseMain({
+      ...resolved(null),
+      codeInsee: '75198',
+    })
+    expect(found).toBeNull()
+  })
+
   it('retrouve l’adresse par code_ban (clé alternative)', async () => {
     const found = await idDeLAdresseMain({
       ...resolved(codeBanExistant),
