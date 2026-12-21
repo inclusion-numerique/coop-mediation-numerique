@@ -46,6 +46,20 @@ describe('validation de la saisie commune', () => {
     )
   })
 
+  it('demande une thématique de médiation quand seules des thématiques administratives restent cochées', () => {
+    expect(premierMessage('thematiques', ['SocialSante'])).toBe(
+      'Veuillez renseigner au moins une thématique',
+    )
+  })
+
+  it('accepte l’aide aux démarches administratives seule', () => {
+    expect(
+      CraValidation.shape.thematiques.safeParse([
+        'AideAuxDemarchesAdministratives',
+      ]).success,
+    ).toBe(true)
+  })
+
   it('ne retient aucun tag par défaut', () => {
     expect(CraValidation.shape.tags.parse(undefined)).toEqual([])
   })

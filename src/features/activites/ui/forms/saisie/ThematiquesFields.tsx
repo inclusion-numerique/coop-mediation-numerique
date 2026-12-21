@@ -47,23 +47,17 @@ export const ThematiquesFields = withFieldGroup({
           />
           {field.state.value?.includes(AIDE_AUX_DEMARCHES_ADMINISTRATIVES) && (
             <>
-              <group.AppField name="thematiques">
-                {(field) => (
-                  <>
-                    <field.Checkbox
-                      className="fr-flex-basis-0 fr-flex-grow-1 fr-mb-12v"
-                      classes={{
-                        content:
-                          'fr-display-grid fr-grid--2x1 fr-grid-md--3x1 fr-grid-gap-2v',
-                      }}
-                      isPending={isPending}
-                      options={thematiqueAdministrativesOptionsWithExtras}
-                      orientation="horizontal"
-                      legend="Thématique(s) de la démarche administrative"
-                    />
-                  </>
-                )}
-              </group.AppField>
+              <field.Checkbox
+                className="fr-flex-basis-0 fr-flex-grow-1 fr-mb-12v"
+                classes={{
+                  content:
+                    'fr-display-grid fr-grid--2x1 fr-grid-md--3x1 fr-grid-gap-2v',
+                }}
+                isPending={isPending}
+                options={thematiqueAdministrativesOptionsWithExtras}
+                orientation="horizontal"
+                legend="Thématique(s) de la démarche administrative"
+              />
               <group.AppField name="precisionsDemarche">
                 {(field) => (
                   <>

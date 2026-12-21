@@ -518,6 +518,27 @@ export const DemarcheAdministrative: Story = {
   },
 }
 
+export const DemarcheAdministrativeDecochee: Story = {
+  name: 'Décocher l’aide aux démarches sans autre thématique bloque l’envoi',
+  tags: ['interaction'],
+  args: nouvelleSaisie,
+  decorators: [enregistrementReussi],
+  play: async (scenario) => {
+    await choisirLaDuree(scenario, '45')
+    await choisir(scenario, /À distance/)
+    await cocher(scenario, /Aide aux démarches administratives/)
+    await cocher(scenario, /Logement/)
+    await cocher(scenario, /Aide aux démarches administratives/)
+    await enregistrer(scenario)
+
+    await messageDErreur(
+      scenario,
+      'Veuillez renseigner au moins une thématique',
+    )
+    await expect(donneesEnvoyees(scenario.canvas)).toEqual([])
+  },
+}
+
 export const Orientation: Story = {
   name: 'Orienter le bénéficiaire fait choisir une structure',
   tags: ['interaction'],

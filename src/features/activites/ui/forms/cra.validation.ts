@@ -3,8 +3,17 @@ import { CommuneDuCraValidation } from '@/features/activites/ui/forms/commune-du
 import { CraDateValidation } from '@/features/activites/ui/forms/date-du-cra.validation'
 import { CraDureeValidation } from '@/features/activites/ui/forms/duree-du-cra.validation'
 import { materielValues } from '@/features/activites/ui/labels/libelles/materiel.labels'
-import { thematiqueValues } from '@/features/activites/ui/labels/libelles/thematique.labels'
+import {
+  type Thematique,
+  thematiquesNonAdministrativesValues,
+  thematiqueValues,
+} from '@/features/activites/ui/labels/libelles/thematique.labels'
 import { typeLieuValues } from '@/features/activites/ui/labels/libelles/type-lieu.labels'
+
+const AUCUNE_THEMATIQUE = 'Veuillez renseigner au moins une thématique'
+
+const estNonAdministrative = (thematique: Thematique): boolean =>
+  thematiquesNonAdministrativesValues.some((valeur) => valeur === thematique)
 
 export const CraValidation = z.object({
   id: z.guid().nullish(),
@@ -24,10 +33,11 @@ export const CraValidation = z.object({
     .nullish(),
   lieuCommuneData: CommuneDuCraValidation.nullish(),
   thematiques: z
-    .array(z.enum(thematiqueValues), {
-      error: 'Veuillez renseigner au moins une thématique',
-    })
-    .min(1, 'Veuillez renseigner au moins une thématique'),
+    .array(z.enum(thematiqueValues), { error: AUCUNE_THEMATIQUE })
+    .refine(
+      (thematiques) => thematiques.some(estNonAdministrative),
+      AUCUNE_THEMATIQUE,
+    ),
   tags: z.array(z.object({ id: z.guid() })).default([]),
   precisionsDemarche: z.string().nullish(),
   materiel: z
