@@ -23,6 +23,27 @@ describe('doublure e2e du géocodage précis', () => {
     })
   })
 
+  it('rend la réponse de la Base Adresse Nationale pour l’adresse géocodée des employeuses que l’inscription rattache', async () => {
+    expect(
+      await geocoderPrecisementSimule({
+        adresse: '20 Avenue de Ségur',
+        codePostal: '75007',
+        commune: 'Paris',
+        codeInsee: '75107',
+      }),
+    ).toEqual({
+      id: '75107_8909_00020',
+      label: '20 Avenue de Ségur 75007 Paris',
+      codePostal: '75007',
+      codeInsee: '75107',
+      commune: 'Paris',
+      nom: '20 Avenue de Ségur',
+      contexte: '75, Paris, Île-de-France',
+      longitude: 2.308628,
+      latitude: 48.850699,
+    })
+  })
+
   it('ne reconnaît pas la même voie dans une autre commune', async () => {
     expect(
       await geocoderPrecisementSimule({
