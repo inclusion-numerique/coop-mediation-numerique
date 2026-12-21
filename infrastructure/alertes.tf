@@ -19,6 +19,7 @@ resource "sentry_issue_alert" "alertes" {
   name         = each.value.nom
   environment  = local.alertes_sentry.environnement
   action_match = "any"
+  filter_match = "all"
   frequency    = each.value.frequence_minutes
   conditions_v2 = [
     for declencheur in each.value.declencheurs : {
