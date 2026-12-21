@@ -32,5 +32,5 @@
   "postgres-array": ["prisma"],
   "react": ["authentification", "telemetry"],
   "server-only": ["authentification"],
-  "zod": ["environnement"]
+  "zod": ["environnement", "zod"]
 }

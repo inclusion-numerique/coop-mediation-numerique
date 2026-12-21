@@ -3,6 +3,7 @@
   "entry": [
     "src/jobs/verifier-le-bundle.ts!",
     "src/configuration/telemetry/*/*/index.*.ts!",
+    "src/configuration/zod/sans-compilation.ts!",
     "src/libraries/server-only-cli/index.ts",
     "src/**/*.{steps,cucumber}.ts",
     ".storybook/{accessibilite,captures,horloge,html}.setup.ts",
