@@ -42,7 +42,7 @@ those of production:
 
 ```bash
 sentry issue view COOP-MEDIATION-NUMERIQUE-XX --json
-sentry issue events COOP-MEDIATION-NUMERIQUE-XX --query "environment:main" --period 90d --limit 10 --json
+sentry issue events COOP-MEDIATION-NUMERIQUE-XX --query "environment:main" --period 365d --limit 10 --json
 sentry issue tags COOP-MEDIATION-NUMERIQUE-XX release --environment main
 sentry issue tags COOP-MEDIATION-NUMERIQUE-XX browser --environment main
 ```
