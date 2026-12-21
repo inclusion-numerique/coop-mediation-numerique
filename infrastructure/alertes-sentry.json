@@ -1,0 +1,31 @@
+{
+  "equipe": "coop-alertes",
+  "environnement": "main",
+  "alertes": {
+    "nouvelle-erreur": {
+      "nom": "Coop : nouvelle erreur",
+      "but": "Savoir dès sa première occurrence qu'une erreur jamais vue, ou une erreur résolue qui revient, touche la production.",
+      "declencheurs": [
+        {
+          "type": "nouvelle"
+        },
+        {
+          "type": "regression"
+        }
+      ],
+      "frequence_minutes": 1440
+    },
+    "pic-d-erreurs": {
+      "nom": "Coop : pic d'erreurs",
+      "but": "Savoir qu'une erreur déjà connue se répète au point de gêner les utilisateurs.",
+      "declencheurs": [
+        {
+          "type": "frequence",
+          "occurrences": 50,
+          "periode": "1h"
+        }
+      ],
+      "frequence_minutes": 1440
+    }
+  }
+}

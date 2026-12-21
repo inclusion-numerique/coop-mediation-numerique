@@ -10,6 +10,10 @@ terraform {
       source  = "scaleway/scaleway"
       version = "2.94.1"
     }
+    sentry = {
+      source  = "jianyuan/sentry"
+      version = "0.19.0"
+    }
   }
 
   backend "s3" {
@@ -26,4 +30,9 @@ terraform {
 
 provider "scaleway" {
   project_id = var.SCW_PROJECT_ID
+}
+
+provider "sentry" {
+  base_url = "${var.SENTRY_URL}/api/"
+  token    = var.SENTRY_ALERTES_TOKEN
 }
