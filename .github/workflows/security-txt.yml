@@ -15,6 +15,7 @@ jobs:
   verifier:
     name: Check security.txt
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Validate against RFC 9116
         run: pipx run --spec sectxt==0.9.8 sectxt https://coop-numerique.anct.gouv.fr

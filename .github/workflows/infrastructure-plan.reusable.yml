@@ -23,6 +23,7 @@ jobs:
   plan:
     name: Plan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       changes: ${{ steps.plan.outputs.changes }}
     env:
