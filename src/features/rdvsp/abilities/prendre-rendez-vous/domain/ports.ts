@@ -12,12 +12,14 @@ import type { Usager } from '../../../domain/usager'
 import type {
   BeneficiaireCible,
   BeneficiaireCibleId,
+  MediateurProprietaireId,
 } from './beneficiaire-cible'
 import type { LiaisonUsager } from './rendez-vous-demande'
 
-export type BeneficiaireADemander = (
-  id: BeneficiaireCibleId,
-) => Promise<BeneficiaireCible | null>
+export type BeneficiaireADemander = (criteres: {
+  readonly id: BeneficiaireCibleId
+  readonly mediateurId: MediateurProprietaireId
+}) => Promise<BeneficiaireCible | null>
 
 export type CompteDuMediateur = (
   utilisateurId: UtilisateurCoopId,

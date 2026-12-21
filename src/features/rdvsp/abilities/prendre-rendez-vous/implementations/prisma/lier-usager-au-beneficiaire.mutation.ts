@@ -21,7 +21,7 @@ export const lierUsagerAuBeneficiaire: LierUsagerAuBeneficiaire = async ({
     })
 
     await transaction.beneficiaire.update({
-      where: { id: beneficiaire.id },
+      where: { id: beneficiaire.id, mediateurId: beneficiaire.mediateurId },
       data: { rdvUserId: usagerId },
     })
   })
