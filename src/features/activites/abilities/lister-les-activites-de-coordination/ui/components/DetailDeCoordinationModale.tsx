@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { type ReactNode, useState } from 'react'
 import { hrefDeLActivite } from '@/features/activites/ui/presenters/liens.presenter'
 import { inject } from '@/libraries/nextjs/injection'
+import { TexteRiche } from '@/libraries/texte-riche/composants'
 import { createDynamicModal } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
@@ -213,10 +214,7 @@ export const DetailDeCoordinationModale = () => {
                 <span className="fr-icon-file-text-line fr-icon--sm fr-mr-1w" />
                 {detail.notes.titre}
               </p>
-              <div
-                className="fr-text--sm"
-                dangerouslySetInnerHTML={{ __html: detail.notes.html }}
-              />
+              <TexteRiche className="fr-text--sm" html={detail.notes.html} />
             </>
           )}
         </>

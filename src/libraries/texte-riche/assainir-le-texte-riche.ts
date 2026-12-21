@@ -33,6 +33,10 @@ const options: sanitizeHtml.IOptions = {
       rel: 'noopener noreferrer nofollow',
     }),
   },
+  exclusiveFilter: (frame) =>
+    frame.tag === 'a' && frame.attribs['href'] === undefined
+      ? 'excludeTag'
+      : false,
 }
 
 export const assainirLeTexteRiche = (html: string): string =>

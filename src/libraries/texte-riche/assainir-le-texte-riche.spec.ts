@@ -35,9 +35,9 @@ describe('assainir un texte riche', () => {
     ).toBe('')
   })
 
-  it('retire un lien javascript', () => {
+  it('remplace un lien javascript par son texte', () => {
     expect(assainirLeTexteRiche('<a href="javascript:alert(1)">a</a>')).toBe(
-      '<a rel="noopener noreferrer nofollow">a</a>',
+      'a',
     )
   })
 
@@ -67,9 +67,51 @@ describe('assainir un texte riche', () => {
     )
   })
 
-  it('retire un lien relatif au protocole', () => {
-    expect(assainirLeTexteRiche('<a href="//exemple.fr">a</a>')).toBe(
-      '<a rel="noopener noreferrer nofollow">a</a>',
+  it('remplace un lien relatif au protocole par son texte', () => {
+    expect(assainirLeTexteRiche('<a href="//exemple.fr">a</a>')).toBe('a')
+  })
+
+  it('remplace un lien sans cible par son texte', () => {
+    expect(assainirLeTexteRiche('<p><a>a</a></p>')).toBe('<p>a</p>')
+  })
+
+  it('ferme au bon endroit le lien qui suit un lien sans cible', () => {
+    expect(
+      assainirLeTexteRiche(
+        '<p><a>a</a> texte <a href="https://exemple.fr">lien</a> fin</p>',
+      ),
+    ).toBe(
+      '<p>a texte <a href="https://exemple.fr" rel="noopener noreferrer nofollow">lien</a> fin</p>',
     )
+  })
+
+  it('ferme au bon endroit le lien qui suit un lien javascript', () => {
+    expect(
+      assainirLeTexteRiche(
+        '<p><a href="javascript:alert(1)">x</a> puis <a href="https://exemple.fr">lien</a> fin</p>',
+      ),
+    ).toBe(
+      '<p>x puis <a href="https://exemple.fr" rel="noopener noreferrer nofollow">lien</a> fin</p>',
+    )
+  })
+
+  it('garde un lien relatif', () => {
+    expect(assainirLeTexteRiche('<a href="/coop">a</a>')).toBe(
+      '<a href="/coop" rel="noopener noreferrer nofollow">a</a>',
+    )
+  })
+
+  it('retire un attribut de style', () => {
+    expect(
+      assainirLeTexteRiche(
+        '<p style="background:url(javascript:alert(1))">a</p>',
+      ),
+    ).toBe('<p>a</p>')
+  })
+
+  it('retire une feuille de style et son contenu', () => {
+    expect(
+      assainirLeTexteRiche('<style>p { display: none }</style><p>a</p>'),
+    ).toBe('<p>a</p>')
   })
 })

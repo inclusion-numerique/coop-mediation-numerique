@@ -14,6 +14,7 @@ import {
 } from '@/features/activites/ui/presenters/liens.presenter'
 import { inject } from '@/libraries/nextjs/injection'
 import { RDVServicePublicLogo } from '@/libraries/pictograms/services'
+import { TexteRiche } from '@/libraries/texte-riche/composants'
 import { createDynamicModal, Stars } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY } from '../../action/supprimer-une-activite-de-mediation.key'
@@ -387,9 +388,9 @@ export const DetailDeLActiviteModale = () => {
                 <span className="fr-icon-file-text-line fr-icon--sm fr-mr-1w" />
                 {detail.notes.titre}
               </p>
-              <div
+              <TexteRiche
                 className="notes-de-l-activite"
-                dangerouslySetInnerHTML={{ __html: detail.notes.html }}
+                html={detail.notes.html}
               />
             </>
           )}

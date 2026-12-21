@@ -13,14 +13,17 @@ export type DescriptionAffichee = {
   readonly estVide: boolean
 }
 
-export const description = (fiche: Fiche): DescriptionAffichee => ({
-  presentationResume: fiche.presentation?.resume ?? null,
-  presentationDetail: fiche.presentation?.detail
-    ? assainirLeTexteRiche(fiche.presentation.detail)
-    : null,
-  formationsLabels: formationsLabelsProposees(fiche.formationsLabels),
-  estVide: aucuneValeur([
-    fiche.presentation?.resume,
-    fiche.presentation?.detail,
-  ]),
-})
+const contenuAffichable = (texteRiche: string | undefined): string | null =>
+  texteRiche !== undefined && assainirLeTexteRiche(texteRiche).trim() !== ''
+    ? texteRiche
+    : null
+
+export const description = (fiche: Fiche): DescriptionAffichee => {
+  const presentationDetail = contenuAffichable(fiche.presentation?.detail)
+  return {
+    presentationResume: fiche.presentation?.resume ?? null,
+    presentationDetail,
+    formationsLabels: formationsLabelsProposees(fiche.formationsLabels),
+    estVide: aucuneValeur([fiche.presentation?.resume, presentationDetail]),
+  }
+}
