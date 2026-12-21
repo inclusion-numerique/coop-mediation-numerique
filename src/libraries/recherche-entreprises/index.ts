@@ -7,6 +7,7 @@ export type {
 export {
   type EtablissementDepuisUniteLegale,
   etablissementsDepuisUniteLegale,
+  valeurDiffusable,
 } from './etablissements-depuis-unite-legale'
 export type {
   RechercheApiEntrepriseQueryParams,

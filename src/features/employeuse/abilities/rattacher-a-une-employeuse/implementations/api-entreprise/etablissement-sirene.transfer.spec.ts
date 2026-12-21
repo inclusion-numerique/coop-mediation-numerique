@@ -120,6 +120,42 @@ describe('établissement SIRENE', () => {
     })
   })
 
+  it('tient pour absentes la voie et le code postal d’un établissement non diffusible', () => {
+    expect(
+      etablissementSireneDepuis({
+        ...etablissementOuvert,
+        unite_legale: {
+          siren: '123456789',
+          type: 'personne_physique',
+          nom_complet: '[NON-DIFFUSIBLE]',
+          forme_juridique: { code: '1000' },
+        },
+        adresse: {
+          numero_voie: null,
+          indice_repetition_voie: null,
+          type_voie: null,
+          libelle_voie: '[NON-DIFFUSIBLE]',
+          complement_adresse: null,
+          code_commune: '49331',
+          code_postal: '[NON-DIFFUSIBLE]',
+          libelle_commune: 'SEGRE-EN-ANJOU BLEU',
+        },
+      }),
+    ).toEqual({
+      _tag: 'Ouvert',
+      identite: IdentiteEmployeuse({
+        siret: '12345678901234',
+        denomination: null,
+        adresse: {
+          voie: null,
+          commune: 'SEGRE-EN-ANJOU BLEU',
+          codePostal: null,
+          codeInsee: '49331',
+        },
+      }),
+    })
+  })
+
   it('écarte un SIRET hors format', () => {
     expect(
       etablissementSireneDepuis({
