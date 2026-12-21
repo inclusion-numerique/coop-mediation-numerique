@@ -66,4 +66,25 @@ describe('la description du lieu à l’écran', () => {
       estVide: false,
     })
   })
+
+  it('ne reprend pas une présentation détaillée que l’assainissement vide', () => {
+    expect(
+      description({
+        ...fiche,
+        presentation: Presentation({
+          resume: 'Un tiers-lieu',
+          detail: '<script>alert(1)</script>',
+        }),
+      }).presentationDetail,
+    ).toBeNull()
+  })
+
+  it('est vide quand la seule présentation est vidée par l’assainissement', () => {
+    expect(
+      description({
+        ...fiche,
+        presentation: Presentation({ detail: '<script>alert(1)</script>' }),
+      }).estVide,
+    ).toBe(true)
+  })
 })
