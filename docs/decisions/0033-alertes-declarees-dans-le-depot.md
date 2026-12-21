@@ -67,9 +67,16 @@ servie par cette version.
 ### Recevoir une alerte, c'est rejoindre une équipe
 
 Une règle n'envoie pas d'e-mail à des personnes nommées : elle prévient une
-équipe Sentry dédiée aux alertes de la Coop. Rejoindre cette équipe, ou la
-quitter, suffit pour s'abonner ou se désabonner, sans toucher aux règles.
-L'équipe est créée une fois, à la main, dans l'organisation de l'incubateur.
+équipe Sentry. Rejoindre cette équipe, ou la quitter, suffit pour s'abonner
+ou se désabonner, sans toucher aux règles. L'organisation de l'incubateur
+fait valider chaque arrivée dans une équipe par un administrateur.
+
+Les règles préviennent aujourd'hui l'équipe propriétaire du projet : en être
+membre donne aussi accès au projet, si bien qu'on ne peut pas recevoir les
+alertes sans cet accès. Créer une équipe demande un rôle que l'équipe de la
+Coop n'a pas dans l'organisation mutualisée. Cible à atteindre, ticket à
+ouvrir : une équipe dédiée aux alertes de la Coop, créée par l'administration
+de l'incubateur ; la changer ne modifie que la déclaration des alertes.
 
 ### Le jeton qui gère les règles
 
