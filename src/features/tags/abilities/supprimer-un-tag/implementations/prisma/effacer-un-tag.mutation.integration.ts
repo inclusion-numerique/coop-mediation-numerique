@@ -1,7 +1,13 @@
 import { v4 } from 'uuid'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { prismaClient } from '@/configuration/prisma'
-import { MediateurId, type Portee, TagId } from '../../../../domain'
+import {
+  MediateurId,
+  NomDuTag,
+  type Portee,
+  type Tag,
+  TagId,
+} from '../../../../domain'
 import { effacerUnTag } from './effacer-un-tag.mutation'
 
 const etat: {
@@ -27,6 +33,13 @@ const creerUnMediateur = async (nom: string): Promise<string> => {
 const personnel = (mediateurId: string): Portee => ({
   _tag: 'Personnel',
   proprietaire: { _tag: 'Mediateur', mediateurId: MediateurId(mediateurId) },
+})
+
+const tag = (portee: Portee): Tag => ({
+  id: TagId(etat.tagId),
+  nom: NomDuTag('À garder'),
+  description: null,
+  portee,
 })
 
 const tagsRestants = (): Promise<number> =>
@@ -55,19 +68,13 @@ describe('effacer un tag', () => {
   })
 
   it('ne supprime pas le tag quand la portée est celle d’un autre médiateur', async () => {
-    await effacerUnTag({
-      tagId: TagId(etat.tagId),
-      portee: personnel(etat.autreMediateurId),
-    })
+    await effacerUnTag(tag(personnel(etat.autreMediateurId)))
 
     expect(await tagsRestants()).toBe(1)
   })
 
   it('supprime le tag de son propriétaire', async () => {
-    await effacerUnTag({
-      tagId: TagId(etat.tagId),
-      portee: personnel(etat.mediateurId),
-    })
+    await effacerUnTag(tag(personnel(etat.mediateurId)))
 
     expect(await tagsRestants()).toBe(0)
   })

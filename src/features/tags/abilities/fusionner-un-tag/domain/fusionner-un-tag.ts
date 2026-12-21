@@ -34,12 +34,8 @@ export const fusionnerUnTag =
     if (!peutFusionnerVers(acteur)(source, destination))
       return failure(DestinationNonAutorisee())
 
-    await reporter({
-      sourceId: source.id,
-      destinationId: destination.id,
-      sourcePortee: source.portee,
-      destinationPortee: destination.portee,
-    })
+    const fusion: FusionDeTags = { source, destination }
+    await reporter(fusion)
 
-    return success({ source, destination })
+    return success(fusion)
   }

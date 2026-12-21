@@ -1,7 +1,13 @@
 import { v4 } from 'uuid'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { prismaClient } from '@/configuration/prisma'
-import { MediateurId, type Portee, TagId } from '../../../../domain'
+import {
+  MediateurId,
+  NomDuTag,
+  type Portee,
+  type Tag,
+  TagId,
+} from '../../../../domain'
 import { reporterLeTag } from './reporter-le-tag.mutation'
 
 const etat: {
@@ -41,12 +47,17 @@ const personnel = (mediateurId: string): Portee => ({
   proprietaire: { _tag: 'Mediateur', mediateurId: MediateurId(mediateurId) },
 })
 
+const tag = (id: string, portee: Portee): Tag => ({
+  id: TagId(id),
+  nom: NomDuTag('Tag'),
+  description: null,
+  portee,
+})
+
 const fusionner = (sourcePortee: Portee) =>
   reporterLeTag({
-    sourceId: TagId(etat.sourceId),
-    destinationId: TagId(etat.destinationId),
-    sourcePortee,
-    destinationPortee: personnel(etat.mediateurId),
+    source: tag(etat.sourceId, sourcePortee),
+    destination: tag(etat.destinationId, personnel(etat.mediateurId)),
   })
 
 const tagsRestants = (): Promise<number> =>

@@ -3,7 +3,7 @@ import { porteeFromDomain } from '@/features/tags/implementations/prisma/tag.tra
 import type { EnregistrerLaModification } from '../../domain/ports'
 
 export const enregistrerLaModification: EnregistrerLaModification = async ({
-  tagId,
+  id: tagId,
   portee,
   nom,
   description,

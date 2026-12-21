@@ -3,10 +3,8 @@ import { porteeFromDomain } from '@/features/tags/implementations/prisma/tag.tra
 import type { ReporterLeTag } from '../../domain/ports'
 
 export const reporterLeTag: ReporterLeTag = async ({
-  sourceId,
-  destinationId,
-  sourcePortee,
-  destinationPortee,
+  source: { id: sourceId, portee: sourcePortee },
+  destination: { id: destinationId, portee: destinationPortee },
 }) => {
   const source = porteeFromDomain(sourcePortee)
   const destination = porteeFromDomain(destinationPortee)

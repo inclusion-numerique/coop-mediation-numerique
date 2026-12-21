@@ -37,7 +37,7 @@ const personnel = (mediateurId: string): Portee => ({
 
 const modifier = (portee: Portee) =>
   enregistrerLaModification({
-    tagId: TagId(etat.tagId),
+    id: TagId(etat.tagId),
     portee,
     nom: NomDuTag('Renommé'),
     description: DescriptionDuTag('Nouvelle description'),
