@@ -49,7 +49,9 @@ export const origineDeLaSaisie = ({
   readonly id?: string | null | undefined
   readonly rdvServicePublicId?: number | null | undefined
 }): OrigineDeSaisie => {
-  if (id != null) return 'edit'
+  if (id != null) {
+    return 'edit'
+  }
   return rdvServicePublicId == null ? 'manual' : 'rdvsp'
 }
 

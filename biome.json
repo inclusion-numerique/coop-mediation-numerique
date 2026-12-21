@@ -355,6 +355,19 @@
       }
     },
     {
+      "includes": [
+        "src/configuration/nextjs/politique-de-securite/entetes-de-securite.spec.ts",
+        "src/configuration/nextjs/refus-du-http/refus-du-http.ts"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "useStaticResponseMethods": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["src/styles/components/graphique.css"],
       "linter": {
         "rules": {
@@ -428,6 +441,7 @@
     },
     {
       "includes": [
+        "src/configuration/ban/reponses-simulees.ts",
         "src/libraries/ban/reponses-de-l-api-adresse.ts",
         "src/libraries/etat-d-url/definition/tailles-de-page.ts"
       ],

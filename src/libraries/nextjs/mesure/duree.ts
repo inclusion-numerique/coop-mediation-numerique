@@ -1,4 +1,4 @@
-const MILLISECONDES_PAR_SECONDE = 1_000
+const MILLISECONDES_PAR_SECONDE = 1000
 
 export const dureeEnSecondes = ({
   debut,

@@ -11,7 +11,9 @@ export const MesureDuProfil = ({
   children: ReactNode
 }) => {
   useEffect(() => {
-    if (profil !== null) window._paq?.push([...commandeDuProfil(profil)])
+    if (profil !== null) {
+      window._paq?.push([...commandeDuProfil(profil)])
+    }
   }, [profil])
 
   return children

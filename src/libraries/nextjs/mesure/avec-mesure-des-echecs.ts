@@ -10,6 +10,8 @@ export const avecMesureDesEchecs =
   async (...args: TArgs): Promise<ServerActionResult<TSuccess, TCode>> => {
     const resultat = await action(...args)
     const mesure = mesureDeLEchec(resultat)
-    if (mesure !== null) mesurer(mesure)
+    if (mesure !== null) {
+      mesurer(mesure)
+    }
     return resultat
   }

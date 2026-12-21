@@ -28,10 +28,13 @@ const memesElements = (
   )
 
 export const egaliteStructurelle = (une: unknown, autre: unknown): boolean => {
-  if (Array.isArray(une) && Array.isArray(autre))
+  if (Array.isArray(une) && Array.isArray(autre)) {
     return memesElements(une, autre)
+  }
 
-  if (estUnObjet(une) && estUnObjet(autre)) return memesChamps(une, autre)
+  if (estUnObjet(une) && estUnObjet(autre)) {
+    return memesChamps(une, autre)
+  }
 
   return Object.is(une, autre)
 }

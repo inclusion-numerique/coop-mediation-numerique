@@ -40,8 +40,9 @@ const connexionDe = (id: string, isNewUser: boolean) => ({
 const enregistrementsDe = async (connexion: ReturnType<typeof connexionDe>) => {
   const enregistrements: string[] = []
   const options = optionsAvec({
-    enregistrerLaDerniereConnexion: async ({ userId }) => {
+    enregistrerLaDerniereConnexion: ({ userId }) => {
       enregistrements.push(userId)
+      return Promise.resolve()
     },
   })
   await options.events?.signIn?.(connexion)
@@ -80,9 +81,7 @@ describe('événement de connexion de NextAuth', () => {
     const { signalees, signaler } = signaleurQuiGarde()
     const echec = new Error('base indisponible')
     const options = optionsAvec({
-      enregistrerLaDerniereConnexion: async () => {
-        throw echec
-      },
+      enregistrerLaDerniereConnexion: () => Promise.reject(echec),
       signaler,
     })
 
