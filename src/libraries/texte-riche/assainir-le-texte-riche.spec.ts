@@ -75,6 +75,26 @@ describe('assainir un texte riche', () => {
     expect(assainirLeTexteRiche('<p><a>a</a></p>')).toBe('<p>a</p>')
   })
 
+  it('ferme au bon endroit le lien qui suit un lien sans cible', () => {
+    expect(
+      assainirLeTexteRiche(
+        '<p><a>a</a> texte <a href="https://exemple.fr">lien</a> fin</p>',
+      ),
+    ).toBe(
+      '<p>a texte <a href="https://exemple.fr" rel="noopener noreferrer nofollow">lien</a> fin</p>',
+    )
+  })
+
+  it('ferme au bon endroit le lien qui suit un lien javascript', () => {
+    expect(
+      assainirLeTexteRiche(
+        '<p><a href="javascript:alert(1)">x</a> puis <a href="https://exemple.fr">lien</a> fin</p>',
+      ),
+    ).toBe(
+      '<p>x puis <a href="https://exemple.fr" rel="noopener noreferrer nofollow">lien</a> fin</p>',
+    )
+  })
+
   it('garde un lien relatif', () => {
     expect(assainirLeTexteRiche('<a href="/coop">a</a>')).toBe(
       '<a href="/coop" rel="noopener noreferrer nofollow">a</a>',

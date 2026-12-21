@@ -33,17 +33,11 @@ const options: sanitizeHtml.IOptions = {
       rel: 'noopener noreferrer nofollow',
     }),
   },
-}
-
-const sansLienInerte: sanitizeHtml.IOptions = {
-  ...options,
-  transformTags: {
-    a: (tagName, attribs) =>
-      attribs['href'] === undefined
-        ? { tagName: 'span', attribs: {} }
-        : { tagName, attribs },
-  },
+  exclusiveFilter: (frame) =>
+    frame.tag === 'a' && frame.attribs['href'] === undefined
+      ? 'excludeTag'
+      : false,
 }
 
 export const assainirLeTexteRiche = (html: string): string =>
-  sanitizeHtml(sanitizeHtml(html, options), sansLienInerte)
+  sanitizeHtml(html, options)
