@@ -5,6 +5,7 @@ import { ChampDeRecherche } from '@/features/lieux-activite/ui/components/ChampD
 import {
   AdresseBanComboBox,
   AdresseBanOptions,
+  PropositionsDAdresse,
 } from '@/libraries/ban/composants'
 import { withForm } from '@/libraries/formulaire/hooks'
 import { RedAsterisk } from '@/libraries/ui/form'
@@ -42,6 +43,7 @@ export const AdresseDuLieuFields = withForm({
                     <ChampDeRecherche
                       rendu={rendu}
                       options={AdresseBanOptions}
+                      propositions={PropositionsDAdresse}
                       compact
                       desactive={protectedFieldsDisabled}
                       effacable={

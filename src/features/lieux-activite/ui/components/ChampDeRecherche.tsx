@@ -1,5 +1,5 @@
 import Button from '@codegouvfr/react-dsfr/Button'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ComponentProps, CSSProperties, ReactNode } from 'react'
 import type { ComboBoxProps } from '@/libraries/formulaire/fields-components'
 import { Input } from '@/libraries/formulaire/fields-components'
 import { Options, type OptionsData } from '@/libraries/ui/primitives'
@@ -7,6 +7,11 @@ import { Options, type OptionsData } from '@/libraries/ui/primitives'
 type RenduDuComboBox<TItem, TPayload extends object> = Parameters<
   ComboBoxProps<TItem, TPayload>['children']
 >[0]
+
+type RenduDesPropositions<TItem, TPayload extends object> = (
+  proprietes: ComponentProps<typeof Options<TItem>> &
+    Pick<RenduDuComboBox<TItem, TPayload>, 'payload' | 'inputValue'>,
+) => ReactNode
 
 const LARGEUR_DU_BOUTON_COMPACT = 48
 
@@ -32,6 +37,7 @@ export const ChampDeRecherche = <TItem, TPayload extends object>({
   onVider,
   compact = false,
   saisie = {},
+  propositions: Propositions = Options,
 }: {
   rendu: RenduDuComboBox<TItem, TPayload>
   options: OptionsData<TItem>
@@ -41,6 +47,7 @@ export const ChampDeRecherche = <TItem, TPayload extends object>({
   titreDuVidage: string
   onVider: () => void
   compact?: boolean
+  propositions?: RenduDesPropositions<TItem, TPayload>
   saisie?: { placeholder?: string; style?: CSSProperties | undefined }
 }) => (
   <>
@@ -77,7 +84,7 @@ export const ChampDeRecherche = <TItem, TPayload extends object>({
       nativeInputProps={{ ...getInputProps(), ...saisie }}
       label={label}
     />
-    <Options
+    <Propositions
       {...(compact ? { className: 'fr-mt-n4v' } : {})}
       {...optionsProps}
       {...options}

@@ -1,9 +1,12 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import type { BeneficiaireData } from '@/features/beneficiaire/ui/forms/beneficiaire.validation'
-import { CommuneComboBox, CommuneOptions } from '@/libraries/ban/composants'
+import {
+  CommuneComboBox,
+  CommuneOptions,
+  PropositionsDAdresse,
+} from '@/libraries/ban/composants'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { withFieldGroup } from '@/libraries/formulaire/hooks'
-import { Options } from '@/libraries/ui/primitives'
 
 const COTE_DU_BOUTON = 48
 
@@ -73,7 +76,7 @@ export const CommuneDeResidenceDuBeneficiaireField = withFieldGroup({
                   </span>
                 }
               />
-              <Options {...options} {...CommuneOptions} />
+              <PropositionsDAdresse {...options} {...CommuneOptions} />
             </div>
           )}
         </field.ComboBox>

@@ -1,7 +1,15 @@
 'use client'
 
 import { premierCodePostal } from '@/libraries/adresse'
-import { searchAdresses, siIndisponible } from '@/libraries/ban/api-adresse'
+import { type Feature, searchAdresses } from '@/libraries/ban/api-adresse'
+import {
+  DELAI_MAXIMAL_DE_LA_RECHERCHE_EN_MS,
+  recupererDansLeDelai,
+} from '@/libraries/ban/recuperer-dans-le-delai'
+import {
+  type SuggestionsDAdresses,
+  suggestionsDAdresses,
+} from '@/libraries/ban/suggestions-d-adresses'
 
 export type Commune = {
   readonly id: string
@@ -15,24 +23,30 @@ export type Commune = {
   readonly longitude: number
 }
 
-export const rechercherDesCommunes = async (
-  texte: string,
-): Promise<readonly Commune[]> => {
-  const adresses = await searchAdresses(texte, {
-    limit: 10,
-    autocomplete: true,
-    type: 'municipality',
-  }).catch(siIndisponible([]))
+const communeDeLAdresse = ({ geometry, properties }: Feature): Commune => ({
+  id: properties.id,
+  label: `${properties.label} · ${properties.postcode}`,
+  commune: properties.city,
+  codePostal: premierCodePostal(properties.postcode),
+  codeInsee: properties.citycode,
+  nom: properties.name,
+  contexte: properties.context,
+  latitude: geometry.coordinates[1],
+  longitude: geometry.coordinates[0],
+})
 
-  return adresses.map((adresse) => ({
-    id: adresse.properties.id,
-    label: `${adresse.properties.label} · ${adresse.properties.postcode}`,
-    commune: adresse.properties.city,
-    codePostal: premierCodePostal(adresse.properties.postcode),
-    codeInsee: adresse.properties.citycode,
-    nom: adresse.properties.name,
-    contexte: adresse.properties.context,
-    latitude: adresse.geometry.coordinates[1],
-    longitude: adresse.geometry.coordinates[0],
-  }))
-}
+export const rechercherDesCommunes = (
+  texte: string,
+): Promise<SuggestionsDAdresses<Commune>> =>
+  suggestionsDAdresses(
+    searchAdresses(
+      texte,
+      {
+        limit: 10,
+        autocomplete: true,
+        type: 'municipality',
+      },
+      recupererDansLeDelai(DELAI_MAXIMAL_DE_LA_RECHERCHE_EN_MS),
+    ),
+    communeDeLAdresse,
+  )

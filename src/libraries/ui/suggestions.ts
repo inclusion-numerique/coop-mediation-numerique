@@ -1,27 +1,29 @@
+export type Demande = { readonly saisie: string }
+
 export type EtatDesSuggestions<TItem, TPayload> = {
-  readonly saisie: string
+  readonly demande: Demande | null
   readonly items: TItem[]
   readonly payload: TPayload
 }
 
 export const saisieEnCours =
-  <TItem, TPayload>(saisie: string, payload: Partial<TPayload> = {}) =>
+  <TItem, TPayload>(demande: Demande, payload: Partial<TPayload> = {}) =>
   (
     etat: EtatDesSuggestions<TItem, TPayload>,
   ): EtatDesSuggestions<TItem, TPayload> => ({
     ...etat,
-    saisie,
+    demande,
     payload: { ...etat.payload, ...payload },
   })
 
 export const reponseRecue =
   <TItem, TPayload>(
-    saisie: string,
+    demande: Demande,
     reponse: { readonly items: TItem[]; readonly payload: TPayload },
   ) =>
   (
     etat: EtatDesSuggestions<TItem, TPayload>,
   ): EtatDesSuggestions<TItem, TPayload> =>
-    etat.saisie === saisie
+    etat.demande === demande
       ? { ...etat, items: reponse.items, payload: reponse.payload }
       : etat

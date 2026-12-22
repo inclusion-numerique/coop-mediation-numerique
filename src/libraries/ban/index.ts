@@ -10,3 +10,4 @@ export { banFeatureToAdresseBanData } from './ban-feature-to-adresse-ban-data'
 export { geocoderPrecisement } from './geocoder-precisement'
 
 export { rechercherDesCommunes } from './rechercher-des-communes'
+export type { EtatDuService } from './suggestions-d-adresses'

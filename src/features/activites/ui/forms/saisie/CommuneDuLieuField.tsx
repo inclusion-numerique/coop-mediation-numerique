@@ -5,10 +5,10 @@ import {
   CommuneComboBox,
   CommuneOptions,
 } from '@/features/activites/ui/forms/saisie/commune-combo-box.form-options'
+import { PropositionsDAdresse } from '@/libraries/ban/composants'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { withFieldGroup } from '@/libraries/formulaire/hooks'
 import { RedAsterisk } from '@/libraries/ui/form'
-import { Options } from '@/libraries/ui/primitives'
 
 const valeursDuGroupe: Pick<DefaultValues<CraData>, 'lieuCommuneData'> = {}
 
@@ -72,7 +72,7 @@ export const CommuneDuLieuField = withFieldGroup({
                   </>
                 }
               />
-              <Options {...options} {...CommuneOptions} />
+              <PropositionsDAdresse {...options} {...CommuneOptions} />
             </>
           )}
         </field.ComboBox>

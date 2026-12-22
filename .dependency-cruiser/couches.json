@@ -155,6 +155,7 @@
     "lieux-activite/abilities/ajouter-des-lieux-activite/action"
   ],
   "libraries/ban": [
+    "activites/abilities/enregistrer-un-accompagnement-individuel/ui/forms",
     "activites/ui/forms",
     "beneficiaire/ui/forms",
     "employeuse/abilities/rattacher-a-une-employeuse/implementations/prisma",
