@@ -243,6 +243,8 @@ export const pagesParVisiteur = (Object.keys(COMPTES) as Visiteur[]).map(
   }),
 )
 
+export type PagesDUnVisiteur = (typeof pagesParVisiteur)[number]
+
 export const comptesNecessaires = Object.values(COMPTES).flatMap((compte) =>
   compte === null ? [] : [compte.id],
 )

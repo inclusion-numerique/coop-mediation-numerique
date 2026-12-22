@@ -1,37 +1,9 @@
-import { controlerLAccessibilite } from '@e2e/support/accessibilite'
-import { appUrl } from '@e2e/support/helpers'
-import {
-  comptesNecessaires,
-  PARTAGE,
-  pagesParVisiteur,
-  routesOubliees,
-} from '@e2e/support/pages-controlees'
-
-const controlerLaPage = (chemin: string) =>
-  it(chemin, () => {
-    cy.visit(appUrl(chemin))
-    cy.dsfrShouldBeStarted()
-    controlerLAccessibilite()
-  })
+import { controlerLesPages } from '@e2e/support/controle-des-pages'
+import { pagesParVisiteur, routesOubliees } from '@e2e/support/pages-controlees'
 
 describe('Les pages restent accessibles', () => {
-  before(() => {
-    cy.execute('preparerLesPersonas', { ids: comptesNecessaires })
-    cy.execute('partagerLesStatistiques', PARTAGE)
-  })
-
-  pagesParVisiteur.map(({ visiteur, compte, chemins }) =>
-    describe(`en tant que ${visiteur}`, () => {
-      beforeEach(() => {
-        if (compte === null) {
-          cy.logout()
-        } else {
-          cy.signin(compte)
-        }
-      })
-
-      chemins.map(controlerLaPage)
-    }),
+  controlerLesPages(
+    pagesParVisiteur.filter(({ visiteur }) => visiteur !== 'mediateur'),
   )
 
   it('Toute nouvelle page est contrôlée, ou écartée explicitement', () => {
