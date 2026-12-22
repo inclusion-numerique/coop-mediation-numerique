@@ -34,7 +34,8 @@ export const modifierUnTag =
       return failure(ActionNonAutorisee())
     }
 
-    await enregistrer({ tagId, nom, description })
+    const tagModifie: Tag = { ...tag, nom, description }
+    await enregistrer(tagModifie)
 
-    return success({ ...tag, nom, description })
+    return success(tagModifie)
   }

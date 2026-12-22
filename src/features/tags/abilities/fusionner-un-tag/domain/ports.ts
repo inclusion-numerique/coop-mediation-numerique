@@ -1,4 +1,5 @@
 import type { Tag, TagId } from '../../../domain'
+import type { FusionDeTags } from './fusion-de-tags'
 
 type TagsDeLaFusion = {
   readonly sourceId: TagId
@@ -10,7 +11,7 @@ export type LireLesTagsDeLaFusion = (tags: TagsDeLaFusion) => Promise<{
   readonly destination: Tag | null
 }>
 
-export type ReporterLeTag = (fusion: TagsDeLaFusion) => Promise<void>
+export type ReporterLeTag = (fusion: FusionDeTags) => Promise<void>
 
 export type FusionnerUnTagPorts = {
   readonly lireLesTags: LireLesTagsDeLaFusion

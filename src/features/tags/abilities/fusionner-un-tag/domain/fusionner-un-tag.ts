@@ -38,7 +38,8 @@ export const fusionnerUnTag =
       return failure(DestinationNonAutorisee())
     }
 
-    await reporter({ sourceId: source.id, destinationId: destination.id })
+    const fusion: FusionDeTags = { source, destination }
+    await reporter(fusion)
 
-    return success({ source, destination })
+    return success(fusion)
   }

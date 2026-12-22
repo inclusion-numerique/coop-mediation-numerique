@@ -28,7 +28,7 @@ export const supprimerUnTag =
       return failure(ActionNonAutorisee())
     }
 
-    await effacer(tag.id)
+    await effacer(tag)
 
     return success(tag)
   }
