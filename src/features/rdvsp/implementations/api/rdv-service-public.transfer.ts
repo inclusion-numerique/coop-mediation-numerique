@@ -1,3 +1,4 @@
+import { MILLISECONDES_PAR_SECONDE } from '@/libraries/date'
 import type { Agent } from '../../domain/agent'
 import {
   JetonAcces,
@@ -188,7 +189,9 @@ export const jetonsToDomain = (
     payload.refresh_token === null
       ? precedents.rafraichissement
       : JetonRafraichissement(payload.refresh_token),
-  expiration: new Date(maintenant.getTime() + payload.expires_in * 1000),
+  expiration: new Date(
+    maintenant.getTime() + payload.expires_in * MILLISECONDES_PAR_SECONDE,
+  ),
   portee:
     payload.scope === null ? precedents.portee : PorteeOAuth(payload.scope),
 })

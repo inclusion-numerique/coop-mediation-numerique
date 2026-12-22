@@ -27,7 +27,9 @@ export const lireLeCoordinateur: LireLeCoordinateur = async (
       },
     },
   })
-  if (coordinateur === null) return null
+  if (coordinateur === null) {
+    return null
+  }
 
   const { user } = coordinateur
   const email = Courriel(user.email)

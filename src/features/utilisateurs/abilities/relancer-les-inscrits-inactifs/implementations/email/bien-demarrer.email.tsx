@@ -69,8 +69,12 @@ const getActionsCount = ({
   GettingStartedEmailProps,
   'isMediateur' | 'isCoordinateur'
 >): string => {
-  if (isMediateur && isCoordinateur) return '4 premières actions'
-  if (isCoordinateur) return 'une première action'
+  if (isMediateur && isCoordinateur) {
+    return '4 premières actions'
+  }
+  if (isCoordinateur) {
+    return 'une première action'
+  }
   return '3 premières actions'
 }
 

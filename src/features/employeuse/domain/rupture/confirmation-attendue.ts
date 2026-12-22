@@ -52,7 +52,9 @@ export const confirmationAttendue = ({
   readonly situation: SituationApresRupture | null
   readonly maintenant: Date
 }): Result<ConfirmationAttendue, EchecDeLaConfirmationAttendue> => {
-  if (situation === null) return failure(UtilisateurIntrouvable())
+  if (situation === null) {
+    return failure(UtilisateurIntrouvable())
+  }
 
   const rupture = ruptureSansContratActif({
     contrats: situation.contrats,

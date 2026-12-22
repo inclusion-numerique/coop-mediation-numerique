@@ -30,7 +30,9 @@ export const getLieuxDesActivitesOptions = async ({
   mediateurId?: string
   perimetreDesActivites?: Prisma.Sql
 }): Promise<LieuActiviteOption[]> => {
-  if (mediateurIds.length === 0) return []
+  if (mediateurIds.length === 0) {
+    return []
+  }
 
   const results = await prismaClient.$queryRaw<LieuActiviteQueryResult[]>`
     WITH activites_count AS (

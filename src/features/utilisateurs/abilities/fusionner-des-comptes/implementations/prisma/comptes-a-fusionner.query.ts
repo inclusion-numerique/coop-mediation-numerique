@@ -29,7 +29,9 @@ import {
 const etatDuPartage = (
   partage: { readonly deleted: Date | null } | null,
 ): EtatDuPartage => {
-  if (partage === null) return { _tag: 'SansPartage' }
+  if (partage === null) {
+    return { _tag: 'SansPartage' }
+  }
   return partage.deleted === null
     ? { _tag: 'Partage' }
     : { _tag: 'PartageRevoque' }
@@ -141,7 +143,9 @@ const compteAFusionner = async (
     }),
   ])
 
-  if (row === null) return null
+  if (row === null) {
+    return null
+  }
 
   const [liens, invites] = await Promise.all([
     liensDEquipe(row),

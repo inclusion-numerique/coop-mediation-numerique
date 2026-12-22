@@ -1,15 +1,11 @@
 'use client'
 
-import Button from '@codegouvfr/react-dsfr/Button'
 import { useAppForm, useHydrated } from '@/libraries/formulaire/hooks'
-import { pluriel } from '@/libraries/pluriel'
-import { Options } from '@/libraries/ui/primitives'
 import {
-  LieuAFusionnerOptions,
+  LieuAFusionnerComboBox,
   type LieuChoisi,
-  lieuAFusionnerComboBox,
-  rechercheMinimum,
 } from '../forms/LieuAFusionnerComboBox'
+import { ChampDeRechercheDUnLieu } from './ChampDeRechercheDUnLieu'
 
 const RechercheDUnLieu = ({
   excludeStructureIds = [],
@@ -35,79 +31,11 @@ const RechercheDUnLieu = ({
           <field.ComboBox
             isPending={isPending}
             onSelect={onSelect}
-            {...lieuAFusionnerComboBox(excludeStructureIds)}
+            {...LieuAFusionnerComboBox(excludeStructureIds)}
           >
-            {({
-              getLabelProps,
-              getInputProps,
-              getToggleButtonProps,
-              payload,
-              ...optionsProps
-            }) => {
-              const {
-                recherche = '',
-                enCours = false,
-                nonAffiches = 0,
-              } = payload
-              const rechercheFaite =
-                !enCours && recherche.trim().length >= rechercheMinimum
-
-              const sansResultat =
-                rechercheFaite && optionsProps.items.length === 0
-
-              const tronquee =
-                rechercheFaite &&
-                optionsProps.items.length > 0 &&
-                nonAffiches > 0
-
-              return (
-                <>
-                  <field.Input
-                    addonEnd={
-                      <Button
-                        title="Rechercher"
-                        aria-label="Rechercher"
-                        className="fr-border-left-0"
-                        iconId="fr-icon-search-line"
-                        {...getToggleButtonProps({ type: 'button' })}
-                      />
-                    }
-                    isConnected={false}
-                    isPending={isPending}
-                    nativeLabelProps={getLabelProps()}
-                    nativeInputProps={{
-                      ...getInputProps(),
-                      placeholder: 'Rechercher une structure...',
-                    }}
-                    label="Structure"
-                    hideLabel
-                  />
-                  <Options
-                    {...optionsProps}
-                    {...LieuAFusionnerOptions}
-                    showEmpty={sansResultat}
-                    footer={
-                      tronquee ? (
-                        <p className="fr-text--sm fr-text-mention--grey fr-mb-0">
-                          Précisez votre recherche&nbsp;: {nonAffiches}{' '}
-                          {pluriel(
-                            nonAffiches,
-                            'structure n’est pas affichée',
-                            'structures ne sont pas affichées',
-                          )}
-                        </p>
-                      ) : null
-                    }
-                  >
-                    {sansResultat ? (
-                      <p className="fr-text--sm fr-text-mention--grey fr-mb-0">
-                        Aucun lieu ne correspond à votre recherche.
-                      </p>
-                    ) : null}
-                  </Options>
-                </>
-              )
-            }}
+            {(rendu) => (
+              <ChampDeRechercheDUnLieu {...rendu} isPending={isPending} />
+            )}
           </field.ComboBox>
         )}
       </form.AppField>

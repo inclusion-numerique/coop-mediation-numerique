@@ -21,12 +21,16 @@ const Page = async (props: {
   const { structureAdministrativeId } = await props.params
 
   const employeuseId = EmployeuseId.safe(Number(structureAdministrativeId))
-  if (!employeuseId) return notFound()
+  if (!employeuseId) {
+    return notFound()
+  }
 
   const { data: employeuse } = await consulterEmployeuse({ lireLEmployeuse })({
     employeuseId,
   })
-  if (!employeuse) return notFound()
+  if (!employeuse) {
+    return notFound()
+  }
 
   return (
     <EmployeusePage employeuse={employeuseConsulteeAffichage(employeuse)} />

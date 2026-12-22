@@ -26,7 +26,9 @@ export const supprimerBeneficiaires =
   > => {
     const existants = await beneficiairesExistants({ ids, mediateurId })
 
-    if (existants.length === 0) return failure(AucunBeneficiaireValide())
+    if (existants.length === 0) {
+      return failure(AucunBeneficiaireValide())
+    }
 
     const anonymises = { ids: existants, mediateurId, maintenant }
 

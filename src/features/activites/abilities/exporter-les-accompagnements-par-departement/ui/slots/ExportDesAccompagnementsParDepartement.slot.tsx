@@ -16,7 +16,9 @@ export const ExportDesAccompagnementsParDepartement = () => {
 
     try {
       const response = await fetch(url)
-      if (!response.ok) throw new Error('Download failed')
+      if (!response.ok) {
+        throw new Error('Download failed')
+      }
 
       const blob = await response.blob()
       const downloadUrl = window.URL.createObjectURL(blob)

@@ -6,7 +6,9 @@ const suiviDesEvenements = matomoBrowserEventTracker()
 
 export const mesurer = (mesure: MesureRecue): void => {
   const evenement = evenementMesure(mesure)
-  if (evenement === null) return
+  if (evenement === null) {
+    return
+  }
   window._paq?.push(['setCustomUrl', adresseMesuree(window.location.href)])
   suiviDesEvenements.track(evenement)
 }

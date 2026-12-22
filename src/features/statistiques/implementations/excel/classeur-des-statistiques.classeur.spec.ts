@@ -517,7 +517,9 @@ const communesBeneficiaires = {
 
 const feuilleDesStatistiques = (workbook: Workbook): Worksheet => {
   const feuille = workbook.getWorksheet('Statistiques')
-  if (!feuille) throw new Error('Worksheet "Statistiques" not found')
+  if (!feuille) {
+    throw new Error('Worksheet "Statistiques" not found')
+  }
   return feuille
 }
 

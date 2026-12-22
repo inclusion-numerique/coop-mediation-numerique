@@ -89,7 +89,9 @@ const fusionnerLesMediateurs = async (
   cibleId: string | undefined,
 ): Promise<void> => {
   const sourceId = source.mediateur?.id
-  if (sourceId === undefined || cibleId === undefined) return
+  if (sourceId === undefined || cibleId === undefined) {
+    return
+  }
 
   const deLaSource = { where: { mediateurId: sourceId } }
   const versLaCible = { data: { mediateurId: cibleId } }
@@ -124,7 +126,9 @@ const fusionnerLesCoordinateurs = async (
   cibleId: string | undefined,
 ): Promise<void> => {
   const sourceId = source.coordinateur?.id
-  if (sourceId === undefined || cibleId === undefined) return
+  if (sourceId === undefined || cibleId === undefined) {
+    return
+  }
 
   const deLaSource = { where: { coordinateurId: sourceId } }
   const versLaCible = { data: { coordinateurId: cibleId } }
@@ -156,7 +160,9 @@ const fusionnerLesPersonnes = async (
   personne: SortDeLaPersonne,
   compteCibleId: string,
 ): Promise<void> => {
-  if (personne._tag === 'SansPersonne') return
+  if (personne._tag === 'SansPersonne') {
+    return
+  }
 
   if (personne._tag === 'Rattacher') {
     await tx.personneMain.update({
@@ -195,7 +201,9 @@ const transfererLeCompteRdv = async (
   compteRdv: SortDuCompteRdv,
   cibleId: string,
 ): Promise<void> => {
-  if (compteRdv._tag === 'SansCompteRdv') return
+  if (compteRdv._tag === 'SansCompteRdv') {
+    return
+  }
 
   const { compteRdvId } = compteRdv
 

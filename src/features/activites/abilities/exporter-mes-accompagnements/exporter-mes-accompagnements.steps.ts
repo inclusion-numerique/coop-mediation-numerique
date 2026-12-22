@@ -57,9 +57,9 @@ const rattacherALEmployeuse = async (
 
 const recherche =
   <T>(fournisseur: string, resultat: T) =>
-  async () => {
+  () => {
     contexte.recherches = [...contexte.recherches, fournisseur]
-    return resultat
+    return Promise.resolve(resultat)
   }
 
 const exporterAvec = async (
@@ -442,7 +442,9 @@ After(async () => {
   delete contexte.autre
   delete contexte.demandeur
   delete contexte.exporte
-  if (userIds.length === 0) return
+  if (userIds.length === 0) {
+    return
+  }
   const mediateurIds = (
     await prismaClient.mediateur.findMany({
       where: { userId: { in: [...userIds] } },

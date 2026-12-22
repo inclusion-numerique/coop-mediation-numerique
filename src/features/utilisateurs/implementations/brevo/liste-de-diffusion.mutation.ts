@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { HttpStatusCode } from 'axios'
 import { brevoActif } from '@/configuration/brevo'
 import {
   cleApiBrevo,
@@ -35,8 +35,8 @@ const CONTACTS_ABSENTS_DE_LA_LISTE =
 
 const sontAbsentsDeLaListe = (erreur: unknown): boolean =>
   axios.isAxiosError(erreur) &&
-  (erreur.response?.status === 404 ||
-    (erreur.response?.status === 400 &&
+  (erreur.response?.status === HttpStatusCode.NotFound ||
+    (erreur.response?.status === HttpStatusCode.BadRequest &&
       erreur.response.data?.message === CONTACTS_ABSENTS_DE_LA_LISTE))
 
 export const retirerDeLaListe = brevoApiThrottle(
@@ -48,7 +48,9 @@ export const retirerDeLaListe = brevoApiThrottle(
         { headers: enTetes() },
       )
       .catch((erreur: unknown) => {
-        if (!sontAbsentsDeLaListe(erreur)) throw erreur
+        if (!sontAbsentsDeLaListe(erreur)) {
+          throw erreur
+        }
       })
   },
 )
@@ -56,6 +58,8 @@ export const retirerDeLaListe = brevoApiThrottle(
 export const inscrireLeContactALaListe = async (
   contact: ContactAImporter,
 ): Promise<void> => {
-  if (!brevoActif()) return
+  if (!brevoActif()) {
+    return
+  }
   await importerDansLaListe([contact])
 }

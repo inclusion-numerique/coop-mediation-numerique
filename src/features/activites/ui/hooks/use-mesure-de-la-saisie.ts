@@ -33,7 +33,9 @@ export const useMesureDeLaSaisie = ({
     enregistree.current = false
     mesurerLaSaisie(mesureDOuverture(type))
     return () => {
-      if (enregistree.current) return
+      if (enregistree.current) {
+        return
+      }
       mesurerLaSaisie(
         mesureDAbandon({
           type,

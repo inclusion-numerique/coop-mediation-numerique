@@ -1,5 +1,8 @@
 import { z } from 'zod'
+import { LATITUDE_MAXIMALE, LONGITUDE_MAXIMALE } from '@/libraries/adresse'
 import { TexteCourt } from '@/libraries/saisie'
+
+const NOMBRE_MAXIMAL_DE_LIEUX = 500
 
 const LieuAAjouterValidation = z.object({
   id: z.guid().nullish(),
@@ -17,15 +20,19 @@ const LieuAAjouterValidation = z.object({
   codePostal: TexteCourt.trim().min(1, 'Le lieu doit porter un code postal'),
   codeInsee: TexteCourt.nullish(),
   banId: TexteCourt.nullish(),
-  latitude: z.number().min(-90).max(90).nullish(),
-  longitude: z.number().min(-180).max(180).nullish(),
+  latitude: z.number().min(-LATITUDE_MAXIMALE).max(LATITUDE_MAXIMALE).nullish(),
+  longitude: z
+    .number()
+    .min(-LONGITUDE_MAXIMALE)
+    .max(LONGITUDE_MAXIMALE)
+    .nullish(),
 })
 
 export const LieuxAAjouterValidation = z.object({
   lieux: z
     .array(LieuAAjouterValidation)
     .min(1, 'Veuillez sélectionner au moins un lieu d’activité')
-    .max(500),
+    .max(NOMBRE_MAXIMAL_DE_LIEUX),
 })
 
 export type LieuxAAjouterData = z.infer<typeof LieuxAAjouterValidation>

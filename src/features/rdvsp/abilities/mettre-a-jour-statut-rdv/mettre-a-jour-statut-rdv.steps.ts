@@ -34,12 +34,16 @@ type Monde = World & {
 const mettreAJourPour = (monde: Monde) =>
   mettreAJourStatutRdv({
     contexte: contexteMiseAJourStatut,
-    changerStatutRdv: async (_compte, _rdvId, statut) => {
+    changerStatutRdv: (_compte, _rdvId, statut) => {
       monde.apiSollicitee = true
 
-      return monde.apiRefuse
-        ? failure(ApiIndisponible(503, 'service indisponible'))
-        : success(monde.statutConfirme ?? StatutPresence.schema.parse(statut))
+      return Promise.resolve(
+        monde.apiRefuse
+          ? failure(ApiIndisponible(503, 'service indisponible'))
+          : success(
+              monde.statutConfirme ?? StatutPresence.schema.parse(statut),
+            ),
+      )
     },
     enregistrer: enregistrerStatutRdv,
   })

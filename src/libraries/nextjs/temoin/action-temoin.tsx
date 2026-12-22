@@ -1,8 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { provide } from '../injection'
 import type { InjectionKey } from '../injection/types'
-
-const DONNEES_ENVOYEES = 'Données envoyées'
+import { DONNEES_ENVOYEES } from './donnees-envoyees'
 
 export const ActionTemoin = <TSaisie, TReponse>({
   bind,
@@ -17,9 +16,9 @@ export const ActionTemoin = <TSaisie, TReponse>({
 }) => {
   const [saisies, setSaisies] = useState<readonly TSaisie[]>([])
 
-  provide(bind, async (saisie) => {
+  provide(bind, (saisie) => {
     setSaisies((precedentes) => [...precedentes, saisie])
-    return reponse
+    return Promise.resolve(reponse)
   })
 
   return (
@@ -31,8 +30,3 @@ export const ActionTemoin = <TSaisie, TReponse>({
     </>
   )
 }
-
-export const donneesEnvoyees = (
-  page: { getByLabelText: (libelle: string) => HTMLElement },
-  libelle: string = DONNEES_ENVOYEES,
-): unknown => JSON.parse(page.getByLabelText(libelle).textContent)

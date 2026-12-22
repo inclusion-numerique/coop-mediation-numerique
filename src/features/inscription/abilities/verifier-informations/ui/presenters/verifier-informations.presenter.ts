@@ -26,6 +26,11 @@ type InscritAVerifier = {
   readonly emplois: readonly { readonly structure: StructureDeLEmploi }[]
 }
 
+const etapeDesLieux = (aUnEmploi: boolean): string =>
+  aUnEmploi
+    ? `${cheminDeLEtape('lieux-activite')}/structure-employeuse`
+    : cheminDeLEtape('renseigner-structure-employeuse')
+
 export type VerifierInformationsPageData = {
   readonly profilLabel: string
   readonly name: string | null
@@ -60,9 +65,7 @@ export const donneesDeVerifierInformations = (
 
   const nextStepPath =
     nextStep === 'lieux-activite'
-      ? user.emplois.length > 0
-        ? `${cheminDeLEtape('lieux-activite')}/structure-employeuse`
-        : cheminDeLEtape('renseigner-structure-employeuse')
+      ? etapeDesLieux(user.emplois.length > 0)
       : cheminDeLEtape(nextStep)
 
   const employeuse = user.emplois.at(0)?.structure

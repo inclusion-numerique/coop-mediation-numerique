@@ -44,7 +44,9 @@ const roles: Readonly<Record<string, RoleDuCompte>> = {
 
 const roleNomme = (nom: string): RoleDuCompte => {
   const role = roles[nom]
-  if (role === undefined) throw new Error(`Rôle inconnu : ${nom}`)
+  if (role === undefined) {
+    throw new Error(`Rôle inconnu : ${nom}`)
+  }
   return role
 }
 

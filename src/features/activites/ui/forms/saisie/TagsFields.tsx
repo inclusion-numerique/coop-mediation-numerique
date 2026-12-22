@@ -1,16 +1,31 @@
 import Button from '@codegouvfr/react-dsfr/Button'
-import { CreationDeTagDuCra } from '@/features/activites/ui/components/saisie/ModaleDeCreationDeTag'
 import type { CraData } from '@/features/activites/ui/forms/cra.validation'
 import {
   TagComboBox,
   TagOptions,
   TagSelectedItems,
-} from '@/features/activites/ui/forms/saisie/TagsComboBox'
+} from '@/features/activites/ui/forms/saisie/TagComboBox'
+import { CreationDeTagDuCra } from '@/features/activites/ui/modales/creation-de-tag-du-cra.modale'
 import type { Tag } from '@/features/activites/ui/presenters/saisie/tag-du-cra.presenter'
 import type { DefaultValues } from '@/libraries/formulaire'
 import { withFieldGroup } from '@/libraries/formulaire/hooks'
 import { RECHERCHE_MAX_LENGTH } from '@/libraries/saisie'
 import { Options } from '@/libraries/ui/primitives'
+
+const AIDE_DES_TAGS = (
+  <>
+    Thématiques spécifiques, dispositifs locaux... Vous pouvez également créer
+    vos tags personnalisés.{' '}
+    <a
+      className="fr-link fr-link--xs"
+      href="https://docs.numerique.gouv.fr/docs/dcade515-17b9-4298-a2e5-bdf3ed22bf96/"
+      target="_blank"
+      rel="noreferrer"
+    >
+      En savoir plus sur les tags
+    </a>
+  </>
+)
 
 const valeursDuGroupe: Pick<DefaultValues<CraData>, 'tags'> = {}
 
@@ -59,20 +74,7 @@ export const TagsFields = withFieldGroup({
                     placeholder: 'Sélectionnez un ou plusieurs tags',
                   }}
                   label="Tags spécifiques"
-                  hintText={
-                    <>
-                      Thématiques spécifiques, dispositifs locaux... Vous pouvez
-                      également créer vos tags personnalisés.{' '}
-                      <a
-                        className="fr-link fr-link--xs"
-                        href="https://docs.numerique.gouv.fr/docs/dcade515-17b9-4298-a2e5-bdf3ed22bf96/"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        En savoir plus sur les tags
-                      </a>
-                    </>
-                  }
+                  hintText={AIDE_DES_TAGS}
                 />
                 <Options {...options} {...TagOptions}>
                   <Button

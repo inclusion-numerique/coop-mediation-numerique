@@ -53,7 +53,9 @@ const UpdateCraPartenariatPage = async ({
     },
   })
 
-  if (saisie === null) return notFound()
+  if (saisie === null) {
+    return notFound()
+  }
 
   return (
     <ActionBinder

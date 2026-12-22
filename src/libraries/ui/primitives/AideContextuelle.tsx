@@ -51,8 +51,9 @@ export const AideContextuelle = ({
               if (
                 evenement.target instanceof Node &&
                 bouton.current?.contains(evenement.target)
-              )
+              ) {
                 evenement.preventDefault()
+              }
             }}
           >
             {children}

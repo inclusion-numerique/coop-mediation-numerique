@@ -44,7 +44,9 @@ const texte = (valeur: string): ValeurAffichee => ({
 const liste = (valeurs: readonly string[]): ValeurAffichee => {
   const [seule, ...autres] = valeurs
 
-  if (seule === undefined) return ABSENTE
+  if (seule === undefined) {
+    return ABSENTE
+  }
 
   return autres.length === 0 ? texte(seule) : { _tag: 'Liste', valeurs }
 }

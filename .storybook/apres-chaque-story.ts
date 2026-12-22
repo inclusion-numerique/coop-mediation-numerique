@@ -9,7 +9,9 @@ export const apresChaqueStory = (
 ) =>
   beforeEach(({ task, onTestFinished }) => {
     onTestFinished(async () => {
-      if (enPanne(task)) return
+      if (enPanne(task)) {
+        return
+      }
       await verifier(task)
     })
   })

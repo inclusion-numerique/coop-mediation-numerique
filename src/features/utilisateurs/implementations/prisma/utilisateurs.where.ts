@@ -49,25 +49,30 @@ const vivant = {
 } satisfies Prisma.UserWhereInput
 
 const statutWhere = (critere: CritereStatut): Prisma.UserWhereInput => {
-  if (critere._tag === 'Supprime') return { deleted: { not: null } }
-  if (critere._tag === 'InscriptionEnCours')
+  if (critere._tag === 'Supprime') {
+    return { deleted: { not: null } }
+  }
+  if (critere._tag === 'InscriptionEnCours') {
     return {
       ...vivant,
       inscriptionValidee: null,
       created: entre(critere.creation),
     }
-  if (critere._tag === 'Nouveau')
+  }
+  if (critere._tag === 'Nouveau') {
     return {
       ...vivant,
       inscriptionValidee: { not: null, ...entre(critere.inscription) },
       NOT: aUneActivite,
     }
-  if (critere._tag === 'Actif')
+  }
+  if (critere._tag === 'Actif') {
     return {
       ...vivant,
       inscriptionValidee: { not: null },
       AND: [activiteApres(critere.activiteApres)],
     }
+  }
   return {
     ...vivant,
     inscriptionValidee: { not: null },
@@ -100,8 +105,12 @@ const dispositifWhere = ({
   dispositif,
   roles,
 }: FiltresUtilisateurs): Prisma.UserWhereInput[] => {
-  if (dispositif === null) return []
-  if (dispositif === 'ConseillerNumerique') return [enPosteWhere(true)]
+  if (dispositif === null) {
+    return []
+  }
+  if (dispositif === 'ConseillerNumerique') {
+    return [enPosteWhere(true)]
+  }
   return [
     enPosteWhere(false),
     ...(roles.length === 0
@@ -128,8 +137,12 @@ const lieuxWhere = (
   { lieux }: FiltresUtilisateurs,
   rattaches: readonly string[] | null,
 ): Prisma.UserWhereInput[] => {
-  if (lieux.length === 0) return []
-  if (rattaches !== null) return [parmi(rattaches)]
+  if (lieux.length === 0) {
+    return []
+  }
+  if (rattaches !== null) {
+    return [parmi(rattaches)]
+  }
 
   return [
     {
@@ -194,8 +207,12 @@ const parEmployeuse = (
   { employeuses }: FiltresUtilisateurs,
   rattaches: readonly string[] | null,
 ): Prisma.UserWhereInput[] => {
-  if (employeuses.length === 0) return []
-  if (rattaches !== null) return [parmi(rattaches)]
+  if (employeuses.length === 0) {
+    return []
+  }
+  if (rattaches !== null) {
+    return [parmi(rattaches)]
+  }
 
   return [
     employeuseActuelleOu({

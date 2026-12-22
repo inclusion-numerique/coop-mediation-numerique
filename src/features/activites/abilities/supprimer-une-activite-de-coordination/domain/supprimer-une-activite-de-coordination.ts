@@ -31,9 +31,12 @@ export const supprimerUneActiviteDeCoordination =
     >
   > => {
     const activite = await activiteEnregistree(activiteId)
-    if (activite === null) return failure(ActiviteIntrouvable())
-    if (activite.coordinateurId !== coordinateurId)
+    if (activite === null) {
+      return failure(ActiviteIntrouvable())
+    }
+    if (activite.coordinateurId !== coordinateurId) {
       return failure(ActionNonAutorisee())
+    }
     const suppression = { activite, suppression: maintenant }
     await supprimer(suppression)
     return success(suppression)

@@ -3,9 +3,10 @@ import {
   decodeSerializableState,
   type EncodedState,
   encodeSerializableState,
+  etatEncode,
 } from './encode-serializable-state'
 
-interface TestFormState {
+type TestFormState = {
   date: string
   mediateurId: string
   beneficiaire: {
@@ -104,5 +105,11 @@ describe('encodeSerializableState and decodeSerializableState', () => {
         '',
       ),
     ).toBe(VALEUR_AVEC_PLUS_BARRE_ET_REMPLISSAGE)
+  })
+})
+
+describe('état encodé reçu en paramètre', () => {
+  it('refuse une valeur qui n’est pas un texte', () => {
+    expect(etatEncode().safeParse(42).success).toBe(false)
   })
 })

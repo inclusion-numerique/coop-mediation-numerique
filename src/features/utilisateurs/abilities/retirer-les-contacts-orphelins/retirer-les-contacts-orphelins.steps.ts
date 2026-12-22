@@ -65,16 +65,16 @@ Given("un contact dont le compte n'existe plus, déjà sorti de la liste", () =>
 When('les contacts orphelins sont retirés', async () => {
   const resultat = await retirerLesContactsOrphelins({
     inscritsVivantsParmi,
-    supprimerLeContact: async (courriel) => {
+    supprimerLeContact: (courriel) => {
       reconciliation.supprimes = [...reconciliation.supprimes, courriel]
-      return success(undefined)
+      return Promise.resolve(success(undefined))
     },
-    retirerLeContactDeLaListe: async (courriel) => {
+    retirerLeContactDeLaListe: (courriel) => {
       if (reconciliation.horsDeLaListe.includes(courriel)) {
-        return success({ _tag: 'DejaAbsent' })
+        return Promise.resolve(success({ _tag: 'DejaAbsent' }))
       }
       reconciliation.retires = [...reconciliation.retires, courriel]
-      return success({ _tag: 'Retire' })
+      return Promise.resolve(success({ _tag: 'Retire' }))
     },
     lireLaPresenceDuContact: async () =>
       success({ _tag: 'Present', listes: 1 }),

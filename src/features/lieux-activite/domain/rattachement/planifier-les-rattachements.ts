@@ -14,7 +14,12 @@ import {
 } from '../reconnaitre-le-lieu'
 import type { CreationDemandee } from './creation-demandee'
 import { type LieuCarto, lieuDepuisCarto } from './lieu-carto'
-import { estExistant, type LieuACreer, type LieuDemande } from './lieu-demande'
+import {
+  estExistant,
+  type LieuACreer,
+  type LieuDemande,
+  type LieuExistant,
+} from './lieu-demande'
 
 type Plan = {
   readonly destinations: readonly DestinationDuLieu<CreationDemandee>[]
@@ -60,13 +65,105 @@ const lieuDeLaCarto = (
     ? undefined
     : structuresCarto.get(lieu.structureCartographieNationaleId)
 
+type ContexteDeLaPlanification = {
+  readonly structuresCarto: ReadonlyMap<string, LieuCarto>
+  readonly maintenant: Date
+}
+
+const planifierUnLieuExistant = (
+  plan: Plan,
+  lieu: LieuExistant,
+  etat: Awaited<ReturnType<PlanifierLesRattachementsPorts['etatDuLieu']>>,
+): Result<Plan, LieuIntrouvable> =>
+  etat?._tag === 'Inactif'
+    ? ajouter(
+        plan,
+        { _tag: 'LieuARelever', id: lieu.id },
+        releve(plan.prevus, lieu.id),
+      )
+    : failure(LieuIntrouvable(lieu.id))
+
+const planifierUnNouveauLieu =
+  (
+    {
+      lieuxAuMemeEndroit,
+      nouvelIdentifiantDeLieu,
+    }: PlanifierLesRattachementsPorts,
+    { structuresCarto, maintenant }: ContexteDeLaPlanification,
+  ) =>
+  async (
+    plan: Plan,
+    lieu: LieuACreer,
+  ): Promise<Result<Plan, LieuIntrouvable>> => {
+    const lieuCarto = lieuDeLaCarto(lieu, structuresCarto)
+    const aReconnaitre = lieuAReconnaitre(lieu, lieuCarto)
+    const connu = await reconnaitreLeLieu(lieuxAuMemeEndroit)({
+      aReconnaitre,
+      prevus: plan.prevus,
+    })
+
+    if (connu !== null) {
+      return ajouter(
+        plan,
+        connu,
+        connu._tag === 'LieuARelever'
+          ? releve(plan.prevus, connu.id)
+          : plan.prevus,
+      )
+    }
+
+    const id = nouvelIdentifiantDeLieu()
+
+    return ajouter(
+      plan,
+      {
+        _tag: 'LieuACreer',
+        id,
+        creation: {
+          demande: lieu,
+          carto:
+            lieuCarto === undefined
+              ? null
+              : lieuDepuisCarto(lieuCarto, maintenant, id),
+        },
+      },
+      cree(plan.prevus, { ...aReconnaitre, id, suppression: null }),
+    )
+  }
+
+const planifierUnLieu =
+  (
+    ports: PlanifierLesRattachementsPorts,
+    contexte: ContexteDeLaPlanification,
+  ) =>
+  async (
+    plan: Plan,
+    lieu: LieuDemande,
+  ): Promise<Result<Plan, LieuIntrouvable>> => {
+    const etat = estExistant(lieu) ? await ports.etatDuLieu(lieu.id) : null
+
+    if (estExistant(lieu) && etat?._tag === 'Actif') {
+      return ajouter(plan, { _tag: 'LieuActif', id: lieu.id }, plan.prevus)
+    }
+
+    const porteur =
+      lieu.structureCartographieNationaleId == null
+        ? null
+        : await ports.lieuPorteurDeLaCarto(
+            lieu.structureCartographieNationaleId,
+          )
+
+    if (porteur !== null) {
+      return ajouter(plan, { _tag: 'LieuActif', id: porteur }, plan.prevus)
+    }
+
+    return estExistant(lieu)
+      ? planifierUnLieuExistant(plan, lieu, etat)
+      : planifierUnNouveauLieu(ports, contexte)(plan, lieu)
+  }
+
 export const planifierLesRattachements =
-  ({
-    etatDuLieu,
-    lieuPorteurDeLaCarto,
-    lieuxAuMemeEndroit,
-    nouvelIdentifiantDeLieu,
-  }: PlanifierLesRattachementsPorts) =>
+  (ports: PlanifierLesRattachementsPorts) =>
   async ({
     lieux,
     structuresCarto,
@@ -78,65 +175,7 @@ export const planifierLesRattachements =
   }): Promise<
     Result<readonly DestinationDuLieu<CreationDemandee>[], LieuIntrouvable>
   > => {
-    const reconnaitre = reconnaitreLeLieu(lieuxAuMemeEndroit)
-
-    const planifier = async (
-      plan: Plan,
-      lieu: LieuDemande,
-    ): Promise<Result<Plan, LieuIntrouvable>> => {
-      const etat = estExistant(lieu) ? await etatDuLieu(lieu.id) : null
-
-      if (estExistant(lieu) && etat?._tag === 'Actif')
-        return ajouter(plan, { _tag: 'LieuActif', id: lieu.id }, plan.prevus)
-
-      const porteur =
-        lieu.structureCartographieNationaleId == null
-          ? null
-          : await lieuPorteurDeLaCarto(lieu.structureCartographieNationaleId)
-
-      if (porteur !== null)
-        return ajouter(plan, { _tag: 'LieuActif', id: porteur }, plan.prevus)
-
-      if (estExistant(lieu) && etat?._tag === 'Inactif')
-        return ajouter(
-          plan,
-          { _tag: 'LieuARelever', id: lieu.id },
-          releve(plan.prevus, lieu.id),
-        )
-
-      if (estExistant(lieu)) return failure(LieuIntrouvable(lieu.id))
-
-      const lieuCarto = lieuDeLaCarto(lieu, structuresCarto)
-      const aReconnaitre = lieuAReconnaitre(lieu, lieuCarto)
-      const connu = await reconnaitre({ aReconnaitre, prevus: plan.prevus })
-
-      if (connu !== null)
-        return ajouter(
-          plan,
-          connu,
-          connu._tag === 'LieuARelever'
-            ? releve(plan.prevus, connu.id)
-            : plan.prevus,
-        )
-
-      const id = nouvelIdentifiantDeLieu()
-
-      return ajouter(
-        plan,
-        {
-          _tag: 'LieuACreer',
-          id,
-          creation: {
-            demande: lieu,
-            carto:
-              lieuCarto === undefined
-                ? null
-                : lieuDepuisCarto(lieuCarto, maintenant, id),
-          },
-        },
-        cree(plan.prevus, { ...aReconnaitre, id, suppression: null }),
-      )
-    }
+    const planifier = planifierUnLieu(ports, { structuresCarto, maintenant })
 
     const plan = await lieux.reduce<Promise<Result<Plan, LieuIntrouvable>>>(
       async (precedent, lieu) => {

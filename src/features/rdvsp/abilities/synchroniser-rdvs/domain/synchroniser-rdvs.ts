@@ -153,133 +153,131 @@ const cumuler = (
   modificationsDUsagers: [...acquis.modificationsDUsagers, ...modifications],
 })
 
-export const synchroniserRdvs =
+type ContexteDesLots = {
+  readonly compte: CompteRdvUtilisable
+  readonly portee: PorteeDeSynchronisation
+  readonly mediateurId: MediateurId
+  readonly maintenant: Date
+  readonly organisationsRattachees: readonly OrganisationId[]
+}
+
+type RdvRecu = RdvsLus['rdvs'][number]
+
+const planifierUnLot =
+  ({ etatConnuDuLot }: SynchroniserRdvsPorts) =>
+  async (
+    { portee, maintenant, organisationsRattachees }: ContexteDesLots,
+    acquis: Cumul,
+    lot: readonly RdvRecu[],
+  ): Promise<Result<PlanLot, EchecDeSynchroniserRdvs>> => {
+    const connu = await etatConnuDuLot({
+      rdvIds: lot.map((rdv) => rdv.id),
+      usagerIds: lot.flatMap((rdv) =>
+        rdv.participations.map((participation) => participation.usagerId),
+      ),
+      portee,
+    })
+
+    return connu.success
+      ? success(
+          planifierLot({
+            recus: [...lot],
+            connu: connu.data,
+            dejaTraites: acquis.traites,
+            etatDu: dateDEtatDeLaPasse(maintenant),
+            maintenant,
+            organisationsRattachees: new Set(organisationsRattachees),
+          }),
+        )
+      : connu
+  }
+
+const suivreLesUsagersDuLot =
   ({
-    listerRdvs,
-    rdvsDejaImportes,
-    etatConnuDuLot,
-    appliquerPlan,
-    supprimerRdvs,
-    supprimerMotifsOrphelins,
     lireLesUsagersARapprocher,
     rapprocherLesBeneficiaires,
     propagerLaModificationDUsager,
   }: SynchroniserRdvsPorts) =>
-  async ({
-    compte,
-    portee: porteeDemandee,
-    mediateurId,
-    tailleLot,
-    maintenant,
-    organisationsRattachees,
-  }: {
-    readonly compte: CompteRdvUtilisable
-    readonly portee: PorteeDeSynchronisation
-    readonly mediateurId: MediateurId
-    readonly tailleLot: number
-    readonly maintenant: Date
-    readonly organisationsRattachees: readonly OrganisationId[]
-  }): Promise<Result<RdvsSynchronises, EchecDeSynchroniserRdvs>> => {
-    const lus = await lireRdvs(listerRdvs, compte, porteeDemandee)
+  async (
+    { mediateurId, maintenant }: ContexteDesLots,
+    acquis: Cumul,
+    plan: PlanLot,
+  ): Promise<Cumul> => {
+    const rapprochement = await rapprocherLesUsagers({
+      lireLesUsagersARapprocher,
+      rapprocherLesBeneficiaires,
+    })({
+      usagerIds: [...plan.usagers.aCreer, ...plan.usagers.aMettreAJour].map(
+        (usager) => usager.id,
+      ),
+      mediateurId,
+      maintenant,
+    })
 
-    if (!lus.success) {
-      return lus
-    }
-
-    const { organisationIdsInaccessibles } = lus.data
-    const portee = porteeAccessible(
-      porteeDemandee,
-      organisationIdsInaccessibles,
+    const modifications = plan.usagers.remplacements.map(
+      ({ connu: reference, recu }) =>
+        modificationDeLUsager({ reference, recu, modifieLe: null }),
     )
 
-    const dejaImportes = await rdvsDejaImportes({ compte, portee })
-
-    if (!dejaImportes.success) {
-      return dejaImportes
-    }
-
-    const recus = lus.data.rdvs
-
-    const cumul = await decouper(recus, tailleLot).reduce<
-      Promise<Result<Cumul, EchecDeSynchroniserRdvs>>
-    >(
-      async (precedent, lot) => {
-        const acquis = await precedent
-
-        if (!acquis.success) {
-          return acquis
-        }
-
-        const connu = await etatConnuDuLot({
-          rdvIds: lot.map((rdv) => rdv.id),
-          usagerIds: lot.flatMap((rdv) =>
-            rdv.participations.map((participation) => participation.usagerId),
-          ),
-          portee,
-        })
-
-        if (!connu.success) {
-          return connu
-        }
-
-        const plan = planifierLot({
-          recus: lot,
-          connu: connu.data,
-          dejaTraites: acquis.data.traites,
-          etatDu: dateDEtatDeLaPasse(maintenant),
-          maintenant,
-          organisationsRattachees: new Set(organisationsRattachees),
-        })
-
-        const application = await appliquerPlan({
-          compte,
-          plan,
-          etatDu: dateDEtatDeLaPasse(maintenant),
-        })
-
-        if (!application.success) {
-          return application
-        }
-
-        const rapprochement = await rapprocherLesUsagers({
-          lireLesUsagersARapprocher,
-          rapprocherLesBeneficiaires,
-        })({
-          usagerIds: [...plan.usagers.aCreer, ...plan.usagers.aMettreAJour].map(
-            (usager) => usager.id,
-          ),
-          mediateurId,
-          maintenant,
-        })
-
-        const modifications = plan.usagers.remplacements.map(
-          ({ connu: reference, recu }) =>
-            modificationDeLUsager({ reference, recu, modifieLe: null }),
-        )
-
-        await Promise.all(
-          modifications.map((modification) =>
-            propagerLaModificationDUsager({ modification, maintenant }),
-          ),
-        )
-
-        return success(
-          cumuler(acquis.data, plan, rapprochement.data, modifications),
-        )
-      },
-      Promise.resolve(success(cumulVide)),
+    await Promise.all(
+      modifications.map((modification) =>
+        propagerLaModificationDUsager({ modification, maintenant }),
+      ),
     )
 
-    if (!cumul.success) {
-      return cumul
+    return cumuler(acquis, plan, rapprochement.data, modifications)
+  }
+
+const traiterUnLot =
+  (ports: SynchroniserRdvsPorts, contexte: ContexteDesLots) =>
+  async (
+    precedent: Promise<Result<Cumul, EchecDeSynchroniserRdvs>>,
+    lot: readonly RdvRecu[],
+  ): Promise<Result<Cumul, EchecDeSynchroniserRdvs>> => {
+    const acquis = await precedent
+
+    if (!acquis.success) {
+      return acquis
     }
 
-    const etatDu = dateDEtatDeLaPasse(maintenant)
+    const plan = await planifierUnLot(ports)(contexte, acquis.data, lot)
 
+    if (!plan.success) {
+      return plan
+    }
+
+    const application = await ports.appliquerPlan({
+      compte: contexte.compte,
+      plan: plan.data,
+      etatDu: dateDEtatDeLaPasse(contexte.maintenant),
+    })
+
+    if (!application.success) {
+      return application
+    }
+
+    return success(
+      await suivreLesUsagersDuLot(ports)(contexte, acquis.data, plan.data),
+    )
+  }
+
+type Nettoyage = {
+  readonly rdvsSupprimes: readonly RdvId[]
+  readonly motifsSupprimes: number
+  readonly motifsOrphelinsDans: readonly OrganisationId[]
+}
+
+const nettoyerLesAbsents =
+  ({ supprimerRdvs, supprimerMotifsOrphelins }: SynchroniserRdvsPorts) =>
+  async (
+    { compte, portee, maintenant }: ContexteDesLots,
+    enBase: Parameters<typeof rdvsASupprimer>[0]['enBase'],
+    recus: readonly RdvRecu[],
+  ): Promise<Result<Nettoyage, EchecDeSynchroniserRdvs>> => {
     const rdvsSupprimes = rdvsASupprimer({
-      enBase: dejaImportes.data,
-      recus,
-      etatDu,
+      enBase,
+      recus: [...recus],
+      etatDu: dateDEtatDeLaPasse(maintenant),
       maintenant,
     })
 
@@ -298,30 +296,114 @@ export const synchroniserRdvs =
         : compte.organisationIds
     const motifsSupprimes = await supprimerMotifsOrphelins(motifsOrphelinsDans)
 
-    if (!motifsSupprimes.success) {
-      return motifsSupprimes
+    return motifsSupprimes.success
+      ? success({
+          rdvsSupprimes,
+          motifsSupprimes: motifsSupprimes.data,
+          motifsOrphelinsDans,
+        })
+      : motifsSupprimes
+  }
+
+const rdvsSynchronises = (
+  cumul: Cumul,
+  nettoyage: Nettoyage,
+  nombreDeRdvsRecus: number,
+  organisationIdsInaccessibles: readonly OrganisationId[],
+): RdvsSynchronises => ({
+  rdvs: {
+    ...cumul.rdvs,
+    deleted: nettoyage.rdvsSupprimes.length,
+    count: nombreDeRdvsRecus,
+  },
+  usagers: { ...cumul.usagers, count: cumul.traites.usagers.size },
+  motifs: {
+    ...cumul.motifs,
+    deleted: nettoyage.motifsSupprimes,
+    count: cumul.traites.motifs.size,
+  },
+  lieux: { ...cumul.lieux, count: cumul.traites.lieux.size },
+  organisationIdsInaccessibles,
+  lots: cumul.lots,
+  rapprochements: cumul.rapprochements,
+  modificationsDUsagers: cumul.modificationsDUsagers,
+  rdvsSupprimes: nettoyage.rdvsSupprimes,
+  motifsOrphelinsDans: nettoyage.motifsOrphelinsDans,
+})
+
+const synchroniserLesRdvsLus =
+  (ports: SynchroniserRdvsPorts) =>
+  async (
+    contexte: ContexteDesLots,
+    tailleLot: number,
+    { rdvs: recus, organisationIdsInaccessibles }: RdvsLus,
+  ): Promise<Result<RdvsSynchronises, EchecDeSynchroniserRdvs>> => {
+    const dejaImportes = await ports.rdvsDejaImportes({
+      compte: contexte.compte,
+      portee: contexte.portee,
+    })
+
+    if (!dejaImportes.success) {
+      return dejaImportes
     }
 
-    const { traites } = cumul.data
+    const cumul = await decouper(recus, tailleLot).reduce<
+      Promise<Result<Cumul, EchecDeSynchroniserRdvs>>
+    >(traiterUnLot(ports, contexte), Promise.resolve(success(cumulVide)))
 
-    return success({
-      rdvs: {
-        ...cumul.data.rdvs,
-        deleted: rdvsSupprimes.length,
-        count: recus.length,
-      },
-      usagers: { ...cumul.data.usagers, count: traites.usagers.size },
-      motifs: {
-        ...cumul.data.motifs,
-        deleted: motifsSupprimes.data,
-        count: traites.motifs.size,
-      },
-      lieux: { ...cumul.data.lieux, count: traites.lieux.size },
-      organisationIdsInaccessibles,
-      lots: cumul.data.lots,
-      rapprochements: cumul.data.rapprochements,
-      modificationsDUsagers: cumul.data.modificationsDUsagers,
-      rdvsSupprimes,
-      motifsOrphelinsDans,
-    })
+    if (!cumul.success) {
+      return cumul
+    }
+
+    const nettoyage = await nettoyerLesAbsents(ports)(
+      contexte,
+      dejaImportes.data,
+      recus,
+    )
+
+    return nettoyage.success
+      ? success(
+          rdvsSynchronises(
+            cumul.data,
+            nettoyage.data,
+            recus.length,
+            organisationIdsInaccessibles,
+          ),
+        )
+      : nettoyage
+  }
+
+export const synchroniserRdvs =
+  (ports: SynchroniserRdvsPorts) =>
+  async ({
+    compte,
+    portee: porteeDemandee,
+    mediateurId,
+    tailleLot,
+    maintenant,
+    organisationsRattachees,
+  }: {
+    readonly compte: CompteRdvUtilisable
+    readonly portee: PorteeDeSynchronisation
+    readonly mediateurId: MediateurId
+    readonly tailleLot: number
+    readonly maintenant: Date
+    readonly organisationsRattachees: readonly OrganisationId[]
+  }): Promise<Result<RdvsSynchronises, EchecDeSynchroniserRdvs>> => {
+    const lus = await lireRdvs(ports.listerRdvs, compte, porteeDemandee)
+
+    if (!lus.success) {
+      return lus
+    }
+
+    const portee = porteeAccessible(
+      porteeDemandee,
+      lus.data.organisationIdsInaccessibles,
+    )
+
+    return synchroniserLesRdvsLus(ports)(
+      { compte, portee, mediateurId, maintenant, organisationsRattachees },
+      tailleLot,
+      lus.data,
+    )
   }

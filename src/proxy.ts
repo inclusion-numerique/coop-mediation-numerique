@@ -26,7 +26,7 @@ const shouldRedirectToBaseDomain = ({
 }: {
   requestHost: string | null
   baseUrl: string | undefined
-}) => !!baseUrl && requestHost !== baseUrl
+}) => Boolean(baseUrl) && requestHost !== baseUrl
 
 const redirectToBaseDomain = ({
   httpsBase,
@@ -74,17 +74,10 @@ const entetesTransmis = (
     ['content-security-policy-report-only', politique],
   ])
 
-const proxy = (request: NextRequest) => {
+const redirectionNecessaire = (request: NextRequest): Response | null => {
   const requestHost = request.headers.get('host')
   const baseUrl = environnementServeur().BASE_URL ?? ''
 
-  /**
-   * https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
-   * The MDN documentation states "Note: This is more secure than simply
-   * configuring a HTTP to HTTPS (301) redirect on your server, where the
-   * initial HTTP connection is still vulnerable to a man-in-the-middle attack."
-   * But they keep applying this redirect in recommended SSL configs: https://ssl-config.mozilla.org/
-   */
   const reponseHttp = shouldRefuseHttp
     ? reponseAuHttp({
         headers: request.headers,
@@ -96,18 +89,32 @@ const proxy = (request: NextRequest) => {
     return avecLesEntetesDeSecurite(reponseHttp)
   }
 
-  /**
-   * If we have different domain pointed to our service, redirect to the base domain by default
-   */
   if (shouldRedirectToBaseDomain({ baseUrl, requestHost })) {
-    const httpsBase = `https://${baseUrl ?? ''}`
-    const requestUrl = new URL(request.url)
-
     return redirectToBaseDomain({
-      httpsBase,
-      requestUrl,
+      httpsBase: `https://${baseUrl}`,
+      requestUrl: new URL(request.url),
       requestHost,
     })
+  }
+
+  return null
+}
+
+const ajouterLaPolitiqueDeSecurite = (
+  response: NextResponse,
+  { enRapport, rapports }: { enRapport: string; rapports: string | null },
+) => {
+  response.headers.append('Content-Security-Policy-Report-Only', enRapport)
+
+  if (rapports !== null) {
+    response.headers.append('Reporting-Endpoints', rapports)
+  }
+}
+
+const proxy = (request: NextRequest) => {
+  const redirection = redirectionNecessaire(request)
+  if (redirection !== null) {
+    return redirection
   }
 
   const identifiant = identifiantDeRequete(
@@ -118,7 +125,6 @@ const proxy = (request: NextRequest) => {
   const nonce = nouveauNonce()
   const services = servicesDeLaPolitique()
   const enRapport = politiqueEnRapport(services, nonce)
-  const rapports = pointsDeRapport(services)
 
   const response = NextResponse.next({
     request: {
@@ -137,11 +143,10 @@ const proxy = (request: NextRequest) => {
     response.headers.append('Access-Control-Allow-Origin', '*')
   }
 
-  response.headers.append('Content-Security-Policy-Report-Only', enRapport)
-
-  if (rapports !== null) {
-    response.headers.append('Reporting-Endpoints', rapports)
-  }
+  ajouterLaPolitiqueDeSecurite(response, {
+    enRapport,
+    rapports: pointsDeRapport(services),
+  })
 
   return avecLesEntetesDeSecurite(response)
 }

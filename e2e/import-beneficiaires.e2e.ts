@@ -2,7 +2,7 @@ import { appUrl } from '@e2e/support/helpers'
 import { mediateurSansActivites } from '@/features/utilisateurs/fixtures/mediateurs/mediateur-sans-activites'
 
 describe('ETQ Utilisateur, je peux importer des bénéficiaires', () => {
-  before(() => {
+  beforeEach(() => {
     cy.execute('preparerLesPersonas', { ids: [mediateurSansActivites.id] })
   })
 

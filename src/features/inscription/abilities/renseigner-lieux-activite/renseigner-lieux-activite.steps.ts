@@ -46,11 +46,12 @@ const lieuxConnus = async ({
     lieux.flatMap((lieu) => (lieu._tag === 'LieuExistant' ? [lieu.id] : [])),
   )
 
-const confierAuRattachement = async (
+const confierAuRattachement = (
   _transaction: unknown,
   { destinations }: { readonly destinations: readonly string[] },
 ) => {
   etat.confies = [...etat.confies, ...destinations]
+  return Promise.resolve()
 }
 
 Given('je suis un médiateur en cours d’inscription', async () => {

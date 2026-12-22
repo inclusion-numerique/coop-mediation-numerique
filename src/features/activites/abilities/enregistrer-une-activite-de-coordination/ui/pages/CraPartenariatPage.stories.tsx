@@ -390,7 +390,9 @@ const invitesCoupees = (element: Element) => {
     .filter((liste) => {
       const { font, paddingLeft, paddingRight } = getComputedStyle(liste)
       const texte = liste.selectedOptions[0]?.textContent ?? ''
-      if (contexte === null) return true
+      if (contexte === null) {
+        return true
+      }
       contexte.font = font
       const largeur =
         contexte.measureText(texte).width +

@@ -37,7 +37,9 @@ export const ChoixDuTri = <C extends string>({
         value={Math.max(choisie, 0)}
         onChange={({ target }) => {
           const option = options.at(Number(target.value))
-          if (option) ecrire(ecritureDuTri(option.tri, parDefaut))
+          if (option) {
+            ecrire(ecritureDuTri(option.tri, parDefaut))
+          }
         }}
       >
         {options.map((option, rang) => (

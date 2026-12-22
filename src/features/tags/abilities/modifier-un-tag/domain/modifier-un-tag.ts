@@ -27,8 +27,12 @@ export const modifierUnTag =
   }): Promise<Result<Tag, EchecDeModifierUnTag>> => {
     const tag = await lireUnTagActif(tagId)
 
-    if (tag === null) return failure(TagIntrouvable())
-    if (!peutGerer(acteur)(tag.portee)) return failure(ActionNonAutorisee())
+    if (tag === null) {
+      return failure(TagIntrouvable())
+    }
+    if (!peutGerer(acteur)(tag.portee)) {
+      return failure(ActionNonAutorisee())
+    }
 
     await enregistrer({ tagId, nom, description })
 

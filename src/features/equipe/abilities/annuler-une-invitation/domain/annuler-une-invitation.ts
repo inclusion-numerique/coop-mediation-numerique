@@ -26,14 +26,19 @@ export const annulerUneInvitation =
     readonly gestionnaire: Gestionnaire
     readonly auteurId: UtilisateurId
   }): Promise<Result<Annulation, EchecDeAnnulerUneInvitation>> => {
-    if (!peutGererLEquipe(gestionnaire)(reference.coordinateurId))
+    if (!peutGererLEquipe(gestionnaire)(reference.coordinateurId)) {
       return failure(ActionNonAutorisee())
+    }
 
     const lue = await lireUneInvitation(reference)
-    if (lue === null) return failure(InvitationIntrouvable())
+    if (lue === null) {
+      return failure(InvitationIntrouvable())
+    }
 
     const enAttente = exigerEnAttente(lue.invitation)
-    if (!enAttente.success) return enAttente
+    if (!enAttente.success) {
+      return enAttente
+    }
 
     const annulation: Annulation = { reference, auteurId }
 

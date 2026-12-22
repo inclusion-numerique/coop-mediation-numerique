@@ -74,7 +74,9 @@ const personneDe = async (userId: string): Promise<number> => {
     where: { coopId: userId },
     select: { id: true },
   })
-  if (existante) return existante.id
+  if (existante) {
+    return existante.id
+  }
 
   const { id } = await prismaClient.personneMain.create({
     data: { coopId: userId },
@@ -176,7 +178,9 @@ type ExConseillerApresRupture = {
 const apresRupture: { seme?: ExConseillerApresRupture } = {}
 
 export const exConseillerApresRupture = (): ExConseillerApresRupture => {
-  if (!apresRupture.seme) throw new Error('Aucun ex-conseiller semé')
+  if (!apresRupture.seme) {
+    throw new Error('Aucun ex-conseiller semé')
+  }
   return apresRupture.seme
 }
 
@@ -191,7 +195,9 @@ export const instantFrancais = (jour: string): Date =>
 export const structureNommee = async (nom: string): Promise<number> => {
   const seme = exConseillerApresRupture()
   const existante = seme.structures.get(nom)
-  if (existante !== undefined) return existante
+  if (existante !== undefined) {
+    return existante
+  }
   const adresse = await prismaClient.adresseMain.create({
     data: {
       codePostal: '69001',
@@ -301,7 +307,9 @@ Given(
 After(async () => {
   const seme = apresRupture.seme
   delete apresRupture.seme
-  if (!seme) return
+  if (!seme) {
+    return
+  }
 
   await prismaClient.activite.deleteMany({
     where: { mediateurId: seme.mediateurId },

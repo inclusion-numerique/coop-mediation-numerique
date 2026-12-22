@@ -38,14 +38,18 @@ const chargerLesSuggestions =
       (option) => !choisies.has(cleDe(option)),
     )
 
-    if (recherche.trim() === '' && proposees.length > 0)
+    if (recherche.trim() === '' && proposees.length > 0) {
       return { items: proposees }
+    }
 
-    if (recherche.trim().length < longueurMinimale)
+    if (recherche.trim().length < longueurMinimale) {
       return sansSuggestion('TropCourte')
+    }
 
     const resultat = await rechercher({ recherche })
-    if (!resultat.success) return sansSuggestion('Indisponible')
+    if (!resultat.success) {
+      return sansSuggestion('Indisponible')
+    }
 
     const items = optionsDe(resultat.data).filter(
       (option) => !choisies.has(cleDe(option)),

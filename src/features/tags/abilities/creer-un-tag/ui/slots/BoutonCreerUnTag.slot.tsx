@@ -1,7 +1,7 @@
 'use client'
 
 import Button from '@codegouvfr/react-dsfr/Button'
-import { CreationDUnTag } from './ModaleDeCreation.slot'
+import { CreationDUnTag } from '../modales/creation-d-un-tag.modale'
 
 export const BoutonCreerUnTag = () => {
   const ouvrir = CreationDUnTag.useOpen()

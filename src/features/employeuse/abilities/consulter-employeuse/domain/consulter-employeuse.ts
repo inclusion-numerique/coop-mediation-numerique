@@ -24,7 +24,9 @@ export const consulterEmployeuse =
   }): Promise<Result<EmployeuseConsultee | null, never>> => {
     const lue = await lireLEmployeuse(employeuseId)
 
-    if (lue === null) return success(null)
+    if (lue === null) {
+      return success(null)
+    }
 
     return success({
       employeuse: lue.employeuse,

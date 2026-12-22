@@ -28,7 +28,9 @@ export const modifierBeneficiaire =
       mediateurId,
     })
 
-    if (creation === null) return failure(BeneficiaireNotFound(beneficiaire.id))
+    if (creation === null) {
+      return failure(BeneficiaireNotFound(beneficiaire.id))
+    }
 
     const modifie = toBeneficiaireIdentifie(beneficiaire, {
       id: beneficiaire.id,

@@ -14,6 +14,8 @@ const codePurTeste = globSync([
   .filter((fichier) => existsSync(fichier.replace(EXTENSION_TS, '.spec.ts')))
   .sort()
 
+const SEUIL_EXIGE = 90
+
 const fichiersModifies =
   process.env.MUTATION_FICHIERS?.split('\n').filter(Boolean)
 
@@ -27,8 +29,8 @@ export default {
       ? codePurTeste
       : codePurTeste.filter((fichier) => fichiersModifies.includes(fichier)),
   thresholds: {
-    high: 90,
+    high: SEUIL_EXIGE,
     low: 80,
-    break: fichiersModifies === undefined ? null : 90,
+    break: fichiersModifies === undefined ? null : SEUIL_EXIGE,
   },
 }

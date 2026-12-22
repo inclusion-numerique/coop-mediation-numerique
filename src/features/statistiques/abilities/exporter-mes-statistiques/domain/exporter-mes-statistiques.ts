@@ -24,11 +24,13 @@ export const exporterMesStatistiques =
     readonly perimetre: Perimetre | null
     readonly mediateursExportes: readonly MediateurId[]
   }): Promise<Result<Export, EchecDeExporterMesStatistiques>> => {
-    if (demandeur === null || perimetre === null)
+    if (demandeur === null || perimetre === null) {
       return failure(ExportNonAutorise())
+    }
 
-    if (exportInterdit(demandeur, mediateursExportes))
+    if (exportInterdit(demandeur, mediateursExportes)) {
       return failure(ExportDUnAutreMediateur())
+    }
 
     return success(await preparerLExport(perimetre))
   }

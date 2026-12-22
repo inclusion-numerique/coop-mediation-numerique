@@ -207,20 +207,20 @@ When('les rôles Brevo sont synchronisés', async () => {
 
   const resultat = await synchroniserLesRolesBrevo({
     lireLesInscrits: inscritsDeLaListe,
-    importerUnLot: async (lot) => {
+    importerUnLot: (lot) => {
       if (
         synchro.refuserLePremier &&
         lot.some(({ utilisateurId }) => utilisateurId === premier)
       ) {
         synchro.refuses = lot.map(({ utilisateurId }) => utilisateurId)
-        return failure(EchecTechnique('Lot refusé'))
+        return Promise.resolve(failure(EchecTechnique('Lot refusé')))
       }
       synchro.lots = [...synchro.lots, lot]
-      return success(IdentifiantDImport(synchro.lots.length))
+      return Promise.resolve(success(IdentifiantDImport(synchro.lots.length)))
     },
-    retirerUnLot: async (lot) => {
+    retirerUnLot: (lot) => {
       synchro.retraits = [...synchro.retraits, ...lot]
-      return success(undefined)
+      return Promise.resolve(success(undefined))
     },
   })({
     tailleDesImports: TailleDeLot(synchro.tailleMax),

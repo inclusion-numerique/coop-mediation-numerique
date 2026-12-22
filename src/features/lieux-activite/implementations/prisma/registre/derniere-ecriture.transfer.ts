@@ -10,11 +10,16 @@ export const derniereEcriture = (
   inscription: HorodatagesDeSource | null,
   modificationCoop: Date,
 ): Date =>
-  [
-    inscription?.updatedAtCarto,
-    inscription?.updatedAtCoop,
-    inscription?.updatedAtMin,
-  ]
-    .filter((date): date is Date => date != null)
-    .reduce((plus, date) => (date > plus ? date : plus), modificationCoop)
+  new Date(
+    Math.max(
+      modificationCoop.getTime(),
+      ...[
+        inscription?.updatedAtCarto,
+        inscription?.updatedAtCoop,
+        inscription?.updatedAtMin,
+      ]
+        .filter((date): date is Date => date != null)
+        .map((date) => date.getTime()),
+    ),
+  )
 // Stryker restore all

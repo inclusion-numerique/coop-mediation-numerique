@@ -39,7 +39,9 @@ export const autosizeColumns = (
   options?: AutosizeColumnsOptions,
 ) =>
   worksheet.columns.map((column) => {
-    if (!column.number) return column
+    if (!column.number) {
+      return column
+    }
     column.width =
       options?.fixedColumns?.[column.number] ||
       largeurDuContenu(worksheet, column.number, options?.minWidth ?? 10) +

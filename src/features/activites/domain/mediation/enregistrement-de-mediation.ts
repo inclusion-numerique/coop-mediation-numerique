@@ -61,8 +61,12 @@ export const enregistrementDeMediation =
       return success({ _tag: 'Creation', id: nouvelIdentifiant() })
     }
     const existante = await activiteDuMediateur({ id, mediateurId })
-    if (existante === null) return failure(ActiviteIntrouvable())
-    if (existante.type !== type) return failure(TypeDActiviteIncompatible())
+    if (existante === null) {
+      return failure(ActiviteIntrouvable())
+    }
+    if (existante.type !== type) {
+      return failure(TypeDActiviteIncompatible())
+    }
     return success({
       _tag: 'Modification',
       id,
@@ -90,7 +94,9 @@ export const lieuVerifie =
     readonly lieu: LieuSaisi
     readonly enregistrement: EnregistrementDeMediation
   }): Promise<Result<null, LieuInutilisable>> => {
-    if (lieu._tag !== 'LieuActivite') return success(null)
+    if (lieu._tag !== 'LieuActivite') {
+      return success(null)
+    }
     return (await lieuUtilisable(
       lieu.lieuActiviteId,
       lieuActuel(enregistrement),
@@ -113,7 +119,9 @@ export const rendezVousVerifie =
     readonly activiteId: ActiviteId
     readonly mediateurId: MediateurId
   }): Promise<Result<null, RendezVousIndisponible>> => {
-    if (rdvId === null) return success(null)
+    if (rdvId === null) {
+      return success(null)
+    }
     const [dUnAutre, dejaSaisi] = await Promise.all([
       rendezVousDUnAutreMediateur({ rdvId, mediateurId }),
       rendezVousDejaSaisi({ rdvId, activiteId }),
@@ -155,7 +163,9 @@ export const ecrireLActiviteDeMediation =
 export const rendezVousHonore =
   ({ marquerLeRendezVousHonore }: RendezVousHonorePorts) =>
   async (rdvId: RdvId | null): Promise<RdvId | null> => {
-    if (rdvId === null) return null
+    if (rdvId === null) {
+      return null
+    }
     await marquerLeRendezVousHonore(rdvId)
     return rdvId
   }

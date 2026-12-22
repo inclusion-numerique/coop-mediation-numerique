@@ -49,9 +49,13 @@ export const supprimerUneActiviteDeMediation =
       EchecDeSupprimerUneActiviteDeMediation
     >
   > => {
-    if (mediateurId === null) return failure(ActiviteIntrouvable())
+    if (mediateurId === null) {
+      return failure(ActiviteIntrouvable())
+    }
     const activite = await activiteDuMediateur({ id: activiteId, mediateurId })
-    if (activite === null) return failure(ActiviteIntrouvable())
+    if (activite === null) {
+      return failure(ActiviteIntrouvable())
+    }
     const suppression = {
       activite: aSupprimer(activite, mediateurId),
       suppression: maintenant,

@@ -19,24 +19,22 @@ const valeurSaisie = (
 ): string | number | undefined =>
   type === 'number' ? valeurNumerique(saisie) : saisie
 
-export const Input = ({
-  isPending,
-  isConnected = true,
-  label,
-  textArea = false,
+type ChampSaisi = Pick<
+  ReturnType<typeof useChamp<string | number | undefined>>,
+  'name' | 'state' | 'handleBlur' | 'handleChange'
+>
+
+const proprietesConnectees = ({
+  champ: { name, state, handleBlur, handleChange },
+  textArea,
   nativeTextAreaProps,
   nativeInputProps,
   nativeLabelProps,
-  classes,
-  ...props
-}: InputProps) => {
-  const { name, state, handleBlur, handleChange } = useChamp<
-    string | number | undefined
-  >()
-  const errors: Error[] = state.meta.errors
-  const hasErrors = errors.length > 0
-
-  const nativeConnectedProps = textArea
+}: Pick<
+  InputProps,
+  'nativeTextAreaProps' | 'nativeInputProps' | 'nativeLabelProps'
+> & { champ: ChampSaisi; textArea: boolean }) =>
+  textArea
     ? {
         textArea: true as const,
         nativeTextAreaProps: {
@@ -62,17 +60,34 @@ export const Input = ({
         nativeLabelProps,
       }
 
+export const Input = ({
+  isPending,
+  isConnected = true,
+  label,
+  textArea = false,
+  nativeTextAreaProps,
+  nativeInputProps,
+  nativeLabelProps,
+  classes,
+  ...props
+}: InputProps) => {
+  const { name, state, handleBlur, handleChange } = useChamp<
+    string | number | undefined
+  >()
+  const errors: Error[] = state.meta.errors
+  const hasErrors = errors.length > 0
+
+  const nativeConnectedProps = proprietesConnectees({
+    champ: { name, state, handleBlur, handleChange },
+    textArea,
+    nativeTextAreaProps,
+    nativeInputProps,
+    nativeLabelProps,
+  })
+
   const nativeDisconnectedProps = textArea
-    ? {
-        textArea: true as const,
-        nativeTextAreaProps,
-        nativeLabelProps,
-      }
-    : {
-        textArea: false as const,
-        nativeInputProps,
-        nativeLabelProps,
-      }
+    ? { textArea: true as const, nativeTextAreaProps, nativeLabelProps }
+    : { textArea: false as const, nativeInputProps, nativeLabelProps }
 
   return isConnected ? (
     <DsfrInput

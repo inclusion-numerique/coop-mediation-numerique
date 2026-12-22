@@ -39,11 +39,13 @@ export const prismaCursorPagination = (
   const encodedCursor =
     cursorQueryParams.page.after || cursorQueryParams.page.before
 
-  if (!encodedCursor) return { take, skip: undefined, cursor: undefined }
+  if (!encodedCursor) {
+    return { take, skip: undefined, cursor: undefined }
+  }
 
   const cursor = decodeSerializableState(encodedCursor, '')
 
-  const isBefore = !!cursorQueryParams.page.before
+  const isBefore = Boolean(cursorQueryParams.page.before)
 
   if (!cursor) {
     throw new ZodError([
@@ -109,6 +111,6 @@ export const cursorListMeta = ({
   total_count: totalCount,
   items_per_page: take,
   total_pages: Math.ceil(totalCount / take),
-  has_next_page: !!nextCursor,
-  has_prev_page: !!previousCursor,
+  has_next_page: Boolean(nextCursor),
+  has_prev_page: Boolean(previousCursor),
 })

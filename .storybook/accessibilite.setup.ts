@@ -48,13 +48,15 @@ const decrire = (element: Element) =>
 
 const avecLeStyle = async <T>(
   contenu: string,
-  verifier: () => Promise<T>,
+  verifier: () => T | Promise<T>,
 ): Promise<T> => {
   const style = document.createElement('style')
   style.textContent = contenu
   document.head.append(style)
   await miseEnPageFinie()
-  return verifier().finally(() => style.remove())
+  return Promise.resolve()
+    .then(verifier)
+    .finally(() => style.remove())
 }
 
 const contrastesEnThemeSombre = async (): Promise<readonly string[]> => {
@@ -81,7 +83,9 @@ const depasse = (element: Element) => {
 
 const debordement = (condition: string): readonly string[] => {
   const largeur = document.documentElement.scrollWidth
-  if (largeur <= LARGEUR_REDUITE + 1) return []
+  if (largeur <= LARGEUR_REDUITE + 1) {
+    return []
+  }
   const responsable = [...document.body.querySelectorAll('*')].find(depasse)
   return [
     `déborde à ${LARGEUR_REDUITE} px${condition} (${largeur} px) : ${responsable === undefined ? 'élément introuvable' : decrire(responsable)}`,
@@ -91,9 +95,11 @@ const debordement = (condition: string): readonly string[] => {
 const debordementsSurPetitEcran = async (): Promise<readonly string[]> => {
   const { innerWidth, innerHeight } = window
   await page.viewport(LARGEUR_REDUITE, innerHeight)
-  return avecLeStyle(MARGES_D_UNE_PAGE, async () => {
+  return avecLeStyle(MARGES_D_UNE_PAGE, () => {
     const texteNormal = debordement('')
-    if (texteNormal.length > 0) return texteNormal
+    if (texteNormal.length > 0) {
+      return texteNormal
+    }
     return avecLeStyle(TEXTE_ESPACE, async () =>
       debordement(' avec un texte espacé'),
     )
@@ -118,7 +124,7 @@ const coupe = (element: Element) => {
 const textesCoupes = () =>
   [...document.body.querySelectorAll('*')].filter(coupe)
 
-const coupuresDuTexteEspace = async (): Promise<readonly string[]> => {
+const coupuresDuTexteEspace = (): Promise<readonly string[]> => {
   const dejaCoupes = new Set(textesCoupes())
   return avecLeStyle(TEXTE_ESPACE, async () =>
     textesCoupes()
@@ -141,7 +147,9 @@ const sansNomOuSansRole = (element: Element) => {
 type Arret = { readonly element: Element; readonly defaut: string | undefined }
 
 const defautDeLArret = (element: Element): string | undefined => {
-  if (element.matches('iframe') || defile(element)) return undefined
+  if (element.matches('iframe') || defile(element)) {
+    return undefined
+  }
   return sansNomOuSansRole(element)
     ? 'sans nom ou sans rôle'
     : defautDuContour(element)
@@ -156,11 +164,15 @@ const arretsDeTabulation = async (
     element === null ||
     element === document.body ||
     parcourus.length >= ARRETS_MAXIMUM
-  )
+  ) {
     return parcourus
-  if (element === parcourus.at(-1)?.element)
+  }
+  if (element === parcourus.at(-1)?.element) {
     return arretsDeTabulation([...parcourus, { element, defaut: undefined }])
-  if (parcourus.some((arret) => arret.element === element)) return parcourus
+  }
+  if (parcourus.some((arret) => arret.element === element)) {
+    return parcourus
+  }
   return arretsDeTabulation([
     ...parcourus,
     { element, defaut: defautDeLArret(element) },
@@ -172,8 +184,9 @@ const arretsEnDefaut = async (): Promise<readonly string[]> => {
   if (
     activeElement instanceof HTMLElement &&
     activeElement.closest('[role="dialog"]') === null
-  )
+  ) {
     activeElement.blur()
+  }
   return (await arretsDeTabulation()).flatMap(({ element, defaut }) =>
     defaut === undefined
       ? []
@@ -182,7 +195,9 @@ const arretsEnDefaut = async (): Promise<readonly string[]> => {
 }
 
 apresChaqueStory(async ({ file }) => {
-  if (EN_DEROGATION.some((fin) => file.name.endsWith(fin))) return
+  if (EN_DEROGATION.some((fin) => file.name.endsWith(fin))) {
+    return
+  }
 
   const defauts = [
     ...textesSansBalise(document.body),
@@ -192,6 +207,7 @@ apresChaqueStory(async ({ file }) => {
     ...(await coupuresDuTexteEspace()),
     ...(await arretsEnDefaut()),
   ]
-  if (defauts.length > 0)
+  if (defauts.length > 0) {
     throw new Error(`Accessibilité\n${defauts.join('\n')}`)
+  }
 })

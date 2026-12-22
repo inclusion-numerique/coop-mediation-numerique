@@ -33,15 +33,19 @@ export const confirmerLEmployeuseApresRupture =
       maintenant,
     })
 
-    if (!attendue.success) return attendue
+    if (!attendue.success) {
+      return attendue
+    }
 
     const { employeuse, rupture, confirmationPrecedenteLe } = attendue.data
 
-    if (employeuse._tag === 'SansEmployeuse')
+    if (employeuse._tag === 'SansEmployeuse') {
       return failure(SansEmployeuseAConfirmer())
+    }
 
-    if (employeuse.employeuse.id !== employeuseId)
+    if (employeuse.employeuse.id !== employeuseId) {
       return failure(EmployeuseChangee(employeuseId, employeuse.employeuse.id))
+    }
 
     const { reattribuees } = await reattribuerLesActivites({
       utilisateurId,

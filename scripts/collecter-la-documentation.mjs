@@ -7,6 +7,12 @@ import { createInterface } from 'node:readline'
 import { Readable } from 'node:stream'
 import { promisify } from 'node:util'
 
+const PREFIXE_GHERKIN = /^Fonctionnalité\s*:\s*/
+const EXTENSION_MARKDOWN = /\.md$/
+const PROLOGUE_AVANT_LE_SVG = /^[\s\S]*?(?=<svg)/
+const FICHIER_DE_L_INFRASTRUCTURE =
+  /\.tf$|^\.terraform\.lock\.hcl$|^alertes-sentry\.json$/
+
 const CONTENU = 'docs/site/src/content/docs'
 const ANNEXES = 'docs/site/annexes'
 const DEPOT =
@@ -15,6 +21,11 @@ const FEATURES = 'src/features'
 const INFRASTRUCTURE = 'infrastructure'
 const ANALYSE_DES_BUNDLES = '.next/diagnostics/analyze'
 const BASE = process.env.BASE ?? ''
+
+const OCTETS_PAR_KIO = 1024
+const OCTETS_PAR_MIO = OCTETS_PAR_KIO * OCTETS_PAR_KIO
+const SORTIE_MAXIMALE_D_UNE_GENERATION_EN_MIO = 256
+const SORTIE_MAXIMALE_D_UNE_COMMANDE_EN_MIO = 64
 
 const lire = (chemin) => readFileSync(chemin, 'utf8')
 
@@ -67,8 +78,7 @@ const reecrireLesLiens = ({ corps, source, slugs }) =>
       (_, debut, cible) => `${debut}${resoudre({ cible, source, slugs })}`,
     )
 
-const sansPrefixeGherkin = (titre) =>
-  titre.replace(/^Fonctionnalité\s*:\s*/, '')
+const sansPrefixeGherkin = (titre) => titre.replace(PREFIXE_GHERKIN, '')
 
 const decisions = readdirSync('docs/decisions')
   .filter((fichier) => fichier.endsWith('.md') && fichier !== 'adr-template.md')
@@ -78,7 +88,7 @@ const decisions = readdirSync('docs/decisions')
     slug:
       fichier === 'README.md'
         ? 'decisions'
-        : `decisions/${fichier.replace(/\.md$/, '')}`,
+        : `decisions/${fichier.replace(EXTENSION_MARKDOWN, '')}`,
     titreParDefaut: "Décisions d'architecture",
   }))
 
@@ -87,7 +97,7 @@ const guidesDExploitation = readdirSync('docs/exploitation')
   .sort()
   .map((fichier) => ({
     source: `docs/exploitation/${fichier}`,
-    slug: `exploitation/${fichier.replace(/\.md$/, '')}`,
+    slug: `exploitation/${fichier.replace(EXTENSION_MARKDOWN, '')}`,
     titreParDefaut: 'Exploitation',
   }))
 
@@ -131,7 +141,7 @@ const depcruise = async (arguments_) =>
   (
     await promisify(execFile)('node_modules/.bin/depcruise', arguments_, {
       encoding: 'utf8',
-      maxBuffer: 256 * 1024 * 1024,
+      maxBuffer: SORTIE_MAXIMALE_D_UNE_GENERATION_EN_MIO * OCTETS_PAR_MIO,
     })
   ).stdout
 
@@ -150,7 +160,7 @@ const grapheDeLaFeature = (feature) =>
 
 const enSvg = (dot) =>
   spawnSync('dot', ['-Tsvg'], { input: dot, encoding: 'utf8' })
-    .stdout.replace(/^[\s\S]*?(?=<svg)/, '')
+    .stdout.replace(PROLOGUE_AVANT_LE_SVG, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .split('\n')
     .filter((ligne) => ligne.trim() !== '')
@@ -324,7 +334,7 @@ const licencesDeProduction = () =>
   JSON.parse(
     spawnSync('pnpm', ['--silent', 'licenses', 'list', '--prod', '--json'], {
       encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
+      maxBuffer: SORTIE_MAXIMALE_D_UNE_COMMANDE_EN_MIO * OCTETS_PAR_MIO,
     }).stdout,
   )
 
@@ -357,11 +367,12 @@ const pageDesLicences = () => ({
 const sortieDe = (commande, arguments_, options = {}) => {
   const { status, stdout, stderr } = spawnSync(commande, arguments_, {
     encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
+    maxBuffer: SORTIE_MAXIMALE_D_UNE_COMMANDE_EN_MIO * OCTETS_PAR_MIO,
     ...options,
   })
-  if (status !== 0)
+  if (status !== 0) {
     throw new Error(`${commande} ${arguments_.join(' ')} : ${stderr}`)
+  }
   return stdout
 }
 
@@ -374,9 +385,7 @@ const grapheBrutDeLInfrastructure = async () => {
   const copie = await mkdtemp(join(tmpdir(), 'infrastructure-'))
   await Promise.all(
     readdirSync(INFRASTRUCTURE)
-      .filter((fichier) =>
-        /\.tf$|^\.terraform\.lock\.hcl$|^alertes-sentry\.json$/.test(fichier),
-      )
+      .filter((fichier) => FICHIER_DE_L_INFRASTRUCTURE.test(fichier))
       .map((fichier) =>
         cp(join(INFRASTRUCTURE, fichier), join(copie, fichier)),
       ),
@@ -398,9 +407,11 @@ const ARETE = /^\s*"((?:[^"\\]|\\.)*)" -> "((?:[^"\\]|\\.)*)"/gm
 const ressourcesAtteintes = (successeurs, libelles, depart) => {
   const parcourir = (aVisiter, vus, atteintes) => {
     const [noeud, ...reste] = aVisiter
-    if (noeud === undefined) return atteintes
+    if (noeud === undefined) {
+      return atteintes
+    }
     const suivants = (successeurs.get(noeud) ?? []).filter(
-      (suivant) => !vus.has(suivant) && !suivant.includes('provider['),
+      (suivant) => !(vus.has(suivant) || suivant.includes('provider[')),
     )
     const nouveauxVus = new Set([...vus, ...suivants])
     const ressources = suivants.filter((suivant) =>
@@ -421,10 +432,10 @@ const grapheDesRessources = (dot) => {
   const libelles = new Map(
     [...dot.matchAll(NOEUD)].map(([, noeud, libelle]) => [noeud, libelle]),
   )
-  const successeurs = [...dot.matchAll(ARETE)].reduce(
-    (graphe, [, depuis, vers]) =>
-      new Map([...graphe, [depuis, [...(graphe.get(depuis) ?? []), vers]]]),
-    new Map(),
+  const successeurs = new Map(
+    [...Map.groupBy([...dot.matchAll(ARETE)], ([, depuis]) => depuis)].map(
+      ([depuis, aretes]) => [depuis, aretes.map(([, , vers]) => vers)],
+    ),
   )
   const ressources = [...libelles.keys()].filter((noeud) =>
     RESSOURCE.test(libelles.get(noeud)),
@@ -565,7 +576,9 @@ const morceauxClients = async () => {
     .filter((ligne) => EST_UN_MORCEAU_CLIENT.test(ligne))
     .map((ligne) => JSON.parse(ligne))
     .toArray()
-  if ((await fin) !== 0) throw new Error('next analyze export a échoué')
+  if ((await fin) !== 0) {
+    throw new Error('next analyze export a échoué')
+  }
   return [
     ...new Map(
       morceaux.map(({ route, filename, source_path, size }) => [
@@ -593,7 +606,7 @@ const plusGrosContributeurs = (morceaux) =>
     .slice(0, CONTRIBUTEURS_AFFICHES)
 
 const enKo = (octets) =>
-  `${Math.round(octets / 1024).toLocaleString('fr-FR')} Ko`
+  `${Math.round(octets / OCTETS_PAR_KIO).toLocaleString('fr-FR')} Ko`
 
 const pageDesBundles = async () => {
   const resumes = JSON.parse(
@@ -737,7 +750,7 @@ const ecrirePage = async ({ slug, contenu }) => {
 const rapportDesImports = () =>
   spawnSync('pnpm', ['--silent', 'lint:imports', '--output-type', 'err-html'], {
     encoding: 'utf8',
-    maxBuffer: 256 * 1024 * 1024,
+    maxBuffer: SORTIE_MAXIMALE_D_UNE_GENERATION_EN_MIO * OCTETS_PAR_MIO,
   }).stdout
 
 await Promise.all([

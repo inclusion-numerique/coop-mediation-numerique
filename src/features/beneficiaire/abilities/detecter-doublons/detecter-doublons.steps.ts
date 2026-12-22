@@ -71,7 +71,7 @@ Then("aucun doublon n'implique les bénéficiaires créés", () => {
   const ids = new Set<string>(contexte.seededIds)
   assert.ok(
     contexte.detection.duplicates.every(
-      (d) => !ids.has(d.a.id) && !ids.has(d.b.id),
+      (d) => !(ids.has(d.a.id) || ids.has(d.b.id)),
     ),
     'Aucun doublon ne devrait impliquer les bénéficiaires distincts',
   )

@@ -18,8 +18,8 @@ describe('doublure e2e du géocodage précis', () => {
       commune: 'Paris',
       nom: '1 Rue de Viarmes',
       contexte: '75, Paris, Île-de-France',
-      longitude: 2.342357,
-      latitude: 48.862434,
+      longitude: 2.342_357,
+      latitude: 48.862_434,
     })
   })
 
@@ -39,8 +39,8 @@ describe('doublure e2e du géocodage précis', () => {
       commune: 'Paris',
       nom: '20 Avenue de Ségur',
       contexte: '75, Paris, Île-de-France',
-      longitude: 2.308628,
-      latitude: 48.850699,
+      longitude: 2.308_628,
+      latitude: 48.850_699,
     })
   })
 

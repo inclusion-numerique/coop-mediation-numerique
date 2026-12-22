@@ -18,7 +18,9 @@ export const reperageDuLieu = ({
   readonly coop: Reperage
   readonly registre: Reperage | null
 }): Reperage => {
-  if (registre?.adresse == null) return coop
+  if (registre?.adresse == null) {
+    return coop
+  }
 
   const pretDeLaCoop = memeAdresse(registre.adresse, coop.adresse)
 

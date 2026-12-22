@@ -25,7 +25,9 @@ const identifiantInterne = <Adresse>(
 const identite = <Adresse>(lieu: LieuDesire<Adresse>): string => {
   const id = identifiantInterne(lieu)
 
-  if (id !== null) return `id:${id}`
+  if (id !== null) {
+    return `id:${id}`
+  }
 
   return lieu.structureCartographieNationaleId === null
     ? `nom:${lieu.nom}`

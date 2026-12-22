@@ -11,7 +11,8 @@ export const withMaintenance =
   > =>
   async (ctx, _rawInput, next): Promise<ServerActionResult<unknown>> => {
     const etat = await consulterLaMaintenance()
-    if (!peutModifierPendantLaMaintenance({ role: ctx.user.role, etat }))
+    if (!peutModifierPendantLaMaintenance({ role: ctx.user.role, etat })) {
       return ServerActionError('Maintenance')
+    }
     return next({})
   }

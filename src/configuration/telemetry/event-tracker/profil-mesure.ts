@@ -11,8 +11,12 @@ export const profilMesure = ({
   readonly mediateur: object | null
   readonly isConseillerNumerique: boolean
 }): ProfilMesure | null => {
-  if (coordinateur !== null) return 'coordinateur'
-  if (mediateur === null) return null
+  if (coordinateur !== null) {
+    return 'coordinateur'
+  }
+  if (mediateur === null) {
+    return null
+  }
   return isConseillerNumerique ? 'conseiller-numerique' : 'mediateur'
 }
 

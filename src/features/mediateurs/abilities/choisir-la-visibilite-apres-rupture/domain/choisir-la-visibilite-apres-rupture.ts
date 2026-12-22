@@ -37,7 +37,9 @@ export const choisirLaVisibiliteApresRupture =
       maintenant,
     })
 
-    if (!enAttente.success) return enAttente
+    if (!enAttente.success) {
+      return enAttente
+    }
 
     const { mediateur, rupture } = enAttente.data
     const choix: ChoixApresRupture = {

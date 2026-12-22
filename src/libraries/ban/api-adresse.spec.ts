@@ -20,9 +20,8 @@ const quiTrouve = async () => Response.json(reponseAdresseTrouvee)
 
 const quiNeTrouveRien = async () => Response.json(reponseSansAdresse)
 
-const injoignable = async (): Promise<Response> => {
-  throw new TypeError('Failed to fetch')
-}
+const injoignable = (): Promise<Response> =>
+  Promise.reject(new TypeError('Failed to fetch'))
 
 describe('apiAdresse', () => {
   describe('requeteGeocodable', () => {

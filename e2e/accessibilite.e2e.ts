@@ -23,8 +23,11 @@ describe('Les pages restent accessibles', () => {
   pagesParVisiteur.map(({ visiteur, compte, chemins }) =>
     describe(`en tant que ${visiteur}`, () => {
       beforeEach(() => {
-        if (compte === null) cy.logout()
-        else cy.signin(compte)
+        if (compte === null) {
+          cy.logout()
+        } else {
+          cy.signin(compte)
+        }
       })
 
       chemins.map(controlerLaPage)

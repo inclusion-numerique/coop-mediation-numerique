@@ -5,7 +5,11 @@ import type { FiltresDeLExport } from './beneficiaire-a-exporter'
 import type { EchecDExporterBeneficiaires } from './errors'
 import type { ExporterBeneficiairesPorts } from './ports'
 
-const TOUS_LES_BENEFICIAIRES = PageSize(10_000)
+const NOMBRE_MAXIMAL_DE_BENEFICIAIRES_EXPORTES = 10_000
+
+const TOUS_LES_BENEFICIAIRES = PageSize(
+  NOMBRE_MAXIMAL_DE_BENEFICIAIRES_EXPORTES,
+)
 
 export const exporterBeneficiaires =
   <Auteur, Classeur>({

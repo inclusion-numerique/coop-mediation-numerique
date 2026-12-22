@@ -10,7 +10,9 @@ export const equipeAffichee =
   (acteur: Acteur) =>
   (portee: Portee): EquipeAffichee | null => {
     // Stryker disable next-line ConditionalExpression: une portée hors équipe n’a pas de coordinateur, la recherche rend déjà null
-    if (portee._tag !== 'Equipe' || acteur.equipes.length <= 1) return null
+    if (portee._tag !== 'Equipe' || acteur.equipes.length <= 1) {
+      return null
+    }
 
     const trouvee = acteur.equipes
       .map((equipe, index) => ({ equipe, numero: index + 1 }))

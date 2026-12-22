@@ -5,7 +5,6 @@ import {
   estATrancher,
   type LieuCompare,
 } from '../../../domain/differences'
-import type { Fiche } from '../../../domain/fiche'
 import type { UtilisateurId } from '../../../domain/identifiants/utilisateur-id'
 import type { Lieu } from '../../../domain/lieu'
 import { OrigineDuChoix } from '../../../domain/origine-du-choix'
@@ -40,12 +39,14 @@ export const resoudreLesDifferences = ({
 
   return {
     ...lieu,
-    fiche: reprisDeLaCoop
-      .filter(estDeLaFiche)
-      .reduce<Fiche>(
-        (resolue, champ) => ({ ...resolue, [champ]: coop.fiche[champ] }),
-        lieu.fiche,
+    fiche: {
+      ...lieu.fiche,
+      ...Object.fromEntries(
+        reprisDeLaCoop
+          .filter(estDeLaFiche)
+          .map((champ) => [champ, coop.fiche[champ]] as const),
       ),
+    },
     visibilite: reprisDeLaCoop.includes('visibilite')
       ? coop.visibilite
       : lieu.visibilite,

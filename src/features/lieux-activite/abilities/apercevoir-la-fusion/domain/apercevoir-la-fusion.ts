@@ -14,12 +14,15 @@ export const apercevoirLaFusion =
     readonly source: LieuId | null
     readonly cible: LieuId | null
   }): Promise<Result<FusionApercue, EchecDApercevoirLaFusion>> => {
-    if (source === null || cible === null) return failure(FusionIntrouvable())
+    if (source === null || cible === null) {
+      return failure(FusionIntrouvable())
+    }
 
     const lus = await lieuxAApercevoir({ source, cible })
 
-    if (lus.source === null || lus.cible === null)
+    if (lus.source === null || lus.cible === null) {
       return failure(FusionIntrouvable())
+    }
 
     return success({
       mergeSource: lus.source,

@@ -1,6 +1,14 @@
 import { spawnSync } from 'node:child_process'
 import { readFile, writeFile } from 'node:fs/promises'
 
+const CIBLE_NOMMEE_PAR_SON_CHEMIN = /^src\/(?:features|styles)\//
+const CIBLE_NOMMEE_PAR_SON_ENTREE =
+  /^src\/(?:libraries|configuration|generated)\//
+const PREFIXE_NODE = /^node:/
+const DOSSIER_DE_LA_COUCHE =
+  /^src\/features\/([^/]+\/(?:abilities\/[^/]+\/)?(?:domain|action|middlewares|implementations\/[^/]+|ui\/[^/]+))\//
+const FIXTURES_D_UNE_FEATURE = /^src\/features\/[^/]+\/fixtures\//
+
 const DOSSIER = '.dependency-cruiser'
 
 const TABLES_VIDES = {
@@ -26,26 +34,36 @@ const paquet = (cible) => {
     : segments[0]
 }
 
-const nomDeLaCible = (cible, configurationExacte) =>
-  cible.includes('node_modules/')
-    ? paquet(cible)
-    : /^src\/(?:features|styles)\//.test(cible) ||
-        (configurationExacte && cible.startsWith('src/configuration/'))
-      ? cible.slice(4)
-      : /^src\/(?:libraries|configuration|generated)\//.test(cible)
-        ? cible.split('/').slice(1, 3).join('/')
-        : `node:${cible.replace(/^node:/, '')}`
+const PREFIXE_DES_SOURCES = 'src/'
+const SEGMENTS_D_UNE_ENTREE = 2
+const OCTETS_PAR_KIO = 1024
+const SORTIE_MAXIMALE_EN_OCTETS =
+  OCTETS_PAR_KIO * OCTETS_PAR_KIO * OCTETS_PAR_KIO
 
-const dossierDeLaCouche = (source) =>
-  source.match(
-    /^src\/features\/([^/]+\/(?:abilities\/[^/]+\/)?(?:domain|action|middlewares|implementations\/[^/]+|ui\/[^/]+))\//,
-  )[1]
+const nomDeLaCible = (cible, configurationExacte) => {
+  if (cible.includes('node_modules/')) {
+    return paquet(cible)
+  }
+  if (
+    CIBLE_NOMMEE_PAR_SON_CHEMIN.test(cible) ||
+    (configurationExacte && cible.startsWith('src/configuration/'))
+  ) {
+    return cible.slice(PREFIXE_DES_SOURCES.length)
+  }
+  return CIBLE_NOMMEE_PAR_SON_ENTREE.test(cible)
+    ? cible
+        .split('/')
+        .slice(1, 1 + SEGMENTS_D_UNE_ENTREE)
+        .join('/')
+    : `node:${cible.replace(PREFIXE_NODE, '')}`
+}
+
+const dossierDeLaCouche = (source) => source.match(DOSSIER_DE_LA_COUCHE)[1]
 
 const premierSegment = (source) => source.split('/')[2]
 
 const fixtureAdmiseDuCli = ({ from, to }) =>
-  from.startsWith('src/cli/fixtures/') &&
-  /^src\/features\/[^/]+\/fixtures\//.test(to)
+  from.startsWith('src/cli/fixtures/') && FIXTURES_D_UNE_FEATURE.test(to)
 
 const LIGNES = [
   {
@@ -56,12 +74,18 @@ const LIGNES = [
   {
     regle: /^imports-d-une-route/,
     table: 'routes',
-    ligne: ({ from, to }) => [nomDeLaCible(to, true), from.slice(4)],
+    ligne: ({ from, to }) => [
+      nomDeLaCible(to, true),
+      from.slice(PREFIXE_DES_SOURCES.length),
+    ],
   },
   {
     regle: /^imports-d-une-server-action$/,
     table: 'server-actions',
-    ligne: ({ from, to }) => [nomDeLaCible(to, true), from.slice(4)],
+    ligne: ({ from, to }) => [
+      nomDeLaCible(to, true),
+      from.slice(PREFIXE_DES_SOURCES.length),
+    ],
   },
   {
     regle: /^imports-d-une-library$/,
@@ -116,7 +140,7 @@ await Promise.all(
 const cruise = spawnSync(
   'pnpm',
   ['--silent', 'lint:imports', '--output-type', 'json'],
-  { encoding: 'utf8', maxBuffer: 1024 * 1024 * 1024 },
+  { encoding: 'utf8', maxBuffer: SORTIE_MAXIMALE_EN_OCTETS },
 )
 
 const violations = JSON.parse(cruise.stdout).summary.violations.filter(

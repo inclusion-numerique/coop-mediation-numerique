@@ -25,7 +25,19 @@ import {
   presentationSaisie,
   urlSaisie,
 } from '../../../domain/saisie/saisie'
-import * as vocabulaire from '../vocabulaire.transfer'
+import {
+  dispositifProgrammeNational,
+  formationLabel,
+  fraisACharge,
+  itinerance,
+  modaliteAcces,
+  modaliteAccompagnement,
+  priseEnChargeSpecifique,
+  publicSpecifiquementAdresse,
+  service,
+  traduites,
+  typologie,
+} from '../vocabulaire.transfer'
 import { contactDuRegistre } from './contact-du-registre.transfer'
 import type { InscriptionPourLaFiche } from './fiche-du-registre.select'
 
@@ -38,7 +50,9 @@ export const adresseDeLInscription = (
 ): Adresse | null => {
   const { adresse, complementAdresse } = inscription
 
-  if (adresse == null) return null
+  if (adresse == null) {
+    return null
+  }
 
   const complement = complementAdresseSaisi(complementAdresse)
   const candidate = {
@@ -61,6 +75,46 @@ export const reperageDeLInscription = (
   banId: BanId.safe(inscription.adresse?.clefInterop ?? ''),
 })
 
+const offreDuRegistre = (inscription: InscriptionPourLaFiche) => ({
+  services: Services(traduites(inscription.services, service.versStandard)),
+  publicsSpecifiquementAdresses: PublicsSpecifiquementAdresses(
+    traduites(
+      inscription.publicsSpecifiquementAdresses,
+      publicSpecifiquementAdresse.versStandard,
+    ),
+  ),
+  priseEnChargeSpecifique: PrisesEnChargeSpecifiques(
+    traduites(
+      inscription.priseEnChargeSpecifique,
+      priseEnChargeSpecifique.versStandard,
+    ),
+  ),
+  modalitesAcces: ModalitesAcces(
+    traduites(inscription.modalitesAcces, modaliteAcces.versStandard),
+  ),
+  fraisACharge: FraisACharge(
+    traduites(inscription.fraisACharge, fraisACharge.versStandard),
+  ),
+  itinerance: Itinerances(
+    traduites(inscription.itinerance, itinerance.versStandard),
+  ),
+  dispositifProgrammesNationaux: DispositifProgrammesNationaux(
+    traduites(
+      inscription.dispositifProgrammesNationaux,
+      dispositifProgrammeNational.versStandard,
+    ),
+  ),
+  formationsLabels: FormationsLabels(
+    traduites(inscription.formationsLabels, formationLabel.versStandard),
+  ),
+  modalitesAccompagnement: ModalitesAccompagnement(
+    traduites(
+      inscription.modalitesAccompagnement,
+      modaliteAccompagnement.versStandard,
+    ),
+  ),
+})
+
 export const ficheDuRegistre = (
   inscription: InscriptionPourLaFiche,
   horsDuRegistre: Pick<Fiche, 'pivot' | 'localisation' | 'adresse'>,
@@ -70,10 +124,7 @@ export const ficheDuRegistre = (
   adresse: horsDuRegistre.adresse,
   localisation: horsDuRegistre.localisation,
   typologies: Typologies(
-    vocabulaire.traduites(
-      inscription.typologies,
-      vocabulaire.typologie.versStandard,
-    ),
+    traduites(inscription.typologies, typologie.versStandard),
   ),
   contact: contactDuRegistre(inscription.contact),
   horaires: horairesDeLaSource(inscription.horaires),
@@ -81,61 +132,8 @@ export const ficheDuRegistre = (
     inscription.presentationResume,
     inscription.presentationDetail,
   ),
-  services: Services(
-    vocabulaire.traduites(
-      inscription.services,
-      vocabulaire.service.versStandard,
-    ),
-  ),
-  publicsSpecifiquementAdresses: PublicsSpecifiquementAdresses(
-    vocabulaire.traduites(
-      inscription.publicsSpecifiquementAdresses,
-      vocabulaire.publicSpecifiquementAdresse.versStandard,
-    ),
-  ),
-  priseEnChargeSpecifique: PrisesEnChargeSpecifiques(
-    vocabulaire.traduites(
-      inscription.priseEnChargeSpecifique,
-      vocabulaire.priseEnChargeSpecifique.versStandard,
-    ),
-  ),
-  modalitesAcces: ModalitesAcces(
-    vocabulaire.traduites(
-      inscription.modalitesAcces,
-      vocabulaire.modaliteAcces.versStandard,
-    ),
-  ),
-  fraisACharge: FraisACharge(
-    vocabulaire.traduites(
-      inscription.fraisACharge,
-      vocabulaire.fraisACharge.versStandard,
-    ),
-  ),
-  itinerance: Itinerances(
-    vocabulaire.traduites(
-      inscription.itinerance,
-      vocabulaire.itinerance.versStandard,
-    ),
-  ),
-  dispositifProgrammesNationaux: DispositifProgrammesNationaux(
-    vocabulaire.traduites(
-      inscription.dispositifProgrammesNationaux,
-      vocabulaire.dispositifProgrammeNational.versStandard,
-    ),
-  ),
-  formationsLabels: FormationsLabels(
-    vocabulaire.traduites(
-      inscription.formationsLabels,
-      vocabulaire.formationLabel.versStandard,
-    ),
-  ),
+  ...offreDuRegistre(inscription),
   autresFormationsLabels: labelsLibres(inscription.autresFormationsLabels),
-  modalitesAccompagnement: ModalitesAccompagnement(
-    vocabulaire.traduites(
-      inscription.modalitesAccompagnement,
-      vocabulaire.modaliteAccompagnement.versStandard,
-    ),
-  ),
   ficheAccesLibre: ficheAccesLibreSaisie(inscription.ficheAccesLibre),
   priseRdv: urlSaisie(inscription.priseRdv),
 })

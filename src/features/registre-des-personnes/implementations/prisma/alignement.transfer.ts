@@ -132,7 +132,9 @@ const roleVoulu = (
   aLeRole: boolean,
   ligne: LigneDuRegistre,
 ): boolean | undefined => {
-  if (aLeRole) return true
+  if (aLeRole) {
+    return true
+  }
   return aUneAutreSource(ligne) ? undefined : false
 }
 
@@ -173,7 +175,9 @@ const alignementDeLaSuppressionPosee = (
 const alignementDeLaSuppressionLevee = (
   supprimePar: readonly string[] | null,
 ): Pick<ColonnesAlignees, 'deletedAt' | 'deletedBy'> | object => {
-  if (!supprimePar?.includes(SIGNATURE_COOP)) return {}
+  if (!supprimePar?.includes(SIGNATURE_COOP)) {
+    return {}
+  }
 
   const autres = supprimePar.filter((auteur) => auteur !== SIGNATURE_COOP)
 

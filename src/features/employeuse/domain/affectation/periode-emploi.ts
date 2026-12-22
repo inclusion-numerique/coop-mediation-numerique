@@ -43,7 +43,9 @@ export const PeriodeEmploi = ({
 
 export const couvre = (periode: PeriodeEmploi, date: Date): boolean => {
   // Stryker disable next-line ConditionalExpression,StringLiteral: sans début ni fin, la comparaison des dates rend aussi faux
-  if (periode._tag === 'inconnue') return false
+  if (periode._tag === 'inconnue') {
+    return false
+  }
 
   if (periode._tag === 'enCours') {
     return (
@@ -59,7 +61,9 @@ export const debutEmploi = (periode: PeriodeEmploi): Date | null =>
   periode._tag === 'inconnue' ? null : periode.debut
 
 export const finEmploi = (periode: PeriodeEmploi): Date | null => {
-  if (periode._tag === 'inconnue') return null
+  if (periode._tag === 'inconnue') {
+    return null
+  }
   return periode._tag === 'terminee' ? periode.fin : periode.finPrevue
 }
 

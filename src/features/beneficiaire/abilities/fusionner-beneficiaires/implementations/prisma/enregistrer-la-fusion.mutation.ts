@@ -52,10 +52,12 @@ export const enregistrerLaFusion =
         mediateurId,
       )
 
-      if (!fichesActives.includes(sourceId))
+      if (!fichesActives.includes(sourceId)) {
         return failure(BeneficiaireSourceIntrouvable(sourceId))
-      if (!fichesActives.includes(destinationId))
+      }
+      if (!fichesActives.includes(destinationId)) {
         return failure(BeneficiaireDestinationIntrouvable(destinationId))
+      }
 
       await tx.beneficiaire.update({
         where: { id: sourceId, mediateurId, suppression: null },

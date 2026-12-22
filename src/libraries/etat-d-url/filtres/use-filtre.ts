@@ -21,6 +21,9 @@ const SANS_PAGE = Object.fromEntries(
 const mesurerLeFiltre = (nom: string): void =>
   mesurer({ categorie: 'Filters', action: 'applied', nom })
 
+const valeurParDefaut = (parseur: ParserMap[string]): unknown =>
+  'defaultValue' in parseur ? parseur.defaultValue : null
+
 export const useFiltre = <P extends ParserMap>(parametres: P) => {
   const [lues, ecrire] = useQueryStates(
     { ...parametres, ...REMISES_A_ZERO },
@@ -30,11 +33,7 @@ export const useFiltre = <P extends ParserMap>(parametres: P) => {
   const completes = Object.fromEntries(
     Object.entries(parametres).map(([cle, parseur]) => [
       cle,
-      cle in lues
-        ? lues[cle]
-        : 'defaultValue' in parseur
-          ? parseur.defaultValue
-          : null,
+      cle in lues ? lues[cle] : valeurParDefaut(parseur),
     ]),
   )
 

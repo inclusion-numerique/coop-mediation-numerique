@@ -1,17 +1,16 @@
-import * as Sentry from '@sentry/nextjs'
+import { captureEvent, close, flush, init } from '@sentry/nextjs'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { BRUIT_DU_NAVIGATEUR } from './bruit-du-navigateur'
 
 const envois: string[] = []
 
-const transport: NonNullable<Parameters<typeof Sentry.init>[0]>['transport'] =
-  () => ({
-    send: async (enveloppe: unknown) => {
-      envois.push(JSON.stringify(enveloppe))
-      return {}
-    },
-    flush: async () => true,
-  })
+const transport: NonNullable<Parameters<typeof init>[0]>['transport'] = () => ({
+  send: (enveloppe: unknown) => {
+    envois.push(JSON.stringify(enveloppe))
+    return Promise.resolve({})
+  },
+  flush: async () => true,
+})
 
 const envoye = () => envois.join('\n')
 
@@ -51,17 +50,17 @@ const ERREURS = [
 ]
 
 beforeAll(async () => {
-  Sentry.init({
+  init({
     dsn: 'https://cle@sentry.test/1',
     ...BRUIT_DU_NAVIGATEUR,
     transport,
   })
-  ERREURS.map((evenement) => Sentry.captureEvent(evenement))
-  await Sentry.flush(2000)
+  ERREURS.map((evenement) => captureEvent(evenement))
+  await flush(2000)
 })
 
 afterAll(async () => {
-  await Sentry.close()
+  await close()
 })
 
 describe('bruit du navigateur écarté de Sentry', () => {

@@ -4,7 +4,7 @@ import type { RendezVousLies } from './rendez-vous-fournis.transfer'
 
 export const activiteDeMediationLue =
   (rendezVousLies: RendezVousLies) =>
-  async ({
+  ({
     id,
     mediateurId,
   }: {
@@ -12,11 +12,13 @@ export const activiteDeMediationLue =
     readonly mediateurId: string
   }): Promise<ActiviteConsultee | null> => {
     const activiteId = ActiviteId.safe(id)
-    return activiteId === null
-      ? null
-      : lireUneActiviteDeMediation({
-          id: activiteId,
-          mediateurId: MediateurId(mediateurId),
-          rendezVousLies,
-        })
+    return Promise.resolve(
+      activiteId === null
+        ? null
+        : lireUneActiviteDeMediation({
+            id: activiteId,
+            mediateurId: MediateurId(mediateurId),
+            rendezVousLies,
+          }),
+    )
   }

@@ -37,13 +37,19 @@ export const suivreLUsurpation =
     readonly enProduction: boolean
     readonly maintenant: Date
   }): Promise<Result<SuiviDeLUsurpation, EchecDeSuivreLUsurpation>> => {
-    if (enProduction) return sansSuivi(RaisonSansSuivi('Production'))
+    if (enProduction) {
+      return sansSuivi(RaisonSansSuivi('Production'))
+    }
 
-    if (!cible.compteDeTest) return sansSuivi(RaisonSansSuivi('CompteReel'))
+    if (!cible.compteDeTest) {
+      return sansSuivi(RaisonSansSuivi('CompteReel'))
+    }
 
     const compte = await compteReliePar(usurpateurId)
 
-    if (compte === null) return sansSuivi(RaisonSansSuivi('AucunCompteRelie'))
+    if (compte === null) {
+      return sansSuivi(RaisonSansSuivi('AucunCompteRelie'))
+    }
 
     if (compte.titulaire.id === cible.id) {
       return sansSuivi(RaisonSansSuivi('DejaRattache'))
@@ -58,7 +64,9 @@ export const suivreLUsurpation =
       tientUnCompte,
     })({ compte, cibleId: cible.id })
 
-    if (!rattachement.success) return rattachement
+    if (!rattachement.success) {
+      return rattachement
+    }
 
     const synchronisation = {
       usurpateurId,

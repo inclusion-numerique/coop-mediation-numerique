@@ -18,7 +18,9 @@ export const ChampDeRecherche = ({
 
   useEffect(() => {
     const saisie = champ.current?.querySelector('input')
-    if (saisie) saisie.value = recherche
+    if (saisie) {
+      saisie.value = recherche
+    }
   }, [recherche])
 
   return (

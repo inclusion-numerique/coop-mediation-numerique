@@ -16,8 +16,9 @@ export const proprietaireChoisi = (
   rattachements: Rattachements,
   perimetre: PerimetrePartage,
 ): Result<ProprietairePartage, EchecDeReglerLePartageStatistiques> => {
-  if (proprietairesPossibles(rattachements).length === 0)
+  if (proprietairesPossibles(rattachements).length === 0) {
     return failure(AucuneStatistiqueAPartager())
+  }
 
   const proprietaire = proprietaireDuPerimetre(rattachements, perimetre)
   return proprietaire === null

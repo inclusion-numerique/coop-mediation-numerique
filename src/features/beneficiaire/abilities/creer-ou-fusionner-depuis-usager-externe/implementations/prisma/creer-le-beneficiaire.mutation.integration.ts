@@ -67,9 +67,9 @@ const avecLaBan = fusionnerAvec(async (adresse) =>
 
 const sansCommuneTrouvee = fusionnerAvec(async () => null)
 
-const banIndisponible = fusionnerAvec(async () => {
-  throw new AdresseIndisponible('HTTP 503')
-})
+const banIndisponible = fusionnerAvec(() =>
+  Promise.reject(new AdresseIndisponible('HTTP 503')),
+)
 
 const seedRdvUser = () =>
   prismaClient.rdvUser.create({

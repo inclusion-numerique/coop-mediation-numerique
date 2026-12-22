@@ -13,8 +13,9 @@ export const avecLaCommuneDeLaResidence =
     donnees: DonneesDeLaFiche,
   ): Promise<Result<DonneesDeLaFiche, EchecTechnique>> => {
     const { residence } = donnees
-    if (residence === undefined || residence.commune !== null)
+    if (residence === undefined || residence.commune !== null) {
       return success(donnees)
+    }
     const commune = await communeDeLAdresse(residence.adresse)
     return commune.success
       ? success({

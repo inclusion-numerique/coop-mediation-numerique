@@ -34,8 +34,12 @@ const finDe = ({ fin, rupture }: LigneDeContrat): Date | null =>
     .toSorted((a, b) => a.getTime() - b.getTime())[0] ?? null
 
 const echeanceDe = (fin: Date | null, maintenant: Date): EcheanceDuContrat => {
-  if (fin == null) return EcheanceDuContrat('EnCours')
-  if (isBefore(fin, maintenant)) return EcheanceDuContrat('Termine')
+  if (fin == null) {
+    return EcheanceDuContrat('EnCours')
+  }
+  if (isBefore(fin, maintenant)) {
+    return EcheanceDuContrat('Termine')
+  }
   return isBefore(fin, addMonths(maintenant, PREAVIS_DE_FIN_EN_MOIS))
     ? EcheanceDuContrat('FinProchaine')
     : EcheanceDuContrat('EnCours')
@@ -46,7 +50,9 @@ export const dernierContrat = (
   maintenant: Date,
 ): Contrat | null => {
   const ligne = plusRecente(lignes)
-  if (ligne == null || estRompue(ligne, maintenant)) return null
+  if (ligne == null || estRompue(ligne, maintenant)) {
+    return null
+  }
 
   const fin = finDe(ligne)
   return {

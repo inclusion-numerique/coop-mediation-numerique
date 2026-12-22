@@ -35,7 +35,7 @@ const searchAndInviteUser = ({
 }
 
 describe('ETQ coordinateur, je peux inviter un médiateur à rejoindre mon équipe', () => {
-  before(() => {
+  beforeEach(() => {
     cy.execute('preparerLesPersonas', {
       ids: [
         conseillerNumerique.id,

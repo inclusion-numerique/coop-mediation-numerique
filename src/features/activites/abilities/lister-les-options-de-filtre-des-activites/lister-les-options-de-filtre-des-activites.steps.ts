@@ -69,7 +69,9 @@ const semerUnTag = async (
   mediateurId: string,
 ): Promise<string> => {
   const deja = etat.semis.tags[nom]
-  if (deja !== undefined) return deja
+  if (deja !== undefined) {
+    return deja
+  }
   const { id } = await prismaClient.tag.create({
     data: { nom, mediateurId },
     select: { id: true },
@@ -123,7 +125,9 @@ const semerUneActiviteV1 = async (date: string, suppression: Date | null) =>
   })
 
 const optionsLues = (): OptionsDeFiltreDesActivites => {
-  if (etat.options === undefined) throw new Error('Options non listées')
+  if (etat.options === undefined) {
+    throw new Error('Options non listées')
+  }
   return etat.options
 }
 
@@ -258,7 +262,9 @@ After(async () => {
   const seme = etat.semis
   etat.semis = semisVide
   delete etat.options
-  if (seme.mediateurIds.length === 0) return
+  if (seme.mediateurIds.length === 0) {
+    return
+  }
   const mediateurIds = [...seme.mediateurIds]
   await prismaClient.activitesTags.deleteMany({
     where: { activite: { mediateurId: { in: mediateurIds } } },

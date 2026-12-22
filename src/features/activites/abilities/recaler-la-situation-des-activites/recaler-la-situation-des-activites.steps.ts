@@ -28,7 +28,9 @@ const etat: {
 } = { employeuses: new Map(), contrats: [], emploiModifie: false }
 
 const mediateurSeme = async () => {
-  if (etat.mediateur) return etat.mediateur
+  if (etat.mediateur) {
+    return etat.mediateur
+  }
   const userId = v4()
   await prismaClient.user.create({
     data: { id: userId, email: `recalage-${userId}@example.com` },
@@ -43,7 +45,9 @@ const mediateurSeme = async () => {
 
 const employeuseNommee = async (nom: string): Promise<number> => {
   const existante = etat.employeuses.get(nom)
-  if (existante) return existante
+  if (existante) {
+    return existante
+  }
   const { id } = await prismaClient.structureAdministrativeMain.create({
     data: { denominationSirene: `${nom} ${v4()}` },
     select: { id: true },

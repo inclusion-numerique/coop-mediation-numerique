@@ -5,7 +5,7 @@ import {
 import type { ComboBoxData } from '@/libraries/formulaire/fields-components'
 import type { OptionsData } from '@/libraries/ui/primitives'
 
-export type { Commune }
+export type { Commune } from '@/libraries/ban/rechercher-des-communes'
 
 const loadSuggestions = async (
   input: string,

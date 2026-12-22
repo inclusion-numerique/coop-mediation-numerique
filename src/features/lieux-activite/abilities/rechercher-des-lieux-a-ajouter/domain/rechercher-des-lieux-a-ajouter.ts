@@ -17,7 +17,11 @@ import type {
 import type { RechercheDeLieu } from './recherche-de-lieu'
 import type { TermeDeRecherche } from './terme-de-recherche'
 
-export const LIMITE_DES_SUGGESTIONS = NombreDeLieux(50)
+const NOMBRE_MAXIMAL_DE_SUGGESTIONS = 50
+
+export const LIMITE_DES_SUGGESTIONS = NombreDeLieux(
+  NOMBRE_MAXIMAL_DE_SUGGESTIONS,
+)
 
 const AUCUNE_SUGGESTION: SuggestionsDeLieux = {
   suggestions: [],
@@ -105,7 +109,9 @@ const sinonDansLAnnuaire =
     terme: TermeDeRecherche,
     trouvees: SuggestionsDeLieux,
   ): Promise<SuggestionsDeLieux> => {
-    if (trouvees.suggestions.length > 0) return trouvees
+    if (trouvees.suggestions.length > 0) {
+      return trouvees
+    }
 
     const annuaire = reponseDe(await chercherDansLAnnuaireDesEntreprises(terme))
 
@@ -130,7 +136,9 @@ export const rechercherDesLieuxAAjouter =
   }): Promise<
     Result<SuggestionsDeLieux, EchecDeRechercherDesLieuxAAjouter>
   > => {
-    if (recherche._tag === 'TropCourte') return success(AUCUNE_SUGGESTION)
+    if (recherche._tag === 'TropCourte') {
+      return success(AUCUNE_SUGGESTION)
+    }
 
     const prioritaires = await sourcesPrioritaires[recherche._tag]({
       chercherDansLaCoop,

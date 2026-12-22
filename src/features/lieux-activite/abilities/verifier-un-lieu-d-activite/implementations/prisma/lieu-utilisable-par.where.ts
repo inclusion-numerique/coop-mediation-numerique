@@ -4,11 +4,13 @@ import { verifierUnLieuDActivite } from './verifier-un-lieu-d-activite.query'
 
 export const lieuUtilisablePar =
   (mediateurId: string | null) =>
-  async (lieu: string, lieuActuel: string | null): Promise<boolean> => {
+  (lieu: string, lieuActuel: string | null): Promise<boolean> => {
     const mediateur =
       mediateurId === null ? null : MediateurId.safe(mediateurId)
     const lieuId = LieuId.safe(lieu)
-    if (mediateur === null || lieuId === null) return false
+    if (mediateur === null || lieuId === null) {
+      return Promise.resolve(false)
+    }
     return verifierUnLieuDActivite({
       lieuId,
       mediateurId: mediateur,

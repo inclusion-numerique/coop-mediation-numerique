@@ -67,7 +67,9 @@ export const rattacherAuLieuDecrit = async ({
     async (transaction): Promise<RattachementAuxLieux> => {
       const disparu = await lieuDisparu(transaction, [destination])
 
-      if (disparu !== null) return { _tag: 'LieuDisparu', lieuId: disparu }
+      if (disparu !== null) {
+        return { _tag: 'LieuDisparu', lieuId: disparu }
+      }
 
       await preparerLeLieu(transaction, destination, {
         maintenant,

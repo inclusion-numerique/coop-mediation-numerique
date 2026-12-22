@@ -19,13 +19,17 @@ const Page = async (props: { params: Promise<{ id: string }> }) => {
   await authenticateAdmin()
   const { id } = await props.params
   const utilisateurId = UtilisateurId.safe(id)
-  if (utilisateurId === null) notFound()
+  if (utilisateurId === null) {
+    notFound()
+  }
 
   const cible = await ficheUtilisateur({
     utilisateurId,
     maintenant: new Date(),
   })
-  if (cible === null) notFound()
+  if (cible === null) {
+    notFound()
+  }
 
   return (
     <ActionBinder

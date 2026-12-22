@@ -23,7 +23,9 @@ const employeusesParNom = new Map<string, number>()
 
 const employeuseNommee = async (nom: string): Promise<number> => {
   const existante = employeusesParNom.get(nom)
-  if (existante) return existante
+  if (existante) {
+    return existante
+  }
 
   const employeuseId = await seedEmployeuseMain(nom)
   employeusesParNom.set(nom, employeuseId)

@@ -37,12 +37,47 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 0
 export const maxDuration = 300
 
+const portsDeLExport = (
+  user: Parameters<typeof profilDeLaSession>[0],
+): Parameters<typeof exporterMesAccompagnements>[0] => ({
+  accompagnementsExportes,
+  importsV1Presents,
+  mediateursLus,
+  employeusesNommees,
+  lieuxNommes: async ({ mediateurs, mediateurId, coordinateurId }) =>
+    lieuxDepuisLesOptions(
+      await getLieuxDesActivitesOptions({
+        mediateurIds: [...mediateurs],
+        ...(mediateurId === null ? {} : { mediateurId }),
+        perimetreDesActivites: dansLaPeriodeDAppartenance(coordinateurId),
+      }),
+    ),
+  communesEtDepartements: async ({ mediateurIds }) =>
+    communesEtDepartementsDepuisLesOptions(
+      await communesDuMediateur({ mediateurIds: [...mediateurIds] }),
+    ),
+  tagsUtilisables: tagsUtilisablesDepuis(
+    tagsVisiblesPar(acteurDe(profilDeLaSession(user))),
+  ),
+  beneficiairesNommes: async ({ mediateurId, ids }) =>
+    beneficiairesDepuisLesOptions(
+      optionsDesBeneficiairesInitiaux(
+        await beneficiairesProposes({
+          mediateurId: MediateurId(mediateurId),
+          includeBeneficiaireIds: ids.map(BeneficiaireId),
+        }),
+      ),
+    ),
+})
+
 export const GET = async (request: NextRequest) => {
   const user = await utilisateurDeLaSessionOuverte(
     empreinteDeSessionDesCookies(request.cookies),
   )
 
-  if (!user) return new Response('Unauthorized', { status: 401 })
+  if (!user) {
+    return new Response('Unauthorized', { status: 401 })
+  }
 
   const valeurs = filtresDeToutesLesActivites.charger(
     request.nextUrl.searchParams,
@@ -53,37 +88,13 @@ export const GET = async (request: NextRequest) => {
     coordinateurId: user.coordinateur?.id ?? null,
     equipe: mediateurCoordonnesEtAnciensIdsFor(user),
   })
-  const exporte = await exporterMesAccompagnements({
-    accompagnementsExportes,
-    importsV1Presents,
-    mediateursLus,
-    employeusesNommees,
-    lieuxNommes: async ({ mediateurs, mediateurId, coordinateurId }) =>
-      lieuxDepuisLesOptions(
-        await getLieuxDesActivitesOptions({
-          mediateurIds: [...mediateurs],
-          ...(mediateurId === null ? {} : { mediateurId }),
-          perimetreDesActivites: dansLaPeriodeDAppartenance(coordinateurId),
-        }),
-      ),
-    communesEtDepartements: async ({ mediateurIds }) =>
-      communesEtDepartementsDepuisLesOptions(
-        await communesDuMediateur({ mediateurIds: [...mediateurIds] }),
-      ),
-    tagsUtilisables: tagsUtilisablesDepuis(
-      tagsVisiblesPar(acteurDe(profilDeLaSession(user))),
-    ),
-    beneficiairesNommes: async ({ mediateurId, ids }) =>
-      beneficiairesDepuisLesOptions(
-        optionsDesBeneficiairesInitiaux(
-          await beneficiairesProposes({
-            mediateurId: MediateurId(mediateurId),
-            includeBeneficiaireIds: ids.map(BeneficiaireId),
-          }),
-        ),
-      ),
-  })({ demandeur, criteres })
-  if (!exporte.success) return new Response('Unauthorized', { status: 401 })
+  const exporte = await exporterMesAccompagnements(portsDeLExport(user))({
+    demandeur,
+    criteres,
+  })
+  if (!exporte.success) {
+    return new Response('Unauthorized', { status: 401 })
+  }
   const { exportDes, noms } = exporte.data
   const maintenant = new Date()
   const classeur = classeurDeMesAccompagnements({

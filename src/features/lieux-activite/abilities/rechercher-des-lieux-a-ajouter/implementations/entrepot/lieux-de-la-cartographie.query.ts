@@ -38,6 +38,55 @@ const voie = (adresse: AdresseDeLaCartographie): string =>
     { noUpper: true },
   )
 
+const LIEU_SUGGERE = {
+  structureCartographieNationaleId: true,
+  structureCoopId: true,
+  nom: true,
+  typologies: true,
+  adresse: {
+    select: {
+      numeroVoie: true,
+      repetition: true,
+      nomVoie: true,
+      nomCommune: true,
+      codePostal: true,
+      codeInsee: true,
+    },
+  },
+} satisfies Prisma.LieuInclusionSelect
+
+const suggestionDuLieu = (
+  lieu: Prisma.LieuInclusionGetPayload<{ select: typeof LIEU_SUGGERE }>,
+): SuggestionDeLieu[] => {
+  const identifiant = IdentifiantCartographie.safe(
+    lieu.structureCartographieNationaleId ?? '',
+  )
+  const nom = Nom.safe(toTitleCase(lieu.nom, { noUpper: true }))
+  const adresse = AdresseLibre.safe({
+    voie: voie(lieu.adresse),
+    commune: toTitleCase(lieu.adresse?.nomCommune ?? ''),
+    codePostal: lieu.adresse?.codePostal ?? '',
+    codeInsee: lieu.adresse?.codeInsee ?? null,
+    complement: null,
+  })
+
+  return identifiant == null || nom == null || adresse == null
+    ? []
+    : [
+        {
+          provenance: {
+            _tag: 'Cartographie',
+            identifiant,
+            lieuCoop: LieuId.safe(lieu.structureCoopId ?? ''),
+          },
+          nom,
+          adresse,
+          siret: null,
+          typologies: reconnues(Typologie, lieu.typologies),
+        },
+      ]
+}
+
 const lieuxDeLaCartographie = async (
   recherche: string,
   limite: number,
@@ -62,55 +111,12 @@ const lieuxDeLaCartographie = async (
       where: correspondances,
       take: limite,
       orderBy: { nom: 'asc' },
-      select: {
-        structureCartographieNationaleId: true,
-        structureCoopId: true,
-        nom: true,
-        typologies: true,
-        adresse: {
-          select: {
-            numeroVoie: true,
-            repetition: true,
-            nomVoie: true,
-            nomCommune: true,
-            codePostal: true,
-            codeInsee: true,
-          },
-        },
-      },
+      select: LIEU_SUGGERE,
     }),
     entrepotPrismaClient.lieuInclusion.count({ where: correspondances }),
   ])
 
-  const suggestions = lieux.flatMap((lieu): SuggestionDeLieu[] => {
-    const identifiant = IdentifiantCartographie.safe(
-      lieu.structureCartographieNationaleId ?? '',
-    )
-    const nom = Nom.safe(toTitleCase(lieu.nom, { noUpper: true }))
-    const adresse = AdresseLibre.safe({
-      voie: voie(lieu.adresse),
-      commune: toTitleCase(lieu.adresse?.nomCommune ?? ''),
-      codePostal: lieu.adresse?.codePostal ?? '',
-      codeInsee: lieu.adresse?.codeInsee ?? null,
-      complement: null,
-    })
-
-    return identifiant == null || nom == null || adresse == null
-      ? []
-      : [
-          {
-            provenance: {
-              _tag: 'Cartographie',
-              identifiant,
-              lieuCoop: LieuId.safe(lieu.structureCoopId ?? ''),
-            },
-            nom,
-            adresse,
-            siret: null,
-            typologies: reconnues(Typologie, lieu.typologies),
-          },
-        ]
-  })
+  const suggestions = lieux.flatMap(suggestionDuLieu)
 
   return { suggestions, nombre: NombreDeLieux(nombre) }
 }

@@ -1,1 +1,2 @@
-export { DsfrHead, getHtmlAttributes } from './dsfr-serveur'
+export { getHtmlAttributes } from './attributs-html'
+export { DsfrHead } from './dsfr-serveur'

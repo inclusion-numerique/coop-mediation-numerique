@@ -121,7 +121,9 @@ After(async () => {
   etat.semes = {}
   delete etat.coordinateur
   etat.listes = []
-  if (tous.length === 0) return
+  if (tous.length === 0) {
+    return
+  }
   const coordinateurIds = tous.flatMap(({ coordinateurId }) =>
     coordinateurId ? [coordinateurId] : [],
   )

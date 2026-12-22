@@ -1,5 +1,11 @@
 import { createHash } from 'node:crypto'
 
+const CODE_DE_LA_LETTRE_A = 97
+const LETTRES_DE_L_ALPHABET = 26
+
+const TIRET_INITIAL = /^-/
+const TIRET_FINAL = /-$/
+
 export const MAX_NAMESPACE_LENGTH = 14
 
 export const BRANCH_SUFFIX_LENGTH = 6
@@ -11,9 +17,9 @@ const slugOf = (branch: string, length: number) =>
     .replaceAll(/[./@_]/g, '-')
     .replaceAll(/\d/g, '')
     .replaceAll(/--+/g, '-')
-    .replace(/^-/, '')
+    .replace(TIRET_INITIAL, '')
     .slice(0, length)
-    .replace(/-$/, '')
+    .replace(TIRET_FINAL, '')
     .toLowerCase()
 
 export const branchSuffix = (branch: string) =>
@@ -23,7 +29,11 @@ export const branchSuffix = (branch: string) =>
       .digest()
       .subarray(0, BRANCH_SUFFIX_LENGTH),
   ]
-    .map((byte) => String.fromCodePoint(97 + (byte % 26)))
+    .map((byte) =>
+      String.fromCodePoint(
+        CODE_DE_LA_LETTRE_A + (byte % LETTRES_DE_L_ALPHABET),
+      ),
+    )
     .join('')
 
 export const computeBranchNamespace = (branch: string) =>

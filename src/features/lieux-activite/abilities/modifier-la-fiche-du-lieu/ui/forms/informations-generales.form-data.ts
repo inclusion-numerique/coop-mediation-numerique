@@ -20,7 +20,7 @@ export type InformationsGeneralesFormData = {
 export const InformationsGeneralesFormValidation = z
   .custom<InformationsGeneralesFormData>()
   .superRefine((data, ctx) => {
-    if (!data.noSiret && !data.siretSearch) {
+    if (!(data.noSiret || data.siretSearch)) {
       ctx.addIssue({
         code: 'custom',
         path: ['siretSearch'],

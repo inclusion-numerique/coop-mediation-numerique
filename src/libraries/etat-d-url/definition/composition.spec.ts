@@ -273,7 +273,7 @@ describe('lecture de l’état d’une liste', () => {
 
   it('ne lit que les cent premiers caractères de la recherche', () => {
     expect(
-      liste.charger({ recherche: 'a '.repeat(5_000) }).recherche,
+      liste.charger({ recherche: 'a '.repeat(5000) }).recherche,
     ).toHaveLength(100)
   })
 

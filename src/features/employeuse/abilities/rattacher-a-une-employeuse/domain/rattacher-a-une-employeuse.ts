@@ -72,7 +72,9 @@ export const rattacherAUneEmployeuse =
     const rattacher = async (
       identite: IdentiteRetenue,
     ): Promise<Result<Rattachement, EchecDeRattacherAUneEmployeuse>> => {
-      if (!identite.success) return identite
+      if (!identite.success) {
+        return identite
+      }
 
       const existante = employeuseExistante(
         await lireLesEmployeusesDuSiret(identite.data.siret),
@@ -90,22 +92,25 @@ export const rattacherAUneEmployeuse =
       })
     }
 
-    if (source.siret === null)
+    if (source.siret === null) {
       return success({
         _tag: 'SansRattachement',
         motif: MotifSansRattachement('SiretAbsent'),
       })
+    }
 
     const statut = await lireLeStatutDeConseillerNumerique(userId)
 
-    if (statut._tag === 'CompteInconnu')
+    if (statut._tag === 'CompteInconnu') {
       return failure(UtilisateurIntrouvable())
+    }
 
-    if (dispositifFixeLEmployeuse(statut, maintenant))
+    if (dispositifFixeLEmployeuse(statut, maintenant)) {
       return success({
         _tag: 'SansRattachement',
         motif: MotifSansRattachement('ConseillerNumeriqueEnPoste'),
       })
+    }
 
     return rattacher(await identiteDuSiret(lireLEtablissement, source.siret))
   }

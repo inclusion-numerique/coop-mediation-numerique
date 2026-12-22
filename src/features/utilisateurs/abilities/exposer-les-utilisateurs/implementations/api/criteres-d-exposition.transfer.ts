@@ -16,20 +16,18 @@ const identifiants =
       return identifiant === null ? [] : [identifiant]
     })
 
+const SEULS_OU_EXCLUS = { '1': 'Seuls', '0': 'Exclus' } as const
+
 const supprimesSelon = (drapeau: Drapeau | undefined): SelectionDesSupprimes =>
   SelectionDesSupprimes(
-    drapeau === undefined ? 'Inclus' : drapeau === '1' ? 'Seuls' : 'Exclus',
+    drapeau === undefined ? 'Inclus' : SEULS_OU_EXCLUS[drapeau],
   )
 
 const conseillersSelon = (
   drapeau: Drapeau | undefined,
 ): SelectionDesConseillers =>
   SelectionDesConseillers(
-    drapeau === undefined
-      ? 'Indifferent'
-      : drapeau === '1'
-        ? 'Seuls'
-        : 'Exclus',
+    drapeau === undefined ? 'Indifferent' : SEULS_OU_EXCLUS[drapeau],
   )
 
 export const criteresDExposition = ({

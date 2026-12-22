@@ -24,7 +24,9 @@ const rechercherDansLePartage = actionBuilder(
     const lien = await resoudreUnLienDePartage({ lirePartage: lireLePartage })({
       lien: LienDePartageId.safe(partage),
     })
-    if (!lien.success) return []
+    if (!lien.success) {
+      return []
+    }
     return optionsDEmployeuses(
       await rechercherLesEmployeusesDesActivites({
         perimetre: perimetreDesEmployeusesDe(

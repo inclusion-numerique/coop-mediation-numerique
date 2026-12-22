@@ -33,9 +33,7 @@ describe('créer l’employeuse, service d’adresse indisponible', () => {
 
   it('crée l’employeuse à l’adresse de la source', async () => {
     const creee = await creerLEmployeuse({
-      geocoder: async () => {
-        throw new AdresseIndisponible('HTTP 503')
-      },
+      geocoder: () => Promise.reject(new AdresseIndisponible('HTTP 503')),
     })(
       IdentiteEmployeuse({
         siret,

@@ -37,14 +37,18 @@ const nomDeLaStructure = ({ structureEmployeuse }: LigneEquipe): string =>
     : '/'
 
 const icone = (ligne: LigneEquipe): LigneAffichee['icone'] => {
-  if (ligne.statut.type === 'Invitation') return 'invitation'
+  if (ligne.statut.type === 'Invitation') {
+    return 'invitation'
+  }
   return profilDe(ligne)?.role === 'ConseillerNumerique'
     ? 'conseiller-numerique'
     : 'mediateur'
 }
 
 const activite = ({ statut }: LigneEquipe): LigneAffichee['activite'] => {
-  if (statut.type === 'Actif') return 'actif'
+  if (statut.type === 'Actif') {
+    return 'actif'
+  }
   return statut.type === 'Inactif' ? 'inactif' : null
 }
 

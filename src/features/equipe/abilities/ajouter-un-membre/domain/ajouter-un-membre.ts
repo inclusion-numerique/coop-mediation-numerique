@@ -34,10 +34,15 @@ export const ajouterUnMembre =
       coordinateurExiste(coordinateurId),
     ])
 
-    if (utilisateur === null) return failure(UtilisateurIntrouvable())
-    if (utilisateur.type === 'NonMediateur')
+    if (utilisateur === null) {
+      return failure(UtilisateurIntrouvable())
+    }
+    if (utilisateur.type === 'NonMediateur') {
       return failure(UtilisateurNonMediateur())
-    if (!coordinateurTrouve) return failure(CoordinateurIntrouvable())
+    }
+    if (!coordinateurTrouve) {
+      return failure(CoordinateurIntrouvable())
+    }
 
     const { mediateurId, email } = utilisateur
 
@@ -45,7 +50,9 @@ export const ajouterUnMembre =
       { mediateurId, coordinateurId },
       await lireLesAdhesionsDeLaPaire({ mediateurId, coordinateurId }),
     )
-    if (!adhesion.success) return adhesion
+    if (!adhesion.success) {
+      return adhesion
+    }
 
     const ajout: Ajout = { mediateurId, coordinateurId, email, auteurId }
 

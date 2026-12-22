@@ -28,15 +28,23 @@ export const changerLesRoles =
     readonly auteur: AuteurDuChangement
   }): Promise<Result<RolesChanges, EchecDeChangerLesRoles>> => {
     const demande = rolesDemandes({ mediateur, coordinateur })
-    if (!demande.success) return demande
+    if (!demande.success) {
+      return demande
+    }
 
-    if (utilisateurId === null) return failure(UtilisateurIntrouvable())
+    if (utilisateurId === null) {
+      return failure(UtilisateurIntrouvable())
+    }
 
     const compte = await lireLeCompteAReaffecter(utilisateurId)
-    if (compte === null) return failure(UtilisateurIntrouvable())
+    if (compte === null) {
+      return failure(UtilisateurIntrouvable())
+    }
 
     const plan = planDeChangement(compte, demande.data)
-    if (!plan.success) return plan
+    if (!plan.success) {
+      return plan
+    }
 
     const changement: RolesChanges = {
       utilisateurId: compte.id,

@@ -14,8 +14,9 @@ export const creerUnClientApi =
   }: {
     readonly definition: DefinitionDuClientApi
   }): Promise<Result<ClientApiCree, EchecDeCreerUnClientApi>> => {
-    if (await leNomEstPris({ nom: definition.nom, saufClientApiId: null }))
+    if (await leNomEstPris({ nom: definition.nom, saufClientApiId: null })) {
       return failure(NomDejaPris(definition.nom))
+    }
 
     const { secret, secretHash } = genererUnSecret()
     const client = await enregistrer({ definition, secretHash })

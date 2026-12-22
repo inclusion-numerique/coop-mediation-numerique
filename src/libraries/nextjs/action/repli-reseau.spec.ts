@@ -13,9 +13,9 @@ describe('repli réseau d’une action appelée depuis le navigateur', () => {
   })
 
   it('change un appel rejeté en échec ServeurInjoignable', async () => {
-    const action = avecRepliReseau(async () => {
-      throw new TypeError('Failed to fetch')
-    })
+    const action = avecRepliReseau(() =>
+      Promise.reject(new TypeError('Failed to fetch')),
+    )
 
     expect(await action()).toEqual({
       success: false,
@@ -24,11 +24,13 @@ describe('repli réseau d’une action appelée depuis le navigateur', () => {
   })
 
   it('change une action inconnue du serveur déployé en échec VersionPerimee', async () => {
-    const action = avecRepliReseau(async () => {
-      throw new UnrecognizedActionError(
-        'Server Action "7f3a" was not found on the server.',
-      )
-    })
+    const action = avecRepliReseau(() =>
+      Promise.reject(
+        new UnrecognizedActionError(
+          'Server Action "7f3a" was not found on the server.',
+        ),
+      ),
+    )
 
     expect(await action()).toEqual({
       success: false,
@@ -40,9 +42,7 @@ describe('repli réseau d’une action appelée depuis le navigateur', () => {
     const redirection = Object.assign(new Error('NEXT_REDIRECT'), {
       digest: 'NEXT_REDIRECT;replace;/coop;307;',
     })
-    const action = avecRepliReseau(async () => {
-      throw redirection
-    })
+    const action = avecRepliReseau(() => Promise.reject(redirection))
 
     await expect(action()).rejects.toBe(redirection)
   })
@@ -53,9 +53,7 @@ describe('repli réseau d’une action appelée depuis le navigateur', () => {
     { nom: 'une empreinte qui n’est pas un texte', erreur: { digest: 1 } },
     { nom: 'une empreinte étrangère à Next', erreur: { digest: 'AUTRE' } },
   ])('change $nom levée en échec ServeurInjoignable', async ({ erreur }) => {
-    const action = avecRepliReseau(async () => {
-      throw erreur
-    })
+    const action = avecRepliReseau(() => Promise.reject(erreur))
 
     expect(await action()).toEqual({
       success: false,

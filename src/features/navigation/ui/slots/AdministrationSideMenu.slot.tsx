@@ -3,159 +3,150 @@
 import type { SideMenuProps } from '@codegouvfr/react-dsfr/SideMenu'
 import SideMenu from '@codegouvfr/react-dsfr/SideMenu'
 import { usePathname } from 'next/navigation'
+import type { ReactNode } from 'react'
 
 const ROLE_DE_NAVIGATION = { role: 'navigation' }
 
-const AdministrationSideMenu = () => {
-  const pathname = usePathname()
+type Entree =
+  | { readonly text: ReactNode; readonly href: string }
+  | {
+      readonly text: ReactNode
+      readonly prefixe: string
+      readonly items: readonly Entree[]
+    }
 
-  const items = [
-    {
-      text: (
-        <>
-          <span
-            className="fr-icon-team-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          Utilisateurs
-        </>
-      ),
-      linkProps: {
-        href: '/administration/utilisateurs',
+const ENTREES: readonly Entree[] = [
+  {
+    text: (
+      <>
+        <span
+          className="fr-icon-team-line fr-mr-1w fr-text--regular"
+          aria-hidden
+        />
+        Utilisateurs
+      </>
+    ),
+    href: '/administration/utilisateurs',
+  },
+  {
+    text: (
+      <>
+        <span
+          className="fr-icon-home-4-line fr-mr-1w fr-text--regular"
+          aria-hidden
+        />
+        Lieux d’activité
+      </>
+    ),
+    href: '/administration/lieux-activite',
+  },
+  {
+    text: (
+      <>
+        <span
+          className="fr-icon-building-line fr-mr-1w fr-text--regular"
+          aria-hidden
+        />
+        Structures employeuses
+      </>
+    ),
+    href: '/administration/structures-employeuses',
+  },
+  {
+    text: (
+      <>
+        <span className="ri-spy-line fr-mr-1w fr-text--regular" />
+        Usurpation
+      </>
+    ),
+    href: '/administration/usurpation',
+  },
+  {
+    text: (
+      <>
+        <span className="ri-key-2-line fr-mr-1w fr-text--regular" />
+        Clients API
+      </>
+    ),
+    href: '/administration/clients-api',
+  },
+  {
+    text: (
+      <>
+        <span
+          className="fr-icon-line-chart-line fr-mr-1w fr-text--regular"
+          aria-hidden
+        />
+        Statistiques
+      </>
+    ),
+    href: '/administration/statistiques',
+  },
+  {
+    text: (
+      <>
+        <span
+          className="ri-list-check-3 fr-mr-2v fr-text--regular"
+          style={{ marginLeft: '-4px' }}
+          aria-hidden
+        />
+        Fonctionnalités
+      </>
+    ),
+    prefixe: '/administration/fonctionnalites',
+    items: [
+      {
+        text: (
+          <>
+            <span className="ri-calendar-check-line fr-mr-1w fr-text--regular" />
+            RDVSP
+          </>
+        ),
+        href: '/administration/fonctionnalites/rdvsp',
       },
-      isActive: pathname?.startsWith('/administration/utilisateurs'),
-    },
-    {
-      text: (
-        <>
-          <span
-            className="fr-icon-home-4-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          Lieux d’activité
-        </>
-      ),
-      linkProps: {
-        href: '/administration/lieux-activite',
+      {
+        text: (
+          <>
+            <span className="ri-price-tag-3-line fr-mr-1w fr-text--regular" />
+            Tags
+          </>
+        ),
+        href: '/administration/fonctionnalites/tags',
       },
-      isActive: pathname?.startsWith('/administration/lieux-activite'),
-    },
-    {
-      text: (
-        <>
-          <span
-            className="fr-icon-building-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          Structures employeuses
-        </>
-      ),
-      linkProps: {
-        href: '/administration/structures-employeuses',
-      },
-      isActive: pathname?.startsWith('/administration/structures-employeuses'),
-    },
-    {
-      text: (
-        <>
-          <span className="ri-spy-line fr-mr-1w fr-text--regular" />
-          Usurpation
-        </>
-      ),
-      linkProps: {
-        href: '/administration/usurpation',
-      },
-      isActive: pathname?.startsWith('/administration/usurpation'),
-    },
-    {
-      text: (
-        <>
-          <span className="ri-key-2-line fr-mr-1w fr-text--regular" />
-          Clients API
-        </>
-      ),
-      linkProps: {
-        href: '/administration/clients-api',
-      },
-      isActive: pathname?.startsWith('/administration/clients-api'),
-    },
-    {
-      text: (
-        <>
-          <span
-            className="fr-icon-line-chart-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          Statistiques
-        </>
-      ),
-      linkProps: {
-        href: '/administration/statistiques',
-      },
-      isActive: pathname?.startsWith('/administration/statistiques'),
-    },
-    {
-      text: (
-        <>
-          <span
-            className="ri-list-check-3 fr-mr-2v fr-text--regular"
-            style={{ marginLeft: '-4px' }}
-            aria-hidden
-          />
-          Fonctionnalités
-        </>
-      ),
-      isActive: pathname?.startsWith('/administration/fonctionnalites'),
-      expandedByDefault: pathname?.startsWith(
-        '/administration/fonctionnalites',
-      ),
-      items: [
-        {
-          text: (
-            <>
-              <span className="ri-calendar-check-line fr-mr-1w fr-text--regular" />
-              RDVSP
-            </>
-          ),
-          linkProps: {
-            href: '/administration/fonctionnalites/rdvsp',
-          },
-          isActive: pathname?.startsWith(
-            '/administration/fonctionnalites/rdvsp',
-          ),
-        },
-        {
-          text: (
-            <>
-              <span className="ri-price-tag-3-line fr-mr-1w fr-text--regular" />
-              Tags
-            </>
-          ),
-          linkProps: {
-            href: '/administration/fonctionnalites/tags',
-          },
-          isActive: pathname?.startsWith(
-            '/administration/fonctionnalites/tags',
-          ),
-        },
-      ],
-    },
-    {
-      text: (
-        <>
-          <span
-            className="fr-icon-settings-5-line fr-mr-1w fr-text--regular"
-            aria-hidden
-          />
-          Outils
-        </>
-      ),
-      linkProps: {
-        href: '/administration/outils',
-      },
-      isActive: pathname?.startsWith('/administration/outils'),
-    },
-  ] satisfies SideMenuProps.Item[]
+    ],
+  },
+  {
+    text: (
+      <>
+        <span
+          className="fr-icon-settings-5-line fr-mr-1w fr-text--regular"
+          aria-hidden
+        />
+        Outils
+      </>
+    ),
+    href: '/administration/outils',
+  },
+]
+
+const avecEtat =
+  (pathname: string | null) =>
+  (entree: Entree): SideMenuProps.Item =>
+    'href' in entree
+      ? {
+          text: entree.text,
+          linkProps: { href: entree.href },
+          isActive: pathname?.startsWith(entree.href) === true,
+        }
+      : {
+          text: entree.text,
+          isActive: pathname?.startsWith(entree.prefixe) === true,
+          expandedByDefault: pathname?.startsWith(entree.prefixe) === true,
+          items: entree.items.map(avecEtat(pathname)),
+        }
+
+const AdministrationSideMenu = () => {
+  const items = ENTREES.map(avecEtat(usePathname()))
 
   return (
     <SideMenu

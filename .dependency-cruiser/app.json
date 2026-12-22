@@ -46,6 +46,9 @@
     "styles/app.css": ["app/layout.tsx"],
     "uuid": [
       "app/coop/(full-width-layout)/mes-beneficiaires/importer/analyse/route.ts"
+    ],
+    "libraries/nombre": [
+      "app/coop/(full-width-layout)/mes-beneficiaires/importer/analyse/route.ts"
     ]
   },
   "server-actions": {

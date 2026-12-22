@@ -14,7 +14,7 @@ import {
   encodeSerializableState,
 } from '@/libraries/etat-encode'
 
-const taskExecutor = async () => {
+const taskExecutor = (): Promise<unknown> => {
   const task = process.argv[2] as TaskName
   const input = process.argv[3] as EncodedState<unknown>
 
@@ -37,7 +37,8 @@ const taskExecutor = async () => {
   return executor(parsedInput as never)
 }
 
-taskExecutor()
+Promise.resolve()
+  .then(taskExecutor)
   .then((result) => {
     // Output result must be the last stdout output to pass to other process
     // biome-ignore lint/suspicious/noConsole: job output

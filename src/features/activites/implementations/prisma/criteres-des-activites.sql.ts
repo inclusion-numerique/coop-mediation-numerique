@@ -76,7 +76,7 @@ export const enConjonction = (conditions: readonly Prisma.Sql[]): Prisma.Sql =>
     ? Prisma.sql`TRUE`
     : Prisma.join([...conditions], ' AND ')
 
-export const conditionsCommunes = (
+const conditionsDeTypeEtDeLieu = (
   criteres: CriteresCommunsDesActivites,
 ): readonly Prisma.Sql[] => [
   ...siNonVide(
@@ -97,6 +97,11 @@ export const conditionsCommunes = (
     (departements) =>
       Prisma.sql`${codeInseeDuLieu} LIKE ANY(${departements.map((departement) => `${departement}%`)}::text[])`,
   ),
+]
+
+const conditionsDePersonnesEtDOrigine = (
+  criteres: CriteresCommunsDesActivites,
+): readonly Prisma.Sql[] => [
   ...siNonVide(
     criteres.beneficiaires,
     (beneficiaires) => Prisma.sql`EXISTS (
@@ -124,6 +129,11 @@ export const conditionsCommunes = (
       ? Prisma.sql`act.rdv_id IS NOT NULL`
       : Prisma.sql`act.rdv_id IS NULL`,
   ),
+]
+
+const conditionsDeContenuEtDeSource = (
+  criteres: CriteresCommunsDesActivites,
+): readonly Prisma.Sql[] => [
   ...siNonVide(
     criteres.thematiques,
     (thematiques) =>
@@ -147,6 +157,14 @@ export const conditionsCommunes = (
       ? Prisma.sql`act.v1_cra_id IS NOT NULL`
       : Prisma.sql`act.v1_cra_id IS NULL`,
   ),
+]
+
+export const conditionsCommunes = (
+  criteres: CriteresCommunsDesActivites,
+): readonly Prisma.Sql[] => [
+  ...conditionsDeTypeEtDeLieu(criteres),
+  ...conditionsDePersonnesEtDOrigine(criteres),
+  ...conditionsDeContenuEtDeSource(criteres),
 ]
 
 export const filtreDesActivites = (

@@ -104,7 +104,9 @@ const lieuDisparu = async (
   prisma: PrismaTransaction,
   { source, cible }: Pick<FusionDeLieux, 'source' | 'cible'>,
 ): Promise<LieuId | null> => {
-  if (!(await existe(prisma, source))) return source
+  if (!(await existe(prisma, source))) {
+    return source
+  }
   return (await existe(prisma, cible)) ? null : cible
 }
 
@@ -114,7 +116,9 @@ export const fusionnerLesLieux: FusionnerLesLieux = async (fusion) =>
       const { source, cible, fusionneLe, fiche } = fusion
       const disparu = await lieuDisparu(prisma, fusion)
 
-      if (disparu !== null) return { _tag: 'LieuDisparu', lieuId: disparu }
+      if (disparu !== null) {
+        return { _tag: 'LieuDisparu', lieuId: disparu }
+      }
 
       await transfererLesMediateurs(prisma, fusion)
       await mergeActivitesLieu(prisma)(source, cible)

@@ -16,18 +16,26 @@ export const MenuDActionsDuTag = ({
   const menuRef = useRef<HTMLDivElement>(null)
 
   const fermer = () => {
-    if (boutonRef.current?.getAttribute('aria-expanded') === 'true')
+    if (boutonRef.current?.getAttribute('aria-expanded') === 'true') {
       boutonRef.current.click()
+    }
   }
 
   useEffect(() => {
     const fermerSiExterieur = (event: MouseEvent) => {
       const cible = event.target
-      if (!(cible instanceof Node)) return
-      if (boutonRef.current?.contains(cible)) return
-      if (menuRef.current?.contains(cible)) return
-      if (boutonRef.current?.getAttribute('aria-expanded') === 'true')
+      if (!(cible instanceof Node)) {
+        return
+      }
+      if (boutonRef.current?.contains(cible)) {
+        return
+      }
+      if (menuRef.current?.contains(cible)) {
+        return
+      }
+      if (boutonRef.current?.getAttribute('aria-expanded') === 'true') {
         boutonRef.current.click()
+      }
     }
 
     document.addEventListener('mousedown', fermerSiExterieur)

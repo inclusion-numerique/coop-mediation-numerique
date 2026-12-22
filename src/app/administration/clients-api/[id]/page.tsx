@@ -25,7 +25,9 @@ const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
     clientApiId: ClientApiId.safe((await params).id),
   })
 
-  if (!consultation.success) return notFound()
+  if (!consultation.success) {
+    return notFound()
+  }
 
   const client = consultation.data
 

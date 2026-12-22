@@ -76,7 +76,9 @@ const communes = async (
 
 const departementLu = (code: string): Departement => {
   const departement = departementDuCode(code)
-  if (!departement.success) throw new Error(`Département inconnu : ${code}`)
+  if (!departement.success) {
+    throw new Error(`Département inconnu : ${code}`)
+  }
   return departement.data
 }
 
@@ -136,9 +138,11 @@ export const rechercherLesLieuxDesStatistiques = ({
   readonly perimetre: PerimetreDesStatistiques
   readonly genre: GenreDeLieu
   readonly recherche: string
-}): Promise<readonly LieuDesStatistiques[]> =>
-  genre === 'LieuDActivite'
-    ? lieuxDActivite(perimetre, recherche.trim())
-    : genre === 'Commune'
-      ? communes(perimetre, recherche.trim())
-      : departements(perimetre, recherche.trim())
+}): Promise<readonly LieuDesStatistiques[]> => {
+  if (genre === 'LieuDActivite') {
+    return lieuxDActivite(perimetre, recherche.trim())
+  }
+  return genre === 'Commune'
+    ? communes(perimetre, recherche.trim())
+    : departements(perimetre, recherche.trim())
+}

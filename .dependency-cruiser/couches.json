@@ -150,13 +150,16 @@
   ],
   "libraries/adresse": [
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/action",
-    "lieux-activite/action"
+    "lieux-activite/action",
+    "inscription/abilities/renseigner-lieux-activite/action",
+    "lieux-activite/abilities/ajouter-des-lieux-activite/action"
   ],
   "libraries/ban": [
     "activites/ui/forms",
     "beneficiaire/ui/forms",
     "employeuse/abilities/rattacher-a-une-employeuse/implementations/prisma",
     "lieux-activite/abilities/ajouter-des-lieux-activite/ui/forms",
+    "lieux-activite/abilities/ajouter-des-lieux-activite/ui/hooks",
     "lieux-activite/abilities/ajouter-des-lieux-activite/ui/pages",
     "lieux-activite/abilities/creer-lieu-activite/ui/pages",
     "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/forms",
@@ -181,7 +184,13 @@
     "mediateurs/domain",
     "mon-reseau/abilities/consulter-un-acteur/domain",
     "rdvsp/abilities/supprimer-les-usagers-sans-suivi/domain",
-    "utilisateurs/abilities/anonymiser-les-comptes-inactifs/domain"
+    "utilisateurs/abilities/anonymiser-les-comptes-inactifs/domain",
+    "activites/abilities/recaler-la-situation-des-activites/domain",
+    "equipe/abilities/inviter-des-membres/domain",
+    "equipe/domain",
+    "rdvsp/abilities/synchroniser-tous-les-comptes-rdv/domain",
+    "rdvsp/domain",
+    "utilisateurs/domain"
   ],
   "libraries/departement": [
     "activites/abilities/exporter-les-accompagnements-par-departement/domain",
@@ -202,6 +211,7 @@
     "activites/ui/presenters",
     "beneficiaire/abilities/creer-beneficiaire/ui/pages",
     "beneficiaire/ui/forms",
+    "beneficiaire/ui/hooks",
     "clients-api/abilities/lire-les-activites/implementations/api-v1",
     "equipe/implementations/email",
     "rdvsp/abilities/connecter-compte-rdv/implementations/next",
@@ -249,16 +259,25 @@
     "mon-reseau/domain",
     "utilisateurs/domain"
   ],
-  "libraries/nombre": ["statistiques/implementations/excel"],
+  "libraries/nombre": [
+    "statistiques/implementations/excel",
+    "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
+  ],
   "libraries/proportions": [
     "legal/abilities/consulter-les-statistiques-publiques/implementations/prisma",
-    "statistiques/implementations/excel"
+    "statistiques/implementations/excel",
+    "tags/abilities/mesurer-l-usage-des-tags/domain",
+    "utilisateurs/abilities/mesurer-les-utilisateurs-actifs/domain"
   ],
   "libraries/result": [
     "lieux-activite/abilities/ajouter-des-lieux-activite/ui/forms",
     "rdvsp/abilities/consulter-rdvs-accueil/ui/slots"
   ],
-  "libraries/saisie": ["activites/ui/forms"],
+  "libraries/saisie": [
+    "activites/ui/forms",
+    "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/forms",
+    "lieux-activite/abilities/rechercher-des-lieux-a-ajouter/domain"
+  ],
   "libraries/tableur": [
     "statistiques/ui/presenters",
     "utilisateurs/ui/presenters"
@@ -291,6 +310,14 @@
   "lodash-es": [
     "beneficiaire/abilities/importer-beneficiaires/implementations/decoupage-administratif",
     "beneficiaire/abilities/importer-beneficiaires/implementations/excel"
+  ],
+  "next": [
+    "lieux-activite/abilities/ajouter-des-lieux-activite/ui/hooks",
+    "lieux-activite/abilities/modifier-la-fiche-du-lieu/ui/hooks",
+    "lieux-activite/abilities/retirer-un-mediateur-du-lieu/ui/hooks",
+    "rdvsp/abilities/afficher-rdvs-dans-activites/ui/hooks",
+    "rdvsp/abilities/mettre-a-jour-statut-rdv/ui/hooks",
+    "rdvsp/ui/hooks"
   ],
   "next-auth": [
     "authentification/abilities/se-connecter/ui/components",

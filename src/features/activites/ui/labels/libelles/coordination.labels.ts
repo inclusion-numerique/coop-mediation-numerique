@@ -73,14 +73,16 @@ const libellesDesChoix =
 export const objetsDe =
   (autre: FormatDeLAutre) =>
   (activite: ActiviteDeCoordination): readonly string[] => {
-    if (activite._tag === 'Animation')
+    if (activite._tag === 'Animation') {
       return [
         libelleDuChoix(TYPE_ANIMATION_OPTIONS)(autre)(activite.typeDAnimation),
       ]
-    if (activite._tag === 'Evenement')
+    }
+    if (activite._tag === 'Evenement') {
       return [
         libelleDuChoix(TYPE_EVENEMENT_OPTIONS)(autre)(activite.typeDEvenement),
       ]
+    }
     return libellesDesChoix(NATURE_OPTIONS)(autre)(activite.natures)
   }
 

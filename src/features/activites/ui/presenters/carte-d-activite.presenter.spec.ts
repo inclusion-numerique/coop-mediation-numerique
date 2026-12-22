@@ -100,7 +100,9 @@ const accompagnementSuivi = (): ActiviteConsultee => ({
 })
 
 const atelierMixte = (): ActiviteConsultee => {
-  if (!anonymes.success) throw new Error(anonymes.error._tag)
+  if (!anonymes.success) {
+    throw new Error(anonymes.error._tag)
+  }
   return {
     activite: {
       _tag: 'Collectif',
@@ -181,8 +183,9 @@ describe('carte d’une activité', () => {
   const atelierDUnSeulSuivi = (): ActiviteConsultee => {
     const { activite, affichage } = atelierMixte()
     const sansAnonyme = participantsAnonymesDe(aucuneParticipationAnonyme)
-    if (activite._tag !== 'Collectif' || !sansAnonyme.success)
+    if (activite._tag !== 'Collectif' || !sansAnonyme.success) {
       throw new Error('atelier attendu')
+    }
     return {
       activite: {
         ...activite,

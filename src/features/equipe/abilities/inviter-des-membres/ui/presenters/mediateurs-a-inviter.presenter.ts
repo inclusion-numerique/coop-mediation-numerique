@@ -64,12 +64,17 @@ export const messagesDe = ({
   total,
   affiches,
 }: EtatDeLaRecherche): readonly string[] => {
-  if (enCours) return []
-  if (rechercheTropCourte(recherche))
+  if (enCours) {
+    return []
+  }
+  if (rechercheTropCourte(recherche)) {
     return [
       `La recherche doit contenir au moins ${RECHERCHE_MINIMALE} caractères`,
     ]
-  if (enEchec) return ['La recherche est indisponible, veuillez réessayer']
+  }
+  if (enEchec) {
+    return ['La recherche est indisponible, veuillez réessayer']
+  }
   const nonAffiches = total - affiches
   return [
     `${total} ${pluriel(total, 'médiateur trouvé', 'médiateurs trouvés')}`,
@@ -85,17 +90,19 @@ export const issueDeLInvitation = (
   membres: readonly PersonneAInviter[],
   { echecs }: InvitationsEnvoyees,
 ): { priority: 'success' | 'warning'; message: string } => {
-  if (echecs.length > 0)
+  if (echecs.length > 0) {
     return {
       priority: 'warning',
       message: `L’invitation est enregistrée, mais l’email n’a pas pu être envoyé à ${echecs.join(', ')} : vous pourrez la relancer depuis votre équipe.`,
     }
+  }
   const [seul, ...autres] = membres
-  if (seul !== undefined && autres.length === 0)
+  if (seul !== undefined && autres.length === 0) {
     return {
       priority: 'success',
       message: `Un email d’invitation a été envoyé à ${libelleDe(seul)}`,
     }
+  }
   return {
     priority: 'success',
     message:

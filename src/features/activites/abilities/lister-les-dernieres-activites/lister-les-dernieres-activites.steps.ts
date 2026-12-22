@@ -40,7 +40,9 @@ const semerUnMediateur = async (): Promise<Seme> => {
 
 const mediateurConsulte = () => {
   const [premier] = etat.mediateurs
-  if (!premier) throw new Error('Aucun médiateur semé')
+  if (!premier) {
+    throw new Error('Aucun médiateur semé')
+  }
   return premier.mediateurId
 }
 
@@ -109,7 +111,9 @@ After(async () => {
   const semes = etat.mediateurs
   etat.mediateurs = []
   etat.notes = []
-  if (semes.length === 0) return
+  if (semes.length === 0) {
+    return
+  }
 
   const mediateurIds = semes.map(({ mediateurId }) => mediateurId)
   await prismaClient.accompagnement.deleteMany({

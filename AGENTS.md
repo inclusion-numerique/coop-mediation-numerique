@@ -131,7 +131,7 @@ Architecture decisions and their rationale are recorded in `docs/decisions/`; th
   - `administration/`: Admin pages
   - `api/`: API routes including REST API v1
   - `_actions/`: server actions, one file per ability, composing its ports
-- **features/**: Feature modules (activites, authentification, navigation, vitrine, etc.); everything a feature needs (e-mail templates, components, fixtures) lives in it. Each feature and ability follows the structure of `.claude/conventions/feature-architecture.md` (§1, §4, ST, UI-7): kebab-case names, French for business concepts and English for technical ones, barrels only in `domain/index.ts` and `implementations/<technique>/index.ts`, one folder per technique in `implementations/` and nothing at its root, `ui/` organised by role (`pages`, `layouts`, `slots`, `components`, `forms`, `presenters`, `labels`, `hooks`). A feature never wires its abilities: entry points (actions, routes, pages, layouts, jobs, CLI commands, Cucumber steps, tests) wire implementations to ports themselves, whether they come from the same feature or from others, and accept the duplicated wiring
+- **features/**: Feature modules (activites, authentification, navigation, vitrine, etc.); everything a feature needs (e-mail templates, components, fixtures) lives in it. Each feature and ability follows the structure of `.claude/conventions/feature-architecture.md` (§1, §4, ST, UI-7): kebab-case names, French for business concepts and English for technical ones, barrels only in `domain/index.ts` and `implementations/<technique>/index.ts`, one folder per technique in `implementations/` and nothing at its root, `ui/` organised by role (`pages`, `layouts`, `slots`, `components`, `forms`, `presenters`, `labels`, `hooks`, `modales`). A feature never wires its abilities: entry points (actions, routes, pages, layouts, jobs, CLI commands, Cucumber steps, tests) wire implementations to ports themselves, whether they come from the same feature or from others, and accept the duplicated wiring
 - **libraries/**: shared code without any business concept, one purpose per library (UI components, forms, data tables, JSON:API, dates, e-mail layout, paths, bounded input texts…); a library is imported through its entries: its root `index.ts` (plain TypeScript, loadable anywhere) and the `index.ts` of each first-level subject (`@/libraries/<library>/<subject>`), never through an inner file
 - **configuration/**: project configuration, Prisma clients, clients of external services, secrets and telemetry; `configuration/environnement` validates the environment with zod (`client`, `serveur`, `outillage`), and Biome forbids reading `process.env` outside it, tool configuration files and a few CLI bridges listed in `biome.json`
 - **cli/**: CLI entry point; commands stay thin; `cli/fixtures` assembles the test data set loaded by `pnpm fixtures:load`, wiring the references each feature's fixtures cite
@@ -208,12 +208,15 @@ A failed action returns only a code, never a text (ADR 0028): the domain error's
 
 Biome refuses `let`, `else`, every loop and `as` (but `as const`) in production code through `biome/style-declaratif.grit` (ADR 0030); a file it cannot be written without lists itself as an exclusion in `biome.json`, justified in its commit.
 
+Biome starts from its `recommended` preset and adds about fifty rules in error (ADR 0033); a rule or a file set aside is set aside in `biome.json`, with its reason in the commit that does it.
+
 - Zero `let` — all `const`
 - Zero `else` — early returns, ternaries, or pattern matching
 - Zero loop (`for`, `for...of`, `for...in`, `while`, `do`) — use `filter`, `map`, `reduce`, `find`
 - Zero mutation — spread or functional methods
 - Declarative data tables over if/else cascades
-- Extract for naming (the "what"), not for size
+- Extract for naming (the "what"); a function stays under 50 lines and a cognitive complexity of 15 (Biome `noExcessiveLinesPerFunction`, `noExcessiveCognitiveComplexity`), an extracted component lives in its own file
+- Name every number but the obvious ones Biome admits (0, 1…) by what it means, outside tests, stories, fixtures and steps (Biome `noMagicNumbers`); durations start from `@/libraries/date`
 
 ## Coding Conventions
 

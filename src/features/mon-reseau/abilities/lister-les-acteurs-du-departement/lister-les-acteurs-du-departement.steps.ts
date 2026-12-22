@@ -47,7 +47,9 @@ const semerDansLeCantal = async ({
     coordinateur,
     supprime,
   })
-  if (mediateurId === null) throw new Error('Médiateur non semé')
+  if (mediateurId === null) {
+    throw new Error('Médiateur non semé')
+  }
   await exercerDansLeLieu({
     mediateurId,
     lieuId: await semerUnLieu(codeInsee === undefined ? {} : { codeInsee }),

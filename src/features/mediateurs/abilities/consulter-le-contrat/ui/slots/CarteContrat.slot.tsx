@@ -47,42 +47,40 @@ export const CarteContrat = ({
         )
       }
     >
-      <>
-        <div className="fr-grid-row fr-text--md fr-mb-3w">
+      <div className="fr-grid-row fr-text--md fr-mb-3w">
+        <div className="fr-col-4 fr-flex fr-direction-column">
+          <span className="fr-text-mention--grey">Type de contrat</span>
+          <span className="fr-text--semi-bold">{type}</span>
+        </div>
+        {debut && (
           <div className="fr-col-4 fr-flex fr-direction-column">
-            <span className="fr-text-mention--grey">Type de contrat</span>
-            <span className="fr-text--semi-bold">{type}</span>
+            <span className="fr-text-mention--grey">Date de début</span>
+            <span className="fr-text--semi-bold">{debut}</span>
           </div>
-          {debut && (
-            <div className="fr-col-4 fr-flex fr-direction-column">
-              <span className="fr-text-mention--grey">Date de début</span>
-              <span className="fr-text--semi-bold">{debut}</span>
-            </div>
-          )}
-          {fin && (
-            <div className="fr-col-4 fr-flex fr-direction-column">
-              <span className="fr-text-mention--grey">Date de fin</span>
-              <span className="fr-text--semi-bold">{fin}</span>
-            </div>
-          )}
-        </div>
-        <div className="fr-text--xs fr-background-alt--blue-france fr-text-default--grey fr-mb-0 fr-py-4v fr-px-6v fr-border-radius--8">
-          Cette donnée est liée au tableau de pilotage conseillers numériques,
-          l’outil utilisé par votre structure employeuse pour mettre à jour les
-          informations relatives à votre contrat. Si vous constatez une erreur,
-          veuillez d’abord vérifier avec que votre structure qu’elle a bien
-          effectué les démarches suivantes : la transmission des documents
-          contractuels à la Banque des Territoires ; la mise à jour du tableau
-          de pilotage. Si ces démarches ont bien été réalisées et que l’erreur
-          persiste, merci de contacter&nbsp;:&nbsp;
-          <Link
-            className="fr-link fr-link--xs"
-            href="mailto:conseiller-numerique@anct.gouv.fr"
-          >
-            conseiller-numerique@anct.gouv.fr
-          </Link>
-        </div>
-      </>
+        )}
+        {fin && (
+          <div className="fr-col-4 fr-flex fr-direction-column">
+            <span className="fr-text-mention--grey">Date de fin</span>
+            <span className="fr-text--semi-bold">{fin}</span>
+          </div>
+        )}
+      </div>
+      <div className="fr-text--xs fr-background-alt--blue-france fr-text-default--grey fr-mb-0 fr-py-4v fr-px-6v fr-border-radius--8">
+        Cette donnée est liée au tableau de pilotage conseillers numériques,
+        l’outil utilisé par votre structure employeuse pour mettre à jour les
+        informations relatives à votre contrat. Si vous constatez une erreur,
+        veuillez d’abord vérifier avec que votre structure qu’elle a bien
+        effectué les démarches suivantes : la transmission des documents
+        contractuels à la Banque des Territoires ; la mise à jour du tableau de
+        pilotage. Si ces démarches ont bien été réalisées et que l’erreur
+        persiste, merci de contacter&nbsp;:&nbsp;
+        <Link
+          className="fr-link fr-link--xs"
+          href="mailto:conseiller-numerique@anct.gouv.fr"
+        >
+          conseiller-numerique@anct.gouv.fr
+        </Link>
+      </div>
     </Card>
   )
 }

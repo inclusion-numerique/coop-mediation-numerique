@@ -36,8 +36,9 @@ export const relancerLesInscritsInactifs =
             utilisateurId: destinataire.utilisateurId,
             maintenant,
           })
-          if (!suppression.success)
+          if (!suppression.success) {
             return failure(EffacementRefuse(suppression.error.motif))
+          }
 
           return envoyerLAvisDEffacement(destinataire)
         },

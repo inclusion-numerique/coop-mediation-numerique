@@ -4,6 +4,8 @@ import { identiteToDomain } from '@/features/utilisateurs/implementations/prisma
 import type { Prisma } from '@/generated/prisma/client'
 import type { CoordinateurAChoisir } from '../../domain'
 
+const ESPACES = /\s+/
+
 const coordinateurSelect = {
   id: true,
   user: {
@@ -41,7 +43,7 @@ export const rechercherDesCoordinateurs = async ({
       user: {
         deleted: null,
         AND: recherche
-          .split(/\s+/)
+          .split(ESPACES)
           .filter((mot) => mot !== '')
           .map(motWhere),
       },

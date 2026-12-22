@@ -81,8 +81,9 @@ export type RechercheApiEntrepriseRetryOptions = {
 }
 
 const rateLimitedStatus = 429
+const premierStatutDErreurServeur = 500
 
-export const rechercheApiEntreprise = async (
+export const rechercheApiEntreprise = (
   queryParams: RechercheApiEntrepriseQueryParams,
   retryOptions?: RechercheApiEntrepriseRetryOptions,
 ): Promise<RechercheApiResponse> => {
@@ -93,7 +94,10 @@ export const rechercheApiEntreprise = async (
 
     if (!response.ok) {
       // Retrying a client error (other than a rate limit) cannot succeed
-      if (response.status < 500 && response.status !== rateLimitedStatus) {
+      if (
+        response.status < premierStatutDErreurServeur &&
+        response.status !== rateLimitedStatus
+      ) {
         throw new AbortError(`Failed to fetch API: ${response.statusText}`)
       }
       throw new Error(`Failed to fetch API: ${response.statusText}`)

@@ -33,9 +33,11 @@ export const groupesDActeurs = (
   autres: acteurs.filter(({ profil }) => profil._tag === 'Mediateur'),
 })
 
-export const libelleDesResultats = (total: number, filtre: boolean): string =>
-  total > 0
-    ? `${total} ${pluriel(total, 'acteur référencé', 'acteurs référencés')}`
-    : filtre
-      ? 'Aucun acteur ne correspond à votre recherche'
-      : 'Aucun acteur référencé'
+export const libelleDesResultats = (total: number, filtre: boolean): string => {
+  if (total > 0) {
+    return `${total} ${pluriel(total, 'acteur référencé', 'acteurs référencés')}`
+  }
+  return filtre
+    ? 'Aucun acteur ne correspond à votre recherche'
+    : 'Aucun acteur référencé'
+}

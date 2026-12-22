@@ -10,5 +10,7 @@ export const craCollectifDefaultValues = (
     ...stateFromUrl.participantsAnonymes,
   },
   participants:
-    stateFromUrl.participants?.filter((participant) => !!participant?.id) ?? [],
+    stateFromUrl.participants?.filter((participant) =>
+      Boolean(participant?.id),
+    ) ?? [],
 })

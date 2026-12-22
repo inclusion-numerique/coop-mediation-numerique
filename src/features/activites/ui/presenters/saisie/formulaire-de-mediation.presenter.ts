@@ -26,7 +26,9 @@ const thematiquesDuFormulaire = (thematiques: Thematiques) => [
 ]
 
 const materielDuFormulaire = (equipement: Equipement) => {
-  if (equipement._tag === 'NonRenseigne') return []
+  if (equipement._tag === 'NonRenseigne') {
+    return []
+  }
   return equipement._tag === 'AucunMateriel'
     ? ['Aucun' as const]
     : [...equipement.materiels]

@@ -122,12 +122,9 @@ export const Input = memo(
 
     assert<Equals<keyof typeof rest, never>>()
 
-    const inputId = (function useClosure() {
-      // biome-ignore lint/correctness/useHookAtTopLevel: XXX: this should be fixed ?
-      const id = useId()
-
-      return nativeInputOrTextAreaProps.id ?? `input-${id}`
-    })()
+    const identifiantGenere = useId()
+    const inputId =
+      nativeInputOrTextAreaProps.id ?? `input-${identifiantGenere}`
 
     const messageId = `${inputId}-desc-error`
     const infoId = `${inputId}-info`
@@ -164,7 +161,7 @@ export const Input = memo(
                 case 'success':
                   return 'fr-input-group--valid'
                 default:
-                  return undefined
+                  return
               }
             })(),
           ),
@@ -201,7 +198,7 @@ export const Input = memo(
                     case 'success':
                       return 'fr-input--valid'
                     default:
-                      return undefined
+                      return
                   }
                 })(),
               ),
@@ -215,7 +212,7 @@ export const Input = memo(
                   case 'x-large':
                     return 'fr-input--xl'
                   default:
-                    return undefined
+                    return
                 }
               })(),
               classes.nativeInputOrTextArea,
@@ -295,7 +292,7 @@ export const Input = memo(
                       case 'info':
                         return 'fr-info-text'
                       default:
-                        return undefined
+                        return
                     }
                   })(),
                 ),

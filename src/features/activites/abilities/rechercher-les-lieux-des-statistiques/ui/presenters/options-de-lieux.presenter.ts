@@ -1,18 +1,20 @@
 import type { SelectOption } from '@/libraries/ui'
 import type { LieuDesStatistiques } from '../../domain'
 
-export const optionDeLieu = (lieu: LieuDesStatistiques): SelectOption =>
-  lieu.genre === 'LieuDActivite'
-    ? { value: lieu.id, label: lieu.nom }
-    : lieu.genre === 'Commune'
-      ? {
-          value: lieu.commune.codeInsee,
-          label: `${lieu.commune.nom} · ${lieu.commune.codePostal}`,
-        }
-      : {
-          value: lieu.departement.code,
-          label: `${lieu.departement.code} · ${lieu.departement.nom}`,
-        }
+export const optionDeLieu = (lieu: LieuDesStatistiques): SelectOption => {
+  if (lieu.genre === 'LieuDActivite') {
+    return { value: lieu.id, label: lieu.nom }
+  }
+  return lieu.genre === 'Commune'
+    ? {
+        value: lieu.commune.codeInsee,
+        label: `${lieu.commune.nom} · ${lieu.commune.codePostal}`,
+      }
+    : {
+        value: lieu.departement.code,
+        label: `${lieu.departement.code} · ${lieu.departement.nom}`,
+      }
+}
 
 const duGenre =
   (genre: LieuDesStatistiques['genre']) =>

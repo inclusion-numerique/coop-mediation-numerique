@@ -40,7 +40,9 @@ const compteComboBox = (cibleId: string): ComboBoxData<CompteTrouve> => ({
     compte ? `${compte.nom} (${compte.courriel})` : '',
   itemToKey: cleDe,
   loadSuggestions: async (recherche) => {
-    if (recherche.trim().length < 2) return { items: [] }
+    if (recherche.trim().length < 2) {
+      return { items: [] }
+    }
     const resultat = await inject(
       RECHERCHER_DES_COMPTES_A_FUSIONNER_ACTION_KEY,
     )({

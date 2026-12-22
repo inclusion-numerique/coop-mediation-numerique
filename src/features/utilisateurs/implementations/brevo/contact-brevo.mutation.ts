@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { HttpStatusCode } from 'axios'
 import { brevoActif } from '@/configuration/brevo'
 import { signaler } from '@/configuration/telemetry/serveur'
 import {
@@ -16,12 +16,13 @@ const CONTACT_ABSENT_DE_LA_LISTE =
   'Contact already removed from list and/or does not exist'
 
 const estIntrouvable = (erreur: unknown): boolean =>
-  axios.isAxiosError(erreur) && erreur.response?.status === 404
+  axios.isAxiosError(erreur) &&
+  erreur.response?.status === HttpStatusCode.NotFound
 
 const estAbsentDeLaListe = (erreur: unknown): boolean =>
   estIntrouvable(erreur) ||
   (axios.isAxiosError(erreur) &&
-    erreur.response?.status === 400 &&
+    erreur.response?.status === HttpStatusCode.BadRequest &&
     erreur.response.data?.message === CONTACT_ABSENT_DE_LA_LISTE)
 
 const effacerLeContact = brevoApiThrottle((courriel: string) =>
@@ -45,12 +46,16 @@ const sortirDeLaListe = brevoApiThrottle((courriel: string) =>
 )
 
 export const supprimerLeContact: SupprimerLeContact = async (courriel) => {
-  if (!brevoActif()) return success(undefined)
+  if (!brevoActif()) {
+    return success(undefined)
+  }
   try {
     await effacerLeContact(courriel)
     return success(undefined)
   } catch (erreur) {
-    if (estIntrouvable(erreur)) return success(undefined)
+    if (estIntrouvable(erreur)) {
+      return success(undefined)
+    }
     signaler(erreur)
     return failure(enEchecTechnique(erreur))
   }
@@ -59,12 +64,16 @@ export const supprimerLeContact: SupprimerLeContact = async (courriel) => {
 export const retirerLeContactDeLaListe: RetirerLeContactDeLaListe = async (
   courriel,
 ) => {
-  if (!brevoActif()) return success({ _tag: 'DejaAbsent' })
+  if (!brevoActif()) {
+    return success({ _tag: 'DejaAbsent' })
+  }
   try {
     await sortirDeLaListe(courriel)
     return success({ _tag: 'Retire' })
   } catch (erreur) {
-    if (estAbsentDeLaListe(erreur)) return success({ _tag: 'DejaAbsent' })
+    if (estAbsentDeLaListe(erreur)) {
+      return success({ _tag: 'DejaAbsent' })
+    }
     signaler(erreur)
     return failure(enEchecTechnique(erreur))
   }

@@ -26,11 +26,14 @@ export const accepterLesInvitationsEnAttente =
     Result<AcceptationsEnAttente, EchecDeAccepterLesInvitationsEnAttente>
   > => {
     const lu = await lireLeMediateurInvite(utilisateurId)
-    if (lu === null) return success({ type: 'SansCompteMediateur' })
+    if (lu === null) {
+      return success({ type: 'SansCompteMediateur' })
+    }
 
     const { mediateurId, email } = lu
-    if (email === null)
+    if (email === null) {
       return failure(CourrielDuMediateurIllisible(mediateurId))
+    }
 
     const mediateur = { mediateurId, email }
 

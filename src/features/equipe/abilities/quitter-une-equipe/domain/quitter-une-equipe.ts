@@ -34,7 +34,9 @@ export const quitterUneEquipe =
       await lireLesAdhesionsDeLaPaire({ mediateurId, coordinateurId }),
       maintenant,
     )
-    if (!archivage.success) return archivage
+    if (!archivage.success) {
+      return archivage
+    }
 
     const depart: Depart = { adhesion: archivage.data, auteurId }
 
@@ -46,7 +48,9 @@ export const quitterUneEquipe =
       coordinateur: await lireLeCoordinateur(coordinateurId),
       partant: await lireLePartant(mediateurId),
     })
-    if (prevenance !== null) await prevenirDuDepart(prevenance)
+    if (prevenance !== null) {
+      await prevenirDuDepart(prevenance)
+    }
 
     return success({ ...depart, prevenance })
   }

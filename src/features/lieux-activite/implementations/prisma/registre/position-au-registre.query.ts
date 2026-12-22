@@ -12,7 +12,9 @@ type PositionLue = {
 const positionsDesAdresses = async (
   adresseIds: readonly number[],
 ): Promise<ReadonlyMap<number, Localisation>> => {
-  if (adresseIds.length === 0) return new Map()
+  if (adresseIds.length === 0) {
+    return new Map()
+  }
 
   const lues = await prismaClient.$queryRaw<PositionLue[]>`
     SELECT id, ST_Y(geom) AS latitude, ST_X(geom) AS longitude

@@ -27,10 +27,14 @@ export const refuserUneInvitation =
     readonly maintenant: Date
   }): Promise<Result<RefusEnregistre, EchecDeRefuserUneInvitation>> => {
     const lue = await lireUneInvitation(reference)
-    if (lue === null) return failure(InvitationIntrouvable())
+    if (lue === null) {
+      return failure(InvitationIntrouvable())
+    }
 
     const enAttente = exigerEnAttente(lue.invitation)
-    if (!enAttente.success) return enAttente
+    if (!enAttente.success) {
+      return enAttente
+    }
 
     const refus: Refus = { reference, auteurId, refuseeLe: maintenant }
 
@@ -41,7 +45,9 @@ export const refuserUneInvitation =
       reference,
       reponse: 'Refusee',
     })
-    if (prevenance !== null) await prevenirLeCoordinateur(prevenance)
+    if (prevenance !== null) {
+      await prevenirLeCoordinateur(prevenance)
+    }
 
     return success({ refus, prevenance })
   }

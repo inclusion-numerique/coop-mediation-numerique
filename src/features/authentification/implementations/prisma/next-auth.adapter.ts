@@ -26,15 +26,21 @@ const adapterAvecLesMethodesRequises = (): Adapter & {
     deleteSession,
   } = prismaAdapter
 
-  if (!createUser) throw new Error('prismaAdapter.createUser is undefined')
-  if (!createSession)
+  if (!createUser) {
+    throw new Error('prismaAdapter.createUser is undefined')
+  }
+  if (!createSession) {
     throw new Error('prismaAdapter.createSession is undefined')
-  if (!getSessionAndUser)
+  }
+  if (!getSessionAndUser) {
     throw new Error('prismaAdapter.getSessionAndUser is undefined')
-  if (!updateSession)
+  }
+  if (!updateSession) {
     throw new Error('prismaAdapter.updateSession is undefined')
-  if (!deleteSession)
+  }
+  if (!deleteSession) {
     throw new Error('prismaAdapter.deleteSession is undefined')
+  }
 
   return {
     ...prismaAdapter,
@@ -88,7 +94,7 @@ export const nextAuthAdapter = ({
 }) =>
   ({
     ...prismaAdapter,
-    createUser: async (user: Omit<AdapterUser, 'id'>) => {
+    createUser: (user: Omit<AdapterUser, 'id'>) => {
       const {
         provider,
         ...rest
@@ -131,7 +137,9 @@ export const nextAuthAdapter = ({
       try {
         await prismaAdapter.deleteSession(empreinteDuJeton(sessionToken))
       } catch (error) {
-        if (estUneSessionDejaSupprimee(error)) return
+        if (estUneSessionDejaSupprimee(error)) {
+          return
+        }
         throw error
       }
     },

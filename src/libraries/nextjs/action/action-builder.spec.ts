@@ -58,9 +58,9 @@ describe('actionBuilder', () => {
   })
 
   it('convertit une exception du handler en échec ErreurTechnique, sans son message', async () => {
-    const action = actionBuilder().execute(async () => {
-      throw new Error('mot de passe : s3cr3t')
-    })
+    const action = actionBuilder().execute(() =>
+      Promise.reject(new Error('mot de passe : s3cr3t')),
+    )
 
     expect(await action()).toEqual({
       success: false,
@@ -69,9 +69,9 @@ describe('actionBuilder', () => {
   })
 
   it('ne transmet pas une chaîne levée par le handler', async () => {
-    const action = actionBuilder().execute(async () => {
-      throw 'jean.dupont@example.com'
-    })
+    const action = actionBuilder().execute(() =>
+      Promise.reject('jean.dupont@example.com'),
+    )
 
     expect(await action()).toEqual({
       success: false,
@@ -83,9 +83,7 @@ describe('actionBuilder', () => {
     const redirect = Object.assign(new Error('NEXT_REDIRECT'), {
       digest: 'NEXT_REDIRECT;replace;/coop;307;',
     })
-    const action = actionBuilder().execute(async () => {
-      throw redirect
-    })
+    const action = actionBuilder().execute(() => Promise.reject(redirect))
 
     await expect(action()).rejects.toBe(redirect)
   })

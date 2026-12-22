@@ -38,7 +38,9 @@ const telephoneDe = (contact: Record<string, unknown>): Telephone | null =>
   siPresent(Telephone.safe)(texteDe(contact, 'telephone'))
 
 export const contactDuRegistre = (contact: Prisma.JsonValue): Contact => {
-  if (!estObjet(contact)) return Contact({})
+  if (!estObjet(contact)) {
+    return Contact({})
+  }
 
   const telephone = telephoneDe(contact)
   const courriels = courrielsDe(contact)

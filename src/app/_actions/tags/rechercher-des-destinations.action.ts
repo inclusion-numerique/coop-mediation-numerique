@@ -12,6 +12,9 @@ import { lireUnTagActif } from '@/features/tags/implementations/prisma/tag-actif
 import { acteurDe } from '@/features/tags/implementations/session/acteur.transfer'
 import { withInput } from '@/libraries/nextjs'
 
+const DESTINATIONS_PROPOSEES_SANS_RECHERCHE = 5
+const DESTINATIONS_PROPOSEES_POUR_UNE_RECHERCHE = 10
+
 export const rechercherDesDestinationsAction = actionBuilder(
   'tags:rechercher-des-destinations',
 )
@@ -28,7 +31,10 @@ export const rechercherDesDestinationsAction = actionBuilder(
       acteur,
       sourceId: TagId(input.sourceId),
       recherche,
-      limite: recherche === '' ? 5 : 10,
+      limite:
+        recherche === ''
+          ? DESTINATIONS_PROPOSEES_SANS_RECHERCHE
+          : DESTINATIONS_PROPOSEES_POUR_UNE_RECHERCHE,
     })
 
     return destinationsAffichees(acteur, destinations.data)

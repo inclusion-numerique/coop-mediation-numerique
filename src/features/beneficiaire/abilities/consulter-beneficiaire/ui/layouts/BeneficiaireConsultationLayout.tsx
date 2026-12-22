@@ -61,7 +61,7 @@ const BeneficiaireConsultationLayout = ({
             <h1 className="fr-text-title--blue-france fr-h2 fr-mb-0">
               {displayName}
             </h1>
-            {!!anneeNaissance && (
+            {Boolean(anneeNaissance) && (
               <p className="fr-text--sm fr-text-mention--grey fr-mb-0 fr-mt-1v">
                 Année de naissance&nbsp;: {anneeNaissance}
               </p>

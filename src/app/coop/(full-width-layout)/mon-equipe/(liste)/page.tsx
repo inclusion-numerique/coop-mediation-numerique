@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
+import type { ReactNode } from 'react'
 import { annulerUneInvitationAction } from '@/app/_actions/equipe/annuler-une-invitation.action'
 import { relancerUneInvitationAction } from '@/app/_actions/equipe/relancer-une-invitation.action'
 import { retirerUnMembreAction } from '@/app/_actions/equipe/retirer-un-membre.action'
@@ -33,6 +34,30 @@ export const metadata: Metadata = {
   title: metadataTitle('Mon équipe'),
 }
 
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={ANNULER_UNE_INVITATION_ACTION_KEY}
+    to={annulerUneInvitationAction}
+  >
+    <ActionBinder
+      bind={RELANCER_UNE_INVITATION_ACTION_KEY}
+      to={relancerUneInvitationAction}
+    >
+      <ActionBinder
+        bind={RETIRER_UN_MEMBRE_ACTION_KEY}
+        to={retirerUnMembreAction}
+      >
+        <ActionBinder
+          bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
+          to={supprimerUnAncienMembreAction}
+        >
+          {contenu}
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
+
 const Page = async (props: { searchParams: Promise<ParametresDeLaListe> }) => {
   const searchParams = await props.searchParams
   const user = await authenticateCoordinateur()
@@ -52,58 +77,38 @@ const Page = async (props: { searchParams: Promise<ParametresDeLaListe> }) => {
     ...requeteDeLaListe(searchParams),
   })
 
-  if (!membres.success) redirect('/coop')
+  if (!membres.success) {
+    redirect('/coop')
+  }
 
-  return (
-    <ActionBinder
-      bind={ANNULER_UNE_INVITATION_ACTION_KEY}
-      to={annulerUneInvitationAction}
-    >
-      <ActionBinder
-        bind={RELANCER_UNE_INVITATION_ACTION_KEY}
-        to={relancerUneInvitationAction}
-      >
-        <ActionBinder
-          bind={RETIRER_UN_MEMBRE_ACTION_KEY}
-          to={retirerUnMembreAction}
-        >
-          <ActionBinder
-            bind={SUPPRIMER_UN_ANCIEN_MEMBRE_ACTION_KEY}
-            to={supprimerUnAncienMembreAction}
-          >
-            <EquipeListePage
-              membres={membres.data}
-              enTete={<BoutonInviterUnePersonne />}
-              liste={
-                <ListeDeLEquipe
-                  membres={membres.data}
-                  searchParams={searchParams}
-                  baseHref="/coop/mon-equipe"
-                  exporter={
-                    <BoutonExporter
-                      coordinateurId={coordinateurId}
-                      parametres={searchParams}
-                    />
-                  }
-                  actions={(ligne) => (
-                    <ActionsDuMembre
-                      ligne={ligne}
-                      coordinateurId={coordinateurId}
-                      retirer={(membre) => (
-                        <BoutonRetirerUnMembre {...membre} />
-                      )}
-                      supprimer={(ancienMembre) => (
-                        <BoutonSupprimerUnAncienMembre {...ancienMembre} />
-                      )}
-                    />
-                  )}
-                />
-              }
+  return avecLesActions(
+    <EquipeListePage
+      membres={membres.data}
+      enTete={<BoutonInviterUnePersonne />}
+      liste={
+        <ListeDeLEquipe
+          membres={membres.data}
+          searchParams={searchParams}
+          baseHref="/coop/mon-equipe"
+          exporter={
+            <BoutonExporter
+              coordinateurId={coordinateurId}
+              parametres={searchParams}
             />
-          </ActionBinder>
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
+          }
+          actions={(ligne) => (
+            <ActionsDuMembre
+              ligne={ligne}
+              coordinateurId={coordinateurId}
+              retirer={(membre) => <BoutonRetirerUnMembre {...membre} />}
+              supprimer={(ancienMembre) => (
+                <BoutonSupprimerUnAncienMembre {...ancienMembre} />
+              )}
+            />
+          )}
+        />
+      }
+    />,
   )
 }
 

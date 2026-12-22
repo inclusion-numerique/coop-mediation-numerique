@@ -87,8 +87,8 @@ const attendreLaFinDuChargement = (win: Window) =>
   })
 
 Cypress.Commands.add('dsfrShouldBeStarted', () => {
-  cy.get('html', { timeout: 15000 }).should('have.attr', 'data-fr-js', 'true')
-  cy.document({ log: false, timeout: 15000 }).should((document) =>
+  cy.get('html', { timeout: 15_000 }).should('have.attr', 'data-fr-js', 'true')
+  cy.document({ log: false, timeout: 15_000 }).should((document) =>
     expect(evitementManquant(document)).to.deep.equal([]),
   )
   cy.window({ log: false }).then(attendreLaFinDuChargement)
@@ -127,12 +127,14 @@ Cypress.Commands.add(
       const height = Cypress.$(cy.state('window')).height()
       const width = Cypress.$(cy.state('window')).width()
       const [element] = $element.toArray()
-      if (element === undefined) throw new Error(`${testId} introuvable`)
+      if (element === undefined) {
+        throw new Error(`${testId} introuvable`)
+      }
       const rect = element.getBoundingClientRect()
 
       expect(height).to.be.a('number', 'Window height not available')
       expect(width).to.be.a('number', 'Window width not available')
-      if (!height || !width) {
+      if (!(height && width)) {
         return
       }
 

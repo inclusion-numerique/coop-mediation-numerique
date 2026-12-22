@@ -35,7 +35,9 @@ const feuilleDe = (
     fuseau: 'Europe/Paris',
     date: new Date('2026-03-10T09:00:00.000Z'),
   }).getWorksheet('Activités')
-  if (!feuille) throw new Error('Onglet « Activités » absent')
+  if (!feuille) {
+    throw new Error('Onglet « Activités » absent')
+  }
   return feuille
 }
 
@@ -46,7 +48,9 @@ const ligneDEntete = (feuille: Worksheet) => {
   const ligne = feuille
     .getRows(1, feuille.rowCount)
     ?.find((candidate) => candidate.getCell(1).value === 'Date')
-  if (!ligne) throw new Error('Ligne d’en-tête absente')
+  if (!ligne) {
+    throw new Error('Ligne d’en-tête absente')
+  }
   return ligne
 }
 

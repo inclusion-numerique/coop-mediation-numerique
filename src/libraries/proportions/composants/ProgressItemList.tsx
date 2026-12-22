@@ -4,6 +4,7 @@ import classNames from 'classnames'
 import type { CSSProperties } from 'react'
 import { numberToPercentage, numberToString } from '@/libraries/nombre'
 import type { QuantifiedShare } from '@/libraries/proportions/quantified-share'
+import { POURCENTAGE_DE_L_ENSEMBLE } from '../pourcentage'
 import ProgressBar from './ProgressBar'
 
 export const ProgressItemList = ({
@@ -41,7 +42,7 @@ export const ProgressItemList = ({
       const computedColors = couleur === undefined ? [] : [couleur]
 
       return (
-        <li key={index} className="proportions__ligne">
+        <li key={label} className="proportions__ligne">
           <span
             className={classNames(
               'fr-text--sm',
@@ -81,7 +82,9 @@ export const ProgressItemList = ({
               {
                 label,
                 percentage:
-                  maxProportion === 0 ? 0 : (100 * proportion) / maxProportion,
+                  maxProportion === 0
+                    ? 0
+                    : (POURCENTAGE_DE_L_ENSEMBLE * proportion) / maxProportion,
               },
             ]}
             colors={computedColors}

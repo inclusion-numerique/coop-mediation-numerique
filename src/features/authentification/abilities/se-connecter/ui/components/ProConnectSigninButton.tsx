@@ -18,7 +18,9 @@ const ProConnectSigninButton = ({
 }) => {
   const [isLoading, setIsLoading] = useState(false)
   const onClick = () => {
-    if (isLoading) return
+    if (isLoading) {
+      return
+    }
     setIsLoading(true)
     signIn(fournisseur, { callbackUrl })
   }

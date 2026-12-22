@@ -18,8 +18,9 @@ export const inscriptionVisee = async (
     },
   )
 
-  if (sousLeLienCoop != null)
+  if (sousLeLienCoop != null) {
     return { _tag: 'DejaInscrite', id: sousLeLienCoop.id }
+  }
 
   const correlee = await inscriptionCorrelee(transaction, lieu)
 

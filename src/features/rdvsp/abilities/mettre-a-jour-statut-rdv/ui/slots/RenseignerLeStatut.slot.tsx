@@ -3,11 +3,11 @@
 import Button from '@codegouvfr/react-dsfr/Button'
 import {
   type RdvASaisir,
-  useOuvrirLaSaisieDuStatut,
-} from './SaisieDuStatutDuRdv.slot'
+  SaisieDuStatutDuRdvDynamicModal,
+} from '../modales/saisie-du-statut-du-rdv.modale'
 
 export const RenseignerLeStatut = ({ rdv }: { rdv: RdvASaisir }) => {
-  const ouvrirLaSaisieDuStatut = useOuvrirLaSaisieDuStatut()
+  const ouvrirLaSaisieDuStatut = SaisieDuStatutDuRdvDynamicModal.useOpen()
 
   return (
     <Button

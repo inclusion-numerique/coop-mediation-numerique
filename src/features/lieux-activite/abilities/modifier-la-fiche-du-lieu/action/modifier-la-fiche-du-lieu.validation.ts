@@ -90,19 +90,21 @@ export const TypesDePublicsAccueillisSaisie = z.object({
 
 export const ModalitesAccesAuServiceFormValidation =
   ModalitesAccesAuServiceSaisie.superRefine((saisie, contexte) => {
-    if (saisie.parTelephone && !saisie.numeroTelephone)
+    if (saisie.parTelephone && !saisie.numeroTelephone) {
       contexte.addIssue({
         code: 'custom',
         message: 'Le numéro de téléphone est obligatoire.',
         path: ['numeroTelephone'],
       })
+    }
 
-    if (saisie.parMail && !saisie.adresseMail)
+    if (saisie.parMail && !saisie.adresseMail) {
       contexte.addIssue({
         code: 'custom',
         message: "L'adresse email est obligatoire.",
         path: ['adresseMail'],
       })
+    }
   })
 
 export const ModifierLaFicheDuLieuValidation = z.object({

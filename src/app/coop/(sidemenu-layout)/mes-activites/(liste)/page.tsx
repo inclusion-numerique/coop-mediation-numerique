@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import { rechercherEmployeusesDesActivitesAction } from '@/app/_actions/activites/rechercher-employeuses-des-activites.action'
 import { rechercherLesLieuxDeMesActivitesAction } from '@/app/_actions/activites/rechercher-les-lieux-de-mes-activites.action'
 import { supprimerUneActiviteDeMediationAction } from '@/app/_actions/activites/supprimer-une-activite-de-mediation.action'
@@ -52,6 +53,85 @@ export const metadata: Metadata = {
 
 type Parametres = Record<string, string | string[] | undefined>
 
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
+    to={rechercherLesLieuxDeMesActivitesAction}
+  >
+    <ActionBinder
+      bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
+      to={rechercherDesTagsAction}
+    >
+      <ActionBinder
+        bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
+        to={supprimerUneActiviteDeMediationAction}
+      >
+        <ActionBinder
+          bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
+          to={rechercherEmployeusesDesActivitesAction}
+        >
+          <ActionBinder
+            bind={AFFICHER_RDVS_DANS_ACTIVITES_ACTION_KEY}
+            to={afficherRdvsDansActivitesAction}
+          >
+            <ActionBinder
+              bind={RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY}
+              to={rattraperRdvsSansWebhookAction}
+            >
+              <ActionBinder
+                bind={CREER_ACTIVITE_DEPUIS_RDV_ACTION_KEY}
+                to={creerActiviteDepuisRdvAction}
+              >
+                <ActionBinder
+                  bind={METTRE_A_JOUR_STATUT_RDV_ACTION_KEY}
+                  to={mettreAJourStatutRdvAction}
+                >
+                  {contenu}
+                </ActionBinder>
+              </ActionBinder>
+            </ActionBinder>
+          </ActionBinder>
+        </ActionBinder>
+      </ActionBinder>
+    </ActionBinder>
+  </ActionBinder>
+)
+
+const barreDesFiltres = async (
+  user: Awaited<ReturnType<typeof authenticateMediateur>>,
+  valeurs: ReturnType<typeof filtresDeMesActivites.charger>,
+  parametres: Parametres,
+) => {
+  const mediateurId = MediateurId(user.mediateur.id)
+
+  const [options, lieux, tags] = await Promise.all([
+    optionsDesFiltres({
+      mediateurId,
+      periodeDesRendezVous: () =>
+        periodeDesRendezVous({
+          comptes: user.rdvAccount ? [user.rdvAccount.id] : [],
+        }),
+    }),
+    lieuxDuFiltre(
+      { type: 'Mediateur', mediateur: mediateurId },
+      {
+        lieux: valeurs.lieux,
+        communes: valeurs.communes,
+        departements: valeurs.departements,
+      },
+    ),
+    tagsChoisis(valeurs.tags),
+  ])
+
+  return barreDeMesActivites({
+    adresse: { chemin: CHEMIN_DE_MES_ACTIVITES, parametres },
+    valeurs,
+    options,
+    lieux: lieuxDuFiltrePresentes(lieux),
+    tagsChoisis: tags,
+  })
+}
+
 const MesActivitesRoute = async ({
   searchParams,
 }: {
@@ -76,103 +156,30 @@ const MesActivitesRoute = async ({
     }),
   })
 
-  const [options, lieux, tags] = await Promise.all([
-    optionsDesFiltres({
-      mediateurId,
-      periodeDesRendezVous: () =>
-        periodeDesRendezVous({
-          comptes: user.rdvAccount ? [user.rdvAccount.id] : [],
-        }),
-    }),
-    lieuxDuFiltre(
-      { type: 'Mediateur', mediateur: mediateurId },
-      {
-        lieux: valeurs.lieux,
-        communes: valeurs.communes,
-        departements: valeurs.departements,
-      },
-    ),
-    tagsChoisis(valeurs.tags),
-  ])
+  const barre = await barreDesFiltres(user, valeurs, parametres)
 
-  const barre = barreDeMesActivites({
-    adresse: { chemin: CHEMIN_DE_MES_ACTIVITES, parametres },
-    valeurs,
-    options,
-    lieux: lieuxDuFiltrePresentes(lieux),
-    tagsChoisis: tags,
-  })
-
-  return (
-    <ActionBinder
-      bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
-      to={rechercherLesLieuxDeMesActivitesAction}
-    >
-      <ActionBinder
-        bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
-        to={rechercherDesTagsAction}
-      >
-        <ActionBinder
-          bind={SUPPRIMER_UNE_ACTIVITE_DE_MEDIATION_ACTION_KEY}
-          to={supprimerUneActiviteDeMediationAction}
-        >
-          <ActionBinder
-            bind={RECHERCHER_LES_EMPLOYEUSES_DE_LA_LISTE_KEY}
-            to={rechercherEmployeusesDesActivitesAction}
-          >
-            <ActionBinder
-              bind={AFFICHER_RDVS_DANS_ACTIVITES_ACTION_KEY}
-              to={afficherRdvsDansActivitesAction}
-            >
-              <ActionBinder
-                bind={RATTRAPER_RDVS_SANS_WEBHOOK_ACTION_KEY}
-                to={rattraperRdvsSansWebhookAction}
-              >
-                <ActionBinder
-                  bind={CREER_ACTIVITE_DEPUIS_RDV_ACTION_KEY}
-                  to={creerActiviteDepuisRdvAction}
-                >
-                  <ActionBinder
-                    bind={METTRE_A_JOUR_STATUT_RDV_ACTION_KEY}
-                    to={mettreAJourStatutRdvAction}
-                  >
-                    <MaListeDActivitesPage
-                      liste={liste}
-                      barreDeFiltres={
-                        <BarreDeMesActivites
-                          barre={barre}
-                          rendezVousFiltrables={liste.rendezVousFiltrables}
-                          exportDesAccompagnements={
-                            <ExportDeMesAccompagnements
-                              {...barre.export}
-                              nombreDAccompagnements={
-                                liste.nombreDAccompagnements
-                              }
-                            />
-                          }
-                        />
-                      }
-                      aussiCoordinateur={
-                        estCoordinateur(user) && estMediateur(user)
-                      }
-                      saisieDuStatutDesRendezVous={<SaisieDuStatutDuRdv />}
-                      renseignerLeStatut={(rdv) => (
-                        <RenseignerLeStatut rdv={rdv} />
-                      )}
-                      basculeDesRendezVous={
-                        liste.bascule === null ? null : (
-                          <AfficherLesRdvs {...liste.bascule} />
-                        )
-                      }
-                    />
-                  </ActionBinder>
-                </ActionBinder>
-              </ActionBinder>
-            </ActionBinder>
-          </ActionBinder>
-        </ActionBinder>
-      </ActionBinder>
-    </ActionBinder>
+  return avecLesActions(
+    <MaListeDActivitesPage
+      liste={liste}
+      barreDeFiltres={
+        <BarreDeMesActivites
+          barre={barre}
+          rendezVousFiltrables={liste.rendezVousFiltrables}
+          exportDesAccompagnements={
+            <ExportDeMesAccompagnements
+              {...barre.export}
+              nombreDAccompagnements={liste.nombreDAccompagnements}
+            />
+          }
+        />
+      }
+      aussiCoordinateur={estCoordinateur(user) && estMediateur(user)}
+      saisieDuStatutDesRendezVous={<SaisieDuStatutDuRdv />}
+      renseignerLeStatut={(rdv) => <RenseignerLeStatut rdv={rdv} />}
+      basculeDesRendezVous={
+        liste.bascule === null ? null : <AfficherLesRdvs {...liste.bascule} />
+      }
+    />,
   )
 }
 

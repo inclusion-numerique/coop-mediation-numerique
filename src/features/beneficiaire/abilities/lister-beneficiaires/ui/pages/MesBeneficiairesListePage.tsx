@@ -17,7 +17,9 @@ export const MesBeneficiairesListePage = ({
   view: VueDeMesBeneficiaires
   liens: LiensDeLaListe
 }) => {
-  if (view.tag === 'empty') return <BeneficiairesEmpty />
+  if (view.tag === 'empty') {
+    return <BeneficiairesEmpty />
+  }
 
   return (
     <>

@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react'
 import { expect, waitFor } from 'storybook/test'
-import type { EnregistrerBeneficiaire } from '@/features/beneficiaire/ui/forms/BeneficiaireForm'
+import type { EnregistrerBeneficiaire } from '@/features/beneficiaire/ui/hooks/use-formulaire-du-beneficiaire'
 import {
   ServerActionError,
   type ServerActionResult,

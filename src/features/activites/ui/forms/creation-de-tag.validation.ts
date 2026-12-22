@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+const NOM_LONGUEUR_MIN = 3
 export const NOM_LONGUEUR_MAX = 80
 export const DESCRIPTION_LONGUEUR_MAX = 280
 
@@ -7,7 +8,10 @@ export const CreationDeTagValidation = z.object({
   nom: z
     .string()
     .trim()
-    .min(3, 'Le nom du tag doit faire plus de 3 caractères')
+    .min(
+      NOM_LONGUEUR_MIN,
+      `Le nom du tag doit faire plus de ${NOM_LONGUEUR_MIN} caractères`,
+    )
     .max(
       NOM_LONGUEUR_MAX,
       `Le nom du tag doit faire moins de ${NOM_LONGUEUR_MAX} caractères`,

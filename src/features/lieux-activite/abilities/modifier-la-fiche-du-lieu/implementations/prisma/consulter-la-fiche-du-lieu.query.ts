@@ -43,11 +43,15 @@ export const consulterLaFicheDuLieu = async (
     },
   })
 
-  if (ligne == null) return null
+  if (ligne == null) {
+    return null
+  }
 
   const [localisee] = await avecLaPositionAuRegistre([ligne])
 
-  if (localisee == null) return null
+  if (localisee == null) {
+    return null
+  }
 
   const { derniereModificationPar, _count, ...lieu } = localisee
 

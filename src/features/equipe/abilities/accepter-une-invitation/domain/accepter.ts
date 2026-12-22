@@ -23,10 +23,12 @@ export const mediateurQuiAccepte = (
   MediateurId,
   MauvaisDestinataire | InscriptionNonValidee | InvitationDejaTraitee
 > => {
-  if (accepteur.email !== invitation.reference.email)
+  if (accepteur.email !== invitation.reference.email) {
     return failure(MauvaisDestinataire())
-  if (accepteur.type === 'InscriptionEnCours')
+  }
+  if (accepteur.type === 'InscriptionEnCours') {
     return failure(InscriptionNonValidee())
+  }
 
   const enAttente = exigerEnAttente(invitation)
   return enAttente.success ? success(accepteur.mediateurId) : enAttente

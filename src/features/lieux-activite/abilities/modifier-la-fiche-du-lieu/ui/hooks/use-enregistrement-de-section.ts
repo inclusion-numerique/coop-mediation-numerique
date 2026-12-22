@@ -29,8 +29,9 @@ export const useEnregistrementDeSection = (
   ) => {
     const resultat = await avecRepliReseau(enregistrer)({ id, modification })
     accepte.current = resultat.success
-    if (resultat.success)
+    if (resultat.success) {
       mesurerLesLieux(mesureDeLaModification(modification.section))
+    }
 
     createToast(
       resultat.success

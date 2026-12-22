@@ -1,4 +1,5 @@
 import type { CommuneResidence } from '@/features/beneficiaire/domain/commune-residence'
+import type { DuplicateBeneficiaire } from '@/features/beneficiaire/domain/doublon-de-beneficiaire'
 import type { MediateurId } from '@/features/beneficiaire/domain/mediateur-id'
 import { effectiveTrancheAge } from '@/features/beneficiaire/domain/tranche-age'
 import {
@@ -77,56 +78,132 @@ const ecrit =
       ? success({ beneficiaire: resultat.data, ecriture })
       : resultat
 
+type TraitementDUnUsager = {
+  readonly ports: CreerOuFusionnerDepuisUsagerExternePorts
+  readonly mediateurId: MediateurId
+  readonly maintenant: Date
+  readonly usager: UsagerNormalise
+}
+
+const communeSiInconnue = (
+  { ports, usager }: TraitementDUnUsager,
+  communeConnue: boolean,
+): Promise<Result<CommuneResidence | null, EchecTechnique>> =>
+  usager.adresse && !communeConnue
+    ? ports.communeDeLAdresse(usager.adresse)
+    : Promise.resolve(success(null))
+
+const fusionnerAvecLeLie = async (
+  traitement: TraitementDUnUsager,
+  beneficiaireLie: MergedBeneficiaire,
+): Promise<Result<IssueDUnUsager, MotifDEcart>> => {
+  const { ports, mediateurId, maintenant, usager } = traitement
+  const commune = await communeSiInconnue(
+    traitement,
+    Boolean(beneficiaireLie.commune),
+  )
+  if (!commune.success) {
+    return commune
+  }
+  const donnees = donneesDeFusion({
+    usager,
+    existant: beneficiaireLie,
+    dejaLie: true,
+    residenceConnue: false,
+    commune: commune.data,
+    maintenant,
+  })
+  const miseAJour = { id: beneficiaireLie.id, mediateurId, donnees }
+  return Object.keys(donnees).length > 0
+    ? ecrit({ _tag: 'MiseAJour', ...miseAJour })(
+        await ports.mettreAJourLeBeneficiaire({ ...miseAJour, maintenant }),
+      )
+    : success({ beneficiaire: beneficiaireLie, ecriture: null })
+}
+
+const fusionnerAvecLeDoublon = async (
+  traitement: TraitementDUnUsager,
+  doublon: DuplicateBeneficiaire,
+): Promise<Result<IssueDUnUsager, MotifDEcart>> => {
+  const { ports, mediateurId, maintenant, usager } = traitement
+  const residenceConnue = doublon.communeResidence !== null
+  const commune = await communeSiInconnue(traitement, residenceConnue)
+  if (!commune.success) {
+    return commune
+  }
+  const miseAJour = {
+    id: doublon.id,
+    mediateurId,
+    donnees: donneesDeFusion({
+      usager,
+      existant: doublon,
+      dejaLie: false,
+      residenceConnue,
+      commune: commune.data,
+      maintenant,
+    }),
+  }
+  return ecrit({ _tag: 'MiseAJour', ...miseAJour })(
+    await ports.mettreAJourLeBeneficiaire({ ...miseAJour, maintenant }),
+  )
+}
+
+const creerDepuisLUsager = async (
+  traitement: TraitementDUnUsager,
+): Promise<Result<IssueDUnUsager, MotifDEcart>> => {
+  const { ports, mediateurId, maintenant, usager } = traitement
+  if (usager.nom === null || usager.prenom === null) {
+    return failure(IdentiteIncomplete(usager.rdvUserId))
+  }
+
+  const commune = await communeSiInconnue(traitement, false)
+  if (!commune.success) {
+    return commune
+  }
+
+  const beneficiaire = {
+    rdvUserId: usager.rdvUserId,
+    nom: usager.nom,
+    prenom: usager.prenom,
+    telephone: usager.telephone,
+    email: usager.email,
+    adresse: usager.adresse,
+    anneeNaissance: usager.anneeNaissance,
+    trancheAge: effectiveTrancheAge(usager.anneeNaissance, null, maintenant),
+    commune: commune.data?.commune ?? null,
+    communeCodePostal: commune.data?.codePostal ?? null,
+    communeCodeInsee: commune.data?.codeInsee ?? null,
+    mediateurId,
+  }
+  return ecrit({ _tag: 'Creation', beneficiaire })(
+    await ports.creerLeBeneficiaire({ beneficiaire, maintenant }),
+  )
+}
+
 const traiterUnUsager =
   (
-    {
-      lireLeBeneficiaireLie,
-      trouverUnDoublon,
-      communeDeLAdresse,
-      mettreAJourLeBeneficiaire,
-      creerLeBeneficiaire,
-    }: CreerOuFusionnerDepuisUsagerExternePorts,
+    ports: CreerOuFusionnerDepuisUsagerExternePorts,
     mediateurId: MediateurId,
     maintenant: Date,
   ) =>
   async (
     usager: UsagerNormalise,
   ): Promise<Result<IssueDUnUsager, MotifDEcart>> => {
-    const communeSiInconnue = (
-      communeConnue: boolean,
-    ): Promise<Result<CommuneResidence | null, EchecTechnique>> =>
-      usager.adresse && !communeConnue
-        ? communeDeLAdresse(usager.adresse)
-        : Promise.resolve(success(null))
+    const traitement = { ports, mediateurId, maintenant, usager }
 
-    const lie = await lireLeBeneficiaireLie({
+    const lie = await ports.lireLeBeneficiaireLie({
       rdvUserId: usager.rdvUserId,
       mediateurId,
       maintenant,
     })
-    if (!lie.success) return lie
-
+    if (!lie.success) {
+      return lie
+    }
     if (lie.data !== null) {
-      const beneficiaireLie = lie.data
-      const commune = await communeSiInconnue(Boolean(beneficiaireLie.commune))
-      if (!commune.success) return commune
-      const donnees = donneesDeFusion({
-        usager,
-        existant: beneficiaireLie,
-        dejaLie: true,
-        residenceConnue: false,
-        commune: commune.data,
-        maintenant,
-      })
-      const miseAJour = { id: beneficiaireLie.id, mediateurId, donnees }
-      return Object.keys(donnees).length > 0
-        ? ecrit({ _tag: 'MiseAJour', ...miseAJour })(
-            await mettreAJourLeBeneficiaire({ ...miseAJour, maintenant }),
-          )
-        : success({ beneficiaire: beneficiaireLie, ecriture: null })
+      return fusionnerAvecLeLie(traitement, lie.data)
     }
 
-    const doublon = await trouverUnDoublon({
+    const doublon = await ports.trouverUnDoublon({
       nom: usager.nom,
       prenom: usager.prenom,
       telephone: usager.telephone,
@@ -134,52 +211,14 @@ const traiterUnUsager =
       mediateurId,
       maintenant,
     })
-    if (!doublon.success) return doublon
-
+    if (!doublon.success) {
+      return doublon
+    }
     if (doublon.data !== null) {
-      const { id, communeResidence } = doublon.data
-      const commune = await communeSiInconnue(communeResidence !== null)
-      if (!commune.success) return commune
-      const miseAJour = {
-        id,
-        mediateurId,
-        donnees: donneesDeFusion({
-          usager,
-          existant: doublon.data,
-          dejaLie: false,
-          residenceConnue: communeResidence !== null,
-          commune: commune.data,
-          maintenant,
-        }),
-      }
-      return ecrit({ _tag: 'MiseAJour', ...miseAJour })(
-        await mettreAJourLeBeneficiaire({ ...miseAJour, maintenant }),
-      )
+      return fusionnerAvecLeDoublon(traitement, doublon.data)
     }
 
-    if (usager.nom === null || usager.prenom === null)
-      return failure(IdentiteIncomplete(usager.rdvUserId))
-
-    const commune = await communeSiInconnue(false)
-    if (!commune.success) return commune
-
-    const beneficiaire = {
-      rdvUserId: usager.rdvUserId,
-      nom: usager.nom,
-      prenom: usager.prenom,
-      telephone: usager.telephone,
-      email: usager.email,
-      adresse: usager.adresse,
-      anneeNaissance: usager.anneeNaissance,
-      trancheAge: effectiveTrancheAge(usager.anneeNaissance, null, maintenant),
-      commune: commune.data?.commune ?? null,
-      communeCodePostal: commune.data?.codePostal ?? null,
-      communeCodeInsee: commune.data?.codeInsee ?? null,
-      mediateurId,
-    }
-    return ecrit({ _tag: 'Creation', beneficiaire })(
-      await creerLeBeneficiaire({ beneficiaire, maintenant }),
-    )
+    return creerDepuisLUsager(traitement)
   }
 
 export const creerOuFusionnerDepuisUsagerExterne =

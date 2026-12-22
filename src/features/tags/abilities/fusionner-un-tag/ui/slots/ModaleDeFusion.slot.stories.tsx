@@ -13,8 +13,9 @@ import {
   type DestinationAffichee,
   RECHERCHER_DES_DESTINATIONS_ACTION_KEY,
 } from '../../action/rechercher-des-destinations.key'
+import type { TagAFusionner } from '../hooks/use-formulaire-de-fusion'
 import { BoutonFusionner } from './BoutonFusionner.slot'
-import { ModaleDeFusion, type TagAFusionner } from './ModaleDeFusion.slot'
+import { ModaleDeFusion } from './ModaleDeFusion.slot'
 
 const parentalite: TagAFusionner = {
   tag: {

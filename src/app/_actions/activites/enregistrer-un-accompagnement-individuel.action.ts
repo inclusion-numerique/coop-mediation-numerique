@@ -65,12 +65,13 @@ const marquerLeRendezVousHonore =
         statut: StatutPresenceModifiable('seen'),
       })
 
-      if (!marquage.success)
+      if (!marquage.success) {
         signaler(
           new Error(
             `Statut du rendez-vous ${rdvId} non mis à jour (${marquage.error._tag})`,
           ),
         )
+      }
     } catch (erreur) {
       signaler(erreur)
     }

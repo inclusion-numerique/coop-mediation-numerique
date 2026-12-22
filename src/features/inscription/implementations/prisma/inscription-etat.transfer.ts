@@ -38,8 +38,9 @@ const conseillerNumeriqueDepuisProfil = (profil: ProfilInscription): boolean =>
 export const inscriptionEtatToDomain = (
   row: InscriptionRow,
 ): InscriptionEtat => {
-  if (row.profilInscription === null)
+  if (row.profilInscription === null) {
     return { _tag: 'NonDemarree', userId: UtilisateurId(row.id) }
+  }
 
   const profil = ProfilInscription(row.profilInscription)
 

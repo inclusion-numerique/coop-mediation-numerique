@@ -22,7 +22,9 @@ export const lireLAdresseDeLEmployeuse: LireLAdresseDeLEmployeuse = async (
 
   const adresse = structure?.adresse
 
-  if (adresse == null) return null
+  if (adresse == null) {
+    return null
+  }
 
   return {
     adresse: [adresse.numeroVoie, adresse.repetition, adresse.nomVoie]

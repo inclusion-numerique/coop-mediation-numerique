@@ -99,9 +99,15 @@ const lieuDe = (
   affichage: AffichageDeLActivite,
 ): string => {
   const { lieu } = activite
-  if (lieu._tag === 'ADistance') return 'À distance'
-  if (lieu._tag !== 'LieuActivite') return ville(lieu.commune)
-  if (affichage.lieu === null) return 'Non renseigné'
+  if (lieu._tag === 'ADistance') {
+    return 'À distance'
+  }
+  if (lieu._tag !== 'LieuActivite') {
+    return ville(lieu.commune)
+  }
+  if (affichage.lieu === null) {
+    return 'Non renseigné'
+  }
   return affichage.lieu.localite === null
     ? affichage.lieu.nom
     : `${affichage.lieu.nom} · ${affichage.lieu.localite}`
@@ -117,6 +123,13 @@ const thematiquesDAccompagnement = (activite: ActiviteDeMediation) => [
     : [thematique('AideAuxDemarchesAdministratives')]),
 ]
 
+const materielsUtilises = (equipement: ActiviteDeMediation['equipement']) => {
+  if (equipement._tag === 'Materiels') {
+    return equipement.materiels.map(valeurDe(materielLabels))
+  }
+  return equipement._tag === 'AucunMateriel' ? [materielLabels.Aucun] : []
+}
+
 const rubriquesDe = (
   activite: ActiviteDeMediation,
   affichage: AffichageDeLActivite,
@@ -127,12 +140,7 @@ const rubriquesDe = (
     {
       _tag: 'Liste' as const,
       titre: 'Matériel utilisé',
-      elements:
-        equipement._tag === 'Materiels'
-          ? equipement.materiels.map(valeurDe(materielLabels))
-          : equipement._tag === 'AucunMateriel'
-            ? [materielLabels.Aucun]
-            : [],
+      elements: materielsUtilises(equipement),
     },
     {
       _tag: 'Liste' as const,
@@ -197,7 +205,9 @@ const demarcheDe = (
   activite: ActiviteDeMediation,
 ): readonly Rubrique[] | null => {
   const { demarche } = activite.thematiques
-  if (demarche === null) return null
+  if (demarche === null) {
+    return null
+  }
   const administratives = demarche.thematiques.map(thematique)
   return [
     {
@@ -371,6 +381,11 @@ const anonymesDe = (anonymes: ParticipantsAnonymes): readonly string[] => {
   ]
 }
 
+const titreDUnSeulGenre = (suivis: number, anonymes: number): string =>
+  suivis > 0
+    ? nombre(suivis, 'bénéficiaire suivi', 'bénéficiaires suivis')
+    : nombre(anonymes, 'participant anonyme', 'participants anonymes')
+
 const participantsDe = (
   atelier: AtelierCollectif,
   affichage: AffichageDeLActivite,
@@ -388,9 +403,7 @@ const participantsDe = (
         'bénéficiaire suivi',
         'bénéficiaires suivis',
       )} et ${nombre(anonymes, 'anonyme', 'anonymes')}`
-    : suivis.length > 0
-      ? nombre(suivis.length, 'bénéficiaire suivi', 'bénéficiaires suivis')
-      : nombre(anonymes, 'participant anonyme', 'participants anonymes')
+    : titreDUnSeulGenre(suivis.length, anonymes)
   return {
     titre,
     titreDesSuivis: lesDeux

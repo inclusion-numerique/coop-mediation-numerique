@@ -1,6 +1,7 @@
 import { prismaClient } from '@/configuration/prisma'
+import { MILLISECONDES_PAR_HEURE } from '@/libraries/date'
 
-const THROTTLE_MS = 60 * 60 * 1000 // 1 hour
+const DELAI_ENTRE_DEUX_ENREGISTREMENTS_DE_VISITE_EN_MS = MILLISECONDES_PAR_HEURE
 
 export const enregistrerLaDerniereVisite = ({
   userId,
@@ -9,7 +10,11 @@ export const enregistrerLaDerniereVisite = ({
   userId: string
   currentLastSeen: Date | null
 }) => {
-  if (currentLastSeen && Date.now() - currentLastSeen.getTime() < THROTTLE_MS) {
+  if (
+    currentLastSeen &&
+    Date.now() - currentLastSeen.getTime() <
+      DELAI_ENTRE_DEUX_ENREGISTREMENTS_DE_VISITE_EN_MS
+  ) {
     return
   }
 

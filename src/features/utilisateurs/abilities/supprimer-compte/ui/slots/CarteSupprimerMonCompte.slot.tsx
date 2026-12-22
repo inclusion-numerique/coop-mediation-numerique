@@ -1,7 +1,7 @@
 'use client'
 
 import Button from '@codegouvfr/react-dsfr/Button'
-import { createModal } from '@codegouvfr/react-dsfr/Modal'
+import { createModal, type ModalProps } from '@codegouvfr/react-dsfr/Modal'
 import { useIsModalOpen } from '@codegouvfr/react-dsfr/Modal/useIsModalOpen'
 import { useState, useTransition } from 'react'
 import { inject } from '@/libraries/nextjs/injection'
@@ -9,12 +9,35 @@ import { Card } from '@/libraries/ui/components'
 import { createToast } from '@/libraries/ui/toast'
 import { SE_DECONNECTER_KEY } from '../../action/se-deconnecter.key'
 import { SUPPRIMER_MON_COMPTE_ACTION_KEY } from '../../action/supprimer-compte.key'
+import { ConfirmationParOui } from '../components/ConfirmationParOui'
 import { SUPPRIMER_COMPTE_ECHECS } from '../labels/supprimer-compte-echecs.labels'
 
 const SuppressionModal = createModal({
   id: 'delete-profile-modal',
   isOpenedByDefault: false,
 })
+
+const boutonsDeSuppression = (
+  estConfirme: boolean,
+  enCours: boolean,
+  supprimer: () => void,
+): [
+  ModalProps.ActionAreaButtonProps,
+  ...ModalProps.ActionAreaButtonProps[],
+] => [
+  {
+    type: 'button',
+    children: 'Annuler',
+    onClick: SuppressionModal.close,
+  },
+  {
+    type: 'button',
+    children: 'Supprimer',
+    className: 'fr-btn--danger',
+    disabled: !estConfirme || enCours,
+    onClick: supprimer,
+  },
+]
 
 export const CarteSupprimerMonCompte = () => {
   const [enCours, demarrer] = useTransition()
@@ -25,7 +48,9 @@ export const CarteSupprimerMonCompte = () => {
 
   const supprimer = () =>
     demarrer(async () => {
-      if (!estConfirme) return
+      if (!estConfirme) {
+        return
+      }
 
       const resultat = await inject(SUPPRIMER_MON_COMPTE_ACTION_KEY)()
 
@@ -73,35 +98,17 @@ export const CarteSupprimerMonCompte = () => {
       </Card>
       <SuppressionModal.Component
         title="Supprimer le profil"
-        buttons={[
-          {
-            type: 'button',
-            children: 'Annuler',
-            onClick: SuppressionModal.close,
-          },
-          {
-            type: 'button',
-            children: 'Supprimer',
-            className: 'fr-btn--danger',
-            disabled: !estConfirme || enCours,
-            onClick: supprimer,
-          },
-        ]}
+        buttons={boutonsDeSuppression(estConfirme, enCours, supprimer)}
       >
         <p>
           Êtes-vous sûr de vouloir supprimer votre profil ? Cette action est
           irréversible et entraîne la suppression définitive de votre profil.
         </p>
-        <label className="fr-label" htmlFor="delete-profile-confirmation">
-          Écrivez “oui” dans le champ ci-dessous
-        </label>
-        <input
+        <ConfirmationParOui
           id="delete-profile-confirmation"
-          type="text"
-          value={confirmation}
-          onChange={(event) => setConfirmation(event.target.value)}
-          className="fr-input"
-          aria-label="Confirmation de suppression"
+          libelle={'Écrivez “oui” dans le champ ci-dessous'}
+          valeur={confirmation}
+          onChange={setConfirmation}
         />
       </SuppressionModal.Component>
     </>

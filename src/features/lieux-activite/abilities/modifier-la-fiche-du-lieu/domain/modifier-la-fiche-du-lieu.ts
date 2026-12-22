@@ -20,11 +20,13 @@ const verifierLaPublication = (
   modifie: Lieu,
   modification: ModificationLieu,
 ): Result<Lieu, EchecDeModifierLaFicheDuLieu> => {
-  if (laisseUnePublicationSansService(modifie, modification))
+  if (laisseUnePublicationSansService(modifie, modification)) {
     return failure(PublicationSansService(id))
+  }
 
-  if (laisseUnePublicationSansAdresse(modifie, modification))
+  if (laisseUnePublicationSansAdresse(modifie, modification)) {
     return failure(PublicationSansAdresse(id))
+  }
 
   return success(modifie)
 }
@@ -44,7 +46,9 @@ export const modifierLaFicheDuLieu =
   }): Promise<Result<SectionsEnregistrees, EchecDeModifierLaFicheDuLieu>> => {
     const fiche = await consulter(id)
 
-    if (fiche == null) return failure(FicheIntrouvable(id))
+    if (fiche == null) {
+      return failure(FicheIntrouvable(id))
+    }
 
     const verifie = verifierLaPublication(
       id,
@@ -52,7 +56,9 @@ export const modifierLaFicheDuLieu =
       modification,
     )
 
-    if (!verifie.success) return verifie
+    if (!verifie.success) {
+      return verifie
+    }
 
     const enregistree: SectionsEnregistrees = {
       _tag: 'Enregistree',

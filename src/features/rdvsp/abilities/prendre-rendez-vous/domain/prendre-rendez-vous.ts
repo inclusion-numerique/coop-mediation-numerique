@@ -76,7 +76,9 @@ const usagerDeLaDemande = (
 const STATUT_DU_REFUS_DE_L_EMAIL = 422
 
 const refusDe = (erreur: ErreurRdvApi, email: boolean): RefusDeMiseAJour => {
-  if (erreur._tag === 'AccesRefuse') return RefusDeMiseAJour('accesRefuse')
+  if (erreur._tag === 'AccesRefuse') {
+    return RefusDeMiseAJour('accesRefuse')
+  }
   return RefusDeMiseAJour(
     email &&
       // Stryker disable next-line ConditionalExpression: seule l'indisponibilité de l'API porte un statut HTTP
@@ -103,7 +105,9 @@ const envoyer = async ({
   readonly champs: ChampsAEnvoyer
   readonly email: boolean
 }): Promise<MiseAJourDeLUsager> => {
-  if (Object.keys(champs).length === 0) return { envoye: {}, refus: [] }
+  if (Object.keys(champs).length === 0) {
+    return { envoye: {}, refus: [] }
+  }
 
   const envoi = await modifierUsager(compte, usagerId, champs)
 
@@ -139,7 +143,9 @@ const mettreAJourLUsager = async ({
 }): Promise<MiseAJourDeLUsager> => {
   const reference = await usagerDeReference(usagerId)
 
-  if (reference === null) return { envoye: {}, refus: [] }
+  if (reference === null) {
+    return { envoye: {}, refus: [] }
+  }
 
   const champs = await champsAEnvoyer({
     beneficiaireId: beneficiaire.id,
@@ -148,8 +154,9 @@ const mettreAJourLUsager = async ({
     maintenant,
   })
 
-  if (!champs.success)
+  if (!champs.success) {
     return { envoye: {}, refus: [RefusDeMiseAJour('ficheIllisible')] }
+  }
 
   const sansLEmail = await envoyer({
     modifierUsager,
@@ -159,7 +166,9 @@ const mettreAJourLUsager = async ({
     email: false,
   })
 
-  if (sansLEmail.refus.length > 0) return sansLEmail
+  if (sansLEmail.refus.length > 0) {
+    return sansLEmail
+  }
 
   const avecLEmail = await envoyer({
     modifierUsager,
@@ -181,17 +190,29 @@ const demandePourBeneficiaire = (
   urlDossier: urlDossierBeneficiaire,
 })
 
-export const prendreRendezVous =
-  ({
+const beneficiaireVerifie = async (
+  {
     beneficiaireADemander,
-    compteDuMediateur,
-    creerDemandeRdv,
-    lierUsager,
-    urlDossierBeneficiaire,
-    usagerDeReference,
-    champsAEnvoyer,
-    modifierUsager,
-  }: PrendreRendezVousPorts) =>
+  }: Pick<PrendreRendezVousPorts, 'beneficiaireADemander'>,
+  {
+    mediateurId,
+    beneficiaireId,
+  }: {
+    readonly mediateurId: MediateurProprietaireId
+    readonly beneficiaireId: BeneficiaireCibleId
+  },
+) =>
+  verifierBeneficiaire({
+    beneficiaire: await beneficiaireADemander({
+      id: beneficiaireId,
+      mediateurId,
+    }),
+    mediateurId,
+    beneficiaireId,
+  })
+
+export const prendreRendezVous =
+  (ports: PrendreRendezVousPorts) =>
   async ({
     utilisateurId,
     mediateurId,
@@ -203,11 +224,7 @@ export const prendreRendezVous =
     readonly beneficiaireId: BeneficiaireCibleId
     readonly maintenant: Date
   }): Promise<Result<RendezVousDemande, EchecDePrendreRendezVous>> => {
-    const verifie = verifierBeneficiaire({
-      beneficiaire: await beneficiaireADemander({
-        id: beneficiaireId,
-        mediateurId,
-      }),
+    const verifie = await beneficiaireVerifie(ports, {
       mediateurId,
       beneficiaireId,
     })
@@ -216,7 +233,7 @@ export const prendreRendezVous =
       return verifie
     }
 
-    const compte = verifierCompte(await compteDuMediateur(utilisateurId))
+    const compte = verifierCompte(await ports.compteDuMediateur(utilisateurId))
 
     if (!compte.success) {
       return compte
@@ -226,9 +243,7 @@ export const prendreRendezVous =
       verifie.data.usagerId === null
         ? null
         : await mettreAJourLUsager({
-            usagerDeReference,
-            champsAEnvoyer,
-            modifierUsager,
+            ...ports,
             compte: compte.data,
             beneficiaire: verifie.data,
             usagerId: verifie.data.usagerId,
@@ -237,10 +252,10 @@ export const prendreRendezVous =
 
     const demande = demandePourBeneficiaire(
       verifie.data,
-      urlDossierBeneficiaire(beneficiaireId),
+      ports.urlDossierBeneficiaire(beneficiaireId),
     )
 
-    const creee = await creerDemandeRdv(compte.data, demande)
+    const creee = await ports.creerDemandeRdv(compte.data, demande)
 
     if (!creee.success) {
       return creee
@@ -251,7 +266,7 @@ export const prendreRendezVous =
       usagerId: creee.data.usagerId,
     }
 
-    await lierUsager(liaison)
+    await ports.lierUsager(liaison)
 
     return success({ demande, creee: creee.data, liaison, miseAJourDeLUsager })
   }

@@ -14,10 +14,12 @@ const REPONSES: ReadonlyMap<string, Feature> = new Map([
   ['20 Avenue de Ségur 75107', AVENUE_DE_SEGUR],
 ])
 
-export const geocoderPrecisementSimule = async ({
+export const geocoderPrecisementSimule = ({
   adresse,
   codeInsee,
 }: AdresseAGeocoder): Promise<AdresseGeocodee> => {
   const reponse = REPONSES.get(`${adresse} ${codeInsee}`)
-  return reponse === undefined ? null : banFeatureToAdresseBanData(reponse)
+  return Promise.resolve(
+    reponse === undefined ? null : banFeatureToAdresseBanData(reponse),
+  )
 }

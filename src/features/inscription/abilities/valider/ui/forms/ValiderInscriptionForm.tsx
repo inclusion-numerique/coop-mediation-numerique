@@ -26,6 +26,20 @@ import { VALIDER_ECHECS } from '../labels/valider-echecs.labels'
 
 const mesurerLInscription: Mesurer<MesureDeLInscription> = mesurer
 
+const OPTIONS_D_ACCEPTATION_DES_CGU = [
+  {
+    label: (
+      <span>
+        J’ai lu et j’accepte les{' '}
+        <a href="/cgu" className="fr-link" target="_blank" rel="noreferrer">
+          conditions générales d’utilisation du service
+        </a>
+      </span>
+    ),
+    value: true,
+  },
+]
+
 const ValiderInscriptionForm = ({
   mustAcceptCgu = false,
   canCancel = false,
@@ -68,7 +82,6 @@ const ValiderInscriptionForm = ({
 
   const isSubmitting = useSelector(form.store, (state) => state.isSubmitting)
   const isHydrated = useHydrated()
-
   const isPending = isSubmitting || !isHydrated
 
   return (
@@ -80,24 +93,7 @@ const ValiderInscriptionForm = ({
               <field.Checkbox
                 isPending={isPending}
                 isTiled={false}
-                options={[
-                  {
-                    label: (
-                      <span>
-                        J’ai lu et j’accepte les{' '}
-                        <a
-                          href="/cgu"
-                          className="fr-link"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          conditions générales d’utilisation du service
-                        </a>
-                      </span>
-                    ),
-                    value: true,
-                  },
-                ]}
+                options={OPTIONS_D_ACCEPTATION_DES_CGU}
               />
             )}
           </form.AppField>

@@ -2,7 +2,7 @@ import type { z } from 'zod'
 
 export type Schema = z.ZodType
 
-export interface Model<S extends z.ZodType> {
+export type Model<S extends z.ZodType> = {
   (input: z.input<S>): z.output<S>
   readonly schema: S
   // Forme totale du smart constructor : même schéma, même brand, mais rend

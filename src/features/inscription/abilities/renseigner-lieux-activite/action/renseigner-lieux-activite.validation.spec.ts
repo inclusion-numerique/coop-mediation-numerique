@@ -8,6 +8,8 @@ const lieu = {
   codePostal: '69001',
 }
 
+const MESSAGE_TECHNIQUE_DE_ZOD = /^(Too small|Too big|Invalid)/
+
 const avec = (champs: object) => ({ lieux: [{ ...lieu, ...champs }] })
 
 describe('RenseignerLieuxActiviteValidation', () => {
@@ -64,4 +66,20 @@ describe('RenseignerLieuxActiviteValidation', () => {
       false,
     )
   })
+
+  it.each([
+    ['sans lieu', { lieux: [] }],
+    ['sans liste de lieux', {}],
+    ['au nom vide', avec({ nom: '' })],
+    ['à l’adresse vide', avec({ adresse: '' })],
+    ['au SIRET de 13 chiffres', avec({ siret: '1300260320001' })],
+  ])(
+    'explique le refus d’une saisie %s dans les mots de la Coop',
+    (_, saisie) => {
+      expect(
+        RenseignerLieuxActiviteValidation.safeParse(saisie).error?.issues[0]
+          ?.message,
+      ).not.toMatch(MESSAGE_TECHNIQUE_DE_ZOD)
+    },
+  )
 })

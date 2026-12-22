@@ -1,6 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { makeBadge } from 'badge-maker'
 
+const CHAMPS_QUI_IDENTIFIENT_UNE_BRANCHE = 3
+const POURCENTAGE_DE_L_ENSEMBLE = 100
+const PRECISION_AU_DIXIEME = 10
+
 const [lcov, badge] = process.argv.slice(2)
 
 const champ = (ligne) => {
@@ -19,22 +23,28 @@ const LECTEURS = {
     FNA: (parties) => [parties.slice(2).join(','), passages(parties[1])],
   },
   branches: {
-    BRDA: (parties) => [parties.slice(0, 3).join(','), passages(parties[3])],
+    BRDA: (parties) => [
+      parties.slice(0, CHAMPS_QUI_IDENTIFIENT_UNE_BRANCHE).join(','),
+      passages(parties[CHAMPS_QUI_IDENTIFIENT_UNE_BRANCHE]),
+    ],
   },
 }
 
 const elementsDuFichier = (lecteurs) => (enregistrement) =>
-  enregistrement
-    .map(champ)
-    .filter(([cle]) => cle in lecteurs)
-    .map(([cle, valeur]) => lecteurs[cle](valeur.split(',')))
-    .reduce(
-      (acc, [element, passe]) => ({
-        ...acc,
-        [element]: (acc[element] ?? false) || passe > 0,
-      }),
-      {},
-    )
+  Object.fromEntries(
+    [
+      ...Map.groupBy(
+        enregistrement
+          .map(champ)
+          .filter(([cle]) => cle in lecteurs)
+          .map(([cle, valeur]) => lecteurs[cle](valeur.split(','))),
+        ([element]) => element,
+      ),
+    ].map(([element, passages]) => [
+      element,
+      passages.some(([, passe]) => passe > 0),
+    ]),
+  )
 
 const enregistrements = (await readFile(lcov, 'utf8'))
   .split('end_of_record')
@@ -61,7 +71,11 @@ const totaux = Object.fromEntries(
 )
 
 const taux = ({ couverts, total }) =>
-  total === 0 ? 100 : Math.round((couverts / total) * 1000) / 10
+  total === 0
+    ? POURCENTAGE_DE_L_ENSEMBLE
+    : Math.round(
+        (couverts / total) * POURCENTAGE_DE_L_ENSEMBLE * PRECISION_AU_DIXIEME,
+      ) / PRECISION_AU_DIXIEME
 
 const lignes = taux(totaux.lignes)
 

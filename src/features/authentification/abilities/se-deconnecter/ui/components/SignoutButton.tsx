@@ -18,7 +18,7 @@ const SignoutButton = ({
 } & ButtonProps.Common &
   ButtonProps.AsButton) => {
   const [isLoading, setIsLoading] = useState(false)
-  const onLogout = async () => {
+  const onLogout = () => {
     setIsLoading(true)
 
     const params = new URLSearchParams({ callbackUrl })

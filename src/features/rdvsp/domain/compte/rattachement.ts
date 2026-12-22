@@ -56,7 +56,9 @@ export const rattachementVers =
         ? success(null)
         : await restitution({ tientUnCompte })({ compte: compteDeLaCible })
 
-    if (!rendu.success) return rendu
+    if (!rendu.success) {
+      return rendu
+    }
 
     return success({
       agentId: compte.agentId,

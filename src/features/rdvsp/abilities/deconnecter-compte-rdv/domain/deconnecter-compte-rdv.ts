@@ -34,7 +34,9 @@ export const deconnecterCompteRdv =
   }): Promise<Result<CompteRdvDeconnecte, EchecDeDeconnecterCompteRdv>> => {
     const compte = await compteDeLUtilisateur(utilisateurId)
 
-    if (compte === null) return failure(CompteRdvIntrouvable(utilisateurId))
+    if (compte === null) {
+      return failure(CompteRdvIntrouvable(utilisateurId))
+    }
 
     const deconnecte = compteApresDeconnexion(compte, maintenant)
 

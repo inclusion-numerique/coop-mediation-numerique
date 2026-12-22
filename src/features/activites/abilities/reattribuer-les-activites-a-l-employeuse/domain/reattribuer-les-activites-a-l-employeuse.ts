@@ -61,8 +61,9 @@ export const reattribuerLesActivitesALEmployeuse =
       .flatMap((activite) => reattribuee(activite, employeuse))
       .filter(aChange)
 
-    if (reattribuees.length > 0)
+    if (reattribuees.length > 0) {
       await recalerLesActivites({ utilisateurId, recalees: reattribuees })
+    }
 
     return success({ reattribuees })
   }

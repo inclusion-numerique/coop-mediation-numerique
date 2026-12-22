@@ -20,7 +20,9 @@ export const SelectAllHeaderCell = ({
       checked={checked}
       onChange={onToggle}
       ref={(el) => {
-        if (el) el.indeterminate = indeterminate
+        if (el) {
+          el.indeterminate = indeterminate
+        }
       }}
     />
     <label className="fr-label" htmlFor="select-all-rows">

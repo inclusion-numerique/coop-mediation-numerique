@@ -59,7 +59,19 @@ import {
   reperageDeLInscription,
 } from './registre/fiche-du-registre.transfer'
 import { derniereModificationExterne } from './registre/modification-du-registre.transfer'
-import * as vocabulaire from './vocabulaire.transfer'
+import {
+  dispositifProgrammeNational,
+  formationLabel,
+  fraisACharge,
+  itinerance,
+  modaliteAcces,
+  modaliteAccompagnement,
+  priseEnChargeSpecifique,
+  publicSpecifiquementAdresse,
+  service,
+  traduites,
+  typologie,
+} from './vocabulaire.transfer'
 
 const toSitesWeb = (siteWeb: readonly string[]): readonly Url[] =>
   siteWeb.map(Url.safe).filter((url): url is Url => url != null)
@@ -98,7 +110,9 @@ const toAdresse = (row: LigneDuLieuCoop): Adresse | null => {
 
 const toLocalisation = (row: LigneDuLieuCoop): Localisation | null => {
   // Stryker disable next-line ConditionalExpression,LogicalOperator: Localisation.safe rend aussi null sans coordonnée
-  if (row.latitude == null || row.longitude == null) return null
+  if (row.latitude == null || row.longitude == null) {
+    return null
+  }
 
   const candidate = { latitude: row.latitude, longitude: row.longitude }
 
@@ -112,8 +126,9 @@ const toDerniereModificationCoop = (
   row: LigneDuLieuCoop,
 ): DerniereModification => {
   const source = nonVide(row.derniereModificationSource)
-  if (source != null)
+  if (source != null) {
     return ModifieParSource(row.modification, SourceCartographie(source))
+  }
 
   return row.derniereModificationParId == null
     ? ModificationInconnue(row.modification)
@@ -144,63 +159,45 @@ const toFiche = (row: LigneDuLieuCoop): Fiche => ({
   pivot: toPivot(row),
   adresse: toAdresse(row),
   localisation: toLocalisation(row),
-  typologies: Typologies(
-    vocabulaire.traduites(row.typologies, vocabulaire.typologie.versStandard),
-  ),
+  typologies: Typologies(traduites(row.typologies, typologie.versStandard)),
   contact: toContact(row),
   horaires: horairesDeLaSource(row.horaires),
   presentation: presentationSaisie(
     row.presentationResume,
     row.presentationDetail,
   ),
-  services: Services(
-    vocabulaire.traduites(row.services, vocabulaire.service.versStandard),
-  ),
+  services: Services(traduites(row.services, service.versStandard)),
   publicsSpecifiquementAdresses: PublicsSpecifiquementAdresses(
-    vocabulaire.traduites(
+    traduites(
       row.publicsSpecifiquementAdresses,
-      vocabulaire.publicSpecifiquementAdresse.versStandard,
+      publicSpecifiquementAdresse.versStandard,
     ),
   ),
   priseEnChargeSpecifique: PrisesEnChargeSpecifiques(
-    vocabulaire.traduites(
+    traduites(
       row.priseEnChargeSpecifique,
-      vocabulaire.priseEnChargeSpecifique.versStandard,
+      priseEnChargeSpecifique.versStandard,
     ),
   ),
   modalitesAcces: ModalitesAcces(
-    vocabulaire.traduites(
-      row.modalitesAcces,
-      vocabulaire.modaliteAcces.versStandard,
-    ),
+    traduites(row.modalitesAcces, modaliteAcces.versStandard),
   ),
   fraisACharge: FraisACharge(
-    vocabulaire.traduites(
-      row.fraisACharge,
-      vocabulaire.fraisACharge.versStandard,
-    ),
+    traduites(row.fraisACharge, fraisACharge.versStandard),
   ),
-  itinerance: Itinerances(
-    vocabulaire.traduites(row.itinerance, vocabulaire.itinerance.versStandard),
-  ),
+  itinerance: Itinerances(traduites(row.itinerance, itinerance.versStandard)),
   dispositifProgrammesNationaux: DispositifProgrammesNationaux(
-    vocabulaire.traduites(
+    traduites(
       row.dispositifProgrammesNationaux,
-      vocabulaire.dispositifProgrammeNational.versStandard,
+      dispositifProgrammeNational.versStandard,
     ),
   ),
   formationsLabels: FormationsLabels(
-    vocabulaire.traduites(
-      row.formationsLabels,
-      vocabulaire.formationLabel.versStandard,
-    ),
+    traduites(row.formationsLabels, formationLabel.versStandard),
   ),
   autresFormationsLabels: labelsLibres(row.autresFormationsLabels),
   modalitesAccompagnement: ModalitesAccompagnement(
-    vocabulaire.traduites(
-      row.modalitesAccompagnement,
-      vocabulaire.modaliteAccompagnement.versStandard,
-    ),
+    traduites(row.modalitesAccompagnement, modaliteAccompagnement.versStandard),
   ),
   ficheAccesLibre: siPresent(FicheAccesLibre.safe)(row.ficheAccesLibre),
   priseRdv: siPresent(Url.safe)(row.priseRdv),
@@ -345,42 +342,27 @@ export const lieuFromDomain = ({
   ficheAccesLibre: fiche.ficheAccesLibre,
   priseRdv: fiche.priseRdv,
   autresFormationsLabels: [...fiche.autresFormationsLabels],
-  typologies: vocabulaire.traduites(
-    fiche.typologies,
-    vocabulaire.typologie.versCoop,
-  ),
-  services: vocabulaire.traduites(fiche.services, vocabulaire.service.versCoop),
-  publicsSpecifiquementAdresses: vocabulaire.traduites(
+  typologies: traduites(fiche.typologies, typologie.versCoop),
+  services: traduites(fiche.services, service.versCoop),
+  publicsSpecifiquementAdresses: traduites(
     fiche.publicsSpecifiquementAdresses,
-    vocabulaire.publicSpecifiquementAdresse.versCoop,
+    publicSpecifiquementAdresse.versCoop,
   ),
-  priseEnChargeSpecifique: vocabulaire.traduites(
+  priseEnChargeSpecifique: traduites(
     fiche.priseEnChargeSpecifique,
-    vocabulaire.priseEnChargeSpecifique.versCoop,
+    priseEnChargeSpecifique.versCoop,
   ),
-  modalitesAcces: vocabulaire.traduites(
-    fiche.modalitesAcces,
-    vocabulaire.modaliteAcces.versCoop,
-  ),
-  fraisACharge: vocabulaire.traduites(
-    fiche.fraisACharge,
-    vocabulaire.fraisACharge.versCoop,
-  ),
-  itinerance: vocabulaire.traduites(
-    fiche.itinerance,
-    vocabulaire.itinerance.versCoop,
-  ),
-  dispositifProgrammesNationaux: vocabulaire.traduites(
+  modalitesAcces: traduites(fiche.modalitesAcces, modaliteAcces.versCoop),
+  fraisACharge: traduites(fiche.fraisACharge, fraisACharge.versCoop),
+  itinerance: traduites(fiche.itinerance, itinerance.versCoop),
+  dispositifProgrammesNationaux: traduites(
     fiche.dispositifProgrammesNationaux,
-    vocabulaire.dispositifProgrammeNational.versCoop,
+    dispositifProgrammeNational.versCoop,
   ),
-  formationsLabels: vocabulaire.traduites(
-    fiche.formationsLabels,
-    vocabulaire.formationLabel.versCoop,
-  ),
-  modalitesAccompagnement: vocabulaire.traduites(
+  formationsLabels: traduites(fiche.formationsLabels, formationLabel.versCoop),
+  modalitesAccompagnement: traduites(
     fiche.modalitesAccompagnement,
-    vocabulaire.modaliteAccompagnement.versCoop,
+    modaliteAccompagnement.versCoop,
   ),
   visiblePourCartographieNationale: estPublie(visibilite),
   nomUsage: identiteSirene.nomUsage,

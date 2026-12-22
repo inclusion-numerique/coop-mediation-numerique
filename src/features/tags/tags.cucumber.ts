@@ -222,7 +222,9 @@ After(async () => {
   const activiteCoordinationIds = vider(semes.activiteCoordinationIds)
   const employeuseIds = vider(semes.employeuseIds)
 
-  if (userIds.length === 0 && tagIds.length === 0) return
+  if (userIds.length === 0 && tagIds.length === 0) {
+    return
+  }
 
   const tagsConcernes = {
     OR: [

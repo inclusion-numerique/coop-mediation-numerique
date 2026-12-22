@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MILLISECONDES_PAR_JOUR } from '@/libraries/date'
 import { defineModel, type Model } from '@/libraries/model'
 import {
   type PalierInactivite,
@@ -74,10 +75,8 @@ export type CritereStatut =
   | { readonly _tag: 'Actif'; readonly activiteApres: Date }
   | { readonly _tag: 'Inactif'; readonly activite: Intervalle }
 
-const UN_JOUR = 24 * 60 * 60 * 1000
-
 const ilYA = (jours: number, maintenant: Date): Date =>
-  new Date(maintenant.getTime() - jours * UN_JOUR)
+  new Date(maintenant.getTime() - jours * MILLISECONDES_PAR_JOUR)
 
 const intervalleDuPalier = <P extends number>(
   paliers: readonly P[],
@@ -100,13 +99,16 @@ export const critereDuStatut = (
 ): CritereStatut => {
   const statut = statutDuFiltre(filtre)
 
-  if (statut._tag === 'Supprime') return { _tag: 'Supprime' }
-  if (statut._tag === 'Actif')
+  if (statut._tag === 'Supprime') {
+    return { _tag: 'Supprime' }
+  }
+  if (statut._tag === 'Actif') {
     return {
       _tag: 'Actif',
       activiteApres: ilYA(PREMIER_PALIER_D_INACTIVITE, maintenant),
     }
-  if (statut._tag === 'InscriptionEnCours')
+  }
+  if (statut._tag === 'InscriptionEnCours') {
     return {
       _tag: 'InscriptionEnCours',
       creation: intervalleDuPalier<PalierInscription>(
@@ -115,7 +117,8 @@ export const critereDuStatut = (
         maintenant,
       ),
     }
-  if (statut._tag === 'Nouveau')
+  }
+  if (statut._tag === 'Nouveau') {
     return {
       _tag: 'Nouveau',
       inscription: intervalleDuPalier<PalierNouveau>(
@@ -124,6 +127,7 @@ export const critereDuStatut = (
         maintenant,
       ),
     }
+  }
   return {
     _tag: 'Inactif',
     activite: intervalleDuPalier<PalierInactivite>(

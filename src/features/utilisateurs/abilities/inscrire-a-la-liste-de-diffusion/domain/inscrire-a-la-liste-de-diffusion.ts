@@ -21,8 +21,9 @@ export const inscrireALaListeDeDiffusion =
       contactAInscrire(await lireLInscritAInscrire(utilisateurId)),
     )
 
-    if (inscription._tag === 'ContactInscrit')
+    if (inscription._tag === 'ContactInscrit') {
       await importerLeContact(inscription.contact)
+    }
 
     return success(inscription)
   }

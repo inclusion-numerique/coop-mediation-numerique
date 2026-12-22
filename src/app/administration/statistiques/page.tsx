@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { rechercherLesLieuxNationauxAction } from '@/app/_actions/statistiques/rechercher-les-lieux-nationaux.action'
 import { rechercherLesTagsCollectifsAction } from '@/app/_actions/statistiques/rechercher-les-tags-collectifs.action'
 import { authenticateAdmin } from '@/configuration/authentification/serveur'
@@ -57,7 +58,7 @@ import {
   sectionActivites,
   sectionBeneficiaires,
   sectionGenerale,
-} from '@/features/statistiques/ui/slots/SectionsDesStatistiques.slot'
+} from '@/features/statistiques/ui/slots/sections-des-statistiques.slot'
 import { lireLesTagsCollectifs } from '@/features/tags/abilities/lire-les-tags-visibles/implementations/prisma/lire-les-tags-visibles.query'
 import { ActionBinder } from '@/libraries/nextjs/injection'
 
@@ -100,6 +101,63 @@ export const metadata = {
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
+const AVEC_LE_VOCABULAIRE_GENERIQUE = { wording: 'generique' } as const
+
+const sections = (
+  statistiques: Parameters<typeof statistiquesDesActivites.toutes>[0],
+) => ({
+  generale: sectionGenerale(
+    {
+      chiffresCles: <BlocDesChiffresCles totaux={statistiques.totalCounts} />,
+      graphique: <BlocDuGraphique periode={statistiques.periode} />,
+    },
+    AVEC_LE_VOCABULAIRE_GENERIQUE,
+  ),
+  activites: sectionActivites(
+    {
+      types: (
+        <BlocDesTypesDActivite
+          repartition={statistiques.repartition}
+          totaux={statistiques.totalCounts}
+        />
+      ),
+      thematiques: (
+        <BlocDesThematiques repartition={statistiques.repartition} />
+      ),
+      demarches: <BlocDesDemarches repartition={statistiques.repartition} />,
+      tags: <BlocDesTags tags={statistiques.tags} />,
+      materiels: <BlocDesMateriels repartition={statistiques.repartition} />,
+      canauxEtDurees: (
+        <BlocDesCanauxEtDurees repartition={statistiques.repartition} />
+      ),
+      lieux: null,
+      communes: null,
+    },
+    AVEC_LE_VOCABULAIRE_GENERIQUE,
+  ),
+  beneficiaires: sectionBeneficiaires(
+    {
+      profil: <BlocDuProfil profil={statistiques.profil} />,
+      communes: null,
+    },
+    AVEC_LE_VOCABULAIRE_GENERIQUE,
+  ),
+})
+
+const avecLesActions = (contenu: ReactNode) => (
+  <ActionBinder
+    bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
+    to={rechercherLesLieuxNationauxAction}
+  >
+    <ActionBinder
+      bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
+      to={rechercherLesTagsCollectifsAction}
+    >
+      {contenu}
+    </ActionBinder>
+  </ActionBinder>
+)
+
 const Page = async (props: {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) => {
@@ -120,72 +178,19 @@ const Page = async (props: {
     mediateurs: async () => [],
   })({ chemin: '/administration/statistiques', parametres }, valeurs)
 
-  return (
-    <ActionBinder
-      bind={RECHERCHER_LES_LIEUX_DES_ACTIVITES_KEY}
-      to={rechercherLesLieuxNationauxAction}
-    >
-      <ActionBinder
-        bind={RECHERCHER_DES_TAGS_DU_CRA_KEY}
-        to={rechercherLesTagsCollectifsAction}
-      >
-        <StatistiquesNationalesPage
-          barreDeFiltres={
-            <BarreDesStatistiques
-              barre={barre}
-              periode={{}}
-              coordinateur={false}
-              importsV1
-              actions={null}
-            />
-          }
-          generale={sectionGenerale(
-            {
-              chiffresCles: (
-                <BlocDesChiffresCles totaux={statistiques.totalCounts} />
-              ),
-              graphique: <BlocDuGraphique periode={statistiques.periode} />,
-            },
-            {
-              wording: 'generique',
-            },
-          )}
-          activites={sectionActivites(
-            {
-              types: (
-                <BlocDesTypesDActivite
-                  repartition={statistiques.repartition}
-                  totaux={statistiques.totalCounts}
-                />
-              ),
-              thematiques: (
-                <BlocDesThematiques repartition={statistiques.repartition} />
-              ),
-              demarches: (
-                <BlocDesDemarches repartition={statistiques.repartition} />
-              ),
-              tags: <BlocDesTags tags={statistiques.tags} />,
-              materiels: (
-                <BlocDesMateriels repartition={statistiques.repartition} />
-              ),
-              canauxEtDurees: (
-                <BlocDesCanauxEtDurees repartition={statistiques.repartition} />
-              ),
-              lieux: null,
-              communes: null,
-            },
-            { wording: 'generique' },
-          )}
-          beneficiaires={sectionBeneficiaires(
-            {
-              profil: <BlocDuProfil profil={statistiques.profil} />,
-              communes: null,
-            },
-            { wording: 'generique' },
-          )}
+  return avecLesActions(
+    <StatistiquesNationalesPage
+      barreDeFiltres={
+        <BarreDesStatistiques
+          barre={barre}
+          periode={{}}
+          coordinateur={false}
+          importsV1
+          actions={null}
         />
-      </ActionBinder>
-    </ActionBinder>
+      }
+      {...sections(statistiques)}
+    />,
   )
 }
 

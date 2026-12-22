@@ -1,15 +1,10 @@
 'use client'
 
-import Notice from '@codegouvfr/react-dsfr/Notice'
-import { useRouter } from 'next/navigation'
-import { useState } from 'react'
 import { formatDate } from '@/libraries/date'
-import { inject } from '@/libraries/nextjs/injection'
-import { createToast } from '@/libraries/ui/toast'
 import { buttonLoadingClassname } from '@/libraries/ui/utils'
-import { RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY } from '../../action/retirer-un-mediateur-du-lieu.key'
+import { ConfirmationDuRetrait } from '../components/ConfirmationDuRetrait'
 import { ModaleDeRetraitDynamique } from '../components/ModaleDeRetraitDynamique'
-import { RETIRER_UN_MEDIATEUR_DU_LIEU_ECHECS } from '../labels/retirer-un-mediateur-du-lieu-echecs.labels'
+import { useRetraitDuLieu } from '../hooks/use-retrait-du-lieu'
 
 const ModaleDeRetrait = () => {
   const {
@@ -21,39 +16,15 @@ const ModaleDeRetrait = () => {
     variant,
   } = ModaleDeRetraitDynamique.useState()
 
-  const router = useRouter()
-  const [isPending, setIsPending] = useState(false)
-
-  const handleConfirm = async () => {
-    if (isPending) return
-
-    setIsPending(true)
-    const resultat = await inject(RETIRER_UN_MEDIATEUR_DU_LIEU_ACTION_KEY)({
-      mediateurId,
-      lieuId: structureId,
-    })
-    setIsPending(false)
-
-    if (!resultat.success) {
-      createToast({
-        priority: 'error',
-        message: RETIRER_UN_MEDIATEUR_DU_LIEU_ECHECS[resultat.error.code],
-      })
-      return
-    }
-
-    ModaleDeRetraitDynamique.close()
-
-    createToast({
-      priority: 'success',
-      message:
-        variant === 'mediateur'
-          ? `${mediateurDisplayName} a bien été retiré du lieu ${structureNom}.`
-          : `${structureNom} a bien été retiré de votre liste de lieux d’activité.`,
-    })
-
-    router.refresh()
-  }
+  const { isPending, handleConfirm } = useRetraitDuLieu({
+    mediateurId,
+    lieuId: structureId,
+    confirmation:
+      variant === 'mediateur'
+        ? `${mediateurDisplayName} a bien été retiré du lieu ${structureNom}.`
+        : `${structureNom} a bien été retiré de votre liste de lieux d’activité.`,
+    fermer: () => ModaleDeRetraitDynamique.close(),
+  })
 
   const formattedDate = derniereActiviteDate
     ? formatDate(new Date(derniereActiviteDate), 'dd.MM.yyyy')
@@ -85,40 +56,11 @@ const ModaleDeRetrait = () => {
         },
       ]}
     >
-      <p className="fr-mb-4v">
-        {variant === 'mediateur' ? (
-          <>
-            Êtes-vous sûr que {mediateurDisplayName} ne travaille plus dans ce
-            lieu ? Il sera notifié par email que vous l'avez retiré de ce lieu
-            d’activité.
-          </>
-        ) : (
-          <>
-            Êtes-vous sûr de vouloir retirer ce lieu de votre liste de lieux
-            d’activité ?
-          </>
-        )}
-      </p>
-      {variant === 'mediateur' && (
-        <Notice
-          className="fr-notice--info fr-notice--flex fr-align-items-center fr-my-4v"
-          title={
-            <span className="fr-text-default--grey fr-text--regular">
-              {formattedDate ? (
-                <>
-                  Date de la dernière activité enregistrée par{' '}
-                  {mediateurDisplayName} sur ce lieu&nbsp;: {formattedDate}
-                </>
-              ) : (
-                <>
-                  Aucune activité enregistrée par {mediateurDisplayName} sur ce
-                  lieu
-                </>
-              )}
-            </span>
-          }
-        />
-      )}
+      <ConfirmationDuRetrait
+        variant={variant}
+        mediateurDisplayName={mediateurDisplayName}
+        formattedDate={formattedDate}
+      />
     </ModaleDeRetraitDynamique.Component>
   )
 }

@@ -30,7 +30,9 @@ const toBeneficiaireAImporter = (
   const prenom = Prenom.schema.safeParse(row.values.prenom)
   const nom = Nom.schema.safeParse(row.values.nom)
 
-  if (!prenom.success || !nom.success) return null
+  if (!(prenom.success && nom.success)) {
+    return null
+  }
 
   return {
     prenom: prenom.data,

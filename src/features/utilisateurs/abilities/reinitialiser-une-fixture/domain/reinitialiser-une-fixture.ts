@@ -29,10 +29,13 @@ export const reinitialiserUneFixture =
     readonly utilisateurId: UtilisateurId | null
     readonly demonstration: Demonstration
   }): Promise<Result<FixtureReinitialisee, EchecDeReinitialiserUneFixture>> => {
-    if (utilisateurId === null) return failure(UtilisateurIntrouvable())
+    if (utilisateurId === null) {
+      return failure(UtilisateurIntrouvable())
+    }
 
-    if (!estUneFixture(await lireLeMarquageFixture(utilisateurId)))
+    if (!estUneFixture(await lireLeMarquageFixture(utilisateurId))) {
       return failure(CompteNonFixture())
+    }
 
     return success({
       utilisateurId,

@@ -4,6 +4,7 @@ import { useStore } from '@tanstack/react-form'
 import { EditCardTanStack } from '@/libraries/formulaire/form-components'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { InformationsPratiquesSaisie } from '../../../action/modifier-la-fiche-du-lieu.validation'
+import { InformationsPratiquesEditionFields } from '../../forms/InformationsPratiquesEditionFields'
 import {
   type InformationsPratiquesFormData,
   informationsPratiquesFormOptions,
@@ -11,9 +12,19 @@ import {
 import type { EnregistrerUneSection } from '../../hooks/use-enregistrement-de-section'
 import { useEnregistrementDeSection } from '../../hooks/use-enregistrement-de-section'
 import type { InformationsPratiquesAffichees } from '../../presenters/informations-pratiques.presenter'
-import { ChampsHoraires } from '../ChampsHoraires'
 import { EtatVide } from '../EtatVide'
 import { VueInformationsPratiques } from '../vues/VueInformationsPratiques'
+
+const valeursDeLaSection = (
+  informationsPratiques: InformationsPratiquesAffichees,
+): InformationsPratiquesFormData => ({
+  section: 'InformationsPratiques',
+  siteWeb: informationsPratiques.siteWeb,
+  ficheAccesLibre: informationsPratiques.ficheAccesLibre,
+  priseRdv: informationsPratiques.priseRdv,
+  openingHours: informationsPratiques.openingHours,
+  horairesComment: informationsPratiques.horairesComment,
+})
 
 export const SectionInformationsPratiques = ({
   id,
@@ -29,14 +40,7 @@ export const SectionInformationsPratiques = ({
     enregistrer,
   )
 
-  const defaultValues: InformationsPratiquesFormData = {
-    section: 'InformationsPratiques',
-    siteWeb: informationsPratiques.siteWeb,
-    ficheAccesLibre: informationsPratiques.ficheAccesLibre,
-    priseRdv: informationsPratiques.priseRdv,
-    openingHours: informationsPratiques.openingHours,
-    horairesComment: informationsPratiques.horairesComment,
-  }
+  const defaultValues = valeursDeLaSection(informationsPratiques)
 
   const form = useAppForm({
     ...informationsPratiquesFormOptions,
@@ -62,51 +66,7 @@ export const SectionInformationsPratiques = ({
         <EtatVide titre="Ajoutez les informations pratiques pour aider les personnes à se rendre dans ce lieu." />
       }
       edition={
-        <>
-          <form.AppField name="siteWeb">
-            {(field) => (
-              <field.Input
-                label="Site internet"
-                hintText="Plusieurs adresses peuvent être séparées par « | »"
-                isPending={isPending}
-              />
-            )}
-          </form.AppField>
-          <fieldset className="fr-fieldset--neutre fr-mt-4v">
-            <legend className="fr-text--regular fr-mb-2w">
-              Horaires d’ouverture
-            </legend>
-            <form.AppForm>
-              <ChampsHoraires form={form} isPending={isPending} />
-            </form.AppForm>
-          </fieldset>
-          <form.AppField name="horairesComment">
-            {(field) => (
-              <field.Input
-                label="Précision sur les horaires"
-                hintText="Par exemple : fermé les jours fériés"
-                isPending={isPending}
-              />
-            )}
-          </form.AppField>
-          <form.AppField name="ficheAccesLibre">
-            {(field) => (
-              <field.Input
-                label="Fiche Acceslibre"
-                hintText="https://acceslibre.beta.gouv.fr/..."
-                isPending={isPending}
-              />
-            )}
-          </form.AppField>
-          <form.AppField name="priseRdv">
-            {(field) => (
-              <field.Input
-                label="Prise de rendez-vous en ligne"
-                isPending={isPending}
-              />
-            )}
-          </form.AppField>
-        </>
+        <InformationsPratiquesEditionFields form={form} isPending={isPending} />
       }
       view={
         <VueInformationsPratiques

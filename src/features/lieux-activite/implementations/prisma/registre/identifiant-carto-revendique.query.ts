@@ -9,7 +9,9 @@ export const identifiantCartoRevendique = async (
 ): Promise<string | null> => {
   const identifiant = identifiantCarto(lieu)
 
-  if (identifiant == null) return null
+  if (identifiant == null) {
+    return null
+  }
 
   const porteur = await transaction.lieuInclusionRegistreMain.findUnique({
     where: { structureCartographieNationaleId: identifiant },

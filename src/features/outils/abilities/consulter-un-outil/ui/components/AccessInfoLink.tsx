@@ -6,6 +6,23 @@ import type {
   InformationDAcces,
 } from '../labels/fiches/fiche-outil.labels'
 
+const LienDAcces = ({ info }: { info: InformationDAcces }) =>
+  info.link.startsWith('http') ? (
+    <a
+      className="fr-link"
+      target="_blank"
+      rel="noreferrer"
+      title={`${info.label} - nouvel onglet`}
+      href={info.link}
+    >
+      {info.label}
+    </a>
+  ) : (
+    <Link className="fr-link" href={routeConstruite(info.link)}>
+      {info.label} <span className="ri-arrow-right-line" aria-hidden />
+    </Link>
+  )
+
 export const AccessInfoLink = ({
   illustration,
   icon,
@@ -26,20 +43,6 @@ export const AccessInfoLink = ({
     )}
     <p className="fr-text fr-mb-4v">{how}</p>
 
-    {info?.link.startsWith('http') ? (
-      <a
-        className="fr-link"
-        target="_blank"
-        rel="noreferrer"
-        title={`${info.label} - nouvel onglet`}
-        href={info.link}
-      >
-        {info.label}
-      </a>
-    ) : info ? (
-      <Link className="fr-link" href={routeConstruite(info.link)}>
-        {info.label} <span className="ri-arrow-right-line" aria-hidden />
-      </Link>
-    ) : null}
+    {info ? <LienDAcces info={info} /> : null}
   </div>
 )

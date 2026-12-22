@@ -18,7 +18,9 @@ export const MesureDesEtapes = () => {
   useEffect(() => {
     const etape = etapeFranchie({ precedent: precedent.current, courant })
     precedent.current = courant
-    if (etape !== null) mesurerLInscription(mesureDeLEtape(etape))
+    if (etape !== null) {
+      mesurerLInscription(mesureDeLEtape(etape))
+    }
   }, [courant])
 
   return null

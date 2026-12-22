@@ -52,20 +52,25 @@ export const reconnaitreLeLieu =
   }): Promise<LieuConnu | null> => {
     const endroit = endroitDe(aReconnaitre)
 
-    if (endroit === null) return null
+    if (endroit === null) {
+      return null
+    }
 
     const correle = correler(
       tenantCompteDesPrevus(await lieuxAuMemeEndroit(endroit), prevus, endroit),
       aReconnaitre,
     )
 
-    if (correle === null) return null
+    if (correle === null) {
+      return null
+    }
 
-    if (correle.suppression === null)
+    if (correle.suppression === null) {
       return {
         _tag: estPrevu(prevus, correle.id) ? 'LieuPrevu' : 'LieuActif',
         id: correle.id,
       }
+    }
 
     return correle.forte ? { _tag: 'LieuARelever', id: correle.id } : null
   }

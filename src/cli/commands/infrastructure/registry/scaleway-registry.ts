@@ -1,4 +1,4 @@
-import axios, { type AxiosInstance } from 'axios'
+import axios, { type AxiosInstance, HttpStatusCode } from 'axios'
 import { environnementOutillage } from '@/configuration/environnement/serveur'
 import { projectSlug } from '@/configuration/projet'
 import type { RegistryImage, RegistryTag } from './registry-retention'
@@ -90,13 +90,16 @@ export const listImageTags = async (
 }
 
 const alreadyGone = (error: unknown): boolean =>
-  axios.isAxiosError(error) && error.response?.status === 404
+  axios.isAxiosError(error) &&
+  error.response?.status === HttpStatusCode.NotFound
 
 const ignoringAlreadyGone = (deletion: Promise<unknown>): Promise<void> =>
   deletion.then(
     () => undefined,
     (error: unknown) => {
-      if (alreadyGone(error)) return
+      if (alreadyGone(error)) {
+        return
+      }
       throw error
     },
   )

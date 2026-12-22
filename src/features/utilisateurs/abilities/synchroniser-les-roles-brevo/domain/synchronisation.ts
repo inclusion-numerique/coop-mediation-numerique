@@ -19,20 +19,17 @@ export type ContactsASynchroniser = {
 
 export const contactsASynchroniser = (
   inscrits: readonly InscritDeLaListe[],
-): ContactsASynchroniser =>
-  inscrits.map(contactASynchroniser).reduce<ContactsASynchroniser>(
-    (partition, contact) =>
-      contact._tag === 'AImporter'
-        ? {
-            ...partition,
-            aImporter: [...partition.aImporter, contact.contact],
-          }
-        : {
-            ...partition,
-            aRetirer: [...partition.aRetirer, contact.courriel],
-          },
-    { aImporter: [], aRetirer: [] },
-  )
+): ContactsASynchroniser => {
+  const contacts = inscrits.map(contactASynchroniser)
+  return {
+    aImporter: contacts.flatMap((contact) =>
+      contact._tag === 'AImporter' ? [contact.contact] : [],
+    ),
+    aRetirer: contacts.flatMap((contact) =>
+      contact._tag === 'ARetirer' ? [contact.courriel] : [],
+    ),
+  }
+}
 
 export type EchecDeLot =
   | {

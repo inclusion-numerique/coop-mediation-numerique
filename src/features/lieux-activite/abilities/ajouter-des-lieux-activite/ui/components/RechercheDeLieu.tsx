@@ -1,4 +1,5 @@
 import Button from '@codegouvfr/react-dsfr/Button'
+import type { ReactNode } from 'react'
 import type { SuggestionAffichee } from '@/features/lieux-activite/abilities/ajouter-des-lieux-activite/ui/presenters/suggestion-de-lieu.presenter'
 import type { ComboBoxProps } from '@/libraries/formulaire/fields-components'
 import { Input } from '@/libraries/formulaire/fields-components'
@@ -8,10 +9,51 @@ import {
   type RechercheLieuAAjouter,
   rechercheMinimum,
 } from '../forms/LieuAAjouterComboBox'
+import { BoutonCreerUnLieu } from './BoutonCreerUnLieu'
 
 type RenduDuComboBox = Parameters<
   ComboBoxProps<SuggestionAffichee, RechercheLieuAAjouter>['children']
 >[0]
+
+const echecDeLaRecherche = (enEchec: boolean) =>
+  enEchec ? (
+    <p className="fr-text--sm fr-text-default--error fr-mb-0">
+      La recherche n’a pas abouti, veuillez réessayer.
+    </p>
+  ) : null
+
+const etatDeLaRecherche = ({
+  recherche,
+  enCours,
+  enEchec,
+  nombreDeResultats,
+}: {
+  recherche: string
+  enCours: boolean
+  enEchec: boolean
+  nombreDeResultats: number
+}) => {
+  const rechercheFaite = !enCours && recherche.trim().length >= rechercheMinimum
+  const rechercheAboutie = rechercheFaite && nombreDeResultats === 0
+
+  return {
+    rechercheFaite,
+    sansResultat: rechercheAboutie && !enEchec,
+    rechercheEnEchec: rechercheAboutie && enEchec,
+  }
+}
+
+const issueDeLaRecherche = (nonAffiches: number, boutonCreer: ReactNode) => (
+  <div>
+    {nonAffiches > 0 && (
+      <p className="fr-text--sm fr-text-mention--grey fr-mb-2v">
+        Précisez votre recherche : {nonAffiches} structures ne sont pas
+        affichées.
+      </p>
+    )}
+    {boutonCreer}
+  </div>
+)
 
 export const RechercheDeLieu = ({
   isPending,
@@ -33,35 +75,24 @@ export const RechercheDeLieu = ({
     enEchec = false,
     nonAffiches = 0,
   } = payload
-  const rechercheFaite = !enCours && recherche.trim().length >= rechercheMinimum
-  const rechercheAboutie = rechercheFaite && optionsProps.items.length === 0
-  const sansResultat = rechercheAboutie && !enEchec
-  const rechercheEnEchec = rechercheAboutie && enEchec
+  const { rechercheFaite, sansResultat, rechercheEnEchec } = etatDeLaRecherche({
+    recherche,
+    enCours,
+    enEchec,
+    nombreDeResultats: optionsProps.items.length,
+  })
 
   const boutonCreer = (
-    <Button
-      type="button"
-      priority="secondary"
-      className="fr-width-full fr-justify-content-center fr-mb-0"
-      disabled={isPending}
-      onClick={() => onCreer(recherche)}
-    >
-      Créer un lieu d’activité
-    </Button>
+    <BoutonCreerUnLieu
+      isPending={isPending}
+      onCreer={() => onCreer(recherche)}
+    />
   )
 
   const issue =
-    rechercheFaite && optionsProps.items.length > 0 ? (
-      <div>
-        {nonAffiches > 0 && (
-          <p className="fr-text--sm fr-text-mention--grey fr-mb-2v">
-            Précisez votre recherche : {nonAffiches} structures ne sont pas
-            affichées.
-          </p>
-        )}
-        {boutonCreer}
-      </div>
-    ) : null
+    rechercheFaite && optionsProps.items.length > 0
+      ? issueDeLaRecherche(nonAffiches, boutonCreer)
+      : null
 
   const proposition = sansResultat ? (
     <div>
@@ -70,11 +101,9 @@ export const RechercheDeLieu = ({
       </p>
       {boutonCreer}
     </div>
-  ) : rechercheEnEchec ? (
-    <p className="fr-text--sm fr-text-default--error fr-mb-0">
-      La recherche n’a pas abouti, veuillez réessayer.
-    </p>
-  ) : null
+  ) : (
+    echecDeLaRecherche(rechercheEnEchec)
+  )
 
   return (
     <>

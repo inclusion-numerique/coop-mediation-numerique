@@ -42,10 +42,13 @@ export const fusionnerDesComptesAction = actionBuilder(
         cibleId: UtilisateurId.safe(input.cibleId),
         maintenant: new Date(),
       })
-      if (!resultat.success) return resultat
+      if (!resultat.success) {
+        return resultat
+      }
       const { retraitDeLaSource } = resultat.data
-      if (retraitDeLaSource._tag === 'NonRetire')
+      if (retraitDeLaSource._tag === 'NonRetire') {
         signaler(retraitDeLaSource.echec.cause)
+      }
       return success(undefined)
     }),
   )

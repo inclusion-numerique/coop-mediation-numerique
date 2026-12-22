@@ -90,7 +90,7 @@ export const Options = <T,>({
   )
 
   useEffect(() => {
-    if (!anchorRef?.current || !isOpen) {
+    if (!(anchorRef?.current && isOpen)) {
       setPosition(null)
       return
     }
@@ -130,15 +130,20 @@ export const Options = <T,>({
 
   useEffect(() => {
     const groupe = propositions.current
-    if (groupe === null || !isOpen) return
+    if (groupe === null || !isOpen) {
+      return
+    }
 
     const fermerEnSortant = ({ relatedTarget }: FocusEvent) => {
-      if (relatedTarget instanceof Node && groupe.contains(relatedTarget))
+      if (relatedTarget instanceof Node && groupe.contains(relatedTarget)) {
         return
+      }
       fermer?.()
     }
     const revenirAuChamp = ({ key }: KeyboardEvent) => {
-      if (key !== 'Escape') return
+      if (key !== 'Escape') {
+        return
+      }
       document
         .querySelector<HTMLInputElement>(`[aria-controls="${listeId}"]`)
         ?.focus()
