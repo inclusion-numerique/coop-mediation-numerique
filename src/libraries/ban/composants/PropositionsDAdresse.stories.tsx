@@ -3,7 +3,11 @@ import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
 import { useAppForm } from '@/libraries/formulaire/hooks'
 import { provide } from '@/libraries/nextjs/injection'
-import { serviceDAdresseEnPanne, serviceDAdresseQuiTrouve } from '../temoin'
+import {
+  serviceDAdresseEnPanne,
+  serviceDAdresseQuiNeTrouveRien,
+  serviceDAdresseQuiTrouve,
+} from '../temoin'
 import {
   type Commune,
   CommuneComboBox,
@@ -93,6 +97,17 @@ export const ServiceIndisponibleApresLaSortie: Story = {
     await expect(
       await canvas.findByText(/le texte saisi ne sera pas enregistré/),
     ).toBeVisible()
+  },
+}
+
+export const AucunResultat: Story = {
+  name: 'Une recherche sans résultat est annoncée',
+  tags: ['interaction'],
+  beforeEach: serviceDAdresseQuiNeTrouveRien,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(await canvas.findByRole('combobox'), 'zzzz')
+
+    await expect(await canvas.findByText('Aucun résultat')).toBeInTheDocument()
   },
 }
 

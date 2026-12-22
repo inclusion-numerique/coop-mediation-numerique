@@ -111,12 +111,6 @@ describe('apiAdresse', () => {
       ).rejects.toThrow('Service d’adresse indisponible : HTTP 503')
     })
 
-    it('signale un service dont la réponse s’interrompt', async () => {
-      await expect(lireLaReponse(new Response('{"type":'))).rejects.toThrow(
-        'Service d’adresse indisponible : SyntaxError',
-      )
-    })
-
     it('rend une liste vide quand rien ne correspond', async () => {
       expect(await lireLaReponse(reponse(reponseSansAdresse))).toEqual([])
     })

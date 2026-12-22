@@ -104,17 +104,12 @@ export const urlDeRecherche = (
   return url
 }
 
-const enIndisponibilite = (erreur: unknown): Promise<never> =>
-  Promise.reject(new AdresseIndisponible(String(erreur)))
-
 export const lireLaReponse = async (response: Response): Promise<Feature[]> => {
   if (!response.ok) {
     throw new AdresseIndisponible(`HTTP ${response.status}`)
   }
 
-  const body = featureCollectionSchema.safeParse(
-    await response.json().catch(enIndisponibilite),
-  )
+  const body = featureCollectionSchema.safeParse(await response.json())
 
   if (!body.success) {
     throw new AdresseIndisponible('réponse illisible')
@@ -135,7 +130,8 @@ export const searchAdresses = async (
   }
 
   const response = await recuperer(urlDeRecherche(requete, options)).catch(
-    enIndisponibilite,
+    (erreur: unknown) =>
+      Promise.reject(new AdresseIndisponible(String(erreur))),
   )
 
   return lireLaReponse(response)

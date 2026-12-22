@@ -94,7 +94,7 @@ export const ComboBox = <TItem, TPayload extends object>({
 }: ComboBoxProps<TItem, TPayload>) => {
   const [{ items: suggestions, payload }, setEtat] = useState<
     EtatDesSuggestions<TItem, Partial<TPayload>>
-  >({ saisie: '', items: defaultItems, payload: {} })
+  >({ demande: null, items: defaultItems, payload: {} })
 
   const items = suggestions.filter(proposable)
   const descriptionId = useId()
@@ -128,15 +128,16 @@ export const ComboBox = <TItem, TPayload extends object>({
       if (CHANGEMENTS_PAR_SELECTION.has(type)) {
         return
       }
+      const demande = { saisie: inputValue }
       setEtat(
         saisieEnCours<TItem, Partial<TPayload>>(
-          inputValue,
+          demande,
           beforeLoadSuggestions?.(inputValue),
         ),
       )
       const reponse = await loadSuggestions(inputValue)
       setEtat(
-        reponseRecue<TItem, Partial<TPayload>>(inputValue, {
+        reponseRecue<TItem, Partial<TPayload>>(demande, {
           items: reponse.items,
           payload: reponse,
         }),

@@ -37,7 +37,7 @@ export const PropositionsDAdresse = <T,>({
   return (
     <>
       <Options {...options} showEmpty={indisponible !== undefined}>
-        {indisponible !== undefined && (
+        {indisponible === undefined ? null : (
           <p className="fr-mb-0">{SERVICE_ADRESSE_INDISPONIBLE}</p>
         )}
       </Options>

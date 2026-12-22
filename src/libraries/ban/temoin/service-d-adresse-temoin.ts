@@ -1,4 +1,7 @@
-import { reponseAdresseTrouvee } from '../reponses-de-l-api-adresse'
+import {
+  reponseAdresseTrouvee,
+  reponseSansAdresse,
+} from '../reponses-de-l-api-adresse'
 
 const SERVICE_D_ADRESSE = 'data.geopf.fr'
 
@@ -20,6 +23,10 @@ const quiRepond = (reponse: () => Response) => () => {
 
 export const serviceDAdresseQuiTrouve = quiRepond(() =>
   Response.json(reponseAdresseTrouvee),
+)
+
+export const serviceDAdresseQuiNeTrouveRien = quiRepond(() =>
+  Response.json(reponseSansAdresse),
 )
 
 export const serviceDAdresseEnPanne = quiRepond(() =>
