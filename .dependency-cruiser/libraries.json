@@ -38,7 +38,7 @@
     "telephone"
   ],
   "libraries/navigateur": ["ui"],
-  "libraries/nextjs": ["chemin-interne", "etat-d-url", "ui"],
+  "libraries/nextjs": ["ban", "chemin-interne", "etat-d-url", "ui"],
   "libraries/nombre": ["data-table", "proportions"],
   "libraries/pictograms": ["formulaire"],
   "libraries/pluriel": ["ui"],
@@ -67,6 +67,7 @@
   "piqure": ["nextjs"],
   "radix-ui": ["ui"],
   "react": [
+    "ban",
     "data-table",
     "departement",
     "emails",

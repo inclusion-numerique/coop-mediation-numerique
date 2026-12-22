@@ -21,3 +21,10 @@ const quiRepond = (reponse: () => Response) => () => {
 export const serviceDAdresseQuiTrouve = quiRepond(() =>
   Response.json(reponseAdresseTrouvee),
 )
+
+export const serviceDAdresseEnPanne = quiRepond(() =>
+  Response.json(
+    { code: 504, message: 'The request is taking too long to complete' },
+    { status: 504 },
+  ),
+)

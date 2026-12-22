@@ -8,7 +8,11 @@ import { terminerLUsurpationAction } from '@/app/_actions/utilisateurs/terminer-
 import { Display, DsfrProvider } from '@/configuration/dsfr'
 import { DsfrHead, getHtmlAttributes } from '@/configuration/dsfr/serveur'
 import { estMain, projectTitle } from '@/configuration/projet'
-import { LierLaMesure, Matomo } from '@/configuration/telemetry'
+import {
+  LierLaMesure,
+  LierLeSignaleur,
+  Matomo,
+} from '@/configuration/telemetry'
 import { EnvInformation } from '@/features/navigation/ui/slots/EnvInformation.slot'
 import { TERMINER_L_USURPATION_ACTION_KEY } from '@/features/utilisateurs/abilities/terminer-l-usurpation/action/terminer-l-usurpation.key'
 import { ActionBinder } from '@/libraries/nextjs/injection'
@@ -44,7 +48,9 @@ const RootLayout = ({ children }: PropsWithChildren) => (
             bind={TERMINER_L_USURPATION_ACTION_KEY}
             to={terminerLUsurpationAction}
           >
-            <NuqsAdapter>{children}</NuqsAdapter>
+            <LierLeSignaleur>
+              <NuqsAdapter>{children}</NuqsAdapter>
+            </LierLeSignaleur>
           </ActionBinder>
         </LierLaMesure>
         <RendreLeFocus />

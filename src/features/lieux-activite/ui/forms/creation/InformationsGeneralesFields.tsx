@@ -5,6 +5,7 @@ import { libelleDeTypologie } from '@/features/lieux-activite/ui/labels/typologi
 import {
   AdresseBanComboBox,
   AdresseBanOptions,
+  PropositionsDAdresse,
 } from '@/libraries/ban/composants'
 import { withForm } from '@/libraries/formulaire/hooks'
 import { RedAsterisk, RequiredFieldsDisclaimer } from '@/libraries/ui/form'
@@ -42,6 +43,7 @@ export const InformationsGeneralesFields = withForm({
               <ChampDeRecherche
                 rendu={rendu}
                 options={AdresseBanOptions}
+                propositions={PropositionsDAdresse}
                 desactive={isPending}
                 effacable={field.state.value != null && !isPending}
                 titreDuVidage="Vider l’adresse"
