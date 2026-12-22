@@ -15,13 +15,17 @@ export const lireLesEmployeusesDuSiret: LireLesEmployeusesDuSiret = async (
       id: true,
       denominationAntenne: true,
       denominationSirene: true,
+      deletedAt: true,
     },
     orderBy: { id: 'asc' },
   })
 
-  return lignes.map(({ id, denominationAntenne, denominationSirene }) => ({
-    id: EmployeuseId(id),
-    denominationAntenne: denominationLue(denominationAntenne),
-    denominationSirene: denominationLue(denominationSirene),
-  }))
+  return lignes.map(
+    ({ id, denominationAntenne, denominationSirene, deletedAt }) => ({
+      _tag: deletedAt === null ? 'Active' : 'Supprimee',
+      id: EmployeuseId(id),
+      denominationAntenne: denominationLue(denominationAntenne),
+      denominationSirene: denominationLue(denominationSirene),
+    }),
+  )
 }

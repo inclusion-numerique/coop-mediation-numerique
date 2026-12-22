@@ -81,6 +81,7 @@ describe('reprendre ou créer l’employeuse d’un SIRET', () => {
       cas: 'reprend l’employeuse dont l’antenne porte la dénomination de l’établissement',
       employeuses: [
         {
+          _tag: 'Active',
           id: employeuseExistanteId,
           denominationAntenne: DenominationEmployeuse(
             ' association des TESTS ',
@@ -93,6 +94,7 @@ describe('reprendre ou créer l’employeuse d’un SIRET', () => {
       cas: 'reprend l’employeuse dont seule la dénomination SIRENE porte le nom de l’établissement',
       employeuses: [
         {
+          _tag: 'Active',
           id: employeuseExistanteId,
           denominationAntenne: null,
           denominationSirene: DenominationEmployeuse('Association des tests'),
@@ -103,11 +105,75 @@ describe('reprendre ou créer l’employeuse d’un SIRET', () => {
       cas: 'préfère l’antenne à la dénomination SIRENE',
       employeuses: [
         {
+          _tag: 'Active',
           id: EmployeuseId(9),
           denominationAntenne: DenominationEmployeuse('Antenne de Rennes'),
           denominationSirene: DenominationEmployeuse('Association des tests'),
         },
         {
+          _tag: 'Active',
+          id: employeuseExistanteId,
+          denominationAntenne: DenominationEmployeuse('Association des tests'),
+          denominationSirene: null,
+        },
+      ],
+    },
+    {
+      cas: 'préfère la fiche principale du SIRET à une antenne d’un autre nom',
+      employeuses: [
+        {
+          _tag: 'Active',
+          id: EmployeuseId(9),
+          denominationAntenne: DenominationEmployeuse('Antenne de Rennes'),
+          denominationSirene: DenominationEmployeuse('Association des tests'),
+        },
+        {
+          _tag: 'Active',
+          id: employeuseExistanteId,
+          denominationAntenne: null,
+          denominationSirene: DenominationEmployeuse('Association des tests'),
+        },
+      ],
+    },
+    {
+      cas: 'reprend une antenne d’un autre nom quand le SIRET n’a pas de fiche principale',
+      employeuses: [
+        {
+          _tag: 'Active',
+          id: employeuseExistanteId,
+          denominationAntenne: DenominationEmployeuse('Antenne de Rennes'),
+          denominationSirene: DenominationEmployeuse('Association des tests'),
+        },
+      ],
+    },
+    {
+      cas: 'écarte l’antenne supprimée au profit de la fiche principale qui la remplace',
+      employeuses: [
+        {
+          _tag: 'Supprimee',
+          id: EmployeuseId(9),
+          denominationAntenne: DenominationEmployeuse('Association des tests'),
+          denominationSirene: DenominationEmployeuse('Association des tests'),
+        },
+        {
+          _tag: 'Active',
+          id: employeuseExistanteId,
+          denominationAntenne: null,
+          denominationSirene: DenominationEmployeuse('Association des tests'),
+        },
+      ],
+    },
+    {
+      cas: 'garde l’employeuse supprimée quand aucune fiche active ne porte son nom, plutôt que d’en recréer le doublon',
+      employeuses: [
+        {
+          _tag: 'Active',
+          id: EmployeuseId(9),
+          denominationAntenne: DenominationEmployeuse('Antenne de Rennes'),
+          denominationSirene: DenominationEmployeuse('Fédération des tests'),
+        },
+        {
+          _tag: 'Supprimee',
           id: employeuseExistanteId,
           denominationAntenne: DenominationEmployeuse('Association des tests'),
           denominationSirene: null,
@@ -136,6 +202,7 @@ describe('reprendre ou créer l’employeuse d’un SIRET', () => {
       await rattacherAUneEmployeuse(
         homonymes([
           {
+            _tag: 'Active',
             id: employeuseExistanteId,
             denominationAntenne: DenominationEmployeuse('Antenne de Rennes'),
             denominationSirene: DenominationEmployeuse('Fédération des tests'),
@@ -172,6 +239,7 @@ describe('reprendre ou créer l’employeuse d’un SIRET', () => {
       await rattacherAUneEmployeuse({
         ...homonymes([
           {
+            _tag: 'Active',
             id: employeuseExistanteId,
             denominationAntenne: null,
             denominationSirene: null,

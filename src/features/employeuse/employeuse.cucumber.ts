@@ -36,6 +36,23 @@ export const seedEmployeuseMain = async (
   return id
 }
 
+export const seedFicheDuSiret = async ({
+  siret,
+  denominationAntenne,
+  denominationSirene,
+}: {
+  readonly siret: string
+  readonly denominationAntenne: string | null
+  readonly denominationSirene: string
+}): Promise<number> => {
+  const { id } = await prismaClient.structureAdministrativeMain.create({
+    data: { siret, denominationAntenne, denominationSirene },
+    select: { id: true },
+  })
+  tracked.employeuses.add(id)
+  return id
+}
+
 export const desactiverAffectations = async (
   employeuseId: number,
 ): Promise<void> => {

@@ -34,6 +34,33 @@ l'employeur **courant**.
 * Alors son rattachement à "Second employeur" est actif
 * Et son rattachement à "Premier employeur" est terminé
 
+## Règle: Une employeuse supprimée cède la place à la fiche principale de son SIRET
+
+Quand l'Entrepôt fusionne deux fiches d'un même établissement, il supprime
+l'une et garde l'autre, souvent la fiche principale du SIRET, sans nom
+d'antenne. Le rattachement suit cette fusion : il ne ramène personne sur la
+fiche supprimée, ni sur une autre antenne du même établissement. Faute de fiche
+active à ce nom, la fiche supprimée est gardée plutôt que recréée en double.
+
+### Scénario: Se rattacher à une employeuse fusionnée
+
+* Étant donné une employeuse "Association des tests" enregistrée avec le SIRET "12345678901234"
+* Et "Association des tests" a aussi une antenne "Antenne de Rennes"
+* Et l'Entrepôt a fusionné "Association des tests" dans la fiche principale de son SIRET
+* Et un utilisateur nouvellement inscrit
+* Quand je le rattache à "Association des tests"
+* Alors il est rattaché à la fiche principale de "Association des tests"
+
+### Scénario: Une personne rattachée avant la fusion suit la fiche principale
+
+* Étant donné une employeuse "Association des tests" enregistrée avec le SIRET "12345678901234"
+* Et un utilisateur nouvellement inscrit
+* Quand je le rattache à "Association des tests"
+* Et l'Entrepôt a fusionné "Association des tests" dans la fiche principale de son SIRET
+* Et je le rattache à nouveau à "Association des tests"
+* Alors il est rattaché à la fiche principale de "Association des tests"
+* Et son rattachement à "Association des tests" est terminé
+
 ## Règle: Les rattachements des autres sources appartiennent à l'Entrepôt
 
 ### Scénario: Une affectation du dispositif survit au rattachement déclaré
