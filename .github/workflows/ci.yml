@@ -654,7 +654,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        conteneur: [0, 1, 2]
+        conteneur: [0, 1, 2, 3]
     services:
       postgres:
         image: ghcr.io/inclusion-numerique/coop-postgres-ci:pg17-vector-postgis
@@ -699,7 +699,7 @@ jobs:
       - name: Run Cypress e2e tests
         uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
         env:
-          SPLIT: 3
+          SPLIT: 4
           SPLIT_INDEX: ${{ matrix.conteneur }}
           SPLIT_FILE: e2e/timings.json
         with:

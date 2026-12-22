@@ -1,76 +1,132 @@
 {
   "durations": [
     {
-      "spec": "src/app/api/v1/openapi/route.test.ts",
-      "duration": 1000
+      "spec": "e2e/accessibilite-mediateur.e2e.ts",
+      "duration": 65000
     },
     {
-      "spec": "src/app/api/v1/documentation/page.test.ts",
-      "duration": 1000
-    },
-    {
-      "spec": "e2e/existing-user-can-signin-and-signout.e2e.ts",
-      "duration": 19000
-    },
-    {
-      "spec": "e2e/import-beneficiaires.e2e.ts",
-      "duration": 6000
+      "spec": "e2e/accessibilite.e2e.ts",
+      "duration": 74000
     },
     {
       "spec": "e2e/cra-collectif.e2e.ts",
-      "duration": 6000
+      "duration": 4000
     },
     {
       "spec": "e2e/cra-individuel.e2e.ts",
+      "duration": 4000
+    },
+    {
+      "spec": "e2e/existing-user-can-signin-and-signout.e2e.ts",
+      "duration": 2000
+    },
+    {
+      "spec": "e2e/import-beneficiaires.e2e.ts",
+      "duration": 9000
+    },
+    {
+      "spec": "e2e/inscription-conseiller-numerique.e2e.ts",
+      "duration": 7000
+    },
+    {
+      "spec": "e2e/inscription-coordinateur-conseiller-numerique.e2e.ts",
+      "duration": 3000
+    },
+    {
+      "spec": "e2e/inscription-coordinateur.e2e.ts",
+      "duration": 3000
+    },
+    {
+      "spec": "e2e/inscription-mediateur-sans-employeuse.e2e.ts",
+      "duration": 3000
+    },
+    {
+      "spec": "e2e/inscription-mediateur.e2e.ts",
+      "duration": 4000
+    },
+    {
+      "spec": "e2e/inviter-membre.e2e.ts",
       "duration": 5000
+    },
+    {
+      "spec": "e2e/traiter-invitation.e2e.ts",
+      "duration": 19000
     },
     {
       "spec": "src/app/(public)/(landing)/page.test.ts",
       "duration": 6000
     },
     {
-      "spec": "e2e/inscription-conseiller-numerique.e2e.ts",
-      "duration": 11000
-    },
-    {
-      "spec": "e2e/inscription-coordinateur.e2e.ts",
+      "spec": "src/app/administration/structures-employeuses/page.test.ts",
       "duration": 5000
     },
     {
-      "spec": "e2e/inscription-coordinateur-conseiller-numerique.e2e.ts",
-      "duration": 5000
+      "spec": "src/app/administration/utilisateurs/[id]/export/accompagnements/route.test.ts",
+      "duration": 2000
     },
     {
-      "spec": "e2e/inscription-mediateur.e2e.ts",
-      "duration": 8000
+      "spec": "src/app/administration/utilisateurs/[id]/export/statistiques/route.test.ts",
+      "duration": 2000
     },
     {
-      "spec": "e2e/inscription-mediateur-sans-employeuse.e2e.ts",
-      "duration": 9000
+      "spec": "src/app/administration/utilisateurs/[id]/page.test.ts",
+      "duration": 1000
     },
     {
-      "spec": "e2e/inviter-membre.e2e.ts",
-      "duration": 10000
-    },
-    {
-      "spec": "e2e/traiter-invitation.e2e.ts",
-      "duration": 20000
-    },
-    {
-      "spec": "src/app/coop/(sidemenu-layout)/mes-activites/(liste)/page.test.ts",
-      "duration": 15000
-    },
-    {
-      "spec": "src/app/coop/(sidemenu-layout)/(accueil-coop)/page.test.ts",
-      "duration": 24000
-    },
-    {
-      "spec": "src/app/coop/(sidemenu-layout)/mes-outils/[slug]/page.test.ts",
+      "spec": "src/app/administration/utilisateurs/page.test.ts",
       "duration": 6000
     },
     {
-      "spec": "e2e/accessibilite.e2e.ts",
-      "duration": 106000
+      "spec": "src/app/api/v1/documentation/page.test.ts",
+      "duration": 1000
+    },
+    {
+      "spec": "src/app/api/v1/health/route.test.ts",
+      "duration": 1000
+    },
+    {
+      "spec": "src/app/api/v1/openapi/route.test.ts",
+      "duration": 1000
+    },
+    {
+      "spec": "src/app/coop/(full-width-layout)/lieux-activite/registre/[id]/route.test.ts",
+      "duration": 1000
+    },
+    {
+      "spec": "src/app/coop/(full-width-layout)/mon-equipe/(liste)/page.test.ts",
+      "duration": 3000
+    },
+    {
+      "spec": "src/app/coop/(full-width-layout)/tags/page.test.ts",
+      "duration": 3000
+    },
+    {
+      "spec": "src/app/coop/(sidemenu-layout)/(accueil-coop)/page.test.ts",
+      "duration": 22000
+    },
+    {
+      "spec": "src/app/coop/(sidemenu-layout)/mes-activites/(liste)/page.test.ts",
+      "duration": 17000
+    },
+    {
+      "spec": "src/app/coop/(sidemenu-layout)/mes-outils/[slug]/page.test.ts",
+      "duration": 5000
+    },
+    {
+      "spec": "src/app/coop/(sidemenu-layout)/mes-statistiques/page.test.ts",
+      "duration": 4000
+    },
+    {
+      "spec": "src/app/coop/(sidemenu-layout)/mon-reseau/[departement]/acteurs/page.test.ts",
+      "duration": 3000
+    },
+    {
+      "spec": "src/app/health/route.test.ts",
+      "duration": 1000
+    },
+    {
+      "spec": "src/app/security.txt/route.test.ts",
+      "duration": 1000
     }
   ]
 }
