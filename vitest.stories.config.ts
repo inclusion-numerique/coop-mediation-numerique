@@ -92,17 +92,19 @@ export default defineConfig(({ mode }) => {
       api: { allowWrite: true },
       browser: navigateur(safari),
       coverage: COUVERTURE,
-      reporters: interactions
-        ? ['default', validationDuHtml]
-        : [
-            'default',
-            [
-              'html',
-              { outputDir: depuisIci('./rapport-stories'), singleFile: true },
-            ],
-            bilanDesStories(depuisIci('./bilan-stories')),
-            validationDuHtml,
-          ],
+      reporters: [
+        'default',
+        ...(interactions || safari
+          ? []
+          : [
+              [
+                'html',
+                { outputDir: depuisIci('./rapport-stories'), singleFile: true },
+              ] satisfies ['html', object],
+              bilanDesStories(depuisIci('./bilan-stories')),
+            ]),
+        ...(safari ? [] : [validationDuHtml]),
+      ],
     },
   }
 })
