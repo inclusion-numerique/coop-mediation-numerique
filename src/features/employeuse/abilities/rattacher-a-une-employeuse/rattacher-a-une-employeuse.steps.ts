@@ -12,7 +12,9 @@ import {
   seedAffectation,
   seedContrat,
   seedEmployeuseMain,
+  seedFicheDuSiret,
   seedUtilisateur,
+  supprimerEmployeuseMain,
 } from '@/features/employeuse/employeuse.cucumber'
 import { Siret } from '@/libraries/insee'
 import { success } from '@/libraries/result'
@@ -24,6 +26,8 @@ const contexte: {
 }
 
 const employeuses = new Map<string, { id: number; siret: string }>()
+
+const fichesPrincipales = new Map<string, number>()
 
 const identitePour = (nom: string): IdentiteEmployeuse => {
   const employeuse = employeuses.get(nom)
@@ -60,6 +64,32 @@ Given(
   'une employeuse {string} enregistrée avec le SIRET {string}',
   async (nom: string, siret: string) => {
     employeuses.set(nom, { id: await seedEmployeuseMain(nom, siret), siret })
+  },
+)
+
+Given(
+  '{string} a aussi une antenne {string}',
+  async (nom: string, antenne: string) => {
+    await seedFicheDuSiret({
+      siret: identitePour(nom).siret,
+      denominationAntenne: antenne,
+      denominationSirene: nom,
+    })
+  },
+)
+
+Given(
+  "l'Entrepôt a fusionné {string} dans la fiche principale de son SIRET",
+  async (nom: string) => {
+    fichesPrincipales.set(
+      nom,
+      await seedFicheDuSiret({
+        siret: identitePour(nom).siret,
+        denominationAntenne: null,
+        denominationSirene: nom,
+      }),
+    )
+    await supprimerEmployeuseMain(employeuseId(nom))
   },
 )
 
@@ -141,6 +171,19 @@ When('je le rattache à nouveau à {string}', async (nom: string) => {
 Then('il est rattaché à {string}', async (nom: string) => {
   assert.ok(await affectation(nom, 'coop'), `Aucun rattachement à « ${nom} »`)
 })
+
+Then(
+  'il est rattaché à la fiche principale de {string}',
+  async (nom: string) => {
+    const affectations = await affectationsDe(contexte.inscritId)
+    assert.deepStrictEqual(
+      affectations
+        .filter(({ source, estActive }) => source === 'coop' && estActive)
+        .map(({ structureAdministrativeId }) => structureAdministrativeId),
+      [fichesPrincipales.get(nom)],
+    )
+  },
+)
 
 Then('son rattachement à {string} est actif', async (nom: string) => {
   assert.strictEqual((await affectation(nom, 'coop'))?.estActive, true)

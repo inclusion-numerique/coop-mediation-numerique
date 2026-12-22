@@ -5,7 +5,7 @@ import { lireLesEmployeusesDuSiret } from './employeuses-du-siret.query'
 
 describe('lire les employeuses d’un SIRET', () => {
   const siret = '99999999999998'
-  const state = { antenneId: 0, sireneId: 0 }
+  const state = { antenneId: 0, sireneId: 0, supprimeeId: 0 }
 
   beforeAll(async () => {
     const antenne = await prismaClient.structureAdministrativeMain.create({
@@ -24,8 +24,18 @@ describe('lire les employeuses d’un SIRET', () => {
       },
       select: { id: true },
     })
+    const supprimee = await prismaClient.structureAdministrativeMain.create({
+      data: {
+        siret,
+        denominationAntenne: 'Association des tests',
+        denominationSirene: 'Association des tests',
+        deletedAt: new Date('2026-12-08T09:14:36.000Z'),
+      },
+      select: { id: true },
+    })
     state.antenneId = antenne.id
     state.sireneId = sirene.id
+    state.supprimeeId = supprimee.id
   })
 
   afterAll(async () => {
@@ -34,17 +44,25 @@ describe('lire les employeuses d’un SIRET', () => {
     })
   })
 
-  it('rend toutes les lignes du SIRET avec leurs deux dénominations', async () => {
+  it('rend toutes les lignes du SIRET avec leurs deux dénominations, en distinguant les supprimées', async () => {
     expect(await lireLesEmployeusesDuSiret(Siret(siret))).toEqual([
       {
+        _tag: 'Active',
         id: state.antenneId,
         denominationAntenne: 'Antenne de Rennes',
         denominationSirene: 'Association des tests',
       },
       {
+        _tag: 'Active',
         id: state.sireneId,
         denominationAntenne: null,
         denominationSirene: 'Employeuse nommée par SIRENE',
+      },
+      {
+        _tag: 'Supprimee',
+        id: state.supprimeeId,
+        denominationAntenne: 'Association des tests',
+        denominationSirene: 'Association des tests',
       },
     ])
   })
