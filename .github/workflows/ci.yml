@@ -697,7 +697,7 @@ jobs:
       - name: Start the application
         uses: ./.github/actions/e2e-app
       - name: Run Cypress e2e tests
-        uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
+        uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601 # v7.4.11
         env:
           SPLIT: 4
           SPLIT_INDEX: ${{ matrix.conteneur }}
@@ -797,7 +797,7 @@ jobs:
         uses: ./.github/actions/e2e-app
       - name: Repeat changed E2E tests
         if: steps.changes.outputs.specs != ''
-        uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
+        uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601 # v7.4.11
         env:
           SPEC: ${{ steps.changes.outputs.specs }}
           SPLIT: 1
@@ -925,7 +925,7 @@ jobs:
       - name: Add reports
         run: cp -r docs/site/annexes docs/site/dist/annexes
       - name: Upload documentation
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs/site/dist
 
